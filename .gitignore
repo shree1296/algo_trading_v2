@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.pyre/
+
+# Environment
+.env
+.env.*
+
+# Node
+node_modules/
+dist/
+build/
+coverage/
+
+# Logs and local artifacts
+logs/
+reports/
+*.log
+.tmp_stats.py
+
+# Editors
+.vscode/
+.idea/
