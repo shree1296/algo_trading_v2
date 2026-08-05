@@ -32,11 +32,13 @@ reports/
 *.diag.bak
 
 # Runtime data artifacts (option chain snapshots, session state, market feeds)
+data/
 data/*.tmp
 data/*.snapshot
 data/zerodha_session.json
 data/circuit_breaker_state.json
 data/last_known_quotes.json
+data/last_known_quotes.tmp
 data/last_known_option_contract_quotes.json
 data/last_known_quotes.tmp
 data/market_snapshot.json
