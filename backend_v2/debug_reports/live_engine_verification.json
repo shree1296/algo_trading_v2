@@ -1,0 +1,125 @@
+{
+  "status": "FAIL",
+  "base_url": "http://127.0.0.1:8000",
+  "generated_at": 1784622684.1630917,
+  "checks": [
+    {
+      "name": "Header live market/broker metrics",
+      "status": "BLOCKED",
+      "message": "Missing or pending: indiaVix",
+      "evidence": {
+        "nifty": 24177.95,
+        "bankNifty": 57919.6,
+        "indiaVix": null,
+        "brokerStatus": "CONNECTED",
+        "aiVersion": "v2.4.1",
+        "latencyMs": 83,
+        "currentTime": "08:31:23"
+      }
+    },
+    {
+      "name": "Production pipeline service/event wiring",
+      "status": "FAIL",
+      "message": "Missing live wiring evidence",
+      "evidence": {
+        "unavailable_services": [
+          "market_feed",
+          "scanner_manager",
+          "probability_manager",
+          "signal_manager",
+          "risk_manager",
+          "execution_manager"
+        ],
+        "missing_event_types": [
+          "FEATURE_VECTOR_UPDATED_EVENT",
+          "SCANNER_CANDIDATE_EVENT",
+          "PROBABILITY_UPDATED_EVENT",
+          "SIGNAL_GENERATED_EVENT",
+          "RISK_APPROVED_EVENT",
+          "EXECUTION_CREATED_EVENT",
+          "ORDER_EXECUTED_EVENT"
+        ],
+        "subscriber_count": null
+      }
+    },
+    {
+      "name": "Real scanner candidate evidence",
+      "status": "BLOCKED",
+      "message": "No live scanner candidates observed",
+      "evidence": {
+        "candidate_count": 0,
+        "sample": []
+      }
+    },
+    {
+      "name": "Current Decision endpoint",
+      "status": "PASS",
+      "message": "Current Decision contract is available",
+      "evidence": {
+        "state": "ANALYZING",
+        "action": "ANALYZING",
+        "symbol": "BANKNIFTYPE57100",
+        "probability": null,
+        "confidence": 0.0,
+        "risk": "FAIL",
+        "adaptive": "--",
+        "institutionalReasons": [
+          {
+            "label": "signal neutral or zero strength",
+            "passed": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "Portfolio live endpoint",
+      "status": "PASS",
+      "message": "Portfolio contract is available",
+      "evidence": {
+        "summary": {
+          "equity": 1000,
+          "cash": 1000,
+          "dailyPnl": 0,
+          "exposure": 0,
+          "openPositions": 0
+        },
+        "position_count": 0
+      }
+    },
+    {
+      "name": "Winning Edge analytics endpoint",
+      "status": "PASS",
+      "message": "Winning Edge analytics contract is available",
+      "evidence": {
+        "netPnL": 0.0,
+        "winRate": 0.0,
+        "winningTrades": 0,
+        "avgWin": 0.0,
+        "avgLoss": 0.0,
+        "drawdown": 0.0
+      }
+    },
+    {
+      "name": "Bot Run Log websocket human-readable stream",
+      "status": "BLOCKED",
+      "message": "No human-readable bot-log websocket evidence observed",
+      "evidence": {
+        "message_count": 3,
+        "human_messages": [
+          "TICK_UPDATE_EVENT",
+          "TICK_UPDATE_EVENT",
+          "TICK_UPDATE_EVENT",
+          "TICK_UPDATE_EVENT",
+          "TICK_UPDATE_EVENT"
+        ],
+        "raw_event_names": [
+          "TICK_UPDATE_EVENT",
+          "TICK_UPDATE_EVENT",
+          "TICK_UPDATE_EVENT",
+          "TICK_UPDATE_EVENT",
+          "TICK_UPDATE_EVENT"
+        ]
+      }
+    }
+  ]
+}

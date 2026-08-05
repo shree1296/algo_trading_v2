@@ -27,6 +27,22 @@ reports/
 *.log
 .tmp_stats.py
 
+# Backup files
+*.bak
+*.diag.bak
+
+# Runtime data artifacts (option chain snapshots, session state, market feeds)
+data/*.tmp
+data/*.snapshot
+data/zerodha_session.json
+data/circuit_breaker_state.json
+data/last_known_quotes.json
+data/last_known_option_contract_quotes.json
+data/last_known_quotes.tmp
+data/market_snapshot.json
+data/option_chain_snapshot*.tmp
+data/option_chain_snapshot.json
+
 # Editors
 .vscode/
 .idea/

@@ -1,0 +1,703 @@
+/* Dashboard placeholder styles */
+/* =======================================================
+   Dashboard Theme Variables
+   TODO: Move to global theme.css in production
+======================================================= */
+:root {
+  /* Backgrounds */
+  --card-bg: #131c2e;
+  --card-bg-hover: #18233b;
+  --page-bg: #0f172a;
+
+  /* Borders */
+  --border-color: #22314d;
+  --border-hover: #3a5070;
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Accent colors (used by SummaryCard) */
+  --accent-green: #22c55e;
+  --accent-orange: #f59e0b;
+  --accent-blue: #3b82f6;
+  --accent-purple: #a855f7;
+  --accent-neon-green: #4ade80;
+
+  /* Status */
+  --danger: #ff4d4d;
+  --danger-light: #ff6b6b;
+
+  /* Skeleton */
+  --skeleton-base: #18233b;
+  --skeleton-highlight: #24344f;
+
+  /* Spacing system (8‑point) */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+
+  /* Radius */
+  --radius-lg: 12px;
+
+  /* Transitions */
+  --transition: 0.18s ease;
+}
+
+/* =======================================================
+   Reduced Motion
+======================================================= */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =======================================================
+   Dashboard Layout
+======================================================= */
+.dashboard-container {
+  background-color: var(--page-bg);
+  padding: var(--spacing-6);
+  min-height: 100vh;
+  max-width: 1900px;
+  margin: 0 auto;
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* =======================================================
+   Top Summary Cards
+======================================================= */
+.top-summary-cards {
+  width: 100%;
+  margin-bottom: var(--spacing-6);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--spacing-4);
+}
+
+.summary-grid.loading {
+  opacity: 0.85;
+}
+
+/* Force 7 columns on large screens */
+@media (min-width: 1280px) {
+  .summary-grid {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+/* =======================================================
+   SummaryCard base styles (applied to the card container)
+======================================================= */
+.summary-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-4);
+  min-height: 104px;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+  animation: fadeIn 0.18s ease;
+  cursor: default;
+}
+
+.summary-card:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.summary-card:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =======================================================
+   Skeleton (shimmer effect)
+======================================================= */
+.summary-card.skeleton {
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 0%,
+    var(--skeleton-highlight) 50%,
+    var(--skeleton-base) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--skeleton-highlight);
+  flex-shrink: 0;
+}
+
+.skeleton-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.skeleton-title {
+  height: 12px;
+  width: 60%;
+  background: var(--skeleton-highlight);
+  border-radius: 4px;
+}
+
+.skeleton-value {
+  height: 24px;
+  width: 40%;
+  background: var(--skeleton-highlight);
+  border-radius: 4px;
+}
+
+.skeleton-subtitle {
+  height: 12px;
+  width: 70%;
+  background: var(--skeleton-highlight);
+  border-radius: 4px;
+}
+
+/* =======================================================
+   Error state
+======================================================= */
+.summary-card.error {
+  background: var(--card-bg);
+  border-color: var(--danger);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  color: var(--text-secondary);
+}
+
+.error-icon {
+  font-size: 24px;
+  color: var(--danger);
+  flex-shrink: 0;
+}
+
+.error-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.error-message {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.error-retry {
+  font-size: 11px;
+  color: var(--text-muted);
+  animation: pulse-text 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-text {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* =======================================================
+   Responsive fine-tuning for very small screens
+======================================================= */
+@media (max-width: 480px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-2);
+  }
+  .summary-card {
+    min-height: 80px;
+    padding: var(--spacing-2);
+  }
+}
+
+/* =======================================================
+   Future sections (placeholders)
+======================================================= */
+
+/* Live Trading Objective */
+/* .trading-objective { ... } */
+
+/* AI Decision Pipeline */
+/* .pipeline { ... } */
+
+/* Capital Allocation */
+/* .capital-status { ... } */
+
+/* Active Opportunity Pool */
+/* .opportunity-pool { ... } */
+
+/* Opportunity Table */
+/* .opportunity-table { ... } */
+
+/* Opportunity Details Drawer */
+/* .opportunity-drawer { ... } */
+
+/* Bottom Status Bar */
+/* .status-bar { ... } */
+
+/* =======================================================
+   Dashboard Assembly — Semantic Theme Colors
+   (Completed during Dashboard Assembly — these classes are
+   consumed by the Dashboard UI components but were undefined.)
+======================================================== */
+:root {
+  /* Brand / semantic palette referenced by components */
+  --primary: #00d4aa;
+  --primary-foreground: #04121a;
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --border: #22314d;
+  --accent: #3b82f6;
+  --accent-foreground: #ffffff;
+  --onBackground: #f8fafc;
+  --positive: #00d4aa;
+  --warning: #f59e0b;
+  --purple: #a855f7;
+  --orange-accent: #f97316;
+  --yellow-custom: #fbbf24;
+  --live-green: #22c55e;
+  --card: #131c2e;
+  --card-hover: #18233b;
+}
+
+/* =======================================================
+   Dashboard Assembly — Page Root + Scroll Container
+======================================================== */
+.dashboard-page-root {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+.dashboard-page-root::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dashboard-page-root::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 8px;
+}
+
+.dashboard-page-root::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dashboard-inner {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* =======================================================
+   Romala's AI Trading — Hero production container
+======================================================== */
+.dashboard-hero {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 12px);
+  background: linear-gradient(180deg, #0d1526 0%, #0a0f1e 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.dashboard-hero-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0, 212, 170, 0.04);
+}
+
+.dashboard-hero-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+
+.dashboard-hero-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-hero-body > * {
+  border-bottom: 1px solid var(--border);
+}
+
+.dashboard-hero-body > *:last-child {
+  border-bottom: none;
+}
+
+/* =======================================================
+   Generic production card (section-card)
+======================================================== */
+.section-card {
+  background: var(--card, #131c2e);
+  border: 1px solid var(--border, #22314d);
+  border-radius: var(--radius-lg, 12px);
+  transition:
+    background var(--transition, 0.18s ease),
+    border-color var(--transition, 0.18s ease),
+    transform var(--transition, 0.18s ease),
+    box-shadow var(--transition, 0.18s ease);
+  will-change: transform;
+}
+
+.section-card:hover {
+  background: var(--card-hover, #18233b);
+  border-color: var(--border-hover, #3a5070);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* =======================================================
+   Live badge + pulse dot
+======================================================== */
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--live-green, #22c55e);
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 999px;
+  padding: 1px 6px;
+  text-transform: uppercase;
+}
+
+.pulse-dot {
+  border-radius: 999px;
+  position: relative;
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.5;
+  animation: pulseRing 1.6s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* =======================================================
+   Stat mini card
+======================================================== */
+.stat-mini-card {
+  background: var(--card, #131c2e);
+  border: 1px solid var(--border, #22314d);
+  border-radius: var(--radius-lg, 12px);
+  padding: 6px 8px;
+  min-height: 56px;
+  transition:
+    background var(--transition, 0.18s ease),
+    border-color var(--transition, 0.18s ease),
+    transform var(--transition, 0.18s ease);
+}
+
+.stat-mini-card:hover {
+  background: var(--card-hover, #18233b);
+  border-color: var(--border-hover, #3a5070);
+  transform: translateY(-1px);
+}
+
+/* =======================================================
+   Health row
+======================================================== */
+.health-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(34, 49, 77, 0.5);
+}
+
+.health-row:last-child {
+  border-bottom: none;
+}
+
+/* =======================================================
+   Typography helpers
+======================================================== */
+.font-mono-nums {
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-2xs {
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.font-500 {
+  font-weight: 500;
+}
+
+.font-600 {
+  font-weight: 600;
+}
+
+.font-700 {
+  font-weight: 700;
+}
+
+.font-800 {
+  font-weight: 800;
+}
+
+/* =======================================================
+   Semantic color helpers
+======================================================== */
+.bg-live-green {
+  background-color: var(--live-green, #22c55e);
+}
+
+.text-live-green {
+  color: var(--live-green, #22c55e);
+}
+
+.text-foreground {
+  color: var(--foreground, #f8fafc);
+}
+
+.text-muted-foreground {
+  color: var(--muted-foreground, #94a3b8);
+}
+
+.border-border {
+  border-color: var(--border, #22314d);
+}
+
+.bg-primary {
+  background-color: var(--primary, #00d4aa);
+}
+
+.text-primary {
+  color: var(--primary, #00d4aa);
+}
+
+.border-primary {
+  border-color: var(--primary, #00d4aa);
+}
+
+.bg-primary\/10 {
+  background-color: rgba(0, 212, 170, 0.1);
+}
+
+.text-primary-foreground {
+  color: var(--primary-foreground, #04121a);
+}
+
+.bg-muted {
+  background-color: var(--muted, #1e293b);
+}
+
+.bg-background {
+  background-color: var(--background, #0f172a);
+}
+
+.text-onBackground {
+  color: var(--onBackground, #f8fafc);
+}
+
+.text-onBackground\/70 {
+  color: rgba(248, 250, 252, 0.7);
+}
+
+.bg-accent {
+  background-color: var(--accent, #3b82f6);
+}
+
+.text-accent-foreground {
+  color: var(--accent-foreground, #ffffff);
+}
+
+.hover\:bg-accent:hover {
+  background-color: var(--accent, #3b82f6);
+}
+
+.hover\:text-accent-foreground:hover {
+  color: var(--accent-foreground, #ffffff);
+}
+
+.hover\:bg-primary\/90:hover {
+  background-color: rgba(0, 212, 170, 0.9);
+}
+
+.hover\:text-primary\/80:hover {
+  color: rgba(0, 212, 170, 0.8);
+}
+
+.text-orange-accent {
+  color: var(--orange-accent, #f97316);
+}
+
+.bg-orange-accent {
+  background-color: var(--orange-accent, #f97316);
+}
+
+.border-orange-accent {
+  border-color: var(--orange-accent, #f97316);
+}
+
+.bg-orange-accent\/10 {
+  background-color: rgba(249, 115, 22, 0.1);
+}
+
+.text-yellow-custom {
+  color: var(--yellow-custom, #fbbf24);
+}
+
+/* =======================================================
+   Scrollbar-thin utility
+======================================================== */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 6px;
+}
+
+/* =======================================================
+   Animations — GPU accelerated, 60 FPS friendly
+======================================================== */
+@keyframes dashFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dashboard-page-root .section-card,
+.dashboard-page-root .stat-mini-card,
+.dashboard-page-root .dashboard-hero {
+  animation: dashFadeIn 0.28s ease both;
+}
+
+.dashboard-page-root .section-card:nth-child(2),
+.dashboard-page-root .stat-mini-card:nth-child(2) {
+  animation-delay: 0.04s;
+}
+
+.dashboard-page-root .section-card:nth-child(3),
+.dashboard-page-root .stat-mini-card:nth-child(3) {
+  animation-delay: 0.08s;
+}
+
+.dashboard-page-root .section-card:nth-child(4),
+.dashboard-page-root .stat-mini-card:nth-child(4) {
+  animation-delay: 0.12s;
+}
+
+.section-card {
+  animation: dashFadeIn 0.28s ease both;
+}
+
+/* =======================================================
+   Responsive helpers
+======================================================== */
+@media (max-width: 640px) {
+  .dashboard-inner {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .dashboard-hero-header {
+    padding: 10px 14px;
+  }
+}

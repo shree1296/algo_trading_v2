@@ -1,0 +1,10 @@
+# Storage lifecycle configuration for StorageLifecycleManager
+
+predictions_days: 30
+scanner_days: 7
+event_days: 14
+feature_days: 3
+archive_years: 2
+compress_after_days: 30
+vacuum_after_cleanup: true
+

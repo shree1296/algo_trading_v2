@@ -1,0 +1,12 @@
+﻿fastapi
+uvicorn
+kiteconnect
+python-dotenv
+pandas
+numpy
+scipy
+matplotlib
+seaborn
+pyotp
+selenium
+webdriver-manager

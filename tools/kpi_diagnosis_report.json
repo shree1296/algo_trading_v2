@@ -1,0 +1,113 @@
+{
+  "start_time": "2026-06-30T15:51:48.142448",
+  "end_time": "2026-06-30T15:52:10.495351",
+  "duration_seconds": 22.352903,
+  "issues_found": 12,
+  "fixes_applied": 8,
+  "details": {
+    "issues": [
+      {
+        "timestamp": "2026-06-30T15:51:48.377658",
+        "issue": "Required process not running: uvicorn",
+        "severity": "high"
+      },
+      {
+        "timestamp": "2026-06-30T15:51:48.387718",
+        "issue": "Required process not running: redis-server",
+        "severity": "high"
+      },
+      {
+        "timestamp": "2026-06-30T15:51:56.402989",
+        "issue": "Port 8000 not accessible",
+        "severity": "high"
+      },
+      {
+        "timestamp": "2026-06-30T15:51:58.427191",
+        "issue": "Port 6379 not accessible",
+        "severity": "high"
+      },
+      {
+        "timestamp": "2026-06-30T15:52:00.450482",
+        "issue": "Port 5432 not accessible",
+        "severity": "high"
+      },
+      {
+        "timestamp": "2026-06-30T15:52:00.459688",
+        "issue": "Database file missing: C:\\Users\\Romala\\algo_trading_v2\\tools\\backend\\storage\\predictions.db",
+        "severity": "high"
+      },
+      {
+        "timestamp": "2026-06-30T15:52:00.459688",
+        "issue": "Database file missing: C:\\Users\\Romala\\algo_trading_v2\\tools\\backend\\storage\\cache.db",
+        "severity": "high"
+      },
+      {
+        "timestamp": "2026-06-30T15:52:05.467838",
+        "issue": "API endpoint market_data not accessible: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=5)",
+        "severity": "high"
+      },
+      {
+        "timestamp": "2026-06-30T15:52:10.488627",
+        "issue": "API endpoint kpi not accessible: HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=5)",
+        "severity": "high"
+      },
+      {
+        "timestamp": "2026-06-30T15:52:10.488627",
+        "issue": "Cache database not found",
+        "severity": "medium"
+      },
+      {
+        "timestamp": "2026-06-30T15:52:10.488627",
+        "issue": "Logs directory not found",
+        "severity": "low"
+      },
+      {
+        "timestamp": "2026-06-30T15:52:10.488627",
+        "issue": "Disk space check error: argument 1 must be str, not WindowsPath",
+        "severity": "medium"
+      }
+    ],
+    "fixes": [
+      {
+        "timestamp": "2026-06-30T15:51:48.387718",
+        "fix": "Started process: uvicorn",
+        "status": "SUCCESS"
+      },
+      {
+        "timestamp": "2026-06-30T15:51:51.393262",
+        "fix": "Started process: redis-server",
+        "status": "SUCCESS"
+      },
+      {
+        "timestamp": "2026-06-30T15:52:00.450988",
+        "fix": "Attempting to restart service for port 8000",
+        "status": "SUCCESS"
+      },
+      {
+        "timestamp": "2026-06-30T15:52:00.450988",
+        "fix": "Failed to restart service for port 8000: 'in <string>' requires string as left operand, not int",
+        "status": "FAILED"
+      },
+      {
+        "timestamp": "2026-06-30T15:52:00.450988",
+        "fix": "Attempting to restart service for port 6379",
+        "status": "SUCCESS"
+      },
+      {
+        "timestamp": "2026-06-30T15:52:00.450988",
+        "fix": "Failed to restart service for port 6379: 'in <string>' requires string as left operand, not int",
+        "status": "FAILED"
+      },
+      {
+        "timestamp": "2026-06-30T15:52:00.450988",
+        "fix": "Attempting to restart service for port 5432",
+        "status": "SUCCESS"
+      },
+      {
+        "timestamp": "2026-06-30T15:52:00.459688",
+        "fix": "Failed to restart service for port 5432: 'in <string>' requires string as left operand, not int",
+        "status": "FAILED"
+      }
+    ]
+  }
+}

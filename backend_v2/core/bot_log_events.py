@@ -1,0 +1,129 @@
+"""Canonical event constants and schema for Bot Run Log.
+
+All events published to the EventBus should use these constants so the
+BotLogService can normalize and forward them to the WebSocket clients.
+
+Schema that every event should conform to when emitted:
+    {
+        "timestamp": "2026-07-21T09:15:23.532Z",
+        "layer": "LAYER3",
+        "stage": "Scanner",
+        "event": "SCAN_STARTED",
+        "symbol": "NIFTY",
+        "message": "Scan started for NIFTY options",
+        "level": "INFO",        # INFO | SUCCESS | WARNING | ERROR
+        "metadata": {}           # optional extra data
+    }
+
+Level semantics (backend-agnostic):
+    INFO    → normal operational message
+    SUCCESS → positive outcome (pass, approved, completed)
+    WARNING → non-critical issue (blocked, skipped, degraded)
+    ERROR   → failure (rejected, failed, disconnected)
+"""
+
+from __future__ import annotations
+
+# ──────────────────────────────────────────────
+# Layer identifiers (canonical)
+# ──────────────────────────────────────────────
+LAYER_MARKET = "LAYER1"
+LAYER_STREAM = "LAYER2"
+LAYER_SCANNER = "LAYER3"
+LAYER_FEATURES = "LAYER4"
+LAYER_INSTITUTIONAL = "LAYER5"
+LAYER_PROBABILITY = "LAYER6"
+LAYER_BRAIN = "LAYER7"
+LAYER_RISK = "LAYER8"
+LAYER_LIQUIDITY = "LAYER8_5"      # NEW: dedicated for Liquidity Filter
+LAYER_EXECUTION = "LAYER9"
+LAYER_PORTFOLIO = "LAYER18"
+LAYER_LEARNING = "LAYER14"
+LAYER_SYSTEM = "SYSTEM"
+
+# ──────────────────────────────────────────────
+# Level constants
+# ──────────────────────────────────────────────
+LEVEL_INFO = "INFO"
+LEVEL_SUCCESS = "SUCCESS"
+LEVEL_WARNING = "WARNING"
+LEVEL_ERROR = "ERROR"
+
+# ──────────────────────────────────────────────
+# Event type constants (must match EventBus event_type strings)
+# ──────────────────────────────────────────────
+
+# Market / Connection
+MARKET_OPEN = "MARKET_OPEN"
+MARKET_CLOSE = "MARKET_CLOSE"
+MARKET_CONNECTED = "MARKET_CONNECTED"
+WEBSOCKET_CONNECTED = "WEBSOCKET_CONNECTED"
+TICK_UPDATE_EVENT = "TICK_UPDATE_EVENT"
+
+# Scanner
+SCAN_STARTED = "SCAN_STARTED"
+OPTION_CHAIN_DOWNLOADED = "OPTION_CHAIN_DOWNLOADED"
+SCAN_COMPLETED = "SCAN_COMPLETED"
+SCANNER_CANDIDATE_EVENT = "SCANNER_CANDIDATE_EVENT"
+SCANNER_PROGRESS_EVENT = "SCANNER_PROGRESS_EVENT"
+SCANNER_STAGE_EVENT = "SCANNER_STAGE_EVENT"
+SCANNER_REJECT_EVENT = "SCANNER_REJECT_EVENT"
+
+# Feature Engineering
+FEATURES_COMPUTED = "FEATURES_COMPUTED"
+FEATURE_VECTOR_UPDATED_EVENT = "FEATURE_VECTOR_UPDATED_EVENT"
+
+# Institutional / Option-chain
+PCR_COMPUTED = "PCR_COMPUTED"
+MAX_PAIN_COMPUTED = "MAX_PAIN_COMPUTED"
+GAMMA_COMPUTED = "GAMMA_COMPUTED"
+OI_BUILDUP_COMPUTED = "OI_BUILDUP_COMPUTED"
+OPTION_CHAIN_UPDATED_EVENT = "OPTION_CHAIN_UPDATED_EVENT"
+
+# Probability
+PROBABILITY_UPDATED_EVENT = "PROBABILITY_UPDATED_EVENT"
+PROBABILITY_ENGINE_FAILED = "PROBABILITY_ENGINE_FAILED"
+
+# Brain / Signal
+SIGNAL_GENERATED_EVENT = "SIGNAL_GENERATED_EVENT"
+
+# Risk
+RISK_ENGINE_INVOKED = "RISK_ENGINE_INVOKED"
+RISK_APPROVED_EVENT = "RISK_APPROVED_EVENT"
+RISK_BLOCKED_EVENT = "RISK_BLOCKED_EVENT"
+ADAPTIVE_FILTER_PASS = "ADAPTIVE_FILTER_PASS"
+ADAPTIVE_FILTER_FAIL = "ADAPTIVE_FILTER_FAIL"
+
+# Auto Trading
+AUTO_TRADING_APPROVED_EVENT = "AUTO_TRADING_APPROVED_EVENT"
+AUTO_TRADING_BLOCKED_EVENT = "AUTO_TRADING_BLOCKED_EVENT"
+
+# Execution / Order
+ORDER_BUILD_STARTED = "ORDER_BUILD_STARTED"
+ORDER_VALIDATED = "ORDER_VALIDATED"
+ORDER_SUBMITTED = "ORDER_SUBMITTED"
+ORDER_REJECTED = "ORDER_REJECTED"
+ORDER_EXECUTED_EVENT = "ORDER_EXECUTED_EVENT"
+EXECUTION_CREATED_EVENT = "EXECUTION_CREATED_EVENT"
+POSITION_OPENED = "POSITION_OPENED"
+TRAILING_SL_UPDATED = "TRAILING_SL_UPDATED"
+STOPLOSS_HIT = "STOPLOSS_HIT"
+TARGET_HIT = "TARGET_HIT"
+POSITION_CLOSED = "POSITION_CLOSED"
+
+# Learning
+TRADE_RECORDED = "TRADE_RECORDED"
+MODEL_UPDATED = "MODEL_UPDATED"
+EDGE_RECALCULATED = "EDGE_RECALCULATED"
+
+# System
+SYSTEM_HEARTBEAT = "SYSTEM_HEARTBEAT"
+
+# ── Liquidity Filter (Layer 8.5) ──────────────────────────────
+LIQUIDITY_CHECKED_EVENT = "LIQUIDITY_CHECKED_EVENT"
+LIQUIDITY_APPROVED_EVENT = "LIQUIDITY_APPROVED_EVENT"
+LIQUIDITY_REJECTED_EVENT = "LIQUIDITY_REJECTED_EVENT"
+
+# ── Capital Allocation (Layer 19 integration) ─────────────────
+CAPITAL_ALLOCATED_EVENT = "CAPITAL_ALLOCATED_EVENT"
+CAPITAL_REJECTED_EVENT = "CAPITAL_REJECTED_EVENT"

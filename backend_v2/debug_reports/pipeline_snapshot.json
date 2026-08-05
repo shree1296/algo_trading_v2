@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-07-24T07:42:22.376338+00:00",
+  "pid": 10720,
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "error": "No module named 'backend_v2'",
+  "dependency_container_error": "No module named 'backend_v2'",
+  "service_registry_error": "No module named 'backend_v2'",
+  "websocket_manager_error": "No module named 'backend_v2'"
+}

@@ -1,0 +1,828 @@
+{
+  "authentication_files": [
+    "analyze_zerodha_auth.py",
+    "backend_v2\\api\\broker_mapper.py",
+    "backend_v2\\api\\broker_router.py",
+    "backend_v2\\broker\\zerodha\\auth.py",
+    "backend_v2\\broker\\zerodha\\kite_client.py",
+    "backend_v2\\layer0\\broker_validator.py",
+    "backend_v2\\layer9_execution\\broker_router.py",
+    "backend_v2\\tests\\test_broker_compat.py",
+    "backend_v2\\tests\\priority6_failure\\mock_broker.py",
+    "backend_v2\\tests\\priority6_failure\\test_broker_isolation.py",
+    "backend_v2\\tools\\zerodha_auth_audit.py",
+    "tools\\zerodha_auth_audit.py"
+  ],
+  "login_routes": [
+    {
+      "file": "backend_v2\\api\\broker_router.py",
+      "route": "/zerodha/login-url"
+    },
+    {
+      "file": "backend_v2\\api\\broker_router.py",
+      "route": "/zerodha/callback"
+    },
+    {
+      "file": "backend_v2\\api\\broker_router.py",
+      "route": "/zerodha/status"
+    },
+    {
+      "file": "backend_v2\\api\\broker_router.py",
+      "route": "/zerodha/logout"
+    },
+    {
+      "file": "backend_v2\\api\\broker_router.py",
+      "route": "/zerodha/profile"
+    },
+    {
+      "file": "backend_v2\\api\\broker_router.py",
+      "route": "/zerodha/margins"
+    },
+    {
+      "file": "backend_v2\\api\\broker_router.py",
+      "route": "/zerodha/positions"
+    },
+    {
+      "file": "backend_v2\\api\\broker_router.py",
+      "route": "/zerodha/holdings"
+    },
+    {
+      "file": "backend_v2\\api\\broker_router.py",
+      "route": "/zerodha/session"
+    }
+  ],
+  "callback_routes": [
+    {
+      "file": "backend_v2\\api\\broker_router.py",
+      "route": "/callback"
+    },
+    {
+      "file": "backend_v2\\api\\broker_router.py",
+      "route": "/zerodha/callback"
+    }
+  ],
+  "missing_imports": [
+    {
+      "file": "test_auto_execution.py",
+      "module": "backend_v2.core.lifecycle_manager"
+    },
+    {
+      "file": "backend_v2\\api\\dashboard_router.py",
+      "module": "backend_v2.VERSION_INFO"
+    }
+  ],
+  "matches": {
+    "KiteConnect": [
+      {
+        "file": "analyze_zerodha_auth.py",
+        "line": 9,
+        "text": "\"KiteConnect(\": r\"KiteConnect\\s*\\(\","
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 17,
+        "text": "from kiteconnect import KiteConnect"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 19,
+        "text": "KiteConnect = None"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 20,
+        "text": "if KiteConnect is not None and settings.KITE_API_KEY:"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 21,
+        "text": "self.kite = KiteConnect(api_key=settings.KITE_API_KEY)"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\kite_client.py",
+        "line": 14,
+        "text": "from kiteconnect import KiteConnect"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\kite_client.py",
+        "line": 19,
+        "text": "self.kite = KiteConnect(api_key=settings.KITE_API_KEY)"
+      },
+      {
+        "file": "backend_v2\\layer1_market\\market_feed.py",
+        "line": 1,
+        "text": "\"\"\"Market feed management via Zerodha KiteConnect WebSocket broker integration."
+      },
+      {
+        "file": "backend_v2\\layer1_market\\market_state.py",
+        "line": 333,
+        "text": "# These are special KiteConnect tokens for index subscriptions"
+      },
+      {
+        "file": "backend_v2\\tests\\test_compat_adapter.py",
+        "line": 261,
+        "text": "monkeypatch.setattr(zerodha_auth, \"KiteConnect\", StubKiteClient)"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 10,
+        "text": "- KiteConnect(...)"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 40,
+        "text": "\"KiteConnect\","
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 10,
+        "text": "- KiteConnect(...)"
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 40,
+        "text": "\"KiteConnect\","
+      }
+    ],
+    "login_url": [
+      {
+        "file": "analyze_zerodha_auth.py",
+        "line": 10,
+        "text": "\"login_url()\": r\"login_url\\s*\\(\\s*\\)\","
+      },
+      {
+        "file": "backend_v2\\api\\broker_mapper.py",
+        "line": 6,
+        "text": "def map_login_url(login_url: str | None) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend_v2\\api\\broker_mapper.py",
+        "line": 7,
+        "text": "return {\"login_url\": login_url or \"\"}"
+      },
+      {
+        "file": "backend_v2\\api\\broker_router.py",
+        "line": 44,
+        "text": "def zerodha_login_url(service: Any = Depends(get_broker_auth_service)) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend_v2\\api\\broker_router.py",
+        "line": 46,
+        "text": "login_url = _invoke_broker_method(service, \"get_login_url\")"
+      },
+      {
+        "file": "backend_v2\\api\\broker_router.py",
+        "line": 47,
+        "text": "return broker_mapper.map_login_url(login_url)"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 30,
+        "text": "def get_login_url(self) -> str:"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 33,
+        "text": "return str(self.kite.login_url())"
+      },
+      {
+        "file": "backend_v2\\core\\dependencies.py",
+        "line": 25,
+        "text": "def get_login_url(self) -> str:"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 15,
+        "text": "def get_login_url(self) -> str:"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 16,
+        "text": "self.calls.append(\"login_url\")"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 74,
+        "text": "def test_login_url_without_registered_service_returns_fallback():"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 81,
+        "text": "assert \"login_url\" in response.json()"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 82,
+        "text": "assert isinstance(response.json()[\"login_url\"], str)"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 83,
+        "text": "assert response.json()[\"login_url\"].startswith(\"https://kite.zerodha.com/connect/login\")"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 84,
+        "text": "assert \"api_key=\" in response.json()[\"login_url\"]"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 91,
+        "text": "login_url = client.get(\"/api/v1/zerodha/login-url\")"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 92,
+        "text": "assert login_url.status_code == 200"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 93,
+        "text": "assert login_url.json()[\"login_url\"].startswith(\"https://\")"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 11,
+        "text": "- login_url()"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 41,
+        "text": "\"login_url\","
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 11,
+        "text": "- login_url()"
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 41,
+        "text": "\"login_url\","
+      }
+    ],
+    "generate_session": [
+      {
+        "file": "analyze_zerodha_auth.py",
+        "line": 11,
+        "text": "\"generate_session()\": r\"generate_session\\s*\\(\","
+      },
+      {
+        "file": "backend_v2\\api\\broker_router.py",
+        "line": 56,
+        "text": "session_payload = _invoke_broker_method(service, \"generate_session\", token)"
+      },
+      {
+        "file": "backend_v2\\api\\broker_router.py",
+        "line": 66,
+        "text": "session_payload = _invoke_broker_method(service, \"generate_session\", token)"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 40,
+        "text": "def generate_session(self, request_token: str) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 46,
+        "text": "session = self.kite.generate_session(request_token, api_secret=settings.KITE_API_SECRET)"
+      },
+      {
+        "file": "backend_v2\\core\\dependencies.py",
+        "line": 35,
+        "text": "def generate_session(self, request_token: str) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 19,
+        "text": "def generate_session(self, request_token: str) -> dict:"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 12,
+        "text": "- generate_session()"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 42,
+        "text": "\"generate_session\","
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 12,
+        "text": "- generate_session()"
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 42,
+        "text": "\"generate_session\","
+      }
+    ],
+    "request_token": [
+      {
+        "file": "analyze_zerodha_auth.py",
+        "line": 12,
+        "text": "\"request_token\": r\"request_token\","
+      },
+      {
+        "file": "backend_v2\\api\\broker_router.py",
+        "line": 53,
+        "text": "def zerodha_callback(request_token: str | None = None, service: Any = Depends(get_broker_auth_service)) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend_v2\\api\\broker_router.py",
+        "line": 55,
+        "text": "token = request_token or \"\""
+      },
+      {
+        "file": "backend_v2\\api\\broker_router.py",
+        "line": 63,
+        "text": "def zerodha_callback_alias(request_token: str | None = None, service: Any = Depends(get_broker_auth_service)) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend_v2\\api\\broker_router.py",
+        "line": 65,
+        "text": "token = request_token or \"\""
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 40,
+        "text": "def generate_session(self, request_token: str) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 41,
+        "text": "if not request_token:"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 42,
+        "text": "return {\"user_id\": None, \"access_token\": None, \"request_token\": request_token}"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 44,
+        "text": "return {\"user_id\": None, \"access_token\": None, \"request_token\": request_token}"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 46,
+        "text": "session = self.kite.generate_session(request_token, api_secret=settings.KITE_API_SECRET)"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 52,
+        "text": "return {\"user_id\": None, \"access_token\": None, \"request_token\": request_token}"
+      },
+      {
+        "file": "backend_v2\\core\\dependencies.py",
+        "line": 35,
+        "text": "def generate_session(self, request_token: str) -> dict[str, Any]:"
+      },
+      {
+        "file": "backend_v2\\core\\dependencies.py",
+        "line": 36,
+        "text": "return {\"user_id\": None, \"access_token\": None, \"request_token\": request_token}"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 19,
+        "text": "def generate_session(self, request_token: str) -> dict:"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 20,
+        "text": "self.calls.append((\"callback\", request_token))"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 123,
+        "text": "callback = client.get(\"/api/v1/callback\", params={\"request_token\": \"abc123\"})"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 127,
+        "text": "zerodha_callback = client.get(\"/api/v1/zerodha/callback\", params={\"request_token\": \"abc123\"})"
+      },
+      {
+        "file": "backend_v2\\tests\\test_compat_adapter.py",
+        "line": 233,
+        "text": "callback_response = client.get(\"/api/v1/callback\", params={\"request_token\": \"abc123\"})"
+      },
+      {
+        "file": "backend_v2\\tests\\test_compat_adapter.py",
+        "line": 237,
+        "text": "alias_response = client.get(\"/api/v1/zerodha/callback\", params={\"request_token\": \"abc123\"})"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 13,
+        "text": "- request_token"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 43,
+        "text": "\"request_token\","
+      },
+      {
+        "file": "tools\\backend_runtime_report.json",
+        "line": 2053,
+        "text": "\"request_token\": {"
+      },
+      {
+        "file": "tools\\backend_runtime_report.json",
+        "line": 2140,
+        "text": "\"request_token\": {"
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 13,
+        "text": "- request_token"
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 43,
+        "text": "\"request_token\","
+      }
+    ],
+    "redirect_uri": [
+      {
+        "file": "analyze_zerodha_auth.py",
+        "line": 13,
+        "text": "\"redirect_uri\": r\"redirect_uri\","
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 14,
+        "text": "- redirect_uri"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 44,
+        "text": "\"redirect_uri\","
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 14,
+        "text": "- redirect_uri"
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 44,
+        "text": "\"redirect_uri\","
+      }
+    ],
+    "api_key": [
+      {
+        "file": "analyze_zerodha_auth.py",
+        "line": 14,
+        "text": "\"api_key\": r\"api_key\","
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 21,
+        "text": "self.kite = KiteConnect(api_key=settings.KITE_API_KEY)"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 38,
+        "text": "return f\"https://kite.zerodha.com/connect/login?api_key={settings.KITE_API_KEY}&v=3\""
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\kite_client.py",
+        "line": 19,
+        "text": "self.kite = KiteConnect(api_key=settings.KITE_API_KEY)"
+      },
+      {
+        "file": "backend_v2\\core\\dependencies.py",
+        "line": 30,
+        "text": "return f\"https://kite.zerodha.com/connect/login?api_key={settings.KITE_API_KEY}&v=3\""
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 17,
+        "text": "return \"https://kite.trade/connect/login?api_key=stub\""
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 84,
+        "text": "assert \"api_key=\" in response.json()[\"login_url\"]"
+      },
+      {
+        "file": "backend_v2\\tests\\test_compat_adapter.py",
+        "line": 251,
+        "text": "def __init__(self, api_key=None):"
+      },
+      {
+        "file": "backend_v2\\tests\\test_compat_adapter.py",
+        "line": 252,
+        "text": "self.api_key = api_key"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 15,
+        "text": "- api_key"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 45,
+        "text": "\"api_key\","
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 15,
+        "text": "- api_key"
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 45,
+        "text": "\"api_key\","
+      }
+    ],
+    "api_secret": [
+      {
+        "file": "analyze_zerodha_auth.py",
+        "line": 15,
+        "text": "\"api_secret\": r\"api_secret\","
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 46,
+        "text": "session = self.kite.generate_session(request_token, api_secret=settings.KITE_API_SECRET)"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 16,
+        "text": "- api_secret"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 46,
+        "text": "\"api_secret\","
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 16,
+        "text": "- api_secret"
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 46,
+        "text": "\"api_secret\","
+      }
+    ],
+    "access_token": [
+      {
+        "file": "analyze_zerodha_auth.py",
+        "line": 18,
+        "text": "\"access_token\": r\"access_token\","
+      },
+      {
+        "file": "backend_v2\\api\\broker_mapper.py",
+        "line": 43,
+        "text": "logged_in = bool(data.get(\"access_token\")) and bool(data.get(\"user_id\"))"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 23,
+        "text": "access_token = session.get(\"access_token\") or session.get(\"token\")"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 24,
+        "text": "if access_token:"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 26,
+        "text": "self.kite.set_access_token(access_token)"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 42,
+        "text": "return {\"user_id\": None, \"access_token\": None, \"request_token\": request_token}"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 44,
+        "text": "return {\"user_id\": None, \"access_token\": None, \"request_token\": request_token}"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 52,
+        "text": "return {\"user_id\": None, \"access_token\": None, \"request_token\": request_token}"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 56,
+        "text": "logged_in = bool(session and (session.get(\"access_token\") or session.get(\"token\")))"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\kite_client.py",
+        "line": 21,
+        "text": "access_token = session.get(\"access_token\") or session.get(\"token\")"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\kite_client.py",
+        "line": 22,
+        "text": "if access_token:"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\kite_client.py",
+        "line": 23,
+        "text": "self.kite.set_access_token(access_token)"
+      },
+      {
+        "file": "backend_v2\\core\\dependencies.py",
+        "line": 36,
+        "text": "return {\"user_id\": None, \"access_token\": None, \"request_token\": request_token}"
+      },
+      {
+        "file": "backend_v2\\layer1_market\\market_feed.py",
+        "line": 57,
+        "text": "# Validate token early to avoid running ticker with invalid/expired access_token"
+      },
+      {
+        "file": "backend_v2\\layer1_market\\market_feed.py",
+        "line": 58,
+        "text": "access_token = session.get(\"access_token\")"
+      },
+      {
+        "file": "backend_v2\\layer1_market\\market_feed.py",
+        "line": 59,
+        "text": "if not access_token:"
+      },
+      {
+        "file": "backend_v2\\layer1_market\\market_feed.py",
+        "line": 60,
+        "text": "logger.error(\"\u274c Zerodha session found but access_token missing/empty.\")"
+      },
+      {
+        "file": "backend_v2\\layer1_market\\market_feed.py",
+        "line": 66,
+        "text": "logger.debug(\"DEBUG: ACCESS_TOKEN present: %s\", bool(access_token))"
+      },
+      {
+        "file": "backend_v2\\layer1_market\\market_feed.py",
+        "line": 70,
+        "text": "# If it fails, the access_token is invalid/expired."
+      },
+      {
+        "file": "backend_v2\\layer1_market\\market_feed.py",
+        "line": 84,
+        "text": "self.ticker = KiteTicker(settings.KITE_API_KEY, access_token)"
+      },
+      {
+        "file": "backend_v2\\layer9_execution\\execution_manager.py",
+        "line": 280,
+        "text": "token = session.get(\"access_token\") or session.get(\"token\")"
+      },
+      {
+        "file": "backend_v2\\layer9_execution\\execution_manager.py",
+        "line": 289,
+        "text": "token = session.get(\"access_token\") or session.get(\"token\")"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 21,
+        "text": "return {\"user_id\": \"stub-user\", \"access_token\": \"stub-token\"}"
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 33,
+        "text": "return {\"access_token\": \"stub-token\"}"
+      },
+      {
+        "file": "backend_v2\\tests\\test_compat_adapter.py",
+        "line": 247,
+        "text": "def test_zerodha_auth_uses_session_access_token(monkeypatch):"
+      },
+      {
+        "file": "backend_v2\\tests\\test_compat_adapter.py",
+        "line": 253,
+        "text": "self.access_token = None"
+      },
+      {
+        "file": "backend_v2\\tests\\test_compat_adapter.py",
+        "line": 255,
+        "text": "def set_access_token(self, token):"
+      },
+      {
+        "file": "backend_v2\\tests\\test_compat_adapter.py",
+        "line": 256,
+        "text": "self.access_token = token"
+      },
+      {
+        "file": "backend_v2\\tests\\test_compat_adapter.py",
+        "line": 262,
+        "text": "monkeypatch.setattr(zerodha_auth.SessionManager, \"load_session\", lambda: {\"access_token\": \"abc123\"})"
+      },
+      {
+        "file": "backend_v2\\tests\\test_compat_adapter.py",
+        "line": 267,
+        "text": "assert auth.kite.access_token == \"abc123\""
+      },
+      {
+        "file": "backend_v2\\tests\\test_compat_adapter.py",
+        "line": 283,
+        "text": "return {\"access_token\": \"token\", \"user_id\": \"u1\"}"
+      },
+      {
+        "file": "backend_v2\\tests\\test_compat_adapter.py",
+        "line": 295,
+        "text": "assert manager.get_session()[\"access_token\"] == \"token\""
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 49,
+        "text": "\"access_token\","
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 50,
+        "text": "\"set_access_token\","
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 49,
+        "text": "\"access_token\","
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 50,
+        "text": "\"set_access_token\","
+      }
+    ],
+    "set_access_token": [
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 26,
+        "text": "self.kite.set_access_token(access_token)"
+      },
+      {
+        "file": "backend_v2\\broker\\zerodha\\kite_client.py",
+        "line": 23,
+        "text": "self.kite.set_access_token(access_token)"
+      },
+      {
+        "file": "backend_v2\\tests\\test_compat_adapter.py",
+        "line": 255,
+        "text": "def set_access_token(self, token):"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 50,
+        "text": "\"set_access_token\","
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 50,
+        "text": "\"set_access_token\","
+      }
+    ],
+    "kite.zerodha.com": [
+      {
+        "file": "backend_v2\\broker\\zerodha\\auth.py",
+        "line": 38,
+        "text": "return f\"https://kite.zerodha.com/connect/login?api_key={settings.KITE_API_KEY}&v=3\""
+      },
+      {
+        "file": "backend_v2\\core\\dependencies.py",
+        "line": 30,
+        "text": "return f\"https://kite.zerodha.com/connect/login?api_key={settings.KITE_API_KEY}&v=3\""
+      },
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 83,
+        "text": "assert response.json()[\"login_url\"].startswith(\"https://kite.zerodha.com/connect/login\")"
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 48,
+        "text": "\"kite.zerodha.com\","
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 48,
+        "text": "\"kite.zerodha.com\","
+      }
+    ],
+    "kite.trade": [
+      {
+        "file": "backend_v2\\tests\\test_broker_compat.py",
+        "line": 17,
+        "text": "return \"https://kite.trade/connect/login?api_key=stub\""
+      },
+      {
+        "file": "backend_v2\\tools\\zerodha_auth_audit.py",
+        "line": 47,
+        "text": "\"kite.trade\","
+      },
+      {
+        "file": "tools\\zerodha_auth_audit.py",
+        "line": 47,
+        "text": "\"kite.trade\","
+      }
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "status": "FAIL",
+  "base_url": "http://127.0.0.1:8000",
+  "generated_at": 1784694505.2819102,
+  "sections": [
+    {
+      "name": "Services discovered",
+      "status": "FAIL",
+      "message": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "evidence": {}
+    },
+    {
+      "name": "Missing runtime services",
+      "status": "FAIL",
+      "message": "Required runtime services are unavailable",
+      "evidence": {
+        "missing": [
+          "market_feed",
+          "scanner_manager",
+          "probability_manager",
+          "signal_manager",
+          "risk_manager",
+          "execution_manager"
+        ]
+      }
+    },
+    {
+      "name": "Registered event subscribers",
+      "status": "FAIL",
+      "message": "Missing subscriber evidence for core events",
+      "evidence": {
+        "subscriber_count": null,
+        "event_types": [],
+        "missing": [
+          "SCANNER_CANDIDATE_EVENT",
+          "PROBABILITY_UPDATED_EVENT",
+          "SIGNAL_GENERATED_EVENT",
+          "RISK_APPROVED_EVENT",
+          "RISK_BLOCKED_EVENT",
+          "EXECUTION_CREATED_EVENT",
+          "ORDER_EXECUTED_EVENT",
+          "POSITION_CLOSED"
+        ]
+      }
+    },
+    {
+      "name": "WebSocket status",
+      "status": "FAIL",
+      "message": "[WinError 10061] No connection could be made because the target machine actively refused it",
+      "evidence": {
+        "message_count": 1,
+        "sample": [
+          {
+            "probe_error": "[WinError 10061] No connection could be made because the target machine actively refused it"
+          }
+        ]
+      }
+    },
+    {
+      "name": "EventBus health",
+      "status": "FAIL",
+      "message": "EventBus health not reported",
+      "evidence": {
+        "subscriber_count": 0
+      }
+    },
+    {
+      "name": "Dashboard broadcast health",
+      "status": "WAITING_FOR_MARKET",
+      "message": "India VIX awaiting first live tick",
+      "evidence": {
+        "header_missing": [
+          "nifty",
+          "bankNifty",
+          "indiaVix",
+          "brokerStatus",
+          "aiVersion"
+        ],
+        "bot_log_websocket_ok": false,
+        "market_feed": "WAITING_FOR_MARKET"
+      }
+    },
+    {
+      "name": "Trace pipeline health",
+      "status": "FAIL",
+      "message": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "evidence": {}
+    },
+    {
+      "name": "Current Decision health",
+      "status": "FAIL",
+      "message": "Current Decision endpoint is missing fields",
+      "evidence": {
+        "state": null,
+        "action": null,
+        "symbol": null,
+        "probability": null,
+        "confidence": null,
+        "risk": null,
+        "adaptive": null,
+        "executionStatus": null,
+        "reason": null,
+        "nextScan": null
+      }
+    },
+    {
+      "name": "Portfolio health",
+      "status": "FAIL",
+      "message": "Portfolio endpoint is missing summary fields",
+      "evidence": {
+        "summary": {
+          "equity": null,
+          "cash": null,
+          "dailyPnl": null,
+          "exposure": null,
+          "openPositions": null
+        },
+        "positions": 0
+      }
+    },
+    {
+      "name": "Winning Edge health",
+      "status": "FAIL",
+      "message": "Winning Edge analytics endpoint is missing fields",
+      "evidence": {
+        "netPnL": null,
+        "winRate": null,
+        "winningTrades": null,
+        "avgWin": null,
+        "avgLoss": null,
+        "drawdown": null
+      }
+    },
+    {
+      "name": "Recent Executions health",
+      "status": "WAITING_FOR_MARKET",
+      "message": "WAITING_FOR_FIRST_EXECUTION",
+      "evidence": {
+        "status": "WAITING_FOR_FIRST_EXECUTION",
+        "trades": 0,
+        "last_execution": null
+      }
+    },
+    {
+      "name": "Bot Run Log health",
+      "status": "WAITING_FOR_MARKET",
+      "message": "No live bot-log evidence observed",
+      "evidence": {
+        "messages": [],
+        "raw_event_name_leaks": []
+      }
+    },
+    {
+      "name": "Latency instrumentation health",
+      "status": "WAITING_FOR_MARKET",
+      "message": "No stage has executed yet; latency is waiting for live market activity",
+      "evidence": {
+        "latency_ms_by_stage": {},
+        "latency_details": {},
+        "service_health": {}
+      }
+    },
+    {
+      "name": "Missing observability gaps",
+      "status": "PARTIAL",
+      "message": "Observability gaps remain before live market verification",
+      "evidence": {
+        "gaps": [
+          "Runtime debug endpoint is unavailable.",
+          "Engine trace endpoint is unavailable."
+        ]
+      }
+    }
+  ]
+}

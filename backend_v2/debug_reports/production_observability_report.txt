@@ -1,0 +1,60 @@
+PRODUCTION OBSERVABILITY REPORT
+Status: FAIL
+Base URL: http://127.0.0.1:8000
+Generated At Epoch: 1784694505.282
+
+This report is read-only. It does not simulate candidates, inject websocket events, or place orders.
+
+Services discovered: FAIL
+  <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+
+Missing runtime services: FAIL
+  Required runtime services are unavailable
+  Evidence: {"missing": ["market_feed", "scanner_manager", "probability_manager", "signal_manager", "risk_manager", "execution_manager"]}
+
+Registered event subscribers: FAIL
+  Missing subscriber evidence for core events
+  Evidence: {"subscriber_count": null, "event_types": [], "missing": ["SCANNER_CANDIDATE_EVENT", "PROBABILITY_UPDATED_EVENT", "SIGNAL_GENERATED_EVENT", "RISK_APPROVED_EVENT", "RISK_BLOCKED_EVENT", "EXECUTION_CREATED_EVENT", "ORDER_EXECUTED_EVENT", "POSITION_CLOSED"]}
+
+WebSocket status: FAIL
+  [WinError 10061] No connection could be made because the target machine actively refused it
+  Evidence: {"message_count": 1, "sample": [{"probe_error": "[WinError 10061] No connection could be made because the target machine actively refused it"}]}
+
+EventBus health: FAIL
+  EventBus health not reported
+  Evidence: {"subscriber_count": 0}
+
+Dashboard broadcast health: WAITING_FOR_MARKET
+  India VIX awaiting first live tick
+  Evidence: {"header_missing": ["nifty", "bankNifty", "indiaVix", "brokerStatus", "aiVersion"], "bot_log_websocket_ok": false, "market_feed": "WAITING_FOR_MARKET"}
+
+Trace pipeline health: FAIL
+  <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+
+Current Decision health: FAIL
+  Current Decision endpoint is missing fields
+  Evidence: {"state": null, "action": null, "symbol": null, "probability": null, "confidence": null, "risk": null, "adaptive": null, "executionStatus": null, "reason": null, "nextScan": null}
+
+Portfolio health: FAIL
+  Portfolio endpoint is missing summary fields
+  Evidence: {"summary": {"equity": null, "cash": null, "dailyPnl": null, "exposure": null, "openPositions": null}, "positions": 0}
+
+Winning Edge health: FAIL
+  Winning Edge analytics endpoint is missing fields
+  Evidence: {"netPnL": null, "winRate": null, "winningTrades": null, "avgWin": null, "avgLoss": null, "drawdown": null}
+
+Recent Executions health: WAITING_FOR_MARKET
+  WAITING_FOR_FIRST_EXECUTION
+  Evidence: {"status": "WAITING_FOR_FIRST_EXECUTION", "trades": 0, "last_execution": null}
+
+Bot Run Log health: WAITING_FOR_MARKET
+  No live bot-log evidence observed
+  Evidence: {"messages": [], "raw_event_name_leaks": []}
+
+Latency instrumentation health: WAITING_FOR_MARKET
+  No stage has executed yet; latency is waiting for live market activity
+  Evidence: {"latency_ms_by_stage": {}, "latency_details": {}, "service_health": {}}
+
+Missing observability gaps: PARTIAL
+  Observability gaps remain before live market verification
+  Evidence: {"gaps": ["Runtime debug endpoint is unavailable.", "Engine trace endpoint is unavailable."]}

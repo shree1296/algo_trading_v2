@@ -1,0 +1,19 @@
+LIVE ENGINE VERIFICATION REPORT
+Status: FAIL
+Base URL: http://127.0.0.1:8000
+
+Checks:
+- BLOCKED: Header live market/broker metrics
+  Missing or pending: indiaVix
+- FAIL: Production pipeline service/event wiring
+  Missing live wiring evidence
+- BLOCKED: Real scanner candidate evidence
+  No live scanner candidates observed
+- PASS: Current Decision endpoint
+  Current Decision contract is available
+- PASS: Portfolio live endpoint
+  Portfolio contract is available
+- PASS: Winning Edge analytics endpoint
+  Winning Edge analytics contract is available
+- BLOCKED: Bot Run Log websocket human-readable stream
+  No human-readable bot-log websocket evidence observed
