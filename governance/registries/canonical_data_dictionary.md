@@ -1,0 +1,33 @@
+# canonical_data_dictionary
+
+- **Registry:** CANONICAL_DATA_DICTIONARY
+- **Version:** 1.0.0
+- **Owner:** Architecture
+- **Status:** ACTIVE
+- **Schema_version:** 1
+
+## Records
+
+| id | field | owner | type | status | units | description |
+| --- | --- | --- | --- | --- | --- | --- |
+| FIELD.OPPORTUNITY.BRAIN.SCORE | brainScore | ENG.BRAIN.AI | float | ACTIVE | 0-100 | Composite Brain AI score |
+| FIELD.OPPORTUNITY.PROBABILITY | probability | ENG.PROBABILITY | float | ACTIVE | 0-1 | Probability of success |
+| FIELD.OPPORTUNITY.CONFIDENCE | confidence | ENG.PROBABILITY | float | ACTIVE | 0-100 | Calibrated confidence |
+| FIELD.OPPORTUNITY.EXPECTED.VALUE | expectedValue | ENG.PROBABILITY | float | ACTIVE | R | Expected value in R multiples |
+| FIELD.OPPORTUNITY.CAPITAL.REQUIRED | capitalRequired | ENG.RISK | float | ACTIVE | base | Capital required for position |
+| FIELD.OPPORTUNITY.QTY | qty | ENG.RISK | int | ACTIVE | lots | Position quantity |
+| FIELD.OPPORTUNITY.STATUS | status | ENG.PROBABILITY | string | ACTIVE |  | Opportunity lifecycle status |
+| FIELD.OPPORTUNITY.RANK | rank | ENG.BRAIN.AI | int | ACTIVE |  | Opportunity rank |
+| FIELD.OPPORTUNITY.RANK.DELTA | rankDelta | ENG.BRAIN.AI | int | ACTIVE |  | Change in rank |
+| FIELD.RISK.POSITION.SIZE | positionSize | ENG.RISK | float | ACTIVE |  | Position size |
+| FIELD.RISK.STOP.LOSS | stopLoss | ENG.RISK | float | ACTIVE |  | Stop loss level |
+| FIELD.RISK.TARGET.1 | target1 | ENG.RISK | float | ACTIVE |  | First target |
+| FIELD.RISK.TARGET.2 | target2 | ENG.RISK | float | ACTIVE |  | Second target |
+| FIELD.CAPITAL.ALLOCATED | capitalAllocated | ENG.CAPITAL | float | ACTIVE |  | Allocated capital |
+| FIELD.CAPITAL.RESERVED | reserved | ENG.CAPITAL | float | ACTIVE |  | Reserved capital |
+| FIELD.CAPITAL.RISK.BUDGET | riskBudgetUsed | ENG.CAPITAL | float | ACTIVE |  | Risk budget used |
+| FIELD.EXECUTION.FILL.PRICE | fillPrice | ENG.EXECUTION | float | ACTIVE |  | Execution fill price |
+| FIELD.ANALYTICS.OVERALL.ACCURACY | overallAccuracy | ENG.ANALYTICS | float | ACTIVE |  | Overall accuracy metric |
+| FIELD.MARKET.REGIME | regime | ENG.STRATEGY | string | ACTIVE |  | Market regime label |
+| FIELD.MARKET.COMPOSITE | compositeStrength | ENG.STRATEGY | float | ACTIVE |  | Market composite strength |
+| FIELD.MARKET.BREADTH | breadthScore | ENG.STRATEGY | float | ACTIVE |  | Market breadth score |

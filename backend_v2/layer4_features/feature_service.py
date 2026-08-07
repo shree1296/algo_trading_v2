@@ -205,10 +205,14 @@ class FeatureEngineeringService:
                 max_pain=chain.get("max_pain"),
                 high=chain.get("high"),
                 low=chain.get("low"),
-                volume=total_volume if total_volume > 0 else None,
-                oi=total_oi if total_oi > 0 else None,
+                volume=total_volume if total_volume > 0 else 0.0,
+                oi=total_oi if total_oi > 0 else 0.0,
                 timestamp=chain.get("timestamp") or chain.get("generated_at"),
             )
+            # Also seed price-history buffer so feature_state reaches READY
+            # faster — without this, volume/OI histories grow but price
+            # history lags, keeping the store in WARMING_UP longer.
+            state_store.record_price(spot)
         except Exception:
             logger.exception("Error seeding state_store from chain")
 

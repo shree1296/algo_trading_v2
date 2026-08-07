@@ -1,0 +1,620 @@
+﻿.FFFFFFFFFF.F.F..                                                        [100%]
+================================== FAILURES ===================================
+________________ test_execution_manager_adapts_broker_service _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001CF4F65D510>
+
+    def test_execution_manager_adapts_broker_service(monkeypatch):
+        class StubBrokerService:
+            def get_profile(self):
+                return {"name": "broker"}
+    
+            def get_positions(self):
+                return [{"symbol": "NIFTY", "quantity": 1}]
+    
+            def get_holdings(self):
+                return [{"symbol": "NIFTY", "quantity": 2}]
+    
+        monkeypatch.setattr(deps, "get_broker_auth_service", lambda: StubBrokerService())
+    
+>       manager = ExecutionManager()
+                  ^^^^^^^^^^^^^^^^^^
+
+backend_v2\tests\test_compat_adapter.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <backend_v2.layer9_execution.execution_manager.ExecutionManager object at 0x000001CF4F7BDBD0>
+bus = None, execution_engine = None, stop_loss_engine = None
+trailing_stop = None, position_manager = None, order_status_tracker = None
+order_status_poller = None
+
+    def __init__(
+        self,
+        bus: Any = None,
+        execution_engine: ExecutionEngine | None = None,
+        stop_loss_engine: StopLossEngine | None = None,
+        trailing_stop: TrailingStop | None = None,
+        position_manager: PositionManager | None = None,
+        order_status_tracker: OrderStatusTracker | None = None,
+        order_status_poller: OrderStatusPoller | None = None,
+    ) -> None:
+        self.bus = bus or event_bus
+    
+        if execution_engine is None:
+>           raise RuntimeError("ExecutionEngine must be injected by LifecycleManager")
+E           RuntimeError: ExecutionEngine must be injected by LifecycleManager
+
+backend_v2\layer9_execution\execution_manager.py:76: RuntimeError
+____________________ test_debug_stats_uses_broker_margins _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001CF4F930D50>
+
+    def test_debug_stats_uses_broker_margins(monkeypatch):
+        class StubBrokerService:
+            def get_margins(self):
+                return {"equity": {"available": 25000.0, "net": 30000.0}}
+    
+        monkeypatch.setattr(deps, "get_broker_auth_service", lambda: StubBrokerService())
+    
+        app = FastAPI()
+        app.include_router(debug_router, prefix="/api/v1")
+    
+        client = TestClient(app)
+        response = client.get("/api/v1/debug/stats")
+    
+>       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+backend_v2\tests\test_compat_adapter.py:137: AssertionError
+_________________ test_debug_stats_uses_zerodha_auth_margins __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001CF4F9402D0>
+
+    def test_debug_stats_uses_zerodha_auth_margins(monkeypatch):
+>       from archive.backend_legacy.broker.zerodha import auth as zerodha_auth
+E       ModuleNotFoundError: No module named 'archive'
+
+backend_v2\tests\test_compat_adapter.py:143: ModuleNotFoundError
+___________________ test_debug_stats_handles_broker_timeout ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001CF4F94C110>
+
+    def test_debug_stats_handles_broker_timeout(monkeypatch):
+        class StubBrokerService:
+            def get_margins(self):
+                raise RuntimeError("timeout retrieving margins")
+    
+        monkeypatch.setattr(deps, "get_broker_auth_service", lambda: StubBrokerService())
+    
+        app = FastAPI()
+        app.include_router(debug_router, prefix="/api/v1")
+    
+        client = TestClient(app)
+        response = client.get("/api/v1/debug/stats")
+    
+>       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+backend_v2\tests\test_compat_adapter.py:190: AssertionError
+_____________ test_compat_managers_expose_legacy_adapter_methods ______________
+
+    def test_compat_managers_expose_legacy_adapter_methods():
+        option_chain = OptionChainManager()
+>       signal_manager = SignalManager()
+                         ^^^^^^^^^^^^^^^
+
+backend_v2\tests\test_compat_adapter.py:197: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <backend_v2.layer7_signals.signal_manager.SignalManager object at 0x000001CF4F655790>
+bus = None, signal_engine = None
+
+    def __init__(self, bus: Any = None, signal_engine: SignalEngine | None = None) -> None:
+        self.bus = bus or event_bus
+        if signal_engine is None:
+>           raise RuntimeError(
+                "SignalManager requires injected SignalEngine from LifecycleManager."
+            )
+E           RuntimeError: SignalManager requires injected SignalEngine from LifecycleManager.
+
+backend_v2\layer7_signals\signal_manager.py:23: RuntimeError
+__________ test_broker_and_scanner_routers_return_200_with_fallbacks __________
+
+    def test_broker_and_scanner_routers_return_200_with_fallbacks():
+        app = FastAPI()
+        app.include_router(broker_router, prefix="/api/v1")
+        app.include_router(scanner_router, prefix="/api/v1")
+    
+        client = TestClient(app)
+    
+        assert client.get("/api/v1/zerodha/status").status_code == 200
+        assert client.get("/api/v1/zerodha/profile").status_code == 200
+        assert client.get("/api/v1/zerodha/margins").status_code == 200
+        assert client.get("/api/v1/zerodha/positions").status_code == 200
+        assert client.get("/api/v1/zerodha/holdings").status_code == 200
+        assert client.get("/api/v1/zerodha/session").status_code == 200
+>       assert client.get("/api/v1/scanner/status").status_code == 200
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend_v2\tests\test_compat_adapter.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+venv\Lib\site-packages\starlette\testclient.py:487: in get
+    return super().get(
+venv\Lib\site-packages\httpx\_client.py:1053: in get
+    return self.request(
+venv\Lib\site-packages\starlette\testclient.py:459: in request
+    return super().request(
+venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\starlette\testclient.py:362: in handle_request
+    raise exc
+venv\Lib\site-packages\starlette\testclient.py:359: in handle_request
+    portal.call(self.app, scope, receive, send)
+venv\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+..\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+venv\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+venv\Lib\site-packages\starlette\applications.py:90: in __call__
+    await self.middleware_stack(scope, receive, send)
+venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+venv\Lib\site-packages\starlette\routing.py:660: in __call__
+    await self.middleware_stack(scope, receive, send)
+venv\Lib\site-packages\starlette\routing.py:680: in app
+    await route.handle(scope, receive, send)
+venv\Lib\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+venv\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+venv\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+venv\Lib\site-packages\fastapi\dependencies\utils.py:680: in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\starlette\concurrency.py:32: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\anyio\to_thread.py:63: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+venv\Lib\site-packages\anyio\_backends\_asyncio.py:2518: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+venv\Lib\site-packages\anyio\_backends\_asyncio.py:1002: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_scanner_manager() -> Any:
+        """Get the lifecycle-managed ScannerManager from the runtime container."""
+        if _container is None:
+>           raise RuntimeError("DependencyContainer is not initialized; ScannerManager runtime is unavailable")
+E           RuntimeError: DependencyContainer is not initialized; ScannerManager runtime is unavailable
+
+backend_v2\core\dependencies.py:258: RuntimeError
+___________ test_callback_and_scanner_control_routes_are_compatible ___________
+
+    def test_callback_and_scanner_control_routes_are_compatible():
+        app = FastAPI()
+        app.include_router(broker_router, prefix="/api/v1")
+        app.include_router(scanner_router, prefix="/api/v1")
+    
+        client = TestClient(app)
+    
+        callback_response = client.get("/api/v1/callback", params={"request_token": "abc123"})
+        assert callback_response.status_code == 200
+        assert callback_response.json()["message"] == "Login Successful"
+    
+        alias_response = client.get("/api/v1/zerodha/callback", params={"request_token": "abc123"})
+        assert alias_response.status_code == 200
+    
+>       start_response = client.post("/api/v1/scanner/start")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend_v2\tests\test_compat_adapter.py:239: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+venv\Lib\site-packages\starlette\testclient.py:560: in post
+    return super().post(
+venv\Lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+venv\Lib\site-packages\starlette\testclient.py:459: in request
+    return super().request(
+venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\starlette\testclient.py:362: in handle_request
+    raise exc
+venv\Lib\site-packages\starlette\testclient.py:359: in handle_request
+    portal.call(self.app, scope, receive, send)
+venv\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+..\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+venv\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+venv\Lib\site-packages\starlette\applications.py:90: in __call__
+    await self.middleware_stack(scope, receive, send)
+venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+venv\Lib\site-packages\starlette\routing.py:660: in __call__
+    await self.middleware_stack(scope, receive, send)
+venv\Lib\site-packages\starlette\routing.py:680: in app
+    await route.handle(scope, receive, send)
+venv\Lib\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+venv\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+venv\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+venv\Lib\site-packages\fastapi\dependencies\utils.py:680: in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\starlette\concurrency.py:32: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\anyio\to_thread.py:63: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+venv\Lib\site-packages\anyio\_backends\_asyncio.py:2518: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+venv\Lib\site-packages\anyio\_backends\_asyncio.py:1002: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_scanner_manager() -> Any:
+        """Get the lifecycle-managed ScannerManager from the runtime container."""
+        if _container is None:
+>           raise RuntimeError("DependencyContainer is not initialized; ScannerManager runtime is unavailable")
+E           RuntimeError: DependencyContainer is not initialized; ScannerManager runtime is unavailable
+
+backend_v2\core\dependencies.py:258: RuntimeError
+_________________ test_zerodha_auth_uses_session_access_token _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001CF4F91A410>
+
+    def test_zerodha_auth_uses_session_access_token(monkeypatch):
+>       from archive.backend_legacy.broker.zerodha import auth as zerodha_auth
+E       ModuleNotFoundError: No module named 'archive'
+
+backend_v2\tests\test_compat_adapter.py:247: ModuleNotFoundError
+____________ test_execution_manager_exposes_broker_compat_methods _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001CF4F99C0D0>
+
+    def test_execution_manager_exposes_broker_compat_methods(monkeypatch):
+        class StubBrokerService:
+            def get_orders(self):
+                return [{"order_id": "1", "symbol": "NIFTY", "status": "OPEN"}]
+    
+            def get_margins(self):
+                return {"equity": {"available": {"live_balance": 25000.0}}}
+    
+            def get_funds(self):
+                return {"available_margin": 25000.0}
+    
+            def get_session(self):
+                return {"access_token": "token", "user_id": "u1"}
+    
+            def get_profile(self):
+                return {"user_id": "u1"}
+    
+        monkeypatch.setattr(deps, "get_broker_auth_service", lambda: StubBrokerService())
+    
+>       manager = ExecutionManager()
+                  ^^^^^^^^^^^^^^^^^^
+
+backend_v2\tests\test_compat_adapter.py:289: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <backend_v2.layer9_execution.execution_manager.ExecutionManager object at 0x000001CF4F99C090>
+bus = None, execution_engine = None, stop_loss_engine = None
+trailing_stop = None, position_manager = None, order_status_tracker = None
+order_status_poller = None
+
+    def __init__(
+        self,
+        bus: Any = None,
+        execution_engine: ExecutionEngine | None = None,
+        stop_loss_engine: StopLossEngine | None = None,
+        trailing_stop: TrailingStop | None = None,
+        position_manager: PositionManager | None = None,
+        order_status_tracker: OrderStatusTracker | None = None,
+        order_status_poller: OrderStatusPoller | None = None,
+    ) -> None:
+        self.bus = bus or event_bus
+    
+        if execution_engine is None:
+>           raise RuntimeError("ExecutionEngine must be injected by LifecycleManager")
+E           RuntimeError: ExecutionEngine must be injected by LifecycleManager
+
+backend_v2\layer9_execution\execution_manager.py:76: RuntimeError
+___________________ test_core_trading_endpoints_return_200 ____________________
+
+    def test_core_trading_endpoints_return_200():
+        app = FastAPI()
+        app.include_router(compat_router, prefix="/api/v1")
+        app.include_router(broker_router, prefix="/api/v1")
+        app.include_router(debug_router, prefix="/api/v1")
+    
+        client = TestClient(app)
+    
+        for path in [
+            "/api/v1/system/health",
+            "/api/v1/broker/profile",
+            "/api/v1/positions",
+            "/api/v1/holdings",
+            "/api/v1/zerodha/profile",
+            "/api/v1/zerodha/margins",
+            "/api/v1/zerodha/positions",
+            "/api/v1/zerodha/holdings",
+            "/api/v1/debug/stats",
+            "/api/v1/debug/orders",
+        ]:
+>           response = client.get(path)
+                       ^^^^^^^^^^^^^^^^
+
+backend_v2\tests\test_compat_adapter.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+venv\Lib\site-packages\starlette\testclient.py:487: in get
+    return super().get(
+venv\Lib\site-packages\httpx\_client.py:1053: in get
+    return self.request(
+venv\Lib\site-packages\starlette\testclient.py:459: in request
+    return super().request(
+venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+venv\Lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+venv\Lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\starlette\testclient.py:362: in handle_request
+    raise exc
+venv\Lib\site-packages\starlette\testclient.py:359: in handle_request
+    portal.call(self.app, scope, receive, send)
+venv\Lib\site-packages\anyio\from_thread.py:334: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py:456: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+..\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+venv\Lib\site-packages\anyio\from_thread.py:259: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\fastapi\applications.py:1159: in __call__
+    await super().__call__(scope, receive, send)
+venv\Lib\site-packages\starlette\applications.py:90: in __call__
+    await self.middleware_stack(scope, receive, send)
+venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+venv\Lib\site-packages\starlette\routing.py:660: in __call__
+    await self.middleware_stack(scope, receive, send)
+venv\Lib\site-packages\starlette\routing.py:680: in app
+    await route.handle(scope, receive, send)
+venv\Lib\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+venv\Lib\site-packages\fastapi\routing.py:134: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+venv\Lib\site-packages\fastapi\routing.py:120: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\fastapi\routing.py:457: in app
+    solved_result = await solve_dependencies(
+venv\Lib\site-packages\fastapi\dependencies\utils.py:680: in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\starlette\concurrency.py:32: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\anyio\to_thread.py:63: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+venv\Lib\site-packages\anyio\_backends\_asyncio.py:2518: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+venv\Lib\site-packages\anyio\_backends\_asyncio.py:1002: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def get_execution_manager() -> Any:
+    
+        container = get_container()
+        mgr = container.resolve("execution_manager")
+        if mgr is None:
+>           raise RuntimeError(
+                "ExecutionManager has not been initialized by LifecycleManager."
+            )
+E           RuntimeError: ExecutionManager has not been initialized by LifecycleManager.
+
+backend_v2\core\dependencies.py:349: RuntimeError
+______________________ test_signal_lifecycle_integration ______________________
+
+    def test_signal_lifecycle_integration():
+        lifecycle = LifecycleManager(
+            service_registry=ServiceRegistry(),
+            dependency_container=DependencyContainer(),
+        )
+>       lifecycle._initialize_layer7()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'LifecycleManager' object has no attribute '_initialize_layer7'
+
+backend_v2\tests\test_signal_compat.py:11: AttributeError
+_____________ test_outcome_evaluation_runs_after_fifteen_minutes ______________
+
+tmp_path = WindowsPath('C:/Users/Romala/AppData/Local/Temp/pytest-of-Romala/pytest-88/test_outcome_evaluation_runs_a0')
+
+    def test_outcome_evaluation_runs_after_fifteen_minutes(tmp_path: Path) -> None:
+        repo = PredictionRepository(storage_path=str(tmp_path / "predictions2.json"))
+        bus = EventBus()
+        manager = PredictionLifecycleManager(repository=repo, event_bus=bus)
+        prediction = manager.create_prediction(
+            {
+                "symbol": "BANKNIFTY",
+                "strategy": "reversion",
+                "market_regime": "RANGE",
+                "scanner_source": "volatility",
+                "probability": 0.65,
+                "confidence": 0.7,
+                "entry_price": 48000.0,
+                "target_price": 48500.0,
+                "stop_loss": 47600.0,
+                "prediction_horizon": 15,
+                "created_at": (datetime.utcnow() - timedelta(minutes=16)).isoformat(),
+            }
+        )
+    
+        manager.transition_state(prediction["prediction_id"], "ACTIVE")
+        manager.transition_state(prediction["prediction_id"], "WAITING_FOR_EVALUATION")
+    
+        evaluator = manager.outcome_evaluator
+>       evaluation = evaluator.evaluate_pending_predictions(now=datetime.utcnow())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend_v2\tests\test_shadow_prediction_validation.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend_v2\layer10_outcomes\outcome_evaluator.py:143: in evaluate_pending_predictions
+    price_series = self._fetch_price_series(prediction, now_value)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <backend_v2.layer10_outcomes.outcome_evaluator.OutcomeEvaluator object at 0x000001CF503CDC90>
+prediction = {'prediction_id': 'pred-19358a75', 'state': 'WAITING_FOR_EVALUATION', 'created_at': '2026-08-06T09:14:03.313957', 'evaluation_timestamp': '2026-08-06T09:29:03.313957', ...}
+now = datetime.datetime(2026, 8, 6, 9, 30, 3, 316948)
+
+    def _fetch_price_series(self, prediction: Dict[str, Any], now: datetime) -> PriceSeries:
+        """
+        Fetch price bars for the symbol from the market data provider.
+        """
+        symbol = prediction.get("symbol")
+        if not symbol:
+            raise ValueError("Prediction missing 'symbol' field.")
+        created_dt = self._parse_datetime(prediction.get("created_at"))
+        if created_dt is None:
+            created_dt = now - timedelta(minutes=int(prediction.get("prediction_horizon", 15)))
+    
+        horizon = int(prediction.get("prediction_horizon", 15))
+        end_time = created_dt + timedelta(minutes=horizon)
+        # Clamp end_time to now if we are evaluating after horizon
+        if end_time > now:
+            end_time = now
+    
+        if self.market_data_provider is None:
+>           raise ValueError("No market data provider available.")
+E           ValueError: No market data provider available.
+
+backend_v2\layer10_outcomes\outcome_evaluator.py:414: ValueError
+============================== warnings summary ===============================
+venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Romala\algo_trading_v2\venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED backend_v2/tests/test_compat_adapter.py::test_execution_manager_adapts_broker_service
+FAILED backend_v2/tests/test_compat_adapter.py::test_debug_stats_uses_broker_margins
+FAILED backend_v2/tests/test_compat_adapter.py::test_debug_stats_uses_zerodha_auth_margins
+FAILED backend_v2/tests/test_compat_adapter.py::test_debug_stats_handles_broker_timeout
+FAILED backend_v2/tests/test_compat_adapter.py::test_compat_managers_expose_legacy_adapter_methods
+FAILED backend_v2/tests/test_compat_adapter.py::test_broker_and_scanner_routers_return_200_with_fallbacks
+FAILED backend_v2/tests/test_compat_adapter.py::test_callback_and_scanner_control_routes_are_compatible
+FAILED backend_v2/tests/test_compat_adapter.py::test_zerodha_auth_uses_session_access_token
+FAILED backend_v2/tests/test_compat_adapter.py::test_execution_manager_exposes_broker_compat_methods
+FAILED backend_v2/tests/test_compat_adapter.py::test_core_trading_endpoints_return_200
+FAILED backend_v2/tests/test_signal_compat.py::test_signal_lifecycle_integration
+FAILED backend_v2/tests/test_shadow_prediction_validation.py::test_outcome_evaluation_runs_after_fifteen_minutes
+12 failed, 5 passed, 1 warning in 3.96s

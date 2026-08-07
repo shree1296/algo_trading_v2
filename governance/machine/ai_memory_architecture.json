@@ -1,0 +1,22 @@
+{
+  "registry": "AI_MEMORY_ARCHITECTURE",
+  "version": "1.0.0",
+  "owner": "Memory",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Six-layer memory model. Seeded now; consumed by Phase 6 (Memory/Explainability).",
+  "dependencies": [
+    {"registry": "DOMAIN_MODEL", "version_range": ">=1.0.0 <2"}
+  ],
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial memory architecture", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"id": "MEMORY.WORKING", "layer": "Working Memory", "index": 1, "owner": "ENG.MEMORY", "status": "ACTIVE"},
+    {"id": "MEMORY.EPISODIC", "layer": "Episodic Memory", "index": 2, "owner": "ENG.MEMORY", "status": "ACTIVE"},
+    {"id": "MEMORY.SEMANTIC", "layer": "Semantic Memory", "index": 3, "owner": "ENG.MEMORY", "status": "ACTIVE"},
+    {"id": "MEMORY.PROCEDURAL", "layer": "Procedural Memory", "index": 4, "owner": "ENG.MEMORY", "status": "ACTIVE"},
+    {"id": "MEMORY.MARKET", "layer": "Market Memory", "index": 5, "owner": "ENG.MEMORY", "status": "ACTIVE"},
+    {"id": "MEMORY.META", "layer": "Meta Memory", "index": 6, "owner": "ENG.MEMORY", "status": "ACTIVE"}
+  ]
+}

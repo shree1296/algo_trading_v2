@@ -1,0 +1,12 @@
+﻿backend_v2\api\bot_log_router.py
+backend_v2\api\bot_log_service.py
+backend_v2\validation\validation_models.py
+backend_v2\api\monitoring_router.py
+backend_v2\core\current_decision_service.py
+backend_v2\layer19_capital\capital_orchestrator.py
+backend_v2\core\bot_log_events.py
+backend_v2\core\application.py
+backend_v2\layer8_risk\liquidity_filter.py
+backend_v2\tests\test_bot_log_service.py
+backend_v2\services\dashboard_header_service.py
+backend_v2\layer8_risk\risk_manager.py

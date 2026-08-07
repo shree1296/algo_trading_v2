@@ -1,0 +1,11 @@
+=== FRONTEND TYPECHECK REPORT ===
+exit code: 0
+stdout lines: 0
+stderr lines: 0
+
+--- ERROR LINES ---
+(none)
+
+--- FULL STDOUT (tail 200) ---
+
+--- FULL STDERR (tail 200) ---

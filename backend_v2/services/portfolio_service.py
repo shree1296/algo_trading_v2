@@ -120,7 +120,7 @@ class PortfolioService:
         self._index_risk_engine = IndexRiskEngine()
         self._hedge_recommender = HedgeRecommender()
         self._portfolio_probability = PortfolioProbability()
-        self._portfolio_summary = PortfolioSummary()
+        self._portfolio_summary_engine = PortfolioSummary()
         self._lock = threading.RLock()
         self._initialized = False
         self._events_seen = 0
@@ -379,7 +379,7 @@ class PortfolioService:
                 "index_risk": self._index_risk_engine.evaluate(payload),
                 "hedge": self._hedge_recommender.recommend(payload),
                 "probability": self._portfolio_probability.calculate(payload),
-                "summary": self._portfolio_summary.summarize(
+                "summary": self._portfolio_summary_engine.summarize(
                     {"positions": positions or [], "probability": self._portfolio_probability.calculate(payload)}
                 ),
             }

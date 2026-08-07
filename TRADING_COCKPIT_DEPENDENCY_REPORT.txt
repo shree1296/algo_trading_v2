@@ -1,0 +1,2210 @@
+========================================================================================================================
+TRADING COCKPIT DEPENDENCY REPORT
+========================================================================================================================
+
+
+backend_v2\api\ai_reasoning_router.py
+-------------------------------------
+[Line 1] Keyword : Explainability
+    """AI Reasoning router — thin HTTP adapter for Layer 16 ExplainabilityEngine.
+
+[Line 1] Keyword : ExplainabilityEngine
+    """AI Reasoning router — thin HTTP adapter for Layer 16 ExplainabilityEngine.
+
+[Line 6] Keyword : Explainability
+    - All reasoning composition lives in ExplainabilityEngine.
+
+[Line 6] Keyword : ExplainabilityEngine
+    - All reasoning composition lives in ExplainabilityEngine.
+
+[Line 8] Keyword : CurrentDecision
+    - CurrentDecisionService is the single source of truth for
+
+[Line 8] Keyword : CurrentDecisionService
+    - CurrentDecisionService is the single source of truth for
+
+[Line 12] Keyword : ai/reasoning
+    GET /ai/reasoning
+
+[Line 13] Keyword : ai/reasoning
+    → registered as /api/v1/ai/reasoning in application.py
+
+[Line 14] Keyword : Explainability
+    → returns ExplainabilityEngine.get_current_reasoning(decision)
+
+[Line 14] Keyword : ExplainabilityEngine
+    → returns ExplainabilityEngine.get_current_reasoning(decision)
+
+[Line 27] Keyword : current_decision
+    from backend_v2.core.current_decision_service import DecisionState
+
+[Line 27] Keyword : current_decision_service
+    from backend_v2.core.current_decision_service import DecisionState
+
+[Line 29] Keyword : current_decision
+    get_current_decision_service,
+
+[Line 29] Keyword : current_decision_service
+    get_current_decision_service,
+
+[Line 30] Keyword : Explainability
+    get_explainability_engine,
+
+[Line 47] Keyword : Explainability
+    # Add more fields as needed to match ExplainabilityEngine output
+
+[Line 47] Keyword : ExplainabilityEngine
+    # Add more fields as needed to match ExplainabilityEngine output
+
+[Line 51] Keyword : ai/reasoning
+    "/ai/reasoning",
+
+[Line 59] Keyword : current_decision
+    current_decision_service=Depends(get_current_decision_service),
+
+[Line 59] Keyword : current_decision_service
+    current_decision_service=Depends(get_current_decision_service),
+
+[Line 60] Keyword : Explainability
+    explainability_engine=Depends(get_explainability_engine),
+
+[Line 64] Keyword : Explainability
+    Delegates all reasoning composition to ExplainabilityEngine.
+
+[Line 64] Keyword : ExplainabilityEngine
+    Delegates all reasoning composition to ExplainabilityEngine.
+
+[Line 68] Keyword : current_decision
+    decision = current_decision_service.get_current()
+
+[Line 68] Keyword : current_decision_service
+    decision = current_decision_service.get_current()
+
+[Line 85] Keyword : Explainability
+    reasoning = explainability_engine.get_current_reasoning(decision)
+
+[Line 87] Keyword : Explainability
+    logger.exception("ExplainabilityEngine.get_current_reasoning() failed")
+
+[Line 87] Keyword : ExplainabilityEngine
+    logger.exception("ExplainabilityEngine.get_current_reasoning() failed")
+
+
+backend_v2\api\bot_log_router.py
+--------------------------------
+[Line 1] Keyword : bot-log
+    """Bot Run Log WebSocket endpoint — /api/v2/ws/bot-log
+
+[Line 15] Keyword : bot-log
+    @router.websocket("/api/v2/ws/bot-log")
+
+
+backend_v2\api\bot_log_service.py
+---------------------------------
+[Line 1] Keyword : BotLog
+    """BotLogService — bridges EventBus events to WebSocket clients.
+
+[Line 8] Keyword : BotLog
+    BotLogService NEVER invents data. It does NOT calculate EMA, PCR,
+
+[Line 141] Keyword : BotLog
+    """Normalize an EventBus event into the standardized BotLog schema.
+
+[Line 173] Keyword : bot-log
+    # Bot-log is the dashboard's primary stream. Preserve selected top-level
+
+[Line 223] Keyword : BotLog
+    class BotLogService:
+
+[Line 427] Keyword : BotLog
+    logger.debug("BotLogService subscribed to %s", event_type)
+
+[Line 458] Keyword : BotLog
+    """Start the BotLogService: subscribe to events and start heartbeat."""
+
+[Line 469] Keyword : BotLog
+    logger.info("✅ BotLogService started — subscribed to %d event types", len(self._subscriptions))
+
+[Line 472] Keyword : BotLog
+    """Stop the BotLogService: unsubscribe and cancel heartbeat."""
+
+[Line 493] Keyword : BotLog
+    logger.info("✅ BotLogService stopped")
+
+[Line 497] Keyword : BotLog
+    bot_log_service = BotLogService()
+
+
+backend_v2\api\current_decision_router.py
+-----------------------------------------
+[Line 1] Keyword : CurrentDecision
+    """Current decision endpoint — reads live CurrentDecisionService instead of merging caches.
+
+[Line 1] Keyword : CurrentDecisionService
+    """Current decision endpoint — reads live CurrentDecisionService instead of merging caches.
+
+[Line 4] Keyword : CurrentDecision
+    CurrentDecisionService, which subscribes to EventBus events published by
+
+[Line 4] Keyword : CurrentDecisionService
+    CurrentDecisionService, which subscribes to EventBus events published by
+
+[Line 8] Keyword : CurrentDecision
+    - Returns *only* what CurrentDecisionService stores.
+
+[Line 8] Keyword : CurrentDecisionService
+    - Returns *only* what CurrentDecisionService stores.
+
+[Line 23] Keyword : current_decision
+    from backend_v2.core.current_decision_service import current_decision_service
+
+[Line 23] Keyword : current_decision_service
+    from backend_v2.core.current_decision_service import current_decision_service
+
+[Line 28] Keyword : /current-decision
+    @router.get("/scanner/current-decision")
+
+[Line 28] Keyword : current-decision
+    @router.get("/scanner/current-decision")
+
+[Line 28] Keyword : scanner/current-decision
+    @router.get("/scanner/current-decision")
+
+[Line 29] Keyword : /current-decision
+    @router.get("/current-decision")
+
+[Line 29] Keyword : current-decision
+    @router.get("/current-decision")
+
+[Line 30] Keyword : current_decision
+    def current_decision() -> Dict[str, Any]:
+
+[Line 31] Keyword : CurrentDecision
+    """Return the current decision from CurrentDecisionService.
+
+[Line 31] Keyword : CurrentDecisionService
+    """Return the current decision from CurrentDecisionService.
+
+[Line 49] Keyword : current_decision
+    return current_decision_service.get_current()
+
+[Line 49] Keyword : current_decision_service
+    return current_decision_service.get_current()
+
+
+backend_v2\api\dashboard_router.py
+----------------------------------
+[Line 21] Keyword : dashboard/header
+    @router.get("/dashboard/header", response_model=DashboardHeaderResponse)
+
+[Line 35] Keyword : dashboard/market
+    @router.get("/dashboard/market")
+
+[Line 115] Keyword : dashboard/analytics
+    "/dashboard/analytics",
+
+
+backend_v2\api\debug_winning_edge_router.py
+-------------------------------------------
+[Line 12] Keyword : current_decision
+    from backend_v2.core.current_decision_service import current_decision_service
+
+[Line 12] Keyword : current_decision_service
+    from backend_v2.core.current_decision_service import current_decision_service
+
+[Line 20] Keyword : current_decision
+    decision = current_decision_service.get_current()
+
+[Line 20] Keyword : current_decision_service
+    decision = current_decision_service.get_current()
+
+[Line 24] Keyword : current_decision
+    "current_decision": decision,
+
+
+backend_v2\api\models.py
+------------------------
+[Line 60] Keyword : dashboard/analytics
+    """Analytics payload for GET /api/v1/dashboard/analytics.
+
+[Line 143] Keyword : dashboard/header
+    """Structured response model for GET /api/v1/dashboard/header.
+
+
+backend_v2\api\monitoring_router.py
+-----------------------------------
+[Line 630] Keyword : BotLog
+    "warning": "BotLogService unavailable or no runtime events captured.",
+
+
+backend_v2\api\portfolio_mapper.py
+----------------------------------
+[Line 24] Keyword : Explainability
+    ExplainabilityEngine + LearningEngine (AI insights / confidence)
+
+[Line 24] Keyword : ExplainabilityEngine
+    ExplainabilityEngine + LearningEngine (AI insights / confidence)
+
+
+backend_v2\api\portfolio_router.py
+----------------------------------
+[Line 25] Keyword : Explainability
+    - ExplainabilityEngine + LearningEngine (Layer 16/14): AI insights
+
+[Line 25] Keyword : ExplainabilityEngine
+    - ExplainabilityEngine + LearningEngine (Layer 16/14): AI insights
+
+
+backend_v2\api\signal_mapper.py
+-------------------------------
+[Line 76] Keyword : Explainability
+    Keeps the payload stable for future Explainability layer.
+
+
+backend_v2\core\application.py
+------------------------------
+[Line 11] Keyword : current_decision
+    from backend_v2.core.current_decision_service import current_decision_service
+
+[Line 11] Keyword : current_decision_service
+    from backend_v2.core.current_decision_service import current_decision_service
+
+[Line 29] Keyword : current_decision
+    from backend_v2.api.current_decision_router import router as current_decision_router
+
+[Line 169] Keyword : current_decision
+    svc_registry.register("current_decision_service", current_decision_service)
+
+[Line 169] Keyword : current_decision_service
+    svc_registry.register("current_decision_service", current_decision_service)
+
+[Line 257] Keyword : BotLog
+    # Start BotLogService — bridges EventBus events to WebSocket clients
+
+[Line 260] Keyword : CurrentDecision
+    # Start CurrentDecisionService — state-machine-driven decision state
+
+[Line 260] Keyword : CurrentDecisionService
+    # Start CurrentDecisionService — state-machine-driven decision state
+
+[Line 261] Keyword : current_decision
+    current_decision_service.start()
+
+[Line 261] Keyword : current_decision_service
+    current_decision_service.start()
+
+[Line 321] Keyword : current_decision
+    current_decision_service.stop()
+
+[Line 321] Keyword : current_decision_service
+    current_decision_service.stop()
+
+[Line 383] Keyword : current_decision
+    app.include_router(current_decision_router, prefix="/api/v1")
+
+
+backend_v2\core\bot_log_events.py
+---------------------------------
+[Line 4] Keyword : BotLog
+    BotLogService can normalize and forward them to the WebSocket clients.
+
+
+backend_v2\core\current_decision_service.py
+-------------------------------------------
+[Line 1] Keyword : CurrentDecision
+    """CurrentDecisionService — single source of truth for the current trading decision.
+
+[Line 1] Keyword : CurrentDecisionService
+    """CurrentDecisionService — single source of truth for the current trading decision.
+
+[Line 55] Keyword : Cockpit
+    # Mirrors the Trading Cockpit 9-step pipeline. Statuses are derived
+
+[Line 55] Keyword : cockpit
+    # Mirrors the Trading Cockpit 9-step pipeline. Statuses are derived
+
+[Line 70] Keyword : CurrentDecision
+    class CurrentDecisionService:
+
+[Line 70] Keyword : CurrentDecisionService
+    class CurrentDecisionService:
+
+[Line 423] Keyword : CurrentDecision
+    logger.info("🔄 CurrentDecisionService reset → WAITING")
+
+[Line 423] Keyword : CurrentDecisionService
+    logger.info("🔄 CurrentDecisionService reset → WAITING")
+
+[Line 551] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: SIGNAL_READY → %s %s", self._action, self._symbol)
+
+[Line 555] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: ANALYZING (signal = %s)", action)
+
+[Line 562] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: RISK_RUNNING")
+
+[Line 578] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: RISK_PASS — %s", payload.get("symbol", self._symbol))
+
+[Line 614] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: RISK_FAIL — %s | Rule: %s | Reason: %s",
+
+[Line 622] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: LIQUIDITY PASS — %s",
+
+[Line 636] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: LIQUIDITY FAIL — %s",
+
+[Line 645] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: ADAPTIVE PASS")
+
+[Line 664] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: ADAPTIVE FAIL")
+
+[Line 672] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: AUTO_APPROVED")
+
+[Line 686] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: AUTO_BLOCKED")
+
+[Line 693] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: CAPITAL APPROVED")
+
+[Line 710] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: CAPITAL REJECTED")
+
+[Line 718] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: ORDER_SUBMITTED")
+
+[Line 726] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: POSITION_OPEN")
+
+[Line 733] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: POSITION_CLOSED — will reset")
+
+[Line 755] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: MARKET_CLOSED — full reset")
+
+[Line 790] Keyword : CurrentDecision
+    logger.info("📊 CurrentDecision: MARKET_OPEN → %s", self._state)
+
+[Line 808] Keyword : CurrentDecision
+    logger.exception("CurrentDecisionService handler failed")
+
+[Line 808] Keyword : CurrentDecisionService
+    logger.exception("CurrentDecisionService handler failed")
+
+[Line 881] Keyword : CurrentDecision
+    logger.debug("CurrentDecisionService subscribed to %s", event_type)
+
+[Line 881] Keyword : CurrentDecisionService
+    logger.debug("CurrentDecisionService subscribed to %s", event_type)
+
+[Line 883] Keyword : CurrentDecision
+    logger.debug("CurrentDecisionService could not subscribe to %s (not yet published)", event_type)
+
+[Line 883] Keyword : CurrentDecisionService
+    logger.debug("CurrentDecisionService could not subscribe to %s (not yet published)", event_type)
+
+[Line 899] Keyword : CurrentDecision
+    logger.info("⏰ CurrentDecision signal expired after %.0f seconds — marking stale", elapsed)
+
+[Line 923] Keyword : CurrentDecision
+    logger.info("✅ CurrentDecisionService started — subscribed to %d event types", len(self._subscriptions))
+
+[Line 923] Keyword : CurrentDecisionService
+    logger.info("✅ CurrentDecisionService started — subscribed to %d event types", len(self._subscriptions))
+
+[Line 938] Keyword : CurrentDecision
+    logger.info("✅ CurrentDecisionService stopped")
+
+[Line 938] Keyword : CurrentDecisionService
+    logger.info("✅ CurrentDecisionService stopped")
+
+[Line 942] Keyword : CurrentDecision
+    current_decision_service = CurrentDecisionService()
+
+[Line 942] Keyword : CurrentDecisionService
+    current_decision_service = CurrentDecisionService()
+
+[Line 942] Keyword : current_decision
+    current_decision_service = CurrentDecisionService()
+
+[Line 942] Keyword : current_decision_service
+    current_decision_service = CurrentDecisionService()
+
+
+backend_v2\core\dependencies.py
+-------------------------------
+[Line 438] Keyword : Explainability
+    def get_explainability_engine() -> Any:
+
+[Line 439] Keyword : Explainability
+    """Get ExplainabilityEngine from container."""
+
+[Line 439] Keyword : ExplainabilityEngine
+    """Get ExplainabilityEngine from container."""
+
+[Line 441] Keyword : Explainability
+    engine = container.resolve("explainability_engine")
+
+[Line 443] Keyword : Explainability
+    raise RuntimeError("ExplainabilityEngine not registered in DependencyContainer")
+
+[Line 443] Keyword : ExplainabilityEngine
+    raise RuntimeError("ExplainabilityEngine not registered in DependencyContainer")
+
+[Line 463] Keyword : Explainability
+    from backend_v2.layer16_explainability.prediction_trace import PredictionTrace
+
+[Line 478] Keyword : Explainability
+    from backend_v2.layer16_explainability.confidence_explainer import ConfidenceExplainer
+
+[Line 493] Keyword : Explainability
+    from backend_v2.layer16_explainability.feature_attribution import FeatureAttribution
+
+[Line 508] Keyword : Explainability
+    from backend_v2.layer16_explainability.decision_summary import DecisionSummary
+
+
+backend_v2\core\lifecycle.py
+----------------------------
+[Line 1053] Keyword : Explainability
+    from backend_v2.layer16_explainability.explainability_engine import ExplainabilityEngine
+
+[Line 1053] Keyword : ExplainabilityEngine
+    from backend_v2.layer16_explainability.explainability_engine import ExplainabilityEngine
+
+[Line 1054] Keyword : Explainability
+    from backend_v2.layer16_explainability.explanation_manager import ExplanationManager
+
+[Line 1055] Keyword : Explainability
+    from backend_v2.layer16_explainability.explanation_registry import ExplanationRegistry
+
+[Line 1056] Keyword : Explainability
+    from backend_v2.layer16_explainability.feature_attribution import FeatureAttribution
+
+[Line 1057] Keyword : Explainability
+    from backend_v2.layer16_explainability.confidence_explainer import ConfidenceExplainer
+
+[Line 1058] Keyword : Explainability
+    from backend_v2.layer16_explainability.prediction_trace import PredictionTrace
+
+[Line 1059] Keyword : Explainability
+    from backend_v2.layer16_explainability.decision_summary import DecisionSummary
+
+[Line 1067] Keyword : Explainability
+    explainability_engine = ExplainabilityEngine(
+
+[Line 1067] Keyword : ExplainabilityEngine
+    explainability_engine = ExplainabilityEngine(
+
+[Line 1073] Keyword : Explainability
+    explanation_manager = ExplanationManager(engine=explainability_engine, repository=explanation_repository)
+
+[Line 1082] Keyword : Explainability
+    "explainability_engine": explainability_engine,
+
+
+backend_v2\core\rejection_rules.py
+----------------------------------
+[Line 5] Keyword : Explainability
+    dashboard, trace report, and explainability engine use consistent
+
+
+backend_v2\core\runtime_mode.py
+-------------------------------
+[Line 91] Keyword : Cockpit
+    "layer18_portfolio",   # portfolio intelligence (Trading Cockpit consumer)
+
+[Line 91] Keyword : cockpit
+    "layer18_portfolio",   # portfolio intelligence (Trading Cockpit consumer)
+
+[Line 103] Keyword : Explainability
+    "layer16_explainability",
+
+[Line 117] Keyword : Explainability
+    "layer16_explainability",
+
+[Line 129] Keyword : Explainability
+    "layer16_explainability",
+
+[Line 240] Keyword : current_decision
+    "current_decision_service",
+
+[Line 240] Keyword : current_decision_service
+    "current_decision_service",
+
+[Line 269] Keyword : Explainability
+    "layer16_explainability",
+
+
+backend_v2\debug_market_pipeline.py
+-----------------------------------
+[Line 848] Keyword : dashboard/header
+    _subsection("GET /api/v1/dashboard/header")
+
+[Line 850] Keyword : dashboard/header
+    resp = httpx.get(f"{base_url}/api/v1/dashboard/header", timeout=5)
+
+[Line 866] Keyword : dashboard/header
+    _warn(f"Cannot reach /api/v1/dashboard/header: {e}")
+
+[Line 868] Keyword : dashboard/analytics
+    _subsection("GET /api/v1/dashboard/analytics")
+
+[Line 870] Keyword : dashboard/analytics
+    resp = httpx.get(f"{base_url}/api/v1/dashboard/analytics", timeout=5)
+
+[Line 878] Keyword : dashboard/analytics
+    _warn(f"Cannot reach /api/v1/dashboard/analytics: {e}")
+
+
+backend_v2\debug_reports\live_engine_verification.json
+------------------------------------------------------
+[Line 105] Keyword : bot-log
+    "message": "No human-readable bot-log websocket evidence observed",
+
+
+backend_v2\debug_reports\production_observability_report.json
+-------------------------------------------------------------
+[Line 147] Keyword : bot-log
+    "message": "No live bot-log evidence observed",
+
+
+backend_v2\layer16_explainability\__init__.py
+---------------------------------------------
+[Line 1] Keyword : Explainability
+    """Explainability layer entrypoint for backend_v2."""
+
+[Line 5] Keyword : Explainability
+    from .explainability_engine import ExplainabilityEngine
+
+[Line 5] Keyword : ExplainabilityEngine
+    from .explainability_engine import ExplainabilityEngine
+
+[Line 15] Keyword : Explainability
+    "ExplainabilityEngine",
+
+[Line 15] Keyword : ExplainabilityEngine
+    "ExplainabilityEngine",
+
+
+backend_v2\layer16_explainability\explainability_engine.py
+----------------------------------------------------------
+[Line 13] Keyword : Explainability
+    class ExplainabilityEngine:
+
+[Line 13] Keyword : ExplainabilityEngine
+    class ExplainabilityEngine:
+
+[Line 14] Keyword : Explainability
+    """Generate a full explainability report for a signal or model update event."""
+
+[Line 77] Keyword : CurrentDecision
+    decision: The current decision dict from CurrentDecisionService.
+
+[Line 77] Keyword : CurrentDecisionService
+    decision: The current decision dict from CurrentDecisionService.
+
+
+backend_v2\layer16_explainability\explanation_manager.py
+--------------------------------------------------------
+[Line 9] Keyword : Explainability
+    from .explainability_engine import ExplainabilityEngine
+
+[Line 9] Keyword : ExplainabilityEngine
+    from .explainability_engine import ExplainabilityEngine
+
+[Line 13] Keyword : Explainability
+    """Coordinate explainability service invocation and publish explanation events."""
+
+[Line 17] Keyword : Explainability
+    engine: ExplainabilityEngine | None = None,
+
+[Line 17] Keyword : ExplainabilityEngine
+    engine: ExplainabilityEngine | None = None,
+
+[Line 22] Keyword : Explainability
+    self.engine = engine or ExplainabilityEngine()
+
+[Line 22] Keyword : ExplainabilityEngine
+    self.engine = engine or ExplainabilityEngine()
+
+
+backend_v2\layer16_explainability\explanation_registry.py
+---------------------------------------------------------
+[Line 9] Keyword : Explainability
+    """Register Layer 16 explainability services in the shared service registry."""
+
+[Line 17] Keyword : Explainability
+    explainability_engine: Any,
+
+[Line 25] Keyword : Explainability
+    self.registry.register("explainability_engine", explainability_engine)
+
+
+backend_v2\layer16_explainability\explanation_runtime.py
+--------------------------------------------------------
+[Line 10] Keyword : Explainability
+    """Subscribe Layer 16 explainability to signal events and invoke the manager."""
+
+
+backend_v2\layer2_runtime\scheduler_runtime.py
+----------------------------------------------
+[Line 77] Keyword : Explainability
+    self._ensure_dependency_order(["option_chain_manager", "feature_manager", "scanner_manager", "probability_manager", "signal_manager", "risk_manager", "execution_manager", "outcome_manager", "analytics_manager", "pattern_manager", "learning_manager", "governance_manager", "explainability_manager", "strategy_manager", "portfolio_manager", "capital_manager", "market_memory_manager", "research_manager", "promotion_manager", "monitoring_manager"])
+
+[Line 90] Keyword : Explainability
+    await self._invoke("explainability_manager", "initialize")
+
+[Line 209] Keyword : Explainability
+    await self._invoke("explainability_manager", "initialize")
+
+
+backend_v2\layer3_optionchain\analytics_service.py
+--------------------------------------------------
+[Line 328] Keyword : dashboard/analytics
+    GET /api/v1/dashboard/analytics.
+
+
+backend_v2\qa\trading_harness.py
+--------------------------------
+[Line 277] Keyword : current_decision
+    "current_decision": {
+
+[Line 287] Keyword : Cockpit
+    "scanner_cockpit": {
+
+[Line 287] Keyword : cockpit
+    "scanner_cockpit": {
+
+
+backend_v2\services\dashboard_header_service.py
+-----------------------------------------------
+[Line 1] Keyword : dashboard/header
+    """DashboardHeaderService — single source for /dashboard/header data.
+
+[Line 134] Keyword : dashboard/header
+    """Assemble the /dashboard/header response payload.
+
+[Line 313] Keyword : current_decision
+    # (e.g. market_status_service, current_decision_service, bot_log_service)
+
+[Line 313] Keyword : current_decision_service
+    # (e.g. market_status_service, current_decision_service, bot_log_service)
+
+
+backend_v2\services\learning_service.py
+---------------------------------------
+[Line 31] Keyword : Explainability
+    - AI explanations       -> ExplainabilityEngine (Layer 16)
+
+[Line 31] Keyword : ExplainabilityEngine
+    - AI explanations       -> ExplainabilityEngine (Layer 16)
+
+[Line 669] Keyword : Explainability
+    Authoritative source: ExplainabilityEngine (Layer 16) ->
+
+[Line 669] Keyword : ExplainabilityEngine
+    Authoritative source: ExplainabilityEngine (Layer 16) ->
+
+
+backend_v2\services\opportunities_service.py
+--------------------------------------------
+[Line 24] Keyword : Explainability
+    - AI explanation            -> ExplainabilityEngine (Layer 16)
+
+[Line 24] Keyword : ExplainabilityEngine
+    - AI explanation            -> ExplainabilityEngine (Layer 16)
+
+[Line 632] Keyword : current_decision
+    # Global singleton (mirrors dashboard_header_service / current_decision_service)
+
+[Line 632] Keyword : current_decision_service
+    # Global singleton (mirrors dashboard_header_service / current_decision_service)
+
+
+backend_v2\services\portfolio_service.py
+----------------------------------------
+[Line 36] Keyword : Explainability
+    - AI insights + confidence                               -> Portfolio AI Runtime (ExplainabilityEngine +
+
+[Line 36] Keyword : ExplainabilityEngine
+    - AI insights + confidence                               -> Portfolio AI Runtime (ExplainabilityEngine +
+
+[Line 797] Keyword : Explainability
+    → ExplainabilityEngine (reasoning)
+
+[Line 797] Keyword : ExplainabilityEngine
+    → ExplainabilityEngine (reasoning)
+
+[Line 888] Keyword : current_decision
+    # Global singleton (mirrors opportunities_service / current_decision_service)
+
+[Line 888] Keyword : current_decision_service
+    # Global singleton (mirrors opportunities_service / current_decision_service)
+
+
+backend_v2\storage\explanation_repository.py
+--------------------------------------------
+[Line 8] Keyword : Explainability
+    """Repository for storing explainability artifacts and reports."""
+
+
+backend_v2\tests\debug_phase3_pipeline.py
+-----------------------------------------
+[Line 39] Keyword : dashboard/analytics
+    url = "http://127.0.0.1:8000/api/v1/dashboard/analytics"
+
+[Line 221] Keyword : dashboard/analytics
+    if "dashboard/analytics" in p
+
+[Line 264] Keyword : dashboard/analytics
+    Multiple dashboard/analytics routes
+
+
+backend_v2\tests\test_bot_log_service.py
+----------------------------------------
+[Line 5] Keyword : BotLog
+    from backend_v2.api.bot_log_service import BotLogService
+
+[Line 9] Keyword : BotLog
+    service = BotLogService()
+
+[Line 19] Keyword : bot-log
+    thread = threading.Thread(target=_run_callback, name="bot-log-test-worker")
+
+
+backend_v2\tests\test_current_decision_market_sync.py
+-----------------------------------------------------
+[Line 6] Keyword : current_decision
+    from backend_v2.api.current_decision_router import router as current_decision_router
+
+[Line 7] Keyword : CurrentDecision
+    from backend_v2.core.current_decision_service import CurrentDecisionService, STATE_MARKET_CLOSED, STATE_SCANNING
+
+[Line 7] Keyword : CurrentDecisionService
+    from backend_v2.core.current_decision_service import CurrentDecisionService, STATE_MARKET_CLOSED, STATE_SCANNING
+
+[Line 7] Keyword : current_decision
+    from backend_v2.core.current_decision_service import CurrentDecisionService, STATE_MARKET_CLOSED, STATE_SCANNING
+
+[Line 7] Keyword : current_decision_service
+    from backend_v2.core.current_decision_service import CurrentDecisionService, STATE_MARKET_CLOSED, STATE_SCANNING
+
+[Line 18] Keyword : current_decision
+    def test_current_decision_service_syncs_to_open_market_on_read(monkeypatch) -> None:
+
+[Line 18] Keyword : current_decision_service
+    def test_current_decision_service_syncs_to_open_market_on_read(monkeypatch) -> None:
+
+[Line 19] Keyword : CurrentDecision
+    service = CurrentDecisionService()
+
+[Line 19] Keyword : CurrentDecisionService
+    service = CurrentDecisionService()
+
+[Line 22] Keyword : current_decision
+    "backend_v2.core.current_decision_service.market_session_status",
+
+[Line 22] Keyword : current_decision_service
+    "backend_v2.core.current_decision_service.market_session_status",
+
+[Line 32] Keyword : current_decision
+    def test_current_decision_service_stays_waiting_when_market_is_closed(monkeypatch) -> None:
+
+[Line 32] Keyword : current_decision_service
+    def test_current_decision_service_stays_waiting_when_market_is_closed(monkeypatch) -> None:
+
+[Line 33] Keyword : CurrentDecision
+    service = CurrentDecisionService()
+
+[Line 33] Keyword : CurrentDecisionService
+    service = CurrentDecisionService()
+
+[Line 36] Keyword : current_decision
+    "backend_v2.core.current_decision_service.market_session_status",
+
+[Line 36] Keyword : current_decision_service
+    "backend_v2.core.current_decision_service.market_session_status",
+
+[Line 45] Keyword : current_decision
+    def test_current_decision_compat_route_is_available(monkeypatch) -> None:
+
+[Line 47] Keyword : current_decision
+    "backend_v2.api.current_decision_router.current_decision_service.get_current",
+
+[Line 47] Keyword : current_decision_service
+    "backend_v2.api.current_decision_router.current_decision_service.get_current",
+
+[Line 52] Keyword : current_decision
+    app.include_router(current_decision_router, prefix="/api/v1")
+
+[Line 55] Keyword : /current-decision
+    response = client.get("/api/v1/current-decision")
+
+[Line 55] Keyword : current-decision
+    response = client.get("/api/v1/current-decision")
+
+
+backend_v2\tests\test_engine_trace_report.py
+--------------------------------------------
+[Line 19] Keyword : bot-log
+    assert path == "/api/v2/ws/bot-log"
+
+[Line 82] Keyword : dashboard/header
+    "/api/v1/dashboard/header": {
+
+[Line 89] Keyword : /current-decision
+    "/api/v1/scanner/current-decision": {
+
+[Line 89] Keyword : current-decision
+    "/api/v1/scanner/current-decision": {
+
+[Line 89] Keyword : scanner/current-decision
+    "/api/v1/scanner/current-decision": {
+
+[Line 109] Keyword : dashboard/analytics
+    "/api/v1/dashboard/analytics": {
+
+
+backend_v2\tests\test_layer16_explainability.py
+-----------------------------------------------
+[Line 12] Keyword : Explainability
+    from backend_v2.layer16_explainability.explainability_engine import ExplainabilityEngine
+
+[Line 12] Keyword : ExplainabilityEngine
+    from backend_v2.layer16_explainability.explainability_engine import ExplainabilityEngine
+
+[Line 13] Keyword : Explainability
+    from backend_v2.layer16_explainability.explanation_manager import ExplanationManager
+
+[Line 14] Keyword : Explainability
+    from backend_v2.layer16_explainability.explanation_runtime import ExplanationRuntime
+
+[Line 16] Keyword : Explainability
+    from backend_v2.layer16_explainability.feature_attribution import FeatureAttribution
+
+[Line 17] Keyword : Explainability
+    from backend_v2.layer16_explainability.confidence_explainer import ConfidenceExplainer
+
+[Line 18] Keyword : Explainability
+    from backend_v2.layer16_explainability.prediction_trace import PredictionTrace
+
+[Line 19] Keyword : Explainability
+    from backend_v2.layer16_explainability.decision_summary import DecisionSummary
+
+[Line 22] Keyword : Explainability
+    def test_lifecycle_initializes_layer16_explainability_services():
+
+[Line 32] Keyword : Explainability
+    assert lifecycle.service_registry.has("explainability_engine")
+
+[Line 37] Keyword : Explainability
+    def test_dependency_container_explainability_providers():
+
+[Line 40] Keyword : Explainability
+    engine = ExplainabilityEngine()
+
+[Line 40] Keyword : ExplainabilityEngine
+    engine = ExplainabilityEngine()
+
+[Line 45] Keyword : Explainability
+    container.register("explainability_engine", engine)
+
+[Line 50] Keyword : Explainability
+    get_explainability_engine,
+
+[Line 62] Keyword : Explainability
+    assert get_explainability_engine() is engine
+
+[Line 73] Keyword : Explainability
+    engine = ExplainabilityEngine()
+
+[Line 73] Keyword : ExplainabilityEngine
+    engine = ExplainabilityEngine()
+
+[Line 101] Keyword : Explainability
+    engine = ExplainabilityEngine()
+
+[Line 101] Keyword : ExplainabilityEngine
+    engine = ExplainabilityEngine()
+
+[Line 144] Keyword : Explainability
+    engine = ExplainabilityEngine()
+
+[Line 144] Keyword : ExplainabilityEngine
+    engine = ExplainabilityEngine()
+
+[Line 190] Keyword : Explainability
+    engine = ExplainabilityEngine()
+
+[Line 190] Keyword : ExplainabilityEngine
+    engine = ExplainabilityEngine()
+
+
+backend_v2\tests\test_live_engine_verification.py
+-------------------------------------------------
+[Line 19] Keyword : bot-log
+    assert path == "/api/v2/ws/bot-log"
+
+[Line 52] Keyword : dashboard/header
+    "/api/v1/dashboard/header": {
+
+[Line 62] Keyword : /current-decision
+    "/api/v1/scanner/current-decision": {
+
+[Line 62] Keyword : current-decision
+    "/api/v1/scanner/current-decision": {
+
+[Line 62] Keyword : scanner/current-decision
+    "/api/v1/scanner/current-decision": {
+
+[Line 82] Keyword : dashboard/analytics
+    "/api/v1/dashboard/analytics": {
+
+
+backend_v2\tests\test_qa_trading_harness.py
+-------------------------------------------
+[Line 28] Keyword : Cockpit
+    assert by_name["Liquidity Fail"].dashboard["scanner_cockpit"]["rejected"] == 1
+
+[Line 28] Keyword : cockpit
+    assert by_name["Liquidity Fail"].dashboard["scanner_cockpit"]["rejected"] == 1
+
+[Line 44] Keyword : current_decision
+    assert dashboard["current_decision"]["signal"] == "BUY CE"
+
+[Line 45] Keyword : current_decision
+    assert dashboard["current_decision"]["probability"] == 92
+
+[Line 46] Keyword : current_decision
+    assert dashboard["current_decision"]["brain_score"] == 90
+
+[Line 47] Keyword : Cockpit
+    assert dashboard["scanner_cockpit"]["eligible"] == 1
+
+[Line 47] Keyword : cockpit
+    assert dashboard["scanner_cockpit"]["eligible"] == 1
+
+
+backend_v2\tests\test_scheduler_runtime.py
+------------------------------------------
+[Line 227] Keyword : Explainability
+    "explainability_manager": FakeService("explainability"),
+
+
+backend_v2\tools\engine_trace_report.py
+---------------------------------------
+[Line 76] Keyword : current_decision
+    self.current_decision: dict[str, Any] = {}
+
+[Line 91] Keyword : current_decision
+    self._current_decision_health(),
+
+[Line 116] Keyword : dashboard/header
+    self.header = self._safe_get("/api/v1/dashboard/header")
+
+[Line 117] Keyword : /current-decision
+    self.current_decision = self._safe_get("/api/v1/scanner/current-decision")
+
+[Line 117] Keyword : current-decision
+    self.current_decision = self._safe_get("/api/v1/scanner/current-decision")
+
+[Line 117] Keyword : current_decision
+    self.current_decision = self._safe_get("/api/v1/scanner/current-decision")
+
+[Line 117] Keyword : scanner/current-decision
+    self.current_decision = self._safe_get("/api/v1/scanner/current-decision")
+
+[Line 119] Keyword : dashboard/analytics
+    self.analytics = self._safe_get("/api/v1/dashboard/analytics")
+
+[Line 121] Keyword : bot-log
+    self.bot_log_messages = self.client.websocket_messages("/api/v2/ws/bot-log", timeout=5.0, max_messages=3)
+
+[Line 261] Keyword : current_decision
+    def _current_decision_health(self) -> ReportSection:
+
+[Line 263] Keyword : current_decision
+    missing = [key for key in keys if key not in self.current_decision]
+
+[Line 264] Keyword : current_decision
+    status = "PASS" if not missing and self.current_decision.get("state") != "WAITING_FOR_MARKET" else "WAITING_FOR_MARKET" if not missing else "FAIL"
+
+[Line 268] Keyword : current_decision
+    self.current_decision.get("reason") or ("Current Decision endpoint contract is available" if not missing else "Current Decision endpoint is missing fields"),
+
+[Line 269] Keyword : current_decision
+    {**{key: self.current_decision.get(key) for key in keys}, "reason": self.current_decision.get("reason"), "nextScan": self.current_decision.get("nextScan")},
+
+[Line 329] Keyword : bot-log
+    "Bot Run Log is streaming human-readable events" if texts and not raw_names else "Bot Run Log contains raw event names; restart backend with presentation layer" if raw_names else "No live bot-log evidence observed",
+
+
+backend_v2\tools\find_current_decision_dependencies.py
+------------------------------------------------------
+[Line 15] Keyword : current_decision
+    "current_decision",
+
+[Line 59] Keyword : current_decision
+    "backend_v2/api/current_decision_router.py",
+
+
+backend_v2\tools\live_engine_verification.py
+--------------------------------------------
+[Line 184] Keyword : current_decision
+    self._check_current_decision(),
+
+[Line 202] Keyword : dashboard/header
+    payload = self.client.get_json("/api/v1/dashboard/header")
+
+[Line 263] Keyword : current_decision
+    def _check_current_decision(self) -> VerificationCheck:
+
+[Line 265] Keyword : /current-decision
+    payload = self.client.get_json("/api/v1/scanner/current-decision")
+
+[Line 265] Keyword : current-decision
+    payload = self.client.get_json("/api/v1/scanner/current-decision")
+
+[Line 265] Keyword : scanner/current-decision
+    payload = self.client.get_json("/api/v1/scanner/current-decision")
+
+[Line 293] Keyword : dashboard/analytics
+    payload = self.client.get_json("/api/v1/dashboard/analytics")
+
+[Line 306] Keyword : bot-log
+    messages = self.client.websocket_messages("/api/v2/ws/bot-log", timeout=5.0, max_messages=3)
+
+[Line 326] Keyword : bot-log
+    message="Bot log websocket is streaming human-readable messages" if status == "PASS" else "No human-readable bot-log websocket evidence observed",
+
+
+backend_v2\validation\api_validator.py
+--------------------------------------
+[Line 1] Keyword : Cockpit
+    """API Validator — inspects every cockpit API endpoint.
+
+[Line 1] Keyword : cockpit
+    """API Validator — inspects every cockpit API endpoint.
+
+[Line 169] Keyword : /current-decision
+    "/api/v1/scanner/current-decision": [
+
+[Line 169] Keyword : current-decision
+    "/api/v1/scanner/current-decision": [
+
+[Line 169] Keyword : scanner/current-decision
+    "/api/v1/scanner/current-decision": [
+
+[Line 175] Keyword : dashboard/header
+    "/api/v1/dashboard/header": [
+
+[Line 182] Keyword : dashboard/analytics
+    "/api/v1/dashboard/analytics": [
+
+[Line 213] Keyword : /current-decision
+    if endpoint == "/api/v1/scanner/current-decision":
+
+[Line 213] Keyword : current-decision
+    if endpoint == "/api/v1/scanner/current-decision":
+
+[Line 213] Keyword : scanner/current-decision
+    if endpoint == "/api/v1/scanner/current-decision":
+
+[Line 234] Keyword : /current-decision
+    "/api/v1/scanner/current-decision": [
+
+[Line 234] Keyword : current-decision
+    "/api/v1/scanner/current-decision": [
+
+[Line 234] Keyword : scanner/current-decision
+    "/api/v1/scanner/current-decision": [
+
+[Line 238] Keyword : dashboard/header
+    "/api/v1/dashboard/header": [
+
+[Line 255] Keyword : /current-decision
+    "/api/v1/scanner/current-decision": [
+
+[Line 255] Keyword : current-decision
+    "/api/v1/scanner/current-decision": [
+
+[Line 255] Keyword : scanner/current-decision
+    "/api/v1/scanner/current-decision": [
+
+[Line 261] Keyword : dashboard/header
+    "/api/v1/dashboard/header": [
+
+[Line 265] Keyword : dashboard/analytics
+    "/api/v1/dashboard/analytics": [
+
+[Line 378] Keyword : /current-decision
+    if endpoint == "/api/v1/scanner/current-decision":
+
+[Line 378] Keyword : current-decision
+    if endpoint == "/api/v1/scanner/current-decision":
+
+[Line 378] Keyword : scanner/current-decision
+    if endpoint == "/api/v1/scanner/current-decision":
+
+
+backend_v2\validation\ownership_validator.py
+--------------------------------------------
+[Line 238] Keyword : CurrentDecision
+    "CurrentDecisionService": "current_decision_service",
+
+[Line 238] Keyword : CurrentDecisionService
+    "CurrentDecisionService": "current_decision_service",
+
+[Line 238] Keyword : current_decision
+    "CurrentDecisionService": "current_decision_service",
+
+[Line 238] Keyword : current_decision_service
+    "CurrentDecisionService": "current_decision_service",
+
+
+backend_v2\validation\validation_models.py
+------------------------------------------
+[Line 206] Keyword : /current-decision
+    {"endpoint": "/api/v1/scanner/current-decision", "method": "GET",
+
+[Line 206] Keyword : current-decision
+    {"endpoint": "/api/v1/scanner/current-decision", "method": "GET",
+
+[Line 206] Keyword : scanner/current-decision
+    {"endpoint": "/api/v1/scanner/current-decision", "method": "GET",
+
+[Line 207] Keyword : CurrentDecision
+    "backend_owner": "CurrentDecisionService", "expected_service": "current_decision_service",
+
+[Line 207] Keyword : CurrentDecisionService
+    "backend_owner": "CurrentDecisionService", "expected_service": "current_decision_service",
+
+[Line 207] Keyword : current_decision
+    "backend_owner": "CurrentDecisionService", "expected_service": "current_decision_service",
+
+[Line 207] Keyword : current_decision_service
+    "backend_owner": "CurrentDecisionService", "expected_service": "current_decision_service",
+
+[Line 215] Keyword : dashboard/header
+    {"endpoint": "/api/v1/dashboard/header", "method": "GET",
+
+[Line 221] Keyword : dashboard/analytics
+    {"endpoint": "/api/v1/dashboard/analytics", "method": "GET",
+
+[Line 230] Keyword : bot-log
+    {"endpoint": "/api/v2/ws/bot-log", "method": "WEBSOCKET",
+
+[Line 231] Keyword : BotLog
+    "backend_owner": "BotLogService", "expected_service": "bot_log_service",
+
+[Line 275] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "symbol", "hook": "useCurrentDecision",
+
+[Line 276] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 276] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 276] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 276] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 276] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 277] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "SIGNAL_GENERATED_EVENT", "layer": "Brain / Signal"},
+
+[Line 277] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "SIGNAL_GENERATED_EVENT", "layer": "Brain / Signal"},
+
+[Line 278] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "instrument", "hook": "useCurrentDecision",
+
+[Line 279] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 279] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 279] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 279] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 279] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 280] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "SIGNAL_GENERATED_EVENT", "layer": "Brain / Signal"},
+
+[Line 280] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "SIGNAL_GENERATED_EVENT", "layer": "Brain / Signal"},
+
+[Line 281] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "action", "hook": "useCurrentDecision",
+
+[Line 282] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 282] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 282] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 282] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 282] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 283] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "SIGNAL_GENERATED_EVENT", "layer": "Brain / Signal"},
+
+[Line 283] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "SIGNAL_GENERATED_EVENT", "layer": "Brain / Signal"},
+
+[Line 284] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "probability", "hook": "useCurrentDecision",
+
+[Line 285] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 285] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 285] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 285] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 285] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 286] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "PROBABILITY_UPDATED_EVENT", "layer": "Probability"},
+
+[Line 286] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "PROBABILITY_UPDATED_EVENT", "layer": "Probability"},
+
+[Line 287] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "confidence", "hook": "useCurrentDecision",
+
+[Line 288] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 288] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 288] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 288] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 288] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 289] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "PROBABILITY_UPDATED_EVENT", "layer": "Probability"},
+
+[Line 289] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "PROBABILITY_UPDATED_EVENT", "layer": "Probability"},
+
+[Line 290] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "risk", "hook": "useCurrentDecision",
+
+[Line 291] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 291] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 291] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 291] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 291] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 292] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "RISK_APPROVED_EVENT", "layer": "Risk"},
+
+[Line 292] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "RISK_APPROVED_EVENT", "layer": "Risk"},
+
+[Line 293] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "brainScore", "hook": "useCurrentDecision",
+
+[Line 294] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 294] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 294] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 294] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 294] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 295] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "PROBABILITY_UPDATED_EVENT", "layer": "Probability"},
+
+[Line 295] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "PROBABILITY_UPDATED_EVENT", "layer": "Probability"},
+
+[Line 296] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "scannerScore", "hook": "useCurrentDecision",
+
+[Line 297] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 297] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 297] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 297] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 297] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 298] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "PROBABILITY_UPDATED_EVENT", "layer": "Probability"},
+
+[Line 298] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "PROBABILITY_UPDATED_EVENT", "layer": "Probability"},
+
+[Line 299] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "executionStatus", "hook": "useCurrentDecision",
+
+[Line 300] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 300] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 300] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 300] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 300] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 301] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "EXECUTION_CREATED_EVENT", "layer": "Execution"},
+
+[Line 301] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "EXECUTION_CREATED_EVENT", "layer": "Execution"},
+
+[Line 302] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "rejectedBy", "hook": "useCurrentDecision",
+
+[Line 303] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 303] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 303] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 303] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 303] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 304] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "RISK_BLOCKED_EVENT", "layer": "Risk"},
+
+[Line 304] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "RISK_BLOCKED_EVENT", "layer": "Risk"},
+
+[Line 305] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "rejectionRule", "hook": "useCurrentDecision",
+
+[Line 306] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 306] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 306] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 306] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 306] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 307] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "RISK_BLOCKED_EVENT", "layer": "Risk"},
+
+[Line 307] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "RISK_BLOCKED_EVENT", "layer": "Risk"},
+
+[Line 308] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "rejectionReason", "hook": "useCurrentDecision",
+
+[Line 309] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 309] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 309] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 309] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 309] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 310] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "RISK_BLOCKED_EVENT", "layer": "Risk"},
+
+[Line 310] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "RISK_BLOCKED_EVENT", "layer": "Risk"},
+
+[Line 311] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "traceId", "hook": "useCurrentDecision",
+
+[Line 312] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 312] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 312] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 312] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 312] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 313] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "SIGNAL_GENERATED_EVENT", "layer": "Brain / Signal"},
+
+[Line 313] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "SIGNAL_GENERATED_EVENT", "layer": "Brain / Signal"},
+
+[Line 314] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "latencyMs", "hook": "useCurrentDecision",
+
+[Line 315] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 315] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 315] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 315] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 315] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 316] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "SIGNAL_GENERATED_EVENT", "layer": "Brain / Signal"},
+
+[Line 316] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "SIGNAL_GENERATED_EVENT", "layer": "Brain / Signal"},
+
+[Line 317] Keyword : CurrentDecision
+    {"widget": "CurrentDecision", "field": "pipeline", "hook": "useCurrentDecision",
+
+[Line 318] Keyword : /current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 318] Keyword : current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 318] Keyword : current_decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 318] Keyword : current_decision_service
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 318] Keyword : scanner/current-decision
+    "api": "/api/v1/scanner/current-decision", "service": "current_decision_service",
+
+[Line 319] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": None, "layer": "Brain / Signal"},
+
+[Line 319] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": None, "layer": "Brain / Signal"},
+
+[Line 621] Keyword : dashboard/analytics
+    "api": "/api/v1/dashboard/analytics", "service": "analytics_manager",
+
+[Line 629] Keyword : current_decision
+    "api": "Derived", "service": "current_decision_service",
+
+[Line 629] Keyword : current_decision_service
+    "api": "Derived", "service": "current_decision_service",
+
+[Line 630] Keyword : current_decision
+    "runtime_owner": "current_decision_service", "event": "SIGNAL_GENERATED_EVENT", "layer": "Brain / Signal"},
+
+[Line 630] Keyword : current_decision_service
+    "runtime_owner": "current_decision_service", "event": "SIGNAL_GENERATED_EVENT", "layer": "Brain / Signal"},
+
+
+cert_probe.py
+-------------
+[Line 22] Keyword : /current-decision
+    "/api/v1/current-decision",
+
+[Line 22] Keyword : current-decision
+    "/api/v1/current-decision",
+
+
+cert_probe2.py
+--------------
+[Line 19] Keyword : /current-decision
+    "/api/v1/scanner/current-decision",
+
+[Line 19] Keyword : current-decision
+    "/api/v1/scanner/current-decision",
+
+[Line 19] Keyword : scanner/current-decision
+    "/api/v1/scanner/current-decision",
+
+
+diag_evidence.py
+----------------
+[Line 1] Keyword : Cockpit
+    """Gather runtime evidence for the empty Trading Cockpit root causes.
+
+[Line 1] Keyword : cockpit
+    """Gather runtime evidence for the empty Trading Cockpit root causes.
+
+
+diag_pipeline_rootcause.py
+--------------------------
+[Line 1] Keyword : Cockpit
+    """Diagnose root cause of empty Trading Cockpit - full pipeline trace.
+
+[Line 1] Keyword : cockpit
+    """Diagnose root cause of empty Trading Cockpit - full pipeline trace.
+
+[Line 77] Keyword : /current-decision
+    cd = get("/api/v1/scanner/current-decision")
+
+[Line 77] Keyword : current-decision
+    cd = get("/api/v1/scanner/current-decision")
+
+[Line 77] Keyword : scanner/current-decision
+    cd = get("/api/v1/scanner/current-decision")
+
+
+frontend\src\App.tsx
+--------------------
+[Line 42] Keyword : Cockpit
+    "/trading-cockpit": "/",
+
+[Line 42] Keyword : cockpit
+    "/trading-cockpit": "/",
+
+[Line 42] Keyword : trading-cockpit
+    "/trading-cockpit": "/",
+
+
+frontend\src\ai_learning\AILearningPage.tsx
+-------------------------------------------
+[Line 38] Keyword : Cockpit
+    Trading Cockpit
+
+[Line 38] Keyword : cockpit
+    Trading Cockpit
+
+
+frontend\src\backtesting\BacktestingPage.tsx
+--------------------------------------------
+[Line 103] Keyword : Cockpit
+    <button onClick={() => navigate("/")} style={{ background: "transparent", border: "1px solid #262F3D", color: "#94A3B8", borderRadius: 6, padding: "6px 12px", cursor: "pointer", fontSize: 10, fontWeight: 700 }}>Trading Cockpit</button>
+
+[Line 103] Keyword : cockpit
+    <button onClick={() => navigate("/")} style={{ background: "transparent", border: "1px solid #262F3D", color: "#94A3B8", borderRadius: 6, padding: "6px 12px", cursor: "pointer", fontSize: 10, fontWeight: 700 }}>Trading Cockpit</button>
+
+
+frontend\src\components\Sidebar.tsx
+-----------------------------------
+[Line 45] Keyword : Cockpit
+    { name: 'Trading Cockpit', path: '/', icon: <LayoutDashboard size={16} /> },
+
+[Line 45] Keyword : cockpit
+    { name: 'Trading Cockpit', path: '/', icon: <LayoutDashboard size={16} /> },
+
+
+frontend\src\config\moduleRegistry.tsx
+--------------------------------------
+[Line 39] Keyword : Cockpit
+    "/trading-cockpit": "/",
+
+[Line 39] Keyword : cockpit
+    "/trading-cockpit": "/",
+
+[Line 39] Keyword : trading-cockpit
+    "/trading-cockpit": "/",
+
+
+frontend\src\dashboard_v2\DashboardV2.tsx
+-----------------------------------------
+[Line 4] Keyword : CurrentDecision
+    import CurrentDecisionCard from "./components/CurrentDecisionCard";
+
+[Line 8] Keyword : BotLog
+    import BotLog from "./BotLog/BotLog";
+
+[Line 28] Keyword : CurrentDecision
+    <CurrentDecisionCard />
+
+[Line 47] Keyword : BotLog
+    <BotLog />
+
+
+frontend\src\dashboard_v2\Services\dashboardApi.ts
+--------------------------------------------------
+[Line 11] Keyword : CurrentDecision
+    * Analytics.ts, currentDecision.ts).
+
+[Line 19] Keyword : CurrentDecision
+    import type { CurrentDecisionPayload } from "../Types/currentDecision";
+
+[Line 31] Keyword : dashboard/header
+    const resp = await api.get("/api/v1/dashboard/header");
+
+[Line 40] Keyword : CurrentDecision
+    export async function getCurrentDecision(): Promise<CurrentDecisionPayload> {
+
+[Line 41] Keyword : /current-decision
+    const resp = await api.get("/api/v1/scanner/current-decision");
+
+[Line 41] Keyword : current-decision
+    const resp = await api.get("/api/v1/scanner/current-decision");
+
+[Line 41] Keyword : scanner/current-decision
+    const resp = await api.get("/api/v1/scanner/current-decision");
+
+[Line 48] Keyword : dashboard/analytics
+    const resp = await api.get("/api/v1/dashboard/analytics");
+
+
+frontend\src\dashboard_v2\Types\analytics.ts
+--------------------------------------------
+[Line 2] Keyword : dashboard/analytics
+    * Analytics payload from GET /api/v1/dashboard/analytics.
+
+
+frontend\src\dashboard_v2\Types\currentDecision.ts
+--------------------------------------------------
+[Line 8] Keyword : CurrentDecision
+    export interface CurrentDecisionPayload {
+
+[Line 34] Keyword : CurrentDecision
+    // ── Aggregated runtime fields (owned by backend CurrentDecisionService) ──
+
+[Line 34] Keyword : CurrentDecisionService
+    // ── Aggregated runtime fields (owned by backend CurrentDecisionService) ──
+
+
+frontend\src\dashboard_v2\components\CurrentDecisionCard.tsx
+------------------------------------------------------------
+[Line 3] Keyword : CurrentDecision
+    * CurrentDecisionCard — Institutional-Grade Visual Redesign
+
+[Line 15] Keyword : CurrentDecision
+    *   - Same data types (CurrentDecisionPayload).
+
+[Line 16] Keyword : CurrentDecision
+    *   - Same hook (useCurrentDecision).
+
+[Line 32] Keyword : CurrentDecision
+    import { useCurrentDecision } from "../Hooks/useCurrentDecision";
+
+[Line 35] Keyword : CurrentDecision
+    import type { InstitutionalReason } from "../Types/currentDecision";
+
+[Line 1242] Keyword : CurrentDecision
+    // MAIN COMPONENT — CurrentDecisionCard
+
+[Line 1245] Keyword : CurrentDecision
+    export default function CurrentDecisionCard() {
+
+[Line 1246] Keyword : CurrentDecision
+    const { data: decision, loading, error } = useCurrentDecision();
+
+
+frontend\src\dashboard_v2\components\Latency.tsx
+------------------------------------------------
+[Line 4] Keyword : BotLog
+    * Extracted from BotLog.tsx. Shows real measured timings per pipeline stage.
+
+[Line 6] Keyword : Cockpit
+    import { useTradingCockpitStream, type ExecutionLogItem } from "../Hooks/useTradingCockpitStream";
+
+[Line 6] Keyword : TradingCockpit
+    import { useTradingCockpitStream, type ExecutionLogItem } from "../Hooks/useTradingCockpitStream";
+
+[Line 6] Keyword : cockpit
+    import { useTradingCockpitStream, type ExecutionLogItem } from "../Hooks/useTradingCockpitStream";
+
+[Line 45] Keyword : Cockpit
+    const { executionLog } = useTradingCockpitStream();
+
+[Line 45] Keyword : TradingCockpit
+    const { executionLog } = useTradingCockpitStream();
+
+[Line 45] Keyword : cockpit
+    const { executionLog } = useTradingCockpitStream();
+
+
+frontend\src\layouts\AppShell\DeveloperConsole\DeveloperConsole.tsx
+-------------------------------------------------------------------
+[Line 17] Keyword : dashboard/header
+    { name: "Dashboard API", endpoint: "/api/v1/dashboard/header" },
+
+[Line 21] Keyword : /current-decision
+    { name: "Opportunity API", endpoint: "/api/v1/scanner/current-decision" },
+
+[Line 21] Keyword : current-decision
+    { name: "Opportunity API", endpoint: "/api/v1/scanner/current-decision" },
+
+[Line 21] Keyword : scanner/current-decision
+    { name: "Opportunity API", endpoint: "/api/v1/scanner/current-decision" },
+
+
+frontend\src\monitoring\MonitoringPage.tsx
+------------------------------------------
+[Line 51] Keyword : Cockpit
+    { label: "Trading Cockpit", path: "/" },
+
+[Line 51] Keyword : cockpit
+    { label: "Trading Cockpit", path: "/" },
+
+
+frontend\src\portfolio\PortfolioPage.tsx
+----------------------------------------
+[Line 31] Keyword : Cockpit
+    Trading Cockpit
+
+[Line 31] Keyword : cockpit
+    Trading Cockpit
+
+
+frontend\src\settings\SettingsPage.tsx
+--------------------------------------
+[Line 264] Keyword : Cockpit
+    { keys: "G T", action: "Go to Trading Cockpit" },
+
+[Line 264] Keyword : cockpit
+    { keys: "G T", action: "Go to Trading Cockpit" },
+
+
+frontend\src\shared\providers\MarketStreamProvider.tsx
+------------------------------------------------------
+[Line 10] Keyword : bot-log
+    *   ├── WebSocket connection (index-stream + bot-log)
+
+[Line 19] Keyword : Cockpit
+    *       └── TradingCockpit stream (scanner, execution, events)
+
+[Line 19] Keyword : TradingCockpit
+    *       └── TradingCockpit stream (scanner, execution, events)
+
+[Line 19] Keyword : cockpit
+    *       └── TradingCockpit stream (scanner, execution, events)
+
+[Line 57] Keyword : BotLog
+    const BOTLOG_WS_URL =
+
+[Line 60] Keyword : bot-log
+    "ws://localhost:8000/api/v2/ws/bot-log";
+
+
+frontend\src\shared\utils\executionLogHelpers.ts
+------------------------------------------------
+[Line 3] Keyword : BotLog
+    * Execution Log Helpers — shared display utilities for BotLog & Latency
+
+[Line 8] Keyword : BotLog
+    * defined identically in BotLog.tsx and Latency.tsx.
+
+[Line 13] Keyword : Cockpit
+    import type { StageStatus, ExecutionLogItem } from "../../dashboard_v2/Hooks/useTradingCockpitStream";
+
+[Line 13] Keyword : TradingCockpit
+    import type { StageStatus, ExecutionLogItem } from "../../dashboard_v2/Hooks/useTradingCockpitStream";
+
+[Line 13] Keyword : cockpit
+    import type { StageStatus, ExecutionLogItem } from "../../dashboard_v2/Hooks/useTradingCockpitStream";
+
+
+mi_complete_backend_wiring.py
+-----------------------------
+[Line 814] Keyword : current_decision
+    current_decision_service.stop()
+
+[Line 814] Keyword : current_decision_service
+    current_decision_service.stop()
+
+[Line 836] Keyword : current_decision
+    current_decision_service.stop()
+
+[Line 836] Keyword : current_decision_service
+    current_decision_service.stop()
+
+
+scripts\trace_live_tick.py
+--------------------------
+[Line 9] Keyword : current_decision
+    from backend_v2.core.current_decision_service import current_decision_service
+
+[Line 9] Keyword : current_decision_service
+    from backend_v2.core.current_decision_service import current_decision_service
+
+[Line 13] Keyword : current_decision
+    print(current_decision_service.get_current(), flush=True)
+
+[Line 13] Keyword : current_decision_service
+    print(current_decision_service.get_current(), flush=True)
+
+[Line 33] Keyword : current_decision
+    print(current_decision_service.get_current(), flush=True)
+
+[Line 33] Keyword : current_decision_service
+    print(current_decision_service.get_current(), flush=True)
+
+
+test_live_stream_verification.py
+--------------------------------
+[Line 5] Keyword : bot-log
+    1. WebSocket connection to /api/v2/ws/bot-log
+
+[Line 28] Keyword : bot-log
+    WS_URL = "ws://127.0.0.1:8000/api/v2/ws/bot-log"
+
+
+tests\test_phase3_winning_edge.py
+---------------------------------
+[Line 7] Keyword : dashboard/analytics
+    GET /api/v1/dashboard/analytics
+
+[Line 44] Keyword : dashboard/analytics
+    ENDPOINT = "/api/v1/dashboard/analytics"
+
+[Line 220] Keyword : dashboard/analytics
+    print("Verify only one GET /dashboard/analytics endpoint exists")
+
+
+tmp\inspect_reasoning_payload.py
+--------------------------------
+[Line 4] Keyword : current_decision
+    from backend_v2.core.current_decision_service import current_decision_service
+
+[Line 4] Keyword : current_decision_service
+    from backend_v2.core.current_decision_service import current_decision_service
+
+[Line 7] Keyword : Explainability
+    from backend_v2.layer16_explainability.explainability_engine import ExplainabilityEngine
+
+[Line 7] Keyword : ExplainabilityEngine
+    from backend_v2.layer16_explainability.explainability_engine import ExplainabilityEngine
+
+[Line 10] Keyword : Explainability
+    container.register('explainability_engine', ExplainabilityEngine())
+
+[Line 10] Keyword : ExplainabilityEngine
+    container.register('explainability_engine', ExplainabilityEngine())
+
+[Line 13] Keyword : current_decision
+    original_get_current = current_decision_service.get_current
+
+[Line 13] Keyword : current_decision_service
+    original_get_current = current_decision_service.get_current
+
+[Line 14] Keyword : current_decision
+    current_decision_service.get_current = lambda: {
+
+[Line 14] Keyword : current_decision_service
+    current_decision_service.get_current = lambda: {
+
+[Line 28] Keyword : Explainability
+    result = ai_reasoning(response, explainability_engine=ExplainabilityEngine())
+
+[Line 28] Keyword : ExplainabilityEngine
+    result = ai_reasoning(response, explainability_engine=ExplainabilityEngine())
+
+[Line 39] Keyword : current_decision
+    current_decision_service.get_current = original_get_current
+
+[Line 39] Keyword : current_decision_service
+    current_decision_service.get_current = original_get_current
+
+
+tmp_trace_payload.py
+--------------------
+[Line 5] Keyword : current_decision
+    from backend_v2.core.current_decision_service import current_decision_service
+
+[Line 5] Keyword : current_decision_service
+    from backend_v2.core.current_decision_service import current_decision_service
+
+[Line 9] Keyword : current_decision
+    current_decision_service.start()
+
+[Line 9] Keyword : current_decision_service
+    current_decision_service.start()
+
+[Line 10] Keyword : current_decision
+    current_decision_service.reset()
+
+[Line 10] Keyword : current_decision_service
+    current_decision_service.reset()
+
+[Line 13] Keyword : current_decision
+    print('internal state', current_decision_service._state, current_decision_service._action, current_decision_service._probability, current_decision_service._confidence)
+
+[Line 13] Keyword : current_decision_service
+    print('internal state', current_decision_service._state, current_decision_service._action, current_decision_service._probability, current_decision_service._confidence)
+
+[Line 15] Keyword : current_decision
+    pprint(current_decision_service.get_current())
+
+[Line 15] Keyword : current_decision_service
+    pprint(current_decision_service.get_current())
+
+
+tmp_verify_explainability.py
+----------------------------
+[Line 1] Keyword : Explainability
+    from backend_v2.layer16_explainability.explainability_engine import ExplainabilityEngine
+
+[Line 1] Keyword : ExplainabilityEngine
+    from backend_v2.layer16_explainability.explainability_engine import ExplainabilityEngine
+
+[Line 13] Keyword : Explainability
+    engine = ExplainabilityEngine()
+
+[Line 13] Keyword : ExplainabilityEngine
+    engine = ExplainabilityEngine()
+
+[Line 53] Keyword : Explainability
+    print("explainability_engine_assertions=passed")
+
+
+tools\audit_route_search.py
+---------------------------
+[Line 26] Keyword : current-decision
+    print("\n=== [3] Frontend API path references (portfolio / monitoring / broker / analytics / current-decision / ai / ws) ===")
+
+
+tools\backend_runtime_report.json
+---------------------------------
+[Line 148] Keyword : Explainability
+    "Layer16 ExplainabilityManager": {
+
+[Line 151] Keyword : Explainability
+    "Layer16 ExplainabilityRuntime": {
+
+[Line 505] Keyword : Explainability
+    "Layer16 explainability_engine": {
+
+[Line 1064] Keyword : Explainability
+    "Layer16 ExplainabilityManager": {
+
+[Line 1067] Keyword : Explainability
+    "Layer16 ExplainabilityRuntime": {
+
+[Line 1421] Keyword : Explainability
+    "Layer16 explainability_engine": {
+
+
+tools\debug_live_stream_root_cause.py
+-------------------------------------
+[Line 209] Keyword : dashboard/header
+    "dashboard_header": "/api/v1/dashboard/header",
+
+
+tools\debug_trading_cockpit_search.py
+-------------------------------------
+[Line 7] Keyword : CurrentDecision
+    "useCurrentDecision",
+
+[Line 12] Keyword : CurrentDecision
+    "CurrentDecisionService",
+
+[Line 12] Keyword : CurrentDecisionService
+    "CurrentDecisionService",
+
+[Line 13] Keyword : current_decision
+    "current_decision_service",
+
+[Line 13] Keyword : current_decision_service
+    "current_decision_service",
+
+[Line 14] Keyword : current-decision
+    "current-decision",
+
+[Line 15] Keyword : ai/reasoning
+    "ai/reasoning",
+
+
+tools\find_trading_cockpit_dependencies.py
+------------------------------------------
+[Line 5] Keyword : Cockpit
+    OUTPUT_FILE = PROJECT_ROOT / "TRADING_COCKPIT_DEPENDENCY_REPORT.txt"
+
+[Line 5] Keyword : cockpit
+    OUTPUT_FILE = PROJECT_ROOT / "TRADING_COCKPIT_DEPENDENCY_REPORT.txt"
+
+[Line 5] Keyword : trading_cockpit
+    OUTPUT_FILE = PROJECT_ROOT / "TRADING_COCKPIT_DEPENDENCY_REPORT.txt"
+
+[Line 8] Keyword : Cockpit
+    "TradingCockpit",
+
+[Line 8] Keyword : TradingCockpit
+    "TradingCockpit",
+
+[Line 8] Keyword : cockpit
+    "TradingCockpit",
+
+[Line 9] Keyword : Cockpit
+    "trading_cockpit",
+
+[Line 9] Keyword : cockpit
+    "trading_cockpit",
+
+[Line 9] Keyword : trading_cockpit
+    "trading_cockpit",
+
+[Line 10] Keyword : Cockpit
+    "trading-cockpit",
+
+[Line 10] Keyword : cockpit
+    "trading-cockpit",
+
+[Line 10] Keyword : trading-cockpit
+    "trading-cockpit",
+
+[Line 11] Keyword : Cockpit
+    "Cockpit",
+
+[Line 11] Keyword : cockpit
+    "Cockpit",
+
+[Line 12] Keyword : Cockpit
+    "cockpit",
+
+[Line 12] Keyword : cockpit
+    "cockpit",
+
+[Line 13] Keyword : current-decision
+    "current-decision",
+
+[Line 14] Keyword : current_decision
+    "current_decision",
+
+[Line 15] Keyword : CurrentDecision
+    "CurrentDecision",
+
+[Line 16] Keyword : /current-decision
+    "scanner/current-decision",
+
+[Line 16] Keyword : current-decision
+    "scanner/current-decision",
+
+[Line 16] Keyword : scanner/current-decision
+    "scanner/current-decision",
+
+[Line 17] Keyword : /current-decision
+    "/current-decision",
+
+[Line 17] Keyword : current-decision
+    "/current-decision",
+
+[Line 18] Keyword : dashboard/header
+    "dashboard/header",
+
+[Line 19] Keyword : dashboard/market
+    "dashboard/market",
+
+[Line 20] Keyword : dashboard/analytics
+    "dashboard/analytics",
+
+[Line 21] Keyword : BotLog
+    "BotLog",
+
+[Line 22] Keyword : bot-log
+    "bot-log",
+
+[Line 23] Keyword : ai/reasoning
+    "ai/reasoning",
+
+[Line 24] Keyword : Explainability
+    "Explainability",
+
+[Line 25] Keyword : Explainability
+    "ExplainabilityEngine",
+
+[Line 25] Keyword : ExplainabilityEngine
+    "ExplainabilityEngine",
+
+[Line 26] Keyword : CurrentDecision
+    "CurrentDecisionService",
+
+[Line 26] Keyword : CurrentDecisionService
+    "CurrentDecisionService",
+
+[Line 27] Keyword : current_decision
+    "current_decision_service",
+
+[Line 27] Keyword : current_decision_service
+    "current_decision_service",
+
+[Line 101] Keyword : Cockpit
+    f.write("TRADING COCKPIT DEPENDENCY REPORT\n")
+
+[Line 101] Keyword : cockpit
+    f.write("TRADING COCKPIT DEPENDENCY REPORT\n")
+
+
+tools\fix_analytics_models.py
+-----------------------------
+[Line 26] Keyword : dashboard/analytics
+    \"\"\"Analytics payload for GET /api/v1/dashboard/analytics.
+
+
+========================================================================================================================
+TOTAL MATCHES : 652
+========================================================================================================================

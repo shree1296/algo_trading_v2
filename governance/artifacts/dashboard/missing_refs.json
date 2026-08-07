@@ -1,0 +1,51 @@
+[
+  {
+    "entry_id": "DECISION.SCAN.PROMOTE",
+    "message": "External reference 'EXPLAIN.SCAN.001' (owned by a later phase)",
+    "registry": "decision_registry",
+    "rule": "REFERENCE_RESOLUTION",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "DECISION.PROBABILITY.ACCEPT",
+    "message": "External reference 'EXPLAIN.PROBABILITY.001' (owned by a later phase)",
+    "registry": "decision_registry",
+    "rule": "REFERENCE_RESOLUTION",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "DECISION.BRAIN.APPROVE",
+    "message": "External reference 'EXPLAIN.BRAIN.001' (owned by a later phase)",
+    "registry": "decision_registry",
+    "rule": "REFERENCE_RESOLUTION",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "DECISION.RISK.APPROVE",
+    "message": "External reference 'EXPLAIN.RISK.001' (owned by a later phase)",
+    "registry": "decision_registry",
+    "rule": "REFERENCE_RESOLUTION",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "DECISION.CAPITAL.ALLOCATE",
+    "message": "External reference 'EXPLAIN.CAPITAL.001' (owned by a later phase)",
+    "registry": "decision_registry",
+    "rule": "REFERENCE_RESOLUTION",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "DECISION.EXECUTE",
+    "message": "External reference 'EXPLAIN.EXECUTION.001' (owned by a later phase)",
+    "registry": "decision_registry",
+    "rule": "REFERENCE_RESOLUTION",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": null,
+    "message": "All namespaced references resolve",
+    "registry": null,
+    "rule": "REFERENCE_RESOLUTION",
+    "severity": "INFO"
+  }
+]

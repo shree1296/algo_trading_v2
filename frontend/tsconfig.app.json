@@ -12,9 +12,8 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
 "moduleDetection": "force",
-    "noEmit": true,
+"noEmit": true,
     "jsx": "react-jsx",
-    "ignoreDeprecations": "6.0",
 
 /* Path aliases */
     "paths": {

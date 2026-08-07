@@ -1,0 +1,205 @@
+[
+  {
+    "entry_id": "FIELD.OPPORTUNITY.BRAIN.SCORE",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.BRAIN.SCORE' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.OPPORTUNITY.PROBABILITY",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.PROBABILITY' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.OPPORTUNITY.CONFIDENCE",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.CONFIDENCE' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.OPPORTUNITY.EXPECTED.VALUE",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.EXPECTED.VALUE' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.OPPORTUNITY.CAPITAL.REQUIRED",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.CAPITAL.REQUIRED' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.OPPORTUNITY.QTY",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.QTY' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.OPPORTUNITY.STATUS",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.STATUS' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.OPPORTUNITY.RANK",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.RANK' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.OPPORTUNITY.RANK.DELTA",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.RANK.DELTA' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.RISK.POSITION.SIZE",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.RISK.POSITION.SIZE' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.RISK.STOP.LOSS",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.RISK.STOP.LOSS' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.RISK.TARGET.1",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.RISK.TARGET.1' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.RISK.TARGET.2",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.RISK.TARGET.2' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.CAPITAL.ALLOCATED",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.CAPITAL.ALLOCATED' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.CAPITAL.RESERVED",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.CAPITAL.RESERVED' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.CAPITAL.RISK.BUDGET",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.CAPITAL.RISK.BUDGET' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.EXECUTION.FILL.PRICE",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.EXECUTION.FILL.PRICE' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.ANALYTICS.OVERALL.ACCURACY",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.ANALYTICS.OVERALL.ACCURACY' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.MARKET.REGIME",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.MARKET.REGIME' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.MARKET.COMPOSITE",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.MARKET.COMPOSITE' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.MARKET.BREADTH",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.MARKET.BREADTH' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "ENG.MARKET.DATA",
+    "message": "Derived registry engine_runtime_spec reuses source ID 'ENG.MARKET.DATA' (allowed)",
+    "registry": "engine_runtime_spec",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "ENG.FEATURE",
+    "message": "Derived registry engine_runtime_spec reuses source ID 'ENG.FEATURE' (allowed)",
+    "registry": "engine_runtime_spec",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "ENG.SCANNER",
+    "message": "Derived registry engine_runtime_spec reuses source ID 'ENG.SCANNER' (allowed)",
+    "registry": "engine_runtime_spec",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "ENG.CAPITAL",
+    "message": "Derived registry engine_runtime_spec reuses source ID 'ENG.CAPITAL' (allowed)",
+    "registry": "engine_runtime_spec",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "ENG.EXECUTION",
+    "message": "Derived registry engine_runtime_spec reuses source ID 'ENG.EXECUTION' (allowed)",
+    "registry": "engine_runtime_spec",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "ENG.MARKET.DATA",
+    "message": "Derived registry failure_recovery reuses source ID 'ENG.MARKET.DATA' (allowed)",
+    "registry": "failure_recovery",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "ENG.EXECUTION",
+    "message": "Derived registry failure_recovery reuses source ID 'ENG.EXECUTION' (allowed)",
+    "registry": "failure_recovery",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "ENG.CAPITAL",
+    "message": "Derived registry failure_recovery reuses source ID 'ENG.CAPITAL' (allowed)",
+    "registry": "failure_recovery",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "generated_at": "2024-01-01T00:00:00Z",
+  "git_commit": "seed",
+  "branch": "phase0",
+  "python_version": "3.11",
+  "extractor_version": "1.0.0",
+  "source_paths": [
+    "backend_v2/services/*_service.py"
+  ],
+  "records": [
+    {"id": "PROJECTION.DASHBOARD", "projection": "AI Dashboard", "service": "dashboard_projection_service", "consumes": ["EVENT.SCANNER.CANDIDATES", "EVENT.OPPORTUNITY.EVALUATED", "EVENT.CAPITAL.ALLOCATED"], "status": "ACTIVE"},
+    {"id": "PROJECTION.MARKET_INTELLIGENCE", "projection": "Market Intelligence", "service": "market_intelligence_projection_service", "consumes": ["EVENT.BREADTH.UPDATED", "EVENT.REGIME.UPDATED", "EVENT.SECTOR.ROTATION.UPDATED"], "status": "ACTIVE"},
+    {"id": "PROJECTION.LEARNING", "projection": "AI Learning", "service": "learning_projection_service", "consumes": ["EVENT.OUTCOME.RESOLVED", "EVENT.LEARNING.PROGRESS", "EVENT.MODEL.UPDATED"], "status": "ACTIVE"}
+  ]
+}

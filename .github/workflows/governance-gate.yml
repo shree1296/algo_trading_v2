@@ -1,0 +1,30 @@
+name: Governance Gate (Phase 0)
+
+# Phase 0 CI gate — runs the governance runner + architecture tests.
+# Test-only: it does NOT build, package, or deploy any runtime artifacts.
+# Non-zero exit from the governance runner fails the build (ERROR/CRITICAL).
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  governance-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pytest
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Run governance runner (gate)
+        run: python -m governance.validators.governance_runner
+
+      - name: Run governance architecture tests
+        run: python -m pytest governance/tests -q

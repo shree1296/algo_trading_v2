@@ -15,13 +15,10 @@ interface ServiceStatus {
 
 const SERVICES = [
   { name: "Dashboard API", endpoint: "/api/v1/dashboard/header" },
-  { name: "Market API", endpoint: "/api/v1/market/nifty-option-chain" },
-  { name: "Portfolio API", endpoint: "/api/v2/portfolio" },
-  { name: "Learning API", endpoint: "/api/v2/learning/summary" },
-  { name: "Opportunity API", endpoint: "/api/v1/scanner/current-decision" },
+  { name: "Market Summary", endpoint: "/api/v1/market/summary" },
+  { name: "Portfolio API", endpoint: "/api/v2/portfolio/summary" },
   { name: "Broker Status", endpoint: "/api/v1/broker/connection-status" },
   { name: "System Health", endpoint: "/api/v1/system/health" },
-  { name: "Monitoring", endpoint: "/api/v1/monitoring/health" },
 ];
 
 // ── Styles ─────────────────────────────────────────────────────────

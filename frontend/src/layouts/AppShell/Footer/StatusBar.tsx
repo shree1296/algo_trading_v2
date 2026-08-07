@@ -1,5 +1,5 @@
 import { useShell } from "../context/ShellContext";
-import { useBrokerStatus } from "../../../dashboard_v2/Hooks/useBrokerStatus";
+import { useBrokerStatus } from "../../../shared/hooks/useBrokerStatus";
 import { Wifi, WifiOff, Clock } from "lucide-react";
 
 export function StatusBar() {

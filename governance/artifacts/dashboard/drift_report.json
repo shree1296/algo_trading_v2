@@ -1,0 +1,9 @@
+[
+  {
+    "entry_id": null,
+    "message": "Drift detection is a Phase 5 concern. Stub active in Phase 0 \u2014 no runtime code is inspected.",
+    "registry": null,
+    "rule": "DRIFT",
+    "severity": "INFO"
+  }
+]

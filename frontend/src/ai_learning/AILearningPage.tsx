@@ -1,5 +1,4 @@
 import { lazy, Suspense } from "react";
-import { useNavigate } from "react-router-dom";
 import LearningKPIBar from "./components/KPIBar/LearningKPIBar";
 
 const PatternDiscoveryPanel = lazy(() => import("./components/PatternDiscovery/PatternDiscoveryPanel"));
@@ -16,30 +15,8 @@ function Fallback() {
 }
 
 export default function AILearningPage() {
-  const navigate = useNavigate();
-
   return (
     <div style={{ height: "100%", minHeight: 0, width: "100%", background: "#050A14", color: "#F8FAFC", display: "flex", flexDirection: "column", overflow: "hidden" }}>
-      {/* Header */}
-      <header style={{ height: 48, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px", borderBottom: "1px solid #262F3D", background: "#0B1220" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div style={{ fontSize: 14, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.08em", color: "#A855F7" }}>
-            AI Learning Center
-          </div>
-        </div>
-        <div style={{ display: "flex", gap: 8 }}>
-          <button onClick={() => navigate("/option-analytics")} style={{ background: "transparent", border: "1px solid #262F3D", color: "#94A3B8", borderRadius: 6, padding: "6px 12px", cursor: "pointer", fontSize: 10, fontWeight: 700 }}>
-            Option Analytics
-          </button>
-          <button onClick={() => navigate("/opportunities")} style={{ background: "transparent", border: "1px solid #262F3D", color: "#94A3B8", borderRadius: 6, padding: "6px 12px", cursor: "pointer", fontSize: 10, fontWeight: 700 }}>
-            Opportunities
-          </button>
-          <button onClick={() => navigate("/")} style={{ background: "transparent", border: "1px solid #262F3D", color: "#94A3B8", borderRadius: 6, padding: "6px 12px", cursor: "pointer", fontSize: 10, fontWeight: 700 }}>
-            Trading Cockpit
-          </button>
-        </div>
-      </header>
-
       {/* Content */}
       <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overflowX: "hidden", padding: "0 14px 14px" }}>
         {/* KPI Strip — high priority */}

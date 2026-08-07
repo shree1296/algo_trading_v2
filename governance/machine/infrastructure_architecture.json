@@ -1,0 +1,19 @@
+{
+  "registry": "INFRASTRUCTURE_ARCHITECTURE",
+  "version": "1.0.0",
+  "owner": "Infra",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Worker topology. Seeded now; consumed by Phase 7 (Infra).",
+  "dependencies": [
+    {"registry": "STORAGE_ARCHITECTURE", "version_range": ">=1.0.0 <2"}
+  ],
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial infrastructure architecture", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"id": "WORKER.INGEST", "worker": "Ingest Worker", "kind": "stream", "status": "ACTIVE"},
+    {"id": "WORKER.DECISION", "worker": "Decision Worker", "kind": "compute", "status": "ACTIVE"},
+    {"id": "WORKER.PROJECTION", "worker": "Projection Worker", "kind": "materialize", "status": "ACTIVE"}
+  ]
+}

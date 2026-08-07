@@ -1,0 +1,37 @@
+{
+  "registry": "REGISTRY_INDEX",
+  "version": "1.0.0",
+  "owner": "Architecture",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Master index of all governance registries. The authoritative machine source for the registry catalogue.",
+  "records": [
+    {"registry": "CANONICAL_DATA_DICTIONARY", "path": "machine/canonical_data_dictionary.json", "owner": "Architecture", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "DOMAIN_MODEL", "path": "machine/domain_model.json", "owner": "Architecture", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "STATE_OWNERSHIP_MATRIX", "path": "machine/state_ownership_matrix.json", "owner": "Architecture", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "ENGINE_CONTRACT_REGISTRY", "path": "machine/engine_contract_registry.json", "owner": "Engine Contract", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "ENGINE_RUNTIME_SPEC", "path": "machine/engine_runtime_spec.json", "owner": "Engine Runtime", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "EVENT_SCHEMA_REGISTRY", "path": "machine/event_schema_registry.json", "owner": "Event Bus", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "DECISION_REGISTRY", "path": "machine/decision_registry.json", "owner": "Decision/AI", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "FEATURE_REGISTRY", "path": "machine/feature_registry.json", "owner": "Feature Engineering", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "STRATEGY_REGISTRY", "path": "machine/strategy_registry.json", "owner": "Strategy Engine", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "FORMULA_DEPENDENCY_GRAPH", "path": "machine/formula_dependency_graph.json", "owner": "Formula Registry", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "PROJECTION_REGISTRY", "path": "machine/projection_registry.json", "owner": "Projection", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "API_CONTRACT_REGISTRY", "path": "machine/api_contract_registry.json", "owner": "API", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "ARCHITECTURE_DECISION_RECORDS", "path": "machine/architecture_decision_records.json", "owner": "Architecture", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "DEPENDENCY_GRAPH", "path": "machine/dependency_graph.json", "owner": "Architecture", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "SCHEDULER_ARCHITECTURE", "path": "machine/scheduler_architecture.json", "owner": "Scheduler", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "PERFORMANCE_BUDGET", "path": "machine/performance_budget.json", "owner": "Performance", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "FAILURE_RECOVERY", "path": "machine/failure_recovery.json", "owner": "Recovery", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "STORAGE_ARCHITECTURE", "path": "machine/storage_architecture.json", "owner": "Storage", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "CONFIGURATION_ARCHITECTURE", "path": "machine/configuration_architecture.json", "owner": "Config", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "AI_MEMORY_ARCHITECTURE", "path": "machine/ai_memory_architecture.json", "owner": "Memory", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "AI_GOVERNANCE", "path": "machine/ai_governance.json", "owner": "Governance", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "TIME_ARCHITECTURE", "path": "machine/time_architecture.json", "owner": "Time", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "SECURITY_ARCHITECTURE", "path": "machine/security_architecture.json", "owner": "Security", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "DEPLOYMENT_ARCHITECTURE", "path": "machine/deployment_architecture.json", "owner": "Deploy", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "INFRASTRUCTURE_ARCHITECTURE", "path": "machine/infrastructure_architecture.json", "owner": "Infra", "status": "ACTIVE", "version": "1.0.0"},
+    {"registry": "TESTING_CONSTITUTION", "path": "machine/testing_constitution.json", "owner": "Testing", "status": "ACTIVE", "version": "1.0.0"}
+  ]
+}
+

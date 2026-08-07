@@ -1,12 +1,9 @@
 import {
   LayoutDashboard,
   TrendingUp,
-  BarChart3,
   Briefcase,
   BrainCircuit,
   BookOpen,
-  Activity,
-  Settings,
 } from "lucide-react";
 import type { NavigationModule, NavigationGroup } from "./types";
 
@@ -24,28 +21,12 @@ export const NAVIGATION_MODULES: NavigationModule[] = [
     shortcut: "G D",
   },
   {
-    id: "cockpit",
-    label: "Trading Cockpit",
-    path: "/trading-cockpit",
-    icon: <LayoutDashboard size={18} />,
-    group: "Trading" as NavigationGroup,
-    shortcut: "G T",
-  },
-  {
     id: "portfolio",
     label: "Portfolio",
     path: "/portfolio",
     icon: <Briefcase size={18} />,
     group: "Trading" as NavigationGroup,
     shortcut: "G P",
-  },
-  {
-    id: "learning",
-    label: "AI Learning",
-    path: "/learning",
-    icon: <BrainCircuit size={18} />,
-    group: "AI" as NavigationGroup,
-    shortcut: "G L",
   },
 
   // ═══ Market ══════════════════════════════════════════════════
@@ -57,16 +38,16 @@ export const NAVIGATION_MODULES: NavigationModule[] = [
     group: "Market" as NavigationGroup,
     shortcut: "G M",
   },
-  {
-    id: "options",
-    label: "Option Analytics",
-    path: "/options",
-    icon: <BarChart3 size={18} />,
-    group: "Market" as NavigationGroup,
-    shortcut: "G O A",
-  },
 
-// ═══ AI ═════════════════════════════════════════════════════
+  // ═══ AI ═════════════════════════════════════════════════════
+  {
+    id: "learning",
+    label: "AI Learning",
+    path: "/learning",
+    icon: <BrainCircuit size={18} />,
+    group: "AI" as NavigationGroup,
+    shortcut: "G L",
+  },
   {
     id: "backtesting",
     label: "Backtesting",
@@ -74,24 +55,6 @@ export const NAVIGATION_MODULES: NavigationModule[] = [
     icon: <BookOpen size={18} />,
     group: "AI" as NavigationGroup,
     shortcut: "G B",
-  },
-
-  // ═══ System ═════════════════════════════════════════════════
-  {
-    id: "monitoring",
-    label: "Monitoring",
-    path: "/monitoring",
-    icon: <Activity size={18} />,
-    group: "System" as NavigationGroup,
-    shortcut: "G S",
-  },
-  {
-    id: "settings",
-    label: "Settings",
-    path: "/settings",
-    icon: <Settings size={18} />,
-    group: "System" as NavigationGroup,
-    shortcut: "G ,",
   },
 ];
 
@@ -117,4 +80,3 @@ export function getModulesByGroup(): Record<NavigationGroup, NavigationModule[]>
 export function findModuleByPath(path: string): NavigationModule | undefined {
   return NAVIGATION_MODULES.find((m) => m.path === path);
 }
-

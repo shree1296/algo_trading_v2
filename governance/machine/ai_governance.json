@@ -1,0 +1,27 @@
+{
+  "registry": "AI_GOVERNANCE",
+  "version": "1.0.0",
+  "owner": "Governance",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Enumerable governance rules for the platform. Immutable.",
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial AI governance", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"id": "RULE.001", "rule": "Single owner per field", "severity": "CRITICAL", "status": "ACTIVE"},
+    {"id": "RULE.002", "rule": "No formula duplication", "severity": "CRITICAL", "status": "ACTIVE"},
+    {"id": "RULE.003", "rule": "No runtime leakage from governance", "severity": "CRITICAL", "status": "ACTIVE"},
+    {"id": "RULE.004", "rule": "Acyclic dependency graph", "severity": "CRITICAL", "status": "ACTIVE"},
+    {"id": "RULE.005", "rule": "Version lineage required for breaking changes", "severity": "ERROR", "status": "ACTIVE"},
+    {"id": "RULE.006", "rule": "ADR required for breaking architecture change", "severity": "ERROR", "status": "ACTIVE"},
+    {"id": "RULE.007", "rule": "Backward compatibility mandatory", "severity": "ERROR", "status": "ACTIVE"},
+    {"id": "RULE.008", "rule": "Additive-only registries", "severity": "ERROR", "status": "ACTIVE"},
+    {"id": "RULE.009", "rule": "No duplicated business logic", "severity": "CRITICAL", "status": "ACTIVE"},
+    {"id": "RULE.010", "rule": "No duplicated formulas", "severity": "CRITICAL", "status": "ACTIVE"},
+    {"id": "RULE.011", "rule": "No duplicated ownership", "severity": "CRITICAL", "status": "ACTIVE"},
+    {"id": "RULE.012", "rule": "Engine contract conformance", "severity": "ERROR", "status": "ACTIVE"},
+    {"id": "RULE.013", "rule": "Event schema conformance", "severity": "ERROR", "status": "ACTIVE"},
+    {"id": "RULE.014", "rule": "Projection consumes versioned events", "severity": "ERROR", "status": "ACTIVE"}
+  ]
+}

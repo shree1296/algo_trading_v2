@@ -1,4 +1,4 @@
-import { usePolling } from "../../dashboard_v2/Hooks/usePolling";
+import { usePolling } from "../../shared/hooks/usePolling";
 import { getMarketRegime } from "../services/marketApi";
 
 export function useMarketRegime() {

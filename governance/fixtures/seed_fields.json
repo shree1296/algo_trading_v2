@@ -1,0 +1,34 @@
+{
+  "generated_at": "2024-01-01T00:00:00Z",
+  "git_commit": "seed",
+  "branch": "phase0",
+  "python_version": "3.11",
+  "extractor_version": "1.0.0",
+  "source_paths": [
+    "backend_v2/core/contracts/",
+    "frontend/src/Dashboard/types/dashboard.types.ts"
+  ],
+  "records": [
+    {"id": "FIELD.OPPORTUNITY.BRAIN.SCORE", "field": "brainScore", "owner": "ENG.BRAIN.AI", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.PROBABILITY", "field": "probability", "owner": "ENG.PROBABILITY", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.CONFIDENCE", "field": "confidence", "owner": "ENG.PROBABILITY", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.EXPECTED.VALUE", "field": "expectedValue", "owner": "ENG.PROBABILITY", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.CAPITAL.REQUIRED", "field": "capitalRequired", "owner": "ENG.RISK", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.QTY", "field": "qty", "owner": "ENG.RISK", "type": "int", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.STATUS", "field": "status", "owner": "ENG.PROBABILITY", "type": "string", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.RANK", "field": "rank", "owner": "ENG.BRAIN.AI", "type": "int", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.RANK.DELTA", "field": "rankDelta", "owner": "ENG.BRAIN.AI", "type": "int", "status": "ACTIVE"},
+    {"id": "FIELD.RISK.POSITION.SIZE", "field": "positionSize", "owner": "ENG.RISK", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.RISK.STOP.LOSS", "field": "stopLoss", "owner": "ENG.RISK", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.RISK.TARGET.1", "field": "target1", "owner": "ENG.RISK", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.RISK.TARGET.2", "field": "target2", "owner": "ENG.RISK", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.CAPITAL.ALLOCATED", "field": "capitalAllocated", "owner": "ENG.CAPITAL", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.CAPITAL.RESERVED", "field": "reserved", "owner": "ENG.CAPITAL", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.CAPITAL.RISK.BUDGET", "field": "riskBudgetUsed", "owner": "ENG.CAPITAL", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.EXECUTION.FILL.PRICE", "field": "fillPrice", "owner": "ENG.EXECUTION", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.ANALYTICS.OVERALL.ACCURACY", "field": "overallAccuracy", "owner": "ENG.ANALYTICS", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.MARKET.REGIME", "field": "regime", "owner": "ENG.STRATEGY", "type": "string", "status": "ACTIVE"},
+    {"id": "FIELD.MARKET.COMPOSITE", "field": "compositeStrength", "owner": "ENG.STRATEGY", "type": "float", "status": "ACTIVE"},
+    {"id": "FIELD.MARKET.BREADTH", "field": "breadthScore", "owner": "ENG.STRATEGY", "type": "float", "status": "ACTIVE"}
+  ]
+}

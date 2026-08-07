@@ -1,0 +1,20 @@
+{
+  "registry": "SECURITY_ARCHITECTURE",
+  "version": "1.0.0",
+  "owner": "Security",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Security controls. Seeded now; consumed by Phase 7 (Security).",
+  "dependencies": [
+    {"registry": "API_CONTRACT_REGISTRY", "version_range": ">=1.0.0 <2"}
+  ],
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial security architecture", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"id": "SEC.AUTH", "control": "Authentication", "scope": "api", "status": "ACTIVE"},
+    {"id": "SEC.AUTHZ", "control": "Authorization", "scope": "api", "status": "ACTIVE"},
+    {"id": "SEC.SECRETS", "control": "Secrets Management", "scope": "runtime", "status": "ACTIVE"},
+    {"id": "SEC.AUDIT", "control": "Audit Logging", "scope": "runtime", "status": "ACTIVE"}
+  ]
+}

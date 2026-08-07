@@ -5,7 +5,6 @@ from backend_v2.api.broker_router import router as broker_router
 from backend_v2.api.compat_router import router as compat_router
 from backend_v2.api.debug_router import router as debug_router
 from backend_v2.api.scanner_router import router as scanner_router
-from backend_v2.api.shadow_dashboard_router import router as shadow_dashboard_router
 from backend_v2.core import dependencies as deps
 from backend_v2.layer3_optionchain.option_chain_manager import OptionChainManager
 from backend_v2.layer5_scanners.scanner_manager import ScannerManager
@@ -302,7 +301,6 @@ def test_core_trading_endpoints_return_200():
     app.include_router(compat_router, prefix="/api/v1")
     app.include_router(broker_router, prefix="/api/v1")
     app.include_router(debug_router, prefix="/api/v1")
-    app.include_router(shadow_dashboard_router, prefix="/api/v1")
 
     client = TestClient(app)
 
@@ -317,7 +315,6 @@ def test_core_trading_endpoints_return_200():
         "/api/v1/zerodha/holdings",
         "/api/v1/debug/stats",
         "/api/v1/debug/orders",
-        "/api/v1/shadow/dashboard",
     ]:
         response = client.get(path)
         assert response.status_code == 200, path

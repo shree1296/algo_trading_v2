@@ -1,0 +1,18 @@
+{
+  "generated_at": "2024-01-01T00:00:00Z",
+  "git_commit": "seed",
+  "branch": "phase0",
+  "python_version": "3.11",
+  "extractor_version": "1.0.0",
+  "source_paths": [
+    "backend_v2/layer4_features/"
+  ],
+  "records": [
+    {"id": "FEATURE.MOMENTUM.SCORE", "feature": "momentum_score", "owner": "ENG.FEATURE", "derived_from": ["price"], "status": "ACTIVE"},
+    {"id": "FEATURE.OI.SCORE", "feature": "oi_score", "owner": "ENG.FEATURE", "derived_from": ["open_interest"], "status": "ACTIVE"},
+    {"id": "FEATURE.GREEKS.SCORE", "feature": "greeks_score", "owner": "ENG.FEATURE", "derived_from": ["delta", "gamma", "theta", "vega"], "status": "ACTIVE"},
+    {"id": "FEATURE.VOLATILITY.SCORE", "feature": "volatility_score", "owner": "ENG.FEATURE", "derived_from": ["implied_volatility"], "status": "ACTIVE"},
+    {"id": "FEATURE.PCR.SCORE", "feature": "pcr_score", "owner": "ENG.FEATURE", "derived_from": ["put_call_ratio"], "status": "ACTIVE"},
+    {"id": "FEATURE.STRUCTURE.SCORE", "feature": "market_structure_score", "owner": "ENG.FEATURE", "derived_from": ["sweeps", "fair_value_gap", "liquidity"], "status": "ACTIVE"}
+  ]
+}

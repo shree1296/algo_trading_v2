@@ -1,0 +1,19 @@
+{
+  "registry": "TESTING_CONSTITUTION",
+  "version": "1.0.0",
+  "owner": "Testing",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Test categories mandated by the platform. Immutable.",
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial testing constitution", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"id": "TEST.UNIT", "category": "Unit Test", "required": true, "status": "ACTIVE"},
+    {"id": "TEST.INTEGRATION", "category": "Integration Test", "required": true, "status": "ACTIVE"},
+    {"id": "TEST.ARCHITECTURE", "category": "Architecture Test", "required": true, "status": "ACTIVE"},
+    {"id": "TEST.PERFORMANCE", "category": "Performance Test", "required": true, "status": "ACTIVE"},
+    {"id": "TEST.CHAOS", "category": "Chaos/Recovery Test", "required": true, "status": "ACTIVE"},
+    {"id": "TEST.GOVERNANCE", "category": "Governance Test", "required": true, "status": "ACTIVE"}
+  ]
+}

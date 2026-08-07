@@ -1,0 +1,34 @@
+{
+  "registry": "DEPENDENCY_GRAPH",
+  "version": "1.0.0",
+  "owner": "Architecture",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Canonical node dependency graph. Acyclic by construction.",
+  "dependencies": [
+    {"registry": "ENGINE_CONTRACT_REGISTRY", "version_range": ">=1.0.0 <2"}
+  ],
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial dependency graph", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"node": "ENG.MARKET.DATA", "depends_on": [], "owner": "ENG.MARKET.DATA", "status": "ACTIVE", "kind": "engine"},
+    {"node": "ENG.MARKET.STATE", "depends_on": ["ENG.MARKET.DATA"], "owner": "ENG.MARKET.STATE", "status": "ACTIVE", "kind": "engine"},
+    {"node": "ENG.FEATURE", "depends_on": ["ENG.MARKET.DATA"], "owner": "ENG.FEATURE", "status": "ACTIVE", "kind": "engine"},
+    {"node": "ENG.SCANNER", "depends_on": ["ENG.FEATURE"], "owner": "ENG.SCANNER", "status": "ACTIVE", "kind": "engine"},
+    {"node": "ENG.PROBABILITY", "depends_on": ["ENG.SCANNER"], "owner": "ENG.PROBABILITY", "status": "ACTIVE", "kind": "engine"},
+    {"node": "ENG.BRAIN.AI", "depends_on": ["ENG.PROBABILITY"], "owner": "ENG.BRAIN.AI", "status": "ACTIVE", "kind": "engine"},
+    {"node": "ENG.RISK", "depends_on": ["ENG.BRAIN.AI"], "owner": "ENG.RISK", "status": "ACTIVE", "kind": "engine"},
+    {"node": "ENG.CAPITAL", "depends_on": ["ENG.RISK"], "owner": "ENG.CAPITAL", "status": "ACTIVE", "kind": "engine"},
+    {"node": "ENG.EXECUTION", "depends_on": ["ENG.CAPITAL"], "owner": "ENG.EXECUTION", "status": "ACTIVE", "kind": "engine"},
+    {"node": "ENG.OUTCOME", "depends_on": ["ENG.EXECUTION"], "owner": "ENG.OUTCOME", "status": "ACTIVE", "kind": "engine"},
+    {"node": "ENG.ANALYTICS", "depends_on": ["ENG.OUTCOME"], "owner": "ENG.ANALYTICS", "status": "ACTIVE", "kind": "engine"},
+    {"node": "ENG.PATTERN", "depends_on": ["ENG.FEATURE"], "owner": "ENG.PATTERN", "status": "ACTIVE", "kind": "engine"},
+    {"node": "ENG.STRATEGY", "depends_on": ["ENG.FEATURE", "ENG.MARKET.DATA"], "owner": "ENG.STRATEGY", "status": "ACTIVE", "kind": "engine"},
+    {"node": "ENG.PORTFOLIO", "depends_on": ["ENG.EXECUTION", "ENG.OUTCOME"], "owner": "ENG.PORTFOLIO", "status": "ACTIVE", "kind": "engine"},
+    {"node": "ENG.LEARNING", "depends_on": ["ENG.OUTCOME", "ENG.ANALYTICS", "ENG.PATTERN"], "owner": "ENG.LEARNING", "status": "ACTIVE", "kind": "engine"},
+    {"node": "PROJECTION.DASHBOARD", "depends_on": ["ENG.SCANNER", "ENG.BRAIN.AI", "ENG.RISK", "ENG.CAPITAL"], "owner": "PROJECTION.DASHBOARD", "status": "ACTIVE", "kind": "projection"},
+    {"node": "PROJECTION.MARKET_INTELLIGENCE", "depends_on": ["ENG.STRATEGY"], "owner": "PROJECTION.MARKET_INTELLIGENCE", "status": "ACTIVE", "kind": "projection"},
+    {"node": "PROJECTION.LEARNING", "depends_on": ["ENG.LEARNING", "ENG.ANALYTICS"], "owner": "PROJECTION.LEARNING", "status": "ACTIVE", "kind": "projection"}
+  ]
+}

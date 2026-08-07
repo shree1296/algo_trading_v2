@@ -1,0 +1,20 @@
+{
+  "registry": "PROJECTION_REGISTRY",
+  "version": "1.0.0",
+  "owner": "Projection",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Canonical PROJECTION.* identifiers. Seeded now; consumed by Phase 3 (Projection Services / CQRS).",
+  "dependencies": [
+    {"registry": "EVENT_SCHEMA_REGISTRY", "version_range": ">=1.0.0 <2"},
+    {"registry": "ENGINE_CONTRACT_REGISTRY", "version_range": ">=1.0.0 <2"}
+  ],
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial projection registry", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"id": "PROJECTION.DASHBOARD", "projection": "AI Dashboard", "owner": "ENG.STRATEGY", "service": "dashboard_projection_service", "consumes": ["EVENT.SCANNER.CANDIDATES", "EVENT.OPPORTUNITY.EVALUATED", "EVENT.CAPITAL.ALLOCATED"], "produces": ["api/dashboard"], "refresh_mode": "EVENT_DRIVEN", "version": "1.0.0", "status": "ACTIVE", "replay_support": true},
+    {"id": "PROJECTION.MARKET_INTELLIGENCE", "projection": "Market Intelligence", "owner": "ENG.STRATEGY", "service": "market_intelligence_projection_service", "consumes": ["EVENT.BREADTH.UPDATED", "EVENT.REGIME.UPDATED", "EVENT.SECTOR.ROTATION.UPDATED"], "produces": ["api/market_intelligence"], "refresh_mode": "EVENT_DRIVEN", "version": "1.0.0", "status": "ACTIVE", "replay_support": true},
+    {"id": "PROJECTION.LEARNING", "projection": "AI Learning", "owner": "ENG.LEARNING", "service": "learning_projection_service", "consumes": ["EVENT.OUTCOME.RESOLVED", "EVENT.LEARNING.PROGRESS", "EVENT.MODEL.UPDATED"], "produces": ["api/learning"], "refresh_mode": "EVENT_DRIVEN", "version": "1.0.0", "status": "ACTIVE", "replay_support": true}
+  ]
+}

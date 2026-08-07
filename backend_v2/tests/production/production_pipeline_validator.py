@@ -2,15 +2,15 @@
 """
 Production Pipeline Validator (Release Gate)
 
-Validates Layers 4–8 end‑to‑end using synthetic market data.
+Validates Layers 4-8 end-to-end using synthetic market data.
 Generates JSON and Markdown reports with pass/fail status and scores.
 
 Usage:
     python -m backend_v2.tests.production.production_pipeline_validator
 
 Exit codes:
-    0  – All validation checks passed (production ready)
-    1  – One or more checks failed (release gate blocked)
+    0  - All validation checks passed (production ready)
+    1  - One or more checks failed (release gate blocked)
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
 from backend_v2.core.event_bus import event_bus
 from backend_v2.core.underlying_registry import underlying_registry
 from backend_v2.core.logger import get_logger
-from backend_v2.data.feature_store import connect
+from backend_v2.data.feature_store import connect, DB_PATH as FEATURE_STORE_DB_PATH
 
 # Layer 4
 from backend_v2.layer4_features.feature_engine import FeatureEngine
@@ -184,8 +184,10 @@ class ProductionPipelineValidator:
         logger.info("=" * 70)
         try:
             self._prepare_environment()
+            self._validate_storage_backend()
             self._validate_layer4()
             self._validate_layer5()
+            self._validate_layer45_ready_state()
             self._validate_layer6()
             self._validate_layer7()
             self._validate_layer8()
@@ -264,6 +266,50 @@ class ProductionPipelineValidator:
         self.risk_engine = RiskEngine()
 
     # ------------------------------------------------------------------
+    # Storage backend validation
+    # ------------------------------------------------------------------
+    def _validate_storage_backend(self) -> None:
+        """Validate that the feature_store DB path points to the new backend_v2 location."""
+        logger.info("Validating storage backend...")
+        errors = []
+        result = LayerResult(name="Storage Backend", passed=True, score=100.0)
+
+        try:
+            db_path = Path(FEATURE_STORE_DB_PATH)
+            result.details["db_path"] = str(db_path)
+            result.details["db_parent_exists"] = db_path.parent.exists()
+
+            # Must point to backend_v2/storage/predictions.db
+            if "backend_legacy" in str(db_path).lower():
+                errors.append(f"DB_PATH still points to legacy location: {db_path}")
+            if not str(db_path.resolve()).lower().endswith(("predictions.db", "predictions.sqlite")):
+                errors.append(f"DB_PATH does not end with predictions.db: {db_path}")
+            if "backend_v2" not in str(db_path.resolve()).lower():
+                errors.append(f"DB_PATH not under backend_v2: {db_path}")
+
+            if not db_path.parent.exists():
+                errors.append(f"DB parent directory does not exist: {db_path.parent}")
+            else:
+                # Verify the parent is writable and DB resolvable
+                try:
+                    with connect() as conn:
+                        conn.execute("SELECT 1")
+                    result.details["db_connectable"] = True
+                except Exception as e:
+                    result.details["db_connectable"] = False
+                    errors.append(f"DB not connectable: {e}")
+
+            result.details["expected_prefix"] = "backend_v2/storage/predictions.db"
+        except Exception as e:
+            errors.append(f"Exception during storage backend validation: {e}")
+            logger.exception("Storage backend validation failed")
+
+        result.errors = errors
+        result.passed = len(errors) == 0
+        self.results["storage_backend"] = result
+        logger.info(f"  Storage Backend {'PASS' if result.passed else 'FAIL'} (path={result.details.get('db_path')})")
+
+    # ------------------------------------------------------------------
     # Layer 4 validation
     # ------------------------------------------------------------------
     def _validate_layer4(self) -> None:
@@ -335,9 +381,7 @@ class ProductionPipelineValidator:
             if not meta.get("feature_state"):
                 errors.append("Feature state missing in metadata")
 
-            # 9. Persistence – store the vector and verify it was stored
-            # We need to create a full event-like dict to store
-            # We'll use the _store_feature_vector directly (it's public)
+            # 9. Persistence - store the vector and verify it was stored
             try:
                 self.feature_service._store_feature_vector({
                     "timestamp": vector.get("timestamp"),
@@ -354,7 +398,6 @@ class ProductionPipelineValidator:
                     "contribution_breakdown": {},
                     "detailed_explanation": {},
                 })
-                # Check if snapshot created
                 with connect(self.db_path) as conn:
                     row = conn.execute("SELECT 1 FROM AI_FEATURE_SNAPSHOTS WHERE symbol=?", (vector.get("symbol"),)).fetchone()
                     if not row:
@@ -362,7 +405,7 @@ class ProductionPipelineValidator:
             except Exception as e:
                 errors.append(f"Persistence error: {e}")
 
-            # 10. Event creation – we simulate by building the event
+            # 10. Event creation - we simulate by building the event
             event = self.feature_service._build_contract_vector(
                 chain_snapshot={"spot": self.spot, "symbol": self.symbol},
                 strike_row={"strike": self.spot, "CE": {}, "PE": {}},
@@ -396,7 +439,6 @@ class ProductionPipelineValidator:
         result = LayerResult(name="Layer 5", passed=True, score=0.0)
         try:
             # We need to simulate a feature vector payload and run the scanner manager
-            # Build a feature vector first
             market_data = {
                 "spot": self.spot,
                 "pcr": 1.05,
@@ -418,36 +460,30 @@ class ProductionPipelineValidator:
                 regime_data,
                 chain_aggregate=None,
             )
-            # Build a full payload as expected by ScannerManager.handle_feature_vector
             payload = {
                 "symbol": self.symbol,
                 "features": vector,
                 "normalized_features": vector.get("normalized_features", {}),
                 "market_data": market_data,
                 "underlying_metadata": {},
+                "feature_metadata": vector.get("feature_metadata", {}),
                 "metadata": vector.get("feature_metadata", {}),
                 "timestamp": vector.get("timestamp"),
             }
-            # Run the manager
             self.scanner_manager.handle_feature_vector(payload)
 
-            # Check results
             candidates = self.scanner_manager.get_candidates()
             if not candidates:
                 errors.append("No candidates generated")
             else:
                 result.details["candidate_count"] = len(candidates)
-                # Filter out shadow candidates
                 real_candidates = [c for c in candidates if not c.get("shadow", False)]
                 result.details["real_candidates"] = len(real_candidates)
                 if not real_candidates:
                     errors.append("No real (non-shadow) candidates")
-                # Check scanner execution count – we expect at least some scanners executed
-                # The registry may have multiple scanners, we can check if the manager's scan_count increased
                 if self.scanner_manager._scan_count < 1:
                     errors.append("No scanners executed")
 
-                # Compute quality score: we can look at candidate scores
                 scores = [c.get("score", 0.0) for c in real_candidates]
                 if scores:
                     avg_score = sum(scores) / len(scores)
@@ -467,6 +503,80 @@ class ProductionPipelineValidator:
         logger.info(f"  Layer 5 {'PASS' if result.passed else 'FAIL'} (candidates={result.details.get('real_candidates', 0)})")
 
     # ------------------------------------------------------------------
+    # Layer 4 -> 5 READY-state validation
+    # ------------------------------------------------------------------
+    def _validate_layer45_ready_state(self) -> None:
+        """Drive the live OPTION_CHAIN_UPDATED_EVENT -> process_chain path and
+        assert that state_store reaches READY and the scanner receives events."""
+        logger.info("Validating Layer 4 -> 5 READY-state pipeline...")
+        errors = []
+        result = LayerResult(name="Layer 4->5 Ready State", passed=True, score=0.0)
+
+        try:
+            # Reset state store so we start cold (INITIALIZING), exactly like a
+            # fresh backend boot where only OPTION_CHAIN_UPDATED_EVENT drives L4.
+            state_store.reset()
+            self.scanner_manager._event_count = 0
+            self.scanner_manager._scan_count = 0
+            self.scanner_manager._candidate_count = 0
+
+            start_state = state_store.get_feature_state().value
+            result.details["start_state"] = start_state
+
+            # Feed enough distinct chains so spot_history accumulates to READY.
+            n_chains = 40
+            for i in range(n_chains):
+                spot = 1100.0 + i * 2.0
+                chain_payload = {
+                    "symbol": self.symbol,
+                    "underlying": self.underlying,
+                    "spot": spot,
+                    "max_pain": spot,
+                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "strikes": build_synthetic_chain(spot),
+                }
+                # process_chain seeds state_store via _seed_state_from_chain and
+                # publishes FEATURE_VECTOR_UPDATED_EVENT through feature_manager.
+                vectors = self.feature_service.process_chain(chain_payload)
+                for vector in vectors:
+                    self.scanner_manager.handle_feature_vector(vector)
+
+            end_state = state_store.get_feature_state().value
+            result.details["end_state"] = end_state
+            result.details["events_received"] = self.scanner_manager._event_count
+            result.details["scans_executed"] = self.scanner_manager._scan_count
+            result.details["candidates_generated"] = self.scanner_manager._candidate_count
+
+            if end_state != FeatureState.READY.value:
+                errors.append(f"state_store not READY (got {end_state})")
+            if self.scanner_manager._event_count <= 0:
+                errors.append("Scanner events_received == 0 (warm-up guard still skipping)")
+            if self.scanner_manager._scan_count <= 0:
+                errors.append("Scanner scans_executed == 0")
+
+            candidates = self.scanner_manager.get_candidates()
+            real_candidates = [c for c in candidates if not c.get("shadow", False)]
+            result.details["real_candidates"] = len(real_candidates)
+            if not real_candidates:
+                errors.append("No real candidates populated after reaching READY")
+
+            result.score = 100.0 if not errors else 0.0
+        except Exception as e:
+            errors.append(f"Exception during Layer 4->5 ready-state validation: {e}")
+            logger.exception("Layer 4->5 ready-state validation failed")
+
+        result.errors = errors
+        result.passed = len(errors) == 0
+        self.results["layer45_ready"] = result
+        logger.info(
+            "  Layer 4->5 Ready State %s (state=%s events=%s real_candidates=%s)",
+            "PASS" if result.passed else "FAIL",
+            result.details.get("end_state"),
+            result.details.get("events_received"),
+            result.details.get("real_candidates"),
+        )
+
+    # ------------------------------------------------------------------
     # Layer 6 validation
     # ------------------------------------------------------------------
     def _validate_layer6(self) -> None:
@@ -475,9 +585,6 @@ class ProductionPipelineValidator:
         result = LayerResult(name="Layer 6", passed=True, score=0.0)
 
         try:
-            # Need to get a candidate from Layer 5 (or create one)
-            # We'll create a sample candidate payload
-            # First, get a feature vector
             market_data = {
                 "spot": self.spot,
                 "pcr": 1.05,
@@ -499,7 +606,6 @@ class ProductionPipelineValidator:
                 regime_data,
                 chain_aggregate=None,
             )
-            # Create candidate
             candidate = {
                 "symbol": self.symbol,
                 "scanner_score": 60.0,
@@ -518,7 +624,6 @@ class ProductionPipelineValidator:
                 "underlying_metadata": {},
             }
 
-            # Run probability engine
             prob_result = self.probability_engine.score_candidate(candidate)
             result.details = prob_result
 
@@ -534,7 +639,6 @@ class ProductionPipelineValidator:
             if brain_score < 85.0:
                 errors.append(f"Brain Score {brain_score:.1f} < 85%")
 
-            # Check registry
             if not self.probability_engine.registry.get_count() > 0:
                 errors.append("Probability registry has no specialists")
 
@@ -556,9 +660,6 @@ class ProductionPipelineValidator:
         result = LayerResult(name="Layer 7", passed=True, score=0.0)
 
         try:
-            # Need a probability result. Use the one from Layer 6.
-            # We'll create a candidate with probability/confidence/brain.
-            # For simplicity, we'll reuse the candidate from Layer 6.
             market_data = {
                 "spot": self.spot,
                 "pcr": 1.05,
@@ -602,7 +703,6 @@ class ProductionPipelineValidator:
             confidence = prob_result.get("confidence", 0.0)
             brain_score = prob_result.get("brain_score", 0.0)
 
-            # Create signal payload
             signal_payload = {
                 **candidate,
                 "probability": probability,
@@ -611,33 +711,26 @@ class ProductionPipelineValidator:
                 "win_probability": probability,
             }
 
-            # Generate signal
             signal = self.signal_engine.generate_signal(signal_payload)
             result.details["action"] = signal.action
             result.details["strength"] = signal.strength
             result.details["metadata"] = signal.metadata
 
-            # Validate
             if signal.action not in ("BUY", "SELL", "HOLD", "NO_TRADE"):
                 errors.append(f"Invalid signal action: {signal.action}")
             if signal.strength < 0 or signal.strength > 1:
                 errors.append(f"Signal strength out of range: {signal.strength}")
 
-            # For quality, we can check if the signal is consistent with probability
             if probability > 70 and signal.action in ("BUY", "SELL"):
-                # good
                 pass
             elif probability <= 70 and signal.action == "NO_TRADE":
-                # acceptable
                 pass
             else:
                 errors.append(f"Signal action '{signal.action}' does not align with probability {probability:.1f}")
 
-            # Check confirmation
             if not hasattr(signal, "confirmed") or signal.confirmed is not True:
                 errors.append("Signal not confirmed")
 
-            # Check conflicts (none)
             if signal.metadata.get("conflict_resolution", "NONE") not in ("NONE", "RESOLVED"):
                 errors.append(f"Unresolved conflict: {signal.metadata.get('conflict_resolution')}")
 
@@ -661,7 +754,6 @@ class ProductionPipelineValidator:
         result = LayerResult(name="Layer 8", passed=True, score=0.0)
 
         try:
-            # Build a signal from Layer 7 (reuse)
             market_data = {
                 "spot": self.spot,
                 "pcr": 1.05,
@@ -713,7 +805,6 @@ class ProductionPipelineValidator:
             }
             signal = self.signal_engine.generate_signal(signal_payload)
 
-            # Risk evaluation
             risk_payload = {
                 "symbol": self.symbol,
                 "action": signal.action,
@@ -740,37 +831,30 @@ class ProductionPipelineValidator:
             if not approved:
                 errors.append(f"Risk not approved: {reasons}")
 
-            # Check RR
             rr = risk_result.get("risk_reward_ratio", 0.0)
             if rr < 2.0:
                 errors.append(f"Risk/Reward ratio {rr:.1f} < 2.0")
 
-            # Position size
             pos_size = risk_result.get("position_size", 0)
             if pos_size <= 0:
                 errors.append("Position size invalid")
 
-            # Capital allocation
             cap_alloc = risk_result.get("capital_allocation_percent", 0.0)
             if cap_alloc <= 0 or cap_alloc > 5.0:
                 errors.append(f"Capital allocation {cap_alloc:.1f}% out of range")
 
-            # Spread check
             spread = risk_result.get("spread_ok", False)
             if not spread:
                 errors.append("Spread check failed")
 
-            # Liquidity check
             liquidity = risk_result.get("liquidity_ok", False)
             if not liquidity:
                 errors.append("Liquidity check failed")
 
-            # Stoploss
             stoploss = risk_result.get("stoploss")
             if stoploss is None:
                 errors.append("Stoploss not set")
 
-            # Score: average of risk score (if available)
             risk_score = risk_result.get("risk_score", 0.0)
             result.score = risk_score
 
@@ -792,9 +876,6 @@ class ProductionPipelineValidator:
         result = LayerResult(name="End-to-End", passed=True, score=0.0)
 
         try:
-            # We will simulate a full flow and check that no None, NaN, exceptions, duplicates occur.
-            # We can reuse the Layer 5,6,7,8 runs, but we already did them.
-            # We'll collect all candidate IDs and ensure no duplicates.
             candidates = self.scanner_manager.get_candidates()
             real_candidates = [c for c in candidates if not c.get("shadow", False)]
             if not real_candidates:
@@ -804,22 +885,16 @@ class ProductionPipelineValidator:
                 if len(set(candidate_ids)) != len(candidate_ids):
                     errors.append("Duplicate candidate IDs found")
 
-            # Check that all layers have passed
             for layer_name, layer_res in self.results.items():
                 if not layer_res.passed:
                     errors.append(f"Layer {layer_name} did not pass")
 
-            # Check for NaN/Inf in any numeric value in the final risk or signal result
-            # We'll inspect the last risk result
             risk_result = self.results.get("layer8", {}).details
             for key, value in risk_result.items():
                 if isinstance(value, float):
                     if value != value or value == float("inf"):
                         errors.append(f"NaN/Inf found in risk result: {key}={value}")
 
-            # Check required fields present in final output
-            # The final output is the risk result or the signal result.
-            # We'll ensure the signal has action, strength, and risk has approved.
             signal_result = self.results.get("layer7", {}).details
             if "action" not in signal_result:
                 errors.append("Signal missing 'action'")
@@ -828,9 +903,6 @@ class ProductionPipelineValidator:
 
             if "approved" not in risk_result:
                 errors.append("Risk result missing 'approved'")
-
-            # Check no exceptions (already caught per layer, but we can check overall)
-            # done.
 
         except Exception as e:
             errors.append(f"End-to-end exception: {e}")
@@ -890,7 +962,7 @@ class ProductionPipelineValidator:
             f.write("## Layer Results\n\n")
             for name, res in self.results.items():
                 f.write(f"### {name}\n")
-                f.write(f"- Passed: {'✅' if res.passed else '❌'}\n")
+                f.write(f"- Passed: {'YES' if res.passed else 'NO'}\n")
                 if res.score is not None:
                     f.write(f"- Score: {res.score:.1f}\n")
                 if res.errors:

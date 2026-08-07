@@ -6,41 +6,20 @@ import { DashboardProvider } from "./shared/providers/DashboardProvider";
 
 // ── Lazy-loaded pages ────────────────────────────────────────
 
-const TradingCockpit = lazy(() => import("./trading_cockpit/TradingCockpit"));
 const Dashboard = lazy(() => import("./pages/Dashboard/DashboardPage"));
 const MarketIntelligencePage = lazy(() => import("./market_intelligence/MarketIntelligencePage"));
-const OpportunitiesPage = lazy(() => import("./opportunities/OpportunitiesPage"));
-const OptionAnalyticsPage = lazy(() => import("./option_analytics/OptionAnalyticsPage"));
 const PortfolioPage = lazy(() => import("./portfolio/PortfolioPage"));
 const AILearningPage = lazy(() => import("./ai_learning/AILearningPage"));
 const BacktestingPage = lazy(() => import("./backtesting/BacktestingPage"));
-const MonitoringPage = lazy(() => import("./monitoring/MonitoringPage"));
-const SettingsPage = lazy(() => import("./settings/SettingsPage"));
 
 // ── Module-to-component mapping ──────────────────────────────
 
 const MODULE_COMPONENTS: Record<string, ComponentType> = {
   dashboard: Dashboard,
-  cockpit: TradingCockpit,
   market: MarketIntelligencePage,
-  opportunities: OpportunitiesPage,
-  options: OptionAnalyticsPage,
   portfolio: PortfolioPage,
   learning: AILearningPage,
   backtesting: BacktestingPage,
-  monitoring: MonitoringPage,
-  settings: SettingsPage,
-};
-
-// ── Legacy redirects ─────────────────────────────────────────
-
-const LEGACY_REDIRECTS: Record<string, string> = {
-  "/market-intelligence": "/market",
-  "/option-analytics": "/options",
-  "/ai-learning": "/learning",
-  "/dashboard-v2": "/",
-  "/market-monitor": "/",
-  "/history": "/",
 };
 
 /**
@@ -48,17 +27,14 @@ const LEGACY_REDIRECTS: Record<string, string> = {
  *
  * Architecture:
  *
-*   <Router>
+ *   <Router>
  *     <Suspense>
  *       <Routes>
- *         <Route element={<AppShell />}>   AppShell renders sidebar, header, footer, Outlet
- *           / ........... Dashboard (default landing)
- *           /trading-cockpit ... TradingCockpit
- *           /market ..... MarketIntelligencePage
- *           /options .... OptionAnalyticsPage
- *           ...
+ *         <Route element={<AppShell />}>
+ *           / ............ Dashboard (default landing)
+ *           /portfolio .... Portfolio
+ *           /market ....... Market Intelligence
  *         </Route>
- *         Legacy redirects (old → new paths)
  *         Fallback: unknown → /
  *       </Routes>
  *     </Suspense>
@@ -90,7 +66,6 @@ function App() {
       <Router>
         <Suspense fallback={LOADING_FALLBACK}>
           <Routes>
-            {/* AppShell layout route — renders sidebar, header, footer, and <Outlet /> */}
             <Route element={<AppShell />}>
               {NAVIGATION_MODULES.map((mod) => {
                 const Component = MODULE_COMPONENTS[mod.id];
@@ -99,12 +74,6 @@ function App() {
               })}
             </Route>
 
-            {/* Legacy redirects */}
-            {Object.entries(LEGACY_REDIRECTS).map(([oldPath, newPath]) => (
-              <Route key={oldPath} path={oldPath} element={<Navigate to={newPath} replace />} />
-            ))}
-
-            {/* Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

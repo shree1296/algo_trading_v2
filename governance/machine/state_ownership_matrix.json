@@ -1,0 +1,39 @@
+{
+  "registry": "STATE_OWNERSHIP_MATRIX",
+  "version": "1.0.0",
+  "owner": "Architecture",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "derived_from": "CANONICAL_DATA_DICTIONARY",
+  "description": "Derived ownership matrix. Reuses FIELD.* ids from the data dictionary; one write_owner per field.",
+  "dependencies": [
+    {"registry": "CANONICAL_DATA_DICTIONARY", "version_range": ">=1.0.0 <2"},
+    {"registry": "DOMAIN_MODEL", "version_range": ">=1.0.0 <2"}
+  ],
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial ownership matrix", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"id": "FIELD.OPPORTUNITY.BRAIN.SCORE", "field": "brainScore", "read_owners": ["ENG.BRAIN.AI", "ENG.RISK", "ENG.CAPITAL"], "write_owner": "ENG.BRAIN.AI", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.PROBABILITY", "field": "probability", "read_owners": ["ENG.PROBABILITY", "ENG.RISK", "ENG.BRAIN.AI"], "write_owner": "ENG.PROBABILITY", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.CONFIDENCE", "field": "confidence", "read_owners": ["ENG.PROBABILITY", "ENG.RISK"], "write_owner": "ENG.PROBABILITY", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.EXPECTED.VALUE", "field": "expectedValue", "read_owners": ["ENG.PROBABILITY", "ENG.CAPITAL"], "write_owner": "ENG.PROBABILITY", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.CAPITAL.REQUIRED", "field": "capitalRequired", "read_owners": ["ENG.RISK", "ENG.CAPITAL"], "write_owner": "ENG.RISK", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.QTY", "field": "qty", "read_owners": ["ENG.RISK", "ENG.CAPITAL", "ENG.EXECUTION"], "write_owner": "ENG.RISK", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.STATUS", "field": "status", "read_owners": ["ENG.PROBABILITY", "PROJECTION.DASHBOARD"], "write_owner": "ENG.PROBABILITY", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.RANK", "field": "rank", "read_owners": ["ENG.BRAIN.AI", "PROJECTION.DASHBOARD"], "write_owner": "ENG.BRAIN.AI", "status": "ACTIVE"},
+    {"id": "FIELD.OPPORTUNITY.RANK.DELTA", "field": "rankDelta", "read_owners": ["ENG.BRAIN.AI", "PROJECTION.DASHBOARD"], "write_owner": "ENG.BRAIN.AI", "status": "ACTIVE"},
+    {"id": "FIELD.RISK.POSITION.SIZE", "field": "positionSize", "read_owners": ["ENG.RISK", "ENG.EXECUTION"], "write_owner": "ENG.RISK", "status": "ACTIVE"},
+    {"id": "FIELD.RISK.STOP.LOSS", "field": "stopLoss", "read_owners": ["ENG.RISK", "ENG.EXECUTION"], "write_owner": "ENG.RISK", "status": "ACTIVE"},
+    {"id": "FIELD.RISK.TARGET.1", "field": "target1", "read_owners": ["ENG.RISK", "ENG.EXECUTION"], "write_owner": "ENG.RISK", "status": "ACTIVE"},
+    {"id": "FIELD.RISK.TARGET.2", "field": "target2", "read_owners": ["ENG.RISK", "ENG.EXECUTION"], "write_owner": "ENG.RISK", "status": "ACTIVE"},
+    {"id": "FIELD.CAPITAL.ALLOCATED", "field": "capitalAllocated", "read_owners": ["ENG.CAPITAL", "ENG.EXECUTION", "PROJECTION.DASHBOARD"], "write_owner": "ENG.CAPITAL", "status": "ACTIVE"},
+    {"id": "FIELD.CAPITAL.RESERVED", "field": "reserved", "read_owners": ["ENG.CAPITAL"], "write_owner": "ENG.CAPITAL", "status": "ACTIVE"},
+    {"id": "FIELD.CAPITAL.RISK.BUDGET", "field": "riskBudgetUsed", "read_owners": ["ENG.CAPITAL", "ENG.RISK"], "write_owner": "ENG.CAPITAL", "status": "ACTIVE"},
+    {"id": "FIELD.EXECUTION.FILL.PRICE", "field": "fillPrice", "read_owners": ["ENG.EXECUTION", "ENG.OUTCOME"], "write_owner": "ENG.EXECUTION", "status": "ACTIVE"},
+    {"id": "FIELD.ANALYTICS.OVERALL.ACCURACY", "field": "overallAccuracy", "read_owners": ["ENG.ANALYTICS", "ENG.LEARNING", "PROJECTION.LEARNING"], "write_owner": "ENG.ANALYTICS", "status": "ACTIVE"},
+    {"id": "FIELD.MARKET.REGIME", "field": "regime", "read_owners": ["ENG.STRATEGY", "PROJECTION.MARKET_INTELLIGENCE"], "write_owner": "ENG.STRATEGY", "status": "ACTIVE"},
+    {"id": "FIELD.MARKET.COMPOSITE", "field": "compositeStrength", "read_owners": ["ENG.STRATEGY", "PROJECTION.MARKET_INTELLIGENCE"], "write_owner": "ENG.STRATEGY", "status": "ACTIVE"},
+    {"id": "FIELD.MARKET.BREADTH", "field": "breadthScore", "read_owners": ["ENG.STRATEGY", "PROJECTION.MARKET_INTELLIGENCE"], "write_owner": "ENG.STRATEGY", "status": "ACTIVE"}
+  ]
+}

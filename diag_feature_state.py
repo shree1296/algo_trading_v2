@@ -14,7 +14,13 @@ import sqlite3
 import sys
 
 # Known DB path from feature_store.py
-DB_PATH_KNOWN = "archive/backend_legacy/storage/predictions.db"
+try:
+    from backend_v2.data.feature_store import DB_PATH as FEATURE_STORE_DB_PATH
+    DB_PATH_KNOWN = str(FEATURE_STORE_DB_PATH)
+    _KNOWN_FROM_MODULE = True
+except Exception:
+    DB_PATH_KNOWN = "backend_v2/storage/predictions.db"
+    _KNOWN_FROM_MODULE = False
 
 # Candidate DB files
 candidates = []

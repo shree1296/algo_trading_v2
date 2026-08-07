@@ -1,0 +1,11 @@
+﻿backend_v2\tools\live_engine_verification.py
+backend_v2\tests\test_portfolio_runtime_debug.py
+backend_v2\tests\test_opportunities_runtime_debug.py
+backend_v2\tests\test_frontend_contracts.py
+backend_v2\tests\test_execution_metadata_integrity.py
+backend_v2\tests\test_debug_scanner_router.py
+backend_v2\tests\test_debug_metrics_router.py
+backend_v2\tests\test_debug_inject_route.py
+backend_v2\tests\test_compat_adapter.py
+backend_v2\core\application.py
+backend_v2\api\debug_router.py

@@ -6,7 +6,6 @@ import os
 from contextlib import asynccontextmanager
 
 from backend_v2.api.portfolio_router import router as portfolio_router
-from backend_v2.api.bot_log_router import router as bot_log_router
 from backend_v2.api.bot_log_service import bot_log_service
 from backend_v2.core.current_decision_service import current_decision_service
 from backend_v2.core.engine_trace import engine_trace_recorder
@@ -15,23 +14,16 @@ from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from backend_v2.api.compat_router import router as compat_router
 from backend_v2.api.broker_router import router as broker_router
-from backend_v2.api.debug_metrics_router import router as debug_metrics_router
 from backend_v2.api.debug_router import router as debug_router
 from backend_v2.api.monitoring_router import router as monitoring_router
 from backend_v2.api.option_chain_router import router as option_chain_router
-from backend_v2.api.option_analytics_router import router as option_analytics_router
 from backend_v2.api.learning_router import router as learning_router
 from backend_v2.api.backtest_router import router as backtest_router
 from backend_v2.api.scanner_router import router as scanner_router
-from backend_v2.api.shadow_dashboard_router import router as shadow_dashboard_router
-from backend_v2.api.signal_router import router as signal_router
 from backend_v2.api.websocket_compat import router as websocket_compat_router
 from backend_v2.api.current_decision_router import router as current_decision_router
 from backend_v2.api.dashboard_router import router as dashboard_router
-from backend_v2.api.routes.runtime_debug import router as runtime_debug_router
-from backend_v2.api.routes.debug_inject import router as debug_inject_router
 from backend_v2.api.broker_status_router import router as broker_status_router
-from backend_v2.api.ai_reasoning_router import router as ai_reasoning_router
 from backend_v2.api.opportunities_router import router as opportunities_router
 from backend_v2.api.market_intelligence_router import router as market_intelligence_router
 from backend_v2.services.opportunities_service import opportunities_service
@@ -209,7 +201,6 @@ async def lifespan(app: FastAPI):
         else:
             logger.info('LIVE_TRADING mode: skipping backtest/replay runtime initialization')
 
-
         # Restore persisted last-known quotes to ensure UI has data on first connect
         try:
             from backend_v2.layer1_market.market_state import load_last_known_quotes_from_disk
@@ -225,6 +216,17 @@ async def lifespan(app: FastAPI):
 
         if lifecycle_manager.dependency_container:
             set_dependency_container(lifecycle_manager.dependency_container)
+
+        # Phase 1: register the Enterprise Event Bus in the DI container (additive).
+        # Wraps the legacy event_bus with governance-driven contract validation,
+        # idempotency, ordering, retry and DLQ. Purely additive: the legacy
+        # get_event_bus() path is unchanged.
+        try:
+            from backend_v2.core.dependencies import get_enterprise_event_bus
+            get_enterprise_event_bus()
+            logger.info("Enterprise Event Bus registered in DI container")
+        except Exception:
+            logger.exception("Failed to initialize Enterprise Event Bus")
 
         # Initialize Layer 8.5 LiquidityFilter (after Risk, before Execution)
         try:
@@ -373,20 +375,17 @@ def create_app() -> FastAPI:
     async def root() -> dict[str, str]:
         return {"service": "algo-trading-v2"}
 
-    # Core
+# Core
     app.include_router(compat_router, prefix="/api/v1")
 
     # Dashboard
     app.include_router(dashboard_router, prefix="/api/v1")
-    app.include_router(shadow_dashboard_router, prefix="/api/v1")
     app.include_router(broker_status_router, prefix="/api/v1")
     app.include_router(current_decision_router, prefix="/api/v1")
 
     # Trading
     app.include_router(option_chain_router, prefix="/api/v1")
-    app.include_router(option_analytics_router, prefix="/api/v1")
     app.include_router(scanner_router, prefix="/api/v1")
-    app.include_router(signal_router, prefix="/api/v1")
     app.include_router(broker_router, prefix="/api/v1")
 
     # Portfolio
@@ -400,16 +399,9 @@ def create_app() -> FastAPI:
 
     # Monitoring
     app.include_router(monitoring_router, prefix="/api/v1")
-    app.include_router(bot_log_router)
 
     # Debug
     app.include_router(debug_router)
-    app.include_router(debug_metrics_router)
-    app.include_router(runtime_debug_router)
-    app.include_router(debug_inject_router)
-
-    # AI Reasoning
-    app.include_router(ai_reasoning_router, prefix="/api/v1")
 
     # Opportunities (7 documented endpoints)
     app.include_router(opportunities_router, prefix="/api/v1")

@@ -511,13 +511,18 @@ class ScannerManager:
             vector.setdefault("feature_state", feature_metadata.get("feature_state"))
 
             # ---- Warm-up guard: consume feature_metadata.feature_state ----
+            # INITIALIZING means insufficient data for any meaningful scan.
+            # WARMING_UP and READY both produce valid (if lower-confidence)
+            # feature vectors, so we let them through and tag the candidate
+            # so downstream layers can adjust confidence.
             feature_state = feature_metadata.get("feature_state") or vector.get("feature_state")
-            if feature_state is None:
-                logger.info("Skipping scanners: no feature_state for symbol %s", trace_symbol)
+            if feature_state is None or feature_state == "INITIALIZING":
+                logger.info("Skipping scanners: feature_state=%s for symbol %s", feature_state, trace_symbol)
                 return
-            if feature_state != "READY":
-                logger.info("Skipping scanners during Layer4 %s for symbol %s", feature_state, trace_symbol)
-                return
+
+            # Tag every candidate with its warm-up status so downstream layers
+            # (probability, risk, execution) can scale confidence accordingly.
+            _is_warming = (feature_state == "WARMING_UP")
 
             decision_tree: list[dict[str, Any]] = []
             pipeline_trace_id = trace_id_service.next_id()
@@ -660,6 +665,8 @@ class ScannerManager:
                 if result:
                     logger.info("Scanner %s produced score=%s reason=%s", scanner_name, result.get("score"), result.get("reason"))
                     enhanced = self.enhancer.enhance_candidate(result, vector, market_data)
+                    if _is_warming:
+                        enhanced["warmup_state"] = "WARMING_UP"
 
                     if not _emitted_candidate_enhanced:
                         try:

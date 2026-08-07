@@ -1,0 +1,20 @@
+{
+  "registry": "TIME_ARCHITECTURE",
+  "version": "1.0.0",
+  "owner": "Time",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Seven-time model. Seeded now; consumed by Phase 6 (Replay).",
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial time architecture", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"id": "TIME.T0", "name": "Event Time", "index": 1, "status": "ACTIVE"},
+    {"id": "TIME.T1", "name": "Ingest Time", "index": 2, "status": "ACTIVE"},
+    {"id": "TIME.T2", "name": "Process Time", "index": 3, "status": "ACTIVE"},
+    {"id": "TIME.T3", "name": "Emit Time", "index": 4, "status": "ACTIVE"},
+    {"id": "TIME.T4", "name": "Consume Time", "index": 5, "status": "ACTIVE"},
+    {"id": "TIME.T5", "name": "Application Time", "index": 6, "status": "ACTIVE"},
+    {"id": "TIME.T6", "name": "Replay Time", "index": 7, "status": "ACTIVE"}
+  ]
+}

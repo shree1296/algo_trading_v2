@@ -1,0 +1,28 @@
+{
+  "generated_at": "2024-01-01T00:00:00Z",
+  "git_commit": "seed",
+  "branch": "phase0",
+  "python_version": "3.11",
+  "extractor_version": "1.0.0",
+  "source_paths": [
+    "backend_v2/"
+  ],
+  "records": [
+    {"node": "ENG.MARKET.DATA", "depends_on": [], "owner": "ENG.MARKET.DATA", "status": "ACTIVE"},
+    {"node": "ENG.FEATURE", "depends_on": ["ENG.MARKET.DATA"], "owner": "ENG.FEATURE", "status": "ACTIVE"},
+    {"node": "ENG.SCANNER", "depends_on": ["ENG.FEATURE"], "owner": "ENG.SCANNER", "status": "ACTIVE"},
+    {"node": "ENG.PROBABILITY", "depends_on": ["ENG.SCANNER"], "owner": "ENG.PROBABILITY", "status": "ACTIVE"},
+    {"node": "ENG.BRAIN.AI", "depends_on": ["ENG.PROBABILITY"], "owner": "ENG.BRAIN.AI", "status": "ACTIVE"},
+    {"node": "ENG.RISK", "depends_on": ["ENG.BRAIN.AI"], "owner": "ENG.RISK", "status": "ACTIVE"},
+    {"node": "ENG.CAPITAL", "depends_on": ["ENG.RISK"], "owner": "ENG.CAPITAL", "status": "ACTIVE"},
+    {"node": "ENG.EXECUTION", "depends_on": ["ENG.CAPITAL"], "owner": "ENG.EXECUTION", "status": "ACTIVE"},
+    {"node": "ENG.OUTCOME", "depends_on": ["ENG.EXECUTION"], "owner": "ENG.OUTCOME", "status": "ACTIVE"},
+    {"node": "ENG.ANALYTICS", "depends_on": ["ENG.OUTCOME"], "owner": "ENG.ANALYTICS", "status": "ACTIVE"},
+    {"node": "ENG.STRATEGY", "depends_on": ["ENG.FEATURE", "ENG.MARKET.DATA"], "owner": "ENG.STRATEGY", "status": "ACTIVE"},
+    {"node": "ENG.PORTFOLIO", "depends_on": ["ENG.EXECUTION", "ENG.OUTCOME"], "owner": "ENG.PORTFOLIO", "status": "ACTIVE"},
+    {"node": "ENG.LEARNING", "depends_on": ["ENG.OUTCOME", "ENG.ANALYTICS", "ENG.PATTERN"], "owner": "ENG.LEARNING", "status": "ACTIVE"},
+    {"node": "PROJECTION.DASHBOARD", "depends_on": ["ENG.SCANNER", "ENG.BRAIN.AI", "ENG.RISK", "ENG.CAPITAL"], "owner": "PROJECTION.DASHBOARD", "status": "ACTIVE"},
+    {"node": "PROJECTION.MARKET_INTELLIGENCE", "depends_on": ["ENG.STRATEGY"], "owner": "PROJECTION.MARKET_INTELLIGENCE", "status": "ACTIVE"},
+    {"node": "PROJECTION.LEARNING", "depends_on": ["ENG.LEARNING", "ENG.ANALYTICS"], "owner": "PROJECTION.LEARNING", "status": "ACTIVE"}
+  ]
+}

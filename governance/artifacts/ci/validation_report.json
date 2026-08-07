@@ -1,0 +1,686 @@
+{
+  "error_count": 0,
+  "warning_count": 49,
+  "info_count": 48,
+  "findings": [
+    {
+      "severity": "INFO",
+      "rule": "NO_RUNTIME_LEAK",
+      "message": "No governance module imports a runtime module",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.MARKET.DATA carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.MARKET.DATA"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.MARKET.STATE carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.MARKET.STATE"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.FEATURE carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.FEATURE"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.SCANNER carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.SCANNER"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.PROBABILITY carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.PROBABILITY"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.BRAIN.AI carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.BRAIN.AI"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.RISK carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.RISK"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.EXECUTION carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.EXECUTION"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.OUTCOME carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.OUTCOME"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.ANALYTICS carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.ANALYTICS"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.PATTERN carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.PATTERN"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.LIBRARY carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.LIBRARY"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.LEARNING carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.LEARNING"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.GOVERNANCE carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.GOVERNANCE"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.EXPLAINABILITY carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.EXPLAINABILITY"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.STRATEGY carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.STRATEGY"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.PORTFOLIO carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.PORTFOLIO"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.CAPITAL carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.CAPITAL"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.MEMORY carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.MEMORY"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.PROMOTION carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.PROMOTION"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.MONITORING carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.MONITORING"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry ENG.META.AI carries a version but has no version_lineage",
+      "registry": "engine_contract_registry",
+      "entry_id": "ENG.META.AI"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.BRAIN.SCORE carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.BRAIN.SCORE"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.PROBABILITY.CONFIDENCE carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.PROBABILITY.CONFIDENCE"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.PROBABILITY.EV carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.PROBABILITY.EV"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.STRATEGY.COMPOSITE carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.STRATEGY.COMPOSITE"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.STRATEGY.BREADTH carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.STRATEGY.BREADTH"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.CAPITAL.KELLY carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.CAPITAL.KELLY"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.CAPITAL.RISKBUDGET carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.CAPITAL.RISKBUDGET"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.RISK.POSITIONSIZE carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.RISK.POSITIONSIZE"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.ANALYTICS.ACCURACY carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.ANALYTICS.ACCURACY"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.ANALYTICS.PRECISION carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.ANALYTICS.PRECISION"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.ANALYTICS.RECALL carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.ANALYTICS.RECALL"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.ANALYTICS.F1 carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.ANALYTICS.F1"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.CALIBRATION.ECE carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.CALIBRATION.ECE"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.FEATURE.MOMENTUM carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.FEATURE.MOMENTUM"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.FEATURE.OI carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.FEATURE.OI"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.FEATURE.GREEKS carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.FEATURE.GREEKS"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.FEATURE.VOLATILITY carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.FEATURE.VOLATILITY"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.FEATURE.PCR carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.FEATURE.PCR"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.FEATURE.STRUCTURE carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.FEATURE.STRUCTURE"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry FORMULA.EXECUTION.SLIPPAGE carries a version but has no version_lineage",
+      "registry": "formula_dependency_graph",
+      "entry_id": "FORMULA.EXECUTION.SLIPPAGE"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry PROJECTION.DASHBOARD carries a version but has no version_lineage",
+      "registry": "projection_registry",
+      "entry_id": "PROJECTION.DASHBOARD"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry PROJECTION.MARKET_INTELLIGENCE carries a version but has no version_lineage",
+      "registry": "projection_registry",
+      "entry_id": "PROJECTION.MARKET_INTELLIGENCE"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry PROJECTION.LEARNING carries a version but has no version_lineage",
+      "registry": "projection_registry",
+      "entry_id": "PROJECTION.LEARNING"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry API.DASHBOARD.GET carries a version but has no version_lineage",
+      "registry": "api_contract_registry",
+      "entry_id": "API.DASHBOARD.GET"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry API.OPPORTUNITIES.GET carries a version but has no version_lineage",
+      "registry": "api_contract_registry",
+      "entry_id": "API.OPPORTUNITIES.GET"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry API.HEALTH.GET carries a version but has no version_lineage",
+      "registry": "api_contract_registry",
+      "entry_id": "API.HEALTH.GET"
+    },
+    {
+      "severity": "WARNING",
+      "rule": "VERSION_LINEAGE",
+      "message": "Entry API.LEARNING.GET carries a version but has no version_lineage",
+      "registry": "api_contract_registry",
+      "entry_id": "API.LEARNING.GET"
+    },
+    {
+      "severity": "INFO",
+      "rule": "VERSION_LINEAGE",
+      "message": "Version lineages and dependency version ranges valid",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.BRAIN.SCORE' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.OPPORTUNITY.BRAIN.SCORE"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.PROBABILITY' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.OPPORTUNITY.PROBABILITY"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.CONFIDENCE' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.OPPORTUNITY.CONFIDENCE"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.EXPECTED.VALUE' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.OPPORTUNITY.EXPECTED.VALUE"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.CAPITAL.REQUIRED' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.OPPORTUNITY.CAPITAL.REQUIRED"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.QTY' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.OPPORTUNITY.QTY"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.STATUS' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.OPPORTUNITY.STATUS"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.RANK' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.OPPORTUNITY.RANK"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.OPPORTUNITY.RANK.DELTA' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.OPPORTUNITY.RANK.DELTA"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.RISK.POSITION.SIZE' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.RISK.POSITION.SIZE"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.RISK.STOP.LOSS' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.RISK.STOP.LOSS"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.RISK.TARGET.1' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.RISK.TARGET.1"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.RISK.TARGET.2' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.RISK.TARGET.2"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.CAPITAL.ALLOCATED' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.CAPITAL.ALLOCATED"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.CAPITAL.RESERVED' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.CAPITAL.RESERVED"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.CAPITAL.RISK.BUDGET' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.CAPITAL.RISK.BUDGET"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.EXECUTION.FILL.PRICE' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.EXECUTION.FILL.PRICE"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.ANALYTICS.OVERALL.ACCURACY' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.ANALYTICS.OVERALL.ACCURACY"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.MARKET.REGIME' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.MARKET.REGIME"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.MARKET.COMPOSITE' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.MARKET.COMPOSITE"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.MARKET.BREADTH' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.MARKET.BREADTH"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry engine_runtime_spec reuses source ID 'ENG.MARKET.DATA' (allowed)",
+      "registry": "engine_runtime_spec",
+      "entry_id": "ENG.MARKET.DATA"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry engine_runtime_spec reuses source ID 'ENG.FEATURE' (allowed)",
+      "registry": "engine_runtime_spec",
+      "entry_id": "ENG.FEATURE"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry engine_runtime_spec reuses source ID 'ENG.SCANNER' (allowed)",
+      "registry": "engine_runtime_spec",
+      "entry_id": "ENG.SCANNER"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry engine_runtime_spec reuses source ID 'ENG.CAPITAL' (allowed)",
+      "registry": "engine_runtime_spec",
+      "entry_id": "ENG.CAPITAL"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry engine_runtime_spec reuses source ID 'ENG.EXECUTION' (allowed)",
+      "registry": "engine_runtime_spec",
+      "entry_id": "ENG.EXECUTION"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry failure_recovery reuses source ID 'ENG.MARKET.DATA' (allowed)",
+      "registry": "failure_recovery",
+      "entry_id": "ENG.MARKET.DATA"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry failure_recovery reuses source ID 'ENG.EXECUTION' (allowed)",
+      "registry": "failure_recovery",
+      "entry_id": "ENG.EXECUTION"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry failure_recovery reuses source ID 'ENG.CAPITAL' (allowed)",
+      "registry": "failure_recovery",
+      "entry_id": "ENG.CAPITAL"
+    },
+    {
+      "severity": "INFO",
+      "rule": "REFERENCE_RESOLUTION",
+      "message": "External reference 'EXPLAIN.SCAN.001' (owned by a later phase)",
+      "registry": "decision_registry",
+      "entry_id": "DECISION.SCAN.PROMOTE"
+    },
+    {
+      "severity": "INFO",
+      "rule": "REFERENCE_RESOLUTION",
+      "message": "External reference 'EXPLAIN.PROBABILITY.001' (owned by a later phase)",
+      "registry": "decision_registry",
+      "entry_id": "DECISION.PROBABILITY.ACCEPT"
+    },
+    {
+      "severity": "INFO",
+      "rule": "REFERENCE_RESOLUTION",
+      "message": "External reference 'EXPLAIN.BRAIN.001' (owned by a later phase)",
+      "registry": "decision_registry",
+      "entry_id": "DECISION.BRAIN.APPROVE"
+    },
+    {
+      "severity": "INFO",
+      "rule": "REFERENCE_RESOLUTION",
+      "message": "External reference 'EXPLAIN.RISK.001' (owned by a later phase)",
+      "registry": "decision_registry",
+      "entry_id": "DECISION.RISK.APPROVE"
+    },
+    {
+      "severity": "INFO",
+      "rule": "REFERENCE_RESOLUTION",
+      "message": "External reference 'EXPLAIN.CAPITAL.001' (owned by a later phase)",
+      "registry": "decision_registry",
+      "entry_id": "DECISION.CAPITAL.ALLOCATE"
+    },
+    {
+      "severity": "INFO",
+      "rule": "REFERENCE_RESOLUTION",
+      "message": "External reference 'EXPLAIN.EXECUTION.001' (owned by a later phase)",
+      "registry": "decision_registry",
+      "entry_id": "DECISION.EXECUTE"
+    },
+    {
+      "severity": "INFO",
+      "rule": "REFERENCE_RESOLUTION",
+      "message": "All namespaced references resolve",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "OWNERSHIP",
+      "message": "Ownership matrix valid: single writer per field",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "FORMULA_UNIQUE",
+      "message": "No duplicate formulas; formula graph acyclic",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "EVENT_SCHEMA",
+      "message": "Event schema registry validated",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "DECISION",
+      "message": "Decision registry validated",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "PROJECTION",
+      "message": "Projection registry validated",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "API_CONTRACT",
+      "message": "API contract registry validated",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "ENGINE_CONTRACT",
+      "message": "Engine contract registry validated",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "DEPENDENCY_ACYCLIC",
+      "message": "Dependency graph is acyclic and all references resolve",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "DRIFT",
+      "message": "Drift detection is a Phase 5 concern. Stub active in Phase 0 \u2014 no runtime code is inspected.",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "DASHBOARD_IMMUTABILITY",
+      "message": "Dashboard artifacts are pure governance derivations; no runtime coupling",
+      "registry": null,
+      "entry_id": null
+    }
+  ]
+}

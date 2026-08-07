@@ -1,0 +1,43 @@
+﻿frontend/src\shared\theme\colors.ts:38:// ΓöÇΓöÇ Skeleton Colors ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+frontend/src\shared\components\widget\WidgetBody.tsx:3: * WidgetBody ΓÇö Handles loading / empty / error / content states
+frontend/src\shared\components\widget\WidgetBody.tsx:39:export interface WidgetBodyProps {
+frontend/src\shared\components\widget\WidgetBody.tsx:61:export const DefaultSkeleton: React.FC = () => (
+frontend/src\shared\components\widget\WidgetBody.tsx:187:const WidgetBody: React.FC<WidgetBodyProps> = ({
+frontend/src\shared\components\widget\WidgetBody.tsx:199:    return <>{skeleton || <DefaultSkeleton />}</>;
+frontend/src\shared\components\widget\WidgetBody.tsx:219:export default React.memo(WidgetBody);
+frontend/src\shared\components\widget\index.ts:10:export { default as WidgetBody, DefaultSkeleton, DefaultEmptyState, DefaultErrorState } from "./WidgetBody";
+frontend/src\shared\components\widget\index.ts:11:export type { WidgetBodyProps } from "./WidgetBody";
+frontend/src\shared\components\widget\index.ts:13:export { default as ConnectionStateOverlay } from "./ConnectionStateOverlay";
+frontend/src\shared\components\widget\index.ts:14:export type { ConnectionStateOverlayProps } from "./ConnectionStateOverlay";
+frontend/src\shared\components\widget\ConnectionStateOverlay.tsx:2: * ConnectionStateOverlay ΓÇö Manages disconnected / stale / reconnecting overlay states.
+frontend/src\shared\components\widget\ConnectionStateOverlay.tsx:32:export interface ConnectionStateOverlayProps {
+frontend/src\shared\components\widget\ConnectionStateOverlay.tsx:205:const ConnectionStateOverlay: React.FC<ConnectionStateOverlayProps> = ({
+frontend/src\shared\components\widget\ConnectionStateOverlay.tsx:235:export default React.memo(ConnectionStateOverlay);
+frontend/src\shared\components\StateOverlay.tsx:2:import { SkeletonCard, SkeletonRow } from "./Skeleton";
+frontend/src\shared\components\StateOverlay.tsx:5:interface StateOverlayProps {
+frontend/src\shared\components\StateOverlay.tsx:8:  /** Optional custom loading UI (defaults to SkeletonCard). */
+frontend/src\shared\components\StateOverlay.tsx:31: * StateOverlay ΓÇö renders the correct UI based on widget state.
+frontend/src\shared\components\StateOverlay.tsx:34: *   <StateOverlay state={widgetState}>
+frontend/src\shared\components\StateOverlay.tsx:36: *   </StateOverlay>
+frontend/src\shared\components\StateOverlay.tsx:38:const StateOverlay: React.FC<StateOverlayProps> = ({
+frontend/src\shared\components\StateOverlay.tsx:54:                <SkeletonRow columns={4} />
+frontend/src\shared\components\StateOverlay.tsx:55:                <SkeletonRow columns={4} />
+frontend/src\shared\components\StateOverlay.tsx:56:                <SkeletonRow columns={4} />
+frontend/src\shared\components\StateOverlay.tsx:59:              <SkeletonCard rows={3} columns={2} />
+frontend/src\shared\components\StateOverlay.tsx:242:export default StateOverlay;
+frontend/src\shared\components\Skeleton.tsx:3:interface SkeletonProps {
+frontend/src\shared\components\Skeleton.tsx:15: * Skeleton ΓÇö single pulsing placeholder block.
+frontend/src\shared\components\Skeleton.tsx:20:const Skeleton: React.FC<SkeletonProps> = ({
+frontend/src\shared\components\Skeleton.tsx:41:/** Skeleton card ΓÇö mimics a dashboard card with header + grid of metrics. */
+frontend/src\shared\components\Skeleton.tsx:42:export const SkeletonCard: React.FC<{
+frontend/src\shared\components\Skeleton.tsx:68:        <Skeleton width={120} height={headerHeight} />
+frontend/src\shared\components\Skeleton.tsx:69:        <Skeleton width={60} height={20} borderRadius={999} />
+frontend/src\shared\components\Skeleton.tsx:92:            <Skeleton width="60%" height={8} style={{ marginBottom: 6 }} />
+frontend/src\shared\components\Skeleton.tsx:93:            <Skeleton width="80%" height={14} />
+frontend/src\shared\components\Skeleton.tsx:99:      {rows > 3 && <Skeleton width="90%" height={40} borderRadius={8} />}
+frontend/src\shared\components\Skeleton.tsx:104:/** Skeleton row ΓÇö mimics a table/list row. */
+frontend/src\shared\components\Skeleton.tsx:105:export const SkeletonRow: React.FC<{
+frontend/src\shared\components\Skeleton.tsx:119:        <Skeleton key={i} width="70%" height={10} />
+frontend/src\shared\components\Skeleton.tsx:125:export default React.memo(Skeleton);
+frontend/src\Dashboard\styles\dashboard.css:32:  /* Skeleton */
+frontend/src\Dashboard\styles\dashboard.css:147:   Skeleton (shimmer effect)

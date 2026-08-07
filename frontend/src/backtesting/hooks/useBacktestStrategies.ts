@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { getBacktestStrategies } from "../services/backtestApi";
-import { usePolling as useSharedPolling } from "../../dashboard_v2/Hooks/usePolling";
+import { usePolling as useSharedPolling } from "../../shared/hooks/usePolling";
 import type { BacktestStrategiesResponse } from "../types/strategy";
 
 const DEFAULT: BacktestStrategiesResponse = { strategies: [] };

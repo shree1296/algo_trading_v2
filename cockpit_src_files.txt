@@ -1,0 +1,4 @@
+﻿frontend/src\Dashboard\widgets\StatsRow\useScannerStatus.ts
+frontend/src\Dashboard\widgets\StatsRow\types.ts
+frontend/src\Dashboard\widgets\StatsRow\StatsRow.tsx
+frontend/src\Dashboard\widgets\StatsRow\scannerApi.ts

@@ -1,0 +1,7 @@
+﻿frontend/src\shared\theme\colors.ts
+frontend/src\shared\components\widget\WidgetBody.tsx
+frontend/src\shared\components\widget\index.ts
+frontend/src\shared\components\widget\ConnectionStateOverlay.tsx
+frontend/src\Dashboard\styles\dashboard.css
+frontend/src\shared\components\Skeleton.tsx
+frontend/src\shared\components\StateOverlay.tsx

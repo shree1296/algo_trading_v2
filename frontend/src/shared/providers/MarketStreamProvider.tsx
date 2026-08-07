@@ -6,8 +6,8 @@
  *
  * Architecture:
  *
- *   MarketStreamProvider
- *   ├── WebSocket connection (index-stream + bot-log)
+*   MarketStreamProvider
+ *   ├── WebSocket connection (index-stream)
  *   ├── HTTP polling fallback
  *   ├── Instrument registry
  *   ├── Connection state tracker
@@ -15,8 +15,7 @@
  *       ├── MarketTick[] (all instruments)
  *       ├── MarketAnalytics[] (per instrument)
  *       ├── OptionChainSnapshot[] (per instrument)
- *       ├── MarketStreamHealth
- *       └── TradingCockpit stream (scanner, execution, events)
+ *       └── MarketStreamHealth
  *
  * Golden Rule:
  *   Every widget reads from this provider.
@@ -54,15 +53,9 @@ const INDEX_WS_URL =
     (window as unknown as { REACT_APP_WS_URL?: string }).REACT_APP_WS_URL) ||
   "ws://127.0.0.1:8000/api/v1/ws/index-stream";
 
-const BOTLOG_WS_URL =
-  (typeof window !== "undefined" &&
-    (window as unknown as { REACT_APP_WS_URL?: string }).REACT_APP_WS_URL) ||
-  "ws://localhost:8000/api/v2/ws/bot-log";
-
 // ── HTTP poll interval (fallback when WebSocket is disconnected) ──
 
 const POLL_INTERVAL_MS = 1000;
-const STALE_AFTER_MS = 3000;
 const DISCONNECTED_AFTER_MS = 10000;
 
 // ── Context shape ─────────────────────────────────────────────────

@@ -1,30 +1,24 @@
 /**
  * ================================================================
- * DashboardProvider — Composes all shared providers
+ * DashboardProvider — Composes shared providers
  * Layer 0 — Shared Infrastructure
  * ================================================================
  *
  * Wraps the entire application with:
- *   1. PollingCacheProvider — shared polling cache (one timer per endpoint)
- *   2. MarketStreamProvider — single source of truth for market data
- *   3. TradingCockpitProvider — scanner/execution/events
+ *   1. MarketStreamProvider — single source of truth for market data
  *
- * Every page reads from these providers. No widget creates its own
+ * Every page reads from this provider. No widget creates its own
  * data pipeline.
  *
- * Provider Ownership:
- *   - PollingCacheProvider owns: REST polling cache (VIX, health, learning, etc.)
- *   - MarketStreamProvider owns: index data, market summary, option chain, analytics
- *   - TradingCockpitProvider owns: scanner events, AI decisions, execution, orders
+ * Polling is handled by the shared `usePolling` hook (module-level cache),
+ * so no separate polling-cache provider is required.
  *
  * ================================================================
  */
 
 import { type ReactNode } from "react";
-import { useDashboardRefreshManager } from "../../dashboard_v2/Hooks/useDashboardRefreshManager";
-import { TradingCockpitProvider } from "../../dashboard_v2/Hooks/useTradingCockpitStream";
+import { useDashboardRefreshManager } from "../hooks/useDashboardRefreshManager";
 import { MarketStreamProvider } from "./MarketStreamProvider";
-import { PollingCacheProvider } from "./PollingCacheProvider";
 
 interface DashboardProviderProps {
   children: ReactNode;
@@ -33,23 +27,9 @@ interface DashboardProviderProps {
 /**
  * Root provider for the entire dashboard.
  * Wrap this around <Router> in App.tsx.
- *
- * Order matters:
- *   PollingCacheProvider (outermost — no deps)
- *   MarketStreamProvider (inner — may use polling)
- *   TradingCockpitProvider (innermost — may use market + polling)
  */
 export function DashboardProvider({ children }: DashboardProviderProps) {
   useDashboardRefreshManager();
 
-  return (
-    <PollingCacheProvider>
-      <MarketStreamProvider>
-        <TradingCockpitProvider>
-          {children}
-        </TradingCockpitProvider>
-      </MarketStreamProvider>
-    </PollingCacheProvider>
-  );
+  return <MarketStreamProvider>{children}</MarketStreamProvider>;
 }
-

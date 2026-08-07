@@ -1,0 +1,35 @@
+{
+  "generated_at": "2024-01-01T00:00:00Z",
+  "git_commit": "seed",
+  "branch": "phase0",
+  "python_version": "3.11",
+  "extractor_version": "1.0.0",
+  "source_paths": [
+    "backend_v2/layer4_features/feature_engine.py",
+    "backend_v2/layer6_probability/",
+    "backend_v2/layer8_risk/",
+    "backend_v2/layer19_capital/"
+  ],
+  "records": [
+    {"id": "FORMULA.BRAIN.SCORE", "formula": "Brain Score (0-100) composite", "owner": "ENG.BRAIN.AI", "depends_on": ["FORMULA.PROBABILITY.CONFIDENCE", "FORMULA.FEATURE.MOMENTUM"], "status": "ACTIVE"},
+    {"id": "FORMULA.PROBABILITY.CONFIDENCE", "formula": "Confidence (0-100)", "owner": "ENG.PROBABILITY", "depends_on": ["FORMULA.CALIBRATION.ECE"], "status": "ACTIVE"},
+    {"id": "FORMULA.PROBABILITY.EV", "formula": "Expected Value (R)", "owner": "ENG.PROBABILITY", "depends_on": [], "status": "ACTIVE"},
+    {"id": "FORMULA.STRATEGY.COMPOSITE", "formula": "Market Composite Strength", "owner": "ENG.STRATEGY", "depends_on": ["FORMULA.STRATEGY.BREADTH"], "status": "ACTIVE"},
+    {"id": "FORMULA.STRATEGY.BREADTH", "formula": "Breadth Score", "owner": "ENG.STRATEGY", "depends_on": [], "status": "ACTIVE"},
+    {"id": "FORMULA.CAPITAL.KELLY", "formula": "Kelly Fraction", "owner": "ENG.CAPITAL", "depends_on": [], "status": "ACTIVE"},
+    {"id": "FORMULA.CAPITAL.RISKBUDGET", "formula": "Risk Budget Used %", "owner": "ENG.CAPITAL", "depends_on": [], "status": "ACTIVE"},
+    {"id": "FORMULA.RISK.POSITIONSIZE", "formula": "Position Size", "owner": "ENG.RISK", "depends_on": ["FORMULA.CAPITAL.RISKBUDGET"], "status": "ACTIVE"},
+    {"id": "FORMULA.ANALYTICS.ACCURACY", "formula": "Accuracy", "owner": "ENG.ANALYTICS", "depends_on": [], "status": "ACTIVE"},
+    {"id": "FORMULA.ANALYTICS.PRECISION", "formula": "Precision", "owner": "ENG.ANALYTICS", "depends_on": [], "status": "ACTIVE"},
+    {"id": "FORMULA.ANALYTICS.RECALL", "formula": "Recall", "owner": "ENG.ANALYTICS", "depends_on": [], "status": "ACTIVE"},
+    {"id": "FORMULA.ANALYTICS.F1", "formula": "F1", "owner": "ENG.ANALYTICS", "depends_on": ["FORMULA.ANALYTICS.PRECISION", "FORMULA.ANALYTICS.RECALL"], "status": "ACTIVE"},
+    {"id": "FORMULA.CALIBRATION.ECE", "formula": "Expected Calibration Error", "owner": "ENG.ANALYTICS", "depends_on": [], "status": "ACTIVE"},
+    {"id": "FORMULA.FEATURE.MOMENTUM", "formula": "Momentum Score", "owner": "ENG.FEATURE", "depends_on": [], "status": "ACTIVE"},
+    {"id": "FORMULA.FEATURE.OI", "formula": "Open Interest Score", "owner": "ENG.FEATURE", "depends_on": [], "status": "ACTIVE"},
+    {"id": "FORMULA.FEATURE.GREEKS", "formula": "Greeks Score", "owner": "ENG.FEATURE", "depends_on": [], "status": "ACTIVE"},
+    {"id": "FORMULA.FEATURE.VOLATILITY", "formula": "Volatility Score", "owner": "ENG.FEATURE", "depends_on": [], "status": "ACTIVE"},
+    {"id": "FORMULA.FEATURE.PCR", "formula": "PCR Score", "owner": "ENG.FEATURE", "depends_on": [], "status": "ACTIVE"},
+    {"id": "FORMULA.FEATURE.STRUCTURE", "formula": "Market Structure Score", "owner": "ENG.FEATURE", "depends_on": [], "status": "ACTIVE"},
+    {"id": "FORMULA.EXECUTION.SLIPPAGE", "formula": "Slippage", "owner": "ENG.EXECUTION", "depends_on": [], "status": "ACTIVE"}
+  ]
+}

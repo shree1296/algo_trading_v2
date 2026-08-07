@@ -1,0 +1,11 @@
+﻿frontend/src\Dashboard\widgets\StatsRow\useScannerStatus.ts:2:import { getScannerStatus, getScannerRuntime, getScannerCandidates } from "./scannerApi";
+frontend/src\Dashboard\widgets\StatsRow\useScannerStatus.ts:3:import type { ScannerStatus, ScannerRuntime, ScannerCandidates } from "./types";
+frontend/src\Dashboard\widgets\StatsRow\useScannerStatus.ts:13:export function useScannerCandidates() {
+frontend/src\Dashboard\widgets\StatsRow\useScannerStatus.ts:14:  return useWidgetData<ScannerCandidates>(
+frontend/src\Dashboard\widgets\StatsRow\useScannerStatus.ts:15:    getScannerCandidates,
+frontend/src\Dashboard\widgets\StatsRow\types.ts:23:export interface ScannerCandidates {
+frontend/src\Dashboard\widgets\StatsRow\StatsRow.tsx:3:import { useScannerStatus, useScannerCandidates } from "./useScannerStatus";
+frontend/src\Dashboard\widgets\StatsRow\StatsRow.tsx:29:  const candidates = useScannerCandidates();
+frontend/src\Dashboard\widgets\StatsRow\scannerApi.ts:2:import type { ScannerStatus, ScannerRuntime, ScannerCandidates } from "./types";
+frontend/src\Dashboard\widgets\StatsRow\scannerApi.ts:14:export async function getScannerCandidates(): Promise<ScannerCandidates> {
+frontend/src\Dashboard\widgets\StatsRow\scannerApi.ts:15:  const resp = await dashboardApiClient.get<ScannerCandidates>("/api/v1/scanner/candidates");

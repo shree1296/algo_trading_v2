@@ -126,6 +126,28 @@ def get_event_bus() -> Any:
     return bus
 
 
+def get_enterprise_event_bus() -> Any:
+    """Get the Phase 1 Enterprise Event Bus (lazy singleton, additive).
+
+    Wraps the legacy ``event_bus`` and adds envelope versioning, idempotency,
+    ordering, contract validation against the governance EVENT_SCHEMA_REGISTRY,
+    retry, and DLQ. Purely additive: legacy ``get_event_bus()`` callers are
+    untouched. If ``event_bus`` is not registered yet, returns None.
+    """
+    container = get_container()
+    eb = container.resolve("enterprise_event_bus")
+    if eb is not None:
+        return eb
+    legacy = container.resolve("event_bus")
+    if legacy is None:
+        return None
+    from backend_v2.eventbus.instance import _create_enterprise_bus
+
+    eb = _create_enterprise_bus(legacy)
+    container.register("enterprise_event_bus", eb)
+    return eb
+
+
 def get_market_cache() -> Any:
     """Get MarketCache service from container."""
     container = get_container()
@@ -1394,9 +1416,10 @@ def get_portfolio_service() -> Any:
 
 
 __all__ = [
-    "set_dependency_container",
-    "get_container",
+"set_dependency_container",
+"get_container",
     "get_event_bus",
+    "get_enterprise_event_bus",
     "get_market_cache",
     "get_market_feed",
     "get_client_websocket",

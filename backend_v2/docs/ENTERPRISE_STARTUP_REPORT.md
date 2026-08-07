@@ -1,7 +1,7 @@
 # Enterprise Startup Report
 
 - Status: READY
-- Timestamp: 2026-08-05 13:23:33
+- Timestamp: 2026-08-06 21:06:48
 
 ## Initialization order
 
@@ -22,9 +22,9 @@
 
 ## Startup timings
 
-- lifecycle_ready_seconds: 9.796
-- health_check_seconds: 9.796
-- startup_complete_seconds: 20.671
+- lifecycle_ready_seconds: 9.875
+- health_check_seconds: 9.875
+- startup_complete_seconds: 25.219
 - server_thread_started: True
 
 ## Registered services
@@ -400,6 +400,7 @@
 - market_snapshot
 - market_close
 - end_of_day
+- cleanup_stale_quotes
 
 ## Event Bus subscribers
 
@@ -423,6 +424,51 @@
 - PORTFOLIO_SUMMARY_EVENT
 - CAPITAL_SUMMARY_EVENT
 - MARKET_MEMORY_SUMMARY_EVENT
+- MARKET_CONNECTED
+- WEBSOCKET_CONNECTED
+- MARKET_OPEN
+- MARKET_CLOSE
+- SCANNER_PROGRESS_EVENT
+- SCANNER_STAGE_EVENT
+- SCANNER_REJECT_EVENT
+- PROBABILITY_ENGINE_FAILED
+- RISK_ENGINE_INVOKED
+- RISK_BLOCKED_EVENT
+- AUTO_TRADING_APPROVED_EVENT
+- AUTO_TRADING_BLOCKED_EVENT
+- ORDER_BUILD_STARTED
+- ORDER_VALIDATED
+- ORDER_SUBMITTED
+- ORDER_REJECTED
+- EXECUTION_CREATED_EVENT
+- ORDER_EXECUTED_EVENT
+- POSITION_OPENED
+- POSITION_CLOSED
+- TRADE_RECORDED
+- EDGE_RECALCULATED
+- ADAPTIVE_FILTER_PASS
+- ADAPTIVE_FILTER_FAIL
+- SCAN_STARTED
+- LIQUIDITY_APPROVED_EVENT
+- LIQUIDITY_REJECTED_EVENT
+- CAPITAL_ALLOCATED_EVENT
+- CAPITAL_REJECTED_EVENT
+- OUTCOME_RESOLVED_EVENT
+- POSITION_CLOSED_EVENT
+- TRADE_EXECUTED_EVENT
+- CORRELATION_UPDATED_EVENT
+- EXPOSURE_UPDATED_EVENT
+- SECTOR_RISK_EVENT
+- INDEX_RISK_EVENT
+- BREADTH_UPDATED_EVENT
+- MONEY_FLOW_UPDATED_EVENT
+- MARKET_COMPOSITE_UPDATED_EVENT
+- SECTOR_ROTATION_UPDATED_EVENT
+- RELATIVE_STRENGTH_UPDATED_EVENT
+- INDUSTRY_RANKING_UPDATED_EVENT
+- MARKET_LEADERS_UPDATED_EVENT
+- HEATMAP_UPDATED_EVENT
+- MARKET_COMMENTARY_UPDATED_EVENT
 
 ## Repositories
 
@@ -453,7 +499,10 @@
     "Layer1 MarketFeed": "READY",
     "Layer1 MarketCache": "READY",
     "Layer1 SubscriptionManager": "READY",
-    "Layer1 EventBus": "READY",
+    "Layer1 EventBus": {
+      "status": "RUNNING",
+      "loop": "ProactorEventLoop"
+    },
     "Layer1 ClientWebsocket": "READY",
     "Layer1 MarketStatusService": "READY",
     "Layer1 MarketSnapshotService": "READY",
@@ -641,7 +690,7 @@
   "reason": "Frontend started successfully",
   "url": "http://127.0.0.1:5173",
   "process": null,
-  "process_pid": 16196
+  "process_pid": 2940
 }
 
 ## Route checks
@@ -650,7 +699,7 @@
 - /openapi.json: FAILED (None)
 - /health: FAILED (None)
 - /api/v1/system/health: FAILED (None)
-- /api/v1/shadow/dashboard: FAILED (None)
+- /api/v1/shadow/dashboard: FAILED (404)
 
 ## FastAPI routes
 
@@ -677,7 +726,6 @@
 - /api/v1/dashboard/header: GET
 - /api/v1/dashboard/market: GET
 - /api/v1/dashboard/analytics: GET
-- /api/v1/shadow/dashboard: GET
 - /api/v1/broker/connection-status: GET
 - /api/v1/current-decision: GET
 - /api/v1/scanner/current-decision: GET
@@ -686,14 +734,6 @@
 - /api/v1/market/index-cards: GET
 - /api/v1/market/nifty-option-chain: GET
 - /api/v1/market/banknifty-option-chain: GET
-- /api/v1/option-analytics/summary: GET
-- /api/v1/option-analytics/chain: GET
-- /api/v1/option-analytics/greeks: GET
-- /api/v1/option-analytics/iv-smile: GET
-- /api/v1/option-analytics/pcr-maxpain: GET
-- /api/v1/option-analytics/oi: GET
-- /api/v1/option-analytics/intraday: GET
-- /api/v1/option-analytics/insights: GET
 - /api/v1/scanner/start: POST
 - /api/v1/scanner/stop: POST
 - /api/v1/scanner/status: GET
@@ -702,14 +742,6 @@
 - /api/v1/scanner/candidates: GET
 - /api/v1/scanner/config: GET
 - /api/v1/scanner/runtime: GET
-- /api/v1/signals/live: GET
-- /api/v1/signals/history: GET
-- /api/v1/signals/latest: GET
-- /api/v1/signals/archive: GET
-- /api/v1/signals/active: GET
-- /api/v1/signals/performance: GET
-- /api/v1/signals/explain: GET
-- /api/v1/signals/{symbol}: GET
 - /api/v1/zerodha/login-url: GET
 - /api/v1/callback: GET
 - /api/v1/zerodha/callback: GET
@@ -782,19 +814,6 @@
 - /debug/database: GET
 - /debug/pipeline-trace: GET
 - /debug/pipeline: GET
-- /debug/metrics: GET
-- /debug/runtime: GET
-- /debug/opportunities-runtime: GET
-- /debug/sector-rotation-runtime: GET
-- /debug/composite-runtime: GET
-- /debug/portfolio-runtime: GET
-- /debug/engine-trace: GET
-- /api/v2/runtime/services: GET
-- /api/v2/runtime/eventbus: GET
-- /api/v2/runtime/engine-trace: GET
-- /debug/production-validation: GET
-- /debug/inject_candidate: POST
-- /api/v1/ai/reasoning: GET
 - /api/v1/opportunities: GET
 - /api/v1/opportunities/summary: GET
 - /api/v1/opportunities/{opportunity_id}: GET
@@ -816,9 +835,8 @@
 ## WebSocket status
 
 {
-  "route_count": 8,
+  "route_count": 7,
   "routes": [
-    "/api/v2/ws/bot-log",
     "/market-stream",
     "/sim-stream",
     "/api/v1/ws/market",
@@ -831,12 +849,13 @@
 
 ## Warnings
 
-- [FAIL] MarketFeed not connected (status=DISCONNECTED)
+- [FAIL] Broker session is invalid or expired
+- [FAIL] MarketFeed not connected (status=AUTH_REQUIRED)
 - Route check failed for /docs: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
 - Route check failed for /openapi.json: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
 - Route check failed for /health: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
 - Route check failed for /api/v1/system/health: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
-- Route check failed for /api/v1/shadow/dashboard: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+- Route check failed for /api/v1/shadow/dashboard: HTTP Error 404: Not Found
 
 ## Errors
 

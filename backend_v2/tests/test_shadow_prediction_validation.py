@@ -3,10 +3,6 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
-
-from backend_v2.api.shadow_dashboard_router import router as shadow_router
 from backend_v2.core.event_bus import EventBus
 from backend_v2.layer10_outcomes.prediction_lifecycle_manager import PredictionLifecycleManager
 from backend_v2.layer10_outcomes.shadow_report_generator import ShadowReportGenerator
@@ -145,16 +141,3 @@ def test_shadow_report_generator_emits_json_csv_and_markdown(tmp_path: Path) -> 
     assert report["json_path"].endswith(".json")
     assert report["csv_path"].endswith(".csv")
     assert report["markdown_path"].endswith(".md")
-
-
-def test_shadow_dashboard_api_exposes_shadow_metrics() -> None:
-    app = FastAPI()
-    app.include_router(shadow_router, prefix="/api/v1")
-    client = TestClient(app)
-
-    response = client.get("/api/v1/shadow/dashboard")
-    assert response.status_code == 200
-    payload = response.json()
-    assert payload["active_predictions"] >= 0
-    assert payload["accuracy"] >= 0.0
-    assert payload["strategy_leaderboard"]

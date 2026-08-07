@@ -1,0 +1,38 @@
+{
+  "registry": "ENGINE_CONTRACT_REGISTRY",
+  "version": "1.0.0",
+  "owner": "Engine Contract",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Canonical ENG.* engine contracts. Seeded now; consumed by Phase 2 (Engine Contract). Supports future plugin engines.",
+  "dependencies": [
+    {"registry": "DOMAIN_MODEL", "version_range": ">=1.0.0 <2"}
+  ],
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial engine contracts", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"id": "ENG.MARKET.DATA", "engine": "Market Data Engine", "layer": "layer1_market", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.MARKET.STATE", "engine": "Market State Engine", "layer": "layer2_state", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.FEATURE", "engine": "Feature Engineering", "layer": "layer4_features", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.SCANNER", "engine": "Scanner Engine", "layer": "layer5_scanners", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.PROBABILITY", "engine": "Probability Engine", "layer": "layer6_probability", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.BRAIN.AI", "engine": "Brain AI", "layer": "layer6_probability/brain_score_engine + layer7_signals", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.RISK", "engine": "Risk Engine", "layer": "layer8_risk", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.EXECUTION", "engine": "Execution Engine", "layer": "layer9_execution", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.OUTCOME", "engine": "Outcome Engine", "layer": "layer10_outcomes", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.ANALYTICS", "engine": "Analytics Engine", "layer": "layer11_analytics", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.PATTERN", "engine": "Pattern Discovery Engine", "layer": "layer12_patterns", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.LIBRARY", "engine": "Library Engine", "layer": "layer13_library", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.LEARNING", "engine": "Learning Engine", "layer": "layer14_learning", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.GOVERNANCE", "engine": "Governance Engine", "layer": "layer15_governance", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.EXPLAINABILITY", "engine": "Explainability Engine", "layer": "layer16_explainability", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.STRATEGY", "engine": "Strategy Engine", "layer": "layer17_strategy + market_intelligence", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.PORTFOLIO", "engine": "Portfolio Engine", "layer": "layer18_portfolio", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.CAPITAL", "engine": "Capital Allocation Engine", "layer": "layer19_capital", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.MEMORY", "engine": "Market Memory Engine", "layer": "layer20_market_memory", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.PROMOTION", "engine": "Promotion Engine", "layer": "layer22_promotion", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.MONITORING", "engine": "Monitoring Engine", "layer": "layer23_monitoring", "contract_version": "1.0", "status": "ACTIVE"},
+    {"id": "ENG.META.AI", "engine": "Meta AI", "layer": "layer14_learning (meta)", "contract_version": "1.0", "status": "ACTIVE"}
+  ]
+}

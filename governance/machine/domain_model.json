@@ -1,0 +1,22 @@
+{
+  "registry": "DOMAIN_MODEL",
+  "version": "1.0.0",
+  "owner": "Architecture",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Canonical ENTITY.* domain entities: owner, aggregate root, and lifecycle state machine.",
+  "dependencies": [
+    {"registry": "CANONICAL_DATA_DICTIONARY", "version_range": ">=1.0.0 <2"}
+  ],
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial domain model", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"id": "ENTITY.OPPORTUNITY", "entity": "Opportunity", "owner": "ENG.BRAIN.AI", "aggregate_root": true, "lifecycle": "CANDIDATE -> EVALUATED -> APPROVED -> ALLOCATED -> EXECUTED -> CLOSED", "state_machine": true, "status": "ACTIVE", "events_emitted": ["EVENT.OPPORTUNITY.EVALUATED", "EVENT.OPPORTUNITY.APPROVED"]},
+    {"id": "ENTITY.CANDIDATE", "entity": "Candidate", "owner": "ENG.SCANNER", "aggregate_root": true, "lifecycle": "SCANNED -> EVALUATED -> PROMOTED", "state_machine": true, "status": "ACTIVE", "events_emitted": ["EVENT.SCANNER.CANDIDATES"]},
+    {"id": "ENTITY.ORDER", "entity": "Order", "owner": "ENG.EXECUTION", "aggregate_root": true, "lifecycle": "CREATED -> FILLED | REJECTED", "state_machine": true, "status": "ACTIVE", "events_emitted": ["EVENT.ORDER.CREATED", "EVENT.ORDER.FILLED", "EVENT.ORDER.REJECTED"]},
+    {"id": "ENTITY.POSITION", "entity": "Position", "owner": "ENG.PORTFOLIO", "aggregate_root": true, "lifecycle": "OPENED -> CLOSED", "state_machine": true, "status": "ACTIVE", "events_emitted": ["EVENT.POSITION.OPENED", "EVENT.POSITION.CLOSED"]},
+    {"id": "ENTITY.CAPITAL", "entity": "Capital", "owner": "ENG.CAPITAL", "aggregate_root": true, "lifecycle": "AVAILABLE -> ALLOCATED -> RESERVED", "state_machine": true, "status": "ACTIVE", "events_emitted": ["EVENT.CAPITAL.ALLOCATED"]},
+    {"id": "ENTITY.MARKET_SNAPSHOT", "entity": "Market Snapshot", "owner": "ENG.MARKET.DATA", "aggregate_root": true, "lifecycle": "OPEN -> LIVE -> CLOSE", "state_machine": true, "status": "ACTIVE", "events_emitted": ["EVENT.MARKET.OPEN", "EVENT.MARKET.CLOSE", "EVENT.MARKET.TICK"]}
+  ]
+}

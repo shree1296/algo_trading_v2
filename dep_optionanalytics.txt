@@ -1,0 +1,3 @@
+﻿backend_v2\core\application.py
+backend_v2\api\option_analytics_router.py
+backend_v2\services\option_analytics_projection_service.py

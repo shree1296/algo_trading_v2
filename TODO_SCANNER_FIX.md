@@ -1,14 +1,17 @@
-# Scanner Leaderboard Fix + Production Pipeline Certification
+# TODO: Layer5 Scanner warm-up guard fix
 
-## Root Causes Found
-1. **Bug 1 (Primary)**: Scanner derived scores (`momentum_score`, `oi_score`, `greeks_score`, etc.) are stored nested under `vector["derived_scores"]`, but Layer 5 scanners read them at top-level → always 0 → all candidates filtered → only shadow candidates → empty leaderboard.
-2. **Bug 2 (Secondary)**: Option symbol resolves to `UNKNOWN` because `_get_option_contract` never populates `tradingsymbol` from flattened `ce_*`/`pe_*` fields.
+## Root cause
+- Layer 5 scanner's warm-up guard skips all events because state_store never
+  reaches READY (only seeded by raw TICK_UPDATE_EVENT via process_tick, but the
+  live pipeline is driven by OPTION_CHAIN_UPDATED_EVENT which never updated
+  state_store).
+- DB path pointed to legacy `archive/backend_legacy/storage/predictions.db`.
 
-## Steps
-- [ ] Fix 1: Flatten derived scores to top-level in `feature_engine.py build_feature_vector`
-- [ ] Fix 2: Populate `tradingsymbol` in `feature_service.py _get_option_contract`
-- [ ] Fix 3 (defensive): Make scanners read derived_scores fallback in `scanner_registry.py`
-- [ ] Verify with `debug_full_pipeline.py` that non-shadow candidates are produced
-- [ ] Extend `production_pipeline_validator.py` to certify full pipeline (Layers 0-22)
-- [ ] Run production validator against live application
-- [ ] Iterate until no blockers remain
+## Plan
+- [x] Fix feature_store.py DB_PATH -> backend_v2/storage/predictions.db
+- [x] Fix feature_service.process_chain() to seed state_store with real chain
+      spot/oi/volume from OPTION_CHAIN_UPDATED_EVENT so READY is reached naturally
+- [x] Update diag_feature_state.py DB path
+- [x] Extend production_pipeline_validator.py to validate backend_v2 DB path +
+      Layer4->5 READY state
+- [ ] Restart backend and verify scanner events_received > 0 and candidates populate

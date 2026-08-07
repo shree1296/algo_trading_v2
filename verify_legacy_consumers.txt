@@ -1,0 +1,39 @@
+﻿frontend/src\App.css:128:    transition: box-shadow 0.3s;
+frontend/src\App.css:131:      box-shadow: var(--shadow);
+frontend/src\backtesting\components\TradeList\TradeList.tsx:61:          {headerCell("Signal", "signal")}
+frontend/src\backtesting\components\TradeList\TradeList.tsx:84:            <div style={{ color: "#60A5FA", fontSize: 8 }}>{t.signal}</div>
+frontend/src\backtesting\types\trade.ts:12:  signal: string;
+frontend/src\ai_learning\types\accuracy.ts:9:  executionAccuracy: number;
+frontend/src\portfolio\types\trade.ts:14:  executionId: string;
+frontend/src\shared\types\instrument.ts:63:  /** Pipeline layer number (sent by backend signal payload). */
+frontend/src\shared\types\instrument.ts:66:  /** AI model version (sent by backend signal payload). */
+frontend/src\ai_learning\hooks\useModelAccuracy.ts:7:  neutralAccuracy: 0, predictionAccuracy: 0, executionAccuracy: 0,
+frontend/src\shared\types\broker.ts:34:    execution_health?: number | null;
+frontend/src\shared\providers\MarketStreamProvider.tsx:54:  "ws://127.0.0.1:8000/api/v1/ws/index-stream";
+frontend/src\backtesting\components\ExecutionStatus\ExecutionStatus.tsx:15:          Run a backtest to see execution status
+frontend/src\shared\hooks\useBrokerStatus.ts:17:  // Backend-owned execution fields
+frontend/src\shared\hooks\useBrokerStatus.ts:20:  const executionHealth = data?.orders?.execution_health ?? null;
+frontend/src\shared\hooks\useBrokerStatus.ts:38:    executionHealth,
+frontend/src\portfolio\components\ClosedTrades\ClosedTradesPanel.tsx:38:          <div key={t.executionId || i} style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 60px 60px 60px 80px 60px", gap: 4, padding: "3px 0", borderBottom: "1px solid #1E293B", fontSize: 9, fontWeight: 700, fontFamily: "'JetBrains Mono', monospace", color: "#E2E8F0" }}>
+frontend/src\ai_learning\components\ModelAccuracy\ModelAccuracyPanel.tsx:26:        <Metric label="Execution" value={fmtPct(data.executionAccuracy)} color="#3B82F6" />
+frontend/src\index.css:13:  --shadow:
+frontend/src\index.css:46:    --shadow:
+frontend/src\layouts\AppShell\Navigation\NavigationDrawer.module.css:38:  box-shadow: 8px 0 32px rgba(0, 0, 0, 0.45);
+frontend/src\Dashboard\widgets\TradingObjective\types.ts:3: * (map_regime_response) and GET /api/v1/current-decision.
+frontend/src\Dashboard\widgets\TradingObjective\types.ts:25:  executionStatus: string;
+frontend/src\Dashboard\widgets\TradingObjective\types.ts:26:  executionBadge: string;
+frontend/src\Dashboard\widgets\TradingObjective\types.ts:37:  signalTimestamp: string | null;
+frontend/src\Dashboard\widgets\TradingObjective\types.ts:38:  signalId: string | null;
+frontend/src\Dashboard\widgets\TradingObjective\tradingObjectiveApi.ts:10:  const resp = await dashboardApiClient.get<CurrentDecision>("/api/v1/current-decision");
+frontend/src\Dashboard\widgets\TradingObjective\PipelineStatus.tsx:14: * PipelineStatus ΓÇö live pipeline stage status driven by /api/v1/current-decision
+frontend/src\Dashboard\widgets\TradingObjective\LeftContextPanel.tsx:8: * Driven by /api/v1/market/regime and /api/v1/current-decision.
+frontend/src\Dashboard\widgets\StatsRow\types.ts:3: * GET /api/v1/scanner/runtime (map_scanner_runtime), and GET /api/v1/scanner/candidates.
+frontend/src\Dashboard\widgets\StatsRow\types.ts:12:  signals: unknown[];
+frontend/src\Dashboard\widgets\StatsRow\StatsRow.tsx:33:  // candidates count is used as a real signal. No mock series.
+frontend/src\Dashboard\styles\dashboard.css:118:    box-shadow var(--transition);
+frontend/src\Dashboard\styles\dashboard.css:127:  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+frontend/src\Dashboard\styles\dashboard.css:362:  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+frontend/src\Dashboard\styles\dashboard.css:406:    box-shadow var(--transition, 0.18s ease);
+frontend/src\Dashboard\styles\dashboard.css:414:  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+frontend/src\Dashboard\widgets\StatsRow\scannerApi.ts:15:  const resp = await dashboardApiClient.get<ScannerCandidates>("/api/v1/scanner/candidates");
+frontend/src\Dashboard\app\components\PipelineStatus.tsx:6: * GET /api/v1/current-decision). This shim keeps the existing layout path.

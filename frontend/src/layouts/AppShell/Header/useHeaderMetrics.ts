@@ -19,10 +19,10 @@
  */
 
 import { useMemo } from "react";
-import { useDashboard } from "../../../dashboard_v2/Hooks/useDashboard";
-import { useBrokerStatus } from "../../../dashboard_v2/Hooks/useBrokerStatus";
+import { useDashboard } from "../../../shared/hooks/useDashboard";
+import { useBrokerStatus } from "../../../shared/hooks/useBrokerStatus";
 import { useMarketStreamTick, useMarketStreamConnection } from "../../../shared/hooks/useMarketStream";
-import { useWebSocketStatus } from "../../../monitoring/hooks/useWebSocketStatus";
+import { useWebSocketStatus } from "../../../shared/hooks/useWebSocketStatus";
 import { HEADER_METRICS, type HeaderMetricDef } from "./metrics";
 
 // ── State per data source ────────────────────────────────────────
@@ -282,9 +282,9 @@ export function useHeaderMetrics(): HeaderMetricsResult {
       isConnected: connection.isConnected || hasMarketTicks,
     },
     marketConnection: {
-      isLoading: websocketStatus.loading,
+isLoading: websocketStatus.loading,
       error: websocketStatus.error,
-      isConnected: websocketStatus.data.connected || connection.isConnected || hasMarketTicks,
+      isConnected: websocketStatus.data?.connected || connection.isConnected || hasMarketTicks,
     },
     ai: {
       isLoading: dashboard.isLoading,

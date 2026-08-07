@@ -1,0 +1,14 @@
+{
+  "registry": "ARCHITECTURE_DECISION_RECORDS",
+  "version": "1.0.0",
+  "owner": "Architecture",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Append-only ADR.* decision registry with status lifecycle.",
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial ADR registry", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"id": "ADR.0001", "title": "Phase 0 Governance Foundation", "date": "2024-01-01", "status": "ACTIVE", "decision": "Adopt JSON-first governance registries as single source of truth", "context": "Establish canonical registries before runtime phases", "consequences": "Additive governance; zero runtime impact"}
+  ]
+}

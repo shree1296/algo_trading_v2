@@ -1,0 +1,2 @@
+﻿frontend/src\shared\components\widget\WidgetContainer.tsx
+frontend/src\shared\components\widget\index.ts

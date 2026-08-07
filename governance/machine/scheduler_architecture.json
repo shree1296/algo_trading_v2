@@ -1,0 +1,21 @@
+{
+  "registry": "SCHEDULER_ARCHITECTURE",
+  "version": "1.0.0",
+  "owner": "Scheduler",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Scheduler cadence categories. Seeded now; consumed by Phase 2 (Scheduler).",
+  "dependencies": [
+    {"registry": "ENGINE_RUNTIME_SPEC", "version_range": ">=1.0.0 <2"}
+  ],
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial scheduler architecture", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"cadence": "REALTIME", "interval_ms": 0, "engines": ["ENG.MARKET.DATA", "ENG.FEATURE"], "status": "ACTIVE"},
+    {"cadence": "EVENT_DRIVEN", "interval_ms": 0, "engines": ["ENG.SCANNER", "ENG.BRAIN.AI", "ENG.RISK"], "status": "ACTIVE"},
+    {"cadence": "PERIODIC_1S", "interval_ms": 1000, "engines": ["ENG.PROBABILITY"], "status": "ACTIVE"},
+    {"cadence": "PERIODIC_15S", "interval_ms": 15000, "engines": ["ENG.STRATEGY"], "status": "ACTIVE"},
+    {"cadence": "PERIODIC_1M", "interval_ms": 60000, "engines": ["ENG.ANALYTICS", "ENG.LEARNING"], "status": "ACTIVE"}
+  ]
+}

@@ -1,62 +1,51 @@
 /**
- * DashboardPage — Mounts the isolated `frontend/src/Dashboard` UI module
- * into the Vite + React app.
+ * DashboardPage — Mounts the Bloomberg-style terminal Dashboard UI
+ * (look & layout from new-ui.md) while keeping all values wired to the
+ * existing backend widget hooks (Zerodha live data). No mock/hardcoded data.
  *
- * Assembly order (UI Refinement — Bloomberg-style compact terminal):
- *   1. Top Summary Cards (KpiCardsRow) — full width, compact
- *   2. Romala's Live AI Trading Hero — ONE bordered container wrapping:
- *        TradingObjectiveSection (Trading Context | Pipeline | Key Objectives),
- *        StatsRow (7 stat cards), BottomPanels (Capital Status | AI Insights |
- *        Runtime Health | Session Info)
- *   3. Active Opportunity Pool
- *   4. Bottom status bar — provided by AppShell's pinned footer
+ * Layout (3 rows):
+ *   1. KpiCardsRow — top KPI strip (backend opportunity summary)
+ *   2. TradingObjectiveSection — "LIVE AI TRADING OBJECTIVE" hero
+ *      (context | pipeline | objectives → stats → capital | insights |
+ *       health | session)
+ *   3. ActiveOpportunityPool — opportunities table + details drawer
  *
- * The hero uses a single production header (from TradingObjectiveSection) —
- * no duplicate outer header. All hero content fits within one viewport.
+ * All data flows through DashboardDataProvider → useDashboard(), which
+ * aggregates the existing backend widget hooks. No backend changes.
  */
-
 import { memo } from 'react';
-import KpiCardsRow from '../../Dashboard/app/components/KpiCardsRow';
-import TradingObjectiveSection from '../../Dashboard/app/components/TradingObjectiveSection';
-import StatsRow from '../../Dashboard/app/components/StatsRow';
-import BottomPanels from '../../Dashboard/app/components/BottomStatusBar';
-import ActiveOpportunityPool from '../../Dashboard/app/components/ActiveOpportunityPool';
+import { DashboardDataProvider } from '../../Dashboard/providers/DashboardDataProvider';
+import { KpiCardsRow } from '../../Dashboard/components/KpiCardsRow';
+import { TradingObjectiveSection } from '../../Dashboard/components/TradingObjectiveSection';
+import { ActiveOpportunityPool } from '../../Dashboard/components/ActiveOpportunityPool';
 
-// Isolated Dashboard styles (imported only here)
+// Isolated Dashboard styles (Bloomberg-style, scoped under .dashboard-page-root)
 import '../../Dashboard/styles/dashboard.css';
 
 /**
- * HeroBody — the inner sections of the "Romala's Live AI Trading" hero.
- * Memoized: these are static/static-data components and should not
- * re-render unless the parent changes.
+ * HeroRows — the hero section "LIVE AI TRADING OBJECTIVE".
+ * Memoized: re-renders only when the provider data changes.
  */
-const HeroBody = memo(function HeroBody() {
-  return (
-    <div className="dashboard-hero-body">
-      <TradingObjectiveSection />
-      <StatsRow />
-      <BottomPanels />
-    </div>
-  );
+const HeroRows = memo(function HeroRows() {
+  return <TradingObjectiveSection />;
 });
 
 function DashboardPage() {
   return (
-    <div className="dashboard-page-root">
-      <div className="dashboard-inner">
-        {/* 1. Top KPI Row — full width, compact */}
-        <KpiCardsRow />
+    <DashboardDataProvider>
+      <div className="dashboard-page-root">
+        <div className="dashboard-inner">
+          {/* 1. Top KPI Row — full width, compact (backend summary) */}
+          <KpiCardsRow />
 
-        {/* 2. Romala's Live AI Trading — one large bordered hero container.
-            Single title lives in TradingObjectiveSection (no duplicate header). */}
-        <section className="dashboard-hero" aria-label="Romala's Live AI Trading">
-          <HeroBody />
-        </section>
+          {/* 2. Romala's Live AI Trading — one large bordered hero container */}
+          <HeroRows />
 
-        {/* 3. Active Opportunity Pool */}
-        <ActiveOpportunityPool />
+          {/* 3. Active Opportunity Pool */}
+          <ActiveOpportunityPool />
+        </div>
       </div>
-    </div>
+    </DashboardDataProvider>
   );
 }
 

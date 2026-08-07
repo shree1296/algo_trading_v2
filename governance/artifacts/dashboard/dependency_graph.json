@@ -1,0 +1,104 @@
+{
+  "edges": [
+    {
+      "from": "ENG.MARKET.STATE",
+      "to": "ENG.MARKET.DATA"
+    },
+    {
+      "from": "ENG.FEATURE",
+      "to": "ENG.MARKET.DATA"
+    },
+    {
+      "from": "ENG.SCANNER",
+      "to": "ENG.FEATURE"
+    },
+    {
+      "from": "ENG.PROBABILITY",
+      "to": "ENG.SCANNER"
+    },
+    {
+      "from": "ENG.BRAIN.AI",
+      "to": "ENG.PROBABILITY"
+    },
+    {
+      "from": "ENG.RISK",
+      "to": "ENG.BRAIN.AI"
+    },
+    {
+      "from": "ENG.CAPITAL",
+      "to": "ENG.RISK"
+    },
+    {
+      "from": "ENG.EXECUTION",
+      "to": "ENG.CAPITAL"
+    },
+    {
+      "from": "ENG.OUTCOME",
+      "to": "ENG.EXECUTION"
+    },
+    {
+      "from": "ENG.ANALYTICS",
+      "to": "ENG.OUTCOME"
+    },
+    {
+      "from": "ENG.PATTERN",
+      "to": "ENG.FEATURE"
+    },
+    {
+      "from": "ENG.STRATEGY",
+      "to": "ENG.FEATURE"
+    },
+    {
+      "from": "ENG.STRATEGY",
+      "to": "ENG.MARKET.DATA"
+    },
+    {
+      "from": "ENG.PORTFOLIO",
+      "to": "ENG.EXECUTION"
+    },
+    {
+      "from": "ENG.PORTFOLIO",
+      "to": "ENG.OUTCOME"
+    },
+    {
+      "from": "ENG.LEARNING",
+      "to": "ENG.OUTCOME"
+    },
+    {
+      "from": "ENG.LEARNING",
+      "to": "ENG.ANALYTICS"
+    },
+    {
+      "from": "ENG.LEARNING",
+      "to": "ENG.PATTERN"
+    },
+    {
+      "from": "PROJECTION.DASHBOARD",
+      "to": "ENG.SCANNER"
+    },
+    {
+      "from": "PROJECTION.DASHBOARD",
+      "to": "ENG.BRAIN.AI"
+    },
+    {
+      "from": "PROJECTION.DASHBOARD",
+      "to": "ENG.RISK"
+    },
+    {
+      "from": "PROJECTION.DASHBOARD",
+      "to": "ENG.CAPITAL"
+    },
+    {
+      "from": "PROJECTION.MARKET_INTELLIGENCE",
+      "to": "ENG.STRATEGY"
+    },
+    {
+      "from": "PROJECTION.LEARNING",
+      "to": "ENG.LEARNING"
+    },
+    {
+      "from": "PROJECTION.LEARNING",
+      "to": "ENG.ANALYTICS"
+    }
+  ]
+}

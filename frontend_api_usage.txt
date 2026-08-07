@@ -1,0 +1,182 @@
+﻿frontend/src\config\moduleRegistry.tsx:8:const MarketIntelligencePage = lazy(() => import("../market_intelligence/MarketIntelligencePage"));
+frontend/src\config\moduleRegistry.tsx:9:const PortfolioPage = lazy(() => import("../portfolio/PortfolioPage"));
+frontend/src\config\moduleRegistry.tsx:10:const AILearningPage = lazy(() => import("../ai_learning/AILearningPage"));
+frontend/src\config\moduleRegistry.tsx:11:const BacktestingPage = lazy(() => import("../backtesting/BacktestingPage"));
+frontend/src\App.tsx:10:const MarketIntelligencePage = lazy(() => import("./market_intelligence/MarketIntelligencePage"));
+frontend/src\App.tsx:11:const PortfolioPage = lazy(() => import("./portfolio/PortfolioPage"));
+frontend/src\App.tsx:12:const AILearningPage = lazy(() => import("./ai_learning/AILearningPage"));
+frontend/src\App.tsx:13:const BacktestingPage = lazy(() => import("./backtesting/BacktestingPage"));
+frontend/src\App.tsx:35: *           /portfolio .... Portfolio
+frontend/src\App.tsx:36: *           /market ....... Market Intelligence
+frontend/src\Dashboard\widgets\TradingObjective\types.ts:2: * TradingObjective widget types ΓÇö maps to GET /api/v1/market/regime
+frontend/src\Dashboard\widgets\TradingObjective\types.ts:3: * (map_regime_response) and GET /api/v1/current-decision.
+frontend/src\Dashboard\widgets\TradingObjective\tradingObjectiveApi.ts:5:  const resp = await dashboardApiClient.get<MarketRegime>("/api/v1/market/regime");
+frontend/src\Dashboard\widgets\TradingObjective\tradingObjectiveApi.ts:10:  const resp = await dashboardApiClient.get<CurrentDecision>("/api/v1/current-decision");
+frontend/src\Dashboard\widgets\TradingObjective\PipelineStatus.tsx:14: * PipelineStatus ΓÇö live pipeline stage status driven by /api/v1/current-decision
+frontend/src\Dashboard\widgets\TradingObjective\LeftContextPanel.tsx:8: * Driven by /api/v1/market/regime and /api/v1/current-decision.
+frontend/src\Dashboard\widgets\StatsRow\useScannerStatus.ts:2:import { getScannerStatus, getScannerRuntime, getScannerCandidates } from "./scannerApi";
+frontend/src\backtesting\services\backtestApi.ts:4:import type { BacktestConfigurationResponse, BacktestRunResponse, BacktestRunRequest, ExecutionStatusResponse, BacktestSummaryResponse, BacktestHistoryResponse, BacktestRunDetails } from "../types/backtest";
+frontend/src\backtesting\services\backtestApi.ts:12:  const resp = await api.get("/api/v2/backtest/strategies");
+frontend/src\backtesting\services\backtestApi.ts:17:  const resp = await api.get("/api/v2/backtest/configuration");
+frontend/src\backtesting\services\backtestApi.ts:22:  const resp = await api.post("/api/v2/backtest/run", req);
+frontend/src\backtesting\services\backtestApi.ts:27:  const resp = await api.get(`/api/v2/backtest/${runId}/status`);
+frontend/src\backtesting\services\backtestApi.ts:32:  const resp = await api.get(`/api/v2/backtest/${runId}/summary`);
+frontend/src\backtesting\services\backtestApi.ts:37:  const resp = await api.get(`/api/v2/backtest/${runId}/trades`);
+frontend/src\backtesting\services\backtestApi.ts:42:  const resp = await api.get(`/api/v2/backtest/${runId}/equity`);
+frontend/src\backtesting\services\backtestApi.ts:47:  const resp = await api.get(`/api/v2/backtest/${runId}/metrics`);
+frontend/src\backtesting\services\backtestApi.ts:52:  const resp = await api.get(`/api/v2/backtest/${runId}/risk`);
+frontend/src\backtesting\services\backtestApi.ts:57:  const resp = await api.get(`/api/v2/backtest/${runId}/insights`);
+frontend/src\backtesting\services\backtestApi.ts:62:  const resp = await api.get("/api/v2/backtest/history");
+frontend/src\backtesting\services\backtestApi.ts:67:  const resp = await api.get(`/api/v2/backtest/${runId}`);
+frontend/src\Dashboard\widgets\OpportunityPool\useOpportunitySummary.ts:2:import { getOpportunitySummary, getOpportunities } from "./opportunityApi";
+frontend/src\Dashboard\widgets\OpportunityPool\types.ts:2: * Opportunity widget types ΓÇö maps to GET /api/v1/opportunities/summary
+frontend/src\Dashboard\widgets\OpportunityPool\types.ts:3: * (map_summary) and GET /api/v1/opportunities (map_opportunity_list).
+frontend/src\Dashboard\widgets\OpportunityPool\opportunityApi.ts:5:  const resp = await dashboardApiClient.get<OpportunitySummary>("/api/v1/opportunities/summary");
+frontend/src\Dashboard\widgets\OpportunityPool\opportunityApi.ts:10:  const resp = await dashboardApiClient.get<Opportunity[]>("/api/v1/opportunities");
+frontend/src\Dashboard\widgets\OpportunityPool\KpiCardsRow.tsx:8: * KpiCardsRow ΓÇö top KPI strip driven by GET /api/v1/opportunities/summary.
+frontend/src\Dashboard\widgets\OpportunityPool\ActiveOpportunityPool.tsx:9: * competing for capital allocation. Backend-driven via GET /api/v1/opportunities
+frontend/src\Dashboard\widgets\OpportunityPool\ActiveOpportunityPool.tsx:10: * and GET /api/v1/opportunities/summary. No mock data.
+frontend/src\Dashboard\widgets\CapitalStatus\types.ts:2: * CapitalStatus widget types ΓÇö maps to GET /api/v2/portfolio/capital
+frontend/src\Dashboard\widgets\CapitalStatus\types.ts:3: * (map_capital) and GET /api/v1/dashboard/header (DashboardHeaderResponse).
+frontend/src\Dashboard\widgets\StatsRow\types.ts:2: * StatsRow widget types ΓÇö maps to GET /api/v1/scanner/status (map_scanner_status),
+frontend/src\Dashboard\widgets\StatsRow\types.ts:3: * GET /api/v1/scanner/runtime (map_scanner_runtime), and GET /api/v1/scanner/candidates.
+frontend/src\ai_learning\services\learningApi.ts:3:import type { LearningSummaryResponse, LearningInsightsResponse } from "../types/learning";
+frontend/src\ai_learning\services\learningApi.ts:16:  const resp = await api.get("/api/v2/learning/summary");
+frontend/src\ai_learning\services\learningApi.ts:21:  const resp = await api.get("/api/v2/learning/pattern-discovery");
+frontend/src\ai_learning\services\learningApi.ts:26:  const resp = await api.get("/api/v2/learning/learning-queue");
+frontend/src\ai_learning\services\learningApi.ts:31:  const resp = await api.get("/api/v2/learning/promotion-queue");
+frontend/src\ai_learning\services\learningApi.ts:36:  const resp = await api.get("/api/v2/learning/model-accuracy");
+frontend/src\ai_learning\services\learningApi.ts:41:  const resp = await api.get("/api/v2/learning/confidence-calibration");
+frontend/src\ai_learning\services\learningApi.ts:46:  const resp = await api.get("/api/v2/learning/feature-importance");
+frontend/src\ai_learning\services\learningApi.ts:51:  const resp = await api.get("/api/v2/learning/pattern-library", { params: { page, pageSize } });
+frontend/src\ai_learning\services\learningApi.ts:56:  const resp = await api.get("/api/v2/learning/insights");
+frontend/src\ai_learning\services\learningApi.ts:61:  const resp = await api.get("/api/v2/learning/timeline");
+frontend/src\Dashboard\widgets\StatsRow\scannerApi.ts:5:  const resp = await dashboardApiClient.get<ScannerStatus>("/api/v1/scanner/status");
+frontend/src\Dashboard\widgets\StatsRow\scannerApi.ts:10:  const resp = await dashboardApiClient.get<ScannerRuntime>("/api/v1/scanner/runtime");
+frontend/src\Dashboard\widgets\StatsRow\scannerApi.ts:15:  const resp = await dashboardApiClient.get<ScannerCandidates>("/api/v1/scanner/candidates");
+frontend/src\Dashboard\widgets\CapitalStatus\CapitalStatusPanel.tsx:8: * CapitalStatusPanel ΓÇö capital allocation driven by GET /api/v2/portfolio/capital.
+frontend/src\Dashboard\widgets\CapitalStatus\capitalApi.ts:5:  const resp = await dashboardApiClient.get<PortfolioCapital>("/api/v2/portfolio/capital");
+frontend/src\Dashboard\widgets\CapitalStatus\capitalApi.ts:10:  const resp = await dashboardApiClient.get<DashboardHeaderInfo>("/api/v1/dashboard/header");
+frontend/src\backtesting\hooks\useEquityCurve.ts:2:import { getEquityCurve } from "../services/backtestApi";
+frontend/src\backtesting\hooks\useBacktestTrades.ts:2:import { getBacktestTrades } from "../services/backtestApi";
+frontend/src\backtesting\hooks\useBacktestSummary.ts:2:import { getBacktestSummary } from "../services/backtestApi";
+frontend/src\backtesting\hooks\useBacktestSummary.ts:3:import type { BacktestSummaryResponse } from "../types/backtest";
+frontend/src\Dashboard\widgets\SessionInfo\SessionInfoPanel.tsx:8: * SessionInfoPanel ΓÇö market session status driven by GET /api/v1/dashboard/header.
+frontend/src\backtesting\hooks\useBacktestStrategies.ts:2:import { getBacktestStrategies } from "../services/backtestApi";
+frontend/src\backtesting\hooks\useBacktestRisk.ts:2:import { getBacktestRisk } from "../services/backtestApi";
+frontend/src\ai_learning\components\PatternLibrary\PatternLibraryPanel.tsx:53:          <option value="All">All</option>
+frontend/src\ai_learning\components\PatternLibrary\PatternLibraryPanel.tsx:54:          <option value="Promoted">Promoted</option>
+frontend/src\ai_learning\components\PatternLibrary\PatternLibraryPanel.tsx:55:          <option value="Active">Active</option>
+frontend/src\ai_learning\components\PatternLibrary\PatternLibraryPanel.tsx:56:          <option value="Candidate">Candidate</option>
+frontend/src\ai_learning\components\PatternLibrary\PatternLibraryPanel.tsx:57:          <option value="Retired">Retired</option>
+frontend/src\backtesting\hooks\useBacktestMetrics.ts:2:import { getBacktestMetrics } from "../services/backtestApi";
+frontend/src\backtesting\hooks\useBacktestInsights.ts:2:import { getBacktestInsights } from "../services/backtestApi";
+frontend/src\Dashboard\widgets\AIInsights\types.ts:2: * AIInsights widget types ΓÇö maps to GET /api/v2/portfolio/insights
+frontend/src\Dashboard\widgets\AIInsights\types.ts:3: * (map_insights) and GET /api/v1/market/commentary (map_commentary_response).
+frontend/src\ai_learning\components\PatternDiscovery\PatternDiscoveryPanel.tsx:39:          <option value="All">All Status</option>
+frontend/src\ai_learning\components\PatternDiscovery\PatternDiscoveryPanel.tsx:40:          <option value="New">New</option>
+frontend/src\ai_learning\components\PatternDiscovery\PatternDiscoveryPanel.tsx:41:          <option value="Trending">Trending</option>
+frontend/src\ai_learning\components\PatternDiscovery\PatternDiscoveryPanel.tsx:42:          <option value="Pending Promotion">Pending Promotion</option>
+frontend/src\backtesting\hooks\useBacktestExecution.ts:2:import { getBacktestStatus } from "../services/backtestApi";
+frontend/src\backtesting\hooks\useBacktestExecution.ts:3:import type { ExecutionStatusResponse } from "../types/backtest";
+frontend/src\Dashboard\widgets\AIInsights\insightsApi.ts:5:  const resp = await dashboardApiClient.get<PortfolioInsights>("/api/v2/portfolio/insights");
+frontend/src\Dashboard\widgets\AIInsights\insightsApi.ts:10:  const resp = await dashboardApiClient.get<MarketCommentary>("/api/v1/market/commentary");
+frontend/src\backtesting\hooks\useBacktestConfiguration.ts:2:import { getBacktestConfiguration } from "../services/backtestApi";
+frontend/src\backtesting\hooks\useBacktestConfiguration.ts:3:import type { BacktestConfigurationResponse } from "../types/backtest";
+frontend/src\ai_learning\hooks\usePromotionQueue.ts:2:import { getPromotionQueue } from "../services/learningApi";
+frontend/src\Dashboard\widgets\AIInsights\AiInsightsPanel.tsx:7: * AiInsightsPanel ΓÇö AI portfolio insights driven by GET /api/v2/portfolio/insights.
+frontend/src\Dashboard\widgets\RealTimeHealth\useMonitoringHealth.ts:2:import { getMonitoringRuntime, getPlatformHealth } from "./monitoringApi";
+frontend/src\ai_learning\hooks\usePatternLibrary.ts:2:import { getPatternLibrary } from "../services/learningApi";
+frontend/src\Dashboard\widgets\RealTimeHealth\types.ts:2: * RealTimeHealth widget types ΓÇö maps to GET /api/v1/monitoring/runtime
+frontend/src\Dashboard\widgets\RealTimeHealth\types.ts:3: * and GET /api/v1/monitoring/health.
+frontend/src\shared\services\monitoringApi.ts:8:  const resp = await api.get("/api/v1/monitoring/projection");
+frontend/src\ai_learning\hooks\usePatternDiscovery.ts:2:import { getPatternDiscovery } from "../services/learningApi";
+frontend/src\Dashboard\widgets\RealTimeHealth\RealTimeHealthPanel.tsx:8: * RealTimeHealthPanel ΓÇö platform health driven by /api/v1/monitoring/health
+frontend/src\Dashboard\widgets\RealTimeHealth\RealTimeHealthPanel.tsx:9: * and /api/v1/monitoring/runtime. Latencies and statuses come from the backend.
+frontend/src\ai_learning\hooks\useModelAccuracy.ts:2:import { getModelAccuracy } from "../services/learningApi";
+frontend/src\shared\services\dashboardApi.ts:3:import type { MarketStatusPayload } from "../types/dashboard";
+frontend/src\shared\services\dashboardApi.ts:4:import type { DashboardBrokerConnectionStatus } from "../types/broker";
+frontend/src\shared\services\dashboardApi.ts:12:  const resp = await api.get("/api/v1/dashboard/header");
+frontend/src\shared\services\dashboardApi.ts:18:    "/api/v1/broker/connection-status"
+frontend/src\Dashboard\widgets\RealTimeHealth\monitoringApi.ts:5:  const resp = await dashboardApiClient.get<MonitoringRuntime>("/api/v1/monitoring/runtime");
+frontend/src\Dashboard\widgets\RealTimeHealth\monitoringApi.ts:10:  const resp = await dashboardApiClient.get<PlatformHealth>("/api/v1/monitoring/health");
+frontend/src\ai_learning\hooks\useLearningSummary.ts:2:import { getLearningSummary } from "../services/learningApi";
+frontend/src\ai_learning\hooks\useLearningSummary.ts:3:import type { LearningSummaryResponse } from "../types/learning";
+frontend/src\ai_learning\hooks\useLearningQueue.ts:2:import { getLearningQueue } from "../services/learningApi";
+frontend/src\ai_learning\hooks\useLearningInsights.ts:2:import { getLearningInsights } from "../services/learningApi";
+frontend/src\ai_learning\hooks\useLearningInsights.ts:3:import type { LearningInsightsResponse } from "../types/learning";
+frontend/src\shared\providers\MarketStreamProvider.tsx:54:  "ws://127.0.0.1:8000/api/v1/ws/index-stream";
+frontend/src\shared\providers\MarketStreamProvider.tsx:216:        const resp = await axios.get(`${API_BASE}/api/v1/market/index-cards`);
+frontend/src\ai_learning\hooks\useFeatureImportance.ts:2:import { getFeatureImportance } from "../services/learningApi";
+frontend/src\ai_learning\hooks\useConfidenceCalibration.ts:2:import { getConfidenceCalibration } from "../services/learningApi";
+frontend/src\backtesting\components\StrategyConfiguration\StrategyConfiguration.tsx:3:import type { BacktestRunRequest } from "../../types/backtest";
+frontend/src\backtesting\components\StrategyConfiguration\StrategyConfiguration.tsx:33:              {(cfgData.instruments || []).map((inst) => <option key={inst} value={inst}>{inst}</option>)}
+frontend/src\backtesting\components\StrategyConfiguration\StrategyConfiguration.tsx:41:              {(cfgData.timeframes || []).map((tf) => <option key={tf} value={tf}>{tf}</option>)}
+frontend/src\pages\Dashboard\DashboardPage.tsx:26:import '../../Dashboard/styles/dashboard.css';
+frontend/src\backtesting\BacktestingPage.tsx:8:import { runBacktest } from "./services/backtestApi";
+frontend/src\backtesting\BacktestingPage.tsx:9:import type { BacktestRunRequest } from "./types/backtest";
+frontend/src\backtesting\BacktestingPage.tsx:82:                  <option value="1min">1m</option><option value="5min">5m</option><option value="15min">15m</option><option value="30min">30m</option><option value="60min">1h</option><option value="Daily">D</option>
+frontend/src\backtesting\BacktestingPage.tsx:101:          <button onClick={() => navigate("/portfolio")} style={{ background: "transparent", border: "1px solid #262F3D", color: "#94A3B8", borderRadius: 6, padding: "6px 12px", cursor: "pointer", fontSize: 10, fontWeight: 700 }}>Portfolio</button>
+frontend/src\market_intelligence\services\marketApi.ts:14:} from "../types/market";
+frontend/src\market_intelligence\services\marketApi.ts:24:  const resp = await api.get<MarketSummary>("/api/v1/market/summary");
+frontend/src\market_intelligence\services\marketApi.ts:31:  const resp = await api.get<MarketBreadth>("/api/v1/market/breadth");
+frontend/src\market_intelligence\services\marketApi.ts:38:  const resp = await api.get<MarketRegime>("/api/v1/market/regime");
+frontend/src\market_intelligence\services\marketApi.ts:45:  const resp = await api.get<SectorRotationItem[]>("/api/v1/market/sector-rotation");
+frontend/src\market_intelligence\services\marketApi.ts:52:  const resp = await api.get<MoneyFlow>("/api/v1/market/money-flow");
+frontend/src\market_intelligence\services\marketApi.ts:59:  const resp = await api.get<RelativeStrengthItem[]>("/api/v1/market/relative-strength");
+frontend/src\market_intelligence\services\marketApi.ts:66:  const resp = await api.get<IndustryRankingItem[]>("/api/v1/market/industry-ranking");
+frontend/src\market_intelligence\services\marketApi.ts:73:  const resp = await api.get<HeatmapItem[]>("/api/v1/market/heatmap");
+frontend/src\market_intelligence\services\marketApi.ts:80:  const resp = await api.get<MarketLeaders>("/api/v1/market/leaders");
+frontend/src\market_intelligence\services\marketApi.ts:87:  const resp = await api.get<MarketCommentary>("/api/v1/market/commentary");
+frontend/src\Dashboard\app\components\AIInsights.tsx:6: * GET /api/v2/portfolio/insights). This shim keeps the existing layout import
+frontend/src\Dashboard\app\components\ActiveOpportunityPool.tsx:6: * via GET /api/v1/opportunities and GET /api/v1/opportunities/summary).
+frontend/src\Dashboard\app\components\KpiCardsRow.tsx:6: * GET /api/v1/opportunities/summary). This shim keeps the existing layout
+frontend/src\layouts\AppShell\Navigation\modules.tsx:26:    path: "/portfolio",
+frontend/src\layouts\AppShell\Navigation\modules.tsx:36:    path: "/market",
+frontend/src\layouts\AppShell\Navigation\modules.tsx:46:    path: "/learning",
+frontend/src\layouts\AppShell\Navigation\modules.tsx:54:    path: "/backtesting",
+frontend/src\Dashboard\app\components\SessionInfoPanel.tsx:6: * GET /api/v1/dashboard/header). This shim keeps the existing layout import path.
+frontend/src\Dashboard\app\components\CapitalStatus.tsx:6: * GET /api/v2/portfolio/capital). This shim keeps the existing layout import
+frontend/src\Dashboard\app\components\PipelineStatus.tsx:6: * GET /api/v1/current-decision). This shim keeps the existing layout path.
+frontend/src\layouts\AppShell\DeveloperConsole\DeveloperConsole.tsx:17:  { name: "Dashboard API", endpoint: "/api/v1/dashboard/header" },
+frontend/src\layouts\AppShell\DeveloperConsole\DeveloperConsole.tsx:18:  { name: "Market Summary", endpoint: "/api/v1/market/summary" },
+frontend/src\layouts\AppShell\DeveloperConsole\DeveloperConsole.tsx:19:  { name: "Portfolio API", endpoint: "/api/v2/portfolio/summary" },
+frontend/src\layouts\AppShell\DeveloperConsole\DeveloperConsole.tsx:20:  { name: "Broker Status", endpoint: "/api/v1/broker/connection-status" },
+frontend/src\layouts\AppShell\DeveloperConsole\DeveloperConsole.tsx:21:  { name: "System Health", endpoint: "/api/v1/system/health" },
+frontend/src\portfolio\services\portfolioApi.ts:3:import type { PortfolioSummaryResponse } from "../types/portfolio";
+frontend/src\portfolio\services\portfolioApi.ts:16:  const resp = await api.get("/api/v2/portfolio/summary");
+frontend/src\portfolio\services\portfolioApi.ts:21:  const resp = await api.get("/api/v2/portfolio/open-positions");
+frontend/src\portfolio\services\portfolioApi.ts:26:  const resp = await api.get("/api/v2/portfolio/closed-trades");
+frontend/src\portfolio\services\portfolioApi.ts:31:  const resp = await api.get("/api/v2/portfolio/profit-loss");
+frontend/src\portfolio\services\portfolioApi.ts:36:  const resp = await api.get("/api/v2/portfolio/capital");
+frontend/src\portfolio\services\portfolioApi.ts:41:  const resp = await api.get("/api/v2/portfolio/drawdown");
+frontend/src\portfolio\services\portfolioApi.ts:46:  const resp = await api.get("/api/v2/portfolio/performance");
+frontend/src\portfolio\services\portfolioApi.ts:51:  const resp = await api.get("/api/v2/portfolio/equity-curve", {
+frontend/src\portfolio\services\portfolioApi.ts:58:  const resp = await api.get("/api/v2/portfolio/risk");
+frontend/src\portfolio\services\portfolioApi.ts:63:  const resp = await api.get("/api/v2/portfolio/insights");
+frontend/src\market_intelligence\hooks\useSectorRotation.ts:2:import { getSectorRotation } from "../services/marketApi";
+frontend/src\market_intelligence\hooks\useRelativeStrength.ts:2:import { getRelativeStrength } from "../services/marketApi";
+frontend/src\market_intelligence\hooks\useMoneyFlow.ts:2:import { getMoneyFlow } from "../services/marketApi";
+frontend/src\market_intelligence\hooks\useMarketCommentary.ts:2:import { getMarketCommentary } from "../services/marketApi";
+frontend/src\market_intelligence\hooks\useMarketLeaders.ts:2:import { getMarketLeaders } from "../services/marketApi";
+frontend/src\market_intelligence\hooks\useMarketSummary.ts:2:import { getMarketSummary } from "../services/marketApi";
+frontend/src\market_intelligence\hooks\useMarketBreadth.ts:2:import { getMarketBreadth } from "../services/marketApi";
+frontend/src\market_intelligence\hooks\useMarketHeatmap.ts:2:import { getMarketHeatmap } from "../services/marketApi";
+frontend/src\market_intelligence\hooks\useMarketRegime.ts:2:import { getMarketRegime } from "../services/marketApi";
+frontend/src\portfolio\hooks\useCapitalAllocation.ts:2:import { getCapitalAllocation } from "../services/portfolioApi";
+frontend/src\market_intelligence\hooks\useIndustryRanking.ts:2:import { getIndustryRanking } from "../services/marketApi";
+frontend/src\portfolio\hooks\useClosedTrades.ts:2:import { getClosedTrades } from "../services/portfolioApi";
+frontend/src\portfolio\hooks\useDrawdown.ts:2:import { getDrawdown } from "../services/portfolioApi";
+frontend/src\portfolio\hooks\useEquityCurve.ts:3:import { getEquityCurve } from "../services/portfolioApi";
+frontend/src\portfolio\hooks\useOpenPositions.ts:2:import { getOpenPositions } from "../services/portfolioApi";
+frontend/src\portfolio\hooks\usePerformanceMetrics.ts:2:import { getPerformanceMetrics } from "../services/portfolioApi";
+frontend/src\market_intelligence\components\Heatmap\MarketHeatmap.tsx:38:          {sectors.map((s) => <option key={s} value={s}>{s}</option>)}
+frontend/src\portfolio\hooks\usePortfolioRisk.ts:2:import { getPortfolioRisk } from "../services/portfolioApi";
+frontend/src\portfolio\hooks\useProfitLossAnalytics.ts:2:import { getProfitLossAnalytics } from "../services/portfolioApi";
+frontend/src\portfolio\hooks\usePortfolioInsights.ts:2:import { getPortfolioInsights } from "../services/portfolioApi";
+frontend/src\portfolio\hooks\usePortfolioSummary.ts:2:import { getPortfolioSummary } from "../services/portfolioApi";
+frontend/src\portfolio\hooks\usePortfolioSummary.ts:3:import type { PortfolioSummaryResponse } from "../types/portfolio";
+frontend/src\shared\hooks\useBrokerStatus.ts:1:import { getDashboardBrokerStatus } from "../services/dashboardApi";
+frontend/src\shared\hooks\useDashboard.ts:2:import { getDashboardHeader } from "../services/dashboardApi";
+frontend/src\shared\hooks\useWebSocketStatus.ts:2:import { getWebSocketStatus } from "../services/monitoringApi";
+frontend/src\shared\hooks\useWebSocketStatus.ts:13: * Consumes GET /api/v1/monitoring/projection ΓåÆ `.websocket`.

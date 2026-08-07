@@ -1,0 +1,20 @@
+{
+  "generated_at": "2024-01-01T00:00:00Z",
+  "git_commit": "seed",
+  "branch": "phase0",
+  "python_version": "3.11",
+  "extractor_version": "1.0.0",
+  "source_paths": [
+    "backend_v2/layer6_probability/",
+    "backend_v2/layer8_risk/",
+    "backend_v2/layer7_signals/"
+  ],
+  "records": [
+    {"id": "DECISION.SCAN.PROMOTE", "decision": "promote candidate to opportunity", "owner": "ENG.SCANNER", "explanation_ref": "EXPLAIN.SCAN.001", "status": "ACTIVE"},
+    {"id": "DECISION.PROBABILITY.ACCEPT", "decision": "accept candidate probability", "owner": "ENG.PROBABILITY", "explanation_ref": "EXPLAIN.PROBABILITY.001", "status": "ACTIVE"},
+    {"id": "DECISION.BRAIN.APPROVE", "decision": "approve opportunity with brain score", "owner": "ENG.BRAIN.AI", "explanation_ref": "EXPLAIN.BRAIN.001", "status": "ACTIVE"},
+    {"id": "DECISION.RISK.APPROVE", "decision": "approve opportunity for risk", "owner": "ENG.RISK", "explanation_ref": "EXPLAIN.RISK.001", "status": "ACTIVE"},
+    {"id": "DECISION.CAPITAL.ALLOCATE", "decision": "allocate capital to approved opportunity", "owner": "ENG.CAPITAL", "explanation_ref": "EXPLAIN.CAPITAL.001", "status": "ACTIVE"},
+    {"id": "DECISION.EXECUTE", "decision": "execute order", "owner": "ENG.EXECUTION", "explanation_ref": "EXPLAIN.EXECUTION.001", "status": "ACTIVE"}
+  ]
+}

@@ -1,0 +1,4 @@
+# Governance generated outputs — never commit
+governance/artifacts/
+*.pyc
+__pycache__/

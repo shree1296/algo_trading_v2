@@ -1,0 +1,21 @@
+{
+  "registry": "PERFORMANCE_BUDGET",
+  "version": "1.0.0",
+  "owner": "Performance",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Performance budget per stage. Seeded now; consumed by Phase 5 (Performance tests).",
+  "dependencies": [
+    {"registry": "ENGINE_RUNTIME_SPEC", "version_range": ">=1.0.0 <2"}
+  ],
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial performance budget", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"stage": "INGEST", "budget_ms": 10, "p99_ms": 25, "status": "ACTIVE"},
+    {"stage": "FEATURE", "budget_ms": 5, "p99_ms": 15, "status": "ACTIVE"},
+    {"stage": "SCAN", "budget_ms": 50, "p99_ms": 150, "status": "ACTIVE"},
+    {"stage": "DECISION", "budget_ms": 20, "p99_ms": 60, "status": "ACTIVE"},
+    {"stage": "EXECUTION", "budget_ms": 100, "p99_ms": 300, "status": "ACTIVE"}
+  ]
+}

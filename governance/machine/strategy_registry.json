@@ -1,0 +1,18 @@
+{
+  "registry": "STRATEGY_REGISTRY",
+  "version": "1.0.0",
+  "owner": "Strategy Engine",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Canonical STRATEGY.* identifiers. Owned by Strategy Engine.",
+  "dependencies": [
+    {"registry": "DOMAIN_MODEL", "version_range": ">=1.0.0 <2"}
+  ],
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial strategy registry", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"id": "STRATEGY.001", "strategy": "Momentum Continuation", "owner": "ENG.STRATEGY", "enabled": true, "status": "ACTIVE", "regime": "TRENDING", "params": {"lookback": 14}},
+    {"id": "STRATEGY.002", "strategy": "Mean Reversion", "owner": "ENG.STRATEGY", "enabled": true, "status": "ACTIVE", "regime": "RANGING", "params": {"lookback": 20}}
+  ]
+}

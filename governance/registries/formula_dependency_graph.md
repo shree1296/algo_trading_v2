@@ -1,0 +1,32 @@
+# formula_dependency_graph
+
+- **Registry:** FORMULA_DEPENDENCY_GRAPH
+- **Version:** 1.0.0
+- **Owner:** Formula Registry
+- **Status:** ACTIVE
+- **Schema_version:** 1
+
+## Records
+
+| id | formula | owner | depends_on | status | version |
+| --- | --- | --- | --- | --- | --- |
+| FORMULA.BRAIN.SCORE | Brain Score (0-100) composite | ENG.BRAIN.AI | ["FORMULA.PROBABILITY.CONFIDENCE", "FORMULA.FEATURE.MOMENTUM"] | ACTIVE | 1.0.0 |
+| FORMULA.PROBABILITY.CONFIDENCE | Confidence (0-100) | ENG.PROBABILITY | ["FORMULA.CALIBRATION.ECE"] | ACTIVE | 1.0.0 |
+| FORMULA.PROBABILITY.EV | Expected Value (R) | ENG.PROBABILITY | [] | ACTIVE | 1.0.0 |
+| FORMULA.STRATEGY.COMPOSITE | Market Composite Strength | ENG.STRATEGY | ["FORMULA.STRATEGY.BREADTH"] | ACTIVE | 1.0.0 |
+| FORMULA.STRATEGY.BREADTH | Breadth Score | ENG.STRATEGY | [] | ACTIVE | 1.0.0 |
+| FORMULA.CAPITAL.KELLY | Kelly Fraction | ENG.CAPITAL | [] | ACTIVE | 1.0.0 |
+| FORMULA.CAPITAL.RISKBUDGET | Risk Budget Used % | ENG.CAPITAL | [] | ACTIVE | 1.0.0 |
+| FORMULA.RISK.POSITIONSIZE | Position Size | ENG.RISK | ["FORMULA.CAPITAL.RISKBUDGET"] | ACTIVE | 1.0.0 |
+| FORMULA.ANALYTICS.ACCURACY | Accuracy | ENG.ANALYTICS | [] | ACTIVE | 1.0.0 |
+| FORMULA.ANALYTICS.PRECISION | Precision | ENG.ANALYTICS | [] | ACTIVE | 1.0.0 |
+| FORMULA.ANALYTICS.RECALL | Recall | ENG.ANALYTICS | [] | ACTIVE | 1.0.0 |
+| FORMULA.ANALYTICS.F1 | F1 | ENG.ANALYTICS | ["FORMULA.ANALYTICS.PRECISION", "FORMULA.ANALYTICS.RECALL"] | ACTIVE | 1.0.0 |
+| FORMULA.CALIBRATION.ECE | Expected Calibration Error | ENG.ANALYTICS | [] | ACTIVE | 1.0.0 |
+| FORMULA.FEATURE.MOMENTUM | Momentum Score | ENG.FEATURE | [] | ACTIVE | 1.0.0 |
+| FORMULA.FEATURE.OI | Open Interest Score | ENG.FEATURE | [] | ACTIVE | 1.0.0 |
+| FORMULA.FEATURE.GREEKS | Greeks Score | ENG.FEATURE | [] | ACTIVE | 1.0.0 |
+| FORMULA.FEATURE.VOLATILITY | Volatility Score | ENG.FEATURE | [] | ACTIVE | 1.0.0 |
+| FORMULA.FEATURE.PCR | PCR Score | ENG.FEATURE | [] | ACTIVE | 1.0.0 |
+| FORMULA.FEATURE.STRUCTURE | Market Structure Score | ENG.FEATURE | [] | ACTIVE | 1.0.0 |
+| FORMULA.EXECUTION.SLIPPAGE | Slippage | ENG.EXECUTION | [] | ACTIVE | 1.0.0 |

@@ -6,7 +6,6 @@ from typing import Any
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from backend_v2.api.routes.runtime_debug import router as runtime_debug_router
 from backend_v2.api.scanner_router import router as scanner_router
 from backend_v2.core.dependencies import set_dependency_container
 from backend_v2.core.event_bus import event_bus
@@ -113,26 +112,14 @@ def test_execution_metadata_survives_runtime_and_rest_api() -> None:
     _assert_required_execution_metadata(stored_execution)
 
     app = FastAPI()
-    app.include_router(runtime_debug_router)
     app.include_router(scanner_router, prefix="/api/v1")
     client = TestClient(app)
-
-    runtime_response = client.get("/debug/runtime")
-    assert runtime_response.status_code == 200
-    runtime_candidates = runtime_response.json()["SECTION_14"]["scanner_candidates"]
-    runtime_execution = _find_execution_result(runtime_candidates, symbol)
 
     api_response = client.get("/api/v1/scanner/candidates")
     assert api_response.status_code == 200
     api_execution = _find_execution_result(api_response.json()["candidates"], symbol)
 
-    _assert_required_execution_metadata(runtime_execution)
     _assert_required_execution_metadata(api_execution)
-
-    assert stored_execution["order_id"] == runtime_execution["order_id"]
-    assert stored_execution["broker"] == runtime_execution["broker"]
-    assert stored_execution["status"] == runtime_execution["status"]
-    assert stored_execution["slippage"] == runtime_execution["slippage"]
 
     assert stored_execution["order_id"] == api_execution["order_id"]
     assert stored_execution["broker"] == api_execution["broker"]

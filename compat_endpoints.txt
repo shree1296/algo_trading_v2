@@ -1,0 +1,8 @@
+﻿backend_v2\api\broker_router.py
+backend_v2\validation\validation_models.py
+backend_v2\validation\api_validator.py
+backend_v2\layer1_market\market_state.py
+backend_v2\layer3_optionchain\option_chain_snapshot_service.py
+backend_v2\launch.py
+backend_v2\tests\test_compat_adapter.py
+backend_v2\tests\test_broker_compat.py

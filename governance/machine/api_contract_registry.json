@@ -1,0 +1,20 @@
+{
+  "registry": "API_CONTRACT_REGISTRY",
+  "version": "1.0.0",
+  "owner": "API",
+  "status": "ACTIVE",
+  "schema_version": 1,
+  "description": "Canonical API.* contracts. Seeded now; consumed by Phase 4 (UI conformance).",
+  "dependencies": [
+    {"registry": "ENGINE_CONTRACT_REGISTRY", "version_range": ">=1.0.0 <2"}
+  ],
+  "history": [
+    {"version": "1.0.0", "author": "Phase 0 seed", "adr": "ADR.0001", "reason": "initial API contracts", "date": "2024-01-01"}
+  ],
+  "records": [
+    {"id": "API.DASHBOARD.GET", "path": "/api/dashboard", "method": "GET", "owner": "API", "consumer": "UI", "version": "1.0", "status": "ACTIVE", "latency_sla": "200ms", "auth": "none"},
+    {"id": "API.OPPORTUNITIES.GET", "path": "/api/opportunities", "method": "GET", "owner": "API", "consumer": "UI", "version": "1.0", "status": "ACTIVE", "latency_sla": "200ms", "auth": "none"},
+    {"id": "API.HEALTH.GET", "path": "/api/health", "method": "GET", "owner": "API", "consumer": "UI", "version": "1.0", "status": "ACTIVE", "latency_sla": "50ms", "auth": "none"},
+    {"id": "API.LEARNING.GET", "path": "/api/learning", "method": "GET", "owner": "API", "consumer": "UI", "version": "1.0", "status": "ACTIVE", "latency_sla": "200ms", "auth": "none"}
+  ]
+}

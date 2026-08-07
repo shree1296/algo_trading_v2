@@ -1,0 +1,49 @@
+"""Certification probe - inspect live backend health and find FAIL components."""
+import json
+import urllib.request
+
+BASE = "http://127.0.0.1:8000"
+
+
+def get(path):
+    try:
+        req = urllib.request.Request(BASE + path, headers={"User-Agent": "cert"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            return r.status, json.loads(r.read().decode())
+    except Exception as e:
+        return None, {"error": str(e)}
+
+
+def main():
+    paths = [
+        "/health",
+        "/api/v1/monitoring/health",
+        "/api/v1/shadow/dashboard",
+        "/api/v1/current-decision",
+        "/api/v1/dashboard",
+        "/api/v1/system/health",
+        "/health/layer1/market",
+    ]
+    for p in paths:
+        st, data = get(p)
+        print("=" * 70)
+        print(f"PATH: {p} -> HTTP {st}")
+        if isinstance(data, dict):
+            # print top-level keys compactly
+            def summarize(d, depth=0):
+                out = {}
+                for k, v in d.items():
+                    if isinstance(v, dict):
+                        out[k] = summarize(v, depth + 1)
+                    elif isinstance(v, list):
+                        out[k] = f"<list len={len(v)}>"
+                    else:
+                        out[k] = v
+                return out
+            print(json.dumps(summarize(data), indent=1, default=str)[:3000])
+        else:
+            print(str(data)[:1000])
+
+
+if __name__ == "__main__":
+    main()

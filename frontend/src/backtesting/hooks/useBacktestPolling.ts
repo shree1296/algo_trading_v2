@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useBacktestContext } from "../providers/BacktestProvider";
-import { usePolling as useSharedPolling } from "../../dashboard_v2/Hooks/usePolling";
+import { usePolling as useSharedPolling } from "../../shared/hooks/usePolling";
 
 export function useBacktestPolling<T>(
   fetcher: (runId: string) => Promise<T>,
