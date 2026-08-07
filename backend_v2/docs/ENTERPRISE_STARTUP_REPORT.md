@@ -1,7 +1,7 @@
 # Enterprise Startup Report
 
 - Status: READY
-- Timestamp: 2026-08-06 21:06:48
+- Timestamp: 2026-08-07 12:52:37
 
 ## Initialization order
 
@@ -22,9 +22,9 @@
 
 ## Startup timings
 
-- lifecycle_ready_seconds: 9.875
-- health_check_seconds: 9.875
-- startup_complete_seconds: 25.219
+- lifecycle_ready_seconds: 10.0
+- health_check_seconds: 10.0
+- startup_complete_seconds: 26.906
 - server_thread_started: True
 
 ## Registered services
@@ -690,7 +690,7 @@
   "reason": "Frontend started successfully",
   "url": "http://127.0.0.1:5173",
   "process": null,
-  "process_pid": 2940
+  "process_pid": 11696
 }
 
 ## Route checks
@@ -849,8 +849,7 @@
 
 ## Warnings
 
-- [FAIL] Broker session is invalid or expired
-- [FAIL] MarketFeed not connected (status=AUTH_REQUIRED)
+- [FAIL] MarketFeed not connected (status=DISCONNECTED)
 - Route check failed for /docs: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
 - Route check failed for /openapi.json: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
 - Route check failed for /health: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
