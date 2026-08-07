@@ -148,6 +148,50 @@ def get_enterprise_event_bus() -> Any:
     return eb
 
 
+def get_engine_registry() -> Any:
+    """Get the Phase 2 engine registry (lazy singleton, additive).
+
+    Loads canonical ENGINE.* ids from the governance
+    ``engine_contract_registry.json`` and maps them to adapters. Purely
+    additive and disabled until validated; returns None if unavailable.
+    """
+    container = get_container()
+    reg = container.resolve("engine_registry")
+    if reg is not None:
+        return reg
+    try:
+        from backend_v2.layer15_governance.engine_registry import EngineRegistry
+
+        reg = EngineRegistry()
+        container.register("engine_registry", reg)
+    except Exception:
+        return None
+    return reg
+
+
+def get_execution_coordinator() -> Any:
+    """Get the Phase 2 pipeline-aware execution coordinator (lazy singleton).
+
+    Sits under the existing LifecycleManager. Additive and disabled until
+    validated; returns None if the engine registry is unavailable.
+    """
+    container = get_container()
+    coord = container.resolve("execution_coordinator")
+    if coord is not None:
+        return coord
+    reg = get_engine_registry()
+    if reg is None:
+        return None
+try:
+        from backend_v2.layer2_runtime.execution_coordinator import ExecutionCoordinator
+
+        coord = ExecutionCoordinator(engine_registry=reg)
+        container.register("execution_coordinator", coord)
+    except Exception:
+        return None
+    return coord
+
+
 def get_market_cache() -> Any:
     """Get MarketCache service from container."""
     container = get_container()
@@ -1418,8 +1462,10 @@ def get_portfolio_service() -> Any:
 __all__ = [
 "set_dependency_container",
 "get_container",
-    "get_event_bus",
+"get_event_bus",
     "get_enterprise_event_bus",
+    "get_engine_registry",
+    "get_execution_coordinator",
     "get_market_cache",
     "get_market_feed",
     "get_client_websocket",
