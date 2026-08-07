@@ -182,7 +182,7 @@ def get_execution_coordinator() -> Any:
     reg = get_engine_registry()
     if reg is None:
         return None
-try:
+    try:
         from backend_v2.layer2_runtime.execution_coordinator import ExecutionCoordinator
 
         coord = ExecutionCoordinator(engine_registry=reg)
