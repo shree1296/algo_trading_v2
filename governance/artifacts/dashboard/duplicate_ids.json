@@ -63,6 +63,20 @@
     "severity": "INFO"
   },
   {
+    "entry_id": "FIELD.DECISION.STATE",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.DECISION.STATE' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "FIELD.DECISION.TRACE",
+    "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.DECISION.TRACE' (allowed)",
+    "registry": "state_ownership_matrix",
+    "rule": "ID_UNIQUENESS",
+    "severity": "INFO"
+  },
+  {
     "entry_id": "FIELD.RISK.POSITION.SIZE",
     "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.RISK.POSITION.SIZE' (allowed)",
     "registry": "state_ownership_matrix",

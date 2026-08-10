@@ -643,23 +643,15 @@ class LifecycleManager:
         self.service_registry.register("_layer7_staged", True)
 
     def _bootstrap_layer8(self) -> None:
-        from backend_v2.layer8_risk.capital_manager import CapitalManager
-        from backend_v2.layer8_risk.position_sizer import PositionSizer
+        # CAP-003 C2 (P0): Layer 8 is the RISK authority only. It does NOT
+        # register a capital_manager or position_sizer DI key. Layer 19 is the
+        # single capital authority and its registrations become the effective
+        # canonical DI keys (first-registration-wins). The Layer 8 stateful
+        # CapitalManager and PositionSizer stub are no longer wired into the
+        # live bootstrap graph.
         from backend_v2.layer8_risk.stoploss_engine import StopLossEngine
         from backend_v2.layer8_risk.risk_validator import RiskValidator
         from backend_v2.layer8_risk.risk_engine import RiskEngine
-
-        capital_manager = self.dependency_container.resolve("capital_manager")
-        if capital_manager is None:
-            capital_manager = CapitalManager()
-            self.dependency_container.register("capital_manager", capital_manager)
-            self.service_registry.register("capital_manager", capital_manager)
-
-        position_sizer = self.dependency_container.resolve("position_sizer")
-        if position_sizer is None:
-            position_sizer = PositionSizer()
-            self.dependency_container.register("position_sizer", position_sizer)
-            self.service_registry.register("position_sizer", position_sizer)
 
         stop_loss_engine = self.dependency_container.resolve("stop_loss_engine")
         if stop_loss_engine is None:
@@ -679,6 +671,10 @@ class LifecycleManager:
             self.dependency_container.register("risk_engine", risk_engine)
             self.service_registry.register("risk_engine", risk_engine)
 
+        # Layer 8 is now materially bootstrapped (risk authority registered).
+        # Report the true lifecycle state so result["layer8"]["status"] == READY.
+        self.service_registry.register("_layer8_initialized", True)
+        # _layer8_staged retained for backward-compat with any wiring checks.
         self.service_registry.register("_layer8_staged", True)
 
     def _bootstrap_layer9(self) -> None:
@@ -785,6 +781,7 @@ class LifecycleManager:
         from backend_v2.layer10_outcomes.outcome_evaluator import OutcomeEvaluator
         from backend_v2.layer10_outcomes.outcome_manager import OutcomeManager
         from backend_v2.layer10_outcomes.outcome_registry import OutcomeRegistry
+        from backend_v2.layer10_outcomes.outcome_runtime import OutcomeRuntime
         from backend_v2.layer10_outcomes.outcome_tracker import OutcomeTracker
         from backend_v2.layer10_outcomes.prediction_lifecycle_manager import PredictionLifecycleManager
         from backend_v2.layer10_outcomes.prediction_tracker import PredictionTracker
@@ -792,23 +789,38 @@ class LifecycleManager:
         from backend_v2.storage.outcome_repository import OutcomeRepository
         from backend_v2.storage.prediction_repository import PredictionRepository
 
+        event_bus = self.service_registry.get("event_bus")
         outcome_repository = OutcomeRepository()
         prediction_repository = PredictionRepository()
         outcome_tracker = OutcomeTracker()
         prediction_tracker = PredictionTracker()
-        outcome_evaluator = OutcomeEvaluator(repository=prediction_repository, event_bus=self.service_registry.get("event_bus"))
+        outcome_evaluator = OutcomeEvaluator(repository=prediction_repository, event_bus=event_bus)
         learning_dataset_builder = LearningDatasetBuilder()
         outcome_registry = OutcomeRegistry()
         prediction_lifecycle_manager = PredictionLifecycleManager(
             repository=prediction_repository,
-            event_bus=self.service_registry.get("event_bus"),
+            event_bus=event_bus,
             outcome_evaluator=outcome_evaluator,
         )
         shadow_report_generator = ShadowReportGenerator(repository=prediction_repository)
         outcome_manager = OutcomeManager(
-            event_bus=self.service_registry.get("event_bus"),
+            event_bus=event_bus,
             repository=prediction_repository,
             outcome_repository=outcome_repository,
+        )
+        # Phase 2C (B6): the canonical Layer 10 OutcomeRuntime is the final
+        # persistence layer. It MUST be instantiated, registered, and
+        # initialized so its PREDICTION_EVALUATED_EVENT subscription is active
+        # in the production runtime/container. Without this, outcomes are never
+        # persisted from the live lifecycle. This is the smallest authorized
+        # remediation: reuse the existing OutcomeRuntime, event names,
+        # contracts, and identity semantics.
+        outcome_runtime = OutcomeRuntime(
+            manager=outcome_manager,
+            bus=event_bus,
+            prediction_lifecycle_manager=prediction_lifecycle_manager,
+            learning_dataset_builder=learning_dataset_builder,
+            dataset_repository=outcome_repository,
         )
 
         services = {
@@ -817,6 +829,7 @@ class LifecycleManager:
             "outcome_evaluator": outcome_evaluator,
             "learning_dataset_builder": learning_dataset_builder,
             "outcome_manager": outcome_manager,
+            "outcome_runtime": outcome_runtime,
             "outcome_registry": outcome_registry,
             "outcome_repository": outcome_repository,
             "prediction_repository": prediction_repository,
@@ -827,6 +840,11 @@ class LifecycleManager:
             self.service_registry.register(name, svc)
             self.dependency_container.register(name, svc)
             self.health_manager.update_component(f"Layer10 {name}", "READY")
+
+        # Activate the OutcomeRuntime event subscription (initialize is
+        # idempotent). This wires PREDICTION_EVALUATED_EVENT -> OutcomeRuntime
+        # -> OutcomeManager -> OutcomeRepository persistence in production.
+        outcome_runtime.initialize()
 
         self.service_registry.register("_layer10_initialized", True)
 
@@ -1398,21 +1416,21 @@ class LifecycleManager:
             self.service_registry.register("signal_runtime", signal_runtime)
         signal_runtime.initialize()
 
-        # Initialize Layer8 runtime
+        # Initialize Layer8 risk manager (Layer 8 = RISK authority).
+        # CAP-003 C2 (P0): The broken RiskRuntime wrapper is NOT wired into the
+        # live bootstrap. RiskRuntime.__init__ constructs
+        # `RiskEngine(capital_manager=...)`, which raises TypeError because
+        # RiskEngine.__init__ accepts `capital_engine=` only. RiskRuntime is
+        # therefore LIVE-REACHABLE + BROKEN + a P0 startup blocker and is
+        # removed from the live graph. RiskManager / RiskEngine remain the
+        # risk authority and consume Layer 19 CapitalEngine directly.
         from backend_v2.layer8_risk.risk_manager import RiskManager
-        from backend_v2.layer8_risk.risk_runtime import RiskRuntime
         risk_engine = self.service_registry.get("risk_engine")
         risk_manager = self.dependency_container.resolve("risk_manager")
         if risk_manager is None:
             risk_manager = RiskManager(risk_engine=risk_engine)
             self.dependency_container.register("risk_manager", risk_manager)
             self.service_registry.register("risk_manager", risk_manager)
-        risk_runtime = self.dependency_container.resolve("risk_runtime")
-        if risk_runtime is None:
-            risk_runtime = RiskRuntime(manager=risk_manager)
-            self.dependency_container.register("risk_runtime", risk_runtime)
-            self.service_registry.register("risk_runtime", risk_runtime)
-        risk_runtime.initialize()
 
         # Initialize Layer9 runtime
         from backend_v2.layer9_execution.execution_runtime import ExecutionRuntime

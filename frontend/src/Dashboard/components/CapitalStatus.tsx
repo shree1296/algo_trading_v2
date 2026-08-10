@@ -16,6 +16,12 @@ export const CapitalStatus: React.FC = memo(() => {
         <div className="capital-row"><dt>Allocated Capital</dt><dd>{c.allocated}</dd></div>
         <div className="capital-row"><dt>Reserved Capital</dt><dd>{c.reserved}</dd></div>
         <div className="capital-row"><dt>Risk Budget Used</dt><dd data-tone="positive">{c.riskBudgetUsedPct}%</dd></div>
+        {/* Section 3B: Capital Efficiency — Layer 19 CapitalEngine output only.
+            Shows N/A when calculationStatus !== SUCCESS or value absent. */}
+        <div className="capital-row" data-testid="capital-efficiency">
+          <dt>Capital Efficiency</dt>
+          <dd data-tone="positive">{c.efficiency}</dd>
+        </div>
       </dl>
       <CapitalProgressBar value={c.riskBudgetUsedPct} tone="positive" />
     </div>

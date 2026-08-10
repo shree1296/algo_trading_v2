@@ -1,10 +1,36 @@
+"""
+[DEPRECATED] NON-LIVE / ORPHANED
+
+CAP-003 / C2 disposition:
+    This module is NOT part of the live capital ownership path. It is an
+    orphaned Layer 8 capital accounting stub with NO live consumers and NO
+    live lifecycle registration.
+
+DO NOT USE FOR LIVE CAPITAL OWNERSHIP.
+
+CANONICAL OWNER (ENG.CAPITAL / Layer 19):
+    Layer 19 = SOLE capital authority.
+        backend_v2/layer19_capital/  -> CapitalEngine / CapitalManager /
+                                         CapitalAllocationResult
+
+PROHIBITED:
+    - Re-register this module as a live capital DI key.
+    - Promote this module (or its math) into the execution/gating decision.
+    - Treat its capital fields as canonical (capitalRequired/qty/positionSize
+      are owned by ENG.CAPITAL / Layer 19).
+
+Retained in-tree temporarily for compatibility/audit/history. Deletion is
+intentionally deferred until a later cleanup phase. Do NOT use this module
+for any live capital ownership; do NOT re-wire it into the runtime graph.
+"""
+
 from __future__ import annotations
 
 from typing import Any
 
 
 class CapitalManager:
-    """Real capital allocation, exposure, and risk tracking for Layer 8.
+    """[DEPRECATED] Real capital allocation, exposure, and risk tracking for Layer 8.
 
     Tracks:
       - Total capital pool and reserves

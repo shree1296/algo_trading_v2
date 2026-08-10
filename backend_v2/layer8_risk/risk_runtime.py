@@ -1,3 +1,32 @@
+"""
+[DEPRECATED] NON-LIVE / ORPHANED
+
+CAP-003 / C2 disposition:
+    This module is NOT part of the live capital ownership path. It is an
+    orphaned runtime wrapper that is NOT live-wired in the producer lifecycle
+    (LIVE_TRADING mode does not initialize it). Its ``capital_manager``
+    dependency is the Layer 8 CAP-003 shadow-capital hazard — do NOT re-wire.
+
+DO NOT USE FOR LIVE CAPITAL OWNERSHIP.
+
+CANONICAL OWNER (ENG.CAPITAL / Layer 19):
+    Layer 19 = SOLE capital authority.
+        backend_v2/layer19_capital/  -> CapitalEngine / CapitalManager /
+                                         CapitalAllocationResult
+    Layer 8 risk/scoring (RiskEngine) remains the risk-scoring owner but must
+    NOT own capital allocation math.
+
+PROHIBITED:
+    - Re-register this runtime in the live lifecycle.
+    - Let it carry a Layer 8 CapitalManager as a live capital authority.
+    - Treat its capital fields as canonical.
+
+Retained in-tree temporarily for compatibility/audit/history. Deletion is
+intentionally deferred until a later cleanup phase. Do NOT use this module
+for any live capital ownership; do NOT re-wire its Layer 8 CapitalManager
+dependency into the runtime graph.
+"""
+
 from __future__ import annotations
 
 from typing import Any
@@ -8,7 +37,7 @@ from .capital_manager import CapitalManager
 
 
 class RiskRuntime:
-    """Runtime wrapper for the risk layer.
+    """[DEPRECATED] Runtime wrapper for the risk layer.
 
     LifecycleManager MUST inject (or default-construct) all dependencies.
     """

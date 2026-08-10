@@ -45,8 +45,29 @@ export interface CurrentDecision {
   stateAgeMs: number | null;
 }
 
+export interface PipelineMetric {
+  value: string;
+}
+
+/**
+ * AI Decision Pipeline stage — contract mirrors the backend
+ * CurrentDecisionService._build_pipeline() exactly.
+ *
+ * Backend is the single source of truth. The frontend renders values as
+ * received and shows "N/A" whenever primary/secondary are null.
+ */
 export interface PipelineStage {
   id: string;
   label: string;
+  title?: string;
+  /** lifecycle only: COMPLETED | RUNNING | REJECTED | N/A */
+  state?: string | null;
+  /** the ONE metric owned by this layer (null when unavailable) */
+  primary?: PipelineMetric | null;
+  /** supporting metric from the same layer (null when unavailable) */
+  secondary?: PipelineMetric | null;
+  /** owning layer, e.g. "Layer6" — for traceability/debug drawers */
+  source?: string | null;
   status?: string | null;
+  lastUpdated?: string | null;
 }

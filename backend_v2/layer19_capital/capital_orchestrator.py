@@ -1,10 +1,31 @@
-"""CapitalOrchestrator — thin integration layer between LiquidityFilter and ExecutionManager.
+"""
+[DEPRECATED] LEGACY / NON-LIVE / ORPHANED
 
-Subscribes to LIQUIDITY_APPROVED_EVENT, calls CapitalManager.can_allocate(),
-and publishes CAPITAL_ALLOCATED_EVENT or CAPITAL_REJECTED_EVENT.
+CAP-003 / C2 disposition:
+    This module is NOT part of the live capital ownership path. It is a thin,
+    orphaned event-bridge between LiquidityFilter and ExecutionManager that is
+    NOT registered in the live lifecycle and NOT wired via any initialize()
+    call in the producer path. It bridges the legacy event-bus capital flow
+    (LIQUIDITY_APPROVED_EVENT -> CAPITAL_ALLOCATED/CAPITAL_REJECTED_EVENT).
 
-This is intentionally thin — no allocation logic, no Kelly sizing, no risk decisions.
-All capital logic lives in CapitalManager.
+WARNING (CAP-003 shadow-capital hazard):
+    The ``capital_manager`` property falls back to the LAYER 8 CapitalManager
+    when ``container.resolve("capital_manager")`` fails. Layer 8 capital is NO
+    LONGER canonical. Do NOT rely on (or re-wire) this fallback — Layer 19 is
+    the SOLE capital authority.
+
+DO NOT USE FOR LIVE CAPITAL OWNERSHIP.
+
+CANONICAL OWNER (ENG.CAPITAL / Layer 19):
+    Layer 19 = SOLE capital authority.
+        backend_v2/layer19_capital/  -> CapitalEngine / CapitalManager /
+                                         CapitalAllocationResult
+    Capital allocation now flows through CapitalEngine.allocate() producing a
+    read-only CapitalAllocationResult (not the legacy event-bus orchestration).
+
+Retained in-tree temporarily for compatibility/audit/history. Deletion is
+intentionally deferred until a later cleanup phase. Do NOT use this module
+for any live capital ownership; do NOT re-wire its fallback to Layer 8.
 """
 
 from __future__ import annotations

@@ -237,14 +237,11 @@ async def lifespan(app: FastAPI):
         except Exception:
             logger.exception("Failed to initialize LiquidityFilter")
 
-        # Initialize CapitalOrchestrator (subscribes to LIQUIDITY_APPROVED_EVENT)
-        try:
-            capital_orchestrator = lifecycle_manager.service_registry.get("capital_orchestrator")
-            if capital_orchestrator is not None and hasattr(capital_orchestrator, "initialize"):
-                capital_orchestrator.initialize()
-                logger.info("CapitalOrchestrator initialized during lifespan")
-        except Exception:
-            logger.exception("Failed to initialize CapitalOrchestrator")
+        # CAP-003 C2 (P0): The orphaned CapitalOrchestrator was removed. It was
+        # never registered (lookup always returned None), so this block was dead.
+        # The orphaned LIQUIDITY_APPROVED -> CAPITAL_ALLOCATED/REJECTED gate had
+        # no live consumer. Layer 19 CapitalEngine is the sole pure capital
+        # authority, consumed read-only by RiskEngine and portfolio_service.
 
         # Ensure Layer-10 event subscriptions are registered before yielding.
         try:

@@ -8,6 +8,7 @@ from typing import Any
 
 from backend_v2.core.contracts import Signal
 from backend_v2.core.event_bus import event_bus
+from backend_v2.core.logger import get_logger
 from backend_v2.core.rejection_rules import RiskRule
 from backend_v2.core.bot_log_events import RISK_ENGINE_INVOKED
 from backend_v2.core import dependencies as deps
@@ -15,6 +16,8 @@ from backend_v2.core import dependencies as deps
 from backend_v2.layer9_execution.position_manager import extract_instrument_from_payload
 
 from .risk_engine import RiskEngine
+
+logger = get_logger(__name__)
 
 
 class RiskManager:

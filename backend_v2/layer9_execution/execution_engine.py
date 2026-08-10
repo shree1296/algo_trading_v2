@@ -19,6 +19,7 @@ MOCK mode originate in ``BrokerRouter``, not here).
 from __future__ import annotations
 
 import time
+import uuid
 from typing import Any
 
 from backend_v2.core.contracts import Execution, Signal
@@ -72,6 +73,18 @@ class ExecutionEngine:
         payload = self._normalize_signal(signal)
         metadata = self._extract_metadata(payload)
 
+        # Phase 2C (B2): surface the canonical lifecycle trace_id from the
+        # inbound signal payload (already propagated end-to-end from the live
+        # path) so the Execution artifact itself bears the lifecycle identity.
+        # Never generated here; only surfaced from the inbound signal.
+        trace_id = payload.get("trace_id") if isinstance(payload, dict) else None
+
+        # Phase 2C (B2): generate ONE canonical execution identity per
+        # execution attempt at this authoritative boundary. It is distinct
+        # from trace_id (lifecycle) and broker order ids. It is present even
+        # for rejected executions where broker order IDs may be None.
+        execution_identity = uuid.uuid4().hex
+
         quantity = self._resolve_quantity(payload, metadata, quantity)
         strike = self._resolve_strike(payload, metadata, strike)
         expiry = self._resolve_expiry(payload, metadata, expiry)
@@ -83,11 +96,15 @@ class ExecutionEngine:
             return self._build_rejected(
                 order={"symbol": symbol, "action": payload.get("action", "HOLD")},
                 reason=f"Cannot trade {symbol}: strike is missing from payload and metadata",
+                trace_id=trace_id,
+                execution_identity=execution_identity,
             )
         if is_option and expiry is None:
             return self._build_rejected(
                 order={"symbol": symbol, "action": payload.get("action", "HOLD")},
                 reason=f"Cannot trade {symbol}: expiry is missing from payload and metadata",
+                trace_id=trace_id,
+                execution_identity=execution_identity,
             )
 
         instrument = payload.get("instrument") if isinstance(payload.get("instrument"), dict) else {}
@@ -116,6 +133,8 @@ class ExecutionEngine:
                 order=order,
                 reason=validation.get("reason", "Order validation failed"),
                 broker_response=validation,
+                trace_id=trace_id,
+                execution_identity=execution_identity,
             )
 
         # --- Broker round-trip with latency measurement ---
@@ -129,6 +148,8 @@ class ExecutionEngine:
                 reason=str(exc),
                 latency=latency,
                 broker_response={"error": str(exc)},
+                trace_id=trace_id,
+                execution_identity=execution_identity,
             )
         latency = time.monotonic() - start_time
 
@@ -145,6 +166,8 @@ class ExecutionEngine:
                 order=order,
                 reason="hold_action",
                 broker_response=routed.get("raw_response"),
+                trace_id=trace_id,
+                execution_identity=execution_identity,
             )
 
         if routed_status == "SUBMITTED":
@@ -155,6 +178,8 @@ class ExecutionEngine:
                 latency=latency,
                 broker_response=routed.get("raw_response"),
                 routed=routed,
+                trace_id=trace_id,
+                execution_identity=execution_identity,
             )
 
         # Any other status (ERROR, REJECTED, etc.) -> REJECTED
@@ -163,6 +188,8 @@ class ExecutionEngine:
             reason=self._extract_error(routed),
             latency=latency,
             broker_response=routed.get("raw_response"),
+            trace_id=trace_id,
+            execution_identity=execution_identity,
         )
 
     # ------------------------------------------------------------------
@@ -235,6 +262,8 @@ class ExecutionEngine:
         latency: float,
         broker_response: dict[str, Any] | None,
         routed: dict[str, Any],
+        trace_id: str | None = None,
+        execution_identity: str | None = None,
     ) -> Execution:
         """Build an ``Execution`` for a successfully submitted order."""
         return Execution(
@@ -258,6 +287,8 @@ class ExecutionEngine:
             rejection_reason=None,
             latency=latency,
             broker_response=broker_response,
+            trace_id=trace_id,
+            execution_identity=execution_identity,
         )
 
     @staticmethod
@@ -266,6 +297,8 @@ class ExecutionEngine:
         reason: str = "unknown",
         latency: float | None = None,
         broker_response: dict[str, Any] | None = None,
+        trace_id: str | None = None,
+        execution_identity: str | None = None,
     ) -> Execution:
         """Build an ``Execution`` for a rejected/failed order."""
         return Execution(
@@ -289,6 +322,8 @@ class ExecutionEngine:
             rejection_reason=reason,
             latency=latency,
             broker_response=broker_response,
+            trace_id=trace_id,
+            execution_identity=execution_identity,
         )
 
     @staticmethod

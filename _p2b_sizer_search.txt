@@ -1,0 +1,81 @@
+﻿C:\Users\Romala\algo_trading_v2\backend_v2\core\dependencies.py:1273: def get_capital_manager() -> Any:
+C:\Users\Romala\algo_trading_v2\backend_v2\core\dependencies.py:1274: """Get CapitalManager from container."""
+C:\Users\Romala\algo_trading_v2\backend_v2\core\dependencies.py:1276: manager = container.resolve("capital_manager")
+C:\Users\Romala\algo_trading_v2\backend_v2\core\dependencies.py:1279: from backend_v2.layer19_capital.capital_manager import CapitalManager
+C:\Users\Romala\algo_trading_v2\backend_v2\core\dependencies.py:1280: manager = CapitalManager()
+C:\Users\Romala\algo_trading_v2\backend_v2\core\dependencies.py:1281: container.register("capital_manager", manager)
+C:\Users\Romala\algo_trading_v2\backend_v2\core\dependencies.py:1283: raise RuntimeError("CapitalManager not registered in DependencyContainer and could not be instantiated")
+C:\Users\Romala\algo_trading_v2\backend_v2\core\dependencies.py:1533: "get_capital_manager",
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:646: from backend_v2.layer8_risk.capital_manager import CapitalManager
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:647: from backend_v2.layer8_risk.position_sizer import PositionSizer
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:652: capital_manager = self.dependency_container.resolve("capital_manager")
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:653: if capital_manager is None:
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:654: capital_manager = CapitalManager()
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:655: self.dependency_container.register("capital_manager", capital_manager)
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:656: self.service_registry.register("capital_manager", capital_manager)
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:658: position_sizer = self.dependency_container.resolve("position_sizer")
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:659: if position_sizer is None:
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:660: position_sizer = PositionSizer()
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:661: self.dependency_container.register("position_sizer", position_sizer)
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:662: self.service_registry.register("position_sizer", position_sizer)
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:1189: from backend_v2.layer19_capital.capital_manager import CapitalManager
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:1213: manager = CapitalManager(repository=repository, engine=engine)
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:1225: "capital_manager": manager,
+C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py:1573: svc = self.service_registry.get("capital_manager")
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_engine.py:4: ``allocate()`` entry point (composing CapitalAllocator + PositionSizer).
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_engine.py:27: from .position_sizer import PositionSizer
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_engine.py:43: position_sizer: PositionSizer | None = None,
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_engine.py:57: self.position_sizer = position_sizer or PositionSizer(risk_per_trade_pct=risk_per_trade_pct)
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_engine.py:133: sizing = self.position_sizer.size(payload)
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_manager.py:1: """CapitalManager — Layer 19 canonical owner of capital allocation state.
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_manager.py:19: class CapitalManager:
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_manager.py:77: registry.register("Layer19 CapitalManager", self)
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:3: Subscribes to LIQUIDITY_APPROVED_EVENT, calls CapitalManager.can_allocate(),
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:7: All capital logic lives in CapitalManager.
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:27: """Thin orchestrator that bridges LiquidityFilter -> CapitalManager -> ExecutionManager.
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:32: CRITICAL: No capital logic here — all capital decisions delegated to CapitalManager.
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:35: def __init__(self, capital_manager: Any = None) -> None:
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:36: self._capital_manager = capital_manager
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:42: def capital_manager(self) -> Any:
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:43: """Lazy resolve CapitalManager from dependency container."""
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:44: if self._capital_manager is None:
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:48: self._capital_manager = container.resolve("capital_manager")
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:50: from backend_v2.layer8_risk.capital_manager import CapitalManager
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:51: self._capital_manager = CapitalManager()
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:52: return self._capital_manager
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:77: cm = self.capital_manager
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:82: # Delegate to CapitalManager — thin call, no logic here
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:83: capital_ok, capital_reason = self.capital_manager.can_allocate(
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_orchestrator.py:106: "available_capital": self.capital_manager.available_capital,
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_result.py:70: PositionSizer). Consumed by Layer 8 RiskEngine (validation) and projected
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\position_sizer.py:1: """PositionSizer — Layer 19 single owner of position sizing + risk/reward.
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\position_sizer.py:27: class PositionSizer:
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\__init__.py:4: from .capital_manager import CapitalManager
+C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\__init__.py:21: "CapitalManager",
+C:\Users\Romala\algo_trading_v2\backend_v2\layer2_runtime\scheduler_runtime.py:77: self._ensure_dependency_order(["option_chain_manager", "feature_manager", "scanner_manager", "probability_manager", "signal_manager", "risk_manager", "execution_manager", "outcome_manager", "analytics_manager", "pattern_manager", "learning_manager", "governance_manager", "explainability_manager", "strategy_manager", "portfolio_manager", "capital_manager", "market_memory_manager", "research_manager", "promotion_manager", "monitoring_manager"])
+C:\Users\Romala\algo_trading_v2\backend_v2\layer2_runtime\scheduler_runtime.py:93: await self._invoke("capital_manager", "initialize")
+C:\Users\Romala\algo_trading_v2\backend_v2\layer2_runtime\scheduler_runtime.py:169: await self._invoke("capital_manager", "initialize")
+C:\Users\Romala\algo_trading_v2\backend_v2\layer2_runtime\scheduler_runtime.py:177: await self._invoke("capital_manager", "snapshot")
+C:\Users\Romala\algo_trading_v2\backend_v2\layer8_risk\capital_manager.py:6: class CapitalManager:
+C:\Users\Romala\algo_trading_v2\backend_v2\layer8_risk\position_sizer.py:4: class PositionSizer:
+C:\Users\Romala\algo_trading_v2\backend_v2\layer8_risk\risk_runtime.py:7: from .capital_manager import CapitalManager
+C:\Users\Romala\algo_trading_v2\backend_v2\layer8_risk\risk_runtime.py:20: capital_manager: CapitalManager | None = None,
+C:\Users\Romala\algo_trading_v2\backend_v2\layer8_risk\risk_runtime.py:24: risk_engine = RiskEngine(capital_manager=capital_manager or CapitalManager())
+C:\Users\Romala\algo_trading_v2\backend_v2\services\portfolio_service.py:342: math (CapitalAllocator + PositionSizer). This service only passes the
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer19_capital.py:12: from backend_v2.layer19_capital.capital_manager import CapitalManager
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer19_capital.py:27: assert lifecycle.service_registry.has("capital_manager")
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer19_capital.py:36: manager = CapitalManager(repository=repository)
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer19_capital.py:40: container.register("capital_manager", manager)
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer19_capital.py:46: get_capital_manager,
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer19_capital.py:58: assert get_capital_manager() is manager
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer19_capital.py:70: manager = CapitalManager(repository=repository, engine=engine)
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer19_capital.py:95: manager = CapitalManager(repository=repository)
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer19_capital.py:108: def test_thread_safety_of_capital_manager():
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer19_capital.py:110: manager = CapitalManager(repository=repository)
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_scheduler_runtime.py:112: "capital_manager": SimpleNamespace(optimize=lambda payload=None: {"valid": True}),
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_scheduler_runtime.py:230: "capital_manager": FakeService("capital"),
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_shadow_trading.py:114: capital_manager = lifecycle.service_registry.get("capital_manager")
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_shadow_trading.py:115: capital_manager.optimize({"total_capital": 1000000, "portfolio_win_probability": 0.6, "win_loss_ratio": 1.6})
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\priority6_failure\test_capital_portfolio_failures.py:6: from backend_v2.layer19_capital.capital_manager import CapitalManager
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\priority6_failure\test_capital_portfolio_failures.py:46: def test_capital_manager_saves_plan_when_valid_payload():
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\priority6_failure\test_capital_portfolio_failures.py:48: manager = CapitalManager(repository=repo)

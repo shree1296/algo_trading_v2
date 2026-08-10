@@ -46,7 +46,18 @@ def test_capital_engine_invalid_payload_returns_invalid():
 def test_capital_manager_saves_plan_when_valid_payload():
     repo = FakeCapitalRepository()
     manager = CapitalManager(repository=repo)
-    payload = {"total_capital": 1000000, "positions": [{"symbol": "NIFTY", "size": 1}]}
+    # Canonical Layer 19 contract requires authoritative inputs (market
+    # session + live price + sizing entry/stop/target) so the allocator
+    # reaches the SUCCESS path and never fabricates None values.
+    payload = {
+        "total_capital": 1000000,
+        "market_session": "REGULAR",
+        "live_price": 100.0,
+        "entry": 100.0,
+        "stop_loss": 95.0,
+        "target": 110.0,
+        "positions": [{"symbol": "NIFTY", "size": 1}],
+    }
 
     result = manager.optimize(payload)
 

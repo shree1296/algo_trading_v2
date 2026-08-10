@@ -166,8 +166,17 @@ class SignalManager:
         if rejection is not None:
             payload_out["rejection"] = rejection
             payload_out["rejected"] = True
+            payload_out["confirmed"] = False
         else:
             payload_out["rejected"] = False
+            payload_out["confirmed"] = bool(getattr(signal, "confirmed", False))
+
+        # ── Propagate observability metadata (pure projection) ──────
+        payload_out["signal_version"] = getattr(signal, "signal_version", "1.0")
+        if isinstance(meta, dict):
+            for key in ("confirmation_reason", "conflict_resolution", "signal_quality", "decision_trace"):
+                if key in meta:
+                    payload_out[key] = meta[key]
 
         # ── Latency breakdown ──────────────────────────────────────
         if isinstance(meta, dict):

@@ -16,6 +16,8 @@ export const PipelineStatus: React.FC = memo(() => {
               </span>
             </span>
             <span className="stage-title">{stage.title}</span>
+            <span className="stage-primary" data-tone={stage.tone}>{stage.primaryValue}</span>
+            <span className="stage-secondary">{stage.secondaryValue}</span>
             <span className="stage-action" data-tone={stage.tone}>{stage.action}</span>
             <span className="stage-count">{stage.count}</span>
             <span className="stage-unit">{stage.unit}</span>

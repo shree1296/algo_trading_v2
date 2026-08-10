@@ -42,6 +42,14 @@ class ProbabilityRegistry:
             return specialist
         return BaselineProbability()
 
+    def get_count(self) -> int:
+        """Return the number of registered specialists (used by validators).
+
+        Ensures the registry exposes a consistent API for counting registered
+        specialist models. Returns the count of pattern-type specialists.
+        """
+        return len(self._specialists)
+
     def initialize(self) -> None:
         """Register default models and specialists."""
         if self._initialized:

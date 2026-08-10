@@ -17,8 +17,9 @@ class PredictionLifecycleManager:
     """Manage shadow prediction state transitions with recovery and event publication.
 
     Predictions are created only when a position is actually opened (via POSITION_OPENED_EVENT).
-    All pipeline metadata (trace_id, candidate_id, brain_score, scanner, pattern, regime,
-    instrument, underlying_metadata, feature_metadata) is preserved in the prediction record.
+    All pipeline metadata (trace_id, execution_identity, candidate_id, brain_score, scanner,
+    pattern, regime, instrument, underlying_metadata, feature_metadata) is preserved in the
+    prediction record so outcomes can be correlated back to the originating decision + execution.
     """
 
     VALID_TRANSITIONS = {
@@ -64,8 +65,9 @@ class PredictionLifecycleManager:
 
         The payload is expected to contain:
           - symbol, action (BUY/SELL), entry_price, quantity, order_id
-          - pipeline metadata: trace_id, candidate_id, brain_score, confidence,
-            scanner, pattern, regime, instrument, underlying_metadata, feature_metadata
+          - pipeline metadata: trace_id, execution_identity, candidate_id, brain_score,
+            confidence, scanner, pattern, regime, instrument, underlying_metadata,
+            feature_metadata
         """
         if not isinstance(payload, dict):
             return
@@ -101,6 +103,7 @@ class PredictionLifecycleManager:
 
         # Pipeline metadata (preserve everything)
         trace_id = payload.get("trace_id")
+        execution_identity = payload.get("execution_identity")
         candidate_id = payload.get("candidate_id")
         brain_score = payload.get("brain_score")
         confidence = payload.get("confidence")
@@ -134,6 +137,7 @@ class PredictionLifecycleManager:
             "confidence": confidence,
             "brain_score": brain_score,
             "trace_id": trace_id,
+            "execution_identity": execution_identity,
             "candidate_id": candidate_id,
             "pattern": pattern,
             "regime": regime,
@@ -179,6 +183,7 @@ class PredictionLifecycleManager:
                 "quantity": payload.get("quantity"),
                 "order_id": payload.get("order_id"),
                 "trace_id": payload.get("trace_id"),
+                "execution_identity": payload.get("execution_identity"),
                 "candidate_id": payload.get("candidate_id"),
                 "pattern": payload.get("pattern"),
                 "regime": payload.get("regime"),

@@ -108,6 +108,42 @@ class SignalEngine:
                 context[key] = payload[key]
         return context
 
+    def _attach_observability_metadata(
+        self,
+        signal: Signal,
+        payload: dict[str, Any],
+        confirm_result: dict[str, Any],
+    ) -> None:
+        """Attach pure-observability metadata to a successful signal.
+
+        This does NOT change any trading logic, threshold, or probability.
+        It only enriches the signal contract with traceability fields so the
+        dashboard and downstream consumers can explain *why* a signal was
+        confirmed and how it resolved conflicting signals.
+
+        ``confirmed`` is set True only for actionable BUY/SELL signals; it
+        remains False for NEUTRAL/no-trade decisions.
+        """
+        if getattr(signal, "action", None) not in ("BUY", "SELL"):
+            return
+
+        signal.confirmed = True
+        signal.trace_id = payload.get("trace_id")
+        signal.signal_version = "1.0"
+
+        meta = signal.metadata if isinstance(signal.metadata, dict) else {}
+        meta.setdefault("confirmation_reason", "; ".join(confirm_result.get("checks", [])) or "confirmed")
+        meta.setdefault("conflict_resolution", "NONE")
+        meta.setdefault("signal_quality", signal.strength)
+        meta.setdefault("decision_trace", {
+            "engine": "SignalEngine",
+            "risk_filter_passed": True,
+            "confirmation_passed": True,
+            "entry_action": signal.action,
+        })
+        meta.setdefault("signal_version", "1.0")
+        signal.metadata = meta
+
     # ── Public orchestration ─────────────────────────────────────────
 
     def generate_signal(self, payload: dict[str, Any]) -> Signal:
@@ -150,6 +186,9 @@ class SignalEngine:
 
         # ── Stage 3: Entry / Exit signal (using all three thresholds) ──
         signal, entry_latency = self._generate_trade_signal(payload)
+
+        # ── Attach pure-observability metadata (confirmed + traceability) ──
+        self._attach_observability_metadata(signal, payload, confirm_result)
 
         # ── Attach latencies and context to the Signal's metadata ────
         existing_meta = getattr(signal, "metadata", None) or {}

@@ -296,10 +296,42 @@ class OpportunitiesService:
         if not isinstance(meta, dict):
             meta = {}
 
-        probability = _safe_float(p.get("probability"))
-        confidence = _safe_float(p.get("confidence"))
-        brain_score = _safe_float(p.get("brain_score") or meta.get("brain_score"))
-        scanner_score = _safe_float(p.get("scanner_score") or p.get("score"))
+        # Availability-safe numeric projection. The EV/decision pipeline produces
+        # None (not 0.0) when an authoritative value has not yet been emitted.
+        # The frontend renders these as "N/A" — never 0. Layer 6 owns probability
+        # and confidence; brain score is owned by BrainScoreEngine (Layer 6).
+        probability = (
+            _safe_float(p.get("probability"))
+            if p.get("probability") is not None
+            else (meta.get("probability") if isinstance(meta, dict) else None)
+        )
+        if probability is not None:
+            try:
+                probability = float(probability)
+            except (TypeError, ValueError):
+                probability = None
+
+        confidence = (
+            _safe_float(p.get("confidence"))
+            if p.get("confidence") is not None
+            else (meta.get("confidence") if isinstance(meta, dict) else None)
+        )
+        if confidence is not None:
+            try:
+                confidence = float(confidence)
+            except (TypeError, ValueError):
+                confidence = None
+
+        brain_score = (
+            _safe_float(p.get("brain_score") or meta.get("brain_score"))
+            if (p.get("brain_score") is not None or meta.get("brain_score") is not None)
+            else None
+        )
+        scanner_score = (
+            _safe_float(p.get("scanner_score") or p.get("score"))
+            if (p.get("scanner_score") is not None or p.get("score") is not None)
+            else None
+        )
 
         direction = str(p.get("action") or "NEUTRAL").upper()
         if direction == "BUY":
@@ -434,19 +466,28 @@ class OpportunitiesService:
         """Compute the KPI summary from the ranked universe.
 
         The averages are simple aggregates of backend-owned scalar values —
-        this is aggregation, not derivation. All inputs (confidence, EV) are
-        produced by backend engines.
+        this is aggregation, not derivation. All inputs (confidence, EV,
+        decision_state) are produced by backend engines.
+
+        Dashboard Top KPI Enhancement:
+          - ``expectedValue``  : aggregate of EV Engine outputs. When the
+            universe has no live EV yet, values are ``None`` and status is
+            ``WAITING_FOR_LIVE_DATA`` (the frontend renders "N/A" — never 0).
+          - ``decisionEngine`` : aggregate of canonical ``decision_state``
+            values (ACCEPT/REJECT/WATCH/WAIT). When no decision has been
+            emitted yet, counts are ``None`` and status is ``OFFLINE``.
         """
         rows = self.get_opportunities()
         total = len(rows)
         tradable = sum(1 for r in rows if r["action"] in ("BUY", "SELL"))
         watchlist = sum(1 for r in rows if r["action"] == "WATCH")
         confidences = [r["confidence"] for r in rows if r["confidence"] > 0]
-        evs = [r["expectedValue"] for r in rows if r["expectedValue"] != 0]
+        # EV is None when the EV Engine could not emit an authoritative value.
+        evs = [r["expectedValue"] for r in rows if r.get("expectedValue") is not None]
         strategies = sorted({str(r["strategy"]) for r in rows if r["strategy"]})
 
         avg_conf = round(sum(confidences) / len(confidences), 1) if confidences else 0.0
-        avg_ev = round(sum(evs) / len(evs), 2) if evs else 0.0
+        avg_ev = round(sum(evs) / len(evs), 2) if evs else None
 
         # Market bias — owner: Layer 3 OptionChain analytics (pcr_sentiment).
         # Aggregate over the universe if signals agree; else derive from the
@@ -460,14 +501,96 @@ class OpportunitiesService:
         else:
             market_bias = "Neutral"
 
+        # ── Expected Value block (EV Engine is the single owner) ────────────
+        # average: mean of emitted EV (0-100 scale). portfolio: placeholder
+        # reserved for the weighted portfolio EV (not emitted yet). changePct:
+        # delta vs the previous session (not emitted yet). All are None until
+        # live data exists — the frontend renders "N/A", never 0.
+        expected_value_block: dict[str, Any] = {
+            "average": avg_ev,
+            "portfolio": None,
+            "changePct": None,
+            "status": "WAITING_FOR_LIVE_DATA" if avg_ev is None else "LIVE",
+        }
+
+        # ── Decision Engine block (DecisionState is the canonical contract) ─
+        # Counts are derived from the authoritative decision_state emitted by
+        # the EV Engine. ACCEPT -> "AI Accepted"; WATCH/WAIT -> "AI Watching".
+        decision_state_counts: dict[str, int] = {}
+        for r in rows:
+            ds = r.get("decision_state")
+            if ds:
+                decision_state_counts[str(ds)] = decision_state_counts.get(str(ds), 0) + 1
+        accepted = decision_state_counts.get("ACCEPT")
+        watching = (decision_state_counts.get("WATCH", 0) or 0) + (decision_state_counts.get("WAIT", 0) or 0) or None
+        rejected = decision_state_counts.get("REJECT")
+        decision_engine_block: dict[str, Any] = {
+            "accepted": accepted,
+            "watching": watching,
+            "waiting": decision_state_counts.get("WAIT"),
+            "rejected": rejected,
+            "status": "OFFLINE" if accepted is None else "LIVE",
+        }
+
+# ── Decision Trace (single owner: EV Engine / DecisionTrace Engine) ──
+        # trackedCount = opportunities that have produced an authoritative
+        # decision_state (ACCEPT/WATCH/WAIT/REJECT). coveragePercent is the
+        # backend-owned ratio tracked/total — the frontend MUST NOT derive it.
+        # When no live decision has been emitted, values are None (frontend
+        # renders "N/A", never 0).
+        decision_rows = [r for r in rows if r.get("decision_state")]
+        tracked_count = len(decision_rows) if decision_rows else None
+        coverage_percent = (
+            round(tracked_count / total * 100.0, 1)
+            if tracked_count is not None and total > 0
+            else None
+        )
+        decision_trace_block = {
+            "trackedCount": tracked_count,
+            "totalDecisions": tracked_count,
+            "coveragePercent": coverage_percent,
+            "lastUpdated": (
+                self._updated_at.get(next(iter(self._updated_at), ""))
+                if self._updated_at else None
+            ),
+        }
+
+# ── Top AI Reasoning (single owner: EV Engine / DecisionTrace) ──────
+        # The backend aggregates + orders the reasoning. The frontend only
+        # renders the final ordered list (max 5 by presentation contract). No
+        # frontend sorting/assembly. When no live reasoning exists -> [].
+        # Polarity is derived from the authoritative decision_state so the
+        # frontend can render a positive/warning icon — never frontend-derived.
+        top_reasoning: list[dict[str, Any]] = []
+        for r in rows:
+            if len(top_reasoning) >= 5:
+                break
+            ds = str(r.get("decision_state") or "").upper()
+            if ds == "ACCEPT":
+                polarity = "positive"
+                text = f"Positive EV {r.get('expectedValue')}R"
+            elif ds == "REJECT":
+                polarity = "warning"
+                text = f"Rejected (EV {r.get('expectedValue')}R)"
+            elif ds in ("WATCH", "WAIT"):
+                polarity = "warning"
+                text = f"Watching {r.get('symbol')} (EV {r.get('expectedValue')}R)"
+            else:
+                continue
+            top_reasoning.append({"text": text, "polarity": polarity})
+
         return {
             "totalOpportunities": total,
             "tradable": tradable,
             "watchlist": watchlist,
             "averageConfidence": avg_conf,
             "averageEV": avg_ev,
+            "expectedValue": expected_value_block,
+            "decisionEngine": decision_engine_block,
             "marketBias": market_bias,
             "activeStrategies": strategies,
+            "statistics": {"decisionTrace": decision_trace_block},
+            "topReasoning": top_reasoning,
         }
 
     def get_detail(self, opportunity_id: str) -> dict[str, Any] | None:
@@ -631,4 +754,3 @@ class OpportunitiesService:
 
 # Global singleton (mirrors dashboard_header_service / current_decision_service)
 opportunities_service = OpportunitiesService()
-

@@ -33,6 +33,7 @@ class LearningDatasetBuilder:
 
             # ── Pipeline lineage (for scanner/pattern effectiveness) ──
             "trace_id": prediction.get("trace_id"),
+            "execution_identity": prediction.get("execution_identity"),
             "candidate_id": prediction.get("candidate_id"),
             "scanner": prediction.get("scanner"),
             "scanner_score": prediction.get("scanner_score"),

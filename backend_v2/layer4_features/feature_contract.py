@@ -1844,6 +1844,7 @@ def _serialize_contract() -> Dict[str, Any]:
         "version": SCHEMA_VERSION,
         "name": CONTRACT_NAME,
         "authoritative_layer": AUTHORITATIVE_LAYER,
+        "checksum": globals().get("CONTRACT_CHECKSUM", ""),
         "features": {
             name: {
                 "group": f.group.value,

@@ -5,6 +5,8 @@ import { useOpportunitySummary } from "../OpportunityPool/useOpportunitySummary"
 import { WidgetState } from "../shared/WidgetState";
 import { formatCount } from "../shared/format";
 
+const NA = "N/A";
+
 const colorMap = {
   teal: "#00d4aa",
   purple: "#8b5cf6",
@@ -39,6 +41,16 @@ export function StatsRow() {
   const totalOpp = summary.data?.totalOpportunities ?? null;
   const tradable = summary.data?.tradable ?? null;
 
+  // Decision Trace — backend-owned (DecisionTrace Engine). trackedCount and
+  // coveragePercent are produced by the backend. The frontend NEVER computes
+  // coveragePercent; it renders exactly what the backend returns (or N/A when
+  // the value is absent).
+  const decisionTraceBlock = summary.data?.statistics?.decisionTrace ?? null;
+  const decisionTraceCount = decisionTraceBlock?.trackedCount ?? null;
+  const coveragePercent = decisionTraceBlock?.coveragePercent ?? null;
+  const decisionTraceSublabel =
+    coveragePercent != null ? `${coveragePercent}% Tracked` : NA;
+
   const stats: StatCard[] = [
     {
       id: "stat-scanned",
@@ -58,9 +70,9 @@ export function StatsRow() {
     },
     {
       id: "stat-evaluated",
-      label: "AI EVALUATED",
-      sublabel: "(30M)",
-      value: formatCount(predictionCount),
+      label: "DECISION TRACE",
+      sublabel: decisionTraceSublabel,
+      value: formatCount(decisionTraceCount),
       color: "purple",
       sparkData: [],
     },

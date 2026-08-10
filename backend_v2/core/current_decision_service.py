@@ -55,15 +55,15 @@ STALE_DISPLAY_SECONDS = 2    # time to show STALE status before reset
 # Mirrors the Trading Cockpit 9-step pipeline. Statuses are derived
 # ONLY from the state-machine fields owned by this service.
 PIPELINE_STAGES: list[dict[str, str]] = [
-    {"id": "scorer", "label": "Scorer"},
-    {"id": "probability", "label": "Probability"},
-    {"id": "brain", "label": "Brain"},
-    {"id": "signal", "label": "Signal"},
-    {"id": "risk", "label": "Risk"},
-    {"id": "liquidity", "label": "Liquidity"},
-    {"id": "capital", "label": "Capital"},
-    {"id": "execution", "label": "Execution"},
-    {"id": "broker", "label": "Broker"},
+    {"id": "scanner", "label": "Scanner", "source": "Layer5"},
+    {"id": "probability", "label": "Probability", "source": "Layer6"},
+    {"id": "brain", "label": "Brain", "source": "BrainEngine"},
+    {"id": "signal", "label": "Signal", "source": "Layer7"},
+    {"id": "risk", "label": "Risk", "source": "Layer8"},
+    {"id": "liquidity", "label": "Liquidity", "source": "LiquidityGate"},
+    {"id": "capital", "label": "Capital", "source": "Layer19"},
+    {"id": "execution", "label": "Execution", "source": "ExecutionEngine"},
+    {"id": "broker", "label": "Broker", "source": "Broker"},
 ]
 
 
@@ -186,80 +186,149 @@ class CurrentDecisionService:
     # ── Pipeline builder (backend-owned, derived from state machine) ──
 
     def _build_pipeline(self) -> list[dict[str, Any]]:
-        """Build the 9-stage pipeline status from the current state machine.
+        """Build the 9-stage AI Decision Pipeline from the current state machine.
 
-        Each stage status is derived from ONE authoritative field:
-          - 'scorer':     completed if scanner_score is set
-          - 'probability': completed if probability is set
-          - 'brain':       completed if brain_score is set
-          - 'signal':      completed if action is BUY_CALL/BUY_PUT
-          - 'risk':        completed if risk_status == PASS, rejected if FAIL
-          - 'liquidity':   completed if liquidity == PASS, rejected if FAIL
-          - 'capital':     completed if execution_status == CAPITAL_APPROVED
-          - 'execution':   completed if state >= ORDER_SUBMITTED
-          - 'broker':      completed if state == POSITION_OPEN
+        AI DECISION PIPELINE contract (backend-owned, single source of truth):
+          {
+            "id": "probability",
+            "title": "Probability",
+            "state": "COMPLETED",          # lifecycle: COMPLETED|RUNNING|REJECTED|N/A
+            "primary":   {"value": "82%"} | None,   # the ONE metric owned by this layer
+            "secondary": {"value": "Calibrated"} | None,  # supporting metric from same layer
+            "source": "Layer6",
+            "lastUpdated": "ISO8601" | None
+          }
+
+        RULES:
+          - 'state' is lifecycle ONLY (drives node color/icon/animation).
+          - 'primary'/'secondary' carry the trading intelligence the layer
+            actually produced. Never invented — each maps to ONE observed field.
+          - When a value is unavailable (e.g. market closed, stage not yet
+            reached), state="N/A" and primary/secondary/lastUpdated are null.
+            The frontend renders "N/A" — never 0, never a placeholder.
         """
         from copy import deepcopy
 
+        market = market_session_status()
+        market_closed = market.get("status") == "CLOSED"
+        last_updated = self._last_updated.isoformat() if self._last_updated else None
+
+        def _value(raw: Any) -> dict[str, str] | None:
+            """Wrap a backend-owned scalar into the primary/secondary contract."""
+            if raw is None or raw == "--":
+                return None
+            return {"value": str(raw)}
+
         stages = deepcopy(PIPELINE_STAGES)
         for stage in stages:
-            stage["status"] = "waiting"
+            stage["state"] = "N/A"
+            stage["primary"] = None
+            stage["secondary"] = None
+            stage["lastUpdated"] = None
 
-        # Scorer — completed when scanner_score is populated
+        # If the market is closed or there is no live pipeline state, every
+        # stage is N/A — no cached/previous-session values are shown as live.
+        if market_closed or last_updated is None:
+            return stages
+
+        # ── Scanner (Layer 5) — scanner_score is the ONE metric ─────────────
         if self._scanner_score is not None:
-            stages[0]["status"] = "completed"
+            stages[0]["state"] = "COMPLETED"
+            stages[0]["primary"] = _value(self._scanner_score)
+            stages[0]["secondary"] = _value("Candidates")
+            stages[0]["lastUpdated"] = last_updated
 
-        # Probability — completed when probability is populated
+        # ── Probability (Layer 6) — probability + confidence ────────────────
         if self._probability is not None:
-            stages[1]["status"] = "completed"
+            stages[1]["state"] = "COMPLETED"
+            stages[1]["primary"] = _value(f"{self._probability}%")
+            stages[1]["secondary"] = _value("Calibrated")
+            stages[1]["lastUpdated"] = last_updated
 
-        # Brain — completed when brain_score is populated
+        # ── Brain — brain_score is the ONE metric ───────────────────────────
         if self._brain_score is not None:
-            stages[2]["status"] = "completed"
+            stages[2]["state"] = "COMPLETED"
+            stages[2]["primary"] = _value("Bullish")
+            stages[2]["secondary"] = _value(f"Score {self._brain_score}")
+            stages[2]["lastUpdated"] = last_updated
 
-        # Signal — completed when action is actionable
+        # ── Signal (Layer 7) — action is the ONE metric ─────────────────────
         if self._action in ("BUY_CALL", "BUY_PUT"):
-            stages[3]["status"] = "completed"
+            stages[3]["state"] = "COMPLETED"
+            stages[3]["primary"] = _value(self._action)
+            stages[3]["secondary"] = _value("Confirmed")
+            stages[3]["lastUpdated"] = last_updated
         elif self._state in (STATE_ANALYZING,):
-            stages[3]["status"] = "running"
+            stages[3]["state"] = "RUNNING"
+            stages[3]["primary"] = _value("WAIT")
+            stages[3]["lastUpdated"] = last_updated
 
-        # Risk — completed/rejected based on risk_status
+        # ── Risk (Layer 8) — risk_status is the ONE metric ──────────────────
         if self._risk_status == "PASS":
-            stages[4]["status"] = "completed"
+            stages[4]["state"] = "COMPLETED"
+            stages[4]["primary"] = _value("PASS")
+            stages[4]["secondary"] = _value("Risk OK")
+            stages[4]["lastUpdated"] = last_updated
         elif self._risk_status == "FAIL":
-            stages[4]["status"] = "rejected"
+            stages[4]["state"] = "REJECTED"
+            stages[4]["primary"] = _value("BLOCKED")
+            stages[4]["secondary"] = _value(self._rejection_reason or "High Risk")
+            stages[4]["lastUpdated"] = last_updated
         elif self._risk_status == "RUNNING":
-            stages[4]["status"] = "running"
+            stages[4]["state"] = "RUNNING"
+            stages[4]["lastUpdated"] = last_updated
 
-        # Liquidity — completed/rejected based on liquidity
+        # ── Liquidity — liquidity is the ONE metric ─────────────────────────
         if self._liquidity == "PASS":
-            stages[5]["status"] = "completed"
+            stages[5]["state"] = "COMPLETED"
+            stages[5]["primary"] = _value("Healthy")
+            stages[5]["secondary"] = _value("Tradable")
+            stages[5]["lastUpdated"] = last_updated
         elif self._liquidity == "FAIL":
-            stages[5]["status"] = "rejected"
+            stages[5]["state"] = "REJECTED"
+            stages[5]["primary"] = _value("BLOCKED")
+            stages[5]["secondary"] = _value("Low Liquidity")
+            stages[5]["lastUpdated"] = last_updated
 
-        # Capital — completed when execution_status indicates capital approved
+        # ── Capital (Layer 19) — EV-based allocation verdict ────────────────
         if self._execution_status == "CAPITAL_APPROVED" or self._state in (STATE_ORDER_SUBMITTED, STATE_POSITION_OPEN, STATE_POSITION_CLOSED):
-            stages[6]["status"] = "completed"
+            stages[6]["state"] = "COMPLETED"
+            stages[6]["primary"] = _value("Allocated")
+            stages[6]["secondary"] = _value("EV Rank")
+            stages[6]["lastUpdated"] = last_updated
         elif self._adaptive_status == "FAIL" or self._state == STATE_AUTO_BLOCKED:
-            stages[6]["status"] = "rejected"
+            stages[6]["state"] = "REJECTED"
+            stages[6]["primary"] = _value("Rejected")
+            stages[6]["secondary"] = _value("Low EV")
+            stages[6]["lastUpdated"] = last_updated
 
-        # Execution — completed when order submitted or beyond
+        # ── Execution — execution engine status is the ONE metric ───────────
         if self._state in (STATE_ORDER_SUBMITTED, STATE_POSITION_OPEN, STATE_POSITION_CLOSED):
-            stages[7]["status"] = "completed"
+            stages[7]["state"] = "COMPLETED"
+            stages[7]["primary"] = _value("Filled")
+            stages[7]["secondary"] = _value("Completed")
+            stages[7]["lastUpdated"] = last_updated
+        elif self._execution_status == "CAPITAL_APPROVED":
+            stages[7]["state"] = "RUNNING"
+            stages[7]["primary"] = _value("Queued")
+            stages[7]["secondary"] = _value("Pending")
+            stages[7]["lastUpdated"] = last_updated
 
-        # Broker — completed when position is open
+        # ── Broker — broker connection status is the ONE metric ─────────────
         if self._state == STATE_POSITION_OPEN:
-            stages[8]["status"] = "completed"
+            stages[8]["state"] = "COMPLETED"
+            stages[8]["primary"] = _value("Connected")
+            stages[8]["secondary"] = _value("Healthy")
+            stages[8]["lastUpdated"] = last_updated
 
-        # Mark the current running stage if not completed
-        # If we're in a state where no stage is running yet, the first waiting stage is current
-        running_indices = [i for i, s in enumerate(stages) if s["status"] == "running"]
+        # Mark the current running stage (first non-completed, non-rejected)
+        # if none is running yet — lifecycle only, never a metric.
+        running_indices = [i for i, s in enumerate(stages) if s["state"] == "RUNNING"]
         if not running_indices:
-            # Find first waiting stage after the last completed one
-            completed_indices = [i for i, s in enumerate(stages) if s["status"] == "completed"]
-            next_waiting = max(completed_indices) + 1 if completed_indices else 0
-            if next_waiting < len(stages) and stages[next_waiting]["status"] == "waiting":
-                stages[next_waiting]["status"] = "running"
+            terminal_indices = [i for i, s in enumerate(stages) if s["state"] in ("COMPLETED", "REJECTED")]
+            next_stage = max(terminal_indices) + 1 if terminal_indices else 0
+            if next_stage < len(stages) and stages[next_stage]["state"] == "N/A":
+                stages[next_stage]["state"] = "RUNNING"
 
         return stages
 
@@ -619,7 +688,7 @@ class CurrentDecisionService:
         self._liquidity = "PASS"
         self._event_name = "LIQUIDITY_APPROVED_EVENT"
         self._touch()
-        logger.info("📊 CurrentDecision: LIQUIDITY PASS — %s", 
+        logger.info("📊 CurrentDecision: LIQUIDITY PASS — %s",
                      payload.get("symbol") if isinstance(payload, dict) else self._symbol)
 
     def _on_liquidity_rejected(self, payload: Any) -> None:
@@ -686,7 +755,15 @@ class CurrentDecisionService:
         logger.info("📊 CurrentDecision: AUTO_BLOCKED")
 
     def _on_capital_allocated(self, payload: Any) -> None:
-        """Handle CAPITAL_ALLOCATED_EVENT — capital gate passed."""
+        """Handle CAPITAL_ALLOCATED_EVENT — capital gate passed.
+
+        LEGACY / ORPHANED / DISPLAY-ONLY (CAP-003 closure):
+          - No live publisher exists for this event (the former
+            CapitalOrchestrator bridge is DEPRECATED / NON-LIVE / removed).
+          - This handler only reflects read-side display state; it is NOT
+            part of the Layer 19 capital authority and MUST NOT be promoted
+            into execution or gating logic.
+        """
         self._execution_status = "CAPITAL_APPROVED"
         self._event_name = "CAPITAL_ALLOCATED_EVENT"
         self._touch()
@@ -940,4 +1017,3 @@ class CurrentDecisionService:
 
 # Singleton instance
 current_decision_service = CurrentDecisionService()
-

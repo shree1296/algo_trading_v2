@@ -1,5 +1,19 @@
 [
   {
+    "entry_id": "DECISION.SIGNAL.RAW",
+    "message": "External reference 'EXPLAIN.SIGNAL.001' (owned by a later phase)",
+    "registry": "decision_registry",
+    "rule": "REFERENCE_RESOLUTION",
+    "severity": "INFO"
+  },
+  {
+    "entry_id": "DECISION.FINAL.DECISION",
+    "message": "External reference 'EXPLAIN.EV.001' (owned by a later phase)",
+    "registry": "decision_registry",
+    "rule": "REFERENCE_RESOLUTION",
+    "severity": "INFO"
+  },
+  {
     "entry_id": "DECISION.SCAN.PROMOTE",
     "message": "External reference 'EXPLAIN.SCAN.001' (owned by a later phase)",
     "registry": "decision_registry",

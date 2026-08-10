@@ -1,7 +1,7 @@
 {
   "error_count": 0,
-  "warning_count": 49,
-  "info_count": 48,
+  "warning_count": 54,
+  "info_count": 66,
   "findings": [
     {
       "severity": "INFO",
@@ -426,6 +426,20 @@
     {
       "severity": "INFO",
       "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.DECISION.STATE' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.DECISION.STATE"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
+      "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.DECISION.TRACE' (allowed)",
+      "registry": "state_ownership_matrix",
+      "entry_id": "FIELD.DECISION.TRACE"
+    },
+    {
+      "severity": "INFO",
+      "rule": "ID_UNIQUENESS",
       "message": "Derived registry state_ownership_matrix reuses source ID 'FIELD.RISK.POSITION.SIZE' (allowed)",
       "registry": "state_ownership_matrix",
       "entry_id": "FIELD.RISK.POSITION.SIZE"
@@ -566,6 +580,20 @@
     {
       "severity": "INFO",
       "rule": "REFERENCE_RESOLUTION",
+      "message": "External reference 'EXPLAIN.SIGNAL.001' (owned by a later phase)",
+      "registry": "decision_registry",
+      "entry_id": "DECISION.SIGNAL.RAW"
+    },
+    {
+      "severity": "INFO",
+      "rule": "REFERENCE_RESOLUTION",
+      "message": "External reference 'EXPLAIN.EV.001' (owned by a later phase)",
+      "registry": "decision_registry",
+      "entry_id": "DECISION.FINAL.DECISION"
+    },
+    {
+      "severity": "INFO",
+      "rule": "REFERENCE_RESOLUTION",
       "message": "External reference 'EXPLAIN.SCAN.001' (owned by a later phase)",
       "registry": "decision_registry",
       "entry_id": "DECISION.SCAN.PROMOTE"
@@ -616,6 +644,139 @@
       "severity": "INFO",
       "rule": "OWNERSHIP",
       "message": "Ownership matrix valid: single writer per field",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "EV-002",
+      "message": "Canonical EV owner intact: backend_v2/layer19_capital/ev_engine.py::EVEngine.compute_ev",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "WARNING",
+      "rule": "EV-003",
+      "message": "Possible duplicate EV computation outside canonical owner: backend_v2\\layer19_capital\\capital_competition.py (1 pattern hit(s)). Verify before deleting \u2014 may be a legitimate consumer.",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "WARNING",
+      "rule": "EV-003",
+      "message": "Possible duplicate EV computation outside canonical owner: backend_v2\\tests\\test_phase2b_decision_trace.py (7 pattern hit(s)). Verify before deleting \u2014 may be a legitimate consumer.",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "WARNING",
+      "rule": "EV-003",
+      "message": "Possible duplicate EV computation outside canonical owner: backend_v2\\tests\\test_phase2c_b1_full_chain.py (13 pattern hit(s)). Verify before deleting \u2014 may be a legitimate consumer.",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "WARNING",
+      "rule": "EV-003",
+      "message": "Possible duplicate EV computation outside canonical owner: backend_v2\\tests\\test_phase2c_decisiontrace_live_join.py (10 pattern hit(s)). Verify before deleting \u2014 may be a legitimate consumer.",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "CAP-002",
+      "message": "Canonical Layer 19 PositionSizer.size intact (qty/positionSize owner): backend_v2/layer19_capital/position_sizer.py",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "CAP-002",
+      "message": "Field naming gap: governance declares capitalRequired but no Layer 19 file uses that exact token (capital/capital_percent/capital_deployed used instead). Non-blocking; ownership intact.",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "CAP-003",
+      "message": "Legacy capital reference retained in deprecated module (backend_v2\\layer19_capital\\capital_orchestrator.py) \u2014 allowed for back-compat documentation. Layer 19 remains SOLE capital owner.",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "CAP-003",
+      "message": "CAP-003 OK \u2014 no live Layer 8 / legacy capital references found; Layer 19 is the SOLE capital owner.",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "CAP-005",
+      "message": "Layer 19 CapitalEngine is the single capital authority (backend_v2/layer19_capital/capital_engine.py); no competing live Layer 8 capital authority detected.",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "CAP-001",
+      "message": "Capital ownership is single-owner (ENG.CAPITAL): capitalRequired/qty/positionSize verified",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "DEC-001",
+      "message": "Canonical final-decision owner intact: backend_v2/layer19_capital/ev_engine.py::EVEngine._decide (decision_state producer)",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "DEC-002",
+      "message": "SignalEngine is RAW_SIGNAL-only (signal.action); it does not write decision_state. Final decision intact.",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "WARNING",
+      "rule": "DEC-003",
+      "message": "Possible duplicate decision_state writer outside canonical decision path: backend_v2\\tests\\test_phase2b_decision_trace.py. Verify whether it is a consumer/transformer/persist/display (legit) vs a recompute (duplicate).",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "DEC-004",
+      "message": "decision_registry declares the FINAL decision_state owner (ENG.CAPITAL)",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "TRACE-001",
+      "message": "DecisionTrace is a pure observation record (no EV/prob/capital/signal computation)",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "TRACE-002",
+      "message": "DecisionTrace is frozen (immutable) \u2014 field sources are upstream-owned references",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "TRACE-003",
+      "message": "DecisionTrace does not mutate decision_state (observation-only)",
+      "registry": null,
+      "entry_id": null
+    },
+    {
+      "severity": "INFO",
+      "rule": "TRACE-004",
+      "message": "SignalEngine metadata carries a 'decision_trace' key as an observability/serialization label. It is NOT the canonical immutable DecisionTrace artifact (which is produced only by the EV Engine). Do not merge these concepts.",
       "registry": null,
       "entry_id": null
     },

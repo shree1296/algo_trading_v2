@@ -52,9 +52,31 @@ def test_repository_persists_outcomes_and_dataset():
 
 
 def test_runtime_subscribes_to_events():
-    runtime = OutcomeRuntime(manager=OutcomeManager())
+    """OutcomeRuntime (Layer 10) is a FINAL lifecycle consumer.
+
+    It subscribes ONLY to completed lifecycle events:
+      - TRADE_EXECUTED_EVENT
+      - POSITION_CLOSED_EVENT
+      - PREDICTION_EVALUATED_EVENT
+      - PredictionEvaluatedEvent
+
+    It intentionally does NOT subscribe to PROBABILITY_UPDATED_EVENT, which is
+    an INTERMEDIATE pipeline event. Its documented/intended handler is
+    CurrentDecisionService._on_probability_updated / SignalManager.handle_probability,
+    NOT the final outcome persistence layer. (See Phase 2C B6 remediation.)
+    """
+    runtime = OutcomeRuntime(manager=OutcomeManager(), bus=EventBus())
     runtime.initialize()
-    assert runtime.bus.subscribers["PROBABILITY_UPDATED_EVENT"]
+    subs = runtime.bus.subscribers or {}
+
+    # Correct contract: OutcomeRuntime's actual final-lifecycle subscriptions.
+    assert "TRADE_EXECUTED_EVENT" in subs
+    assert "POSITION_CLOSED_EVENT" in subs
+    assert "PREDICTION_EVALUATED_EVENT" in subs
+    assert "PredictionEvaluatedEvent" in subs
+
+    # Documented negative: OutcomeRuntime must NOT consume probability updates.
+    assert "PROBABILITY_UPDATED_EVENT" not in subs
 
 
 def test_dependency_container_providers():

@@ -23,6 +23,15 @@ export function CapitalStatusPanel() {
       ? (usedMargin / total) * 100
       : null;
 
+  // Capital Efficiency — Layer 19 CapitalEngine output (backend-owned). Only
+  // surfaced when calculationStatus === 'SUCCESS'. The frontend NEVER derives
+  // it from allocated/available; it renders exactly this backend value.
+  const calcStatus = (data?.calculationStatus ?? "").toUpperCase();
+  const capitalEfficiency =
+    calcStatus === "SUCCESS" && data?.capitalEfficiency != null
+      ? formatPercent(data.capitalEfficiency)
+      : "N/A";
+
   const rows = [
     {
       id: "cap-avail",
@@ -68,6 +77,17 @@ export function CapitalStatusPanel() {
               </span>
             </div>
           ))}
+          {/* Section 3B: Capital Efficiency — Layer 19 CapitalEngine output.
+              Only surfaced when calculationStatus === 'SUCCESS'. Frontend never
+              derives this from allocated/available. */}
+          <div className="flex items-center justify-between" data-testid="cap-efficiency">
+            <span className="text-2xs text-muted-foreground tracking-wide uppercase font-500">
+              CAPITAL EFFICIENCY
+            </span>
+            <span className="text-xs font-700 text-live-green font-mono-nums">
+              {capitalEfficiency}
+            </span>
+          </div>
         </div>
         <div className="space-y-1 pt-1 border-t border-border">
           <div className="flex items-center justify-between">

@@ -15,7 +15,7 @@ export const TradingObjectiveSection: React.FC = memo(() => {
       <header className="hero-header">
         <h2 className="hero-title">
           <span className="hero-title-mark" aria-hidden="true"><Icon name="target" size={18} strokeWidth={2.2} /></span>
-          LIVE AI TRADING OBJECTIVE
+          AI DECISION PIPELINE
         </h2>
         <span className="hero-live" data-testid="hero-live-badge">
           <span className="live-dot" aria-hidden="true" /> LIVE
@@ -25,7 +25,7 @@ export const TradingObjectiveSection: React.FC = memo(() => {
       <div className="hero-top">
         <LeftContextPanel />
         <div className="hero-pipeline-wrap">
-          <h3 className="panel-eyebrow">PIPELINE STATUS</h3>
+          <h3 className="panel-eyebrow">LIVE DECISION PIPELINE</h3>
           <PipelineStatus />
         </div>
         <KeyObjectives />

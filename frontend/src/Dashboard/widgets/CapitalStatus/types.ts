@@ -13,6 +13,14 @@ export interface PortfolioCapital {
   sectorAllocation: Record<string, number>;
   strategyAllocation: Record<string, number>;
   instrumentAllocation: Record<string, number>;
+  /**
+   * Capital Efficiency — Layer 19 CapitalEngine output (capital_allocation_percent).
+   * Only present when calculationStatus === 'SUCCESS'. The frontend NEVER
+   * derives this from allocated/available.
+   */
+  capitalEfficiency?: number | null;
+  calculationStatus?: string | null;
+  lastUpdated?: string | null;
   updatedAt: string | null;
 }
 

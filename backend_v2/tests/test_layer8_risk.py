@@ -13,7 +13,25 @@ from backend_v2.layer8_risk.risk_manager import RiskManager
 
 @pytest.fixture()
 def signal_payload():
-    return Signal(symbol="NIFTY", action="BUY", strength=0.8)
+    return Signal(
+        symbol="NIFTY",
+        action="BUY",
+        strength=0.8,
+        trace_id="test-trace-001",
+        metadata={
+            "live_price": 24500.0,
+            "entry": 24500.0,
+            "stop_loss": 24300.0,
+            "target": 24800.0,
+            "total_capital": 1000000.0,
+            "market_session": "OPEN",
+            "spread_pct": 0.1,
+            "volume": 5000,
+            "oi": 2000,
+            "slippage": 0.1,
+            "iv": 25.0,
+        },
+    )
 
 
 def test_risk_engine_approves_valid_signal(signal_payload):
@@ -24,7 +42,7 @@ def test_risk_engine_approves_valid_signal(signal_payload):
 
 def test_risk_manager_subscribes_and_publishes(signal_payload):
     bus = EventBus()
-    manager = RiskManager(bus=bus)
+    manager = RiskManager(bus=bus, risk_engine=RiskEngine())
     manager.initialize()
 
     approved = []
@@ -51,7 +69,7 @@ def test_runtime_initialization_registers_layer8_risk_services():
 
 def test_dependency_container_providers():
     container = DependencyContainer()
-    container.register("risk_manager", RiskManager())
+    container.register("risk_manager", RiskManager(risk_engine=RiskEngine()))
     container.register("risk_engine", RiskEngine())
     set_dependency_container(container)
 

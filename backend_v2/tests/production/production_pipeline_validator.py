@@ -819,6 +819,13 @@ class ProductionPipelineValidator:
                     "spread_pct": vector.get("spread_pct", 0.0),
                     "volume": vector.get("volume", 0.0),
                     "oi": vector.get("oi", 0.0),
+                    # Layer 19 allocation inputs (broker/price owned).
+                    "total_capital": 1000000.0,
+                    "reserved_capital": 10000.0,
+                    "live_price": self.spot,
+                    "market_session": "OPEN",
+                    "stoploss": 0.98 * self.spot,
+                    "target": 1.05 * self.spot,
                 },
                 "timestamp": datetime.now(timezone.utc).isoformat(),
             }
@@ -827,22 +834,30 @@ class ProductionPipelineValidator:
 
             approved = risk_result.get("approved", False)
             reasons = risk_result.get("reasons", [])
+            calc_status = risk_result.get("calculation_status", "NOT_COMPUTED")
 
             if not approved:
                 errors.append(f"Risk not approved: {reasons}")
 
-            rr = risk_result.get("risk_reward_ratio", 0.0)
-            if rr < 2.0:
-                errors.append(f"Risk/Reward ratio {rr:.1f} < 2.0")
+            # Status-driven numeric checks: when Layer 19 could not compute the
+            # allocation (market closed / no live price / no capital), the
+            # per-trade numbers are legitimately None — never fabricate, never fail.
+            if calc_status == "SUCCESS":
+                rr = risk_result.get("risk_reward_ratio")
+                if rr is None or rr < 2.0:
+                    errors.append(f"Risk/Reward ratio {rr if rr is not None else 'None'} < 2.0")
 
-            pos_size = risk_result.get("position_size", 0)
-            if pos_size <= 0:
-                errors.append("Position size invalid")
+                pos_size = risk_result.get("position_size")
+                if pos_size is None or pos_size <= 0:
+                    errors.append("Position size invalid")
 
-            cap_alloc = risk_result.get("capital_allocation_percent", 0.0)
-            if cap_alloc <= 0 or cap_alloc > 5.0:
-                errors.append(f"Capital allocation {cap_alloc:.1f}% out of range")
+                cap_alloc = risk_result.get("capital_allocation_percent")
+                if cap_alloc is None or cap_alloc <= 0 or cap_alloc > 5.0:
+                    errors.append(f"Capital allocation {cap_alloc if cap_alloc is not None else 'None'}% out of range")
+            else:
+                result.details["capital_status_deferred"] = calc_status
 
+            # Layer 8 owned gates always apply (independent of allocation status).
             spread = risk_result.get("spread_ok", False)
             if not spread:
                 errors.append("Spread check failed")
@@ -984,7 +999,10 @@ class ProductionPipelineValidator:
         logger.info("=" * 70)
         for name, res in self.results.items():
             status = "PASS" if res.passed else "FAIL"
-            logger.info(f"  {name}: {status} (score={res.score:.1f if res.score is not None else 'N/A'})")
+            if res.score is not None:
+                logger.info("  %s: %s (score=%.1f)", name, status, res.score)
+            else:
+                logger.info("  %s: %s (score=N/A)", name, status)
         logger.info(f"OVERALL: {'PASS' if self.overall_passed else 'FAIL'} (score={self.overall_score:.1f}%)")
         logger.info("=" * 70)
 

@@ -178,6 +178,8 @@
 .dashboard-page-root .stage-check.is-done { background: var(--dash-positive); color: #04140a; }
 .dashboard-page-root .stage-check.is-pending { background: var(--dash-warning); color: #1a1100; }
 .dashboard-page-root .stage-title { font-size: 9px; font-weight: 700; letter-spacing: .4px; color: var(--dash-text); margin-top: 2px; }
+.dashboard-page-root .stage-primary { font-size: 12px; font-weight: 700; font-family: var(--dash-font-mono, 'IBM Plex Mono', monospace); color: var(--dash-tone); line-height: 1.1; white-space: nowrap; }
+.dashboard-page-root .stage-secondary { font-size: 8.5px; color: var(--dash-muted); font-weight: 600; letter-spacing: .2px; white-space: nowrap; max-width: 90px; overflow: hidden; text-overflow: ellipsis; }
 .dashboard-page-root .stage-action { font-size: 9.5px; color: var(--dash-tone); font-weight: 600; }
 .dashboard-page-root .stage-count { font-size: 15px; font-weight: 700; font-family: var(--dash-font-mono, 'IBM Plex Mono', monospace); color: var(--dash-text); }
 .dashboard-page-root .stage-unit { font-size: 9px; color: var(--dash-muted); }

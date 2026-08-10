@@ -7,9 +7,13 @@ import os
 from governance.validators.models import ValidationReport
 from governance.validators import (
     api_contract_validator,
+    capital_ownership_validator,
+    decision_ownership_validator,
+    decision_trace_validator,
     decision_validator,
     dependency_validator,
     engine_contract_validator,
+    ev_ownership_validator,
     event_schema_validator,
     formula_validator,
     ownership_validator,
@@ -22,9 +26,13 @@ def test_all_coverage_validators_pass(machine_registries):
     report = ValidationReport()
     for validator in (
         api_contract_validator.validate_api_contract,
+        capital_ownership_validator.validate_capital_ownership,
+        decision_ownership_validator.validate_decision_ownership,
+        decision_trace_validator.validate_decision_trace,
         decision_validator.validate_decision,
         dependency_validator.validate_dependency,
         engine_contract_validator.validate_engine_contract,
+        ev_ownership_validator.validate_ev_ownership,
         event_schema_validator.validate_event_schema,
         formula_validator.validate_formula,
         ownership_validator.validate_ownership,

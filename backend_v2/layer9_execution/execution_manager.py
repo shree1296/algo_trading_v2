@@ -172,6 +172,12 @@ class ExecutionManager:
 
         # --- Execute trade via ExecutionEngine ---
         execution = self.execution_engine.execute(payload)
+        # Phase 2C (B2): the canonical execution identity is generated once by
+        # the ExecutionEngine at the execution-attempt boundary. It is distinct
+        # from trace_id (lifecycle) and broker order ids. Forward it through
+        # the position/event lifecycle so Prediction and Outcome can reference
+        # the exact execution attempt.
+        execution_identity = getattr(execution, "execution_identity", None)
         position_key = (
             extract_instrument_from_payload(payload_dict)
             if isinstance(payload_dict, dict)
@@ -204,6 +210,7 @@ class ExecutionManager:
                 "rejection_reason": reason,
                 "latency_ms": _elapsed,
                 "trace_id": trace_id,
+                "execution_identity": execution_identity,
                 "broker_response": execution.broker_response,
             })
             return
@@ -226,6 +233,7 @@ class ExecutionManager:
         if isinstance(payload, dict):
             intelligence_ctx = {
                 "trace_id": trace_id,
+                "execution_identity": execution_identity,
                 "candidate_id": payload.get("candidate_id"),
                 "brain_score": payload.get("brain_score"),
                 "scanner_score": payload.get("scanner_score"),
@@ -242,6 +250,7 @@ class ExecutionManager:
         else:
             intelligence_ctx = {
                 "trace_id": trace_id,
+                "execution_identity": execution_identity,
                 "candidate_id": getattr(payload, "candidate_id", None),
                 "brain_score": getattr(payload, "brain_score", None),
                 "scanner_score": getattr(payload, "scanner_score", None),
@@ -280,6 +289,7 @@ class ExecutionManager:
             "entry_time": datetime.now(timezone.utc).isoformat(),
             "latency_ms": _elapsed,
             "trace_id": trace_id,
+            "execution_identity": execution_identity,
             "average_price": 0.0,
             "filled_quantity": 0,
             "remaining_quantity": getattr(execution, "quantity", 0),
@@ -396,6 +406,7 @@ class ExecutionManager:
         position = self.position_manager.get_position(symbol)
         intelligence_ctx = {
             "trace_id": position.get("trace_id") if position else None,
+            "execution_identity": position.get("execution_identity") if position else None,
             "candidate_id": position.get("candidate_id") if position else None,
             "brain_score": position.get("brain_score") if position else None,
             "scanner_score": position.get("scanner_score") if position else None,

@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-import time
 import datetime
+import time
 from typing import Any
 
 from backend_v2.core.contracts import Signal
 from backend_v2.core.rejection_rules import RiskRule
 
-from .capital_manager import CapitalManager
+from backend_v2.layer19_capital.capital_engine import CapitalEngine
+from backend_v2.layer19_capital.capital_result import CapitalAllocationResult
 
 
 class RiskEngine:
@@ -23,12 +24,17 @@ class RiskEngine:
       3. Liquidity: spread, volume, OI, IV, gamma, bid-ask imbalance, OI change, time to expiry
       4. Capital / exposure within limits
 
+    Layer 8 is the RISK ORCHESTRATOR. It consumes the Layer 19
+    ``CapitalAllocationResult`` (via ``CapitalEngine.allocate()``) and appends
+    the risk-owned fields (risk_score, spread_ok, liquidity_ok, capital_ok,
+    stoploss, approval). It NEVER computes capital allocation / position sizing.
+
     Returns structured rejection metadata with rule identifiers.
     """
 
     def __init__(
         self,
-        capital_manager: CapitalManager | None = None,
+        capital_engine: CapitalEngine | None = None,
     ) -> None:
         # Brain Score gate (stricter than Layer 7) — Layer 8 acts as a safety net
         self.min_brain_score = 55.0
@@ -49,11 +55,42 @@ class RiskEngine:
         self.min_days_to_expiry = 1.0
         self.max_days_to_expiry = 90.0
 
-        # Capital / exposure defaults (overridden by CapitalManager)
-        self.capital_manager = capital_manager or CapitalManager()
+        # Layer 19 capital engine — Layer 8 consumes the typed allocation result.
+        # Layer 8 no longer owns or computes any capital/allocation math.
+        self.capital_engine = capital_engine or CapitalEngine()
 
         # Staleness threshold
         self.max_signal_age_seconds = 30.0
+
+    # ------------------------------------------------------------------
+    # Risk score (Layer 8 owned)
+    # ------------------------------------------------------------------
+
+    def _compute_risk_score(
+        self,
+        approved: bool,
+        spread_pct: float,
+        capital_allocation_percent: float | None,
+        position_size: float | None,
+    ) -> float:
+        """Compute a 0-100 risk score owned by Layer 8.
+
+        Never fabricates: if required values are unavailable, returns a
+        neutral/unsafe score (0.0) rather than inventing a positive value.
+        """
+        if not approved:
+            return 0.0
+        score = 100.0
+        # Penalize wide spreads.
+        if spread_pct > 0:
+            if spread_pct > self.max_spread_pct:
+                score -= 40.0
+            elif spread_pct > self.max_spread_pct / 2.0:
+                score -= 15.0
+        # Require real allocation values to keep a high score.
+        if capital_allocation_percent is None or position_size is None:
+            score -= 30.0
+        return round(max(0.0, min(100.0, score)), 3)
 
     # ------------------------------------------------------------------
     # Brain Score gate
@@ -264,36 +301,57 @@ class RiskEngine:
         return results
 
     # ------------------------------------------------------------------
-    # Capital / exposure check
+    # Input trace_id extraction (Signal or dict contract)
+    # ------------------------------------------------------------------
+    @staticmethod
+    def _extract_trace_id(payload: Signal | dict[str, Any]) -> str:
+        """Safely extract the inbound trace_id from either input contract.
+
+        The canonical ``Signal`` dataclass exposes ``trace_id`` as an
+        attribute; legacy mapping/dict payloads expose it via ``.get()``.
+        This helper never generates a new trace_id and preserves the exact
+        pipeline-integrity semantics: an absent trace_id yields "" and is
+        surfaced downstream exactly as before.
+        """
+        if isinstance(payload, dict):
+            return str(payload.get("trace_id") or payload.get("decision_trace") or "")
+        return str(getattr(payload, "trace_id", None) or getattr(payload, "decision_trace", None) or "")
+
+    # ------------------------------------------------------------------
+    # Capital / exposure check (consumes Layer 19 result — never computes)
     # ------------------------------------------------------------------
 
+    @staticmethod
     def _check_capital(
-        self, payload: Signal | dict[str, Any]
+        allocation: CapitalAllocationResult,
     ) -> tuple[bool, str | None]:
-        """Validate capital / exposure within limits via CapitalManager.
+        """Validate the Layer 19 allocation is SUCCESS and within exposure.
 
-        Uses estimated margin from payload metadata (or a default) and
-        checks against all CapitalManager limits (daily loss, max positions,
-        available capital, exposure cap).
+        Pure consumption of the typed ``CapitalAllocationResult``. No capital
+        math here — if Layer 19 could not compute an allocation (market closed,
+        no live price, no capital, etc.) the check fails with the deferred
+        status reason.
 
         Returns (passed, reason) where reason is None if passed.
         """
-        estimated_margin = 0.0
-        estimated_exposure = 0.0
-        if isinstance(payload, dict):
-            estimated_margin = float(payload.get("estimated_margin") or 0.0)
-            estimated_exposure = float(payload.get("estimated_exposure") or 0.0)
-            # Fall back to metadata
-            if estimated_margin == 0.0:
-                meta = payload.get("metadata") or {}
-                estimated_margin = float(meta.get("estimated_margin") or 0.0)
-                estimated_exposure = float(meta.get("estimated_exposure") or 0.0)
+        if allocation.calculation_status != "SUCCESS":
+            return False, (
+                allocation.reason
+                or f"capital allocation not computed ({allocation.calculation_status})"
+            )
 
-        # If no estimate in payload, use risk-per-trade % of max_capital
-        if estimated_margin <= 0:
-            estimated_margin = self.capital_manager.max_capital * self.capital_manager.risk_per_trade_pct
-
-        return self.capital_manager.can_allocate(estimated_margin, estimated_exposure)
+        # Exposure discipline is enforced by Layer 19 (capital_deployed clamped
+        # to the ceiling). Layer 8 only re-verifies the invariant read-only.
+        if (
+            allocation.capital_deployed is not None
+            and allocation.max_exposure is not None
+            and allocation.capital_deployed > allocation.max_exposure
+        ):
+            return (
+                False,
+                f"capital_deployed {allocation.capital_deployed} exceeds max_exposure {allocation.max_exposure}",
+            )
+        return True, None
 
     # ------------------------------------------------------------------
     # Main evaluate entry-point
@@ -312,6 +370,10 @@ class RiskEngine:
           - reasons (list of human-readable strings)
           - rejected_rules (list of RiskRule constants)
           - max_risk, max_exposure (float)
+          - risk_score, spread_ok, stoploss (Layer 8 owned)
+          - Layer 19 allocation projection (allocated_capital, capital_deployed,
+            available_capital, capital_allocation_percent, position_size,
+            risk_reward_ratio, ...)
           - latency_ms (float)
         """
         _t0 = time.perf_counter()
@@ -353,11 +415,38 @@ class RiskEngine:
         liquidity_checks = self._check_liquidity(metadata)
         liquidity_ok = len(liquidity_checks) == 0
 
-        # --- 5. Check capital / exposure ---
-        capital_ok, capital_reason = self._check_capital(payload)
+        # --- 5. Consume the Layer 19 typed allocation FIRST (needed for the
+        # capital gate and the risk-owned projection). Pure consumption. ---
+        allocation: CapitalAllocationResult = self.capital_engine.allocate(
+            metadata if isinstance(metadata, dict) else {},
+            trace_id=self._extract_trace_id(payload),
+            market_session=str(metadata.get("market_session") or "UNKNOWN"),
+            symbol=str(symbol),
+            action=str(action),
+        )
+        allocation_dict = allocation.to_dict()
+
+        # --- 5b. Capital / exposure check (consumes the typed result) ---
+        capital_ok, capital_reason = self._check_capital(allocation)
 
         # --- Combine all checks ---
         approved = fresh_ok and brain_ok and signal_ok and liquidity_ok and capital_ok
+
+        # --- 5c. Risk-owned score (Layer 8) ---
+        risk_score = self._compute_risk_score(
+            approved=approved,
+            spread_pct=float(metadata.get("spread_pct", 0)),
+            capital_allocation_percent=allocation.capital_allocation_percent,
+            position_size=allocation.position_size,
+        )
+        spread_ok = float(metadata.get("spread_pct", 0)) <= self.max_spread_pct
+
+        # Stoploss owner = Layer 8 (risk); pull from payload if present else None
+        stoploss = None
+        if isinstance(payload, dict):
+            stoploss = payload.get("stoploss") or payload.get("stop_loss")
+        else:
+            stoploss = getattr(payload, "stoploss", None) or getattr(payload, "stop_loss", None)
 
         reasons: list[str] = []
         rejected_rules: list[str] = []
@@ -409,7 +498,7 @@ class RiskEngine:
 
         elapsed_ms = round((time.perf_counter() - _t0) * 1000.0, 3)
 
-        return {
+        result: dict[str, Any] = {
             "approved": approved,
             "approval_reason": "; ".join(approval_parts) if approved else None,
             "symbol": symbol,
@@ -418,6 +507,9 @@ class RiskEngine:
             "brain_score_ok": brain_ok,
             "liquidity_ok": liquidity_ok,
             "capital_ok": capital_ok,
+            "spread_ok": spread_ok,
+            "risk_score": risk_score,
+            "stoploss": stoploss,
             "liquidity_checks": {
                 "spread_pct": float(metadata.get("spread_pct", 0)),
                 "volume": float(metadata.get("volume", 0)),
@@ -431,7 +523,10 @@ class RiskEngine:
             },
             "reasons": reasons,
             "rejected_rules": rejected_rules,
-            "max_risk": self.capital_manager.max_capital * 0.02,
-            "max_exposure": self.capital_manager.max_capital,
+            "max_risk": None,
+            "max_exposure": allocation.max_exposure,
             "latency_ms": elapsed_ms,
         }
+        # Merge Layer 19 allocation projection (Layer 8 never overwrites its own risk keys).
+        result.update(allocation_dict)
+        return result

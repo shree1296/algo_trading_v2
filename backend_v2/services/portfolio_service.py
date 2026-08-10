@@ -59,6 +59,7 @@ from backend_v2.layer18_portfolio.portfolio_probability import PortfolioProbabil
 from backend_v2.layer18_portfolio.portfolio_summary import PortfolioSummary
 from backend_v2.layer18_portfolio.sector_risk_engine import SectorRiskEngine
 from backend_v2.layer19_capital.capital_engine import CapitalEngine
+from backend_v2.layer19_capital.capital_result import CapitalAllocationResult
 
 logger = get_logger(__name__)
 
@@ -337,28 +338,51 @@ class PortfolioService:
     def _resolve_capital(self) -> dict[str, Any]:
         """Delegate capital allocation to the authoritative CapitalEngine.
 
-        CapitalEngine.process() is the SINGLE owner of allocation, sizing,
-        budget, and opportunity ranking math. This service only passes the
-        broker-sourced payload through.
+        CapitalEngine.allocate() is the SINGLE owner of allocation + sizing
+        math (CapitalAllocator + PositionSizer). This service only passes the
+        broker-sourced payload through and projects the typed
+        ``CapitalAllocationResult``. Never fabricates — unavailable inputs
+        yield ``None`` + a non-SUCCESS calculation_status.
         """
         account = self._resolve_account_summary()
         positions = self._resolve_positions()
         total_capital = account.get("capital") or account.get("totalCapital") or 0
         reserved = account.get("reservedMargin") or 0
         # Build engine-ready payload — all scalar inputs are broker-owned.
+        # The allocator requires total_capital + a live price to size.
         engine_payload = {
             "positions": positions,
             "total_capital": _safe_float(total_capital),
             "reserved_capital": _safe_float(reserved),
             "used_margin": _safe_float(account.get("usedMargin") or account.get("used_margin")),
             "available_margin": _safe_float(account.get("availableMargin") or account.get("available_margin")),
+            "live_price": _safe_float(None),  # may be None -> allocator returns NO_LIVE_PRICE
+            "market_session": self._market_session,
         }
         try:
-            result = self._capital_engine.process(engine_payload)
-            if isinstance(result, dict) and result.get("valid"):
-                return result
+            result = self._capital_engine.allocate(
+                engine_payload,
+                trace_id=None,
+                market_session=self._market_session,
+            )
+            if isinstance(result, CapitalAllocationResult):
+                projected = result.to_dict()
+                # Preserve the legacy rich shape expected by callers while
+                # projecting the typed contract (allocation dict = typed fields).
+                return {
+                    "valid": result.is_success,
+                    "allocation": projected,
+                    "sizing": {
+                        "position_size": projected.get("position_size"),
+                        "risk_reward_ratio": projected.get("risk_reward_ratio"),
+                    },
+                    "calculation_status": projected.get("calculation_status"),
+                    "capital_status": projected.get("capital_status"),
+                    "reason": projected.get("reason"),
+                    **projected,
+                }
         except Exception:
-            logger.exception("PortfolioService CapitalEngine.process failed")
+            logger.exception("PortfolioService CapitalEngine.allocate failed")
         return {}
 
     def _analyze_portfolio(self, positions: list[dict[str, Any]]) -> dict[str, Any]:
@@ -662,10 +686,24 @@ class PortfolioService:
         total_strategy = sum(strategy_map.values()) or 1.0
         strategy_alloc = {k: round(v / total_strategy * 100.0, 1) for k, v in strategy_map.items()}
 
-        # Engine outputs
+# Engine outputs
         allocation = cap.get("allocation") or {}
         reserved = account.get("reservedMargin") or allocation.get("reserved_capital")
         open_risk = account.get("exposure") or allocation.get("total_deployable_capital") or account.get("openRisk")
+
+        # ── Capital Efficiency (single owner: Layer 19 CapitalEngine) ─────
+        # capitalEfficiency is the backend-owned capital_allocation_percent
+        # produced by the CapitalAllocator. It is ONLY surfaced when the Layer
+        # 19 calculation_status == SUCCESS. The frontend NEVER derives it from
+        # allocated/available — it renders exactly this backend value, or N/A
+        # when the status is anything other than SUCCESS.
+        calculation_status = cap.get("calculation_status") or allocation.get("calculation_status") or "NOT_COMPUTED"
+        capital_allocation_percent = allocation.get("capital_allocation_percent")
+        capital_efficiency = (
+            round(_safe_float(capital_allocation_percent), 1)
+            if calculation_status == "SUCCESS" and capital_allocation_percent is not None
+            else None
+        )
 
         return {
             "totalCapital": _safe_float(account.get("capital"), None),
@@ -677,6 +715,9 @@ class PortfolioService:
             "sectorAllocation": alloc["Sector"],
             "strategyAllocation": strategy_alloc,
             "instrumentAllocation": alloc["Instrument"],
+            "capitalEfficiency": capital_efficiency,
+            "calculationStatus": calculation_status,
+            "lastUpdated": _now_iso(),
             "updatedAt": _now_iso(),
         }
 

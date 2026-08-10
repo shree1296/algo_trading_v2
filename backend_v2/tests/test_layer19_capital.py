@@ -26,7 +26,6 @@ def test_lifecycle_initializes_layer19_capital_services():
     assert result["layer19"]["status"] == "READY"
     assert lifecycle.service_registry.has("capital_manager")
     assert lifecycle.service_registry.has("capital_engine")
-    assert lifecycle.service_registry.has("capital_runtime")
     assert lifecycle.service_registry.has("capital_registry")
 
 
@@ -75,6 +74,7 @@ def test_capital_optimization_and_repository_persistence():
         ],
         "total_capital": 1000000,
         "reserved_capital": 150000,
+        "live_price": 2456.0,
         "portfolio_win_probability": 0.6,
         "win_loss_ratio": 1.8,
         "scanner_targets": ["Momentum", "Mean Reversion", "Gamma"],

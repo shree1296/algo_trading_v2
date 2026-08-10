@@ -396,19 +396,7 @@ def get_risk_manager() -> Any:
 
 
 
-# BEFORE (example pattern):
 def get_execution_manager() -> Any:
-    container = get_container()
-
-    service = container.resolve("execution_manager")
-    if service is None:
-        raise RuntimeError("ExecutionManager not registered in DependencyContainer. LifecycleManager must initialize it.")
-    return service
-
-
-# AFTER:
-def get_execution_manager() -> Any:
-
     container = get_container()
     mgr = container.resolve("execution_manager")
     if mgr is None:

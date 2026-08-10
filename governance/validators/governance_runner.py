@@ -15,9 +15,12 @@ from __future__ import annotations
 import sys
 from typing import List, Optional
 
-from . import (api_contract_validator, dashboard_immutability, dashboard_writer,
+from . import (api_contract_validator, capital_ownership_validator,
+               dashboard_immutability, dashboard_writer,
+               decision_ownership_validator, decision_trace_validator,
                decision_validator, dependency_validator, drift_validator,
-               engine_contract_validator, event_schema_validator, fingerprint,
+               engine_contract_validator, event_schema_validator,
+               ev_ownership_validator, fingerprint,
                formula_validator, id_uniqueness, markdown_renderer,
                no_runtime_leak, ownership_validator, projection_validator,
                reference_resolver, registry_loader, report_writer,
@@ -61,6 +64,12 @@ def run() -> int:
     reference_resolver.validate_references(docs, report)
     # 4) Ownership.
     ownership_validator.validate_ownership(docs, report)
+# 4a) EV + Capital ownership protection (Phase 2A.1).
+    ev_ownership_validator.validate_ev_ownership(docs, report)
+    capital_ownership_validator.validate_capital_ownership(docs, report)
+    # 4b) Decision ownership + DecisionTrace integrity (Phase 2A.2).
+    decision_ownership_validator.validate_decision_ownership(docs, report)
+    decision_trace_validator.validate_decision_trace(docs, report)
     # 5) Formula.
     formula_validator.validate_formula(docs, report)
     # 6) Coverage validators.

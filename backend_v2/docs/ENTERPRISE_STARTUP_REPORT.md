@@ -1,7 +1,7 @@
 # Enterprise Startup Report
 
 - Status: READY
-- Timestamp: 2026-08-07 12:52:37
+- Timestamp: 2026-08-07 14:50:38
 
 ## Initialization order
 
@@ -22,9 +22,9 @@
 
 ## Startup timings
 
-- lifecycle_ready_seconds: 10.0
-- health_check_seconds: 10.0
-- startup_complete_seconds: 26.906
+- lifecycle_ready_seconds: 9.032
+- health_check_seconds: 9.032
+- startup_complete_seconds: 25.813
 - server_thread_started: True
 
 ## Registered services
@@ -690,7 +690,7 @@
   "reason": "Frontend started successfully",
   "url": "http://127.0.0.1:5173",
   "process": null,
-  "process_pid": 11696
+  "process_pid": 11208
 }
 
 ## Route checks
@@ -699,7 +699,7 @@
 - /openapi.json: FAILED (None)
 - /health: FAILED (None)
 - /api/v1/system/health: FAILED (None)
-- /api/v1/shadow/dashboard: FAILED (404)
+- /api/v1/shadow/dashboard: FAILED (None)
 
 ## FastAPI routes
 
@@ -854,7 +854,7 @@
 - Route check failed for /openapi.json: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
 - Route check failed for /health: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
 - Route check failed for /api/v1/system/health: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
-- Route check failed for /api/v1/shadow/dashboard: HTTP Error 404: Not Found
+- Route check failed for /api/v1/shadow/dashboard: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
 
 ## Errors
 
