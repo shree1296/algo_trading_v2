@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Callable
 
 
 class LearningDatasetBuilder:
@@ -9,9 +9,38 @@ class LearningDatasetBuilder:
     The dataset row includes all pipeline lineage fields so that downstream
     learning systems can correlate outcomes with scanner, pattern, brain score,
     and instrument context.
+
+    B5 (Option D): the row additionally carries the explicit DecisionTrace
+    reference (``decision_trace_id``) plus its resolution status. The builder
+    consumes the authoritative reference from the persisted prediction and, when
+    a resolver is supplied, resolves it against the EV persistence owner (the
+    sole DecisionTrace owner). It NEVER reconstructs or infers a DecisionTrace
+    and NEVER selects by ``lifecycle_trace_id``.
     """
 
+    def __init__(self, resolver: Callable[[str], dict[str, Any] | None] | None = None) -> None:
+        """Optionally accept a deterministic resolver (e.g. EVRepository.get_decision_trace).
+ 
+        ``resolver(decision_trace_id)`` must return the single DecisionTrace
+        artifact dict, ``None`` for zero matches, and raise for ambiguous
+        (multiple) matches. ``None`` disables resolution (reference only).
+        """
+        self._resolver = resolver
+
     def build(self, prediction: dict[str, Any], evaluation: dict[str, Any]) -> dict[str, Any]:
+        decision_trace_id = prediction.get("decision_trace_id")
+        decision_reference = "INCOMPLETE"
+        resolved_decision_trace = None
+        if decision_trace_id:
+            if self._resolver is not None:
+                artifact = self._resolver(decision_trace_id)
+                if artifact is not None:
+                    decision_reference = "OK"
+                    resolved_decision_trace = artifact
+                else:
+                    decision_reference = "UNRESOLVED"
+            else:
+                decision_reference = "UNRESOLVED"
         return {
             # ── Core prediction fields ──────────────────────────────
             "prediction_id": prediction.get("prediction_id"),
@@ -35,6 +64,9 @@ class LearningDatasetBuilder:
             "trace_id": prediction.get("trace_id"),
             "execution_identity": prediction.get("execution_identity"),
             "candidate_id": prediction.get("candidate_id"),
+            "decision_trace_id": decision_trace_id,
+            "decision_reference": decision_reference,
+            "resolved_decision_trace": resolved_decision_trace,
             "scanner": prediction.get("scanner"),
             "scanner_score": prediction.get("scanner_score"),
             "pattern": prediction.get("pattern"),

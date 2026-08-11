@@ -43,6 +43,7 @@ class OutcomeRuntime:
         poll_interval_seconds: int = 60,
         learning_dataset_builder: LearningDatasetBuilder | None = None,
         dataset_repository: Any | None = None,
+        ev_repository: Any | None = None,
     ) -> None:
 
         self.manager = manager or OutcomeManager()
@@ -53,8 +54,17 @@ class OutcomeRuntime:
 
         # -- B4: LearningDatasetBuilder runtime wiring (additive, optional) --
         # Reuses the EXISTING builder + EXISTING dataset persistence contract.
-        # No new engine/model. B5 remains BLOCKED.
-        self.learning_dataset_builder = learning_dataset_builder or LearningDatasetBuilder()
+        # No new engine/model.
+        # -- B5 (Option D): the builder resolves the explicit decision_trace_id
+        # against the EV persistence owner (sole DecisionTrace owner). The
+        # resolver is deterministic: exact artifact id, 0/1, raises on >1.
+        self._ev_repository = ev_repository
+        if learning_dataset_builder is None:
+            resolver = None
+            if self._ev_repository is not None:
+                resolver = self._ev_repository.get_decision_trace
+            learning_dataset_builder = LearningDatasetBuilder(resolver=resolver)
+        self.learning_dataset_builder = learning_dataset_builder
         if dataset_repository is not None:
             self.dataset_repository = dataset_repository
         else:
@@ -176,6 +186,20 @@ class OutcomeRuntime:
             evaluation.get("outcome"),
         )
 
+        # -- B5 (Option D): preserve the EXACT persisted Prediction.decision_trace_id.
+        # The persisted prediction is authoritative; the event payload normally
+        # carries the same value (PREDICTION_EVALUATED_EVENT is built from the
+        # full prediction record), but never derive it from lifecycle_trace_id,
+        # timestamps, names, or value matching.
+        decision_trace_id = payload.get("decision_trace_id")
+        if self.prediction_lifecycle_manager is not None:
+            stored_prediction = self.prediction_lifecycle_manager.get_prediction(prediction_id)
+            if (
+                stored_prediction is not None
+                and stored_prediction.get("decision_trace_id") is not None
+            ):
+                decision_trace_id = stored_prediction.get("decision_trace_id")
+
         self.manager.update_lifecycle(
             prediction_id,
             {
@@ -205,6 +229,7 @@ class OutcomeRuntime:
             "trace_id": payload.get("trace_id"),
             "execution_identity": payload.get("execution_identity"),
             "candidate_id": payload.get("candidate_id"),
+            "decision_trace_id": decision_trace_id,
             "brain_score": payload.get("brain_score"),
             "scanner": payload.get("scanner_source"),
             "pattern": payload.get("pattern"),
@@ -266,6 +291,7 @@ class OutcomeRuntime:
                 "trace_id": None,
                 "execution_identity": None,
                 "candidate_id": None,
+                "decision_trace_id": None,
                 "entry_price": evaluation.get("entry_price"),
                 "exit_price": evaluation.get("exit_price"),
                 "target": evaluation.get("target"),

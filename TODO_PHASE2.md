@@ -115,11 +115,13 @@ P2: B6 (OutcomeRuntime unregistered), B7 (execution contract order-only ids)
 
 **Architecture approved for future remediation only. Implementation must NOT begin in this turn.**
 
-### B5 learning-consumption forensic gate (2026-08-10)
+### B5 learning-consumption forensic gate (re-verified 2026-08-11)
 
-- [x] Audit report: `PHASE2C_B5_LEARNING_CONSUMPTION_AUDIT.md`.
-- **Result:** B5 = **OPEN / REMEDIATION REQUIRED**. Learning rows consume persisted Prediction + Outcome/evaluation data; no canonical DecisionTrace artifact/reference is passed, persisted, resolved, or validated.
-- **B3:** PARTIAL. `Outcome → prediction_id → Prediction → trace_id/execution_identity` is present, but not `Outcome → DecisionTrace`.
+- [x] Audit report: `PHASE2C_B5_LEARNING_CONSUMPTION_AUDIT.md` (re-verified against production code on HEAD `c4f11bb`).
+- **Result:** B5 = **OPEN / REMEDIATION REQUIRED**. Learning rows consume persisted Prediction + Outcome/evaluation data; no canonical DecisionTrace artifact/reference is passed, persisted, resolved, or validated. Classification: **B5-A / B5-D / B5-E**.
+- **B3:** PARTIAL. `Outcome → prediction_id → Prediction → trace_id/execution_identity` is present and persisted, but not `Outcome → DecisionTrace`.
+- **Additional verified findings:** DecisionTrace is produced only on the read/competition path (EV never invoked by `RiskEngine → CapitalEngine.allocate`); Layer 11/12/14 runtime event intake is not initialized in the production lifecycle; Layer 14 learning consumes analytics/patterns and never reads the Layer 10 dataset.
+- **Test evidence:** Phase 2B + Phase 2C B1/B4/B6 = 54 passed; consolidated requested suites = 133 passed, 8 failed (8 stale lifecycle/constructor tests — documented, not B5 regressions, not relabeled as environmental); `governance_runner` exit code 0.
 - **Boundary:** No B5 production remediation, Pattern Discovery, Adaptive Learning implementation, schema work, or frontend work was performed.
 - **Next gate:** B5 architecture review / remediation design.
 

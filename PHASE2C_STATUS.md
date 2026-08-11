@@ -7,17 +7,40 @@ implemented** (additive `execution_identity` propagation through execution/outco
 **B4/B6 remediation gate PASSED** (LearningDatasetBuilder runtime path wired; OutcomeRuntime
 registered + initialized in lifecycle; stale tests corrected; production-wiring verified).
 
-## B5 FORENSIC AUDIT — 2026-08-10
-
-Verified by `PHASE2C_B5_LEARNING_CONSUMPTION_AUDIT.md`:
-
-- **B5 = OPEN / REMEDIATION REQUIRED.** `LearningDatasetBuilder.build()` receives persisted Prediction and evaluation dictionaries, never canonical DecisionTrace evidence.
-- IDs and copied decision-context fields in the learning row are not an authoritative DecisionTrace reference.
-- **B3 = PARTIAL:** Outcome carries live `trace_id` and `execution_identity` through Prediction, but no persisted/retrievable Outcome to DecisionTrace relationship exists.
-- Layer 14 LearningManager/AdaptiveLearning separately consumes analytics and patterns, not DecisionTrace-backed learning records.
+## B5 FORENSIC AUDIT — 2026-08-11 (VERIFIED AGAINST PRODUCTION CODE)
+ 
+Verified by `PHASE2C_B5_LEARNING_CONSUMPTION_AUDIT.md` (re-executed on branch `main`,
+HEAD `c4f11bb`):
+ 
+- **B5 = OPEN / REMEDIATION REQUIRED.** `LearningDatasetBuilder.build(prediction: dict,
+  evaluation: dict)` receives the persisted Prediction and evaluation/Outcome dicts, never
+  canonical DecisionTrace evidence. Sole production invocation:
+  `OutcomeRuntime._build_and_persist_dataset_row()` (`outcome_runtime.py:277`).
+- **Failure classification: B5-A + B5-D + B5-E.** No DecisionTrace object, reference, or
+  resolver reaches the learning boundary; the persisted Prediction + Outcome evaluation
+  substitute for decision evidence; Layer 10 (Prediction/Outcome → dataset rows) and
+  Layer 14 (analytics/patterns → optimizers) are independent competing sources.
+- **DecisionTrace never on the live execution path in production:** `RiskEngine.evaluate()`
+  → `CapitalEngine.allocate()` does not invoke EVEngine; DecisionTrace is produced only on
+  the read/competition path.
+- **B3 = PARTIAL (confirmed):** Outcome → prediction_id → persisted Prediction →
+  trace_id + execution_identity is explicit, deterministic, and persisted; Outcome →
+  DecisionTrace reference/resolver is absent.
+- **Layer 11/12/14 runtime intake not initialized in production lifecycle:** only
+  `OutcomeRuntime.initialize()` is activated; `LearningRuntime`, `AnalyticsManager`, and
+  `PatternManager` event subscriptions are dormant. This strengthens B5-E.
 - B4 runtime reachability remains PASS, but it is not B5 closure.
 
-Requested pytest suites could not be re-executed: the checked-in virtual environment points to a missing Python executable and bundled Python lacks pytest. This environment evidence does not alter the architectural finding.
+Requested pytest suites **were re-executed** (environment made runnable by dependency
+installation only: pytest/kiteconnect/fastapi/uvicorn/httpx2; no test or production code
+modified): Phase 2B + Phase 2C B1/B4/B6 = **54 passed**; Layer 10, Layer 19, Layer 8 risk,
+learning contract/replay/e2e, governance = PASS; consolidated requested suites =
+**133 passed, 8 failed**. The 8 failures are stale lifecycle/constructor tests
+(`test_layer14_learning.py` lifecycle runtime, `test_layer8_execution.py` x6,
+`test_layer15_governance.py` lifecycle runtime) and one stale analytics event-data test —
+they are wiring/staleness findings, not B5 regressions, and are NOT relabeled as
+environmental. `governance_runner` exit code 0. A full `backend_v2/tests` sweep did not
+finish within a bounded window (integration poll/websocket loops) and was not required.
 
 ---
 
@@ -326,7 +349,11 @@ B4 LEARNING DATASET:
     persists via save_dataset_row; idempotent (LEARNED guard). 7 tests PASS.
 
 B5 LEARNING RECONSTRUCTION:
-    BLOCKED
+    BLOCKED — FORENSIC AUDIT COMPLETE (2026-08-11): B5-A/B5-D/B5-E confirmed.
+    ARCHITECTURE EXPLICITLY APPROVED (2026-08-11, Option D — explicit decision_trace_id on
+    Prediction/Outcome/LearningDatasetRecord, resolved deterministically by artifact id;
+    lifecycle_trace_id = 1:N index, never a selector). FUTURE IMPLEMENTATION SPEC RECORDED.
+    IMPLEMENTATION NOT PERFORMED.
 
 B6 OUTCOME RUNTIME:
     IMPLEMENTED — OutcomeRuntime registered + initialized in lifecycle bootstrap;
@@ -357,5 +384,11 @@ PRODUCTION IMPLEMENTATION:
     OutcomeRuntime wiring implemented; B1/B5 pending)
 
 NEXT GATE:
-    PHASE 2C REMEDIATION IMPLEMENTATION — B1 join + B5 learning consumption
+     B5 REMEDIATION IMPLEMENTATION — architecture EXPLICITLY APPROVED (2026-08-11).
+    Approved design: Option D; reference `decision_trace_id` (DecisionTrace.trace_id);
+    lifecycle_trace_id = 1:N index only; resolution exact artifact id 0/1; B3 = PARTIAL
+    (remaining dependency: populate decision_trace_id on the live decision path per B1
+    mechanics). Future spec + failure policy + governance B5-001..010 + tests 1-15 in
+    PHASE2C_B5_ARCHITECTURE_DECISION.md and PHASE2C_B5_REMEDIATION_PLAN.md.
+    IMPLEMENTATION NOT PERFORMED.
 ```

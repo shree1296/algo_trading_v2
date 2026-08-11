@@ -53,6 +53,32 @@ class EVRepository:
         with self._lock:
             return list(self._by_opportunity.get(str(opportunity_id), []))
 
+    def get_decision_trace(self, decision_trace_id: str) -> dict[str, Any] | None:
+        """Resolve a DecisionTrace artifact by its exact artifact identity.
+ 
+        Deterministic lookup keyed by ``DecisionTrace.trace_id``
+        (``record["decision_trace"]["trace_id"]``). Returns the single matching
+        DecisionTrace artifact dict when exactly one exists, ``None`` when zero
+        exist, and raises ``RuntimeError`` when more than one exists
+        (integrity failure — an artifact id must be unique; never select
+        arbitrarily). ``lifecycle_trace_id`` is NOT used as a selector.
+        """
+        with self._lock:
+            matches = []
+            for record in self._records:
+                trace = record.get("decision_trace")
+                if (
+                    isinstance(trace, dict)
+                    and trace.get("trace_id") == decision_trace_id
+                ):
+                    matches.append(trace)
+            if len(matches) > 1:
+                raise RuntimeError(
+                    f"Integrity failure: {len(matches)} DecisionTraces share "
+                    f"trace_id={decision_trace_id!r}; refusing to select arbitrarily"
+                )
+            return matches[0] if matches else None
+
     def history_stats(self) -> dict[str, Any]:
         """Aggregate historical win_rate / avg_win / avg_loss for calibration.
 

@@ -114,6 +114,12 @@ class PredictionLifecycleManager:
         underlying_metadata = payload.get("underlying_metadata")
         feature_metadata = payload.get("feature_metadata")
 
+        # B5 (Option D): explicit DecisionTrace reference. Exact
+        # DecisionTrace.trace_id when a real DecisionTrace participated on the
+        # live decision path; None otherwise. NEVER inferred from
+        # lifecycle_trace_id / timestamps / names / matching values.
+        decision_trace_id = payload.get("decision_trace_id")
+
         # Compute derived fields (optional)
         strategy = scanner or "unknown"
         market_regime = regime or "UNKNOWN"
@@ -139,6 +145,7 @@ class PredictionLifecycleManager:
             "trace_id": trace_id,
             "execution_identity": execution_identity,
             "candidate_id": candidate_id,
+            "decision_trace_id": decision_trace_id,
             "pattern": pattern,
             "regime": regime,
             "instrument": instrument,
