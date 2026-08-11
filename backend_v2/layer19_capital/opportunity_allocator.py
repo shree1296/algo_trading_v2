@@ -36,16 +36,25 @@ class OpportunityAllocator:
     def __init__(self, ev_engine: EVEngine | None = None) -> None:
         self._lock = threading.RLock()
         # EV is computed by the single-owner EV Engine; this allocator only
-        # reads it. Backward compatible: callers may pass an EVEngine.
+        # reads it. Backward compatible: if no ev_engine is provided, we create
+        # one, but in production LifecycleManager injects the canonical instance.
         self.ev_engine = ev_engine or EVEngine()
 
-    def rank_all(self, payload: dict[str, Any] | None) -> list[dict[str, Any]]:
+    def rank_all(
+        self,
+        payload: dict[str, Any] | None,
+        decision_artifact_id: str | None = None,
+    ) -> list[dict[str, Any]]:
         """Enrich every opportunity with EV (EV Engine) and rank by EV.
 
         This is the SINGLE backend owner of opportunity ranking order.
         GET /api/v1/opportunities consumes this exact order — the frontend
         never re-sorts or re-ranks. EV is produced by the EV Engine; this
         allocator only reads it for ordering.
+
+        The `decision_artifact_id` is propagated to EVEngine for deterministic
+        DecisionTrace identity. If not provided, EVEngine falls back to its
+        default identity logic.
         """
         with self._lock:
             opportunities = payload.get("opportunities", []) if payload else []
@@ -54,10 +63,8 @@ class OpportunityAllocator:
                 if not isinstance(item, dict):
                     continue
                 item = dict(item)
-                # Single owner of EV: the EV Engine. It writes both the internal
-                # canonical key (expected_value) and the API contract key
-                # (expectedValue) ONCE. This allocator only READS them.
-                enriched_item = self.ev_engine.enrich(item)
+                # Single owner of EV: the EV Engine.
+                enriched_item = self.ev_engine.enrich(item, decision_artifact_id)
                 enriched.append(enriched_item)
 
             # Rank by EV (EV-first). Confidence is a secondary tie-breaker.
@@ -70,10 +77,14 @@ class OpportunityAllocator:
             )
             return enriched
 
-    def prioritize(self, payload: dict[str, Any] | None) -> dict[str, Any]:
+    def prioritize(
+        self,
+        payload: dict[str, Any] | None,
+        decision_artifact_id: str | None = None,
+    ) -> dict[str, Any]:
         """Capital-deployment view: top 5 ranked opportunities.
 
         Reuses the same single-owner ranking as ``rank_all``.
         """
-        ranked = self.rank_all(payload)
+        ranked = self.rank_all(payload, decision_artifact_id)
         return {"prioritized_opportunities": ranked[:5]}

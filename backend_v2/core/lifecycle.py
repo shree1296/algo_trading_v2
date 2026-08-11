@@ -25,6 +25,8 @@ class LifecycleManager:
         self.dependency_container = dependency_container
         self._layer1_tasks = []
         self._deferred_runtimes: list[object] = []
+        self._canonical_ev_engine = None
+        self._canonical_ev_repository = None
 
     def _start_deferred_runtimes(self) -> None:
         started = []
@@ -808,13 +810,6 @@ class LifecycleManager:
             repository=prediction_repository,
             outcome_repository=outcome_repository,
         )
-        # Phase 2C (B6): the canonical Layer 10 OutcomeRuntime is the final
-        # persistence layer. It MUST be instantiated, registered, and
-        # initialized so its PREDICTION_EVALUATED_EVENT subscription is active
-        # in the production runtime/container. Without this, outcomes are never
-        # persisted from the live lifecycle. This is the smallest authorized
-        # remediation: reuse the existing OutcomeRuntime, event names,
-        # contracts, and identity semantics.
         outcome_runtime = OutcomeRuntime(
             manager=outcome_manager,
             bus=event_bus,
@@ -841,11 +836,7 @@ class LifecycleManager:
             self.dependency_container.register(name, svc)
             self.health_manager.update_component(f"Layer10 {name}", "READY")
 
-        # Activate the OutcomeRuntime event subscription (initialize is
-        # idempotent). This wires PREDICTION_EVALUATED_EVENT -> OutcomeRuntime
-        # -> OutcomeManager -> OutcomeRepository persistence in production.
         outcome_runtime.initialize()
-
         self.service_registry.register("_layer10_initialized", True)
 
     def _bootstrap_layer11(self) -> None:
@@ -914,34 +905,25 @@ class LifecycleManager:
             self.health_manager.update_component(f"Layer12 {name}", "READY")
         self.service_registry.register("_layer12_initialized", True)
 
-    # ------------------------------------------------------------------
-    # Layer 13 – fixed with inspection-based instantiation (BLOCKER 1)
-    # ------------------------------------------------------------------
     def _bootstrap_layer13(self) -> None:
         from backend_v2.layer13_library.library_registry import LibraryRegistry
         from backend_v2.layer13_library.pattern_library import PatternLibrary
         from backend_v2.layer13_library.pattern_repository import PatternRepository
         from backend_v2.layer13_library.pattern_versioning import PatternVersioning
 
-        # Use repository from Layer 12 if available, otherwise create a new one
         pattern_repository = self.service_registry.get("pattern_repository") or PatternRepository()
 
-        # ---- Instantiate PatternLibrary safely ----
         sig = inspect.signature(PatternLibrary.__init__)
         params = sig.parameters
-        # Exclude 'self' (first parameter)
         param_names = [p.name for p in list(params.values())[1:]]
         if param_names:
-            # Try to match the first parameter name
             first_param = param_names[0]
             if first_param in ('repository', 'repo', 'storage', 'pattern_repository'):
                 pattern_library = PatternLibrary(**{first_param: pattern_repository})
             else:
-                # Fallback: positional argument
                 pattern_library = PatternLibrary(pattern_repository)
         else:
             pattern_library = PatternLibrary()
-            # Try to assign after construction (if it has a setter)
             if hasattr(pattern_library, 'repository'):
                 pattern_library.repository = pattern_repository
             elif hasattr(pattern_library, 'repo'):
@@ -949,7 +931,6 @@ class LifecycleManager:
             elif hasattr(pattern_library, 'storage'):
                 pattern_library.storage = pattern_repository
 
-        # ---- Instantiate PatternVersioning safely ----
         sig = inspect.signature(PatternVersioning.__init__)
         params = sig.parameters
         param_names = [p.name for p in list(params.values())[1:]]
@@ -968,7 +949,6 @@ class LifecycleManager:
             elif hasattr(pattern_versioning, 'storage'):
                 pattern_versioning.storage = pattern_repository
 
-        # ---- Instantiate LibraryRegistry ----
         library_registry = LibraryRegistry(registry=self.service_registry)
 
         services = {
@@ -1211,15 +1191,35 @@ class LifecycleManager:
         from backend_v2.layer19_capital.kelly_optimizer import KellyOptimizer
         from backend_v2.layer19_capital.opportunity_allocator import OpportunityAllocator
         from backend_v2.layer19_capital.scanner_budget import ScannerBudget
+        from backend_v2.layer19_capital.capital_competition import CapitalCompetition
+        from backend_v2.layer19_capital.ev_engine import EVEngine
+        from backend_v2.layer19_capital.ev_repository import EVRepository
         from backend_v2.storage.capital_repository import CapitalRepository
 
+        # ---- B5: ONE canonical EVRepository and EVEngine ----
+        if self._canonical_ev_repository is None:
+            self._canonical_ev_repository = EVRepository()
+            self.service_registry.register("ev_repository", self._canonical_ev_repository)
+            self.dependency_container.register("ev_repository", self._canonical_ev_repository)
+
+        if self._canonical_ev_engine is None:
+            self._canonical_ev_engine = EVEngine(
+                repository=self._canonical_ev_repository,
+            )
+            self.service_registry.register("ev_engine", self._canonical_ev_engine)
+            self.dependency_container.register("ev_engine", self._canonical_ev_engine)
+
+        # ---- Build Layer 19 components with canonical EVEngine ----
         repository = CapitalRepository()
         allocator = CapitalAllocator()
         optimizer = KellyOptimizer()
         budgeter = ScannerBudget()
-        opportunity_allocator = OpportunityAllocator()
+        # Inject canonical EVEngine into OpportunityAllocator
+        opportunity_allocator = OpportunityAllocator(ev_engine=self._canonical_ev_engine)
         summary = CapitalSummary()
         validator = CapitalValidator()
+        # Inject canonical EVEngine and Competition into CapitalEngine
+        competition = CapitalCompetition(ev_engine=self._canonical_ev_engine)
         engine = CapitalEngine(
             allocator=allocator,
             optimizer=optimizer,
@@ -1227,6 +1227,8 @@ class LifecycleManager:
             opportunity_allocator=opportunity_allocator,
             summary=summary,
             validator=validator,
+            ev_engine=self._canonical_ev_engine,
+            competition=competition,
         )
         manager = CapitalManager(repository=repository, engine=engine)
         registry = CapitalRegistry(registry=self.service_registry)
@@ -1247,7 +1249,7 @@ class LifecycleManager:
             self.service_registry.register(name, svc)
             self.dependency_container.register(name, svc)
             self.health_manager.update_component(f"Layer19 {name}", "READY")
-        # Defer runtime start to after bootstrap
+
         self._deferred_runtimes.append(manager)
         self.service_registry.register("_layer19_initialized", True)
 
@@ -1401,29 +1403,32 @@ class LifecycleManager:
             self.service_registry.register("probability_runtime", prob_runtime)
         prob_runtime.initialize()
 
-        # Initialize Layer7 runtime
+        # ---- B5: Inject canonical EVEngine into SignalRuntime and SignalManager ----
+        # Retrieve canonical EVEngine from service registry
+        ev_engine = self.service_registry.get("ev_engine")
+        if ev_engine is None:
+            logger.error("EVEngine not registered; SignalRuntime will not receive EV engine")
+
+        # Initialize Layer7 runtime with EVEngine
         from backend_v2.layer7_signals.signal_manager import SignalManager
         from backend_v2.layer7_signals.signal_runtime import SignalRuntime
         signal_manager = self.dependency_container.resolve("signal_manager")
         if signal_manager is None:
-            signal_manager = SignalManager(signal_engine=signal_engine)
+            signal_manager = SignalManager(signal_engine=signal_engine, ev_engine=ev_engine)
             self.dependency_container.register("signal_manager", signal_manager)
             self.service_registry.register("signal_manager", signal_manager)
         signal_runtime = self.dependency_container.resolve("signal_runtime")
         if signal_runtime is None:
-            signal_runtime = SignalRuntime(signal_engine=signal_engine, manager=signal_manager)
+            signal_runtime = SignalRuntime(
+                signal_engine=signal_engine,
+                manager=signal_manager,
+                ev_engine=ev_engine,
+            )
             self.dependency_container.register("signal_runtime", signal_runtime)
             self.service_registry.register("signal_runtime", signal_runtime)
         signal_runtime.initialize()
 
-        # Initialize Layer8 risk manager (Layer 8 = RISK authority).
-        # CAP-003 C2 (P0): The broken RiskRuntime wrapper is NOT wired into the
-        # live bootstrap. RiskRuntime.__init__ constructs
-        # `RiskEngine(capital_manager=...)`, which raises TypeError because
-        # RiskEngine.__init__ accepts `capital_engine=` only. RiskRuntime is
-        # therefore LIVE-REACHABLE + BROKEN + a P0 startup blocker and is
-        # removed from the live graph. RiskManager / RiskEngine remain the
-        # risk authority and consume Layer 19 CapitalEngine directly.
+        # Initialize Layer8 risk manager
         from backend_v2.layer8_risk.risk_manager import RiskManager
         risk_engine = self.service_registry.get("risk_engine")
         risk_manager = self.dependency_container.resolve("risk_manager")
@@ -1646,7 +1651,6 @@ class LifecycleManager:
 
     async def shutdown(self) -> None:
         logger.info("Lifecycle shutdown requested")
-        # Shutdown in reverse order (Layer23 down to Layer1)
         shutdown_order = [
             ("layer23", self._shutdown_layer23),
             ("layer22", self._shutdown_layer22),
@@ -1680,10 +1684,8 @@ class LifecycleManager:
             except Exception:
                 logger.exception(f"Error shutting down {name}")
 
-        # Stop deferred runtimes
         self._stop_deferred_runtimes()
 
-        # Final event bus shutdown
         event_bus = self.service_registry.get("event_bus")
         if event_bus:
             try:
@@ -1691,7 +1693,6 @@ class LifecycleManager:
             except Exception:
                 logger.exception("EventBus shutdown failed")
 
-        # Clear registries
         self.service_registry.clear()
         self.dependency_container.clear()
         self._deferred_runtimes = []

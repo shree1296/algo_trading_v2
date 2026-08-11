@@ -44,6 +44,7 @@ class CapitalCompetition:
         total_capital: float = 1_000_000.0,
     ) -> None:
         self._lock = threading.RLock()
+        # In production, LifecycleManager injects the canonical EVEngine.
         self.ev_engine = ev_engine or EVEngine()
         self.max_exposure_pct = max_exposure_pct
         self.max_per_sector_pct = max_per_sector_pct
@@ -53,6 +54,7 @@ class CapitalCompetition:
     def compete(
         self,
         payload: dict[str, Any] | None,
+        decision_artifact_id: str | None = None,
     ) -> dict[str, Any]:
         """Allocate capital across the EV-ranked opportunity universe.
 
@@ -62,13 +64,8 @@ class CapitalCompetition:
           - ``max_exposure_pct`` : float (optional)
           - ``portfolio_exposure`` : float (already-deployed capital, optional)
 
-        Returns:
-          {
-            "allocated": [ {opportunity fields + ev + priority + capital} ... ],
-            "summary": { total_capital, allocatable, allocated_total, exposure_pct,
-                         rejected_count, negative_ev_count },
-            "unallocated": [ ... opportunities receiving no capital ... ]
-          }
+        The `decision_artifact_id` is passed to EVEngine for deterministic
+        DecisionTrace identity.
         """
         with self._lock:
             if not payload or not isinstance(payload, dict):
@@ -91,8 +88,8 @@ class CapitalCompetition:
             for item in opportunities:
                 if not isinstance(item, dict):
                     continue
-                ev_result = self.ev_engine.compute_ev(item)
-                enriched_item = self.ev_engine.enrich(item)
+                ev_result = self.ev_engine.compute_ev(item, decision_artifact_id)
+                enriched_item = self.ev_engine.enrich(item, decision_artifact_id)
                 enriched_item["_ev_result"] = ev_result
                 enriched.append(enriched_item)
 
@@ -139,7 +136,6 @@ class CapitalCompetition:
                 sector_ceiling = total_capital * self.max_per_sector_pct
                 sector_room = max(0.0, sector_ceiling - sector_spent)
 
-                # Capital for this trade = min(per-trade cap, remaining, sector room).
                 capital = min(max_trade_capital, remaining, sector_room)
                 if capital <= 0:
                     unallocated.append(item)

@@ -53,12 +53,14 @@ class CapitalEngine:
         self.allocator = allocator or CapitalAllocator()
         self.optimizer = optimizer or KellyOptimizer()
         self.budgeter = budgeter or ScannerBudget()
-        self.opportunity_allocator = opportunity_allocator or OpportunityAllocator()
+        # In production, LifecycleManager injects canonical EVEngine and Competition.
+        # Fallback creates a new instance (for testing/backward compatibility).
+        self.ev_engine = ev_engine or EVEngine()
+        self.competition = competition or CapitalCompetition(ev_engine=self.ev_engine)
+        self.opportunity_allocator = opportunity_allocator or OpportunityAllocator(ev_engine=self.ev_engine)
         self.position_sizer = position_sizer or PositionSizer(risk_per_trade_pct=risk_per_trade_pct)
         self.summary = summary or CapitalSummary()
         self.validator = validator or CapitalValidator()
-        self.ev_engine = ev_engine or EVEngine()
-        self.competition = competition or CapitalCompetition(ev_engine=self.ev_engine)
         self.max_capital = max_capital
         self.max_exposure_pct = max_exposure_pct
         self.risk_per_trade_pct = risk_per_trade_pct
@@ -73,6 +75,7 @@ class CapitalEngine:
         market_session: str = "UNKNOWN",
         symbol: str | None = None,
         action: str | None = None,
+        decision_artifact_id: str | None = None,
     ) -> CapitalAllocationResult:
         """Produce the single authoritative CapitalAllocationResult.
 
@@ -83,6 +86,9 @@ class CapitalEngine:
 
         Architectural invariants (concern #8) are asserted here so regressions
         fail fast at the single Layer 19 ownership boundary.
+
+        If `decision_artifact_id` is provided, it is propagated to EVEngine
+        for deterministic DecisionTrace identity.
         """
         with self._lock:
             if not payload or not isinstance(payload, dict):
@@ -141,8 +147,6 @@ class CapitalEngine:
             if capital_deployed is not None and ceiling is not None:
                 if capital_deployed > ceiling:
                     capital_deployed = ceiling
-                    # Re-derive quantity from the clamped notional so the
-                    # quantity stays consistent with capital_deployed.
                     entry = payload.get("entry") or payload.get("spot") or payload.get("ltp") or payload.get("live_price")
                     try:
                         _entry = float(entry)
@@ -150,6 +154,18 @@ class CapitalEngine:
                             position_size = capital_deployed / _entry
                     except (TypeError, ValueError):
                         pass
+
+            # --- B5: Propagate decision_artifact_id to EVEngine via enrich ---
+            # We don't need to compute EV again here; but we ensure that
+            # the opportunity_allocator (if used) gets the ID. For consistency,
+            # we also enrich the payload with EV if not already present.
+            ev_enriched_payload = dict(payload)
+            if decision_artifact_id:
+                ev_enriched_payload["decision_artifact_id"] = decision_artifact_id
+            # Ensure EV is present (if not, compute it)
+            if "expected_value" not in ev_enriched_payload:
+                enriched = self.ev_engine.enrich(ev_enriched_payload, decision_artifact_id)
+                ev_enriched_payload.update(enriched)
 
             result = CapitalAllocationResult(
                 allocated_capital=allocation.allocated_capital,
@@ -173,6 +189,7 @@ class CapitalEngine:
                         "total_capital": (allocation.details or {}).get("total_capital"),
                         "deployable": (allocation.details or {}).get("deployable"),
                     },
+                    "decision_artifact_id": decision_artifact_id,
                 },
             )
 
@@ -262,7 +279,9 @@ class CapitalEngine:
                 **payload,
                 "allocated_capital": (allocation.allocated_capital or 0.0),
             })
-            opportunity = self.opportunity_allocator.prioritize(payload)
+            # Pass decision_artifact_id if present
+            decision_id = payload.get("decision_artifact_id") if payload else None
+            opportunity = self.opportunity_allocator.prioritize(payload, decision_id)
             summary = self.summary.summarize({
                 **payload,
                 "_allocation": allocation.to_dict(),
@@ -291,4 +310,5 @@ class CapitalEngine:
         EV Engine. This method is additive and backward compatible.
         """
         with self._lock:
-            return self.competition.compete(payload)
+            decision_id = payload.get("decision_artifact_id") if payload else None
+            return self.competition.compete(payload, decision_id)

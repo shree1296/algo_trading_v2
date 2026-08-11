@@ -1,0 +1,1155 @@
+================================================================================
+PHASE 2C B5 — CANONICAL EVENGINE WIRING ANALYSIS
+================================================================================
+
+Source report:
+    C:\Users\Romala\algo_trading_v2\PHASE2C_B5_EV_WIRING_FORENSIC.txt
+
+Generated:
+    2026-08-11T12:51:04
+
+MODE:
+    READ-ONLY ANALYSIS
+
+PRODUCTION FILES MODIFIED:
+    NONE
+
+
+================================================================================
+1. FORENSIC REPORT SANITY
+================================================================================
+
+EVEngine instantiation section: PRESENT
+EVRepository instantiation section: PRESENT
+SignalManager instantiation section: PRESENT
+SignalRuntime instantiation section: PRESENT
+
+================================================================================
+2. EXACT CLASS DEFINITIONS
+================================================================================
+
+
+EVRepository:
+    EVRepository: backend_v2/layer19_capital/ev_repository.py:20
+
+EVEngine:
+    EVEngine: backend_v2/layer19_capital/ev_engine.py:50
+
+DecisionTrace:
+    DecisionTrace: backend_v2/layer19_capital/decision_trace.py:68
+
+SignalManager:
+    SignalManager: backend_v2/layer7_signals/signal_manager.py:17
+
+SignalRuntime:
+    SignalRuntime: backend_v2/layer7_signals/signal_runtime.py:9
+
+CapitalEngine:
+    CapitalEngine: backend_v2/layer19_capital/capital_engine.py:34
+
+RiskEngine:
+    RiskEngine: backend_v2/layer8_risk/risk_engine.py:16
+
+================================================================================
+3. EXACT CONSTRUCTOR SIGNATURES
+================================================================================
+
+
+EVRepository:
+    backend_v2/layer19_capital/ev_repository.py:27  EVRepository.__init__(self)
+
+EVEngine:
+    backend_v2/layer19_capital/ev_engine.py:53  EVEngine.__init__(self, repository, min_ev, min_decision_score, default_slippage_pct, default_fees_pct)
+
+SignalManager:
+    backend_v2/layer7_signals/signal_manager.py:20  SignalManager.__init__(self, bus, signal_engine)
+
+SignalRuntime:
+    backend_v2/layer7_signals/signal_runtime.py:17  SignalRuntime.__init__(self, signal_engine, manager)
+
+CapitalEngine:
+    backend_v2/layer19_capital/capital_engine.py:37  CapitalEngine.__init__(self, allocator, optimizer, budgeter, opportunity_allocator, position_sizer, summary, validator, ev_engine, competition, max_capital, max_exposure_pct, risk_per_trade_pct)
+
+RiskEngine:
+    backend_v2/layer8_risk/risk_engine.py:35  RiskEngine.__init__(self, capital_engine)
+
+================================================================================
+4. EVENGINE INSTANTIATION ANALYSIS
+================================================================================
+
+Total EVEngine-related instantiation/reference lines: 31
+    backend_v2\layer19_capital\ev_engine.py:71  EVEngine.compute_ev(self, payload)
+    test_phase2c_b5_learning_consumption.py:88  EVEngine
+    test_phase2c_b5_learning_consumption.py:319  EVEngine
+    backend_v2\layer19_capital\capital_competition.py:47  EVEngine
+    backend_v2\layer19_capital\capital_engine.py:60  EVEngine
+    backend_v2\layer19_capital\opportunity_allocator.py:40  EVEngine
+    backend_v2\tests\test_phase2b_decision_trace.py:186  EVEngine
+    backend_v2\tests\test_phase2b_decision_trace.py:225  EVEngine
+    backend_v2\tests\test_phase2c_b1_full_chain.py:90  EVEngine
+    backend_v2\tests\test_phase2c_b1_full_chain.py:114  EVEngine
+    backend_v2\tests\test_phase2c_b1_full_chain.py:127  EVEngine
+    backend_v2\tests\test_phase2c_b1_full_chain.py:128  EVEngine
+    backend_v2\tests\test_phase2c_b1_full_chain.py:140  EVEngine
+    backend_v2\tests\test_phase2c_b1_full_chain.py:156  EVEngine
+    backend_v2\tests\test_phase2c_b1_full_chain.py:277  EVEngine
+    backend_v2\tests\test_phase2c_b1_full_chain.py:278  EVEngine
+    backend_v2\tests\test_phase2c_b1_full_chain.py:293  EVEngine
+    backend_v2\tests\test_phase2c_b1_full_chain.py:295  EVEngine
+    backend_v2\tests\test_phase2c_b1_full_chain.py:309  EVEngine
+    backend_v2\tests\test_phase2c_b1_full_chain.py:323  EVEngine
+    backend_v2\tests\test_phase2c_b1_full_chain.py:337  EVEngine
+    backend_v2\tests\test_phase2c_decisiontrace_live_join.py:123  EVEngine
+    backend_v2\tests\test_phase2c_decisiontrace_live_join.py:172  EVEngine
+    backend_v2\tests\test_phase2c_decisiontrace_live_join.py:204  EVEngine
+    backend_v2\tests\test_phase2c_decisiontrace_live_join.py:269  EVEngine
+    backend_v2\tests\test_phase2c_decisiontrace_live_join.py:290  EVEngine
+    backend_v2\tests\test_phase2c_decisiontrace_live_join.py:319  EVEngine
+    backend_v2\tests\test_phase2c_decisiontrace_live_join.py:334  EVEngine
+    backend_v2\tests\test_phase2c_decisiontrace_live_join.py:352  EVEngine
+    backend_v2\layer19_capital\ev_engine.py:53  EVEngine.__init__(self, repository, min_ev, min_decision_score, default_slippage_pct, default_fees_pct)
+    11. Every EVEngine(...) call
+
+CLASSIFICATION:
+    CANDIDATE CANONICAL EVENGINE
+    - 31 EVEngine instantiation/reference lines were found. Multiple instances must be manually verified.
+    - backend_v2/layer19_capital/ev_engine.py:53  EVEngine.__init__(self, repository, min_ev, min_decision_score, default_slippage_pct, default_fees_pct)
+
+================================================================================
+5. EVREPOSITORY INSTANTIATION ANALYSIS
+================================================================================
+
+Total EVRepository-related lines: 23
+    backend_v2\layer19_capital\ev_repository.py:56  EVRepository.get_decision_trace(self, decision_trace_id)
+    test_phase2c_b5_learning_consumption.py:206  EVRepository
+    test_phase2c_b5_learning_consumption.py:223  EVRepository
+    test_phase2c_b5_learning_consumption.py:240  EVRepository
+    test_phase2c_b5_learning_consumption.py:266  EVRepository
+    test_phase2c_b5_learning_consumption.py:292  EVRepository
+    test_phase2c_b5_learning_consumption.py:316  EVRepository
+    test_phase2c_b5_learning_consumption.py:343  EVRepository
+    test_phase2c_b5_learning_consumption.py:373  EVRepository
+    test_phase2c_b5_learning_consumption.py:398  EVRepository
+    test_phase2c_b5_learning_consumption.py:419  EVRepository
+    test_phase2c_b5_learning_consumption.py:445  EVRepository
+    test_phase2c_b5_learning_consumption.py:458  EVRepository
+    test_phase2c_b5_learning_consumption.py:474  EVRepository
+    test_phase2c_b5_learning_consumption.py:493  EVRepository
+    test_phase2c_b5_learning_consumption.py:509  EVRepository
+    test_phase2c_b5_learning_consumption.py:542  EVRepository
+    test_phase2c_b5_learning_consumption.py:574  EVRepository
+    test_phase2c_b5_learning_consumption.py:602  EVRepository
+    backend_v2\layer19_capital\ev_engine.py:62  EVRepository
+    test_phase2c_b5_learning_consumption.py:84  def _produce_decision(ev_repo: EVRepository, opportunity_id: str) -> tuple[DecisionTrace, str]:
+    backend_v2\layer19_capital\ev_repository.py:27  EVRepository.__init__(self)
+    12. Every EVRepository(...) call
+
+CLASSIFICATION:
+    REVIEW REQUIRED
+    - 23 EVRepository instantiation/reference lines were found.
+
+================================================================================
+6. SIGNALMANAGER CONSTRUCTION
+================================================================================
+
+backend_v2\layer7_signals\signal_manager.py:60  SignalManager.handle_probability(self, payload)
+backend_v2\core\lifecycle.py:1409  SignalManager
+backend_v2\layer7_signals\signal_runtime.py:28  SignalManager
+backend_v2\tests\test_compat_adapter.py:197  SignalManager
+backend_v2\tests\test_layer7_signals.py:124  SignalManager
+backend_v2\tests\test_layer7_signals.py:155  SignalManager
+backend_v2\services\opportunities_service.py:10  SIGNAL_GENERATED_EVENT    (Layer 7  — SignalManager)
+backend_v2\layer7_signals\signal_manager.py:20  SignalManager.__init__(self, bus, signal_engine)
+9. Every SignalManager(...) call
+
+================================================================================
+7. SIGNALRUNTIME CONSTRUCTION
+================================================================================
+
+backend_v2\core\lifecycle.py:1414  SignalRuntime
+backend_v2\layer7_signals\signal_runtime.py:17  SignalRuntime.__init__(self, signal_engine, manager)
+10. Every SignalRuntime(...) call
+
+================================================================================
+8. compute_ev() CALL SITES
+================================================================================
+
+backend_v2\layer19_capital\ev_engine.py:71  EVEngine.compute_ev(self, payload)
+7. compute_ev() CALL SITES
+test_phase2c_b5_learning_consumption.py:89  engine.compute_ev
+test_phase2c_b5_learning_consumption.py:320  engine.compute_ev
+test_phase2c_b5_learning_consumption.py:321  engine.compute_ev
+backend_v2\layer19_capital\capital_competition.py:94  self.ev_engine.compute_ev
+backend_v2\layer19_capital\ev_engine.py:303  self.compute_ev
+backend_v2\tests\test_phase2b_decision_trace.py:187  engine.compute_ev
+backend_v2\tests\test_phase2b_decision_trace.py:226  engine.compute_ev
+backend_v2\tests\test_phase2c_b1_full_chain.py:90  compute_ev
+backend_v2\tests\test_phase2c_b1_full_chain.py:114  compute_ev
+backend_v2\tests\test_phase2c_b1_full_chain.py:127  compute_ev
+backend_v2\tests\test_phase2c_b1_full_chain.py:128  compute_ev
+backend_v2\tests\test_phase2c_b1_full_chain.py:140  compute_ev
+backend_v2\tests\test_phase2c_b1_full_chain.py:156  compute_ev
+backend_v2\tests\test_phase2c_b1_full_chain.py:277  compute_ev
+backend_v2\tests\test_phase2c_b1_full_chain.py:278  compute_ev
+backend_v2\tests\test_phase2c_b1_full_chain.py:293  compute_ev
+backend_v2\tests\test_phase2c_b1_full_chain.py:295  compute_ev
+backend_v2\tests\test_phase2c_b1_full_chain.py:309  compute_ev
+backend_v2\tests\test_phase2c_b1_full_chain.py:323  compute_ev
+backend_v2\tests\test_phase2c_b1_full_chain.py:337  compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:124  engine.compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:172  compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:204  compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:269  compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:290  compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:319  compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:334  compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:352  compute_ev
+test_phase2c_b5_learning_consumption.py:89  result = engine.compute_ev(_ev_payload(opportunity_id))
+3. EVEngine.compute_ev()
+
+================================================================================
+9. IDENTITY EVIDENCE
+================================================================================
+
+DecisionTrace: backend_v2\layer19_capital\decision_trace.py:68  bases=[]
+backend_v2\layer19_capital\ev_repository.py:56  EVRepository.get_decision_trace(self, decision_trace_id)
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:123  EVEngine
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:172  EVEngine
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:204  EVEngine
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:269  EVEngine
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:290  EVEngine
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:319  EVEngine
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:334  EVEngine
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:352  EVEngine
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:124  engine.compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:172  compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:204  compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:269  compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:290  compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:319  compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:334  compute_ev
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:352  compute_ev
+8. EXACT DecisionTrace LOOKUP CALLS
+[AVERAGE_PRICE]
+backend_v2\api\broker_status_router.py:157  "average_price": pos.get("average_price", 0.0),
+backend_v2\layer11_analytics\performance_engine.py:203  "entry": ev.get("entry_price") or ev.get("entry") or ev.get("average_price"),
+backend_v2\layer1_market\tick_normalizer.py:69  ltp = broker_tick.get("close") or broker_tick.get("average_price") or 0
+backend_v2\layer9_execution\execution_manager.py:295  "average_price": 0.0,
+backend_v2\layer9_execution\execution_manager.py:342  avg_price = payload.get("average_price", 0.0)
+backend_v2\layer9_execution\execution_manager.py:383  "average_price": avg_price,
+backend_v2\layer9_execution\execution_manager.py:400  "average_price": avg_price,
+backend_v2\layer9_execution\order_monitor.py:159  "average_price": broker_order.get("average_price", 0.0),
+backend_v2\layer9_execution\order_monitor.py:214  "average_price": 18250.0,
+backend_v2\layer9_execution\order_monitor.py:230  "average_price": 0.0,
+backend_v2\layer9_execution\order_monitor.py:246  "average_price": 0.0,
+backend_v2\layer9_execution\order_monitor.py:316  "average_price": order.get("average_price", 0.0),
+backend_v2\layer9_execution\order_monitor.py:354  "average_price": 0.0,
+backend_v2\layer9_execution\order_monitor.py:362  "entry_price": broker_order.get("average_price", 0.0),
+backend_v2\layer9_execution\order_monitor.py:364  "average_price": broker_order.get("average_price", 0.0),
+backend_v2\layer9_execution\order_monitor.py:380  "entry_price": broker_order.get("average_price", 0.0),
+backend_v2\layer9_execution\order_monitor.py:398  "average_price": order.get("average_price", 0.0),
+backend_v2\layer9_execution\order_status_poller.py:195  "average_price": 0.0,
+backend_v2\layer9_execution\order_status_poller.py:209  "average_price": order_info.get("price", 100.0),
+backend_v2\layer9_execution\order_status_poller.py:235  "average_price": latest.get("average_price", 0.0),
+backend_v2\layer9_execution\order_status_tracker.py:57  "average_price": order_info.get("average_price", 0.0),
+backend_v2\layer9_execution\order_status_tracker.py:122  "average_price": broker_status.get("average_price", info.get("average_price", 0.0)),
+backend_v2\layer9_execution\position_synchronizer.py:133  bp.get("average_price"),
+backend_v2\layer9_execution\position_synchronizer.py:219  "average_price": 18250.0,
+backend_v2\layer9_execution\position_synchronizer.py:236  "average_price": 42000.0,
+backend_v2\layer9_execution\position_synchronizer.py:260  avg_price = float(bp.get("average_price", 0.0) or 0.0)
+backend_v2\layer9_execution\position_synchronizer.py:267  "average_price": avg_price,
+backend_v2\layer9_execution\position_synchronizer.py:298  for field in ("quantity", "average_price", "last_price", "pnl", "value",
+backend_v2\layer9_execution\position_synchronizer.py:335  "average_price": broker_position.get("average_price", 0.0),
+backend_v2\services\portfolio_service.py:525  entry = _safe_float(p.get("buy_price") or p.get("average_price") or p.get("entry_price"))
+backend_v2\services\portfolio_service.py:614  "entry": _safe_float(o.get("entry_price") or o.get("entry") or o.get("average_price")),
+backend_v2\storage\order_repository.py:29  ``average_price``      — average fill price
+backend_v2\storage\order_repository.py:102  "average_price": record.get("average_price"),
+tools\b5_find_ev_wiring_files.py:114  "average_price",
+[CANDIDATE_ID]
+diag_layer6_independence.py:76  "candidate_id": "cand-1",
+diag_layer6_independence.py:138  assert pub.get("candidate_id") == "cand-1"
+diag_pipeline_rootcause.py:100  print("  ", {k: c.get(k) for k in ("symbol", "score", "shadow", "candidate_id")})
+test_phase2c_b5_learning_consumption.py:117  "candidate_id": "cand-1",
+test_phase2c_b5_learning_consumption.py:161  "candidate_id": "cand-1",
+backend_v2\api\bot_log_service.py:136  trace_id = _payload_value(payload, "trace_id", "traceId", "candidate_id", "signal_id")
+backend_v2\api\signal_mapper.py:37  "candidate_id": signal.get("candidate_id"),
+backend_v2\api\signal_mapper.py:95  "candidate_id": signal.get("candidate_id"),
+backend_v2\core\engine_trace.py:138  payload.get("candidate_id"),
+backend_v2\core\processing_context.py:35  candidate_id: Optional upstream candidate id for traceability.
+backend_v2\core\processing_context.py:46  candidate_id: str | None = None
+backend_v2\core\processing_context.py:77  "candidate_id": self.candidate_id,
+backend_v2\core\processing_context.py:90  candidate_id: str | None = None,
+backend_v2\core\processing_context.py:105  candidate_id=candidate_id,
+backend_v2\layer10_outcomes\learning_dataset_builder.py:66  "candidate_id": prediction.get("candidate_id"),
+backend_v2\layer10_outcomes\outcome_manager.py:118  "candidate_id": outcome.get("candidate_id"),
+backend_v2\layer10_outcomes\outcome_runtime.py:231  "candidate_id": payload.get("candidate_id"),
+backend_v2\layer10_outcomes\outcome_runtime.py:293  "candidate_id": None,
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:20  All pipeline metadata (trace_id, execution_identity, candidate_id, brain_score, scanner,
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:68  - pipeline metadata: trace_id, execution_identity, candidate_id, brain_score,
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:107  candidate_id = payload.get("candidate_id")
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:147  "candidate_id": candidate_id,
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:194  "candidate_id": payload.get("candidate_id"),
+backend_v2\layer19_capital\capital_orchestrator.py:134  "intelligence", "specialist_model", "scoring_models", "candidate_id",
+backend_v2\layer19_capital\ev_engine.py:102  opp_id = payload.get("opportunity_id") or payload.get("candidate_id") or payload.get("id")
+backend_v2\layer21_research\candidate_model_manager.py:17  "candidate_id": payload.get("experiment_id", "candidate-1"),
+backend_v2\layer22_promotion\canary_evaluator.py:22  summary = {"candidate_id": candidate.get("model_id"), "samples": len(results), "benchmark_score": benchmark_score}
+backend_v2\layer5_scanners\scanner_manager.py:297  candidate_id: str,
+backend_v2\layer5_scanners\scanner_manager.py:404  "candidate_id": candidate_id,
+backend_v2\layer5_scanners\scanner_manager.py:446  self._candidate_keys[candidate_key] = candidate_id
+backend_v2\layer5_scanners\scanner_manager.py:447  self._candidates[candidate_id] = payload_event
+backend_v2\layer5_scanners\scanner_manager.py:864  candidate_id = str(uuid.uuid4())
+backend_v2\layer5_scanners\scanner_manager.py:871  candidate_id,
+backend_v2\layer5_scanners\scanner_manager.py:882  "candidate_id": shadow_candidate_id,
+backend_v2\layer6_probability\probability_engine.py:233  for key in ("candidate_id", "trace_id"):
+backend_v2\layer6_probability\probability_manager.py:89  candidate_id = payload.get("candidate_id")
+backend_v2\layer6_probability\probability_manager.py:93  self._last_candidate_id = candidate_id
+backend_v2\layer6_probability\probability_manager.py:98  symbol, candidate_id, trace_id, payload.get("score"))
+backend_v2\layer7_signals\signal_engine.py:27  All upstream context (instrument, candidate_id, trace_id, etc.) is
+backend_v2\layer7_signals\signal_engine.py:106  for key in ("instrument", "candidate_id", "trace_id", "underlying_metadata", "feature_metadata"):
+backend_v2\layer7_signals\signal_manager.py:29  # Cache: use a composite key (symbol + candidate_id) to support multiple candidates
+backend_v2\layer7_signals\signal_manager.py:69  candidate_id = payload.get("candidate_id")
+backend_v2\layer7_signals\signal_manager.py:73  self._last_candidate_id = candidate_id
+backend_v2\layer7_signals\signal_manager.py:85  # Use candidate_id if available to support multiple candidates per symbol
+backend_v2\layer7_signals\signal_manager.py:86  cache_key = f"{symbol}:{candidate_id}" if candidate_id else symbol
+backend_v2\layer7_signals\signal_manager.py:149  # ── Propagate candidate_id ──────────────────────────────────
+backend_v2\layer7_signals\signal_manager.py:150  if candidate_id is not None:
+backend_v2\layer7_signals\signal_manager.py:151  payload_out["candidate_id"] = candidate_id
+backend_v2\layer7_signals\signal_manager.py:191  def get_latest(self, symbol: str, candidate_id: str | None = None) -> Signal | None:
+backend_v2\layer7_signals\signal_manager.py:192  """Retrieve a cached signal by symbol (and optional candidate_id)."""
+backend_v2\layer7_signals\signal_manager.py:193  cache_key = f"{symbol}:{candidate_id}" if candidate_id else symbol
+backend_v2\layer8_risk\liquidity_filter.py:171  "specialist_model", "scoring_models", "candidate_id",
+backend_v2\layer9_execution\execution_manager.py:237  "candidate_id": payload.get("candidate_id"),
+backend_v2\layer9_execution\execution_manager.py:255  "candidate_id": getattr(payload, "candidate_id", None),
+backend_v2\layer9_execution\execution_manager.py:412  "candidate_id": position.get("candidate_id") if position else None,
+backend_v2\services\opportunities_service.py:224  candidate_id = payload.get("candidate_id")
+backend_v2\services\opportunities_service.py:226  return candidate_id or str(symbol).upper()
+backend_v2\services\opportunities_service.py:433  "candidate_id": p.get("candidate_id"),
+backend_v2\tests\test_layer5_scanners.py:171  assert candidates[0]["candidate_id"] == "candidate-2"
+backend_v2\tests\test_phase2c_b1_full_chain.py:215  "candidate_id": "cand-1",
+backend_v2\tests\test_phase2c_b1_full_chain.py:249  "candidate_id": "cand-1",
+backend_v2\tests\test_phase2c_b1_full_chain.py:387  "candidate_id": "cand-1",
+backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:58  candidate_id: str = "cand-1",
+backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:72  "candidate_id": candidate_id,
+backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:120  "candidate_id": "cand-1",
+backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:211  assert row["candidate_id"] == "cand-1"
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:262  from uuid4 / timestamp / hash / candidate_id / prediction_id /
+backend_v2\tests\production\production_pipeline_validator.py:899  candidate_ids = [c.get("candidate_id") for c in real_candidates]
+tools\b5_find_ev_wiring_files.py:109  "candidate_id",
+tools\b5_find_ev_wiring_files.py:1065  No candidate_id was promoted to DecisionTrace identity.
+tools\verify_opportunities_api.py:33  "candidate_id": "c1",
+tools\verify_opportunities_api.py:53  "candidate_id": "c1",
+tools\verify_opportunities_api.py:65  "candidate_id": "c1",
+tools\verify_opportunities_api.py:80  "candidate_id": "c1",
+tools\verify_opportunities_api.py:94  "candidate_id": "c1",
+tools\verify_opportunities_service.py:23  "candidate_id": cid,
+tools\verify_opportunities_service.py:44  "candidate_id": cid,
+tools\verify_opportunities_service.py:60  "candidate_id": cid,
+tools\verify_opportunities_service.py:78  "candidate_id": cid,
+[DECISION_ARTIFACT_ID]
+tools\b5_find_ev_wiring_files.py:108  "decision_artifact_id",
+tools\b5_find_ev_wiring_files.py:984  "Explicit decision_artifact_id references already exist":
+[DECISION_TRACE_ID]
+test_phase2c_b5_learning_consumption.py:6  └─ decision_trace_id = DecisionTrace.trace_id
+test_phase2c_b5_learning_consumption.py:8  → Prediction.decision_trace_id (persisted)
+test_phase2c_b5_learning_consumption.py:9  → Outcome.decision_trace_id
+test_phase2c_b5_learning_consumption.py:10  → LearningDatasetBuilder (authoritative Prediction + Outcome + decision_trace_id)
+test_phase2c_b5_learning_consumption.py:11  → LearningDatasetRecord (decision_trace_id + lifecycle + execution + prediction identity)
+test_phase2c_b5_learning_consumption.py:14  resolve(decision_trace_id) → exactly 1 artifact | None (0) | raise (>1, integrity failure)
+test_phase2c_b5_learning_consumption.py:19  T1  Prediction gets exact decision_trace_id.
+test_phase2c_b5_learning_consumption.py:30  T12 prediction_id != decision_trace_id.
+test_phase2c_b5_learning_consumption.py:99  decision_trace_id: str | None,
+test_phase2c_b5_learning_consumption.py:118  "decision_trace_id": decision_trace_id,
+test_phase2c_b5_learning_consumption.py:134  decision_trace_id: str | None,
+test_phase2c_b5_learning_consumption.py:137  _prediction_payload(prediction_id, trace_id, execution_identity, decision_trace_id)
+test_phase2c_b5_learning_consumption.py:148  decision_trace_id: str | None,
+test_phase2c_b5_learning_consumption.py:162  "decision_trace_id": decision_trace_id,
+test_phase2c_b5_learning_consumption.py:199  # T1 — Prediction gets exact decision_trace_id
+test_phase2c_b5_learning_consumption.py:211  assert pred["decision_trace_id"] == trace.trace_id
+test_phase2c_b5_learning_consumption.py:230  assert stored["decision_trace_id"] == trace.trace_id
+test_phase2c_b5_learning_consumption.py:256  assert outcome["decision_trace_id"] == trace.trace_id
+test_phase2c_b5_learning_consumption.py:283  assert rows[0]["decision_trace_id"] == trace.trace_id
+test_phase2c_b5_learning_consumption.py:363  assert row["decision_trace_id"] is None
+test_phase2c_b5_learning_consumption.py:388  assert rows[0]["decision_trace_id"] == "opp-T7B"
+test_phase2c_b5_learning_consumption.py:410  {"prediction_id": "p", "decision_trace_id": "dup-artifact"},
+test_phase2c_b5_learning_consumption.py:486  # T12 — prediction_id != decision_trace_id
+test_phase2c_b5_learning_consumption.py:498  assert pred["prediction_id"] != pred["decision_trace_id"]
+test_phase2c_b5_learning_consumption.py:499  assert pred["decision_trace_id"] == trace.trace_id
+test_phase2c_b5_learning_consumption.py:591  assert rows[0]["decision_trace_id"] == trace.trace_id
+test_phase2c_b5_learning_consumption.py:630  assert rows[0]["decision_trace_id"] == trace.trace_id
+backend_v2\layer10_outcomes\learning_dataset_builder.py:14  reference (``decision_trace_id``) plus its resolution status. The builder
+backend_v2\layer10_outcomes\learning_dataset_builder.py:24  ``resolver(decision_trace_id)`` must return the single DecisionTrace
+backend_v2\layer10_outcomes\learning_dataset_builder.py:31  decision_trace_id = prediction.get("decision_trace_id")
+backend_v2\layer10_outcomes\learning_dataset_builder.py:34  if decision_trace_id:
+backend_v2\layer10_outcomes\learning_dataset_builder.py:36  artifact = self._resolver(decision_trace_id)
+backend_v2\layer10_outcomes\learning_dataset_builder.py:67  "decision_trace_id": decision_trace_id,
+backend_v2\layer10_outcomes\outcome_runtime.py:58  # -- B5 (Option D): the builder resolves the explicit decision_trace_id
+backend_v2\layer10_outcomes\outcome_runtime.py:189  # -- B5 (Option D): preserve the EXACT persisted Prediction.decision_trace_id.
+backend_v2\layer10_outcomes\outcome_runtime.py:194  decision_trace_id = payload.get("decision_trace_id")
+backend_v2\layer10_outcomes\outcome_runtime.py:199  and stored_prediction.get("decision_trace_id") is not None
+backend_v2\layer10_outcomes\outcome_runtime.py:201  decision_trace_id = stored_prediction.get("decision_trace_id")
+backend_v2\layer10_outcomes\outcome_runtime.py:232  "decision_trace_id": decision_trace_id,
+backend_v2\layer10_outcomes\outcome_runtime.py:294  "decision_trace_id": None,
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:121  decision_trace_id = payload.get("decision_trace_id")
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:148  "decision_trace_id": decision_trace_id,
+backend_v2\layer19_capital\ev_repository.py:56  def get_decision_trace(self, decision_trace_id: str) -> dict[str, Any] | None:
+backend_v2\layer19_capital\ev_repository.py:72  and trace.get("trace_id") == decision_trace_id
+backend_v2\layer19_capital\ev_repository.py:78  f"trace_id={decision_trace_id!r}; refusing to select arbitrarily"
+backend_v2\layer9_execution\execution_manager.py:238  "decision_trace_id": payload.get("decision_trace_id"),
+backend_v2\layer9_execution\execution_manager.py:256  "decision_trace_id": getattr(payload, "decision_trace_id", None),
+backend_v2\layer9_execution\execution_manager.py:413  "decision_trace_id": position.get("decision_trace_id") if position else None,
+backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:245  decision_trace_id = "trace-artifact-3"  # distinct DecisionTrace artifact id
+backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:252  event["decision_trace_id"] = decision_trace_id
+backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:265  assert exec_identity != decision_trace_id
+tools\b5_find_ev_wiring_files.py:107  "decision_trace_id",
+[ENTRY_PRICE_REFERENCE]
+test_auto_execution.py:25  "entry_price": 24950,
+test_live_stream_verification.py:159  "entry_price": 19500,
+test_order_lifecycle.py:72  entry_price = pos2.get("entry_price")
+test_order_lifecycle.py:73  assert entry_price is not None and float(entry_price) > 0, "entry_price should be > 0"
+test_order_lifecycle.py:75  print("  entry_price =", pos2["entry_price"])
+test_phase2c_b5_learning_consumption.py:105  "entry_price": 100.0,
+test_phase2c_b5_learning_consumption.py:158  "entry_price": 100.0,
+backend_v2\api\broker_status_router.py:156  "entry_price": pos.get("entry_price", 0.0),
+backend_v2\layer10_outcomes\learning_dataset_builder.py:91  "entry": prediction.get("entry_price"),
+backend_v2\layer10_outcomes\outcome_evaluator.py:192  entry_price = float(prediction.get("entry_price", 0.0) or 0.0)
+backend_v2\layer10_outcomes\outcome_evaluator.py:193  target_price = float(prediction.get("target_price", entry_price) or entry_price)
+backend_v2\layer10_outcomes\outcome_evaluator.py:194  stop_loss = float(prediction.get("stop_loss", entry_price) or entry_price)
+backend_v2\layer10_outcomes\outcome_evaluator.py:197  if target_price > entry_price:
+backend_v2\layer10_outcomes\outcome_evaluator.py:199  elif target_price < entry_price:
+backend_v2\layer10_outcomes\outcome_evaluator.py:209  exit_price = entry_price
+backend_v2\layer10_outcomes\outcome_evaluator.py:226  mfe = max(mfe, high - entry_price)
+backend_v2\layer10_outcomes\outcome_evaluator.py:227  mae = min(mae, low - entry_price)
+backend_v2\layer10_outcomes\outcome_evaluator.py:248  mfe = min(mfe, low - entry_price)   # negative value when price falls
+backend_v2\layer10_outcomes\outcome_evaluator.py:249  mae = max(mae, high - entry_price)   # positive when price rises
+backend_v2\layer10_outcomes\outcome_evaluator.py:275  pnl_pct = (exit_price - entry_price) / entry_price
+backend_v2\layer10_outcomes\outcome_evaluator.py:277  pnl_pct = (entry_price - exit_price) / entry_price  # profit when exit < entry
+backend_v2\layer10_outcomes\outcome_evaluator.py:281  risk_pct = abs((stop_loss - entry_price) / entry_price) if entry_price != 0 else 0.0001
+backend_v2\layer10_outcomes\outcome_evaluator.py:285  "entry_price": entry_price,
+backend_v2\layer10_outcomes\outcome_evaluator.py:293  "pnl": entry_price * pnl_pct,
+backend_v2\layer10_outcomes\outcome_evaluator.py:318  entry = trade["entry_price"]
+backend_v2\layer10_outcomes\outcome_evaluator.py:428  entry = float(prediction.get("entry_price", 0.0) or 0.0)
+backend_v2\layer10_outcomes\outcome_evaluator.py:461  "entry_price": entry,
+backend_v2\layer10_outcomes\outcome_runtime.py:216  "entry_price": payload.get("entry_price"),
+backend_v2\layer10_outcomes\outcome_runtime.py:295  "entry_price": evaluation.get("entry_price"),
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:67  - symbol, action (BUY/SELL), entry_price, quantity, order_id
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:100  entry_price = float(payload.get("entry_price", 0.0))
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:136  "entry_price": entry_price,
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:185  "entry_price": payload.get("entry_price"),
+backend_v2\layer19_capital\ev_engine.py:87  entry = _safe_float(payload.get("entry") or payload.get("entry_price") or payload.get("spot") or payload.get("ltp"))
+backend_v2\layer8_risk\stoploss_engine.py:57  entry_price: float,
+backend_v2\layer8_risk\stoploss_engine.py:75  entry_price: The price at which the position is entered.
+backend_v2\layer8_risk\stoploss_engine.py:97  if atr is not None and entry_price > 0:
+backend_v2\layer8_risk\stoploss_engine.py:98  atr_pct = (atr / entry_price) * self.default_atr_multiplier
+backend_v2\layer8_risk\stoploss_engine.py:125  stop_loss_price = entry_price * (1 - base_pct)
+backend_v2\layer8_risk\stoploss_engine.py:129  self, entry_price: float, atr: float, multiplier: Optional[float] = None
+backend_v2\layer8_risk\stoploss_engine.py:135  entry_price: Entry price.
+backend_v2\layer8_risk\stoploss_engine.py:143  return entry_price - mult * atr
+backend_v2\layer8_risk\stoploss_engine.py:146  self, entry_price: float, volatility: float, multiplier: Optional[float] = None
+backend_v2\layer8_risk\stoploss_engine.py:152  entry_price: Entry price.
+backend_v2\layer8_risk\stoploss_engine.py:160  return entry_price * (1 - mult * volatility)
+backend_v2\layer8_risk\stoploss_engine.py:164  entry_price: float,
+backend_v2\layer8_risk\stoploss_engine.py:178  entry_price: Entry price (for fallback).
+backend_v2\layer8_risk\stoploss_engine.py:192  return entry_price * 0.98
+backend_v2\layer9_execution\execution_manager.py:285  "entry_price": None,
+backend_v2\layer9_execution\execution_manager.py:377  "entry_price": avg_price,
+backend_v2\layer9_execution\execution_manager.py:435  "entry_price": avg_price,
+backend_v2\layer9_execution\execution_manager.py:492  def _calculate_sl(self, entry_price: float, side: str) -> float:
+backend_v2\layer9_execution\execution_manager.py:494  return self.stop_loss_engine.calculate(entry_price, stop_loss_pct=0.02) + (2 * entry_price * 0.02)
+backend_v2\layer9_execution\execution_manager.py:495  return self.stop_loss_engine.calculate(entry_price, stop_loss_pct=0.02)
+backend_v2\layer9_execution\execution_manager.py:497  def _calculate_target(self, entry_price: float, stop_loss: float, side: str) -> float:
+backend_v2\layer9_execution\execution_manager.py:498  risk_per_unit = abs(entry_price - stop_loss)
+backend_v2\layer9_execution\execution_manager.py:500  return entry_price - (risk_per_unit * self.TARGET_RR)
+backend_v2\layer9_execution\execution_manager.py:501  return entry_price + (risk_per_unit * self.TARGET_RR)
+backend_v2\layer9_execution\order_monitor.py:352  "entry_price": 0.0,
+backend_v2\layer9_execution\position_manager.py:111  data: Position data including entry_price, quantity, order_id,
+backend_v2\layer9_execution\position_synchronizer.py:266  "entry_price": avg_price,
+backend_v2\layer9_execution\trailing_stop.py:24  entry_price: float = 0.0,
+backend_v2\layer9_execution\trailing_stop.py:39  entry_price: The price at which the position was opened.
+backend_v2\layer9_execution\trailing_stop.py:52  self.entry_price = entry_price
+backend_v2\layer9_execution\trailing_stop.py:67  self._best_price: float = entry_price  # highest (long) or lowest (short)
+backend_v2\layer9_execution\trailing_stop.py:73  self._update_stop(entry_price)
+backend_v2\layer9_execution\trailing_stop.py:97  self._profit_pct = (self._best_price - self.entry_price) / self.entry_price
+backend_v2\layer9_execution\trailing_stop.py:99  self._profit_pct = (self.entry_price - self._best_price) / self.entry_price
+backend_v2\layer9_execution\trailing_stop.py:164  self.entry_price = new_entry_price
+backend_v2\layer9_execution\trailing_stop.py:165  self._best_price = self.entry_price
+backend_v2\layer9_execution\trailing_stop.py:168  self._update_stop(self.entry_price)
+backend_v2\layer9_execution\trailing_stop.py:173  "entry_price": self.entry_price,
+backend_v2\qa\trading_harness.py:202  "entry_price": 100.0,
+backend_v2\tests\test_phase2c_b1_full_chain.py:210  "entry_price": 100.0,
+backend_v2\tests\test_phase2c_b1_full_chain.py:246  "entry_price": 100.0,
+backend_v2\tests\test_phase2c_b1_full_chain.py:363  "entry_price": 100.0,
+backend_v2\tests\test_phase2c_b1_full_chain.py:384  "entry_price": 100.0,
+backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:69  "entry_price": 100.0,
+backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:108  "entry_price": 100.0,
+backend_v2\tests\test_shadow_prediction_validation.py:29  "entry_price": 22000.0,
+backend_v2\tests\test_shadow_prediction_validation.py:62  "entry_price": 48000.0,
+tools\b5_find_ev_wiring_files.py:16  future explicit entry_price
+tools\b5_find_ev_wiring_files.py:24  - create entry_price
+tools\b5_find_ev_wiring_files.py:115  "entry_price",
+tools\b5_find_ev_wiring_files.py:987  "entry_price references already exist":
+tools\b5_find_ev_wiring_files.py:1057  No entry_price was invented.
+[LIFECYCLE_TRACE_ID]
+test_phase2c_b5_learning_consumption.py:7  └─ DecisionTrace.lifecycle_trace_id = trace_id_service.trace_id (1:N, NOT a selector)
+test_phase2c_b5_learning_consumption.py:15  NEVER select by lifecycle_trace_id, never infer from timestamps/names/matching values,
+test_phase2c_b5_learning_consumption.py:24  T6  lifecycle_trace_id is NOT used as selector (1:N).
+test_phase2c_b5_learning_consumption.py:313  # T6 — lifecycle_trace_id is NOT used as a selector (1:N)
+test_phase2c_b5_learning_consumption.py:323  # Same live lifecycle -> SAME lifecycle_trace_id, but DISTINCT artifacts.
+test_phase2c_b5_learning_consumption.py:324  assert ev_a.decision_trace.lifecycle_trace_id == live_id
+test_phase2c_b5_learning_consumption.py:325  assert ev_b.decision_trace.lifecycle_trace_id == live_id
+backend_v2\layer10_outcomes\learning_dataset_builder.py:18  and NEVER selects by ``lifecycle_trace_id``.
+backend_v2\layer10_outcomes\outcome_runtime.py:192  # full prediction record), but never derive it from lifecycle_trace_id,
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:120  # lifecycle_trace_id / timestamps / names / matching values.
+backend_v2\layer19_capital\decision_trace.py:111  lifecycle_trace_id: Optional[str] = None        # live lifecycle trace reference (nullable)
+backend_v2\layer19_capital\decision_trace.py:136  "lifecycleTraceId": self.lifecycle_trace_id,
+backend_v2\layer19_capital\ev_engine.py:171  lifecycle_trace_id = trace_id_service.current_id
+backend_v2\layer19_capital\ev_engine.py:189  lifecycle_trace_id=lifecycle_trace_id,
+backend_v2\layer19_capital\ev_repository.py:64  arbitrarily). ``lifecycle_trace_id`` is NOT used as a selector.
+backend_v2\tests\test_phase2b_decision_trace.py:117  "lifecycle_trace_id",
+backend_v2\tests\test_phase2c_b1_full_chain.py:6  DecisionTrace.lifecycle_trace_id
+backend_v2\tests\test_phase2c_b1_full_chain.py:26  DecisionTrace.lifecycle_trace_id == trace_id_service.current_id, and the SAME
+backend_v2\tests\test_phase2c_b1_full_chain.py:116  assert ev.decision_trace.lifecycle_trace_id == live_id
+backend_v2\tests\test_phase2c_b1_full_chain.py:118  assert ev.decision_trace.lifecycle_trace_id != ev.decision_trace.trace_id
+backend_v2\tests\test_phase2c_b1_full_chain.py:129  assert ev_a.decision_trace.lifecycle_trace_id == live_id
+backend_v2\tests\test_phase2c_b1_full_chain.py:130  assert ev_b.decision_trace.lifecycle_trace_id == live_id
+backend_v2\tests\test_phase2c_b1_full_chain.py:131  assert ev_a.decision_trace.lifecycle_trace_id == ev_b.decision_trace.lifecycle_trace_id
+backend_v2\tests\test_phase2c_b1_full_chain.py:142  assert ev.decision_trace.lifecycle_trace_id == live_id
+backend_v2\tests\test_phase2c_b1_full_chain.py:160  assert ev.decision_trace.lifecycle_trace_id == live_id
+backend_v2\tests\test_phase2c_b1_full_chain.py:280  assert ev_a.decision_trace.lifecycle_trace_id == live_id
+backend_v2\tests\test_phase2c_b1_full_chain.py:281  assert ev_b.decision_trace.lifecycle_trace_id == live_id
+backend_v2\tests\test_phase2c_b1_full_chain.py:297  assert ev_1.decision_trace.lifecycle_trace_id == live_1
+backend_v2\tests\test_phase2c_b1_full_chain.py:298  assert ev_2.decision_trace.lifecycle_trace_id == live_2
+backend_v2\tests\test_phase2c_b1_full_chain.py:299  assert ev_1.decision_trace.lifecycle_trace_id != ev_2.decision_trace.lifecycle_trace_id
+backend_v2\tests\test_phase2c_b1_full_chain.py:308  # No live trace context -> lifecycle_trace_id is None (explicit, not inferred).
+backend_v2\tests\test_phase2c_b1_full_chain.py:310  assert ev.decision_trace.lifecycle_trace_id is None
+backend_v2\tests\test_phase2c_b1_full_chain.py:324  assert ev.decision_trace.lifecycle_trace_id == live_id
+backend_v2\tests\test_phase2c_b1_full_chain.py:338  assert ev.decision_trace.lifecycle_trace_id == live_id
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:7  DecisionTrace.lifecycle_trace_id
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:20  ``DecisionTrace.lifecycle_trace_id`` (additive, explicit reference; NOT
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:29  ``current_id`` set), ``lifecycle_trace_id`` is ``None``. This is the
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:33  - ``lifecycle_trace_id`` (one per decision/lifecycle) is distinct from
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:115  """DecisionTrace.lifecycle_trace_id == trace_id_service.trace_id.
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:127  assert result.decision_trace.lifecycle_trace_id == live_id
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:161  """DecisionTrace.lifecycle_trace_id == CapitalAllocationResult.trace_id.
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:173  trace_lifecycle_id = ev_result.decision_trace.lifecycle_trace_id
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:193  # TEST 5 — IDENTITY SEPARATION (lifecycle_trace_id != execution_identity)
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:196  """lifecycle_trace_id (one per decision) != execution_identity (per attempt)."""
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:205  lifecycle_id = ev_result.decision_trace.lifecycle_trace_id
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:261  lifecycle_trace_id MUST originate from trace_id_service.current_id, not
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:271  assert trace.lifecycle_trace_id == live_id
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:274  # from a new lifecycle id. lifecycle_trace_id must equal the live trace.
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:275  assert trace.lifecycle_trace_id == live_id
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:277  assert trace.lifecycle_trace_id != trace.trace_id  # distinct roles
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:291  decision_lifecycle = ev_result.decision_trace.lifecycle_trace_id
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:321  # No live lifecycle trace established -> lifecycle_trace_id is None.
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:322  assert ev_result.decision_trace.lifecycle_trace_id is None
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:331  """lifecycle_trace_id is present, serialized, and distinct from trace_id."""
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:337  assert trace.lifecycle_trace_id == live_id
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:346  """DecisionTrace (with lifecycle_trace_id) is still an immutable frozen
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:355  assert trace.lifecycle_trace_id == live_id
+tools\b5_find_ev_wiring_files.py:111  "lifecycle_trace_id",
+tools\b5_find_ev_wiring_files.py:1067  No lifecycle_trace_id was used as a selector.
+backend_v2\debug_market_pipeline.py:673  sample_invalid = {"ltp": 0, "timestamp": time.time()}
+[OPPORTUNITY_ID]
+test_phase2c_b5_learning_consumption.py:70  def _ev_payload(opportunity_id: str) -> dict:
+test_phase2c_b5_learning_consumption.py:78  "opportunity_id": opportunity_id,
+test_phase2c_b5_learning_consumption.py:84  def _produce_decision(ev_repo: EVRepository, opportunity_id: str) -> tuple[DecisionTrace, str]:
+test_phase2c_b5_learning_consumption.py:89  result = engine.compute_ev(_ev_payload(opportunity_id))
+test_phase2c_b5_learning_consumption.py:91  assert trace.trace_id == opportunity_id  # artifact id = opportunity id here
+test_phase2c_b5_learning_consumption.py:399  ev_repo.save({"opportunity_id": "opp-X", "decision_trace": {"trace_id": "dup-artifact"}})
+test_phase2c_b5_learning_consumption.py:400  ev_repo.save({"opportunity_id": "opp-Y", "decision_trace": {"trace_id": "dup-artifact"}})
+test_phase2c_b5_learning_consumption.py:420  ev_repo.save({"opportunity_id": "opp-X", "decision_trace": {"trace_id": "ambig-artifact"}})
+test_phase2c_b5_learning_consumption.py:421  ev_repo.save({"opportunity_id": "opp-Y", "decision_trace": {"trace_id": "ambig-artifact"}})
+test_phase2c_b5_learning_consumption.py:462  assert trace.opportunity_id == "opp-T10"
+test_phase2c_b5_learning_consumption.py:531  assert resolved["opportunity_id"] == trace.opportunity_id
+backend_v2\api\opportunities_router.py:68  @router.get("/opportunities/{opportunity_id}")
+backend_v2\api\opportunities_router.py:69  def opportunity_detail(opportunity_id: str) -> dict[str, Any]:
+backend_v2\api\opportunities_router.py:72  detail = opportunities_service.get_detail(opportunity_id)
+backend_v2\api\opportunities_router.py:77  raise HTTPException(status_code=404, detail=f"Opportunity {opportunity_id} not found")
+backend_v2\api\opportunities_router.py:81  @router.get("/opportunities/{opportunity_id}/risk")
+backend_v2\api\opportunities_router.py:82  def opportunity_risk(opportunity_id: str) -> dict[str, Any]:
+backend_v2\api\opportunities_router.py:85  risk = opportunities_service.get_risk(opportunity_id)
+backend_v2\api\opportunities_router.py:90  raise HTTPException(status_code=404, detail=f"Opportunity {opportunity_id} not found")
+backend_v2\api\opportunities_router.py:94  @router.get("/opportunities/{opportunity_id}/technical")
+backend_v2\api\opportunities_router.py:95  def opportunity_technical(opportunity_id: str) -> dict[str, Any]:
+backend_v2\api\opportunities_router.py:98  technical = opportunities_service.get_technical(opportunity_id)
+backend_v2\api\opportunities_router.py:103  raise HTTPException(status_code=404, detail=f"Opportunity {opportunity_id} not found")
+backend_v2\api\opportunities_router.py:107  @router.get("/opportunities/{opportunity_id}/history")
+backend_v2\api\opportunities_router.py:108  def opportunity_history(opportunity_id: str) -> dict[str, Any]:
+backend_v2\api\opportunities_router.py:111  history = opportunities_service.get_history(opportunity_id)
+backend_v2\api\opportunities_router.py:116  raise HTTPException(status_code=404, detail=f"Opportunity {opportunity_id} not found")
+backend_v2\api\opportunities_router.py:120  @router.get("/opportunities/{opportunity_id}/execution")
+backend_v2\api\opportunities_router.py:121  def opportunity_execution(opportunity_id: str) -> dict[str, Any]:
+backend_v2\api\opportunities_router.py:124  execution = opportunities_service.get_execution(opportunity_id)
+backend_v2\api\opportunities_router.py:129  raise HTTPException(status_code=404, detail=f"Opportunity {opportunity_id} not found")
+backend_v2\layer19_capital\decision_trace.py:94  opportunity_id: Optional[str] = None            # canonical opportunity id
+backend_v2\layer19_capital\decision_trace.py:127  "opportunityId": self.opportunity_id,
+backend_v2\layer19_capital\ev_engine.py:107  opportunity_id=opp_id,
+backend_v2\layer19_capital\ev_engine.py:174  opportunity_id=str(opp_id) if opp_id else None,
+backend_v2\layer19_capital\ev_engine.py:208  opportunity_id=opp_id,
+backend_v2\layer19_capital\ev_repository.py:40  opp_id = record.get("opportunity_id") or record.get("opportunityId") or "unknown"
+backend_v2\layer19_capital\ev_repository.py:51  def for_opportunity(self, opportunity_id: str) -> list[dict[str, Any]]:
+backend_v2\layer19_capital\ev_repository.py:54  return list(self._by_opportunity.get(str(opportunity_id), []))
+backend_v2\layer19_capital\expected_value_models.py:59  opportunity_id: Optional[str] = None
+backend_v2\services\opportunities_service.py:112  # opportunity_id -> latest authoritative projection
+backend_v2\services\opportunities_service.py:114  # opportunity_id -> last update timestamp (iso)
+backend_v2\services\opportunities_service.py:596  def get_detail(self, opportunity_id: str) -> dict[str, Any] | None:
+backend_v2\services\opportunities_service.py:604  raw = self._raw_payloads.get(opportunity_id)
+backend_v2\services\opportunities_service.py:605  cached_row = self._opportunities.get(opportunity_id)
+backend_v2\services\opportunities_service.py:610  row = next((r for r in ranked if r["id"] == opportunity_id), cached_row)
+backend_v2\services\opportunities_service.py:713  "id": opp_id if (opp_id := opportunity_id) else opportunity_id,
+backend_v2\services\opportunities_service.py:724  def get_risk(self, opportunity_id: str) -> dict[str, Any] | None:
+backend_v2\services\opportunities_service.py:725  detail = self.get_detail(opportunity_id)
+backend_v2\services\opportunities_service.py:728  def get_technical(self, opportunity_id: str) -> dict[str, Any] | None:
+backend_v2\services\opportunities_service.py:729  detail = self.get_detail(opportunity_id)
+backend_v2\services\opportunities_service.py:732  def get_history(self, opportunity_id: str) -> dict[str, Any] | None:
+backend_v2\services\opportunities_service.py:733  detail = self.get_detail(opportunity_id)
+backend_v2\services\opportunities_service.py:736  def get_execution(self, opportunity_id: str) -> dict[str, Any] | None:
+backend_v2\services\opportunities_service.py:737  detail = self.get_detail(opportunity_id)
+backend_v2\tests\test_phase2b_decision_trace.py:43  assert trace.opportunity_id is None
+backend_v2\tests\test_phase2b_decision_trace.py:58  opportunity_id="opp-1",
+backend_v2\tests\test_phase2b_decision_trace.py:77  assert trace.opportunity_id == "opp-1"
+backend_v2\tests\test_phase2b_decision_trace.py:105  "opportunity_id",
+backend_v2\tests\test_phase2b_decision_trace.py:195  "opportunity_id": "opp-1",
+backend_v2\tests\test_phase2b_decision_trace.py:234  "opportunity_id": "opp-1",
+backend_v2\tests\test_phase2b_decision_trace.py:318  opportunity_id="opp-1",
+backend_v2\tests\test_phase2c_b1_full_chain.py:65  "opportunity_id": "opp-1",
+backend_v2\tests\test_phase2c_b1_full_chain.py:159  assert ev.decision_trace.opportunity_id not in live_id
+backend_v2\tests\test_phase2c_b1_full_chain.py:275  payload_a = {**_ev_payload(), "opportunity_id": "opp-A"}
+backend_v2\tests\test_phase2c_b1_full_chain.py:276  payload_b = {**_ev_payload(), "opportunity_id": "opp-B"}
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:75  "opportunity_id": "opp-1",
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py:273  # The trace's own identity (trace_id) is derived from opportunity_id, NOT
+tools\b5_find_ev_wiring_files.py:110  "opportunity_id",
+tools\verify_opportunities_final.py:25  "/api/v1/opportunities/{opportunity_id}",
+tools\verify_opportunities_final.py:26  "/api/v1/opportunities/{opportunity_id}/risk",
+tools\verify_opportunities_final.py:27  "/api/v1/opportunities/{opportunity_id}/technical",
+tools\verify_opportunities_final.py:28  "/api/v1/opportunities/{opportunity_id}/history",
+tools\verify_opportunities_final.py:29  "/api/v1/opportunities/{opportunity_id}/execution",
+phase1_repository_verifier.py:1343  start_time = time.time()
+phase1_repository_verifier.py:1575  elapsed = time.time() - start_time
+phase2_root_cause_verifier.py:575  start = time.time()
+phase2_root_cause_verifier.py:716  elapsed = time.time() - start
+restart_server.py:46  deadline = time.time() + timeout
+restart_server.py:47  while time.time() < deadline:
+test_live_stream_verification.py:73  deadline = time.time() + timeout
+test_live_stream_verification.py:74  while time.time() < deadline:
+test_option_chain_live.py:179  start = time.time()
+test_option_chain_live.py:184  elapsed = time.time() - start
+backend_v2\debug_market_pipeline.py:564  now = time.time()
+backend_v2\debug_market_pipeline.py:603  seconds_since_last_tick = time.time() - wsm._last_tick_time
+backend_v2\debug_market_pipeline.py:632  uptime = time.time() - (wsm._last_tick_time - 60)
+backend_v2\debug_market_pipeline.py:666  "timestamp": time.time(),
+backend_v2\debug_market_pipeline.py:667  "event_timestamp": time.time(),
+backend_v2\debug_market_pipeline.py:668  "received_timestamp": time.time(),
+backend_v2\debug_market_pipeline.py:681  seconds_since_reject = time.time() - last_log
+backend_v2\api\debug_router.py:234  now = time.time()
+backend_v2\api\debug_router.py:442  "cache_age_seconds": None if runtime.get("last_event_timestamp") is None else int(time.time() - float(runtime.get("last_event_timestamp") or 0)),
+backend_v2\api\monitoring_router.py:275  uptime_seconds = time.time() - psutil.boot_time()
+backend_v2\api\monitoring_router.py:324  uptime_seconds = time.time() - create_time
+backend_v2\api\monitoring_router.py:344  "runningSince": datetime.fromtimestamp(time.time() - uptime_seconds, timezone.utc).isoformat() if uptime_seconds else None,
+backend_v2\api\option_chain_router.py:176  "timestamp": q.get("timestamp") or q.get("received_timestamp") or time.time(),
+backend_v2\api\option_chain_router.py:192  "timestamp": q.get("timestamp") or time.time(),
+backend_v2\api\option_chain_router.py:305  "timestamp": time.time(),
+backend_v2\api\websocket_compat.py:123  now = time.time()
+backend_v2\api\websocket_compat.py:237  now = time.time()
+backend_v2\api\websocket_compat.py:426  "timestamp": time.time(),
+backend_v2\api\websocket_compat.py:457  "timestamp": quote.get("timestamp") or quote.get("event_timestamp") or time.time(),
+backend_v2\api\websocket_compat.py:467  "server_ts": time.time(),
+backend_v2\api\websocket_compat.py:495  "timestamp": kwargs.get("timestamp") or time.time(),
+backend_v2\api\websocket_compat.py:553  now = time.time()
+backend_v2\api\websocket_compat.py:649  "timestamp": time.time(),
+backend_v2\api\websocket_compat.py:674  "timestamp": time.time(),
+backend_v2\api\websocket_compat.py:715  "server_ts": time.time(),
+backend_v2\broker\zerodha\circuit_breaker.py:99  elapsed = time.time() - (self._metrics.last_failure_time or 0)
+backend_v2\broker\zerodha\circuit_breaker.py:120  self._metrics.last_success_time = time.time()
+backend_v2\broker\zerodha\circuit_breaker.py:143  self._metrics.last_failure_time = time.time()
+backend_v2\broker\zerodha\circuit_breaker.py:181  self._metrics.last_state_change = time.time()
+backend_v2\broker\zerodha\circuit_breaker.py:192  self._metrics.last_state_change = time.time()
+backend_v2\broker\zerodha\order_deduplicator.py:61  now = time.time()
+backend_v2\broker\zerodha\order_deduplicator.py:91  bucket = int(time.time() / self._window)
+backend_v2\broker\zerodha\retry_policy.py:148  metrics.last_error_timestamp = time.time()
+backend_v2\broker\zerodha\retry_policy.py:156  metrics.last_error_timestamp = time.time()
+backend_v2\core\current_decision_service.py:974  elapsed = time.time() - self._last_event_time
+backend_v2\core\current_decision_service.py:978  self._last_event_time = time.time()
+backend_v2\core\event_bus.py:90  self._last_published_timestamp = time.time()
+backend_v2\core\runtime_observability.py:109  return round(time.time() - float(started_at), 2) if started_at else None
+backend_v2\eventbus\bus.py:74  self._started = time.time()
+backend_v2\eventbus\bus.py:128  object.__setattr__(envelope, "processing_time", time.time())
+backend_v2\eventbus\bus.py:205  "uptime_seconds": round(time.time() - self._started, 3),
+backend_v2\eventbus\envelope.py:85  event_time=data.get("event_time", time.time()),
+backend_v2\layer14_learning\learning_manager.py:120  now = time.time()
+backend_v2\layer19_capital\capital_orchestrator.py:113  "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S.", time.gmtime()) + f"{time.time() % 1:.3f}".split(".")[1] + "Z",
+backend_v2\layer19_capital\ev_engine.py:166  trace_id = str(opp_id) if opp_id else f"ev_{int(time.time() * 1000)}"
+backend_v2\layer19_capital\ev_repository.py:36  record.setdefault("recorded_at", time.time())
+backend_v2\layer19_capital\ev_repository.py:41  record["record_id"] = f"ev_{int(time.time() * 1000)}_{len(self._records)}"
+backend_v2\layer1_market\market_feed.py:159  now = time.time()
+backend_v2\layer1_market\market_feed.py:237  self._last_connect_attempt = time.time()
+backend_v2\layer1_market\market_feed.py:245  self._last_successful_connection = time.time()
+backend_v2\layer1_market\market_feed.py:279  time.time() - self._last_tick_time
+backend_v2\layer1_market\market_feed.py:424  self._last_successful_connection = time.time()
+backend_v2\layer1_market\market_feed.py:457  self._last_error_time = time.time()
+backend_v2\layer1_market\market_feed.py:469  now = time.time()
+backend_v2\layer1_market\market_snapshot_service.py:72  now = time.time()
+backend_v2\layer1_market\market_snapshot_service.py:103  "unix_ts": time.time(),
+backend_v2\layer1_market\market_snapshot_service.py:142  self._last_save_time = time.time()
+backend_v2\layer1_market\market_state.py:244  now = time.time()
+backend_v2\layer1_market\market_state.py:345  now = time.time()
+backend_v2\layer1_market\market_state.py:444  now = time.time()
+backend_v2\layer1_market\market_state.py:466  now = time.time()
+backend_v2\layer1_market\market_state.py:521  now = time.time()
+backend_v2\layer1_market\market_state.py:556  now = time.time()
+backend_v2\layer1_market\market_status_service.py:303  now = time.time()
+backend_v2\layer1_market\subscription_manager.py:87  now = time.time()
+backend_v2\layer1_market\subscription_manager.py:158  wait_start = time.time()
+backend_v2\layer1_market\subscription_manager.py:161  while time.time() - wait_start < wait_max:
+backend_v2\layer1_market\sub_clean.py:78  now = time.time()
+backend_v2\layer1_market\sub_clean.py:180  wait_start = time.time()
+backend_v2\layer1_market\sub_clean.py:183  while time.time() - wait_start < wait_max:
+backend_v2\layer1_market\sub_clean.py:187  logger.info("[OK] NIFTY spot arrived (%s) after %.1fs", spot, time.time() - wait_start)
+backend_v2\layer1_market\tick_normalizer.py:48  received_ts = received_timestamp if received_timestamp is not None else time.time()
+backend_v2\layer2_runtime\heartbeat.py:49  self.last_run = time.time()
+backend_v2\layer2_runtime\runtime_manager.py:25  self.runtime_state.boot_time = time.time()
+backend_v2\layer2_runtime\runtime_state.py:18  self.last_updated = time.time()
+backend_v2\layer2_runtime\service_monitor.py:20  "created_at": time.time(),
+backend_v2\layer2_runtime\service_monitor.py:26  service["last_heartbeat"] = time.time()
+backend_v2\layer2_runtime\service_monitor.py:30  service["last_heartbeat"] = time.time()
+backend_v2\layer2_runtime\service_monitor.py:35  "timestamp": time.time(),
+backend_v2\layer3_optionchain\analytics_service.py:109  LAST_KNOWN_OPTION_CONTRACT_QUOTES[ce_symbol]["_last_known_timestamp"] = time.time()
+backend_v2\layer3_optionchain\analytics_service.py:112  LAST_KNOWN_OPTION_CONTRACT_QUOTES[pe_symbol]["_last_known_timestamp"] = time.time()
+backend_v2\layer3_optionchain\analytics_service.py:169  now = time.time()
+backend_v2\layer3_optionchain\analytics_service.py:251  now = time.time()
+backend_v2\layer3_optionchain\option_chain_snapshot_service.py:82  "unix_ts": time.time(),
+backend_v2\layer3_optionchain\option_chain_snapshot_service.py:89  "unix_ts": time.time(),
+backend_v2\layer3_optionchain\option_chain_snapshot_service.py:104  existing["unix_ts"] = time.time()
+backend_v2\layer8_risk\liquidity_filter.py:131  "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S.", time.gmtime()) + f"{time.time() % 1:.3f}".split(".")[1] + "Z",
+backend_v2\layer8_risk\risk_engine.py:152  now = time.time()
+backend_v2\market_intelligence\breadth_manager.py:95  now = time.time()
+[TRACE_ID]
+diag_layer6_independence.py:77  "trace_id": "trace-layer6-diag",
+diag_layer6_independence.py:134  assert pub.get("trace_id") == "trace-layer6-diag"
+diag_layer6_independence.py:141  f"trace={pub.get('trace_id')} layer={pub.get('layer')} "
+test_phase2c_b5_learning_consumption.py:97  trace_id: str,
+test_phase2c_b5_learning_consumption.py:115  "trace_id": trace_id,
+test_phase2c_b5_learning_consumption.py:132  trace_id: str,
+test_phase2c_b5_learning_consumption.py:146  trace_id: str,
+test_phase2c_b5_learning_consumption.py:159  "trace_id": trace_id,
+test_phase2c_b5_learning_consumption.py:209  lifecycle, "pred-T1", live_id, "exec-T1", trace.trace_id
+test_phase2c_b5_learning_consumption.py:226  lifecycle, "pred-T2", live_id, "exec-T2", trace.trace_id
+test_phase2c_b5_learning_consumption.py:246  _create_authoritative_prediction(lifecycle, "pred-T3", live_id, "exec-T3", trace.trace_id)
+test_phase2c_b5_learning_consumption.py:252  _evaluated_event("pred-T3", live_id, "exec-T3", trace.trace_id),
+test_phase2c_b5_learning_consumption.py:272  _create_authoritative_prediction(lifecycle, "pred-T4", live_id, "exec-T4", trace.trace_id)
+test_phase2c_b5_learning_consumption.py:278  _evaluated_event("pred-T4", live_id, "exec-T4", trace.trace_id),
+test_phase2c_b5_learning_consumption.py:295  artifact = ev_repo.get_decision_trace(trace.trace_id)
+test_phase2c_b5_learning_consumption.py:297  assert artifact["trace_id"] == trace.trace_id
+test_phase2c_b5_learning_consumption.py:303  and r["decision_trace"].get("trace_id") == trace.trace_id
+test_phase2c_b5_learning_consumption.py:326  assert ev_a.decision_trace.trace_id != ev_b.decision_trace.trace_id
+test_phase2c_b5_learning_consumption.py:329  a = ev_repo.get_decision_trace(ev_a.decision_trace.trace_id)
+test_phase2c_b5_learning_consumption.py:330  b = ev_repo.get_decision_trace(ev_b.decision_trace.trace_id)
+test_phase2c_b5_learning_consumption.py:331  assert a["trace_id"] == ev_a.decision_trace.trace_id
+test_phase2c_b5_learning_consumption.py:332  assert b["trace_id"] == ev_b.decision_trace.trace_id
+test_phase2c_b5_learning_consumption.py:333  assert a["trace_id"] != b["trace_id"]
+test_phase2c_b5_learning_consumption.py:477  lifecycle, "pred-T11", live_id, "exec-T11", trace.trace_id
+test_phase2c_b5_learning_consumption.py:479  assert pred["trace_id"] == live_id
+test_phase2c_b5_learning_consumption.py:481  assert pred["execution_identity"] != pred["trace_id"]
+test_phase2c_b5_learning_consumption.py:496  lifecycle, "pred-T12", live_id, "exec-T12", trace.trace_id
+test_phase2c_b5_learning_consumption.py:515  _create_authoritative_prediction(lifecycle, "pred-T13", live_id, "exec-T13", trace.trace_id)
+test_phase2c_b5_learning_consumption.py:521  _evaluated_event("pred-T13", live_id, "exec-T13", trace.trace_id),
+test_phase2c_b5_learning_consumption.py:530  assert resolved["trace_id"] == trace.trace_id
+test_phase2c_b5_learning_consumption.py:580  _create_authoritative_prediction(lifecycle, "pred-T15", live_id, "exec-T15", trace.trace_id)
+test_phase2c_b5_learning_consumption.py:584  event = _evaluated_event("pred-T15", live_id, "exec-T15", trace.trace_id)
+test_phase2c_b5_learning_consumption.py:608  _create_authoritative_prediction(lifecycle, "pred-T16", live_id, "exec-T16", trace.trace_id)
+test_phase2c_b5_learning_consumption.py:615  _evaluated_event("pred-T16", live_id, "exec-T16", trace.trace_id),
+test_phase2c_b5_learning_consumption.py:625  _evaluated_event("pred-T16", live_id, "exec-T16", trace.trace_id),
+backend_v2\api\bot_log_service.py:137  return str(trace_id) if trace_id not in (None, "") else None
+backend_v2\api\bot_log_service.py:207  trace_id = _extract_trace_id(payload_dict)
+backend_v2\api\bot_log_service.py:208  if trace_id and "trace_id" not in metadata:
+backend_v2\api\bot_log_service.py:209  metadata = {**metadata, "trace_id": trace_id}
+backend_v2\api\signal_mapper.py:58  "trace_id": signal.get("trace_id"),
+backend_v2\api\signal_mapper.py:96  "trace_id": signal.get("trace_id"),
+backend_v2\broker\zerodha\execution_audit.py:40  trace_id: str,
+backend_v2\broker\zerodha\execution_audit.py:53  trace_id: Correlating trace ID.
+backend_v2\broker\zerodha\execution_audit.py:66  "trace_id": trace_id,
+backend_v2\broker\zerodha\kite_client.py:189  trace_id = TraceContext.get()
+backend_v2\broker\zerodha\kite_client.py:190  if not trace_id:
+backend_v2\broker\zerodha\kite_client.py:191  trace_id = TraceContext.set()
+backend_v2\broker\zerodha\kite_client.py:209  "trace_id": trace_id,
+backend_v2\broker\zerodha\kite_client.py:213  trace_id=trace_id, method=method_name, status=status,
+backend_v2\broker\zerodha\kite_client.py:225  "trace_id": trace_id,
+backend_v2\broker\zerodha\kite_client.py:230  trace_id=trace_id, method=method_name, status=status,
+backend_v2\broker\zerodha\structured_logger.py:29  line with keys: ``timestamp``, ``level``, ``logger``, ``trace_id``,
+backend_v2\broker\zerodha\structured_logger.py:50  "trace_id": TraceContext.get() or "",
+backend_v2\broker\zerodha\trace_context.py:8  trace_id = TraceContext.set()
+backend_v2\broker\zerodha\trace_context.py:28  _trace_id: ContextVar[str] = ContextVar("trace_id", default="")
+backend_v2\broker\zerodha\trace_context.py:40  def set(cls, trace_id: str | None = None) -> str:
+backend_v2\broker\zerodha\trace_context.py:44  trace_id: Explicit trace ID, or ``None`` to auto-generate.
+backend_v2\broker\zerodha\trace_context.py:49  tid = trace_id or cls.generate()
+backend_v2\core\current_decision_service.py:674  trace_id = payload.get("trace_id") if isinstance(payload, dict) else None
+backend_v2\core\current_decision_service.py:675  if trace_id:
+backend_v2\core\current_decision_service.py:676  self._trace_id = trace_id
+backend_v2\core\engine_trace.py:80  trace_id: str
+backend_v2\core\engine_trace.py:95  trace_id: str
+backend_v2\core\engine_trace.py:125  "trace_id",
+backend_v2\core\engine_trace.py:136  payload.get("trace_id"),
+backend_v2\core\engine_trace.py:140  metadata.get("trace_id") if isinstance(metadata, dict) else None,
+backend_v2\core\engine_trace.py:300  trace_id = explicit or self._key_to_trace_id.get(key) or self._next_trace_id()
+backend_v2\core\engine_trace.py:301  self._key_to_trace_id[key] = trace_id
+backend_v2\core\engine_trace.py:302  trace = self._traces.get(trace_id)
+backend_v2\core\engine_trace.py:304  trace = TraceState(trace_id=trace_id, candidate_key=key, created_at=utc_timestamp())
+backend_v2\core\engine_trace.py:305  self._traces[trace_id] = trace
+backend_v2\core\engine_trace.py:309  self._traces.move_to_end(trace_id)
+backend_v2\core\engine_trace.py:333  trace_id=trace.trace_id,
+backend_v2\core\engine_trace.py:411  "active_trace_id": active.trace_id if active else None,
+backend_v2\core\engine_trace.py:471  "trace_id": trace.trace_id,
+backend_v2\core\engine_trace.py:486  "trace_id": event.trace_id,
+backend_v2\core\processing_context.py:36  trace_id: Optional trace id for end-to-end correlation.
+backend_v2\core\processing_context.py:47  trace_id: str | None = None
+backend_v2\core\processing_context.py:78  "trace_id": self.trace_id,
+backend_v2\core\processing_context.py:91  trace_id: str | None = None,
+backend_v2\core\processing_context.py:106  trace_id=trace_id,
+backend_v2\core\trace_id_service.py:1  """Singleton trace_id generator and propagator.
+backend_v2\core\trace_id_service.py:3  One owner (currently the scanner / trace manager) generates the trace_id
+backend_v2\core\trace_id_service.py:5  trace_id and include it in every event they publish. No downstream
+backend_v2\broker\zerodha\trace_context.py:103  return uuid.uuid4().hex[:16]
+backend_v2\eventbus\envelope.py:45  event_id: str = field(default_factory=lambda: uuid.uuid4().hex)
+backend_v2\eventbus\envelope.py:82  event_id=data.get("event_id", uuid.uuid4().hex),
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:171  prediction_id = payload.get("prediction_id") or f"pred-{uuid.uuid4().hex[:8]}"
+backend_v2\layer5_scanners\scanner_manager.py:290  return str(uuid.uuid4())
+backend_v2\layer5_scanners\scanner_manager.py:880  shadow_candidate_id = str(uuid.uuid4())
+backend_v2\layer9_execution\execution_engine.py:86  execution_identity = uuid.uuid4().hex
+backend_v2\market_intelligence\heatmap_engine.py:76  trace_id = uuid.uuid4().hex[:12]
+backend_v2\market_intelligence\industry_ranking_engine.py:81  trace_id = uuid.uuid4().hex[:12]
+backend_v2\market_intelligence\market_commentary_engine.py:52  trace_id = uuid.uuid4().hex[:12]
+backend_v2\market_intelligence\market_leaders_engine.py:69  trace_id = uuid.uuid4().hex[:12]
+backend_v2\market_intelligence\money_flow_engine.py:78  trace_id = uuid.uuid4().hex[:12]
+backend_v2\market_intelligence\relative_strength_engine.py:75  trace_id = uuid.uuid4().hex[:12]
+backend_v2\market_intelligence\sector_rotation_engine.py:93  trace_id = uuid.uuid4().hex[:12]
+backend_v2\services\backtest_repository.py:17  run_id = f"bt_{uuid.uuid4().hex[:12]}"
+backend_v2\storage\prediction_repository.py:79  or f"pred-{uuid.uuid4().hex[:8]}"
+phase1_patches\eventbus\envelope.py:45  event_id: str = field(default_factory=lambda: uuid.uuid4().hex)
+phase1_patches\eventbus\envelope.py:82  event_id=data.get("event_id", uuid.uuid4().hex),
+tools\b5_find_ev_wiring_files.py:990  "uuid.uuid4() references exist":
+backend_v2\layer8_risk\risk_manager.py:116  "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+Explicit decision_artifact_id references already exist: YES
+entry_price references already exist: YES
+uuid.uuid4() references exist: YES
+4. DecisionTrace construction inside EVEngine
+No entry_price was invented.
+No DecisionTrace was created.
+No candidate_id was promoted to DecisionTrace identity.
+No lifecycle_trace_id was used as a selector.
+
+================================================================================
+10. CRITICAL IDENTITY QUESTIONS
+================================================================================
+
+decision_artifact_id exists: YES
+DecisionTrace.trace_id exists: YES
+uuid.uuid4() exists: YES
+candidate_id exists: YES
+opportunity_id exists: YES
+lifecycle_trace_id exists: YES
+timestamp identity generation exists: YES
+
+================================================================================
+11. ENTRY_PRICE CONTRACT EVIDENCE
+================================================================================
+
+9. IDENTITY / ENTRY REFERENCES
+backend_v2\layer11_analytics\performance_engine.py:203  "entry": ev.get("entry_price") or ev.get("entry") or ev.get("average_price"),
+backend_v2\layer9_execution\order_monitor.py:362  "entry_price": broker_order.get("average_price", 0.0),
+backend_v2\layer9_execution\order_monitor.py:380  "entry_price": broker_order.get("average_price", 0.0),
+backend_v2\services\portfolio_service.py:525  entry = _safe_float(p.get("buy_price") or p.get("average_price") or p.get("entry_price"))
+backend_v2\services\portfolio_service.py:614  "entry": _safe_float(o.get("entry_price") or o.get("entry") or o.get("average_price")),
+test_auto_execution.py:25  "entry_price": 24950,
+test_live_stream_verification.py:159  "entry_price": 19500,
+test_order_lifecycle.py:72  entry_price = pos2.get("entry_price")
+test_order_lifecycle.py:73  assert entry_price is not None and float(entry_price) > 0, "entry_price should be > 0"
+test_order_lifecycle.py:75  print("  entry_price =", pos2["entry_price"])
+test_phase2c_b5_learning_consumption.py:105  "entry_price": 100.0,
+test_phase2c_b5_learning_consumption.py:158  "entry_price": 100.0,
+backend_v2\api\broker_status_router.py:156  "entry_price": pos.get("entry_price", 0.0),
+backend_v2\layer10_outcomes\learning_dataset_builder.py:91  "entry": prediction.get("entry_price"),
+backend_v2\layer10_outcomes\outcome_evaluator.py:192  entry_price = float(prediction.get("entry_price", 0.0) or 0.0)
+backend_v2\layer10_outcomes\outcome_evaluator.py:193  target_price = float(prediction.get("target_price", entry_price) or entry_price)
+backend_v2\layer10_outcomes\outcome_evaluator.py:194  stop_loss = float(prediction.get("stop_loss", entry_price) or entry_price)
+backend_v2\layer10_outcomes\outcome_evaluator.py:197  if target_price > entry_price:
+backend_v2\layer10_outcomes\outcome_evaluator.py:199  elif target_price < entry_price:
+backend_v2\layer10_outcomes\outcome_evaluator.py:209  exit_price = entry_price
+backend_v2\layer10_outcomes\outcome_evaluator.py:226  mfe = max(mfe, high - entry_price)
+backend_v2\layer10_outcomes\outcome_evaluator.py:227  mae = min(mae, low - entry_price)
+backend_v2\layer10_outcomes\outcome_evaluator.py:248  mfe = min(mfe, low - entry_price)   # negative value when price falls
+backend_v2\layer10_outcomes\outcome_evaluator.py:249  mae = max(mae, high - entry_price)   # positive when price rises
+backend_v2\layer10_outcomes\outcome_evaluator.py:275  pnl_pct = (exit_price - entry_price) / entry_price
+backend_v2\layer10_outcomes\outcome_evaluator.py:277  pnl_pct = (entry_price - exit_price) / entry_price  # profit when exit < entry
+backend_v2\layer10_outcomes\outcome_evaluator.py:281  risk_pct = abs((stop_loss - entry_price) / entry_price) if entry_price != 0 else 0.0001
+backend_v2\layer10_outcomes\outcome_evaluator.py:285  "entry_price": entry_price,
+backend_v2\layer10_outcomes\outcome_evaluator.py:293  "pnl": entry_price * pnl_pct,
+backend_v2\layer10_outcomes\outcome_evaluator.py:318  entry = trade["entry_price"]
+backend_v2\layer10_outcomes\outcome_evaluator.py:428  entry = float(prediction.get("entry_price", 0.0) or 0.0)
+backend_v2\layer10_outcomes\outcome_evaluator.py:461  "entry_price": entry,
+backend_v2\layer10_outcomes\outcome_runtime.py:216  "entry_price": payload.get("entry_price"),
+backend_v2\layer10_outcomes\outcome_runtime.py:295  "entry_price": evaluation.get("entry_price"),
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:67  - symbol, action (BUY/SELL), entry_price, quantity, order_id
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:100  entry_price = float(payload.get("entry_price", 0.0))
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:136  "entry_price": entry_price,
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:185  "entry_price": payload.get("entry_price"),
+backend_v2\layer19_capital\ev_engine.py:87  entry = _safe_float(payload.get("entry") or payload.get("entry_price") or payload.get("spot") or payload.get("ltp"))
+backend_v2\layer8_risk\stoploss_engine.py:57  entry_price: float,
+backend_v2\layer8_risk\stoploss_engine.py:75  entry_price: The price at which the position is entered.
+backend_v2\layer8_risk\stoploss_engine.py:97  if atr is not None and entry_price > 0:
+backend_v2\layer8_risk\stoploss_engine.py:98  atr_pct = (atr / entry_price) * self.default_atr_multiplier
+backend_v2\layer8_risk\stoploss_engine.py:125  stop_loss_price = entry_price * (1 - base_pct)
+backend_v2\layer8_risk\stoploss_engine.py:129  self, entry_price: float, atr: float, multiplier: Optional[float] = None
+backend_v2\layer8_risk\stoploss_engine.py:135  entry_price: Entry price.
+backend_v2\layer8_risk\stoploss_engine.py:143  return entry_price - mult * atr
+backend_v2\layer8_risk\stoploss_engine.py:146  self, entry_price: float, volatility: float, multiplier: Optional[float] = None
+backend_v2\layer8_risk\stoploss_engine.py:152  entry_price: Entry price.
+backend_v2\layer8_risk\stoploss_engine.py:160  return entry_price * (1 - mult * volatility)
+backend_v2\layer8_risk\stoploss_engine.py:164  entry_price: float,
+backend_v2\layer8_risk\stoploss_engine.py:178  entry_price: Entry price (for fallback).
+backend_v2\layer8_risk\stoploss_engine.py:192  return entry_price * 0.98
+backend_v2\layer9_execution\execution_manager.py:285  "entry_price": None,
+backend_v2\layer9_execution\execution_manager.py:377  "entry_price": avg_price,
+backend_v2\layer9_execution\execution_manager.py:435  "entry_price": avg_price,
+backend_v2\layer9_execution\execution_manager.py:492  def _calculate_sl(self, entry_price: float, side: str) -> float:
+backend_v2\layer9_execution\execution_manager.py:494  return self.stop_loss_engine.calculate(entry_price, stop_loss_pct=0.02) + (2 * entry_price * 0.02)
+backend_v2\layer9_execution\execution_manager.py:495  return self.stop_loss_engine.calculate(entry_price, stop_loss_pct=0.02)
+backend_v2\layer9_execution\execution_manager.py:497  def _calculate_target(self, entry_price: float, stop_loss: float, side: str) -> float:
+backend_v2\layer9_execution\execution_manager.py:498  risk_per_unit = abs(entry_price - stop_loss)
+backend_v2\layer9_execution\execution_manager.py:500  return entry_price - (risk_per_unit * self.TARGET_RR)
+backend_v2\layer9_execution\execution_manager.py:501  return entry_price + (risk_per_unit * self.TARGET_RR)
+backend_v2\layer9_execution\order_monitor.py:352  "entry_price": 0.0,
+backend_v2\layer9_execution\position_manager.py:111  data: Position data including entry_price, quantity, order_id,
+backend_v2\layer9_execution\position_synchronizer.py:266  "entry_price": avg_price,
+backend_v2\layer9_execution\trailing_stop.py:24  entry_price: float = 0.0,
+backend_v2\layer9_execution\trailing_stop.py:39  entry_price: The price at which the position was opened.
+backend_v2\layer9_execution\trailing_stop.py:52  self.entry_price = entry_price
+backend_v2\layer9_execution\trailing_stop.py:67  self._best_price: float = entry_price  # highest (long) or lowest (short)
+backend_v2\layer9_execution\trailing_stop.py:73  self._update_stop(entry_price)
+backend_v2\layer9_execution\trailing_stop.py:97  self._profit_pct = (self._best_price - self.entry_price) / self.entry_price
+backend_v2\layer9_execution\trailing_stop.py:99  self._profit_pct = (self.entry_price - self._best_price) / self.entry_price
+backend_v2\layer9_execution\trailing_stop.py:164  self.entry_price = new_entry_price
+backend_v2\layer9_execution\trailing_stop.py:165  self._best_price = self.entry_price
+backend_v2\layer9_execution\trailing_stop.py:168  self._update_stop(self.entry_price)
+backend_v2\layer9_execution\trailing_stop.py:173  "entry_price": self.entry_price,
+backend_v2\qa\trading_harness.py:202  "entry_price": 100.0,
+backend_v2\tests\test_phase2c_b1_full_chain.py:210  "entry_price": 100.0,
+backend_v2\tests\test_phase2c_b1_full_chain.py:246  "entry_price": 100.0,
+backend_v2\tests\test_phase2c_b1_full_chain.py:363  "entry_price": 100.0,
+backend_v2\tests\test_phase2c_b1_full_chain.py:384  "entry_price": 100.0,
+backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:69  "entry_price": 100.0,
+backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:108  "entry_price": 100.0,
+backend_v2\tests\test_shadow_prediction_validation.py:29  "entry_price": 22000.0,
+backend_v2\tests\test_shadow_prediction_validation.py:62  "entry_price": 48000.0,
+tools\b5_find_ev_wiring_files.py:16  future explicit entry_price
+tools\b5_find_ev_wiring_files.py:24  - create entry_price
+tools\b5_find_ev_wiring_files.py:115  "entry_price",
+tools\b5_find_ev_wiring_files.py:987  "entry_price references already exist":
+tools\b5_find_ev_wiring_files.py:1057  No entry_price was invented.
+backend_v2\layer19_capital\capital_engine.py:146  entry = payload.get("entry") or payload.get("spot") or payload.get("ltp") or payload.get("live_price")
+backend_v2\layer19_capital\position_sizer.py:57  entry_f = _safe_float(entry) or _safe_float(p.get("entry") or p.get("spot") or p.get("ltp") or p.get("live_price"))
+entry_price references already exist: YES
+No entry_price was invented.
+
+================================================================================
+12. DEPENDENCY-INJECTION EVIDENCE
+================================================================================
+
+backend_v2\core\processing_context.py:35  candidate_id: Optional upstream candidate id for traceability.
+backend_v2\core\processing_context.py:46  candidate_id: str | None = None
+backend_v2\core\processing_context.py:77  "candidate_id": self.candidate_id,
+backend_v2\core\processing_context.py:90  candidate_id: str | None = None,
+backend_v2\core\processing_context.py:105  candidate_id=candidate_id,
+backend_v2\layer7_signals\signal_engine.py:27  All upstream context (instrument, candidate_id, trace_id, etc.) is
+backend_v2\tests\test_phase2c_b1_full_chain.py:308  # No live trace context -> lifecycle_trace_id is None (explicit, not inferred).
+backend_v2\broker\zerodha\kite_client.py:189  trace_id = TraceContext.get()
+backend_v2\broker\zerodha\kite_client.py:191  trace_id = TraceContext.set()
+backend_v2\broker\zerodha\structured_logger.py:50  "trace_id": TraceContext.get() or "",
+backend_v2\broker\zerodha\trace_context.py:8  trace_id = TraceContext.set()
+backend_v2\broker\zerodha\trace_context.py:28  _trace_id: ContextVar[str] = ContextVar("trace_id", default="")
+backend_v2\broker\zerodha\trace_context.py:40  def set(cls, trace_id: str | None = None) -> str:
+backend_v2\broker\zerodha\trace_context.py:44  trace_id: Explicit trace ID, or ``None`` to auto-generate.
+backend_v2\broker\zerodha\trace_context.py:49  tid = trace_id or cls.generate()
+backend_v2\core\processing_context.py:36  trace_id: Optional trace id for end-to-end correlation.
+backend_v2\core\processing_context.py:47  trace_id: str | None = None
+backend_v2\core\processing_context.py:78  "trace_id": self.trace_id,
+backend_v2\core\processing_context.py:91  trace_id: str | None = None,
+backend_v2\core\processing_context.py:106  trace_id=trace_id,
+backend_v2\broker\zerodha\trace_context.py:103  return uuid.uuid4().hex[:16]
+backend_v2\eventbus\envelope.py:45  event_id: str = field(default_factory=lambda: uuid.uuid4().hex)
+phase1_patches\eventbus\envelope.py:45  event_id: str = field(default_factory=lambda: uuid.uuid4().hex)
+REVIEW — dependency/event/reference evidence
+8. SignalRuntime.start/run/registration method
+13. Application/bootstrap/service-container construction
+Verify the actual dependency graph before implementation.
+
+================================================================================
+13. HIGH-PRIORITY FILES FOR MANUAL REVIEW
+================================================================================
+
+    backend_v2/layer19_capital/ev_engine.py
+    backend_v2/layer7_signals/signal_manager.py
+    backend_v2/layer7_signals/signal_runtime.py
+    backend_v2/layer10_outcomes/outcome_runtime.py
+    backend_v2/tests/test_phase2c_b4_learning_dataset_runtime.py
+    backend_v2/layer16_explainability/explanation_runtime.py
+    backend_v2/layer20_market_memory/market_memory_runtime.py
+
+================================================================================
+14. PROTECTED / DO-NOT-TOUCH FILES FOUND
+================================================================================
+
+    backend_v2/layer19_capital/capital_engine.py
+    backend_v2/layer19_capital/decision_trace.py
+    backend_v2/layer8_risk/risk_engine.py
+    backend_v2/tests/test_phase2b_decision_trace.py
+    backend_v2/services/portfolio_service.py
+    backend_v2/layer14_learning/learning_manager.py
+
+================================================================================
+15. EXACT FILES REQUIRED FOR NEXT DECISION
+================================================================================
+
+    backend_v2/layer19_capital/ev_engine.py
+    backend_v2/layer19_capital/ev_repository.py
+    backend_v2/layer7_signals/signal_manager.py
+    backend_v2/layer7_signals/signal_runtime.py
+    backend_v2/layer10_outcomes/outcome_runtime.py
+    backend_v2/tests/test_phase2c_b4_learning_dataset_runtime.py
+    backend_v2/layer16_explainability/explanation_runtime.py
+    backend_v2/layer20_market_memory/market_memory_runtime.py
+
+================================================================================
+16. CONTRADICTION / SAFETY ANALYSIS
+================================================================================
+
+BLOCKER / REVIEW: Multiple EVEngine instantiation/reference lines detected. Canonical instance must be manually established.
+BLOCKER / REVIEW: Multiple EVRepository instantiation/reference lines detected. Canonical repository must be manually established.
+
+================================================================================
+17. PRELIMINARY MINIMAL MODIFICATION SET
+================================================================================
+
+IMPORTANT: This is NOT an approval to modify these files.
+It is a shortlist derived from the forensic report.
+
+1. SignalManager file:
+       backend_v2/layer7_signals/signal_manager.py
+2. SignalRuntime file:
+       backend_v2/layer7_signals/signal_runtime.py
+3. EVEngine file:
+       backend_v2/layer19_capital/ev_engine.py
+4. Bootstrap/container:
+       NOT AUTOMATICALLY LOCATED
+
+EVRepository:
+       backend_v2/layer19_capital/ev_repository.py — VERIFY ONLY / EXPECTED UNMODIFIED
+
+================================================================================
+18. FILES EXPECTED TO REMAIN UNCHANGED
+================================================================================
+
+    CapitalEngine
+    RiskEngine
+    DecisionTrace implementation
+    Execution identity generation
+    Prediction/Outcome/Learning
+    EVRepository unless forensic evidence contradicts it
+
+================================================================================
+19. MANUAL SOURCE INSPECTION CHECKLIST
+================================================================================
+
+01. [ ] Open the exact EVRepository constructor.
+02. [ ] Open the exact EVEngine constructor.
+03. [ ] Open EVEngine.compute_ev() completely.
+04. [ ] Locate DecisionTrace construction inside EVEngine.
+05. [ ] Confirm the exact current trace_id assignment.
+06. [ ] Confirm whether compute_ev() accepts opportunity_id/candidate_id.
+07. [ ] Confirm whether compute_ev() accepts an explicit artifact ID.
+08. [ ] Open SignalManager.__init__().
+09. [ ] Open SignalManager.handle_probability().
+10. [ ] Locate the exact SignalManager(...) construction call.
+11. [ ] Open SignalRuntime.__init__().
+12. [ ] Locate the exact SignalRuntime(...) construction call.
+13. [ ] Locate the application bootstrap/container.
+14. [ ] Trace EVRepository → EVEngine.
+15. [ ] Trace EVEngine → SignalRuntime.
+16. [ ] Trace SignalRuntime → SignalManager.
+17. [ ] Confirm there is only one canonical live EVEngine.
+18. [ ] Confirm SignalManager does not instantiate EVEngine.
+19. [ ] Confirm SignalManager does not instantiate EVRepository.
+20. [ ] Confirm no second EVRepository is created for the B5 path.
+21. [ ] Confirm existing non-B5 EVEngine callers.
+22. [ ] Confirm existing CapitalEngine wiring remains independent.
+23. [ ] Confirm existing RiskEngine wiring remains independent.
+
+================================================================================
+20. WHAT TO PROVIDE FOR THE NEXT STEP
+================================================================================
+
+The forensic TXT report alone may be insufficient if the scanner only captured signatures and references.
+
+The next implementation decision requires the COMPLETE source content of only the files identified in sections 15 and 17.
+
+Do NOT provide the entire repository.
+
+The target evidence is:
+    EVRepository complete file
+    EVEngine complete file
+    SignalManager complete file
+    SignalRuntime complete file
+    exact bootstrap/container file
+    exact file that constructs SignalManager
+    exact file that constructs EVEngine
+
+If two roles occur in the same file, provide that file only once.
+
+================================================================================
+21. B5 IMPLEMENTATION GATE
+================================================================================
+
+ENTRY SEMANTIC:
+    D — STRATEGY-DEFINED ENTRY PRICE
+
+LIVE PRODUCTION STRATEGY CALLER:
+    NONE
+
+ENTRY FORMULA:
+    NOT PRESENT
+
+ENTRY FALLBACK:
+    FORBIDDEN
+
+CANONICAL EVENGINE:
+    CANDIDATE CANONICAL EVENGINE
+
+CANONICAL EVREPOSITORY:
+    REVIEW REQUIRED
+
+DECISIONTRACE PRODUCER:
+    EVEngine ONLY
+
+DECISIONTRACE SELECTOR:
+    DecisionTrace.trace_id ONLY
+
+LIFECYCLE TRACE:
+    CORRELATION / INDEX ONLY
+
+CAPITALENGINE:
+    UNCHANGED
+
+RISKENGINE:
+    UNCHANGED
+
+LEARNING RECONSTRUCTION:
+    FORBIDDEN
+
+PRODUCTION FILES MODIFIED:
+    NONE
+
+CURRENT B5 STATUS:
+    ANALYSIS COMPLETE — IMPLEMENTATION NOT YET AUTHORIZED
+
+NEXT GATE:
+    Inspect the exact source files identified above before producing copy-paste replacement files.

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import time
+import uuid
 from datetime import datetime, timezone
 from typing import Any
 
@@ -10,14 +11,26 @@ from backend_v2.core.trace_id_service import trace_id_service
 from backend_v2.core.logger import get_logger
 
 from .signal_engine import SignalEngine
+from backend_v2.layer19_capital.ev_engine import EVEngine
 
 logger = get_logger(__name__)
 
 
 class SignalManager:
-    """Subscribe to Layer 6 probability events and publish Layer 7 signals."""
+    """Subscribe to Layer 6 probability events and publish Layer 7 signals.
 
-    def __init__(self, bus: Any = None, signal_engine: SignalEngine | None = None) -> None:
+    B5: Injects the canonical EVEngine so that DecisionTrace identity can be
+    propagated downstream. The EVEngine is used to enrich the signal with
+    expected value (EV) and decision trace, but not to replace the signal
+    generation logic.
+    """
+
+    def __init__(
+        self,
+        bus: Any = None,
+        signal_engine: SignalEngine | None = None,
+        ev_engine: EVEngine | None = None,
+    ) -> None:
         self.bus = bus or event_bus
         if signal_engine is None:
             raise RuntimeError(
@@ -25,6 +38,8 @@ class SignalManager:
             )
 
         self.signal_engine = signal_engine
+        self.ev_engine = ev_engine  # may be None in legacy setups
+
         self._initialized = False
         # Cache: use a composite key (symbol + candidate_id) to support multiple candidates
         self._cache: dict[str, Signal] = {}
@@ -53,8 +68,9 @@ class SignalManager:
         self.bus.subscribe("PROBABILITY_UPDATED_EVENT", self.handle_probability)
         self._initialized = True
         logger.info(
-            "SignalManager initialized (engine_id=%s, subscriber_count=1)",
+            "SignalManager initialized (engine_id=%s, ev_engine=%s, subscriber_count=1)",
             id(self.signal_engine),
+            self.ev_engine is not None,
         )
 
     def handle_probability(self, payload: dict[str, Any]) -> None:
@@ -82,7 +98,6 @@ class SignalManager:
         self._signals_generated += 1
 
         # ── Determine cache key ──────────────────────────────────────
-        # Use candidate_id if available to support multiple candidates per symbol
         cache_key = f"{symbol}:{candidate_id}" if candidate_id else symbol
         self._cache[cache_key] = signal
 
@@ -100,17 +115,14 @@ class SignalManager:
         prob_meta = payload.get("metadata") or {}
         brain_score = float(payload.get("brain_score") or prob_meta.get("brain_score") or 0.0)
 
-        # Read flattened scanner_name first, fallback to metadata
         scanner_name = payload.get("scanner_name") or prob_meta.get("scanner_name")
-        # Do not fabricate pattern_type or regime – use None if absent
         pattern_type = prob_meta.get("pattern_type")
         regime = prob_meta.get("regime")
 
-        # ── Extract model lineage for intelligence grouping ────────
         specialist_model = payload.get("specialist_model") or prob_meta.get("specialist_model")
         scoring_models = payload.get("scoring_models") or prob_meta.get("scoring_models")
 
-        # ── Build intelligence grouping (single source of truth) ────
+        # ── Build intelligence grouping ────────────────────────────
         intelligence = {
             "scanner": scanner_name,
             "scanner_score": payload.get("scanner_score"),
@@ -123,6 +135,27 @@ class SignalManager:
             "specialist_model": specialist_model,
             "scoring_models": scoring_models,
         }
+
+        # ---- B5: Generate decision_artifact_id (explicit identity) ----
+        # Use existing trace_id if available, otherwise create a new UUID.
+        decision_artifact_id = trace_id if trace_id else str(uuid.uuid4())
+
+        # ── Optionally enrich with EV (if EVEngine is available) ──
+        ev_enriched_payload = dict(payload)
+        ev_enriched_payload["decision_artifact_id"] = decision_artifact_id
+        if self.ev_engine is not None:
+            try:
+                # We don't want to replace the signal, just compute EV for the payload
+                ev_result = self.ev_engine.compute_ev(ev_enriched_payload, decision_artifact_id)
+                # Store decision trace in the signal metadata
+                decision_trace = ev_result.decision_trace
+                if decision_trace:
+                    meta["decision_trace"] = decision_trace.to_dict() if hasattr(decision_trace, "to_dict") else decision_trace
+                meta["expected_value"] = ev_result.ev
+                meta["ev_decision"] = ev_result.decision
+                meta["ev_decision_state"] = ev_result.decision_state
+            except Exception:
+                logger.exception("EV enrichment failed for signal %s", decision_artifact_id)
 
         # ── Build published payload ──────────────────────────────────
         payload_out: dict[str, Any] = {
@@ -138,12 +171,14 @@ class SignalManager:
             "pattern": pattern_type,
             "regime": regime,
             "intelligence": intelligence,
-            "metadata": prob_meta,
+            "metadata": meta,
             "scanner_score": payload.get("scanner_score"),
             "specialist_model": specialist_model,
             "scoring_models": scoring_models,
             "trace_id": trace_id,
             "latency_ms": signal_latency,
+            # ---- B5: propagate explicit decision identity ----
+            "decision_artifact_id": decision_artifact_id,
         }
 
         # ── Propagate candidate_id ──────────────────────────────────
@@ -171,7 +206,7 @@ class SignalManager:
             payload_out["rejected"] = False
             payload_out["confirmed"] = bool(getattr(signal, "confirmed", False))
 
-        # ── Propagate observability metadata (pure projection) ──────
+        # ── Propagate observability metadata ──────────────────────
         payload_out["signal_version"] = getattr(signal, "signal_version", "1.0")
         if isinstance(meta, dict):
             for key in ("confirmation_reason", "conflict_resolution", "signal_quality", "decision_trace"):
@@ -195,7 +230,6 @@ class SignalManager:
 
     def get_signals_for_symbol(self, symbol: str) -> list[dict[str, Any]]:
         """Return all cached signals for a symbol (across candidates)."""
-        # Find all cache keys starting with symbol:
         results = []
         for key, signal in self._cache.items():
             if key.startswith(f"{symbol}:"):
@@ -218,4 +252,5 @@ class SignalManager:
             "last_candidate_id": self._last_candidate_id,
             "last_trace_id": self._last_trace_id,
             "cache_size": len(self._cache),
+            "ev_engine_present": self.ev_engine is not None,
         }

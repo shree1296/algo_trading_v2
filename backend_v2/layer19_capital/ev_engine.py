@@ -68,8 +68,16 @@ class EVEngine:
     # ------------------------------------------------------------------
     # Core EV computation — single source of truth
     # ------------------------------------------------------------------
-    def compute_ev(self, payload: dict[str, Any] | None) -> ExpectedValueResult:
+    def compute_ev(
+        self,
+        payload: dict[str, Any] | None,
+        decision_artifact_id: str | None = None,
+    ) -> ExpectedValueResult:
         """Compute EV for a single opportunity. Returns the typed result.
+
+        If `decision_artifact_id` is provided, it is used as the DecisionTrace
+        trace_id (canonical identity). Otherwise, a fallback is derived from
+        opportunity_id or timestamp (backward compatible).
 
         Never fabricates: unavailable authoritative inputs yield ``None``
         numeric fields and ``calculation_status=INSUFFICIENT_DATA``.
@@ -147,7 +155,7 @@ class EVEngine:
             # Emit on 0-100 percent scale (backward compatible with frontend).
             ev = round(ev_decimal * 100.0, 2)
 
-# --- Decision intelligence (single owner) ---
+            # --- Decision intelligence (single owner) ---
             decision, decision_score, reasoning = self._decide(
                 ev=ev,
                 probability=probability,
@@ -158,17 +166,19 @@ class EVEngine:
             )
 
             # Canonical decision contract: derive the API-facing decision_state
-            # from the legacy internal decision, and build the immutable
-            # DecisionTrace audit record (emitted once, never mutated).
+            # from the legacy internal decision.
             decision_state = DecisionState.from_legacy(decision).value
-            # Stable trace identity derived from the canonical opportunity id
-            # (or a millisecond timestamp when no opportunity id is present).
-            trace_id = str(opp_id) if opp_id else f"ev_{int(time.time() * 1000)}"
-            # Phase 2C (B1): when EV participates on the live lifecycle path,
-            # explicitly reference the canonical lifecycle trace
-            # (trace_id_service.trace_id) WITHOUT adopting it as this DecisionTrace
-            # identity. Purely additive and deterministic; never inferred.
+
+            # ---- B5: Use explicit decision_artifact_id if provided ----
+            if decision_artifact_id:
+                trace_id = decision_artifact_id
+            else:
+                # Fallback for backward compatibility (derived from opp_id or timestamp)
+                trace_id = str(opp_id) if opp_id else f"ev_{int(time.time() * 1000)}"
+
+            # Phase 2C (B1): explicit reference to the live lifecycle trace.
             lifecycle_trace_id = trace_id_service.current_id
+
             decision_trace = DecisionTrace(
                 trace_id=trace_id,
                 opportunity_id=str(opp_id) if opp_id else None,
@@ -293,14 +303,21 @@ class EVEngine:
     # ------------------------------------------------------------------
     # Batch helpers (used by OpportunityAllocator / CapitalCompetition)
     # ------------------------------------------------------------------
-    def enrich(self, item: dict[str, Any]) -> dict[str, Any]:
+    def enrich(
+        self,
+        item: dict[str, Any],
+        decision_artifact_id: str | None = None,
+    ) -> dict[str, Any]:
         """Enrich an opportunity dict with authoritative EV fields.
 
         Writes ``expected_value``, ``expectedValue``, ``ev``, ``decision``,
         ``decision_score`` and ``reasoning``. This is the ONLY place in the
         platform that computes EV for an opportunity.
+
+        If `decision_artifact_id` is provided, it will be used as the
+        DecisionTrace identity.
         """
-        result = self.compute_ev(item)
+        result = self.compute_ev(item, decision_artifact_id=decision_artifact_id)
         enriched = dict(item)
         enriched["expected_value"] = result.ev
         enriched["expectedValue"] = result.ev
@@ -310,6 +327,7 @@ class EVEngine:
         enriched["decision_score"] = result.decision_score
         enriched["ev_reasoning"] = result.reasoning
         enriched["ev_detail"] = result.to_dict()
+        enriched["decision_artifact_id"] = decision_artifact_id or result.decision_trace.trace_id if result.decision_trace else None
         return enriched
 
     def history_stats(self) -> dict[str, Any]:
