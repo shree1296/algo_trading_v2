@@ -175,6 +175,11 @@ class LifecycleManager:
             ("layer7", self._bootstrap_layer7),
             ("layer8", self._bootstrap_layer8),
             ("layer9", self._bootstrap_layer9),
+            # B5: construct the canonical EVRepository + EVEngine BEFORE the
+            # layer5 pipeline wiring so Layer 7 (SignalManager / SignalRuntime)
+            # receives the SAME canonical instance as Layer 19. Layer 19 reuses
+            # it during its own bootstrap (no duplicate construction).
+            ("ev", self._bootstrap_ev),
             # After all downstream engines (probability/signal/execution/risk) are
             # bootstrapped, wire Layer 5 to create the real ScannerManager and
             # subscribe it to FEATURE_VECTOR_UPDATED_EVENT so SCANNER_CANDIDATE_EVENT
@@ -1181,22 +1186,26 @@ class LifecycleManager:
             self.health_manager.update_component(f"Layer18 {name}", "READY")
         self.service_registry.register("_layer18_initialized", True)
 
-    def _bootstrap_layer19(self) -> None:
-        from backend_v2.layer19_capital.capital_allocator import CapitalAllocator
-        from backend_v2.layer19_capital.capital_engine import CapitalEngine
-        from backend_v2.layer19_capital.capital_manager import CapitalManager
-        from backend_v2.layer19_capital.capital_registry import CapitalRegistry
-        from backend_v2.layer19_capital.capital_summary import CapitalSummary
-        from backend_v2.layer19_capital.capital_validator import CapitalValidator
-        from backend_v2.layer19_capital.kelly_optimizer import KellyOptimizer
-        from backend_v2.layer19_capital.opportunity_allocator import OpportunityAllocator
-        from backend_v2.layer19_capital.scanner_budget import ScannerBudget
-        from backend_v2.layer19_capital.capital_competition import CapitalCompetition
+    def _bootstrap_ev(self) -> None:
+        """Construct and register the ONE canonical EVRepository + EVEngine.
+
+        B5 canonical lineage:
+
+            EVRepository
+                ↓
+            EVEngine
+           ↙      ↘
+        Layer 7   Layer 19 consumers
+
+        This runs before the Layer 5 pipeline wiring so that
+        SignalManager / SignalRuntime receive the SAME canonical instance
+        as OpportunityAllocator / CapitalCompetition / CapitalEngine.
+        No singleton/global is introduced and no duplicate live instance is
+        created: the pair is constructed at most once per LifecycleManager.
+        """
         from backend_v2.layer19_capital.ev_engine import EVEngine
         from backend_v2.layer19_capital.ev_repository import EVRepository
-        from backend_v2.storage.capital_repository import CapitalRepository
 
-        # ---- B5: ONE canonical EVRepository and EVEngine ----
         if self._canonical_ev_repository is None:
             self._canonical_ev_repository = EVRepository()
             self.service_registry.register("ev_repository", self._canonical_ev_repository)
@@ -1208,6 +1217,24 @@ class LifecycleManager:
             )
             self.service_registry.register("ev_engine", self._canonical_ev_engine)
             self.dependency_container.register("ev_engine", self._canonical_ev_engine)
+
+    def _bootstrap_layer19(self) -> None:
+        from backend_v2.layer19_capital.capital_allocator import CapitalAllocator
+        from backend_v2.layer19_capital.capital_engine import CapitalEngine
+        from backend_v2.layer19_capital.capital_manager import CapitalManager
+        from backend_v2.layer19_capital.capital_registry import CapitalRegistry
+        from backend_v2.layer19_capital.capital_summary import CapitalSummary
+        from backend_v2.layer19_capital.capital_validator import CapitalValidator
+        from backend_v2.layer19_capital.kelly_optimizer import KellyOptimizer
+        from backend_v2.layer19_capital.opportunity_allocator import OpportunityAllocator
+        from backend_v2.layer19_capital.scanner_budget import ScannerBudget
+        from backend_v2.layer19_capital.capital_competition import CapitalCompetition
+        from backend_v2.storage.capital_repository import CapitalRepository
+
+        # ---- B5: ONE canonical EVRepository and EVEngine ----
+        # Reuses the canonical pair already constructed by _bootstrap_ev (which
+        # runs before the layer5 pipeline wiring). Constructed at most once.
+        self._bootstrap_ev()
 
         # ---- Build Layer 19 components with canonical EVEngine ----
         repository = CapitalRepository()

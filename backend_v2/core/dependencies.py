@@ -1228,6 +1228,48 @@ def get_scanner_budget() -> Any:
     return budgeter
 
 
+def get_ev_repository() -> Any:
+    """Get the canonical EVRepository from the container.
+
+    B5: Layer 19 owns the single live EVRepository. This provider reuses it;
+    it only constructs a fresh one when nothing is registered yet (tests /
+    isolated fallback), so no duplicate live instance is ever created.
+    """
+    container = get_container()
+    repository = container.resolve("ev_repository")
+    if repository is None:
+        try:
+            from backend_v2.layer19_capital.ev_repository import EVRepository
+
+            repository = EVRepository()
+            container.register("ev_repository", repository)
+        except Exception:
+            raise RuntimeError("EVRepository not registered in DependencyContainer and could not be instantiated")
+    return repository
+
+
+def get_ev_engine() -> Any:
+    """Get the canonical EVEngine from the container.
+
+    B5: Layer 19 owns the single live EVEngine (EV + DecisionTrace owner).
+    This provider reuses it; it only constructs a fresh one when nothing is
+    registered yet (tests / isolated fallback), so no duplicate live instance
+    is ever created.
+    """
+    container = get_container()
+    engine = container.resolve("ev_engine")
+    if engine is None:
+        try:
+            from backend_v2.layer19_capital.ev_engine import EVEngine
+
+            repository = get_ev_repository()
+            engine = EVEngine(repository=repository)
+            container.register("ev_engine", engine)
+        except Exception:
+            raise RuntimeError("EVEngine not registered in DependencyContainer and could not be instantiated")
+    return engine
+
+
 def get_opportunity_allocator() -> Any:
     """Get OpportunityAllocator from container."""
     container = get_container()
@@ -1235,7 +1277,9 @@ def get_opportunity_allocator() -> Any:
     if allocator is None:
         try:
             from backend_v2.layer19_capital.opportunity_allocator import OpportunityAllocator
-            allocator = OpportunityAllocator()
+
+            # B5: reuse the canonical EVEngine (no duplicate live instance).
+            allocator = OpportunityAllocator(ev_engine=get_ev_engine())
             container.register("opportunity_allocator", allocator)
         except Exception:
             raise RuntimeError("OpportunityAllocator not registered in DependencyContainer and could not be instantiated")
@@ -1260,9 +1304,10 @@ def get_capital_engine() -> Any:
                 allocator=CapitalAllocator(),
                 optimizer=KellyOptimizer(),
                 budgeter=ScannerBudget(),
-                opportunity_allocator=OpportunityAllocator(),
+                opportunity_allocator=OpportunityAllocator(ev_engine=get_ev_engine()),
                 summary=CapitalSummary(),
                 validator=CapitalValidator(),
+                ev_engine=get_ev_engine(),
             )
             container.register("capital_engine", engine)
         except Exception:
@@ -1528,6 +1573,8 @@ __all__ = [
     "get_capital_allocator",
     "get_kelly_optimizer",
     "get_scanner_budget",
+    "get_ev_repository",
+    "get_ev_engine",
     "get_opportunity_allocator",
     "get_capital_engine",
     "get_capital_manager",

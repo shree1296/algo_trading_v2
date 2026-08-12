@@ -84,8 +84,11 @@ class ExpectedValueResult:
         # Expose the canonical decision contract; keep legacy decision internal.
         if "decision" in data:
             del data["decision"]
-        if data.get("decision_trace") is not None:
-            data["decision_trace"] = data["decision_trace"].to_dict()
+        # ``asdict`` already converts the nested DecisionTrace dataclass to a
+        # dict; only serialize when it is still the dataclass instance.
+        trace = data.get("decision_trace")
+        if trace is not None and not isinstance(trace, dict):
+            data["decision_trace"] = trace.to_dict()
         return data
 
     @property

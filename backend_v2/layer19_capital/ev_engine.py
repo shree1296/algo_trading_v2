@@ -26,6 +26,7 @@ Decision Intelligence (single owner): Trade / Reject / Delay / Monitor.
 
 from __future__ import annotations
 
+import math
 import threading
 import time
 from typing import Any, Optional
@@ -45,6 +46,24 @@ def _safe_float(value: Any, default: float = 0.0) -> float:
         return float(value) if value is not None else default
     except (TypeError, ValueError):
         return default
+
+
+def _strict_positive_finite(value: Any) -> float | None:
+    """Return ``value`` as a float iff it is numeric, finite and > 0.
+
+    B5 entry-price contract: ``None`` is returned for missing, non-numeric,
+    non-finite or non-positive values so a caller can treat it as invalid
+    instead of silently falling back to another price source.
+    """
+    if value is None:
+        return None
+    try:
+        parsed = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(parsed) or parsed <= 0:
+        return None
+    return parsed
 
 
 class EVEngine:
@@ -72,12 +91,21 @@ class EVEngine:
         self,
         payload: dict[str, Any] | None,
         decision_artifact_id: str | None = None,
+        entry_price: float | None = None,
     ) -> ExpectedValueResult:
         """Compute EV for a single opportunity. Returns the typed result.
 
         If `decision_artifact_id` is provided, it is used as the DecisionTrace
         trace_id (canonical identity). Otherwise, a fallback is derived from
         opportunity_id or timestamp (backward compatible).
+
+        B5 entry-price contract: when `entry_price` is supplied explicitly
+        (the strategy-defined live entry), it is the ONLY price accepted for
+        the EV entry term. ltp/spot/entry are never allowed to substitute for
+        it. A missing/non-numeric/non-finite/<=0 `entry_price` yields
+        ``INSUFFICIENT_DATA`` with NO DecisionTrace (no artifact, no EV
+        decision). When `entry_price` is not supplied (legacy callers), the
+        historical fallback chain is preserved for backward compatibility.
 
         Never fabricates: unavailable authoritative inputs yield ``None``
         numeric fields and ``calculation_status=INSUFFICIENT_DATA``.
@@ -92,7 +120,30 @@ class EVEngine:
 
             probability = _safe_float(payload.get("probability"))
             confidence = _safe_float(payload.get("confidence"))
-            entry = _safe_float(payload.get("entry") or payload.get("entry_price") or payload.get("spot") or payload.get("ltp"))
+
+            # ---- B5: explicit strategy entry price ----
+            # When the caller passes entry_price explicitly, it is the ONLY
+            # entry source. ltp / spot / entry must never become entry_price.
+            if entry_price is not None:
+                entry = _strict_positive_finite(entry_price)
+                if entry is None:
+                    return ExpectedValueResult(
+                        calculation_status="INSUFFICIENT_DATA",
+                        decision="MONITOR",
+                        reasoning={
+                            "reason": "entry_price must be a finite positive number",
+                            "entry_price_rejected": True,
+                        },
+                    )
+            else:
+                # Legacy backward-compatible fallback chain (non-B5 callers).
+                entry = _safe_float(
+                    payload.get("entry")
+                    or payload.get("entry_price")
+                    or payload.get("spot")
+                    or payload.get("ltp")
+                )
+
             target = _safe_float(payload.get("target") or payload.get("target1"))
             stop_loss = _safe_float(payload.get("stop_loss") or payload.get("stopLoss") or payload.get("stoploss"))
 
@@ -307,6 +358,7 @@ class EVEngine:
         self,
         item: dict[str, Any],
         decision_artifact_id: str | None = None,
+        entry_price: float | None = None,
     ) -> dict[str, Any]:
         """Enrich an opportunity dict with authoritative EV fields.
 
@@ -315,9 +367,14 @@ class EVEngine:
         platform that computes EV for an opportunity.
 
         If `decision_artifact_id` is provided, it will be used as the
-        DecisionTrace identity.
+        DecisionTrace identity. If `entry_price` is provided, it is the ONLY
+        entry price accepted (B5 explicit strategy entry contract).
         """
-        result = self.compute_ev(item, decision_artifact_id=decision_artifact_id)
+        result = self.compute_ev(
+            item,
+            decision_artifact_id=decision_artifact_id,
+            entry_price=entry_price,
+        )
         enriched = dict(item)
         enriched["expected_value"] = result.ev
         enriched["expectedValue"] = result.ev

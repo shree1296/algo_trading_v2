@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 import time
 import uuid
 from datetime import datetime, timezone
@@ -23,6 +24,21 @@ class SignalManager:
     propagated downstream. The EVEngine is used to enrich the signal with
     expected value (EV) and decision trace, but not to replace the signal
     generation logic.
+
+    B5 entry-price contract: this manager only RECEIVES and VALIDATES a
+    strategy-defined ``payload["entry_price"]`` (numeric, finite, > 0). It
+    never calculates entry price and never falls back to ltp/spot/entry. A
+    missing or invalid entry_price, OR a non-positive/non-numeric probability,
+    means NO ``decision_artifact_id``, NO EV invocation and NO DecisionTrace
+    for that payload.
+
+    B5 propagation contract: the authoritative upstream
+    ``payload["entry_price"]`` is preserved UNCHANGED into
+    ``SIGNAL_GENERATED_EVENT["entry_price"]`` and is never replaced by
+    ltp / spot / entry / strike / probability / scanner_score / brain_score /
+    timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+    published ONLY when the EVEngine actually produced a DecisionTrace (no
+    orphan artifacts).
     """
 
     def __init__(
@@ -136,26 +152,75 @@ class SignalManager:
             "scoring_models": scoring_models,
         }
 
-        # ---- B5: Generate decision_artifact_id (explicit identity) ----
-        # Use existing trace_id if available, otherwise create a new UUID.
-        decision_artifact_id = trace_id if trace_id else str(uuid.uuid4())
+        # ---- B5: Strategy-defined entry price contract ----
+        # entry_price is ONLY accepted from payload["entry_price"], validated
+        # numeric/finite/>0, and NEVER derived from ltp / spot / entry / any
+        # other field. If it is missing or invalid there is NO decision_artifact
+        # allocation, NO EV invocation and NO DecisionTrace for this payload.
+        entry_raw = payload.get("entry_price")
+        try:
+            _parsed_entry = float(entry_raw) if entry_raw is not None else None
+        except (TypeError, ValueError):
+            _parsed_entry = None
+        if _parsed_entry is not None and math.isfinite(_parsed_entry) and _parsed_entry > 0:
+            validated_entry_price = _parsed_entry
+        else:
+            validated_entry_price = None
 
-        # ── Optionally enrich with EV (if EVEngine is available) ──
-        ev_enriched_payload = dict(payload)
-        ev_enriched_payload["decision_artifact_id"] = decision_artifact_id
-        if self.ev_engine is not None:
+        # ---- B5: probability gate ----
+        # A non-positive or non-numeric probability means NO EV decision is
+        # allocated even when entry_price is valid.
+        prob_raw = payload.get("probability")
+        try:
+            _parsed_probability = float(prob_raw) if prob_raw is not None else None
+        except (TypeError, ValueError):
+            _parsed_probability = None
+        valid_probability = (
+            _parsed_probability is not None
+            and math.isfinite(_parsed_probability)
+            and _parsed_probability > 0
+        )
+
+        decision_artifact_id = None
+        decision_trace_id = None
+
+        if (
+            validated_entry_price is not None
+            and valid_probability
+            and self.ev_engine is not None
+        ):
+            # Allocate exactly once: a fresh UUID, never derived from
+            # candidate_id / opportunity_id / lifecycle_trace_id / timestamp.
+            allocated_artifact_id = str(uuid.uuid4())
             try:
-                # We don't want to replace the signal, just compute EV for the payload
-                ev_result = self.ev_engine.compute_ev(ev_enriched_payload, decision_artifact_id)
-                # Store decision trace in the signal metadata
+                # The B5 invocation receives the validated explicit value;
+                # ltp / spot / entry can never substitute for it.
+                ev_result = self.ev_engine.compute_ev(
+                    payload,
+                    allocated_artifact_id,
+                    entry_price=validated_entry_price,
+                )
                 decision_trace = ev_result.decision_trace
                 if decision_trace:
-                    meta["decision_trace"] = decision_trace.to_dict() if hasattr(decision_trace, "to_dict") else decision_trace
+                    # ONLY a real DecisionTrace produced by the EVEngine can
+                    # publish identity downstream (no orphan artifacts). The
+                    # published id IS the DecisionTrace.trace_id (== the
+                    # allocated UUID), never the lifecycle trace.
+                    decision_artifact_id = decision_trace.trace_id
+                    decision_trace_id = decision_trace.trace_id
+                    meta["decision_trace"] = (
+                        decision_trace.to_dict()
+                        if hasattr(decision_trace, "to_dict")
+                        else decision_trace
+                    )
+                    meta["decision_trace_id"] = decision_trace_id
                 meta["expected_value"] = ev_result.ev
                 meta["ev_decision"] = ev_result.decision
                 meta["ev_decision_state"] = ev_result.decision_state
             except Exception:
-                logger.exception("EV enrichment failed for signal %s", decision_artifact_id)
+                logger.exception(
+                    "EV enrichment failed for symbol %s", symbol
+                )
 
         # ── Build published payload ──────────────────────────────────
         payload_out: dict[str, Any] = {
@@ -177,9 +242,25 @@ class SignalManager:
             "scoring_models": scoring_models,
             "trace_id": trace_id,
             "latency_ms": signal_latency,
-            # ---- B5: propagate explicit decision identity ----
-            "decision_artifact_id": decision_artifact_id,
         }
+
+        # ---- B5: preserve the authoritative upstream entry_price UNCHANGED ----
+        # The raw payload["entry_price"] value is propagated verbatim (never
+        # derived from ltp / spot / entry / strike / probability /
+        # scanner_score / brain_score / timestamp). The key is only added when
+        # upstream supplied it — a value is never invented.
+        if "entry_price" in payload:
+            payload_out["entry_price"] = payload["entry_price"]
+
+        # ---- B5: propagate explicit decision identity (only when created) ----
+        # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+        # produced a real DecisionTrace (valid probability > 0 AND valid
+        # strategy-defined entry_price AND successful EV). A failed EV or a
+        # missing DecisionTrace never publishes an orphan artifact id.
+        if decision_artifact_id is not None:
+            payload_out["decision_artifact_id"] = decision_artifact_id
+        if decision_trace_id is not None:
+            payload_out["decision_trace_id"] = decision_trace_id
 
         # ── Propagate candidate_id ──────────────────────────────────
         if candidate_id is not None:
