@@ -1,0 +1,294 @@
+B1 DECISION-TRACE CARRIER CONTRACT AUDIT
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Timestamp  : 2026-08-12T10:57:40.837976
+MODE       : READ-ONLY
+RUNTIME    : NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+
+==============================================================================================================
+1. TARGET FILE VALIDATION
+==============================================================================================================
+
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_manager.py
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer8_risk\risk_manager.py
+
+==============================================================================================================
+2. LAYER 7 PRODUCER — SIGNAL_GENERATED_EVENT
+==============================================================================================================
+
+L7:  11 [trace_id] from backend_v2.core.trace_id_service import trace_id_service
+L7:  32 [decision_artifact_id] means NO ``decision_artifact_id``, NO EV invocation and NO DecisionTrace
+L7:  37 [SIGNAL_GENERATED_EVENT] ``SIGNAL_GENERATED_EVENT["entry_price"]`` and is never replaced by
+L7:  39 [decision_trace_id] timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+L7:  39 [decision_artifact_id] timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+L7:  39 [trace_id] timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+L7:  69 [trace_id] self._last_trace_id = None
+L7: 102 [trace_id] trace_id = payload.get("trace_id") or trace_id_service.ensure_id()
+L7: 106 [trace_id] self._last_trace_id = trace_id
+L7: 184 [decision_artifact_id] decision_artifact_id = None
+L7: 185 [decision_trace_id] decision_trace_id = None
+L7: 185 [trace_id] decision_trace_id = None
+L7: 193 [trace_id] # candidate_id / opportunity_id / lifecycle_trace_id / timestamp.
+L7: 207 [trace_id] # published id IS the DecisionTrace.trace_id (== the
+L7: 209 [decision_artifact_id] decision_artifact_id = decision_trace.trace_id
+L7: 209 [trace_id] decision_artifact_id = decision_trace.trace_id
+L7: 210 [decision_trace_id] decision_trace_id = decision_trace.trace_id
+L7: 210 [trace_id] decision_trace_id = decision_trace.trace_id
+L7: 216 [decision_trace_id] meta["decision_trace_id"] = decision_trace_id
+L7: 216 [trace_id] meta["decision_trace_id"] = decision_trace_id
+L7: 226 [payload_out] payload_out: dict[str, Any] = {
+L7: 243 [trace_id] "trace_id": trace_id,
+L7: 253 [payload_out] payload_out["entry_price"] = payload["entry_price"]
+L7: 256 [decision_trace_id] # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+L7: 256 [decision_artifact_id] # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+L7: 256 [trace_id] # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+L7: 260 [decision_artifact_id] if decision_artifact_id is not None:
+L7: 261 [decision_artifact_id] payload_out["decision_artifact_id"] = decision_artifact_id
+L7: 261 [payload_out] payload_out["decision_artifact_id"] = decision_artifact_id
+L7: 262 [decision_trace_id] if decision_trace_id is not None:
+L7: 262 [trace_id] if decision_trace_id is not None:
+L7: 263 [decision_trace_id] payload_out["decision_trace_id"] = decision_trace_id
+L7: 263 [trace_id] payload_out["decision_trace_id"] = decision_trace_id
+L7: 263 [payload_out] payload_out["decision_trace_id"] = decision_trace_id
+L7: 267 [payload_out] payload_out["candidate_id"] = candidate_id
+L7: 271 [payload_out] payload_out["instrument"] = instrument
+L7: 273 [payload_out] if signal_instrument is not None and "instrument" not in payload_out:
+L7: 274 [payload_out] payload_out["instrument"] = signal_instrument
+L7: 279 [payload_out] payload_out[key] = payload[key]
+L7: 283 [payload_out] payload_out["rejection"] = rejection
+L7: 284 [payload_out] payload_out["rejected"] = True
+L7: 285 [payload_out] payload_out["confirmed"] = False
+L7: 287 [payload_out] payload_out["rejected"] = False
+L7: 288 [payload_out] payload_out["confirmed"] = bool(getattr(signal, "confirmed", False))
+L7: 291 [payload_out] payload_out["signal_version"] = getattr(signal, "signal_version", "1.0")
+L7: 295 [payload_out] payload_out[key] = meta[key]
+L7: 301 [payload_out] payload_out[key] = meta[key]
+L7: 304 [SIGNAL_GENERATED_EVENT] self.bus.publish_threadsafe("SIGNAL_GENERATED_EVENT", payload_out)
+L7: 304 [payload_out] self.bus.publish_threadsafe("SIGNAL_GENERATED_EVENT", payload_out)
+L7: 304 [publish_threadsafe] self.bus.publish_threadsafe("SIGNAL_GENERATED_EVENT", payload_out)
+L7: 305 [SIGNAL_GENERATED_EVENT] self._trace_pipeline_event("layer7.SIGNAL_GENERATED_EVENT_published", self._signals_published, symbol, self._last_timestamp)
+L7: 334 [trace_id] "last_trace_id": self._last_trace_id,
+
+==============================================================================================================
+3. LAYER 8 CONSUMER — SIGNAL_GENERATED_EVENT
+==============================================================================================================
+
+L8:  13 [RISK_ENGINE_INVOKED] from backend_v2.core.bot_log_events import RISK_ENGINE_INVOKED
+L8:  76 [SIGNAL_GENERATED_EVENT] self.bus.subscribe("SIGNAL_GENERATED_EVENT", self.handle_signal)
+L8:  83 [payload.get] "signal_latency_ms": payload.get("latency_ms"),
+L8:  84 [payload.get] "probability_latency_ms": payload.get("probability_latency_ms"),
+L8:  85 [payload.get] "risk_filter_latency_ms": payload.get("risk_filter_latency_ms"),
+L8:  86 [payload.get] "confirmation_latency_ms": payload.get("confirmation_latency_ms"),
+L8:  87 [payload.get] "entry_evaluation_latency_ms": payload.get("entry_evaluation_latency_ms"),
+L8:  90 [getattr] "signal_latency_ms": getattr(payload, "latency_ms", None),
+L8:  91 [getattr] "probability_latency_ms": getattr(payload, "probability_latency_ms", None),
+L8:  92 [getattr] "risk_filter_latency_ms": getattr(payload, "risk_filter_latency_ms", None),
+L8:  93 [getattr] "confirmation_latency_ms": getattr(payload, "confirmation_latency_ms", None),
+L8:  94 [getattr] "entry_evaluation_latency_ms": getattr(payload, "entry_evaluation_latency_ms", None),
+L8: 101 [trace_id] # Extract symbol and trace_id
+L8: 103 [trace_id] trace_id = None
+L8: 105 [payload.get] symbol = payload.get("symbol", "UNKNOWN")
+L8: 106 [trace_id] trace_id = payload.get("trace_id")
+L8: 106 [payload.get] trace_id = payload.get("trace_id")
+L8: 109 [trace_id] trace_id = getattr(payload, "trace_id", None)
+L8: 109 [getattr] trace_id = getattr(payload, "trace_id", None)
+L8: 111 [trace_id] # ── Strict trace_id enforcement ──────────────────────────────
+L8: 112 [trace_id] # Never generate a new trace_id at Layer 8. If the upstream payload
+L8: 114 [trace_id] if not trace_id:
+L8: 116 [SIGNAL_GENERATED_EVENT] "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+L8: 116 [trace_id] "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+L8: 119 [RISK_BLOCKED_EVENT] self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", {
+L8: 123 [trace_id] "reasons": ["missing trace_id — pipeline integrity failure"],
+L8: 127 [trace_id] "reason": "missing trace_id",
+L8: 129 [trace_id] "trace_id": None,
+L8: 134 [RISK_ENGINE_INVOKED] RISK_ENGINE_INVOKED,
+L8: 137 [trace_id] "trace_id": trace_id,
+L8: 182 [trace_id] "trace_id": trace_id,
+L8: 192 [RISK_BLOCKED_EVENT] self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", decision)
+L8: 209 [trace_id] # Attach trace_id, rejection metadata, and full pipeline latencies to the decision
+L8: 210 [trace_id] decision["trace_id"] = trace_id
+L8: 245 [RISK_BLOCKED_EVENT] self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", decision)
+
+==============================================================================================================
+4. EXACT LAYER 7 IDENTITY PUBLICATION
+==============================================================================================================
+
+[FOUND] Layer 7 explicitly publishes decision_trace_id:
+    258:         # strategy-defined entry_price AND successful EV). A failed EV or a
+    259:         # missing DecisionTrace never publishes an orphan artifact id.
+    260:         if decision_artifact_id is not None:
+    261:             payload_out["decision_artifact_id"] = decision_artifact_id
+    262:         if decision_trace_id is not None:
+>>  263:             payload_out["decision_trace_id"] = decision_trace_id
+    264: 
+    265:         # ── Propagate candidate_id ──────────────────────────────────
+    266:         if candidate_id is not None:
+    267:             payload_out["candidate_id"] = candidate_id
+    268: 
+
+==============================================================================================================
+5. EXACT LAYER 8 TRACE EXTRACTION
+==============================================================================================================
+
+[FOUND] Layer 8 consumes trace_id:
+     99:             return
+    100: 
+    101:         # Extract symbol and trace_id
+    102:         symbol = None
+    103:         trace_id = None
+    104:         if isinstance(payload, dict):
+    105:             symbol = payload.get("symbol", "UNKNOWN")
+>>  106:             trace_id = payload.get("trace_id")
+    107:         else:
+    108:             symbol = payload.symbol
+    109:             trace_id = getattr(payload, "trace_id", None)
+    110: 
+    111:         # ── Strict trace_id enforcement ──────────────────────────────
+    112:         # Never generate a new trace_id at Layer 8. If the upstream payload
+    113:         # is missing it, this is a pipeline integrity failure — reject.
+    102:         symbol = None
+    103:         trace_id = None
+    104:         if isinstance(payload, dict):
+    105:             symbol = payload.get("symbol", "UNKNOWN")
+    106:             trace_id = payload.get("trace_id")
+    107:         else:
+    108:             symbol = payload.symbol
+>>  109:             trace_id = getattr(payload, "trace_id", None)
+    110: 
+    111:         # ── Strict trace_id enforcement ──────────────────────────────
+    112:         # Never generate a new trace_id at Layer 8. If the upstream payload
+    113:         # is missing it, this is a pipeline integrity failure — reject.
+    114:         if not trace_id:
+    115:             logger.error(
+    116:                 "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+
+==============================================================================================================
+6. LAYER 8 decision_trace_id CONSUMPTION CHECK
+==============================================================================================================
+
+[FINDING] Layer 8 contains NO direct decision_trace_id consumer reference.
+
+==============================================================================================================
+7. PRODUCER / CONSUMER CONTRACT COMPARISON
+==============================================================================================================
+
+Layer 7 published identity : decision_trace_id
+Layer 8 consumed identity  : trace_id
+
+[FAIL] CONTRACT MISMATCH DETECTED
+Layer 7 publishes decision_trace_id.
+Layer 8 expects trace_id.
+Therefore the current static contract does NOT prove that the authoritative DecisionTrace identity reaches Layer 8 under the same field name.
+
+==============================================================================================================
+8. IDENTITY RECONSTRUCTION / SUBSTITUTION CHECK
+==============================================================================================================
+
+[WARNING] Potential identity substitution/reconstruction references found:
+L7:39 term=timestamp timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+
+==============================================================================================================
+9. LAYER 8 MISSING-TRACE FAILURE CONTRACT
+==============================================================================================================
+
+[FOUND] Layer 8 has explicit missing-trace rejection logic:
+    110: 
+    111:         # ── Strict trace_id enforcement ──────────────────────────────
+    112:         # Never generate a new trace_id at Layer 8. If the upstream payload
+    113:         # is missing it, this is a pipeline integrity failure — reject.
+>>  114:         if not trace_id:
+    115:             logger.error(
+    116:                 "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+    117:                 symbol,
+    118:             )
+    112:         # Never generate a new trace_id at Layer 8. If the upstream payload
+    113:         # is missing it, this is a pipeline integrity failure — reject.
+    114:         if not trace_id:
+    115:             logger.error(
+>>  116:                 "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+    117:                 symbol,
+    118:             )
+    119:             self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", {
+    120:                 "approved": False,
+    115:             logger.error(
+    116:                 "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+    117:                 symbol,
+    118:             )
+>>  119:             self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", {
+    120:                 "approved": False,
+    121:                 "symbol": symbol,
+    122:                 "action": "NEUTRAL",
+    123:                 "reasons": ["missing trace_id — pipeline integrity failure"],
+    119:             self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", {
+    120:                 "approved": False,
+    121:                 "symbol": symbol,
+    122:                 "action": "NEUTRAL",
+>>  123:                 "reasons": ["missing trace_id — pipeline integrity failure"],
+    124:                 "rejected_by": "RiskManager",
+    125:                 "rejection": {
+    126:                     "stage": "RiskManager",
+    127:                     "reason": "missing trace_id",
+    123:                 "reasons": ["missing trace_id — pipeline integrity failure"],
+    124:                 "rejected_by": "RiskManager",
+    125:                 "rejection": {
+    126:                     "stage": "RiskManager",
+>>  127:                     "reason": "missing trace_id",
+    128:                 },
+    129:                 "trace_id": None,
+    130:             })
+    131:             return
+    188:             for key in ("instrument", "metadata", "scanner", "scanner_score", "strategy", "pattern", "regime", "probability", "confidence", "brain_score", "intelligence"):
+    189:                 if key in payload_dict:
+    190:                     decision[key] = payload_dict[key]
+    191:             self._cache[symbol] = decision
+>>  192:             self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", decision)
+    193:             return
+    194: 
+    195:         # Step 2: Run risk engine evaluation
+    196:         decision = self.risk_engine.evaluate(payload)
+    241:                 "layer8.risk_blocked",
+    242:                 self._risk_blocked_count,
+    243:                 self._last_symbol,
+    244:             )
+>>  245:             self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", decision)
+    246: 
+    247:     def get_latest(self, symbol: str) -> dict[str, Any] | None:
+    248:         return self._cache.get(symbol)
+    249: 
+
+==============================================================================================================
+10. B1 STATIC DECISION
+==============================================================================================================
+
+AUTHORITATIVE IDENTITY:
+DecisionTrace.trace_id
+
+LAYER 7 CARRIER:
+decision_trace_id
+
+LAYER 8 CONSUMER:
+trace_id
+
+RESULT:
+FAIL — B1 producer/consumer identity-field contract mismatch.
+DO NOT launch the application.
+DO NOT contact the broker.
+DO NOT start WebSocket market streaming.
+DO NOT perform live trading validation.
+NEXT ACTION: determine the canonical field name and make the Layer 7 → Layer 8 contract consistent.
+
+==============================================================================================================
+11. SAFETY / CHANGE CONTROL
+==============================================================================================================
+
+This script performs static source inspection only.
+It does NOT modify production files.
+It does NOT modify DecisionTrace.
+It does NOT modify SignalManager.
+It does NOT modify RiskManager.
+It does NOT start the application.
+It does NOT contact the broker.
+It does NOT request market data.

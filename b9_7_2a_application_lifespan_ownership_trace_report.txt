@@ -1,0 +1,599 @@
+
+==============================================================================================================
+B9.7.2A EXACT APPLICATION LIFESPAN OWNERSHIP / START-STOP SYMMETRY TRACE
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+MODE       : READ-ONLY APPLICATION LIFESPAN AST DIAGNOSTIC
+RUNTIME    : NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+LIVE ORDER : NOT PERMITTED
+
+==============================================================================================================
+1. B9.7.2A TARGET VALIDATION
+==============================================================================================================
+[PASS] C:\Users\Romala\algo_trading_v2 exists.
+[PASS] backend_v2\core\application.py exists.
+[PASS] backend_v2\core\lifecycle.py exists.
+[PASS] backend_v2\core\application.py parses successfully.
+
+==============================================================================================================
+2. EXACT APPLICATION LIFESPAN RECOVERY
+==============================================================================================================
+[PASS] lifespan() found at line 139.
+[INFO] lifespan() end line: 325
+
+==============================================================================================================
+3. EXACT APPLICATION LIFESPAN AST STRUCTURE
+==============================================================================================================
+[LIFESPAN NODE 000] line=140 type=Expr
+    'Lifecycle hook for startup and shutdown orchestration.'
+[LIFESPAN NODE 001] line=141 type=ImportFrom
+    from .registry import ServiceRegistry
+[LIFESPAN NODE 002] line=142 type=ImportFrom
+    from .dependency_container import DependencyContainer
+[LIFESPAN NODE 003] line=144 type=Assign
+    lifecycle_manager = LifecycleManager(service_registry=ServiceRegistry(), dependency_container=DependencyContainer())
+[LIFESPAN NODE 004] line=148 type=Assign
+    app.state.lifecycle_manager = lifecycle_manager
+[LIFESPAN NODE 005] line=149 type=Expr
+    logger.info('Starting backend_v2 application')
+[LIFESPAN NODE 006] line=150 type=Try
+    try:
+    lifecycle_manager.bootstrap()
+    try:
+        svc_registry = lifecycle_manager.service_registry
+        if svc_registry is not None:
+            svc_registry.register('bot_log_service', bot_log_service)
+            svc_registry.register('current_decision_service', current_decision_service)
+            svc_registry.register('dashboard_header_service', dashboard_header_service)
+            svc_registry.register('opportunities_service', opportunities_service)
+            svc_registry.register('portfolio_service', portfolio_service)
+            svc_registry.register('learning_service', learning_service)
+            svc_registry.register('breadth_runtime', breadth_runtime)
+            svc_registry.register('regime_runtime', regime_runtime)
+            svc_registry.register('composite_runtime', composite_runtime)
+            svc_registry.register('sector_rotation_runtime', sector_rotation_runtime)
+            svc_registry.register('relative_strength_runtime', relative_strength_runtime)
+            svc_registry.register('money_flow_runtime', money_flow_runtime)
+            svc_registry.register('industry_ranking_runtime', industry_ranking_runtime)
+            svc_registry.register('heatmap_runtime', heatmap_runtime)
+            svc_registry.register('market_leaders_runtime', market_leaders_runtime)
+            svc_registry.register('market_commentary_runtime', market_commentary_runtime)
+            try:
+                from backend_v2.services.broker_status_service import broker_status_service
+                svc_registry.register('broker_status_service', broker_status_service)
+            except Exception:
+                logger.debug('Optional broker_status_service import/register failed')
+            try:
+                from backend_v2.services.shadow_dashboard_service import shadow_dashboard_service
+                svc_registry.register('shadow_dashboard_service', shadow_dashboard_service)
+            except Exception:
+                logger.debug('Optional shadow_dashboard_service import/register failed')
+    except Exception:
+        logger.exception('Failed to register module-level singleton services into ServiceRegistry')
+    logger.debug('Registered services after bootstrap:')
+    for name in sorted(lifecycle_manager.service_registry.all().keys()):
+        logger.debug('  - %s', name)
+    logger.info('Initializing Layer 1 services...')
+    lifecycle_manager.get_or_initialize_layer1()
+    from backend_v2.core.runtime_mode import is_live_trading
+    if not is_live_trading():
+        lifecycle_manager.initialize_backtest_runtime()
+        lifecycle_manager.initialize_replay_runtime()
+    else:
+        logger.info('LIVE_TRADING mode: skipping backtest/replay runtime initialization')
+    try:
+        from backend_v2.layer1_market.market_state import load_last_known_quotes_from_disk
+        idx_cnt, opt_cnt = load_last_known_quotes_from_disk()
+        logger.info('Loaded last-known quotes from disk: %d indices, %d option quotes', idx_cnt, opt_cnt)
+    except Exception:
+        logger.exception('Failed to load last-known quotes from disk during startup')
+    _start_runtime_services(lifecycle_manager)
+    loop = asyncio.get_running_loop()
+    lifecycle_manager.set_event_loop(loop)
+    if lifecycle_manager.dependency_container:
+        set_dependency_container(lifecycle_manager.dependency_container)
+    try:
+        from backend_v2.core.dependencies import get_enterprise_event_bus
+        get_enterprise_event_bus()
+        logger.info('Enterprise Event Bus registered in DI container')
+    except Exception:
+        logger.exception('Failed to initialize Enterprise Event Bus')
+    try:
+        liquidity_filter = lifecycle_manager.service_registry.get('liquidity_filter')
+        if liquidity_filter is not None and hasattr(liquidity_filter, 'initialize'):
+            liquidity_filter.initialize()
+            logger.info('LiquidityFilter initialized during lifespan')
+    except Exception:
+        logger.exception('Failed to initialize LiquidityFilter')
+    try:
+        outcome_runtime = None
+        if getattr(lifecycle_manager, 'service_registry', None):
+            outcome_runtime = lifecycle_manager.service_registry.get('outcome_runtime')
+        if outcome_runtime is not None and hasattr(outcome_runtime, 'initialize'):
+            outcome_runtime.initialize()
+    except Exception:
+        logger.exception('Failed to initialize OutcomeRuntime')
+    bot_log_service.start()
+    engine_trace_recorder.start()
+    current_decision_service.start()
+    dashboard_header_service.start()
+    opportunities_service.start()
+    portfolio_service.start()
+    breadth_runtime.start()
+    regime_runtime.start()
+    composite_runtime.start()
+    sector_rotation_runtime.start()
+    relative_strength_runtime.start()
+    money_flow_runtime.start()
+    industry_ranking_runtime.start()
+    heatmap_runtime.start()
+    market_leaders_runtime.start()
+    market_commentary_runtime.start()
+    market_intelligence_service.start()
+    from backend_v2.core.runtime_mode import is_live_trading
+    if not is_live_trading():
+        learning_service.start()
+    yield
+finally:
+    market_commentary_runtime.stop()
+    market_leaders_runtime.stop()
+    heatmap_runtime.stop()
+    industry_ranking_runtime.stop()
+    money_flow_runtime.stop()
+    relative_strength_runtime.stop()
+    composite_runtime.stop()
+    sector_rotation_runtime.stop()
+    breadth_runtime.stop()
+    regime_runtime.stop()
+    market_intelligence_service.stop()
+    portfolio_service.stop()
+    opportunities_service.stop()
+    from backend_v2.core.runtime_mode import is_live_trading
+    if not is_live_trading():
+        learning_service.stop()
+    dashboard_header_service.stop()
+    current_decision_service.stop()
+    engine_trace_recorder.stop()
+    bot_log_service.stop()
+    app_lifecycle.shutdown()
+    await lifecycle_manager.shutdown()
+    logger.info('Shutting down backend_v2 application')
+
+==============================================================================================================
+4. EXACT LIFECYCLE MANAGER CALL SURFACE
+==============================================================================================================
+[LIFECYCLE MANAGER CALL] line=151
+    receiver=lifecycle_manager
+    method=bootstrap
+    call=lifecycle_manager.bootstrap()
+[LIFECYCLE MANAGER CALL] line=195
+    receiver=lifecycle_manager
+    method=get_or_initialize_layer1
+    call=lifecycle_manager.get_or_initialize_layer1()
+[LIFECYCLE MANAGER CALL] line=215
+    receiver=lifecycle_manager
+    method=set_event_loop
+    call=lifecycle_manager.set_event_loop(loop)
+[LIFECYCLE MANAGER CALL] line=191
+    receiver=lifecycle_manager.service_registry.all()
+    method=keys
+    call=lifecycle_manager.service_registry.all().keys()
+[LIFECYCLE MANAGER CALL] line=199
+    receiver=lifecycle_manager
+    method=initialize_backtest_runtime
+    call=lifecycle_manager.initialize_backtest_runtime()
+[LIFECYCLE MANAGER CALL] line=200
+    receiver=lifecycle_manager
+    method=initialize_replay_runtime
+    call=lifecycle_manager.initialize_replay_runtime()
+[LIFECYCLE MANAGER CALL] line=233
+    receiver=lifecycle_manager.service_registry
+    method=get
+    call=lifecycle_manager.service_registry.get('liquidity_filter')
+[LIFECYCLE MANAGER CALL] line=324
+    receiver=lifecycle_manager
+    method=shutdown
+    call=lifecycle_manager.shutdown()
+[LIFECYCLE MANAGER CALL] line=250
+    receiver=lifecycle_manager.service_registry
+    method=get
+    call=lifecycle_manager.service_registry.get('outcome_runtime')
+[LIFECYCLE MANAGER CALL] line=191
+    receiver=lifecycle_manager.service_registry
+    method=all
+    call=lifecycle_manager.service_registry.all()
+[INFO] LifecycleManager calls from application lifespan: 10
+
+==============================================================================================================
+5. APPLICATION-OWNED DIRECT START CALLS
+==============================================================================================================
+[APPLICATION START] line=257
+    receiver=bot_log_service
+    call=bot_log_service.start()
+[APPLICATION START] line=258
+    receiver=engine_trace_recorder
+    call=engine_trace_recorder.start()
+[APPLICATION START] line=260
+    receiver=current_decision_service
+    call=current_decision_service.start()
+[APPLICATION START] line=262
+    receiver=dashboard_header_service
+    call=dashboard_header_service.start()
+[APPLICATION START] line=265
+    receiver=opportunities_service
+    call=opportunities_service.start()
+[APPLICATION START] line=268
+    receiver=portfolio_service
+    call=portfolio_service.start()
+[APPLICATION START] line=270
+    receiver=breadth_runtime
+    call=breadth_runtime.start()
+[APPLICATION START] line=272
+    receiver=regime_runtime
+    call=regime_runtime.start()
+[APPLICATION START] line=274
+    receiver=composite_runtime
+    call=composite_runtime.start()
+[APPLICATION START] line=276
+    receiver=sector_rotation_runtime
+    call=sector_rotation_runtime.start()
+[APPLICATION START] line=278
+    receiver=relative_strength_runtime
+    call=relative_strength_runtime.start()
+[APPLICATION START] line=280
+    receiver=money_flow_runtime
+    call=money_flow_runtime.start()
+[APPLICATION START] line=282
+    receiver=industry_ranking_runtime
+    call=industry_ranking_runtime.start()
+[APPLICATION START] line=284
+    receiver=heatmap_runtime
+    call=heatmap_runtime.start()
+[APPLICATION START] line=286
+    receiver=market_leaders_runtime
+    call=market_leaders_runtime.start()
+[APPLICATION START] line=288
+    receiver=market_commentary_runtime
+    call=market_commentary_runtime.start()
+[APPLICATION START] line=291
+    receiver=market_intelligence_service
+    call=market_intelligence_service.start()
+[APPLICATION START] line=297
+    receiver=learning_service
+    call=learning_service.start()
+[INFO] Direct .start() calls in lifespan: 18
+
+==============================================================================================================
+6. APPLICATION-OWNED DIRECT STOP CALLS
+==============================================================================================================
+[APPLICATION STOP] line=302
+    receiver=market_commentary_runtime
+    call=market_commentary_runtime.stop()
+[APPLICATION STOP] line=303
+    receiver=market_leaders_runtime
+    call=market_leaders_runtime.stop()
+[APPLICATION STOP] line=304
+    receiver=heatmap_runtime
+    call=heatmap_runtime.stop()
+[APPLICATION STOP] line=305
+    receiver=industry_ranking_runtime
+    call=industry_ranking_runtime.stop()
+[APPLICATION STOP] line=306
+    receiver=money_flow_runtime
+    call=money_flow_runtime.stop()
+[APPLICATION STOP] line=307
+    receiver=relative_strength_runtime
+    call=relative_strength_runtime.stop()
+[APPLICATION STOP] line=308
+    receiver=composite_runtime
+    call=composite_runtime.stop()
+[APPLICATION STOP] line=309
+    receiver=sector_rotation_runtime
+    call=sector_rotation_runtime.stop()
+[APPLICATION STOP] line=310
+    receiver=breadth_runtime
+    call=breadth_runtime.stop()
+[APPLICATION STOP] line=311
+    receiver=regime_runtime
+    call=regime_runtime.stop()
+[APPLICATION STOP] line=312
+    receiver=market_intelligence_service
+    call=market_intelligence_service.stop()
+[APPLICATION STOP] line=313
+    receiver=portfolio_service
+    call=portfolio_service.stop()
+[APPLICATION STOP] line=314
+    receiver=opportunities_service
+    call=opportunities_service.stop()
+[APPLICATION STOP] line=319
+    receiver=dashboard_header_service
+    call=dashboard_header_service.stop()
+[APPLICATION STOP] line=320
+    receiver=current_decision_service
+    call=current_decision_service.stop()
+[APPLICATION STOP] line=321
+    receiver=engine_trace_recorder
+    call=engine_trace_recorder.stop()
+[APPLICATION STOP] line=322
+    receiver=bot_log_service
+    call=bot_log_service.stop()
+[APPLICATION STOP] line=317
+    receiver=learning_service
+    call=learning_service.stop()
+[INFO] Direct .stop() calls in lifespan: 18
+
+==============================================================================================================
+7. SERVICES REGISTERED BY APPLICATION AFTER BOOTSTRAP
+==============================================================================================================
+[APPLICATION REGISTRATION] line=160
+    svc_registry.register('bot_log_service', bot_log_service)
+[APPLICATION REGISTRATION] line=161
+    svc_registry.register('current_decision_service', current_decision_service)
+[APPLICATION REGISTRATION] line=162
+    svc_registry.register('dashboard_header_service', dashboard_header_service)
+[APPLICATION REGISTRATION] line=163
+    svc_registry.register('opportunities_service', opportunities_service)
+[APPLICATION REGISTRATION] line=164
+    svc_registry.register('portfolio_service', portfolio_service)
+[APPLICATION REGISTRATION] line=165
+    svc_registry.register('learning_service', learning_service)
+[APPLICATION REGISTRATION] line=166
+    svc_registry.register('breadth_runtime', breadth_runtime)
+[APPLICATION REGISTRATION] line=167
+    svc_registry.register('regime_runtime', regime_runtime)
+[APPLICATION REGISTRATION] line=168
+    svc_registry.register('composite_runtime', composite_runtime)
+[APPLICATION REGISTRATION] line=169
+    svc_registry.register('sector_rotation_runtime', sector_rotation_runtime)
+[APPLICATION REGISTRATION] line=170
+    svc_registry.register('relative_strength_runtime', relative_strength_runtime)
+[APPLICATION REGISTRATION] line=171
+    svc_registry.register('money_flow_runtime', money_flow_runtime)
+[APPLICATION REGISTRATION] line=172
+    svc_registry.register('industry_ranking_runtime', industry_ranking_runtime)
+[APPLICATION REGISTRATION] line=173
+    svc_registry.register('heatmap_runtime', heatmap_runtime)
+[APPLICATION REGISTRATION] line=174
+    svc_registry.register('market_leaders_runtime', market_leaders_runtime)
+[APPLICATION REGISTRATION] line=175
+    svc_registry.register('market_commentary_runtime', market_commentary_runtime)
+[APPLICATION REGISTRATION] line=179
+    svc_registry.register('broker_status_service', broker_status_service)
+[APPLICATION REGISTRATION] line=184
+    svc_registry.register('shadow_dashboard_service', shadow_dashboard_service)
+[INFO] Application service registrations: 18
+
+==============================================================================================================
+8. APPLICATION START / STOP SYMMETRY
+==============================================================================================================
+[START SET] ['bot_log_service', 'breadth_runtime', 'composite_runtime', 'current_decision_service', 'dashboard_header_service', 'engine_trace_recorder', 'heatmap_runtime', 'industry_ranking_runtime', 'learning_service', 'market_commentary_runtime', 'market_intelligence_service', 'market_leaders_runtime', 'money_flow_runtime', 'opportunities_service', 'portfolio_service', 'regime_runtime', 'relative_strength_runtime', 'sector_rotation_runtime']
+[STOP SET]  ['bot_log_service', 'breadth_runtime', 'composite_runtime', 'current_decision_service', 'dashboard_header_service', 'engine_trace_recorder', 'heatmap_runtime', 'industry_ranking_runtime', 'learning_service', 'market_commentary_runtime', 'market_intelligence_service', 'market_leaders_runtime', 'money_flow_runtime', 'opportunities_service', 'portfolio_service', 'regime_runtime', 'relative_strength_runtime', 'sector_rotation_runtime']
+[PASS] Every application-owned direct start has a matching direct stop.
+[PASS] No direct stop without corresponding start was recovered.
+
+==============================================================================================================
+9. EXACT APPLICATION LIFESPAN START/STOP ORDER
+==============================================================================================================
+[EVENT 000] line=151 type=bootstrap receiver=lifecycle_manager
+    lifecycle_manager.bootstrap()
+[EVENT 001] line=257 type=start receiver=bot_log_service
+    bot_log_service.start()
+[EVENT 002] line=258 type=start receiver=engine_trace_recorder
+    engine_trace_recorder.start()
+[EVENT 003] line=260 type=start receiver=current_decision_service
+    current_decision_service.start()
+[EVENT 004] line=262 type=start receiver=dashboard_header_service
+    dashboard_header_service.start()
+[EVENT 005] line=265 type=start receiver=opportunities_service
+    opportunities_service.start()
+[EVENT 006] line=268 type=start receiver=portfolio_service
+    portfolio_service.start()
+[EVENT 007] line=270 type=start receiver=breadth_runtime
+    breadth_runtime.start()
+[EVENT 008] line=272 type=start receiver=regime_runtime
+    regime_runtime.start()
+[EVENT 009] line=274 type=start receiver=composite_runtime
+    composite_runtime.start()
+[EVENT 010] line=276 type=start receiver=sector_rotation_runtime
+    sector_rotation_runtime.start()
+[EVENT 011] line=278 type=start receiver=relative_strength_runtime
+    relative_strength_runtime.start()
+[EVENT 012] line=280 type=start receiver=money_flow_runtime
+    money_flow_runtime.start()
+[EVENT 013] line=282 type=start receiver=industry_ranking_runtime
+    industry_ranking_runtime.start()
+[EVENT 014] line=284 type=start receiver=heatmap_runtime
+    heatmap_runtime.start()
+[EVENT 015] line=286 type=start receiver=market_leaders_runtime
+    market_leaders_runtime.start()
+[EVENT 016] line=288 type=start receiver=market_commentary_runtime
+    market_commentary_runtime.start()
+[EVENT 017] line=291 type=start receiver=market_intelligence_service
+    market_intelligence_service.start()
+[EVENT 018] line=297 type=start receiver=learning_service
+    learning_service.start()
+[EVENT 019] line=302 type=stop receiver=market_commentary_runtime
+    market_commentary_runtime.stop()
+[EVENT 020] line=303 type=stop receiver=market_leaders_runtime
+    market_leaders_runtime.stop()
+[EVENT 021] line=304 type=stop receiver=heatmap_runtime
+    heatmap_runtime.stop()
+[EVENT 022] line=305 type=stop receiver=industry_ranking_runtime
+    industry_ranking_runtime.stop()
+[EVENT 023] line=306 type=stop receiver=money_flow_runtime
+    money_flow_runtime.stop()
+[EVENT 024] line=307 type=stop receiver=relative_strength_runtime
+    relative_strength_runtime.stop()
+[EVENT 025] line=308 type=stop receiver=composite_runtime
+    composite_runtime.stop()
+[EVENT 026] line=309 type=stop receiver=sector_rotation_runtime
+    sector_rotation_runtime.stop()
+[EVENT 027] line=310 type=stop receiver=breadth_runtime
+    breadth_runtime.stop()
+[EVENT 028] line=311 type=stop receiver=regime_runtime
+    regime_runtime.stop()
+[EVENT 029] line=312 type=stop receiver=market_intelligence_service
+    market_intelligence_service.stop()
+[EVENT 030] line=313 type=stop receiver=portfolio_service
+    portfolio_service.stop()
+[EVENT 031] line=314 type=stop receiver=opportunities_service
+    opportunities_service.stop()
+[EVENT 032] line=317 type=stop receiver=learning_service
+    learning_service.stop()
+[EVENT 033] line=319 type=stop receiver=dashboard_header_service
+    dashboard_header_service.stop()
+[EVENT 034] line=320 type=stop receiver=current_decision_service
+    current_decision_service.stop()
+[EVENT 035] line=321 type=stop receiver=engine_trace_recorder
+    engine_trace_recorder.stop()
+[EVENT 036] line=322 type=stop receiver=bot_log_service
+    bot_log_service.stop()
+[EVENT 037] line=323 type=shutdown receiver=app_lifecycle
+    app_lifecycle.shutdown()
+[EVENT 038] line=324 type=shutdown receiver=lifecycle_manager
+    lifecycle_manager.shutdown()
+
+==============================================================================================================
+10. EXACT APPLICATION FINALLY / TERMINATION PATH
+==============================================================================================================
+[FINALLY] line=150
+    line=302
+    market_commentary_runtime.stop()
+    line=303
+    market_leaders_runtime.stop()
+    line=304
+    heatmap_runtime.stop()
+    line=305
+    industry_ranking_runtime.stop()
+    line=306
+    money_flow_runtime.stop()
+    line=307
+    relative_strength_runtime.stop()
+    line=308
+    composite_runtime.stop()
+    line=309
+    sector_rotation_runtime.stop()
+    line=310
+    breadth_runtime.stop()
+    line=311
+    regime_runtime.stop()
+    line=312
+    market_intelligence_service.stop()
+    line=313
+    portfolio_service.stop()
+    line=314
+    opportunities_service.stop()
+    line=315
+    from backend_v2.core.runtime_mode import is_live_trading
+    line=316
+    if not is_live_trading():
+    learning_service.stop()
+    line=319
+    dashboard_header_service.stop()
+    line=320
+    current_decision_service.stop()
+    line=321
+    engine_trace_recorder.stop()
+    line=322
+    bot_log_service.stop()
+    line=323
+    app_lifecycle.shutdown()
+    line=324
+    await lifecycle_manager.shutdown()
+    line=325
+    logger.info('Shutting down backend_v2 application')
+[INFO] Finally blocks discovered: 22
+
+==============================================================================================================
+11. LIFECYCLE MANAGER SHUTDOWN TERMINAL POSITION
+==============================================================================================================
+[LIFECYCLE SHUTDOWN] line=324
+    lifecycle_manager.shutdown()
+[PASS] lifecycle_manager.shutdown() is the final recovered lifecycle call.
+
+==============================================================================================================
+12. APPLICATION vs LIFECYCLE OWNERSHIP CANDIDATE AUDIT
+==============================================================================================================
+[WARNING] Potential application ownership candidate: registered='bot_log_service' and directly started.
+[WARNING] Potential application ownership candidate: registered='current_decision_service' and directly started.
+[WARNING] Potential application ownership candidate: registered='dashboard_header_service' and directly started.
+[WARNING] Potential application ownership candidate: registered='opportunities_service' and directly started.
+[WARNING] Potential application ownership candidate: registered='portfolio_service' and directly started.
+[WARNING] Potential application ownership candidate: registered='learning_service' and directly started.
+[WARNING] Potential application ownership candidate: registered='breadth_runtime' and directly started.
+[WARNING] Potential application ownership candidate: registered='regime_runtime' and directly started.
+[WARNING] Potential application ownership candidate: registered='composite_runtime' and directly started.
+[WARNING] Potential application ownership candidate: registered='sector_rotation_runtime' and directly started.
+[WARNING] Potential application ownership candidate: registered='relative_strength_runtime' and directly started.
+[WARNING] Potential application ownership candidate: registered='money_flow_runtime' and directly started.
+[WARNING] Potential application ownership candidate: registered='industry_ranking_runtime' and directly started.
+[WARNING] Potential application ownership candidate: registered='heatmap_runtime' and directly started.
+[WARNING] Potential application ownership candidate: registered='market_leaders_runtime' and directly started.
+[WARNING] Potential application ownership candidate: registered='market_commentary_runtime' and directly started.
+[INFO] Registration names recovered: 18
+
+==============================================================================================================
+13. BOOTSTRAP RETURN-VALUE CONSUMPTION
+==============================================================================================================
+[INFO] bootstrap() return value is not assigned; application relies on LifecycleManager state/registry.
+
+==============================================================================================================
+14. POST-BOOTSTRAP SERVICE OWNERSHIP REGION
+==============================================================================================================
+[BOOTSTRAP BOUNDARY] line=151
+
+==============================================================================================================
+15. APPLICATION LIFESPAN SAFETY-SENSITIVE CALL AUDIT
+==============================================================================================================
+[WARNING] Safety-sensitive lexical match line=258
+    terms=['order']
+    call=engine_trace_recorder.start()
+[WARNING] Safety-sensitive lexical match line=321
+    terms=['order']
+    call=engine_trace_recorder.stop()
+[WARNING] Safety-sensitive lexical match line=179
+    terms=['broker']
+    call=svc_registry.register('broker_status_service', broker_status_service)
+[WARNING] Safety-sensitive lexical match line=181
+    terms=['broker']
+    call=logger.debug('Optional broker_status_service import/register failed')
+[INFO] Safety-sensitive lexical matches: 4
+
+==============================================================================================================
+16. B9.7.2A APPLICATION LIFESPAN OWNERSHIP CLASSIFICATION
+==============================================================================================================
+[PASS] Application lifespan directly owns LifecycleManager.bootstrap().
+[PASS] Application lifespan directly owns LifecycleManager.shutdown().
+[PASS] Application direct start/stop symmetry is complete.
+[PASS] Application lifespan has an explicit finally termination boundary.
+[INFO] FINAL STATUS : APPLICATION_LIFESPAN_OWNERSHIP_AND_SYMMETRY_PROVEN
+
+==============================================================================================================
+17. B9.7.2A FINAL DIAGNOSTIC CLASSIFICATION
+==============================================================================================================
+STATUS: PASS — APPLICATION LIFESPAN OWNS THE BOOTSTRAP/SHUTDOWN BOUNDARY AND DIRECT START/STOP SYMMETRY IS PROVEN.
+
+NEXT ACTION:
+Proceed to a narrow application-owned runtime boundary trace.
+Identify which application-owned services are outside LifecycleManager ownership.
+Do NOT modify Layer 23.
+Do NOT create Layer 24.
+
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_7_2a_application_lifespan_ownership_trace_report.txt
+
+SAFETY:
+[PASS] Read-only AST inspection.
+[PASS] No source modification.
+[PASS] No application import.
+[PASS] No LifecycleManager.bootstrap().
+[PASS] No LifecycleManager.shutdown().
+[PASS] No scheduler startup.
+[PASS] No pytest.
+[PASS] No broker contact.
+[PASS] No WebSocket startup.
+[PASS] No market-data request.
+[PASS] No live order.

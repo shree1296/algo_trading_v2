@@ -1,0 +1,889 @@
+
+========================================================================================================================
+B9.3.3 — CANONICAL LAYER 21 RESEARCH → DOWNSTREAM INTELLIGENCE REACHABILITY AUDIT
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Backend    : C:\Users\Romala\algo_trading_v2\backend_v2
+Mode       : READ-ONLY AST
+Execution  : NONE
+Application bootstrap : NONE
+Scheduler startup     : NONE
+Broker                : NOT CONTACTED
+WebSocket             : NOT STARTED
+Market data           : NOT REQUESTED
+Orders                : NOT PERMITTED
+
+========================================================================================================================
+1. CANONICAL REPOSITORY VALIDATION
+========================================================================================================================
+[PASS] Repository exists.
+[PASS] backend_v2 exists.
+
+========================================================================================================================
+2. ACTIVE TREE DISCOVERY
+========================================================================================================================
+[INFO] Python files discovered=629
+[INFO] ACTIVE files selected=503
+[PASS] ACTIVE production tree discovered.
+
+========================================================================================================================
+3. ACTIVE AST PARSE
+========================================================================================================================
+[INFO] Successfully parsed=503
+[INFO] Parse failures=0
+[PASS] All ACTIVE Python files parsed.
+
+========================================================================================================================
+4. RESEARCH RUNTIME DISCOVERY
+========================================================================================================================
+[CLASS]
+    file=backend_v2\layer21_research\research_runtime.py
+    line=6
+[PASS] ResearchRuntime implementation discovered.
+[PASS] ResearchRuntime.start() discovered.
+def start(self) -> None:
+        if self.manager is None or self.bus is None:
+            return
+
+        self.bus.subscribe("MODEL_APPROVED_EVENT", lambda payload: self.manager.evaluate_event("MODEL_APPROVED_EVENT", payload))
+        self.bus.subscribe("PATTERN_DISCOVERED_EVENT", lambda payload: self.manager.evaluate_event("PATTERN_DISCOVERED_EVENT", payload))
+        self.bus.subscribe("ANALYTICS_UPDATED_EVENT", lambda payload: self.manager.evaluate_event("ANALYTICS_UPDATED_EVENT", payload))
+        self.bus.subscribe("OUTCOME_EVALUATED_EVENT", lambda payload: self.manager.evaluate_event("OUTCOME_EVALUATED_EVENT", payload))
+        self.bus.subscribe("MARKET_MEMORY_SUMMARY_EVENT", lambda payload: self.manager.evaluate_event("MARKET_MEMORY_SUMMARY_EVENT", payload))
+        self.bus.subscribe("PORTFOLIO_SUMMARY_EVENT", lambda payload: self.manager.evaluate_event("PORTFOLIO_SUMMARY_EVENT", payload))
+
+========================================================================================================================
+5. RESEARCH MANAGER DISCOVERY
+========================================================================================================================
+[CLASS]
+    file=backend_v2\layer21_research\research_manager.py
+    line=12
+[PASS] ResearchManager implementation discovered.
+
+========================================================================================================================
+6. E11 — RESEARCH RUNTIME → RESEARCH MANAGER
+========================================================================================================================
+[RESEARCH MANAGER REFERENCE]
+    line=17
+    call=self.manager.evaluate_event
+    source=self.manager.evaluate_event("MODEL_APPROVED_EVENT", payload)
+[RESEARCH MANAGER REFERENCE]
+    line=18
+    call=self.manager.evaluate_event
+    source=self.manager.evaluate_event("PATTERN_DISCOVERED_EVENT", payload)
+[RESEARCH MANAGER REFERENCE]
+    line=19
+    call=self.manager.evaluate_event
+    source=self.manager.evaluate_event("ANALYTICS_UPDATED_EVENT", payload)
+[RESEARCH MANAGER REFERENCE]
+    line=20
+    call=self.manager.evaluate_event
+    source=self.manager.evaluate_event("OUTCOME_EVALUATED_EVENT", payload)
+[RESEARCH MANAGER REFERENCE]
+    line=21
+    call=self.manager.evaluate_event
+    source=self.manager.evaluate_event("MARKET_MEMORY_SUMMARY_EVENT", payload)
+[RESEARCH MANAGER REFERENCE]
+    line=22
+    call=self.manager.evaluate_event
+    source=self.manager.evaluate_event("PORTFOLIO_SUMMARY_EVENT", payload)
+[PASS] ResearchRuntime contains explicit downstream manager invocation references.
+
+========================================================================================================================
+7. E12 — ResearchManager.evaluate_event() DISCOVERY
+========================================================================================================================
+[METHOD]
+    class=ResearchManager
+    file=backend_v2\layer21_research\research_manager.py
+    line=26
+[PASS] evaluate_event() implementations=1
+
+========================================================================================================================
+8. E13 — RESEARCH evaluate_event() INTERNAL DATAFLOW
+========================================================================================================================
+[RESEARCH DOWNSTREAM OPERATION]
+    file=backend_v2\layer21_research\research_manager.py
+    line=52
+    call=self.bus.publish_threadsafe
+    source=self.bus.publish_threadsafe("RESEARCH_COMPLETED_EVENT", completed_event)
+[PASS] Research evaluate_event() contains downstream operations requiring further lineage analysis.
+
+========================================================================================================================
+9. E14 — RESEARCH DOWNSTREAM EVENT OUTPUTS
+========================================================================================================================
+[RESEARCH EVENT OUTPUT]
+    event=RESEARCH_COMPLETED_EVENT
+    file=backend_v2\layer21_research\research_manager.py
+    line=52
+    operation=self.bus.publish_threadsafe
+    source=self.bus.publish_threadsafe("RESEARCH_COMPLETED_EVENT", completed_event)
+[PASS] Research evaluate_event() produces downstream event output.
+
+========================================================================================================================
+10. E15 — GOVERNANCE_AUDIT_EVENT CONSUMER RECHECK
+========================================================================================================================
+[WARNING] GOVERNANCE_AUDIT_EVENT remains without an ACTIVE subscriber.
+
+========================================================================================================================
+11. E16 — MODEL_APPROVED_EVENT → RESEARCH PROOF
+========================================================================================================================
+[APPROVED EVENT CONSUMER]
+    file=backend_v2\layer21_research\research_runtime.py
+    line=17
+    class=ResearchRuntime
+    function=start
+    source=self.bus.subscribe("MODEL_APPROVED_EVENT", lambda payload: self.manager.evaluate_event("MODEL_APPROVED_EVENT", payload))
+[PASS] MODEL_APPROVED_EVENT → ResearchRuntime is proven.
+
+========================================================================================================================
+12. E17 — DOWNSTREAM INTELLIGENCE / META / DECISION SEARCH
+========================================================================================================================
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\backtest_router.py
+    line=168
+    class=None
+    function=_normalize_request
+    call=req.model_dump
+    source=req.model_dump()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\compat_router.py
+    line=206
+    class=None
+    function=feed_health
+    call=models.GenericResponse
+    source=models.GenericResponse(ok=bool(healthy), data={})
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\compat_router.py
+    line=259
+    class=None
+    function=signals_for_symbol
+    call=signal_manager.get_signals_for_symbol
+    source=signal_manager.get_signals_for_symbol(symbol)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\compat_router.py
+    line=260
+    class=None
+    function=signals_for_symbol
+    call=mappers.map_signals
+    source=mappers.map_signals(raw)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\current_decision_router.py
+    line=49
+    class=None
+    function=current_decision
+    call=current_decision_service.get_current
+    source=current_decision_service.get_current()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\debug_router.py
+    line=122
+    class=None
+    function=debug_dashboard
+    call=PredictionRepository
+    source=PredictionRepository()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\debug_router.py
+    line=417
+    class=None
+    function=debug_learning_runtime
+    call=learning_service.get_runtime
+    source=learning_service.get_runtime()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\debug_router.py
+    line=461
+    class=None
+    function=debug_ai_learning_page
+    call=PredictionRepository
+    source=PredictionRepository()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\debug_router.py
+    line=124
+    class=None
+    function=debug_dashboard
+    call=repo.get_waiting_predictions
+    source=repo.get_waiting_predictions()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\debug_router.py
+    line=125
+    class=None
+    function=debug_dashboard
+    call=repo.get_evaluated_predictions
+    source=repo.get_evaluated_predictions()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\debug_router.py
+    line=126
+    class=None
+    function=debug_dashboard
+    call=repo.get_learned_predictions
+    source=repo.get_learned_predictions()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\debug_router.py
+    line=127
+    class=None
+    function=debug_dashboard
+    call=repo.get_archived_predictions
+    source=repo.get_archived_predictions()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\debug_router.py
+    line=164
+    class=None
+    function=debug_dashboard
+    call=repo.get_evaluated_predictions
+    source=repo.get_evaluated_predictions()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=62
+    class=None
+    function=get_learning_summary
+    call=_get_learning_service
+    source=_get_learning_service()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=66
+    class=None
+    function=get_learning_summary
+    call=learning_mapper.map_summary
+    source=learning_mapper.map_summary(data)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=75
+    class=None
+    function=get_pattern_discovery
+    call=_get_learning_service
+    source=_get_learning_service()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=79
+    class=None
+    function=get_pattern_discovery
+    call=learning_mapper.map_pattern_discovery
+    source=learning_mapper.map_pattern_discovery(data)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=88
+    class=None
+    function=get_learning_queue
+    call=_get_learning_service
+    source=_get_learning_service()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=91
+    class=None
+    function=get_learning_queue
+    call=svc.get_learning_queue
+    source=svc.get_learning_queue()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=92
+    class=None
+    function=get_learning_queue
+    call=learning_mapper.map_learning_queue
+    source=learning_mapper.map_learning_queue(data)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=101
+    class=None
+    function=get_promotion_queue
+    call=_get_learning_service
+    source=_get_learning_service()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=105
+    class=None
+    function=get_promotion_queue
+    call=learning_mapper.map_promotion_queue
+    source=learning_mapper.map_promotion_queue(data)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=114
+    class=None
+    function=get_model_accuracy
+    call=_get_learning_service
+    source=_get_learning_service()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=117
+    class=None
+    function=get_model_accuracy
+    call=svc.get_model_accuracy
+    source=svc.get_model_accuracy()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=118
+    class=None
+    function=get_model_accuracy
+    call=learning_mapper.map_model_accuracy
+    source=learning_mapper.map_model_accuracy(data)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=127
+    class=None
+    function=get_confidence_calibration
+    call=_get_learning_service
+    source=_get_learning_service()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=131
+    class=None
+    function=get_confidence_calibration
+    call=learning_mapper.map_confidence_calibration
+    source=learning_mapper.map_confidence_calibration(data)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=140
+    class=None
+    function=get_feature_importance
+    call=_get_learning_service
+    source=_get_learning_service()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=144
+    class=None
+    function=get_feature_importance
+    call=learning_mapper.map_feature_importance
+    source=learning_mapper.map_feature_importance(data)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=156
+    class=None
+    function=get_pattern_library
+    call=_get_learning_service
+    source=_get_learning_service()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=160
+    class=None
+    function=get_pattern_library
+    call=learning_mapper.map_pattern_library
+    source=learning_mapper.map_pattern_library(data)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=169
+    class=None
+    function=get_learning_insights
+    call=_get_learning_service
+    source=_get_learning_service()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=173
+    class=None
+    function=get_learning_insights
+    call=learning_mapper.map_insights
+    source=learning_mapper.map_insights(data)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=182
+    class=None
+    function=get_learning_timeline
+    call=_get_learning_service
+    source=_get_learning_service()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=186
+    class=None
+    function=get_learning_timeline
+    call=learning_mapper.map_timeline
+    source=learning_mapper.map_timeline(data)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=64
+    class=None
+    function=get_learning_summary
+    call=learning_mapper.map_summary
+    source=learning_mapper.map_summary({"status": "unavailable"})
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=77
+    class=None
+    function=get_pattern_discovery
+    call=learning_mapper.map_pattern_discovery
+    source=learning_mapper.map_pattern_discovery({"status": "unavailable"})
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=90
+    class=None
+    function=get_learning_queue
+    call=learning_mapper.map_learning_queue
+    source=learning_mapper.map_learning_queue({"status": "unavailable"})
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=103
+    class=None
+    function=get_promotion_queue
+    call=learning_mapper.map_promotion_queue
+    source=learning_mapper.map_promotion_queue({"status": "unavailable"})
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=116
+    class=None
+    function=get_model_accuracy
+    call=learning_mapper.map_model_accuracy
+    source=learning_mapper.map_model_accuracy({"status": "unavailable"})
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=129
+    class=None
+    function=get_confidence_calibration
+    call=learning_mapper.map_confidence_calibration
+    source=learning_mapper.map_confidence_calibration({"status": "unavailable"})
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=142
+    class=None
+    function=get_feature_importance
+    call=learning_mapper.map_feature_importance
+    source=learning_mapper.map_feature_importance({"status": "unavailable"})
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=158
+    class=None
+    function=get_pattern_library
+    call=learning_mapper.map_pattern_library
+    source=learning_mapper.map_pattern_library({"status": "unavailable"})
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=171
+    class=None
+    function=get_learning_insights
+    call=learning_mapper.map_insights
+    source=learning_mapper.map_insights({"status": "unavailable"})
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\learning_router.py
+    line=184
+    class=None
+    function=get_learning_timeline
+    call=learning_mapper.map_timeline
+    source=learning_mapper.map_timeline({"status": "unavailable"})
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\mappers.py
+    line=9
+    class=None
+    function=map_health
+    call=models.HealthResponse
+    source=models.HealthResponse(status=status, components=components)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\mappers.py
+    line=13
+    class=None
+    function=map_option_chain
+    call=models.OptionChainAnalyticsResponse
+    source=models.OptionChainAnalyticsResponse(symbol=symbol, analytics=analytics)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\mappers.py
+    line=27
+    class=None
+    function=map_signals
+    call=models.SignalsResponse
+    source=models.SignalsResponse(signals=items)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\mappers.py
+    line=31
+    class=None
+    function=map_scanner_status
+    call=models.ScannerControlResponse
+    source=models.ScannerControlResponse(status=status, message=message)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\mappers.py
+    line=35
+    class=None
+    function=map_ai_patterns
+    call=models.AiPatternsResponse
+    source=models.AiPatternsResponse(patterns=raw)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\mappers.py
+    line=39
+    class=None
+    function=map_broker_profile
+    call=models.BrokerProfileResponse
+    source=models.BrokerProfileResponse(profile=raw)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\mappers.py
+    line=55
+    class=None
+    function=map_positions
+    call=models.PositionsResponse
+    source=models.PositionsResponse(positions=_normalize_list_payload(raw))
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\mappers.py
+    line=59
+    class=None
+    function=map_holdings
+    call=models.HoldingsResponse
+    source=models.HoldingsResponse(holdings=_normalize_list_payload(raw))
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\mappers.py
+    line=20
+    class=None
+    function=map_signals
+    call=models.SignalItem
+    source=models.SignalItem(
+            symbol=s.get("symbol"),
+            signal=s.get("signal"),
+            confidence=confidence,
+            timestamp=s.get("timestamp"),
+            action=s.get("action"),  # forward optional action if present
+        )
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\market_intelligence_router.py
+    line=127
+    class=None
+    function=market_breadth
+    call=market_intelligence_service.get_breadth
+    source=market_intelligence_service.get_breadth()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\market_intelligence_router.py
+    line=140
+    class=None
+    function=market_regime
+    call=market_intelligence_service.get_regime
+    source=market_intelligence_service.get_regime()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\market_intelligence_router.py
+    line=170
+    class=None
+    function=market_money_flow
+    call=market_intelligence_service.get_money_flow
+    source=market_intelligence_service.get_money_flow()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\market_intelligence_router.py
+    line=226
+    class=None
+    function=market_leaders
+    call=market_intelligence_service.get_leaders
+    source=market_intelligence_service.get_leaders()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\market_intelligence_router.py
+    line=243
+    class=None
+    function=market_commentary
+    call=market_intelligence_service.get_commentary
+    source=market_intelligence_service.get_commentary()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\market_intelligence_router.py
+    line=111
+    class=None
+    function=market_summary
+    call=market_intelligence_service.get_summary
+    source=market_intelligence_service.get_summary()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\market_intelligence_router.py
+    line=156
+    class=None
+    function=market_sector_rotation
+    call=market_intelligence_service.get_sector_rotation
+    source=market_intelligence_service.get_sector_rotation()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\market_intelligence_router.py
+    line=186
+    class=None
+    function=market_relative_strength
+    call=market_intelligence_service.get_relative_strength
+    source=market_intelligence_service.get_relative_strength()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\market_intelligence_router.py
+    line=199
+    class=None
+    function=market_industry_ranking
+    call=market_intelligence_service.get_industry_ranking
+    source=market_intelligence_service.get_industry_ranking()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\market_intelligence_router.py
+    line=213
+    class=None
+    function=market_heatmap
+    call=market_intelligence_service.get_heatmap
+    source=market_intelligence_service.get_heatmap()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\monitoring_router.py
+    line=281
+    class=None
+    function=platform_health
+    call=_get_learning_health
+    source=_get_learning_health()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\monitoring_router.py
+    line=145
+    class=None
+    function=_get_learning_health
+    call=get_learning_manager
+    source=get_learning_manager()
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=27
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("symbol")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=28
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("action", "HOLD")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=29
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("strength", 0.0)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=30
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("confidence")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=31
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("probability")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=34
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("timestamp")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=37
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("candidate_id")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=38
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("scanner")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=39
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("strategy")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=40
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("pattern")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=43
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("market_regime")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=44
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("expiry")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=45
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("spot")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=48
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("brain_score")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=49
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("prediction_score")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=52
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("entry")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=53
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("target")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=54
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("stoploss")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=55
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("risk_reward")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=58
+    class=None
+    function=map_signal
+    call=signal.get
+    source=signal.get("trace_id")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=68
+    class=None
+    function=map_latest_signal
+    call=map_signal
+    source=map_signal(signal)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=83
+    class=None
+    function=map_signal_explain
+    call=signal.get
+    source=signal.get("symbol")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=84
+    class=None
+    function=map_signal_explain
+    call=signal.get
+    source=signal.get("action", "HOLD")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=86
+    class=None
+    function=map_signal_explain
+    call=signal.get
+    source=signal.get("reason")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=87
+    class=None
+    function=map_signal_explain
+    call=signal.get
+    source=signal.get("scanner")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=88
+    class=None
+    function=map_signal_explain
+    call=signal.get
+    source=signal.get("pattern")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=89
+    class=None
+    function=map_signal_explain
+    call=signal.get
+    source=signal.get("market_regime")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=91
+    class=None
+    function=map_signal_explain
+    call=signal.get
+    source=signal.get("confidence")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=92
+    class=None
+    function=map_signal_explain
+    call=signal.get
+    source=signal.get("probability")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=93
+    class=None
+    function=map_signal_explain
+    call=signal.get
+    source=signal.get("brain_score")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=95
+    class=None
+    function=map_signal_explain
+    call=signal.get
+    source=signal.get("candidate_id")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=96
+    class=None
+    function=map_signal_explain
+    call=signal.get
+    source=signal.get("trace_id")
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=106
+    class=None
+    function=map_signal_history
+    call=map_signal
+    source=map_signal(item)
+[INTELLIGENCE CANDIDATE]
+    file=backend_v2\api\signal_mapper.py
+    line=116
+    class=None
+    function=map_signal_archive
+    call=map_signal
+    source=map_signal(item)
+[INFO] Potential downstream intelligence references=989
+
+========================================================================================================================
+13. B9.3.3 STRICT EDGE MATRIX
+========================================================================================================================
+[PROVEN] E11 — ResearchRuntime → ResearchManager reference
+[PROVEN] E12 — ResearchManager.evaluate_event() implementation
+[PROVEN] E13 — evaluate_event() contains downstream operations
+[PROVEN] E14 — evaluate_event() produces downstream events
+[OPEN] E15 — GOVERNANCE_AUDIT_EVENT ACTIVE consumer
+[PROVEN] E16 — MODEL_APPROVED_EVENT → ResearchRuntime
+[PROVEN] E17 — Downstream intelligence/decision references discovered
+
+========================================================================================================================
+14. B9.3.3 FINAL ARCHITECTURAL CLASSIFICATION
+========================================================================================================================
+[PASS] Layer 15 MODEL_APPROVED_EVENT → Layer 21 ResearchRuntime consumer boundary is proven.
+[PASS] ResearchManager.evaluate_event() implementation exists.
+[PASS] Research evaluate_event() performs identifiable downstream operations.
+[PASS] Research produces downstream event output.
+[WARNING] GOVERNANCE_AUDIT_EVENT remains an orphaned ACTIVE event.
+[PASS] Downstream intelligence/decision-related implementation references were discovered.
+[INFO] FINAL STATUS : B9_3_3_RESEARCH_TO_DOWNSTREAM_INTELLIGENCE_PROVEN
+
+========================================================================================================================
+15. EXECUTION SAFETY
+========================================================================================================================
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 production imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No LifecycleManager construction.
+[PASS] No FastAPI bootstrap.
+[PASS] No SchedulerRuntime construction.
+[PASS] No scheduler startup.
+[PASS] No WebSocket connection.
+[PASS] No broker connection.
+[PASS] No market-data request.
+[PASS] No order operation.
+[PASS] No source modification.
+
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_3_3_research_to_meta_downstream_reachability_report.txt

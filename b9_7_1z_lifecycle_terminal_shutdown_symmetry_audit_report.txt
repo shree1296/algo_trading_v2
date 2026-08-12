@@ -1,0 +1,1123 @@
+
+==============================================================================================================
+B9.7.1Z EXACT LIFECYCLE TERMINAL STATE / SHUTDOWN SYMMETRY AUDIT
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+MODE       : READ-ONLY LIFECYCLE TERMINAL-PATH AST DIAGNOSTIC
+RUNTIME    : NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+LIVE ORDER : NOT PERMITTED
+
+==============================================================================================================
+1. B9.7.1Z TARGET VALIDATION
+==============================================================================================================
+[PASS] C:\Users\Romala\algo_trading_v2 exists.
+[PASS] backend_v2 exists.
+[PASS] backend_v2\core\lifecycle.py exists.
+[PASS] backend_v2\core\application.py exists.
+
+==============================================================================================================
+2. READ-ONLY PYTHON SYNTAX VALIDATION
+==============================================================================================================
+[PASS] backend_v2\core\lifecycle.py parses successfully.
+[PASS] LifecycleManager class found.
+[INFO] LifecycleManager methods discovered: 64
+[METHOD] __init__ line=21 end=29
+[METHOD] _start_deferred_runtimes line=31 end=54
+[METHOD] _stop_deferred_runtimes line=56 end=63
+[METHOD] initialize_backtest_runtime line=65 end=96
+[METHOD] initialize_replay_runtime line=98 end=138
+[METHOD] bootstrap line=140 end=226
+[METHOD] _init_health_components line=228 end=241
+[METHOD] _rollback_layers line=243 end=297
+[METHOD] _bootstrap_layer0 line=302 end=307
+[METHOD] _bootstrap_layer1 line=309 end=396
+[METHOD] _bootstrap_layer2 line=398 end=453
+[METHOD] _bootstrap_layer3 line=455 end=506
+[METHOD] _bootstrap_layer4 line=508 end=537
+[METHOD] _bootstrap_layer5 line=539 end=559
+[METHOD] _bootstrap_layer6 line=561 end=599
+[METHOD] _bootstrap_layer7 line=601 end=650
+[METHOD] _bootstrap_layer8 line=652 end=685
+[METHOD] _bootstrap_layer9 line=687 end=784
+[METHOD] _bootstrap_layer10 line=786 end=845
+[METHOD] _bootstrap_layer11 line=847 end=882
+[METHOD] _bootstrap_layer12 line=884 end=911
+[METHOD] _bootstrap_layer13 line=913 end=996
+[METHOD] _bootstrap_layer14 line=998 end=1041
+[METHOD] _bootstrap_layer15 line=1043 end=1086
+[METHOD] _bootstrap_layer16 line=1088 end=1126
+[METHOD] _bootstrap_layer17 line=1128 end=1167
+[METHOD] _bootstrap_layer18 line=1169 end=1223
+[METHOD] _bootstrap_ev line=1225 end=1255
+[METHOD] _bootstrap_layer19 line=1257 end=1317
+[METHOD] _bootstrap_layer20 line=1319 end=1347
+[METHOD] _bootstrap_layer21 line=1349 end=1371
+[METHOD] _bootstrap_layer22 line=1373 end=1399
+[METHOD] _bootstrap_layer23 line=1401 end=1422
+[METHOD] _wire_layer5_pipeline line=1427 end=1517
+[METHOD] _collect_bootstrap_result line=1519 end=1527
+[METHOD] _shutdown_layer1 line=1532 end=1539
+[METHOD] _shutdown_layer2 line=1540 end=1547
+[METHOD] _shutdown_layer3 line=1548 end=1555
+[METHOD] _shutdown_layer4 line=1556 end=1562
+[METHOD] _shutdown_layer5 line=1563 end=1569
+[METHOD] _shutdown_layer6 line=1570 end=1576
+[METHOD] _shutdown_layer7 line=1577 end=1583
+[METHOD] _shutdown_layer8 line=1584 end=1590
+[METHOD] _shutdown_layer9 line=1591 end=1597
+[METHOD] _shutdown_layer10 line=1598 end=1604
+[METHOD] _shutdown_layer11 line=1605 end=1611
+[METHOD] _shutdown_layer12 line=1612 end=1618
+[METHOD] _shutdown_layer13 line=1619 end=1625
+[METHOD] _shutdown_layer14 line=1626 end=1632
+[METHOD] _shutdown_layer15 line=1633 end=1639
+[METHOD] _shutdown_layer16 line=1640 end=1646
+[METHOD] _shutdown_layer17 line=1647 end=1653
+[METHOD] _shutdown_layer18 line=1654 end=1660
+[METHOD] _shutdown_layer19 line=1661 end=1667
+[METHOD] _shutdown_layer20 line=1668 end=1674
+[METHOD] _shutdown_layer21 line=1675 end=1681
+[METHOD] _shutdown_layer22 line=1682 end=1688
+[METHOD] _shutdown_layer23 line=1689 end=1695
+[METHOD] set_event_loop line=1700 end=1704
+[METHOD] get_or_initialize_layer1 line=1706 end=1716
+[METHOD] shutdown line=1718 end=1766
+[METHOD] is_live_trading_mode line=1768 end=1769
+[METHOD] get_runtime_mode_name line=1771 end=1772
+[METHOD] runtime_mode_report line=1774 end=1775
+
+==============================================================================================================
+3. EXACT LIFECYCLE TERMINAL / SHUTDOWN METHOD DISCOVERY
+==============================================================================================================
+[TERMINAL METHOD] _stop_deferred_runtimes line=56 end=63
+[TERMINAL METHOD] _shutdown_layer1 line=1532 end=1539
+[TERMINAL METHOD] _shutdown_layer2 line=1540 end=1547
+[TERMINAL METHOD] _shutdown_layer3 line=1548 end=1555
+[TERMINAL METHOD] _shutdown_layer4 line=1556 end=1562
+[TERMINAL METHOD] _shutdown_layer5 line=1563 end=1569
+[TERMINAL METHOD] _shutdown_layer6 line=1570 end=1576
+[TERMINAL METHOD] _shutdown_layer7 line=1577 end=1583
+[TERMINAL METHOD] _shutdown_layer8 line=1584 end=1590
+[TERMINAL METHOD] _shutdown_layer9 line=1591 end=1597
+[TERMINAL METHOD] _shutdown_layer10 line=1598 end=1604
+[TERMINAL METHOD] _shutdown_layer11 line=1605 end=1611
+[TERMINAL METHOD] _shutdown_layer12 line=1612 end=1618
+[TERMINAL METHOD] _shutdown_layer13 line=1619 end=1625
+[TERMINAL METHOD] _shutdown_layer14 line=1626 end=1632
+[TERMINAL METHOD] _shutdown_layer15 line=1633 end=1639
+[TERMINAL METHOD] _shutdown_layer16 line=1640 end=1646
+[TERMINAL METHOD] _shutdown_layer17 line=1647 end=1653
+[TERMINAL METHOD] _shutdown_layer18 line=1654 end=1660
+[TERMINAL METHOD] _shutdown_layer19 line=1661 end=1667
+[TERMINAL METHOD] _shutdown_layer20 line=1668 end=1674
+[TERMINAL METHOD] _shutdown_layer21 line=1675 end=1681
+[TERMINAL METHOD] _shutdown_layer22 line=1682 end=1688
+[TERMINAL METHOD] _shutdown_layer23 line=1689 end=1695
+[TERMINAL METHOD] shutdown line=1718 end=1766
+[INFO] Lifecycle terminal/shutdown candidates: 25
+
+==============================================================================================================
+4. EXACT _stop_deferred_runtimes() AST BODY
+==============================================================================================================
+[NODE 00] line=57 type=For
+    for runtime in reversed(self._deferred_runtimes):
+    try:
+        if hasattr(runtime, 'stop'):
+            runtime.stop()
+        logger.info('✅ Stopped deferred runtime: %s', runtime.__class__.__name__)
+    except Exception:
+        logger.exception('Failed to stop deferred runtime: %s', runtime.__class__.__name__)
+
+==============================================================================================================
+4. EXACT _shutdown_layer1() AST BODY
+==============================================================================================================
+[NODE 00] line=1533 type=For
+    for name in ['market_feed', 'subscription_manager', 'market_snapshot_service', 'market_status_service']:
+    svc = self.service_registry.get(name)
+    if svc and hasattr(svc, 'stop'):
+        try:
+            svc.stop()
+        except Exception:
+            pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer2() AST BODY
+==============================================================================================================
+[NODE 00] line=1541 type=For
+    for name in ['scheduler', 'heartbeat', 'runtime_manager']:
+    svc = self.service_registry.get(name)
+    if svc and hasattr(svc, 'stop'):
+        try:
+            svc.stop()
+        except Exception:
+            pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer3() AST BODY
+==============================================================================================================
+[NODE 00] line=1549 type=For
+    for name in ['intraday_runtime', 'insights_runtime']:
+    svc = self.service_registry.get(name)
+    if svc and hasattr(svc, 'stop'):
+        try:
+            svc.stop()
+        except Exception:
+            pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer4() AST BODY
+==============================================================================================================
+[NODE 00] line=1557 type=Assign
+    svc = self.service_registry.get('feature_manager')
+[NODE 01] line=1558 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer5() AST BODY
+==============================================================================================================
+[NODE 00] line=1564 type=Assign
+    svc = self.service_registry.get('scanner_manager')
+[NODE 01] line=1565 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer6() AST BODY
+==============================================================================================================
+[NODE 00] line=1571 type=Assign
+    svc = self.service_registry.get('probability_manager')
+[NODE 01] line=1572 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer7() AST BODY
+==============================================================================================================
+[NODE 00] line=1578 type=Assign
+    svc = self.service_registry.get('signal_manager')
+[NODE 01] line=1579 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer8() AST BODY
+==============================================================================================================
+[NODE 00] line=1585 type=Assign
+    svc = self.service_registry.get('risk_manager')
+[NODE 01] line=1586 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer9() AST BODY
+==============================================================================================================
+[NODE 00] line=1592 type=Assign
+    svc = self.service_registry.get('execution_manager')
+[NODE 01] line=1593 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer10() AST BODY
+==============================================================================================================
+[NODE 00] line=1599 type=Assign
+    svc = self.service_registry.get('outcome_manager')
+[NODE 01] line=1600 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer11() AST BODY
+==============================================================================================================
+[NODE 00] line=1606 type=Assign
+    svc = self.service_registry.get('analytics_manager')
+[NODE 01] line=1607 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer12() AST BODY
+==============================================================================================================
+[NODE 00] line=1613 type=Assign
+    svc = self.service_registry.get('pattern_manager')
+[NODE 01] line=1614 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer13() AST BODY
+==============================================================================================================
+[NODE 00] line=1620 type=Assign
+    svc = self.service_registry.get('library_manager')
+[NODE 01] line=1621 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer14() AST BODY
+==============================================================================================================
+[NODE 00] line=1627 type=Assign
+    svc = self.service_registry.get('learning_manager')
+[NODE 01] line=1628 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer15() AST BODY
+==============================================================================================================
+[NODE 00] line=1634 type=Assign
+    svc = self.service_registry.get('governance_manager')
+[NODE 01] line=1635 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer16() AST BODY
+==============================================================================================================
+[NODE 00] line=1641 type=Assign
+    svc = self.service_registry.get('explanation_manager')
+[NODE 01] line=1642 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer17() AST BODY
+==============================================================================================================
+[NODE 00] line=1648 type=Assign
+    svc = self.service_registry.get('strategy_manager')
+[NODE 01] line=1649 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer18() AST BODY
+==============================================================================================================
+[NODE 00] line=1655 type=Assign
+    svc = self.service_registry.get('portfolio_manager')
+[NODE 01] line=1656 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer19() AST BODY
+==============================================================================================================
+[NODE 00] line=1662 type=Assign
+    svc = self.service_registry.get('capital_manager')
+[NODE 01] line=1663 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer20() AST BODY
+==============================================================================================================
+[NODE 00] line=1669 type=Assign
+    svc = self.service_registry.get('market_memory_manager')
+[NODE 01] line=1670 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer21() AST BODY
+==============================================================================================================
+[NODE 00] line=1676 type=Assign
+    svc = self.service_registry.get('research_manager')
+[NODE 01] line=1677 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer22() AST BODY
+==============================================================================================================
+[NODE 00] line=1683 type=Assign
+    svc = self.service_registry.get('promotion_manager')
+[NODE 01] line=1684 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT _shutdown_layer23() AST BODY
+==============================================================================================================
+[NODE 00] line=1690 type=Assign
+    svc = self.service_registry.get('monitoring_manager')
+[NODE 01] line=1691 type=If
+    if svc and hasattr(svc, 'stop'):
+    try:
+        svc.stop()
+    except Exception:
+        pass
+
+==============================================================================================================
+4. EXACT shutdown() AST BODY
+==============================================================================================================
+[NODE 00] line=1719 type=Expr
+    logger.info('Lifecycle shutdown requested')
+[NODE 01] line=1720 type=Assign
+    shutdown_order = [('layer23', self._shutdown_layer23), ('layer22', self._shutdown_layer22), ('layer21', self._shutdown_layer21), ('layer20', self._shutdown_layer20), ('layer19', self._shutdown_layer19), ('layer18', self._shutdown_layer18), ('layer17', self._shutdown_layer17), ('layer16', self._shutdown_layer16), ('layer15', self._shutdown_layer15), ('layer14', self._shutdown_layer14), ('layer13', self._shutdown_layer13), ('layer12', self._shutdown_layer12), ('layer11', self._shutdown_layer11), ('layer10', self._shutdown_layer10), ('layer9', self._shutdown_layer9), ('layer8', self._shutdown_layer8), ('layer7', self._shutdown_layer7), ('layer6', self._shutdown_layer6), ('layer5', self._shutdown_layer5), ('layer4', self._shutdown_layer4), ('layer3', self._shutdown_layer3), ('layer2', self._shutdown_layer2), ('layer1', self._shutdown_layer1), ('layer0', lambda: None)]
+[NODE 02] line=1746 type=For
+    for name, shutdown_func in shutdown_order:
+    try:
+        shutdown_func()
+        logger.info(f'Shutdown {name} completed')
+    except Exception:
+        logger.exception(f'Error shutting down {name}')
+[NODE 03] line=1753 type=Expr
+    self._stop_deferred_runtimes()
+[NODE 04] line=1755 type=Assign
+    event_bus = self.service_registry.get('event_bus')
+[NODE 05] line=1756 type=If
+    if event_bus:
+    try:
+        await event_bus.shutdown()
+    except Exception:
+        logger.exception('EventBus shutdown failed')
+[NODE 06] line=1762 type=Expr
+    self.service_registry.clear()
+[NODE 07] line=1763 type=Expr
+    self.dependency_container.clear()
+[NODE 08] line=1764 type=Assign
+    self._deferred_runtimes = []
+[NODE 09] line=1765 type=Assign
+    LifecycleManager._bootstrapped = False
+[NODE 10] line=1766 type=Assign
+    LifecycleManager._bootstrap_complete = False
+
+==============================================================================================================
+5. TERMINAL / SHUTDOWN EXECUTABLE CALL GRAPH
+==============================================================================================================
+
+[METHOD] _stop_deferred_runtimes
+[CALL] _stop_deferred_runtimes:57
+    method=reversed
+    call=reversed(self._deferred_runtimes)
+[CALL] _stop_deferred_runtimes:59
+    method=hasattr
+    call=hasattr(runtime, 'stop')
+[CALL] _stop_deferred_runtimes:61
+    method=info
+    call=logger.info('✅ Stopped deferred runtime: %s', runtime.__class__.__name__)
+[CALL] _stop_deferred_runtimes:60
+    method=stop
+    call=runtime.stop()
+[CALL] _stop_deferred_runtimes:63
+    method=exception
+    call=logger.exception('Failed to stop deferred runtime: %s', runtime.__class__.__name__)
+
+[METHOD] _shutdown_layer1
+[CALL] _shutdown_layer1:1534
+    method=get
+    call=self.service_registry.get(name)
+[CALL] _shutdown_layer1:1535
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer1:1537
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer2
+[CALL] _shutdown_layer2:1542
+    method=get
+    call=self.service_registry.get(name)
+[CALL] _shutdown_layer2:1543
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer2:1545
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer3
+[CALL] _shutdown_layer3:1550
+    method=get
+    call=self.service_registry.get(name)
+[CALL] _shutdown_layer3:1551
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer3:1553
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer4
+[CALL] _shutdown_layer4:1557
+    method=get
+    call=self.service_registry.get('feature_manager')
+[CALL] _shutdown_layer4:1558
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer4:1560
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer5
+[CALL] _shutdown_layer5:1564
+    method=get
+    call=self.service_registry.get('scanner_manager')
+[CALL] _shutdown_layer5:1565
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer5:1567
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer6
+[CALL] _shutdown_layer6:1571
+    method=get
+    call=self.service_registry.get('probability_manager')
+[CALL] _shutdown_layer6:1572
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer6:1574
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer7
+[CALL] _shutdown_layer7:1578
+    method=get
+    call=self.service_registry.get('signal_manager')
+[CALL] _shutdown_layer7:1579
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer7:1581
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer8
+[CALL] _shutdown_layer8:1585
+    method=get
+    call=self.service_registry.get('risk_manager')
+[CALL] _shutdown_layer8:1586
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer8:1588
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer9
+[CALL] _shutdown_layer9:1592
+    method=get
+    call=self.service_registry.get('execution_manager')
+[CALL] _shutdown_layer9:1593
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer9:1595
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer10
+[CALL] _shutdown_layer10:1599
+    method=get
+    call=self.service_registry.get('outcome_manager')
+[CALL] _shutdown_layer10:1600
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer10:1602
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer11
+[CALL] _shutdown_layer11:1606
+    method=get
+    call=self.service_registry.get('analytics_manager')
+[CALL] _shutdown_layer11:1607
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer11:1609
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer12
+[CALL] _shutdown_layer12:1613
+    method=get
+    call=self.service_registry.get('pattern_manager')
+[CALL] _shutdown_layer12:1614
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer12:1616
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer13
+[CALL] _shutdown_layer13:1620
+    method=get
+    call=self.service_registry.get('library_manager')
+[CALL] _shutdown_layer13:1621
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer13:1623
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer14
+[CALL] _shutdown_layer14:1627
+    method=get
+    call=self.service_registry.get('learning_manager')
+[CALL] _shutdown_layer14:1628
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer14:1630
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer15
+[CALL] _shutdown_layer15:1634
+    method=get
+    call=self.service_registry.get('governance_manager')
+[CALL] _shutdown_layer15:1635
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer15:1637
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer16
+[CALL] _shutdown_layer16:1641
+    method=get
+    call=self.service_registry.get('explanation_manager')
+[CALL] _shutdown_layer16:1642
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer16:1644
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer17
+[CALL] _shutdown_layer17:1648
+    method=get
+    call=self.service_registry.get('strategy_manager')
+[CALL] _shutdown_layer17:1649
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer17:1651
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer18
+[CALL] _shutdown_layer18:1655
+    method=get
+    call=self.service_registry.get('portfolio_manager')
+[CALL] _shutdown_layer18:1656
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer18:1658
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer19
+[CALL] _shutdown_layer19:1662
+    method=get
+    call=self.service_registry.get('capital_manager')
+[CALL] _shutdown_layer19:1663
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer19:1665
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer20
+[CALL] _shutdown_layer20:1669
+    method=get
+    call=self.service_registry.get('market_memory_manager')
+[CALL] _shutdown_layer20:1670
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer20:1672
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer21
+[CALL] _shutdown_layer21:1676
+    method=get
+    call=self.service_registry.get('research_manager')
+[CALL] _shutdown_layer21:1677
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer21:1679
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer22
+[CALL] _shutdown_layer22:1683
+    method=get
+    call=self.service_registry.get('promotion_manager')
+[CALL] _shutdown_layer22:1684
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer22:1686
+    method=stop
+    call=svc.stop()
+
+[METHOD] _shutdown_layer23
+[CALL] _shutdown_layer23:1690
+    method=get
+    call=self.service_registry.get('monitoring_manager')
+[CALL] _shutdown_layer23:1691
+    method=hasattr
+    call=hasattr(svc, 'stop')
+[CALL] _shutdown_layer23:1693
+    method=stop
+    call=svc.stop()
+
+[METHOD] shutdown
+[CALL] shutdown:1719
+    method=info
+    call=logger.info('Lifecycle shutdown requested')
+[CALL] shutdown:1753
+    method=_stop_deferred_runtimes
+    call=self._stop_deferred_runtimes()
+[CALL] shutdown:1755
+    method=get
+    call=self.service_registry.get('event_bus')
+[CALL] shutdown:1762
+    method=clear
+    call=self.service_registry.clear()
+[CALL] shutdown:1763
+    method=clear
+    call=self.dependency_container.clear()
+[CALL] shutdown:1748
+    method=shutdown_func
+    call=shutdown_func()
+[CALL] shutdown:1749
+    method=info
+    call=logger.info(f'Shutdown {name} completed')
+[CALL] shutdown:1751
+    method=exception
+    call=logger.exception(f'Error shutting down {name}')
+[CALL] shutdown:1758
+    method=shutdown
+    call=event_bus.shutdown()
+[CALL] shutdown:1760
+    method=exception
+    call=logger.exception('EventBus shutdown failed')
+[INFO] Terminal executable calls discovered: 84
+
+==============================================================================================================
+6. EXACT LAYER SHUTDOWN ORDER RECOVERY
+==============================================================================================================
+[WARNING] No layer-specific shutdown calls recovered from terminal methods.
+
+==============================================================================================================
+7. LAYER 23 SHUTDOWN SYMMETRY AUDIT
+==============================================================================================================
+[L23 TERMINAL REF] _shutdown_layer23:1690
+    self.service_registry.get('monitoring_manager')
+[PASS] Layer 23 terminal/shutdown reference found.
+
+==============================================================================================================
+8. DEFERRED RUNTIME SHUTDOWN AUDIT
+==============================================================================================================
+[DEFERRED SHUTDOWN REF] _stop_deferred_runtimes:57
+    reversed(self._deferred_runtimes)
+[DEFERRED SHUTDOWN REF] shutdown:1753
+    self._stop_deferred_runtimes()
+[PASS] Deferred runtime shutdown path found.
+
+==============================================================================================================
+9. BOOTSTRAP TERMINAL STATE RESET AUDIT
+==============================================================================================================
+[WARNING] No bootstrap terminal-state reset assignment was recovered.
+
+==============================================================================================================
+10. SERVICE REGISTRY / DEPENDENCY CONTAINER CLEANUP AUDIT
+==============================================================================================================
+[REGISTRY CLEANUP REF] _shutdown_layer1:1534
+    self.service_registry.get(name)
+[REGISTRY CLEANUP REF] _shutdown_layer2:1542
+    self.service_registry.get(name)
+[REGISTRY CLEANUP REF] _shutdown_layer3:1550
+    self.service_registry.get(name)
+[REGISTRY CLEANUP REF] _shutdown_layer4:1557
+    self.service_registry.get('feature_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer5:1564
+    self.service_registry.get('scanner_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer6:1571
+    self.service_registry.get('probability_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer7:1578
+    self.service_registry.get('signal_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer8:1585
+    self.service_registry.get('risk_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer9:1592
+    self.service_registry.get('execution_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer10:1599
+    self.service_registry.get('outcome_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer11:1606
+    self.service_registry.get('analytics_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer12:1613
+    self.service_registry.get('pattern_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer13:1620
+    self.service_registry.get('library_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer14:1627
+    self.service_registry.get('learning_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer15:1634
+    self.service_registry.get('governance_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer16:1641
+    self.service_registry.get('explanation_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer17:1648
+    self.service_registry.get('strategy_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer18:1655
+    self.service_registry.get('portfolio_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer19:1662
+    self.service_registry.get('capital_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer20:1669
+    self.service_registry.get('market_memory_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer21:1676
+    self.service_registry.get('research_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer22:1683
+    self.service_registry.get('promotion_manager')
+[REGISTRY CLEANUP REF] _shutdown_layer23:1690
+    self.service_registry.get('monitoring_manager')
+[REGISTRY CLEANUP REF] shutdown:1755
+    self.service_registry.get('event_bus')
+[REGISTRY CLEANUP REF] shutdown:1762
+    self.service_registry.clear()
+[REGISTRY CLEANUP REF] shutdown:1763
+    self.dependency_container.clear()
+[INFO] Registry/container terminal references: 26
+
+==============================================================================================================
+11. BOOTSTRAP ROLLBACK -> TERMINAL SHUTDOWN SYMMETRY
+==============================================================================================================
+[PASS] _rollback_layers() found at line 243.
+[ROLLBACK CALL] line=245
+    reversed(initialized)
+[ROLLBACK CALL] line=295
+    logger.info(f'Rolled back {layer_name}')
+[ROLLBACK CALL] line=297
+    logger.exception(f'Failed to rollback {layer_name}')
+[ROLLBACK CALL] line=250
+    self._shutdown_layer1()
+[ROLLBACK CALL] line=252
+    self._shutdown_layer2()
+[ROLLBACK CALL] line=254
+    self._shutdown_layer3()
+[ROLLBACK CALL] line=256
+    self._shutdown_layer4()
+[ROLLBACK CALL] line=258
+    self._shutdown_layer5()
+[ROLLBACK CALL] line=260
+    self._shutdown_layer6()
+[ROLLBACK CALL] line=262
+    self._shutdown_layer7()
+[ROLLBACK CALL] line=264
+    self._shutdown_layer8()
+[ROLLBACK CALL] line=266
+    self._shutdown_layer9()
+[ROLLBACK CALL] line=268
+    self._shutdown_layer10()
+[ROLLBACK CALL] line=270
+    self._shutdown_layer11()
+[ROLLBACK CALL] line=272
+    self._shutdown_layer12()
+[ROLLBACK CALL] line=274
+    self._shutdown_layer13()
+[ROLLBACK CALL] line=276
+    self._shutdown_layer14()
+[ROLLBACK CALL] line=278
+    self._shutdown_layer15()
+[ROLLBACK CALL] line=280
+    self._shutdown_layer16()
+[ROLLBACK CALL] line=282
+    self._shutdown_layer17()
+[ROLLBACK CALL] line=284
+    self._shutdown_layer18()
+[ROLLBACK CALL] line=286
+    self._shutdown_layer19()
+[ROLLBACK CALL] line=288
+    self._shutdown_layer20()
+[ROLLBACK CALL] line=290
+    self._shutdown_layer21()
+[ROLLBACK CALL] line=292
+    self._shutdown_layer22()
+[ROLLBACK CALL] line=294
+    self._shutdown_layer23()
+[INFO] Rollback executable calls: 26
+
+==============================================================================================================
+12. APPLICATION LIFESPAN -> BOOTSTRAP / SHUTDOWN TRACE
+==============================================================================================================
+[PASS] backend_v2\core\application.py parses successfully.
+[APPLICATION LIFESPAN CALL] line=151
+    lifecycle_manager.bootstrap()
+[APPLICATION LIFESPAN CALL] line=302
+    market_commentary_runtime.stop()
+[APPLICATION LIFESPAN CALL] line=303
+    market_leaders_runtime.stop()
+[APPLICATION LIFESPAN CALL] line=304
+    heatmap_runtime.stop()
+[APPLICATION LIFESPAN CALL] line=305
+    industry_ranking_runtime.stop()
+[APPLICATION LIFESPAN CALL] line=306
+    money_flow_runtime.stop()
+[APPLICATION LIFESPAN CALL] line=307
+    relative_strength_runtime.stop()
+[APPLICATION LIFESPAN CALL] line=308
+    composite_runtime.stop()
+[APPLICATION LIFESPAN CALL] line=309
+    sector_rotation_runtime.stop()
+[APPLICATION LIFESPAN CALL] line=310
+    breadth_runtime.stop()
+[APPLICATION LIFESPAN CALL] line=311
+    regime_runtime.stop()
+[APPLICATION LIFESPAN CALL] line=312
+    market_intelligence_service.stop()
+[APPLICATION LIFESPAN CALL] line=313
+    portfolio_service.stop()
+[APPLICATION LIFESPAN CALL] line=314
+    opportunities_service.stop()
+[APPLICATION LIFESPAN CALL] line=319
+    dashboard_header_service.stop()
+[APPLICATION LIFESPAN CALL] line=320
+    current_decision_service.stop()
+[APPLICATION LIFESPAN CALL] line=321
+    engine_trace_recorder.stop()
+[APPLICATION LIFESPAN CALL] line=322
+    bot_log_service.stop()
+[APPLICATION LIFESPAN CALL] line=323
+    app_lifecycle.shutdown()
+[APPLICATION LIFESPAN CALL] line=124
+    scheduler.register_task('cleanup_stale_quotes', cleanup_stale_quotes, interval=60)
+[APPLICATION LIFESPAN CALL] line=125
+    logger.info('cleanup_stale_quotes scheduled every 60s')
+[APPLICATION LIFESPAN CALL] line=317
+    learning_service.stop()
+[APPLICATION LIFESPAN CALL] line=324
+    lifecycle_manager.shutdown()
+[APPLICATION LIFESPAN CALL] line=127
+    logger.exception('Failed to register cleanup_stale_quotes')
+[INFO] Application lifecycle terminal calls: 24
+
+==============================================================================================================
+13. APPLICATION LIFESPAN FUNCTION STRUCTURE
+==============================================================================================================
+[PASS] backend_v2\core\application.py parses successfully.
+[APPLICATION FUNCTION] lifespan line=139 end=325
+    [NODE] line=140 'Lifecycle hook for startup and shutdown orchestration.'
+    [NODE] line=141 from .registry import ServiceRegistry
+    [NODE] line=142 from .dependency_container import DependencyContainer
+    [NODE] line=144 lifecycle_manager = LifecycleManager(service_registry=ServiceRegistry(), dependency_container=DependencyContainer())
+    [NODE] line=148 app.state.lifecycle_manager = lifecycle_manager
+    [NODE] line=149 logger.info('Starting backend_v2 application')
+    [NODE] line=150 try:
+    lifecycle_manager.bootstrap()
+    try:
+        svc_registry = lifecycle_manager.service_registry
+        if svc_registry is not None:
+            svc_registry.register('bot_log_service', bot_log_service)
+            svc_registry.register('current_decision_service', current_decision_service)
+            svc_registry.register('dashboard_header_service', dashboard_header_service)
+            svc_registry.register('opportunities_service', opportunities_service)
+            svc_registry.register('portfolio_service', portfolio_service)
+            svc_registry.register('learning_service', learning_service)
+            svc_registry.register('breadth_runtime', breadth_runtime)
+            svc_registry.register('regime_runtime', regime_runtime)
+            svc_registry.register('composite_runtime', composite_runtime)
+            svc_registry.register('sector_rotation_runtime', sector_rotation_runtime)
+            svc_registry.register('relative_strength_runtime', relative_strength_runtime)
+            svc_registry.register('money_flow_runtime', money_flow_runtime)
+            svc_registry.register('industry_ranking_runtime', industry_ranking_runtime)
+            svc_registry.register('heatmap_runtime', heatmap_runtime)
+            svc_registry.register('market_leaders_runtime', market_leaders_runtime)
+            svc_registry.register('market_commentary_runtime', market_commentary_runtime)
+            try:
+                from backend_v2.services.broker_status_service import broker_status_service
+                svc_registry.register('broker_status_service', broker_status_service)
+            except Exception:
+                logger.debug('Optional broker_status_service import/register failed')
+            try:
+                from backend_v2.services.shadow_dashboard_service import shadow_dashboard_service
+                svc_registry.register('shadow_dashboard_service', shadow_dashboard_service)
+            except Exception:
+                logger.debug('Optional shadow_dashboard_service import/register failed')
+    except Exception:
+        logger.exception('Failed to register module-level singleton services into ServiceRegistry')
+    logger.debug('Registered services after bootstrap:')
+    for name in sorted(lifecycle_manager.service_registry.all().keys()):
+        logger.debug('  - %s', name)
+    logger.info('Initializing Layer 1 services...')
+    lifecycle_manager.get_or_initialize_layer1()
+    from backend_v2.core.runtime_mode import is_live_trading
+    if not is_live_trading():
+        lifecycle_manager.initialize_backtest_runtime()
+        lifecycle_manager.initialize_replay_runtime()
+    else:
+        logger.info('LIVE_TRADING mode: skipping backtest/replay runtime initialization')
+    try:
+        from backend_v2.layer1_market.market_state import load_last_known_quotes_from_disk
+        idx_cnt, opt_cnt = load_last_known_quotes_from_disk()
+        logger.info('Loaded last-known quotes from disk: %d indices, %d option quotes', idx_cnt, opt_cnt)
+    except Exception:
+        logger.exception('Failed to load last-known quotes from disk during startup')
+    _start_runtime_services(lifecycle_manager)
+    loop = asyncio.get_running_loop()
+    lifecycle_manager.set_event_loop(loop)
+    if lifecycle_manager.dependency_container:
+        set_dependency_container(lifecycle_manager.dependency_container)
+    try:
+        from backend_v2.core.dependencies import get_enterprise_event_bus
+        get_enterprise_event_bus()
+        logger.info('Enterprise Event Bus registered in DI container')
+    except Exception:
+        logger.exception('Failed to initialize Enterprise Event Bus')
+    try:
+        liquidity_filter = lifecycle_manager.service_registry.get('liquidity_filter')
+        if liquidity_filter is not None and hasattr(liquidity_filter, 'initialize'):
+            liquidity_filter.initialize()
+            logger.info('LiquidityFilter initialized during lifespan')
+    except Exception:
+        logger.exception('Failed to initialize LiquidityFilter')
+    try:
+        outcome_runtime = None
+        if getattr(lifecycle_manager, 'service_registry', None):
+            outcome_runtime = lifecycle_manager.service_registry.get('outcome_runtime')
+        if outcome_runtime is not None and hasattr(outcome_runtime, 'initialize'):
+            outcome_runtime.initialize()
+    except Exception:
+        logger.exception('Failed to initialize OutcomeRuntime')
+    bot_log_service.start()
+    engine_trace_recorder.start()
+    current_decision_service.start()
+    dashboard_header_service.start()
+    opportunities_service.start()
+    portfolio_service.start()
+    breadth_runtime.start()
+    regime_runtime.start()
+    composite_runtime.start()
+    sector_rotation_runtime.start()
+    relative_strength_runtime.start()
+    money_flow_runtime.start()
+    industry_ranking_runtime.start()
+    heatmap_runtime.start()
+    market_leaders_runtime.start()
+    market_commentary_runtime.start()
+    market_intelligence_service.start()
+    from backend_v2.core.runtime_mode import is_live_trading
+    if not is_live_trading():
+        learning_service.start()
+    yield
+finally:
+    market_commentary_runtime.stop()
+    market_leaders_runtime.stop()
+    heatmap_runtime.stop()
+    industry_ranking_runtime.stop()
+    money_flow_runtime.stop()
+    relative_strength_runtime.stop()
+    composite_runtime.stop()
+    sector_rotation_runtime.stop()
+    breadth_runtime.stop()
+    regime_runtime.stop()
+    market_intelligence_service.stop()
+    portfolio_service.stop()
+    opportunities_service.stop()
+    from backend_v2.core.runtime_mode import is_live_trading
+    if not is_live_trading():
+        learning_service.stop()
+    dashboard_header_service.stop()
+    current_decision_service.stop()
+    engine_trace_recorder.stop()
+    bot_log_service.stop()
+    app_lifecycle.shutdown()
+    await lifecycle_manager.shutdown()
+    logger.info('Shutting down backend_v2 application')
+[INFO] Application lifecycle functions: 1
+
+==============================================================================================================
+14. BOOTSTRAP ORDER vs SHUTDOWN ORDER COMPARISON
+==============================================================================================================
+[BOOTSTRAP ORDER] ['layer0', 'layer1', 'layer2', 'layer3', 'layer4', 'layer5', 'layer6', 'layer7', 'layer8', 'layer9', 'ev', 'layer10', 'layer11', 'layer12', 'layer13', 'layer14', 'layer15', 'layer16', 'layer17', 'layer18', 'layer19', 'layer20', 'layer21', 'layer22', 'layer23']
+[SHUTDOWN CALLS] []
+[WARNING] No layer-specific shutdown calls recovered.
+
+==============================================================================================================
+15. B9.7.1Z TERMINAL LIFECYCLE CLASSIFICATION
+==============================================================================================================
+[PASS] Lifecycle terminal/shutdown method boundary exists.
+[WARNING] Layer-specific shutdown dispatch was not proven.
+[PASS] Layer 23 shutdown symmetry is proven.
+[PASS] Deferred runtime shutdown is present.
+[WARNING] Bootstrap terminal-state reset is not proven.
+[INFO] Registry/container cleanup activity exists.
+[PASS] Application lifecycle contains bootstrap/shutdown-related calls.
+[INFO] FINAL STATUS : L23_AND_DEFERRED_RUNTIME_SHUTDOWN_PROVEN
+
+==============================================================================================================
+16. B9.7.1Z FINAL DIAGNOSTIC CLASSIFICATION
+==============================================================================================================
+STATUS: PASS — LAYER 23 AND DEFERRED RUNTIME SHUTDOWN PATHS VERIFIED.
+
+NEXT ACTION:
+Inspect application lifespan ownership of the bootstrap/shutdown sequence.
+Do NOT create Layer 24.
+
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_7_1z_lifecycle_terminal_shutdown_symmetry_audit_report.txt
+
+SAFETY:
+[PASS] Read-only AST inspection.
+[PASS] No source modification.
+[PASS] No application import.
+[PASS] No LifecycleManager.bootstrap().
+[PASS] No shutdown execution.
+[PASS] No scheduler startup.
+[PASS] No pytest.
+[PASS] No broker contact.
+[PASS] No WebSocket startup.
+[PASS] No market-data request.
+[PASS] No live order.

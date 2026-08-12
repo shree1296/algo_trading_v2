@@ -1,0 +1,172 @@
+# B4 LEARNING DATASET IDENTITY AUDIT
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Timestamp  : 2026-08-12T11:22:26.787117
+MODE       : READ-ONLY + ISOLATED TESTS
+RUNTIME    : APPLICATION NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+LIVE ORDER : NOT PERMITTED
+
+==============================================================================================================
+1. TARGETED STATIC HEALTH
+==============================================================================================================
+[PASS] All B4 target production/test files parse successfully.
+
+==============================================================================================================
+2. CANONICAL LEARNING-DATASET IDENTITY CONTRACT
+==============================================================================================================
+trace_id
+    Lifecycle identity.
+    Must be preserved exactly.
+
+execution_identity
+    Execution-attempt identity.
+    Must be preserved exactly.
+
+decision_trace_id
+    Explicit DecisionTrace artifact identity.
+    Must be used as the ONLY DecisionTrace resolver selector.
+
+==============================================================================================================
+3. LEARNING DATASET BUILDER CONTRACT
+==============================================================================================================
+backend_v2\layer10_outcomes\learning_dataset_builder.py:13 [DecisionTrace] B5 (Option D): the row additionally carries the explicit DecisionTrace
+backend_v2\layer10_outcomes\learning_dataset_builder.py:14 [decision_trace_id] reference (``decision_trace_id``) plus its resolution status. The builder
+backend_v2\layer10_outcomes\learning_dataset_builder.py:14 [trace_id] reference (``decision_trace_id``) plus its resolution status. The builder
+backend_v2\layer10_outcomes\learning_dataset_builder.py:16 [resolver] a resolver is supplied, resolves it against the EV persistence owner (the
+backend_v2\layer10_outcomes\learning_dataset_builder.py:17 [DecisionTrace] sole DecisionTrace owner). It NEVER reconstructs or infers a DecisionTrace
+backend_v2\layer10_outcomes\learning_dataset_builder.py:18 [trace_id] and NEVER selects by ``lifecycle_trace_id``.
+backend_v2\layer10_outcomes\learning_dataset_builder.py:18 [lifecycle_trace_id] and NEVER selects by ``lifecycle_trace_id``.
+backend_v2\layer10_outcomes\learning_dataset_builder.py:21 [resolver] def __init__(self, resolver: Callable[[str], dict[str, Any] | None] | None = None) -> None:
+backend_v2\layer10_outcomes\learning_dataset_builder.py:22 [resolver] """Optionally accept a deterministic resolver (e.g. EVRepository.get_decision_trace).
+backend_v2\layer10_outcomes\learning_dataset_builder.py:24 [decision_trace_id] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+backend_v2\layer10_outcomes\learning_dataset_builder.py:24 [trace_id] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+backend_v2\layer10_outcomes\learning_dataset_builder.py:24 [resolver] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+backend_v2\layer10_outcomes\learning_dataset_builder.py:24 [DecisionTrace] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+backend_v2\layer10_outcomes\learning_dataset_builder.py:28 [resolver] self._resolver = resolver
+backend_v2\layer10_outcomes\learning_dataset_builder.py:31 [decision_trace_id] decision_trace_id = prediction.get("decision_trace_id")
+backend_v2\layer10_outcomes\learning_dataset_builder.py:31 [trace_id] decision_trace_id = prediction.get("decision_trace_id")
+backend_v2\layer10_outcomes\learning_dataset_builder.py:34 [decision_trace_id] if decision_trace_id:
+backend_v2\layer10_outcomes\learning_dataset_builder.py:34 [trace_id] if decision_trace_id:
+backend_v2\layer10_outcomes\learning_dataset_builder.py:35 [resolver] if self._resolver is not None:
+backend_v2\layer10_outcomes\learning_dataset_builder.py:36 [decision_trace_id] artifact = self._resolver(decision_trace_id)
+backend_v2\layer10_outcomes\learning_dataset_builder.py:36 [trace_id] artifact = self._resolver(decision_trace_id)
+backend_v2\layer10_outcomes\learning_dataset_builder.py:36 [resolver] artifact = self._resolver(decision_trace_id)
+backend_v2\layer10_outcomes\learning_dataset_builder.py:64 [trace_id] "trace_id": prediction.get("trace_id"),
+backend_v2\layer10_outcomes\learning_dataset_builder.py:65 [execution_identity] "execution_identity": prediction.get("execution_identity"),
+backend_v2\layer10_outcomes\learning_dataset_builder.py:67 [decision_trace_id] "decision_trace_id": decision_trace_id,
+backend_v2\layer10_outcomes\learning_dataset_builder.py:67 [trace_id] "decision_trace_id": decision_trace_id,
+[PASS] Required builder pattern found: decision_trace_id = prediction.get("decision_trace_id")
+[PASS] Required builder pattern found: artifact = self._resolver(decision_trace_id)
+[PASS] Required builder pattern found: "trace_id": prediction.get("trace_id")
+[PASS] Required builder pattern found: "execution_identity": prediction.get("execution_identity")
+[PASS] Required builder pattern found: "decision_trace_id": decision_trace_id
+
+==============================================================================================================
+4. DECISIONTRACE RESOLUTION SELECTOR
+==============================================================================================================
+[PASS] DecisionTrace resolver is selected using: self._resolver(decision_trace_id)
+[PASS] No forbidden lifecycle/execution selectors detected for DecisionTrace resolution.
+
+==============================================================================================================
+5. DECISIONTRACE RECONSTRUCTION CHECK
+==============================================================================================================
+[PASS] LearningDatasetBuilder does not directly construct DecisionTrace.
+[PASS] No direct identity reconstruction/substitution detected.
+
+==============================================================================================================
+6. MISSING / UNRESOLVED DECISIONTRACE SAFETY
+==============================================================================================================
+[PASS] Missing/unresolved reference handling evidence: if decision_trace_id:
+[PASS] Missing/unresolved reference handling evidence: artifact = self._resolver(decision_trace_id)
+[WARNING] Missing-reference evidence not found: artifact is None
+
+==============================================================================================================
+7. LEARNING DATASET ROW IDENTITY PRESERVATION
+==============================================================================================================
+[PASS] Dataset row preserves trace_id.
+[PASS] Dataset row preserves execution_identity.
+[PASS] Dataset row preserves decision_trace_id.
+
+==============================================================================================================
+8. OUTCOME RUNTIME → LEARNING DATASET IDENTITY
+==============================================================================================================
+[PASS] Outcome runtime preserves: decision_trace_id = payload.get("decision_trace_id")
+[PASS] Outcome runtime preserves: "decision_trace_id": decision_trace_id
+[PASS] Outcome runtime preserves: "trace_id": payload.get("trace_id")
+[PASS] Outcome runtime preserves: "execution_identity": payload.get("execution_identity")
+
+==============================================================================================================
+9. PREDICTION LIFECYCLE IDENTITY
+==============================================================================================================
+[PASS] Prediction lifecycle contains: trace_id = payload.get("trace_id")
+[PASS] Prediction lifecycle contains: execution_identity = payload.get("execution_identity")
+[PASS] Prediction lifecycle contains: decision_trace_id = payload.get("decision_trace_id")
+[PASS] Prediction lifecycle contains: "trace_id": trace_id
+[PASS] Prediction lifecycle contains: "execution_identity": execution_identity
+[PASS] Prediction lifecycle contains: "decision_trace_id": decision_trace_id
+
+==============================================================================================================
+10. ISOLATED B4 IDENTITY TESTS
+==============================================================================================================
+
+TEST: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+EXIT=0
+.......                                                                  [100%]
+7 passed in 0.20s
+[PASS] backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+
+TEST: backend_v2\tests\test_phase2c_b5_entry_contract.py
+EXIT=0
+..................                                                       [100%]
+18 passed in 10.33s
+[PASS] backend_v2\tests\test_phase2c_b5_entry_contract.py
+
+TEST: backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+EXIT=0
+...........                                                              [100%]
+11 passed in 0.18s
+[PASS] backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+
+==============================================================================================================
+11. B4 TEST COLLECTION
+==============================================================================================================
+EXIT=0
+backend_v2/tests/test_phase2c_b4_learning_dataset_runtime.py::test_b4_t1_event_path_reaches_builder_and_persists
+backend_v2/tests/test_phase2c_b4_learning_dataset_runtime.py::test_b4_t2_row_built_from_authoritative_prediction
+backend_v2/tests/test_phase2c_b4_learning_dataset_runtime.py::test_b4_t3_lineage_preserved_and_distinct
+backend_v2/tests/test_phase2c_b4_learning_dataset_runtime.py::test_b4_t4_duplicate_event_no_duplicate_row
+backend_v2/tests/test_phase2c_b4_learning_dataset_runtime.py::test_b4_t5_restart_replay_idempotency
+backend_v2/tests/test_phase2c_b4_learning_dataset_runtime.py::test_b4_t6_no_duplicate_artifacts_across_all_deliveries
+backend_v2/tests/test_phase2c_b4_learning_dataset_runtime.py::test_b4_t7_row_not_reconstructed_from_fabricated_source
+
+7 tests collected in 0.10s
+[PASS] B4 learning-dataset test collection succeeds.
+
+==============================================================================================================
+12. B4 RELEASE GATE
+==============================================================================================================
+STATUS: FAIL — LEARNING DATASET IDENTITY CONTRACT NOT VERIFIED
+
+DO NOT launch the application.
+DO NOT start WebSocket streaming.
+DO NOT contact the broker.
+DO NOT request market data.
+DO NOT perform live trading validation.
+
+==============================================================================================================
+13. SAFETY / CHANGE CONTROL
+==============================================================================================================
+READ-ONLY source inspection.
+Only targeted B4 files are parsed.
+venv is intentionally excluded.
+Unrelated audit scripts are intentionally excluded.
+Pytest execution is isolated to explicitly selected tests.
+Application startup is prohibited.
+Broker contact is prohibited.
+WebSocket startup is prohibited.
+Market-data requests are prohibited.
+Live orders are prohibited.
+No production source files are modified.

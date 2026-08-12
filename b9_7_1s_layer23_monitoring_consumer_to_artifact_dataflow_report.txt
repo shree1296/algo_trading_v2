@@ -1,0 +1,168 @@
+
+==============================================================================================================
+B9.7.1S EXACT LAYER 23 MonitoringRepository CONSUMER -> ARTIFACT DATA-FLOW TRACE
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+MODE       : READ-ONLY CONCRETE PRODUCTION DATA-FLOW DIAGNOSTIC
+RUNTIME    : NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+LIVE ORDER : NOT PERMITTED
+
+==============================================================================================================
+1. B9.7.1S TARGET VALIDATION
+==============================================================================================================
+[PASS] . exists.
+[PASS] backend_v2 exists.
+[PASS] backend_v2\storage\monitoring_repository.py exists.
+[PASS] backend_v2\layer23_monitoring\monitoring_manager.py exists.
+[PASS] backend_v2\layer23_monitoring\monitoring_registry.py exists.
+[PASS] backend_v2\core\lifecycle.py exists.
+[PASS] backend_v2\core\dependencies.py exists.
+
+==============================================================================================================
+2. READ-ONLY PYTHON SYNTAX VALIDATION
+==============================================================================================================
+[PASS] backend_v2\storage\monitoring_repository.py parses successfully.
+[PASS] backend_v2\layer23_monitoring\monitoring_manager.py parses successfully.
+[PASS] backend_v2\layer23_monitoring\monitoring_registry.py parses successfully.
+[PASS] backend_v2\core\lifecycle.py parses successfully.
+[PASS] backend_v2\core\dependencies.py parses successfully.
+
+==============================================================================================================
+3. STRICT NON-TEST PRODUCTION FILE DISCOVERY
+==============================================================================================================
+[INFO] Strict production Python files considered: 453
+
+==============================================================================================================
+4. MonitoringRepository IMPORT / ALIAS MAP
+==============================================================================================================
+[IMPORT MAP] backend_v2\core\dependencies.py -> ['MonitoringRepository']
+[IMPORT MAP] backend_v2\core\lifecycle.py -> ['MonitoringRepository']
+[INFO] Production files importing MonitoringRepository: 2
+
+==============================================================================================================
+5. CONCRETE MonitoringRepository INSTANCE RECOVERY
+==============================================================================================================
+[INSTANCE] backend_v2\core\dependencies.py:834
+           repo = MonitoringRepository()
+[INSTANCE] backend_v2\core\lifecycle.py:1408
+           monitoring_repo = MonitoringRepository()
+[INFO] Concrete MonitoringRepository instances: 2
+
+==============================================================================================================
+6. MonitoringRepository DI / SERVICE REGISTRATION TRACE
+==============================================================================================================
+[REGISTRATION] backend_v2\core\dependencies.py:835
+               container.register('monitoring_repository', repo)
+[REGISTRATION] backend_v2\layer23_monitoring\monitoring_registry.py:12
+               service_registry.register('monitoring_repository', monitoring_repository)
+[REGISTRATION] backend_v2\layer23_monitoring\monitoring_registry.py:13
+               dependency_container.register('monitoring_repository', monitoring_repository)
+[INFO] Production repository registrations: 3
+
+==============================================================================================================
+7. MONITORING_REPOSITORY RESOLUTION / RETRIEVAL AUDIT
+==============================================================================================================
+[RESOLUTION] backend_v2\core\dependencies.py:829
+             container.resolve('monitoring_repository')
+[INFO] Explicit monitoring_repository resolution calls: 1
+
+==============================================================================================================
+8. EXACT MonitoringRepository READ CALL TRACE
+==============================================================================================================
+[UNRESOLVED SELF READ] backend_v2\layer11_analytics\analytics_manager.py:70
+                    self.repository.get_latest()
+                    NOT classified as MonitoringRepository without concrete assignment proof.
+[UNRESOLVED SELF READ] backend_v2\layer22_promotion\promotion_manager.py:38
+                    self._repo.get_latest()
+                    NOT classified as MonitoringRepository without concrete assignment proof.
+[INFO] High-confidence concrete MonitoringRepository reads: 0
+
+==============================================================================================================
+9. CONSTRUCTOR SELF-ATTRIBUTE REPOSITORY ASSIGNMENT TRACE
+==============================================================================================================
+[SELF ASSIGNMENT] backend_v2\layer10_outcomes\outcome_manager.py:36
+                  self.repository = repository
+[SELF ASSIGNMENT] backend_v2\layer10_outcomes\outcome_manager.py:37
+                  self.outcome_repository = outcome_repository
+[SELF ASSIGNMENT] backend_v2\layer10_outcomes\outcome_runtime.py:61
+                  self._ev_repository = ev_repository
+[SELF ASSIGNMENT] backend_v2\layer10_outcomes\outcome_runtime.py:69
+                  self.dataset_repository = dataset_repository
+[SELF ASSIGNMENT] backend_v2\layer11_analytics\analytics_manager.py:35
+                  self.repository = repository
+[SELF ASSIGNMENT] backend_v2\layer11_analytics\analytics_manager.py:36
+                  self.outcome_repository = outcome_repository
+[SELF ASSIGNMENT] backend_v2\layer12_patterns\pattern_manager.py:18
+                  self.repository = repository
+[SELF ASSIGNMENT] backend_v2\layer12_patterns\pattern_runtime.py:16
+                  self.repository = repository
+[SELF ASSIGNMENT] backend_v2\layer13_library\library_manager.py:14
+                  self.repository = repository
+[SELF ASSIGNMENT] backend_v2\layer14_learning\adaptive_learning.py:17
+                  self.repository = repository
+[SELF ASSIGNMENT] backend_v2\layer14_learning\learning_manager.py:23
+                  self.repository = repository
+[SELF ASSIGNMENT] backend_v2\layer15_governance\audit_tracker.py:11
+                  self.repository = repository
+[SELF ASSIGNMENT] backend_v2\layer15_governance\rollback_manager.py:13
+                  self.repository = repository
+[SELF ASSIGNMENT] backend_v2\layer19_capital\capital_manager.py:30
+                  self.repository = repository
+[SELF ASSIGNMENT] backend_v2\layer22_promotion\canary_evaluator.py:12
+                  self._repo = repository
+[SELF ASSIGNMENT] backend_v2\layer22_promotion\promotion_manager.py:16
+                  self._repo = repository
+[SELF ASSIGNMENT] backend_v2\layer22_promotion\promotion_validator.py:13
+                  self._repo = repository
+[SELF ASSIGNMENT] backend_v2\layer23_monitoring\monitoring_manager.py:23
+                  self._repo = repository
+[SELF ASSIGNMENT] backend_v2\services\backtest_projection_service.py:12
+                  self._repository = repository
+[INFO] Repository-like self assignments discovered: 19
+
+==============================================================================================================
+10. LAYER 23 MONITORING ARTIFACT NAMESPACE RECOVERY
+==============================================================================================================
+[L23 ARTIFACT] backend_v2\layer23_monitoring\monitoring_manager.py:44
+                namespace=None
+                call=self._repo.save(ns, summary)
+[L23 ARTIFACT] backend_v2\layer23_monitoring\monitoring_manager.py:57
+                namespace='DRIFT_METRICS'
+                call=self._repo.save('DRIFT_METRICS', {'event_type': event_type, 'drift': drift})
+[INFO] Layer 23 artifact write namespaces: 2
+
+==============================================================================================================
+11. MonitoringRepository STORAGE CONTRACT
+==============================================================================================================
+[METHOD] save line=19
+[METHOD] list line=24
+[METHOD] get_latest line=28
+[INFO] Repository contract methods recovered: 3
+
+==============================================================================================================
+12. HIGH-CONFIDENCE READ RESULT -> OUTPUT USAGE TRACE
+==============================================================================================================
+[INFO] Direct read-result usages recovered: 0
+
+==============================================================================================================
+13. CONSUMER DOWNSTREAM OUTPUT SURFACE
+==============================================================================================================
+[INFO] Potential consumer output calls: 0
+
+==============================================================================================================
+14. LAYER 23 ARTIFACT -> PRODUCTION READ NAMESPACE MATCH
+==============================================================================================================
+[WARNING] No high-confidence production read namespace matched a Layer 23 write namespace.
+
+==============================================================================================================
+15. B9.7.1S EXACT CONSUMER-TO-ARTIFACT CLASSIFICATION
+==============================================================================================================
+[INFO] High-confidence concrete repository reads : 0
+[INFO] Layer 23 namespace matches               : 0
+[INFO] Read-result usages                       : 0
+[INFO] Potential consumer outputs                : 0
+[PASS] No high-confidence concrete production MonitoringRepository consumer was proven.
+[INFO] FINAL STATUS : NO_HIGH_CONFIDENCE_MONITORING_REPOSITORY_CONSUMER

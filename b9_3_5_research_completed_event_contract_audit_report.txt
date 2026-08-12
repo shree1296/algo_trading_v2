@@ -1,0 +1,1976 @@
+
+========================================================================================================================
+B9.3.5 — CANONICAL RESEARCH_COMPLETED_EVENT CONTRACT / ALIAS / WRAPPER AUDIT
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Backend    : C:\Users\Romala\algo_trading_v2\backend_v2
+Mode       : READ-ONLY AST
+Execution  : NONE
+Application bootstrap : NONE
+Scheduler startup     : NONE
+Broker                : NOT CONTACTED
+WebSocket             : NOT STARTED
+Market data           : NOT REQUESTED
+Orders                : NOT PERMITTED
+
+========================================================================================================================
+1. CANONICAL REPOSITORY VALIDATION
+========================================================================================================================
+[PASS] Repository exists.
+[PASS] backend_v2 exists.
+
+========================================================================================================================
+2. ACTIVE TREE DISCOVERY
+========================================================================================================================
+[INFO] Python files discovered=629
+[INFO] ACTIVE files selected=503
+[PASS] ACTIVE production tree discovered.
+
+========================================================================================================================
+3. ACTIVE AST PARSE
+========================================================================================================================
+[INFO] Successfully parsed=503
+[INFO] Parse failures=0
+[PASS] All ACTIVE Python files parsed.
+
+========================================================================================================================
+4. E27 — EXACT RESEARCH_COMPLETED_EVENT REFERENCES
+========================================================================================================================
+[INFO] Exact literal references=5
+[REFERENCE]
+    file=backend_v2\layer21_research\research_manager.py
+    line=52
+    class=ResearchManager
+    function=evaluate_event
+    context=self.bus.publish_threadsafe("RESEARCH_COMPLETED_EVENT", completed_event)
+[REFERENCE]
+    file=backend_v2\layer22_promotion\promotion_manager.py
+    line=8
+    class=None
+    function=None
+    context=RESEARCH_COMPLETED_EVENT = "RESEARCH_COMPLETED_EVENT"
+[REFERENCE]
+    file=backend_v2\layer22_promotion\promotion_runtime.py
+    line=6
+    class=None
+    function=None
+    context=RESEARCH_COMPLETED_EVENT = "RESEARCH_COMPLETED_EVENT"
+[REFERENCE]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=79
+    class=MonitoringManager
+    function=_namespace_for
+    context=("MODEL_PROMOTED_EVENT", "MODEL_ROLLBACK_EVENT", "RESEARCH_COMPLETED_EVENT")
+[REFERENCE]
+    file=backend_v2\layer23_monitoring\monitoring_runtime.py
+    line=15
+    class=None
+    function=None
+    context=[
+    "SYSTEM_HEARTBEAT_EVENT",
+    "ANALYTICS_UPDATED_EVENT",
+    "MODEL_PROMOTED_EVENT",
+    "MODEL_ROLLBACK_EVENT",
+    "PORTFOLIO_SUMMARY_EVENT",
+    "CAPITAL_SUMMARY_EVENT",
+    "MARKET_MEMORY_SUMMARY_EVENT",
+    "RESEARCH_COMPLETED_EVENT",
+]
+[PASS] Exact RESEARCH_COMPLETED_EVENT references discovered.
+
+========================================================================================================================
+5. E28 — EVENT CONSTANT / ALIAS DISCOVERY
+========================================================================================================================
+[EVENT ALIAS]
+    file=backend_v2\layer22_promotion\promotion_manager.py
+    line=8
+    target=RESEARCH_COMPLETED_EVENT
+    class=None
+    function=None
+    source=RESEARCH_COMPLETED_EVENT = "RESEARCH_COMPLETED_EVENT"
+[EVENT ALIAS]
+    file=backend_v2\layer22_promotion\promotion_runtime.py
+    line=6
+    target=RESEARCH_COMPLETED_EVENT
+    class=None
+    function=None
+    source=RESEARCH_COMPLETED_EVENT = "RESEARCH_COMPLETED_EVENT"
+[PASS] Event constant/alias assignments found.
+
+========================================================================================================================
+6. E29 — SUBSCRIBE / PUBLISH CALL INVENTORY
+========================================================================================================================
+[INFO] Event-bus call sites discovered=315
+[INFO] Potential variable/constant-based event calls=235
+[EVENT CALL]
+    file=backend_v2\api\bot_log_service.py
+    line=425
+    operation=event_bus.subscribe
+    class=BotLogService
+    function=_subscribe
+    source=event_bus.subscribe(event_type, callback)
+[EVENT CALL]
+    file=backend_v2\api\bot_log_service.py
+    line=475
+    operation=event_bus.unsubscribe
+    class=BotLogService
+    function=stop
+    source=event_bus.unsubscribe(event_type, callback)
+[EVENT CALL]
+    file=backend_v2\api\websocket_compat.py
+    line=281
+    operation=self.event_bus.subscribe
+    class=IndexWebSocketHandler
+    function=handle_connection
+    source=self.event_bus.subscribe("TICK_UPDATE_EVENT", self._callback)
+[EVENT CALL]
+    file=backend_v2\api\websocket_compat.py
+    line=285
+    operation=self.event_bus.subscribe
+    class=IndexWebSocketHandler
+    function=handle_connection
+    source=self.event_bus.subscribe("OPTION_CHAIN_UPDATED_EVENT", self._option_chain_callback)
+[EVENT CALL]
+    file=backend_v2\api\websocket_compat.py
+    line=611
+    operation=self.event_bus.subscribe
+    class=OptionChainWebSocketHandler
+    function=handle_connection
+    source=self.event_bus.subscribe("OPTION_CHAIN_UPDATED_EVENT", self._callback)
+[EVENT CALL]
+    file=backend_v2\api\websocket_compat.py
+    line=772
+    operation=self.event_bus.subscribe
+    class=LegacyWebSocketCompatibilityAdapter
+    function=handle_connection
+    source=self.event_bus.subscribe(event_type, callback)
+[EVENT CALL]
+    file=backend_v2\api\websocket_compat.py
+    line=205
+    operation=self.event_bus.unsubscribe
+    class=IndexWebSocketHandler
+    function=stop
+    source=self.event_bus.unsubscribe("OPTION_CHAIN_UPDATED_EVENT", self._option_chain_callback)
+[EVENT CALL]
+    file=backend_v2\api\websocket_compat.py
+    line=308
+    operation=self.event_bus.unsubscribe
+    class=IndexWebSocketHandler
+    function=handle_connection
+    source=self.event_bus.unsubscribe("TICK_UPDATE_EVENT", self._callback)
+[EVENT CALL]
+    file=backend_v2\api\websocket_compat.py
+    line=637
+    operation=self.event_bus.unsubscribe
+    class=OptionChainWebSocketHandler
+    function=handle_connection
+    source=self.event_bus.unsubscribe("OPTION_CHAIN_UPDATED_EVENT", self._callback)
+[EVENT CALL]
+    file=backend_v2\api\websocket_compat.py
+    line=312
+    operation=self.event_bus.unsubscribe
+    class=IndexWebSocketHandler
+    function=handle_connection
+    source=self.event_bus.unsubscribe("OPTION_CHAIN_UPDATED_EVENT", self._option_chain_callback)
+[EVENT CALL]
+    file=backend_v2\api\websocket_compat.py
+    line=795
+    operation=self.event_bus.unsubscribe
+    class=LegacyWebSocketCompatibilityAdapter
+    function=handle_connection
+    source=self.event_bus.unsubscribe(event_type, callback)
+[EVENT CALL]
+    file=backend_v2\core\current_decision_service.py
+    line=956
+    operation=event_bus.subscribe
+    class=CurrentDecisionService
+    function=_subscribe
+    source=event_bus.subscribe(event_type, callback)
+[EVENT CALL]
+    file=backend_v2\core\current_decision_service.py
+    line=1006
+    operation=event_bus.unsubscribe
+    class=CurrentDecisionService
+    function=stop
+    source=event_bus.unsubscribe(event_type, callback)
+[EVENT CALL]
+    file=backend_v2\core\engine_trace.py
+    line=259
+    operation=event_bus.subscribe
+    class=EngineTraceRecorder
+    function=start
+    source=event_bus.subscribe(event_type, callback)
+[EVENT CALL]
+    file=backend_v2\core\engine_trace.py
+    line=267
+    operation=event_bus.unsubscribe
+    class=EngineTraceRecorder
+    function=stop
+    source=event_bus.unsubscribe(event_type, callback)
+[EVENT CALL]
+    file=backend_v2\core\event_bus.py
+    line=104
+    operation=self.publish
+    class=EventBus
+    function=publish_threadsafe
+    source=self.publish(event_type, *args, **kwargs)
+[EVENT CALL]
+    file=backend_v2\core\pipeline_logger.py
+    line=107
+    operation=event_bus.subscribe
+    class=None
+    function=_subscribe_mappings
+    source=event_bus.subscribe(src, callback)
+[EVENT CALL]
+    file=backend_v2\eventbus\bus.py
+    line=82
+    operation=self.subscriptions.subscribe
+    class=EnterpriseEventBus
+    function=subscribe
+    source=self.subscriptions.subscribe(event_type, callback, label=label)
+[EVENT CALL]
+    file=backend_v2\eventbus\bus.py
+    line=83
+    operation=self._legacy.subscribe
+    class=EnterpriseEventBus
+    function=subscribe
+    source=self._legacy.subscribe(event_type, callback)
+[EVENT CALL]
+    file=backend_v2\eventbus\bus.py
+    line=86
+    operation=self.subscriptions.unsubscribe
+    class=EnterpriseEventBus
+    function=unsubscribe
+    source=self.subscriptions.unsubscribe(event_type, callback)
+[EVENT CALL]
+    file=backend_v2\eventbus\bus.py
+    line=87
+    operation=self._legacy.unsubscribe
+    class=EnterpriseEventBus
+    function=unsubscribe
+    source=self._legacy.unsubscribe(event_type, callback)
+[EVENT CALL]
+    file=backend_v2\eventbus\bus.py
+    line=152
+    operation=self._legacy.publish
+    class=EnterpriseEventBus
+    function=_deliver_with_retry
+    source=self._legacy.publish(envelope.event_type, envelope)
+[EVENT CALL]
+    file=backend_v2\layer10_outcomes\outcome_evaluator.py
+    line=482
+    operation=self.event_bus.publish_threadsafe
+    class=OutcomeEvaluator
+    function=_publish
+    source=self.event_bus.publish_threadsafe(event_type, payload)
+[EVENT CALL]
+    file=backend_v2\layer10_outcomes\outcome_evaluator.py
+    line=159
+    operation=self._publish
+    class=OutcomeEvaluator
+    function=evaluate_pending_predictions
+    source=self._publish("PREDICTION_EVALUATED_EVENT", event_payload)
+[EVENT CALL]
+    file=backend_v2\layer10_outcomes\outcome_evaluator.py
+    line=160
+    operation=self._publish
+    class=OutcomeEvaluator
+    function=evaluate_pending_predictions
+    source=self._publish("PredictionEvaluatedEvent", event_payload)
+[EVENT CALL]
+    file=backend_v2\layer10_outcomes\outcome_evaluator.py
+    line=161
+    operation=self._publish
+    class=OutcomeEvaluator
+    function=evaluate_pending_predictions
+    source=self._publish("OUTCOME_RECORDED_EVENT", event_payload)
+[EVENT CALL]
+    file=backend_v2\layer10_outcomes\outcome_manager.py
+    line=136
+    operation=self.event_bus.publish_threadsafe
+    class=OutcomeManager
+    function=update_latest
+    source=self.event_bus.publish_threadsafe(
+                    "OUTCOME_RESOLVED_EVENT",
+                    payload,
+                )
+[EVENT CALL]
+    file=backend_v2\layer10_outcomes\outcome_runtime.py
+    line=93
+    operation=self.bus.subscribe
+    class=OutcomeRuntime
+    function=initialize
+    source=self.bus.subscribe(
+            "TRADE_EXECUTED_EVENT",
+            self._handle_trade_executed,
+        )
+[EVENT CALL]
+    file=backend_v2\layer10_outcomes\outcome_runtime.py
+    line=98
+    operation=self.bus.subscribe
+    class=OutcomeRuntime
+    function=initialize
+    source=self.bus.subscribe(
+            "POSITION_CLOSED_EVENT",
+            self._handle_event,
+        )
+[EVENT CALL]
+    file=backend_v2\layer10_outcomes\outcome_runtime.py
+    line=103
+    operation=self.bus.subscribe
+    class=OutcomeRuntime
+    function=initialize
+    source=self.bus.subscribe(
+            "PREDICTION_EVALUATED_EVENT",
+            self._handle_event,
+        )
+[EVENT CALL]
+    file=backend_v2\layer10_outcomes\outcome_runtime.py
+    line=108
+    operation=self.bus.subscribe
+    class=OutcomeRuntime
+    function=initialize
+    source=self.bus.subscribe(
+            "PredictionEvaluatedEvent",
+            self._handle_event,
+        )
+[EVENT CALL]
+    file=backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+    line=345
+    operation=self.event_bus.publish_threadsafe
+    class=PredictionLifecycleManager
+    function=_publish
+    source=self.event_bus.publish_threadsafe(event_type, payload)
+[EVENT CALL]
+    file=backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+    line=59
+    operation=self.event_bus.subscribe
+    class=PredictionLifecycleManager
+    function=__init__
+    source=self.event_bus.subscribe("POSITION_OPENED_EVENT", self._handle_position_opened)
+[EVENT CALL]
+    file=backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+    line=225
+    operation=self._publish
+    class=PredictionLifecycleManager
+    function=create_prediction
+    source=self._publish("PREDICTION_CREATED_EVENT", record)
+[EVENT CALL]
+    file=backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+    line=289
+    operation=self._publish
+    class=PredictionLifecycleManager
+    function=transition_state
+    source=self._publish(event_name, updated)
+[EVENT CALL]
+    file=backend_v2\layer10_outcomes\prediction_tracker.py
+    line=29
+    operation=bus.publish_threadsafe
+    class=PredictionTracker
+    function=track
+    source=bus.publish_threadsafe("PREDICTION_CAPTURED_EVENT", record)
+[EVENT CALL]
+    file=backend_v2\layer11_analytics\analytics_manager.py
+    line=109
+    operation=self.bus.subscribe
+    class=AnalyticsManager
+    function=initialize
+    source=self.bus.subscribe("OUTCOME_RESOLVED_EVENT", self.handle_outcome)
+[EVENT CALL]
+    file=backend_v2\layer11_analytics\analytics_manager.py
+    line=175
+    operation=self.bus.publish_threadsafe
+    class=AnalyticsManager
+    function=handle_outcome
+    source=self.bus.publish_threadsafe("ANALYTICS_UPDATED_EVENT", analytics_payload)
+[EVENT CALL]
+    file=backend_v2\layer12_patterns\pattern_manager.py
+    line=30
+    operation=self.bus.subscribe
+    class=PatternManager
+    function=initialize
+    source=self.bus.subscribe("PREDICTION_EVALUATED_EVENT", self.handle_outcome)
+[EVENT CALL]
+    file=backend_v2\layer12_patterns\pattern_manager.py
+    line=31
+    operation=self.bus.subscribe
+    class=PatternManager
+    function=initialize
+    source=self.bus.subscribe("PredictionEvaluatedEvent", self.handle_outcome)
+[EVENT CALL]
+    file=backend_v2\layer12_patterns\pattern_manager.py
+    line=33
+    operation=self.bus.subscribe
+    class=PatternManager
+    function=initialize
+    source=self.bus.subscribe("OUTCOME_RECORDED_EVENT", self.handle_outcome)
+[EVENT CALL]
+    file=backend_v2\layer12_patterns\pattern_manager.py
+    line=34
+    operation=self.bus.subscribe
+    class=PatternManager
+    function=initialize
+    source=self.bus.subscribe("ANALYTICS_UPDATED_EVENT", self.handle_analytics)
+[EVENT CALL]
+    file=backend_v2\layer12_patterns\pattern_manager.py
+    line=85
+    operation=self.bus.publish_threadsafe
+    class=PatternManager
+    function=_publish_discovered_patterns
+    source=self.bus.publish_threadsafe("PATTERN_LIBRARY_UPDATED_EVENT", learning_payload)
+[EVENT CALL]
+    file=backend_v2\layer12_patterns\pattern_manager.py
+    line=91
+    operation=self.bus.publish_threadsafe
+    class=PatternManager
+    function=_publish_discovered_patterns
+    source=self.bus.publish_threadsafe("PATTERN_DISCOVERED_EVENT", legacy_payload)
+[EVENT CALL]
+    file=backend_v2\layer13_library\library_runtime.py
+    line=30
+    operation=self.bus.subscribe
+    class=LibraryRuntime
+    function=initialize
+    source=self.bus.subscribe("PATTERN_DISCOVERED_EVENT", self.handle_pattern_discovered)
+[EVENT CALL]
+    file=backend_v2\layer14_learning\learning_runtime.py
+    line=21
+    operation=self.bus.subscribe
+    class=LearningRuntime
+    function=initialize
+    source=self.bus.subscribe("ANALYTICS_UPDATED_EVENT", self.manager.handle_analytics_updated)
+[EVENT CALL]
+    file=backend_v2\layer14_learning\learning_runtime.py
+    line=22
+    operation=self.bus.subscribe
+    class=LearningRuntime
+    function=initialize
+    source=self.bus.subscribe("PATTERN_LIBRARY_UPDATED_EVENT", self.manager.handle_pattern_library_updated)
+[EVENT CALL]
+    file=backend_v2\layer15_governance\governance_manager.py
+    line=65
+    operation=self.event_bus.publish_threadsafe
+    class=GovernanceManager
+    function=rollback_previous_version
+    source=self.event_bus.publish_threadsafe("MODEL_ROLLBACK_EVENT", rollback_payload)
+[EVENT CALL]
+    file=backend_v2\layer15_governance\governance_runtime.py
+    line=18
+    operation=self.bus.subscribe
+    class=GovernanceRuntime
+    function=initialize
+    source=self.bus.subscribe("MODEL_UPDATED_EVENT", self.manager.handle_model_updated)
+[EVENT CALL]
+    file=backend_v2\layer16_explainability\explanation_manager.py
+    line=43
+    operation=self.bus.publish_threadsafe
+    class=ExplanationManager
+    function=generate
+    source=self.bus.publish_threadsafe("EXPLANATION_READY_EVENT", report)
+[EVENT CALL]
+    file=backend_v2\layer16_explainability\explanation_runtime.py
+    line=18
+    operation=self.bus.subscribe
+    class=ExplanationRuntime
+    function=initialize
+    source=self.bus.subscribe("SIGNAL_GENERATED_EVENT", self.manager.generate)
+[EVENT CALL]
+    file=backend_v2\layer16_explainability\explanation_runtime.py
+    line=19
+    operation=self.bus.subscribe
+    class=ExplanationRuntime
+    function=initialize
+    source=self.bus.subscribe("MODEL_UPDATED_EVENT", self.manager.generate)
+[EVENT CALL]
+    file=backend_v2\layer17_strategy\strategy_manager.py
+    line=26
+    operation=self.bus.publish_threadsafe
+    class=StrategyManager
+    function=select_active_strategies
+    source=self.bus.publish_threadsafe("ACTIVE_STRATEGIES_EVENT", result)
+[EVENT CALL]
+    file=backend_v2\layer17_strategy\strategy_manager.py
+    line=27
+    operation=self.bus.publish_threadsafe
+    class=StrategyManager
+    function=select_active_strategies
+    source=self.bus.publish_threadsafe("STRATEGY_SELECTED_EVENT", result)
+[EVENT CALL]
+    file=backend_v2\layer17_strategy\strategy_manager.py
+    line=28
+    operation=self.bus.publish_threadsafe
+    class=StrategyManager
+    function=select_active_strategies
+    source=self.bus.publish_threadsafe("STRATEGY_WEIGHTS_EVENT", result)
+[EVENT CALL]
+    file=backend_v2\layer17_strategy\strategy_runtime.py
+    line=18
+    operation=self.bus.subscribe
+    class=StrategyRuntime
+    function=initialize
+    source=self.bus.subscribe("REGIME_CHANGED_EVENT", self.manager.select_active_strategies)
+[EVENT CALL]
+    file=backend_v2\layer17_strategy\strategy_runtime.py
+    line=19
+    operation=self.bus.subscribe
+    class=StrategyRuntime
+    function=initialize
+    source=self.bus.subscribe("PATTERN_DISCOVERED_EVENT", self.manager.select_active_strategies)
+[EVENT CALL]
+    file=backend_v2\layer17_strategy\strategy_runtime.py
+    line=20
+    operation=self.bus.subscribe
+    class=StrategyRuntime
+    function=initialize
+    source=self.bus.subscribe("MODEL_UPDATED_EVENT", self.manager.select_active_strategies)
+[EVENT CALL]
+    file=backend_v2\layer17_strategy\strategy_runtime.py
+    line=21
+    operation=self.bus.subscribe
+    class=StrategyRuntime
+    function=initialize
+    source=self.bus.subscribe("MONITORING_ALERT_EVENT", self.manager.select_active_strategies)
+[EVENT CALL]
+    file=backend_v2\layer17_strategy\strategy_sandbox_runtime.py
+    line=77
+    operation=self.bus.subscribe
+    class=StrategySandboxRuntime
+    function=_subscribe
+    source=self.bus.subscribe("TICK_UPDATE_EVENT", self.handle_event)
+[EVENT CALL]
+    file=backend_v2\layer17_strategy\strategy_sandbox_runtime.py
+    line=78
+    operation=self.bus.subscribe
+    class=StrategySandboxRuntime
+    function=_subscribe
+    source=self.bus.subscribe("REPLAY_STARTED", self.handle_event)
+[EVENT CALL]
+    file=backend_v2\layer17_strategy\strategy_sandbox_runtime.py
+    line=79
+    operation=self.bus.subscribe
+    class=StrategySandboxRuntime
+    function=_subscribe
+    source=self.bus.subscribe("REPLAY_FINISHED", self.handle_event)
+[EVENT CALL]
+    file=backend_v2\layer18_portfolio\portfolio_runtime.py
+    line=21
+    operation=self.bus.subscribe
+    class=PortfolioRuntime
+    function=initialize
+    source=self.bus.subscribe("PORTFOLIO_UPDATED_EVENT", self.manager.analyze_portfolio)
+[EVENT CALL]
+    file=backend_v2\layer18_portfolio\portfolio_runtime.py
+    line=22
+    operation=self.bus.subscribe
+    class=PortfolioRuntime
+    function=initialize
+    source=self.bus.subscribe("MARKET_REGIME_EVENT", self.manager.analyze_portfolio)
+[EVENT CALL]
+    file=backend_v2\layer19_capital\capital_orchestrator.py
+    line=79
+    operation=event_bus.subscribe
+    class=CapitalOrchestrator
+    function=initialize
+    source=event_bus.subscribe(LIQUIDITY_APPROVED_EVENT, self._on_liquidity_approved)
+[EVENT CALL]
+    file=backend_v2\layer19_capital\capital_orchestrator.py
+    line=138
+    operation=event_bus.publish_threadsafe
+    class=CapitalOrchestrator
+    function=_on_liquidity_approved
+    source=event_bus.publish_threadsafe(CAPITAL_ALLOCATED_EVENT, allocated_payload)
+[EVENT CALL]
+    file=backend_v2\layer19_capital\capital_orchestrator.py
+    line=154
+    operation=event_bus.publish_threadsafe
+    class=CapitalOrchestrator
+    function=_on_liquidity_approved
+    source=event_bus.publish_threadsafe(CAPITAL_REJECTED_EVENT, rejected_payload)
+[EVENT CALL]
+    file=backend_v2\layer19_capital\capital_runtime.py
+    line=16
+    operation=self.bus.subscribe
+    class=CapitalRuntime
+    function=start
+    source=self.bus.subscribe("PORTFOLIO_SUMMARY_EVENT", self._handle_portfolio_summary)
+[EVENT CALL]
+    file=backend_v2\layer1_market\market_feed.py
+    line=428
+    operation=self.subscribe
+    class=WebsocketManager
+    function=_on_connect
+    source=self.subscribe(_INDEX_TOKENS)
+[EVENT CALL]
+    file=backend_v2\layer1_market\market_feed.py
+    line=586
+    operation=self.ticker.subscribe
+    class=WebsocketManager
+    function=subscribe
+    source=self.ticker.subscribe(unique_tokens)
+[EVENT CALL]
+    file=backend_v2\layer1_market\market_feed.py
+    line=633
+    operation=self.ticker.unsubscribe
+    class=WebsocketManager
+    function=unsubscribe
+    source=self.ticker.unsubscribe(valid_tokens)
+[EVENT CALL]
+    file=backend_v2\layer1_market\sub_clean.py
+    line=40
+    operation=self.event_bus.subscribe
+    class=DynamicSubscriptionManager
+    function=__init__
+    source=self.event_bus.subscribe("TICK_UPDATE_EVENT", self._handle_tick_update)
+[EVENT CALL]
+    file=backend_v2\layer1_market\subscription_manager.py
+    line=50
+    operation=self.event_bus.subscribe
+    class=DynamicSubscriptionManager
+    function=__init__
+    source=self.event_bus.subscribe("TICK_UPDATE_EVENT", self._handle_tick_update)
+[EVENT CALL]
+    file=backend_v2\layer21_research\research_manager.py
+    line=52
+    operation=self.bus.publish_threadsafe
+    class=ResearchManager
+    function=evaluate_event
+    source=self.bus.publish_threadsafe("RESEARCH_COMPLETED_EVENT", completed_event)
+[EVENT CALL]
+    file=backend_v2\layer22_promotion\promotion_manager.py
+    line=52
+    operation=self._event_bus.publish_threadsafe
+    class=PromotionManager
+    function=handle_research_completed
+    source=self._event_bus.publish_threadsafe(MODEL_PROMOTED_EVENT, {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id")})
+[EVENT CALL]
+    file=backend_v2\layer22_promotion\promotion_manager.py
+    line=65
+    operation=self._event_bus.publish_threadsafe
+    class=PromotionManager
+    function=rollback
+    source=self._event_bus.publish_threadsafe(MODEL_ROLLBACK_EVENT, {"version_id": version_id})
+[EVENT CALL]
+    file=backend_v2\layer22_promotion\promotion_runtime.py
+    line=24
+    operation=self._event_bus.subscribe
+    class=PromotionRuntime
+    function=start
+    source=self._event_bus.subscribe(RESEARCH_COMPLETED_EVENT, self._on_event)
+[EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=68
+    operation=self._event_bus.publish_threadsafe
+    class=MonitoringManager
+    function=handle_event
+    source=self._event_bus.publish_threadsafe(
+                    MONITORING_SUMMARY_EVENT,
+                    {"summary": summary_data},
+                )
+[EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=58
+    operation=self._event_bus.publish_threadsafe
+    class=MonitoringManager
+    function=handle_event
+    source=self._event_bus.publish_threadsafe(
+                        DRIFT_DETECTED_EVENT,
+                        {"event_type": event_type, "drift": drift},
+                    )
+[EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_runtime.py
+    line=32
+    operation=self._event_bus.subscribe
+    class=MonitoringRuntime
+    function=start
+    source=self._event_bus.subscribe(ev, lambda payload, e=ev: self._on_event(e, payload))
+[EVENT CALL]
+    file=backend_v2\layer2_runtime\scheduler_runtime.py
+    line=268
+    operation=self.event_bus.publish_threadsafe
+    class=SchedulerRuntime
+    function=_publish
+    source=self.event_bus.publish_threadsafe(event_type, payload)
+[EVENT CALL]
+    file=backend_v2\layer3_optionchain\insights_runtime.py
+    line=25
+    operation=self._bus.subscribe
+    class=InsightsRuntime
+    function=initialize
+    source=self._bus.subscribe("OPTION_CHAIN_UPDATED_EVENT", self._on_option_chain_updated)
+[EVENT CALL]
+    file=backend_v2\layer3_optionchain\insights_runtime.py
+    line=33
+    operation=self._bus.unsubscribe
+    class=InsightsRuntime
+    function=shutdown
+    source=self._bus.unsubscribe("OPTION_CHAIN_UPDATED_EVENT", self._on_option_chain_updated)
+[EVENT CALL]
+    file=backend_v2\layer3_optionchain\intraday_runtime.py
+    line=25
+    operation=self._bus.subscribe
+    class=IntradayAnalyticsRuntime
+    function=initialize
+    source=self._bus.subscribe("OPTION_CHAIN_UPDATED_EVENT", self._on_option_chain_updated)
+[EVENT CALL]
+    file=backend_v2\layer3_optionchain\intraday_runtime.py
+    line=33
+    operation=self._bus.unsubscribe
+    class=IntradayAnalyticsRuntime
+    function=shutdown
+    source=self._bus.unsubscribe("OPTION_CHAIN_UPDATED_EVENT", self._on_option_chain_updated)
+[EVENT CALL]
+    file=backend_v2\layer3_optionchain\option_chain_manager.py
+    line=24
+    operation=self.event_bus.subscribe
+    class=OptionChainManager
+    function=initialize
+    source=self.event_bus.subscribe("TICK_UPDATE_EVENT", self.handle_tick)
+[EVENT CALL]
+    file=backend_v2\layer4_features\feature_manager.py
+    line=74
+    operation=self.bus.subscribe
+    class=FeatureManager
+    function=initialize
+    source=self.bus.subscribe("TICK_UPDATE_EVENT", _tick_cb)
+[EVENT CALL]
+    file=backend_v2\layer4_features\feature_manager.py
+    line=75
+    operation=self.bus.subscribe
+    class=FeatureManager
+    function=initialize
+    source=self.bus.subscribe("OPTION_CHAIN_UPDATED_EVENT", _option_chain_cb)
+[EVENT CALL]
+    file=backend_v2\layer4_features\feature_manager.py
+    line=76
+    operation=self.bus.subscribe
+    class=FeatureManager
+    function=initialize
+    source=self.bus.subscribe("REGIME_UPDATED_EVENT", _regime_cb)
+[EVENT CALL]
+    file=backend_v2\layer4_features\feature_manager.py
+    line=136
+    operation=self.bus.publish_threadsafe
+    class=FeatureManager
+    function=_handle_event
+    source=self.bus.publish_threadsafe("FEATURE_VECTOR_UPDATED_EVENT", vector)
+[EVENT CALL]
+    file=backend_v2\layer5_scanners\scanner_manager.py
+    line=120
+    operation=self.bus.subscribe
+    class=ScannerManager
+    function=initialize
+    source=self.bus.subscribe("FEATURE_VECTOR_UPDATED_EVENT", self.handle_feature_vector)
+[EVENT CALL]
+    file=backend_v2\layer5_scanners\scanner_manager.py
+    line=443
+    operation=self.bus.publish_threadsafe
+    class=ScannerManager
+    function=_publish_candidate_event
+    source=self.bus.publish_threadsafe("SCANNER_CANDIDATE_EVENT", payload_event)
+[EVENT CALL]
+    file=backend_v2\layer5_scanners\scanner_manager.py
+    line=902
+    operation=self.bus.publish_threadsafe
+    class=ScannerManager
+    function=handle_feature_vector
+    source=self.bus.publish_threadsafe("SCANNER_CANDIDATE_EVENT", shadow_payload)
+[EVENT CALL]
+    file=backend_v2\layer5_scanners\scanner_manager.py
+    line=557
+    operation=self.bus.publish_threadsafe
+    class=ScannerManager
+    function=_publish_scanner_event
+    source=self.bus.publish_threadsafe(event_type, payload)
+[EVENT CALL]
+    file=backend_v2\layer6_probability\probability_manager.py
+    line=66
+    operation=self.bus.subscribe
+    class=ProbabilityManager
+    function=initialize
+    source=self.bus.subscribe("SCANNER_CANDIDATE_EVENT", self.handle_candidate)
+[EVENT CALL]
+    file=backend_v2\layer6_probability\probability_manager.py
+    line=137
+    operation=self.bus.publish_threadsafe
+    class=ProbabilityManager
+    function=handle_candidate
+    source=self.bus.publish_threadsafe("PROBABILITY_UPDATED_EVENT", result)
+[EVENT CALL]
+    file=backend_v2\layer7_signals\signal_manager.py
+    line=84
+    operation=self.bus.subscribe
+    class=SignalManager
+    function=initialize
+    source=self.bus.subscribe("PROBABILITY_UPDATED_EVENT", self.handle_probability)
+[EVENT CALL]
+    file=backend_v2\layer7_signals\signal_manager.py
+    line=304
+    operation=self.bus.publish_threadsafe
+    class=SignalManager
+    function=handle_probability
+    source=self.bus.publish_threadsafe("SIGNAL_GENERATED_EVENT", payload_out)
+[EVENT CALL]
+    file=backend_v2\layer8_risk\liquidity_filter.py
+    line=77
+    operation=event_bus.subscribe
+    class=LiquidityFilter
+    function=initialize
+    source=event_bus.subscribe(RISK_APPROVED_EVENT, self._on_risk_approved)
+[EVENT CALL]
+    file=backend_v2\layer8_risk\liquidity_filter.py
+    line=147
+    operation=event_bus.publish_threadsafe
+    class=LiquidityFilter
+    function=_on_risk_approved
+    source=event_bus.publish_threadsafe(LIQUIDITY_CHECKED_EVENT, checked_payload)
+[EVENT CALL]
+    file=backend_v2\layer8_risk\liquidity_filter.py
+    line=175
+    operation=event_bus.publish_threadsafe
+    class=LiquidityFilter
+    function=_on_risk_approved
+    source=event_bus.publish_threadsafe(LIQUIDITY_APPROVED_EVENT, approved_payload)
+[EVENT CALL]
+    file=backend_v2\layer8_risk\liquidity_filter.py
+    line=192
+    operation=event_bus.publish_threadsafe
+    class=LiquidityFilter
+    function=_on_risk_approved
+    source=event_bus.publish_threadsafe(LIQUIDITY_REJECTED_EVENT, rejected_payload)
+[EVENT CALL]
+    file=backend_v2\layer8_risk\risk_manager.py
+    line=76
+    operation=self.bus.subscribe
+    class=RiskManager
+    function=initialize
+    source=self.bus.subscribe("SIGNAL_GENERATED_EVENT", self.handle_signal)
+[EVENT CALL]
+    file=backend_v2\layer8_risk\risk_manager.py
+    line=133
+    operation=self.bus.publish_threadsafe
+    class=RiskManager
+    function=handle_signal
+    source=self.bus.publish_threadsafe(
+            RISK_ENGINE_INVOKED,
+            {
+                "symbol": symbol,
+                "trace_id": trace_id,
+                "message": f"Risk Engine started for {symbol}",
+            },
+        )
+[EVENT CALL]
+    file=backend_v2\layer8_risk\risk_manager.py
+    line=192
+    operation=self.bus.publish_threadsafe
+    class=RiskManager
+    function=handle_signal
+    source=self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", decision)
+[EVENT CALL]
+    file=backend_v2\layer8_risk\risk_manager.py
+    line=237
+    operation=self.bus.publish_threadsafe
+    class=RiskManager
+    function=handle_signal
+    source=self.bus.publish_threadsafe("RISK_APPROVED_EVENT", decision)
+[EVENT CALL]
+    file=backend_v2\layer8_risk\risk_manager.py
+    line=245
+    operation=self.bus.publish_threadsafe
+    class=RiskManager
+    function=handle_signal
+    source=self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", decision)
+[EVENT CALL]
+    file=backend_v2\layer9_execution\execution_manager.py
+    line=113
+    operation=self.bus.subscribe
+    class=ExecutionManager
+    function=initialize
+    source=self.bus.subscribe("RISK_APPROVED_EVENT", self.handle_risk_approved)
+[EVENT CALL]
+    file=backend_v2\layer9_execution\execution_manager.py
+    line=114
+    operation=self.bus.subscribe
+    class=ExecutionManager
+    function=initialize
+    source=self.bus.subscribe("ORDER_FILLED_EVENT", self._on_order_filled)
+[EVENT CALL]
+    file=backend_v2\layer9_execution\execution_manager.py
+    line=115
+    operation=self.bus.subscribe
+    class=ExecutionManager
+    function=initialize
+    source=self.bus.subscribe("ORDER_REJECTED_EVENT", self._on_order_rejected)
+[EVENT CALL]
+    file=backend_v2\layer9_execution\execution_manager.py
+    line=116
+    operation=self.bus.subscribe
+    class=ExecutionManager
+    function=initialize
+    source=self.bus.subscribe("ORDER_CANCELLED_EVENT", self._on_order_cancelled)
+[EVENT CALL]
+    file=backend_v2\layer9_execution\execution_manager.py
+    line=327
+    operation=self.bus.publish_threadsafe
+    class=ExecutionManager
+    function=handle_risk_approved
+    source=self.bus.publish_threadsafe("EXECUTION_CREATED_EVENT", execution)
+[EVENT CALL]
+    file=backend_v2\layer9_execution\execution_manager.py
+    line=445
+    operation=self.bus.publish_threadsafe
+    class=ExecutionManager
+    function=_on_order_filled
+    source=self.bus.publish_threadsafe("POSITION_OPENED_EVENT", event_payload)
+[EVENT CALL]
+    file=backend_v2\layer9_execution\execution_manager.py
+    line=170
+    operation=self.bus.publish_threadsafe
+    class=ExecutionManager
+    function=handle_risk_approved
+    source=self.bus.publish_threadsafe("AUTO_TRADING_BLOCKED_EVENT", gate_result)
+[EVENT CALL]
+    file=backend_v2\layer9_execution\order_monitor.py
+    line=390
+    operation=event_bus.publish_threadsafe
+    class=OrderMonitor
+    function=_publish_event
+    source=event_bus.publish_threadsafe(event_type, {
+            "order_id": order.get("order_id")
+            or order.get("exchange_order_id"),
+            "exchange_order_id": order.get("exchange_order_id"),
+            "symbol": order.get("tradingsymbol") or order.get("symbol"),
+            "status": status,
+            "filled_quantity": order.get("filled_quantity", 0),
+            "pending_quantity": order.get("pending_quantity", 0),
+            "average_price": order.get("average_price", 0.0),
+            "quantity": order.get("quantity", 0),
+            "transaction_type": order.get("transaction_type"),
+            "broker": order.get("broker", "zerodha"),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "broker_response": order,
+        })
+[EVENT CALL]
+    file=backend_v2\layer9_execution\order_monitor.py
+    line=171
+    operation=self._publish_event
+    class=OrderMonitor
+    function=_sync_orders
+    source=self._publish_event(event_type, broker_order, broker_status)
+[EVENT CALL]
+    file=backend_v2\layer9_execution\order_monitor.py
+    line=139
+    operation=self._publish_event
+    class=OrderMonitor
+    function=_sync_orders
+    source=self._publish_event("ORDER_SUBMITTED_EVENT", broker_order, broker_status)
+[EVENT CALL]
+    file=backend_v2\layer9_execution\order_status_tracker.py
+    line=49
+    operation=event_bus.publish_threadsafe
+    class=None
+    function=_transition
+    source=event_bus.publish_threadsafe(event_type, {
+        "order_id": order_id,
+        "symbol": order_info.get("symbol", "UNKNOWN"),
+        "broker_order_id": order_info.get("broker_order_id"),
+        "exchange_order_id": order_info.get("exchange_order_id"),
+        "status": order_info.get("status"),
+        "filled_quantity": order_info.get("filled_quantity", 0),
+        "remaining_quantity": order_info.get("remaining_quantity", 0),
+        "average_price": order_info.get("average_price", 0.0),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "broker_response": order_info.get("broker_response"),
+    })
+[EVENT CALL]
+    file=backend_v2\layer9_execution\position_synchronizer.py
+    line=331
+    operation=event_bus.publish_threadsafe
+    class=PositionSynchronizer
+    function=_publish_event
+    source=event_bus.publish_threadsafe(event_type, {
+            "symbol": symbol,
+            "tradingsymbol": broker_position.get("tradingsymbol", symbol),
+            "quantity": broker_position.get("quantity", 0),
+            "average_price": broker_position.get("average_price", 0.0),
+            "last_price": broker_position.get("last_price", 0.0),
+            "pnl": broker_position.get("pnl", 0.0),
+            "value": broker_position.get("value", 0.0),
+            "product": broker_position.get("product", ""),
+            "exchange": broker_position.get("exchange", ""),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        })
+[EVENT CALL]
+    file=backend_v2\layer9_execution\position_synchronizer.py
+    line=135
+    operation=self._publish_event
+    class=PositionSynchronizer
+    function=_sync_positions
+    source=self._publish_event("POSITION_OPENED_EVENT", symbol, bp)
+[EVENT CALL]
+    file=backend_v2\layer9_execution\position_synchronizer.py
+    line=172
+    operation=self._publish_event
+    class=PositionSynchronizer
+    function=_sync_positions
+    source=self._publish_event(
+                        "POSITION_CLOSED_EVENT", local_symbol, {}
+                    )
+[EVENT CALL]
+    file=backend_v2\layer9_execution\position_synchronizer.py
+    line=155
+    operation=self._publish_event
+    class=PositionSynchronizer
+    function=_sync_positions
+    source=self._publish_event(
+                            event_map.get(new_status, "POSITION_UPDATED_EVENT"),
+                            symbol,
+                            bp,
+                        )
+[EVENT CALL]
+    file=backend_v2\market_intelligence\breadth_manager.py
+    line=53
+    operation=self._bus.subscribe
+    class=BreadthManager
+    function=initialize
+    source=self._bus.subscribe("TICK_UPDATE_EVENT", self._on_tick)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\breadth_manager.py
+    line=54
+    operation=self._bus.subscribe
+    class=BreadthManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\breadth_manager.py
+    line=55
+    operation=self._bus.subscribe
+    class=BreadthManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_CLOSE", self._on_market_close)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\breadth_manager.py
+    line=64
+    operation=self._bus.unsubscribe
+    class=BreadthManager
+    function=shutdown
+    source=self._bus.unsubscribe("TICK_UPDATE_EVENT", self._on_tick)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\breadth_manager.py
+    line=65
+    operation=self._bus.unsubscribe
+    class=BreadthManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\breadth_manager.py
+    line=66
+    operation=self._bus.unsubscribe
+    class=BreadthManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_CLOSE", self._on_market_close)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\breadth_manager.py
+    line=132
+    operation=self._bus.publish
+    class=BreadthManager
+    function=_compute_and_publish
+    source=self._bus.publish(BREADTH_UPDATED_EVENT, snapshot.to_dict())
+[EVENT CALL]
+    file=backend_v2\market_intelligence\composite_manager.py
+    line=50
+    operation=self._bus.subscribe
+    class=CompositeManager
+    function=initialize
+    source=self._bus.subscribe("BREADTH_UPDATED_EVENT", self._on_breadth_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\composite_manager.py
+    line=51
+    operation=self._bus.subscribe
+    class=CompositeManager
+    function=initialize
+    source=self._bus.subscribe("REGIME_UPDATED_EVENT", self._on_regime_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\composite_manager.py
+    line=52
+    operation=self._bus.subscribe
+    class=CompositeManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\composite_manager.py
+    line=60
+    operation=self._bus.unsubscribe
+    class=CompositeManager
+    function=shutdown
+    source=self._bus.unsubscribe("BREADTH_UPDATED_EVENT", self._on_breadth_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\composite_manager.py
+    line=61
+    operation=self._bus.unsubscribe
+    class=CompositeManager
+    function=shutdown
+    source=self._bus.unsubscribe("REGIME_UPDATED_EVENT", self._on_regime_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\composite_manager.py
+    line=62
+    operation=self._bus.unsubscribe
+    class=CompositeManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\composite_manager.py
+    line=107
+    operation=self._bus.publish
+    class=CompositeManager
+    function=_compute_and_publish
+    source=self._bus.publish(MARKET_COMPOSITE_UPDATED_EVENT, self._latest_snapshot)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\heatmap_manager.py
+    line=59
+    operation=self._bus.subscribe
+    class=HeatmapManager
+    function=initialize
+    source=self._bus.subscribe("TICK_UPDATE_EVENT", self._on_tick)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\heatmap_manager.py
+    line=60
+    operation=self._bus.subscribe
+    class=HeatmapManager
+    function=initialize
+    source=self._bus.subscribe("SECTOR_ROTATION_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\heatmap_manager.py
+    line=61
+    operation=self._bus.subscribe
+    class=HeatmapManager
+    function=initialize
+    source=self._bus.subscribe("RELATIVE_STRENGTH_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\heatmap_manager.py
+    line=62
+    operation=self._bus.subscribe
+    class=HeatmapManager
+    function=initialize
+    source=self._bus.subscribe("MONEY_FLOW_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\heatmap_manager.py
+    line=63
+    operation=self._bus.subscribe
+    class=HeatmapManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_COMPOSITE_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\heatmap_manager.py
+    line=64
+    operation=self._bus.subscribe
+    class=HeatmapManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\heatmap_manager.py
+    line=72
+    operation=self._bus.unsubscribe
+    class=HeatmapManager
+    function=shutdown
+    source=self._bus.unsubscribe("TICK_UPDATE_EVENT", self._on_tick)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\heatmap_manager.py
+    line=73
+    operation=self._bus.unsubscribe
+    class=HeatmapManager
+    function=shutdown
+    source=self._bus.unsubscribe("SECTOR_ROTATION_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\heatmap_manager.py
+    line=74
+    operation=self._bus.unsubscribe
+    class=HeatmapManager
+    function=shutdown
+    source=self._bus.unsubscribe("RELATIVE_STRENGTH_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\heatmap_manager.py
+    line=75
+    operation=self._bus.unsubscribe
+    class=HeatmapManager
+    function=shutdown
+    source=self._bus.unsubscribe("MONEY_FLOW_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\heatmap_manager.py
+    line=76
+    operation=self._bus.unsubscribe
+    class=HeatmapManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_COMPOSITE_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\heatmap_manager.py
+    line=77
+    operation=self._bus.unsubscribe
+    class=HeatmapManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\heatmap_manager.py
+    line=123
+    operation=self._bus.publish
+    class=HeatmapManager
+    function=_compute_and_publish
+    source=self._bus.publish(HEATMAP_UPDATED_EVENT, self._latest_snapshot)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\industry_ranking_manager.py
+    line=60
+    operation=self._bus.subscribe
+    class=IndustryRankingManager
+    function=initialize
+    source=self._bus.subscribe("SECTOR_ROTATION_UPDATED_EVENT", self._on_sector_rotation_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\industry_ranking_manager.py
+    line=61
+    operation=self._bus.subscribe
+    class=IndustryRankingManager
+    function=initialize
+    source=self._bus.subscribe("RELATIVE_STRENGTH_UPDATED_EVENT", self._on_relative_strength_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\industry_ranking_manager.py
+    line=62
+    operation=self._bus.subscribe
+    class=IndustryRankingManager
+    function=initialize
+    source=self._bus.subscribe("MONEY_FLOW_UPDATED_EVENT", self._on_money_flow_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\industry_ranking_manager.py
+    line=63
+    operation=self._bus.subscribe
+    class=IndustryRankingManager
+    function=initialize
+    source=self._bus.subscribe("BREADTH_UPDATED_EVENT", self._on_breadth_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\industry_ranking_manager.py
+    line=64
+    operation=self._bus.subscribe
+    class=IndustryRankingManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\industry_ranking_manager.py
+    line=72
+    operation=self._bus.unsubscribe
+    class=IndustryRankingManager
+    function=shutdown
+    source=self._bus.unsubscribe("SECTOR_ROTATION_UPDATED_EVENT", self._on_sector_rotation_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\industry_ranking_manager.py
+    line=73
+    operation=self._bus.unsubscribe
+    class=IndustryRankingManager
+    function=shutdown
+    source=self._bus.unsubscribe("RELATIVE_STRENGTH_UPDATED_EVENT", self._on_relative_strength_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\industry_ranking_manager.py
+    line=74
+    operation=self._bus.unsubscribe
+    class=IndustryRankingManager
+    function=shutdown
+    source=self._bus.unsubscribe("MONEY_FLOW_UPDATED_EVENT", self._on_money_flow_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\industry_ranking_manager.py
+    line=75
+    operation=self._bus.unsubscribe
+    class=IndustryRankingManager
+    function=shutdown
+    source=self._bus.unsubscribe("BREADTH_UPDATED_EVENT", self._on_breadth_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\industry_ranking_manager.py
+    line=76
+    operation=self._bus.unsubscribe
+    class=IndustryRankingManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\industry_ranking_manager.py
+    line=131
+    operation=self._bus.publish
+    class=IndustryRankingManager
+    function=_compute_and_publish
+    source=self._bus.publish(INDUSTRY_RANKING_UPDATED_EVENT, self._latest_snapshot)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=55
+    operation=self._bus.subscribe
+    class=MarketCommentaryManager
+    function=initialize
+    source=self._bus.subscribe("BREADTH_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=56
+    operation=self._bus.subscribe
+    class=MarketCommentaryManager
+    function=initialize
+    source=self._bus.subscribe("REGIME_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=57
+    operation=self._bus.subscribe
+    class=MarketCommentaryManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_COMPOSITE_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=58
+    operation=self._bus.subscribe
+    class=MarketCommentaryManager
+    function=initialize
+    source=self._bus.subscribe("SECTOR_ROTATION_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=59
+    operation=self._bus.subscribe
+    class=MarketCommentaryManager
+    function=initialize
+    source=self._bus.subscribe("MONEY_FLOW_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=60
+    operation=self._bus.subscribe
+    class=MarketCommentaryManager
+    function=initialize
+    source=self._bus.subscribe("RELATIVE_STRENGTH_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=61
+    operation=self._bus.subscribe
+    class=MarketCommentaryManager
+    function=initialize
+    source=self._bus.subscribe("INDUSTRY_RANKING_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=62
+    operation=self._bus.subscribe
+    class=MarketCommentaryManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_LEADERS_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=63
+    operation=self._bus.subscribe
+    class=MarketCommentaryManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=71
+    operation=self._bus.unsubscribe
+    class=MarketCommentaryManager
+    function=shutdown
+    source=self._bus.unsubscribe("BREADTH_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=72
+    operation=self._bus.unsubscribe
+    class=MarketCommentaryManager
+    function=shutdown
+    source=self._bus.unsubscribe("REGIME_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=73
+    operation=self._bus.unsubscribe
+    class=MarketCommentaryManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_COMPOSITE_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=74
+    operation=self._bus.unsubscribe
+    class=MarketCommentaryManager
+    function=shutdown
+    source=self._bus.unsubscribe("SECTOR_ROTATION_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=75
+    operation=self._bus.unsubscribe
+    class=MarketCommentaryManager
+    function=shutdown
+    source=self._bus.unsubscribe("MONEY_FLOW_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=76
+    operation=self._bus.unsubscribe
+    class=MarketCommentaryManager
+    function=shutdown
+    source=self._bus.unsubscribe("RELATIVE_STRENGTH_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=77
+    operation=self._bus.unsubscribe
+    class=MarketCommentaryManager
+    function=shutdown
+    source=self._bus.unsubscribe("INDUSTRY_RANKING_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=78
+    operation=self._bus.unsubscribe
+    class=MarketCommentaryManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_LEADERS_UPDATED_EVENT", self._on_downstream_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=79
+    operation=self._bus.unsubscribe
+    class=MarketCommentaryManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_commentary_manager.py
+    line=119
+    operation=self._bus.publish
+    class=MarketCommentaryManager
+    function=_generate_and_publish
+    source=self._bus.publish(MARKET_COMMENTARY_UPDATED_EVENT, self._latest_snapshot)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_leaders_manager.py
+    line=48
+    operation=self._bus.subscribe
+    class=MarketLeadersManager
+    function=initialize
+    source=self._bus.subscribe("TICK_UPDATE_EVENT", self._on_tick)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_leaders_manager.py
+    line=49
+    operation=self._bus.subscribe
+    class=MarketLeadersManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_leaders_manager.py
+    line=57
+    operation=self._bus.unsubscribe
+    class=MarketLeadersManager
+    function=shutdown
+    source=self._bus.unsubscribe("TICK_UPDATE_EVENT", self._on_tick)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_leaders_manager.py
+    line=58
+    operation=self._bus.unsubscribe
+    class=MarketLeadersManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\market_leaders_manager.py
+    line=90
+    operation=self._bus.publish
+    class=MarketLeadersManager
+    function=_compute_and_publish
+    source=self._bus.publish(MARKET_LEADERS_UPDATED_EVENT, self._latest_snapshot)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\money_flow_manager.py
+    line=58
+    operation=self._bus.subscribe
+    class=MoneyFlowManager
+    function=initialize
+    source=self._bus.subscribe("TICK_UPDATE_EVENT", self._on_tick)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\money_flow_manager.py
+    line=59
+    operation=self._bus.subscribe
+    class=MoneyFlowManager
+    function=initialize
+    source=self._bus.subscribe("SECTOR_ROTATION_UPDATED_EVENT", self._on_sector_rotation_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\money_flow_manager.py
+    line=60
+    operation=self._bus.subscribe
+    class=MoneyFlowManager
+    function=initialize
+    source=self._bus.subscribe("RELATIVE_STRENGTH_UPDATED_EVENT", self._on_relative_strength_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\money_flow_manager.py
+    line=61
+    operation=self._bus.subscribe
+    class=MoneyFlowManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\money_flow_manager.py
+    line=69
+    operation=self._bus.unsubscribe
+    class=MoneyFlowManager
+    function=shutdown
+    source=self._bus.unsubscribe("TICK_UPDATE_EVENT", self._on_tick)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\money_flow_manager.py
+    line=70
+    operation=self._bus.unsubscribe
+    class=MoneyFlowManager
+    function=shutdown
+    source=self._bus.unsubscribe("SECTOR_ROTATION_UPDATED_EVENT", self._on_sector_rotation_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\money_flow_manager.py
+    line=71
+    operation=self._bus.unsubscribe
+    class=MoneyFlowManager
+    function=shutdown
+    source=self._bus.unsubscribe("RELATIVE_STRENGTH_UPDATED_EVENT", self._on_relative_strength_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\money_flow_manager.py
+    line=72
+    operation=self._bus.unsubscribe
+    class=MoneyFlowManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\money_flow_manager.py
+    line=118
+    operation=self._bus.publish
+    class=MoneyFlowManager
+    function=_compute_and_publish
+    source=self._bus.publish(MONEY_FLOW_UPDATED_EVENT, self._latest_snapshot)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\regime_manager.py
+    line=43
+    operation=self._bus.subscribe
+    class=RegimeManager
+    function=initialize
+    source=self._bus.subscribe("TICK_UPDATE_EVENT", self._on_tick)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\regime_manager.py
+    line=44
+    operation=self._bus.subscribe
+    class=RegimeManager
+    function=initialize
+    source=self._bus.subscribe("BREADTH_UPDATED_EVENT", self._on_breadth_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\regime_manager.py
+    line=45
+    operation=self._bus.subscribe
+    class=RegimeManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\regime_manager.py
+    line=53
+    operation=self._bus.unsubscribe
+    class=RegimeManager
+    function=shutdown
+    source=self._bus.unsubscribe("TICK_UPDATE_EVENT", self._on_tick)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\regime_manager.py
+    line=54
+    operation=self._bus.unsubscribe
+    class=RegimeManager
+    function=shutdown
+    source=self._bus.unsubscribe("BREADTH_UPDATED_EVENT", self._on_breadth_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\regime_manager.py
+    line=55
+    operation=self._bus.unsubscribe
+    class=RegimeManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\regime_manager.py
+    line=115
+    operation=self._bus.publish
+    class=RegimeManager
+    function=_compute_and_publish
+    source=self._bus.publish(REGIME_UPDATED_EVENT, self._latest_snapshot)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\relative_strength_manager.py
+    line=59
+    operation=self._bus.subscribe
+    class=RelativeStrengthManager
+    function=initialize
+    source=self._bus.subscribe("TICK_UPDATE_EVENT", self._on_tick)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\relative_strength_manager.py
+    line=60
+    operation=self._bus.subscribe
+    class=RelativeStrengthManager
+    function=initialize
+    source=self._bus.subscribe("BREADTH_UPDATED_EVENT", self._on_breadth_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\relative_strength_manager.py
+    line=61
+    operation=self._bus.subscribe
+    class=RelativeStrengthManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_COMPOSITE_UPDATED_EVENT", self._on_composite_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\relative_strength_manager.py
+    line=62
+    operation=self._bus.subscribe
+    class=RelativeStrengthManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\relative_strength_manager.py
+    line=70
+    operation=self._bus.unsubscribe
+    class=RelativeStrengthManager
+    function=shutdown
+    source=self._bus.unsubscribe("TICK_UPDATE_EVENT", self._on_tick)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\relative_strength_manager.py
+    line=71
+    operation=self._bus.unsubscribe
+    class=RelativeStrengthManager
+    function=shutdown
+    source=self._bus.unsubscribe("BREADTH_UPDATED_EVENT", self._on_breadth_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\relative_strength_manager.py
+    line=72
+    operation=self._bus.unsubscribe
+    class=RelativeStrengthManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_COMPOSITE_UPDATED_EVENT", self._on_composite_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\relative_strength_manager.py
+    line=73
+    operation=self._bus.unsubscribe
+    class=RelativeStrengthManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\relative_strength_manager.py
+    line=122
+    operation=self._bus.publish
+    class=RelativeStrengthManager
+    function=_compute_and_publish
+    source=self._bus.publish(RELATIVE_STRENGTH_UPDATED_EVENT, self._latest_snapshot)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\sector_rotation_manager.py
+    line=75
+    operation=self._bus.subscribe
+    class=SectorRotationManager
+    function=initialize
+    source=self._bus.subscribe("TICK_UPDATE_EVENT", self._on_tick)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\sector_rotation_manager.py
+    line=76
+    operation=self._bus.subscribe
+    class=SectorRotationManager
+    function=initialize
+    source=self._bus.subscribe("BREADTH_UPDATED_EVENT", self._on_breadth_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\sector_rotation_manager.py
+    line=77
+    operation=self._bus.subscribe
+    class=SectorRotationManager
+    function=initialize
+    source=self._bus.subscribe("REGIME_UPDATED_EVENT", self._on_regime_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\sector_rotation_manager.py
+    line=78
+    operation=self._bus.subscribe
+    class=SectorRotationManager
+    function=initialize
+    source=self._bus.subscribe("MONEY_FLOW_UPDATED_EVENT", self._on_money_flow_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\sector_rotation_manager.py
+    line=79
+    operation=self._bus.subscribe
+    class=SectorRotationManager
+    function=initialize
+    source=self._bus.subscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\sector_rotation_manager.py
+    line=89
+    operation=self._bus.unsubscribe
+    class=SectorRotationManager
+    function=shutdown
+    source=self._bus.unsubscribe("TICK_UPDATE_EVENT", self._on_tick)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\sector_rotation_manager.py
+    line=90
+    operation=self._bus.unsubscribe
+    class=SectorRotationManager
+    function=shutdown
+    source=self._bus.unsubscribe("BREADTH_UPDATED_EVENT", self._on_breadth_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\sector_rotation_manager.py
+    line=91
+    operation=self._bus.unsubscribe
+    class=SectorRotationManager
+    function=shutdown
+    source=self._bus.unsubscribe("REGIME_UPDATED_EVENT", self._on_regime_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\sector_rotation_manager.py
+    line=92
+    operation=self._bus.unsubscribe
+    class=SectorRotationManager
+    function=shutdown
+    source=self._bus.unsubscribe("MONEY_FLOW_UPDATED_EVENT", self._on_money_flow_update)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\sector_rotation_manager.py
+    line=93
+    operation=self._bus.unsubscribe
+    class=SectorRotationManager
+    function=shutdown
+    source=self._bus.unsubscribe("MARKET_OPEN", self._on_market_open)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\sector_rotation_manager.py
+    line=116
+    operation=websocket_manager.subscribe
+    class=SectorRotationManager
+    function=_subscribe_sector_tokens
+    source=websocket_manager.subscribe(tokens)
+[EVENT CALL]
+    file=backend_v2\market_intelligence\sector_rotation_manager.py
+    line=192
+    operation=self._bus.publish
+    class=SectorRotationManager
+    function=_compute_and_publish
+    source=self._bus.publish(SECTOR_ROTATION_UPDATED_EVENT, self._latest_snapshot)
+[EVENT CALL]
+    file=backend_v2\services\learning_service.py
+    line=151
+    operation=self._bus.subscribe
+    class=LearningService
+    function=start
+    source=self._bus.subscribe(event_type, self._handle_event)
+[EVENT CALL]
+    file=backend_v2\services\learning_service.py
+    line=153
+    operation=self._bus.subscribe
+    class=LearningService
+    function=start
+    source=self._bus.subscribe(session_event, self._handle_session_event)
+[EVENT CALL]
+    file=backend_v2\services\learning_service.py
+    line=170
+    operation=self._bus.unsubscribe
+    class=LearningService
+    function=stop
+    source=self._bus.unsubscribe(event_type, self._handle_event)
+[EVENT CALL]
+    file=backend_v2\services\learning_service.py
+    line=175
+    operation=self._bus.unsubscribe
+    class=LearningService
+    function=stop
+    source=self._bus.unsubscribe(session_event, self._handle_session_event)
+[EVENT CALL]
+    file=backend_v2\services\market_intelligence_service.py
+    line=88
+    operation=self._bus.subscribe
+    class=MarketIntelligenceService
+    function=start
+    source=self._bus.subscribe(event_type, self._handle_event)
+[EVENT CALL]
+    file=backend_v2\services\market_intelligence_service.py
+    line=100
+    operation=self._bus.unsubscribe
+    class=MarketIntelligenceService
+    function=stop
+    source=self._bus.unsubscribe(event_type, self._handle_event)
+[EVENT CALL]
+    file=backend_v2\services\opportunities_service.py
+    line=134
+    operation=self._bus.subscribe
+    class=OpportunitiesService
+    function=start
+    source=self._bus.subscribe(event_type, self._handle_event)
+[EVENT CALL]
+    file=backend_v2\services\opportunities_service.py
+    line=136
+    operation=self._bus.subscribe
+    class=OpportunitiesService
+    function=start
+    source=self._bus.subscribe(session_event, self._handle_session_event)
+[EVENT CALL]
+    file=backend_v2\services\opportunities_service.py
+    line=149
+    operation=self._bus.unsubscribe
+    class=OpportunitiesService
+    function=stop
+    source=self._bus.unsubscribe(event_type, self._handle_event)
+[EVENT CALL]
+    file=backend_v2\services\opportunities_service.py
+    line=154
+    operation=self._bus.unsubscribe
+    class=OpportunitiesService
+    function=stop
+    source=self._bus.unsubscribe(session_event, self._handle_session_event)
+[EVENT CALL]
+    file=backend_v2\services\portfolio_service.py
+    line=150
+    operation=self._bus.subscribe
+    class=PortfolioService
+    function=start
+    source=self._bus.subscribe(event_type, self._handle_event)
+[EVENT CALL]
+    file=backend_v2\services\portfolio_service.py
+    line=152
+    operation=self._bus.subscribe
+    class=PortfolioService
+    function=start
+    source=self._bus.subscribe(session_event, self._handle_session_event)
+[EVENT CALL]
+    file=backend_v2\services\portfolio_service.py
+    line=165
+    operation=self._bus.unsubscribe
+    class=PortfolioService
+    function=stop
+    source=self._bus.unsubscribe(event_type, self._handle_event)
+[EVENT CALL]
+    file=backend_v2\services\portfolio_service.py
+    line=170
+    operation=self._bus.unsubscribe
+    class=PortfolioService
+    function=stop
+    source=self._bus.unsubscribe(session_event, self._handle_session_event)
+
+========================================================================================================================
+7. E30 — RESEARCH EVENT FAMILY
+========================================================================================================================
+[INFO] RESEARCH_*_EVENT names discovered=2
+[EVENT] RESEARCH_COMPLETED_EVENT
+    occurrences=5
+    backend_v2\layer21_research\research_manager.py:52 ResearchManager:evaluate_event
+    backend_v2\layer22_promotion\promotion_manager.py:8 :
+    backend_v2\layer22_promotion\promotion_runtime.py:6 :
+    backend_v2\layer23_monitoring\monitoring_manager.py:79 MonitoringManager:_namespace_for
+    backend_v2\layer23_monitoring\monitoring_runtime.py:15 :
+[EVENT] SHADOW_RESEARCH_QUEUE_EVENT
+    occurrences=1
+    backend_v2\layer2_runtime\scheduler_runtime.py:132 SchedulerRuntime:run_shadow_research_queue
+[PASS] RESEARCH_COMPLETED_EVENT belongs to an ACTIVE RESEARCH event family.
+
+========================================================================================================================
+8. E31 — DYNAMIC EVENT DISPATCH / WRAPPER SEARCH
+========================================================================================================================
+[INFO] Potential dynamic event operations=691
+[INFO] Dynamic operations explicitly mentioning target=2
+[DYNAMIC EVENT OPERATION]
+    file=backend_v2\layer21_research\research_manager.py
+    line=52
+    class=ResearchManager
+    function=evaluate_event
+    call=self.bus.publish_threadsafe
+    source=self.bus.publish_threadsafe("RESEARCH_COMPLETED_EVENT", completed_event)
+[DYNAMIC EVENT OPERATION]
+    file=backend_v2\layer22_promotion\promotion_runtime.py
+    line=24
+    class=PromotionRuntime
+    function=start
+    call=self._event_bus.subscribe
+    source=self._event_bus.subscribe(RESEARCH_COMPLETED_EVENT, self._on_event)
+[PASS] Potential dynamic event wrapper/dispatch reference found.
+
+========================================================================================================================
+9. E32 — PRODUCER PAYLOAD CONTRACT
+========================================================================================================================
+[PRODUCER PAYLOAD]
+    file=backend_v2\layer21_research\research_manager.py
+    line=52
+    class=ResearchManager
+    function=evaluate_event
+    payload_keys=[]
+    payload_source=completed_event
+[PASS] RESEARCH_COMPLETED_EVENT payload contract recovered.
+
+========================================================================================================================
+10. E33 — TERMINAL / PERSISTENCE EVIDENCE
+========================================================================================================================
+[TERMINAL EVIDENCE]
+    file=backend_v2\layer21_research\research_manager.py
+    line=26
+    class=ResearchManager
+    function=None
+    matched=['return', 'save', 'repository', 'complete', 'completed']
+[TERMINAL EVIDENCE]
+    file=backend_v2\layer22_promotion\promotion_manager.py
+    line=22
+    class=PromotionManager
+    function=None
+    matched=['return', 'save', 'store', 'persist', 'history', 'log', 'complete', 'completed']
+[TERMINAL EVIDENCE]
+    file=backend_v2\layer22_promotion\promotion_runtime.py
+    line=18
+    class=PromotionRuntime
+    function=None
+    matched=['return', 'complete', 'completed']
+[TERMINAL EVIDENCE]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=75
+    class=MonitoringManager
+    function=None
+    matched=['return', 'complete', 'completed']
+[INFO] Potential terminal/persistence evidence exists, but this does NOT prove intentional terminal design.
+
+========================================================================================================================
+11. E34 — CANONICAL RESEARCH MANAGER OUTPUT INSPECTION
+========================================================================================================================
+[CLASS]
+    file=backend_v2\layer21_research\research_manager.py
+    line=12
+[METHOD]
+    evaluate_event line=26
+def evaluate_event(self, event_type: str, payload: dict[str, Any] | None) -> dict[str, Any] | None:
+        with self._lock:
+            if payload is None or not isinstance(payload, dict):
+                return None
+
+            self.repository.save("RESEARCH_INPUT_EVENTS", {"event_type": event_type, "payload": payload})
+            research_payload = {"event_type": event_type, "payload": payload}
+            result = self.engine.execute_research(research_payload)
+
+            if result.get("valid"):
+                experiment = result["result"]
+                self.repository.save("RESEARCH_EXPERIMENTS", experiment)
+                self.repository.save("TRAINED_MODELS", experiment.get("trained_model", {}))
+                self.repository.save("BENCHMARK_RESULTS", experiment.get("benchmark", {}))
+                self.repository.save("ARCHITECTURE_RESULTS", experiment.get("architecture_results", {}))
+                self.repository.save("HYPERPARAMETER_RESULTS", experiment.get("hyperparameter_results", {}))
+                self.repository.save("CANDIDATE_MODELS", experiment.get("candidate_model", {}))
+                self.repository.save("RESEARCH_SUMMARIES", result.get("summary", {}))
+
+                completed_event = {
+                    "experiment_id": experiment.get("experiment_id"),
+                    "model_name": experiment.get("model_name"),
+                    "metrics": experiment.get("metrics"),
+                    "benchmark_score": experiment.get("benchmark_score"),
+                    "candidate_status": experiment.get("candidate_status"),
+                }
+                self.bus.publish_threadsafe("RESEARCH_COMPLETED_EVENT", completed_event)
+            return result
+[METHOD EVENTS]
+    RESEARCH_COMPLETED_EVENT
+[PASS] ResearchManager implementation inspected.
+
+========================================================================================================================
+12. B9.3.5 STRICT EDGE MATRIX
+========================================================================================================================
+[PROVEN] E27 — Exact RESEARCH_COMPLETED_EVENT references
+[PROVEN] E28 — Event constant/alias
+[PROVEN] E31 — Dynamic event wrapper/dispatch evidence
+[PROVEN] E32 — Producer payload contract
+[PROVEN] E33 — Terminal/persistence evidence
+[PROVEN] E34 — ResearchManager implementation
+
+========================================================================================================================
+13. B9.3.5 FINAL ARCHITECTURAL CLASSIFICATION
+========================================================================================================================
+[WARNING] A constant/alias for RESEARCH_COMPLETED_EVENT exists. Previous exact-string consumer search may have missed an edge.
+[WARNING] A dynamic event wrapper/dispatch path references the target. Further wrapper-specific tracing is required.
+[PASS] Research completion payload contract is structurally visible.
+[INFO] Research completion contains terminal/persistence-related evidence, but intentional terminal architecture is not proven.
+[INFO] FINAL STATUS : B9_3_5_RESEARCH_COMPLETED_EVENT_INDIRECT_PATH_REQUIRES_TRACE
+
+========================================================================================================================
+14. EXECUTION SAFETY
+========================================================================================================================
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 production imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No LifecycleManager construction.
+[PASS] No FastAPI bootstrap.
+[PASS] No SchedulerRuntime construction.
+[PASS] No scheduler startup.
+[PASS] No WebSocket connection.
+[PASS] No broker connection.
+[PASS] No market-data request.
+[PASS] No order operation.
+[PASS] No source modification.
+
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_3_5_research_completed_event_contract_audit_report.txt

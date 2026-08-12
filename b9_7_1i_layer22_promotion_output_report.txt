@@ -1,0 +1,127 @@
+
+==============================================================================================================
+B9.7.1I EXACT LAYER 22 PROMOTION OUTPUT -> DOWNSTREAM CONSUMPTION ISOLATION
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+MODE       : READ-ONLY DOWNSTREAM OUTPUT DIAGNOSTIC
+RUNTIME    : NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+LIVE ORDER : NOT PERMITTED
+
+==============================================================================================================
+1. B9.7.1I TARGET VALIDATION
+==============================================================================================================
+[PASS] . exists.
+[PASS] backend_v2 exists.
+[PASS] backend_v2\layer22_promotion exists.
+[PASS] backend_v2\core\lifecycle.py exists.
+[PASS] backend_v2\layer23_monitoring exists.
+[PASS] backend_v2\layer22_promotion\promotion_manager.py exists.
+[PASS] backend_v2\layer22_promotion\promotion_runtime.py exists.
+[PASS] backend_v2\layer22_promotion\promotion_registry.py exists.
+[PASS] backend_v2\layer22_promotion\promotion_engine.py exists.
+[PASS] backend_v2\layer22_promotion\promotion_validator.py exists.
+[PASS] backend_v2\layer22_promotion\canary_evaluator.py exists.
+
+==============================================================================================================
+2. READ-ONLY PYTHON SYNTAX VALIDATION
+==============================================================================================================
+[PASS] backend_v2\core\lifecycle.py parses successfully.
+[PASS] backend_v2\core\event_bus.py parses successfully.
+[PASS] backend_v2\eventbus\bus.py parses successfully.
+[PASS] backend_v2\layer22_promotion\promotion_manager.py parses successfully.
+[PASS] backend_v2\layer22_promotion\promotion_runtime.py parses successfully.
+[PASS] backend_v2\layer22_promotion\promotion_registry.py parses successfully.
+[PASS] backend_v2\layer22_promotion\promotion_engine.py parses successfully.
+[PASS] backend_v2\layer22_promotion\promotion_validator.py parses successfully.
+[PASS] backend_v2\layer22_promotion\canary_evaluator.py parses successfully.
+[PASS] backend_v2\layer23_monitoring\__init__.py parses successfully.
+[PASS] backend_v2\layer23_monitoring\monitoring_engine.py parses successfully.
+[PASS] backend_v2\layer23_monitoring\monitoring_manager.py parses successfully.
+[PASS] backend_v2\layer23_monitoring\monitoring_registry.py parses successfully.
+[PASS] backend_v2\layer23_monitoring\monitoring_runtime.py parses successfully.
+
+==============================================================================================================
+3. EXACT LAYER 22 PROMOTION OUTPUT SURFACE
+==============================================================================================================
+[OUTPUT] backend_v2\layer22_promotion\promotion_manager.py:52 self._event_bus.publish_threadsafe(MODEL_PROMOTED_EVENT, {'model_id': candidate.get('model_id'), 'version_id': candidate.get('version_id')})
+[OUTPUT] backend_v2\layer22_promotion\promotion_manager.py:65 self._event_bus.publish_threadsafe(MODEL_ROLLBACK_EVENT, {'version_id': version_id})
+[PASS] MODEL_PROMOTED_EVENT contract exists.
+[PASS] MODEL_PROMOTED_EVENT is published by Layer 22.
+[PASS] MODEL_ROLLBACK_EVENT contract exists.
+[PASS] MODEL_ROLLBACK_EVENT publication exists.
+
+==============================================================================================================
+5. MODEL_PROMOTED_EVENT DOWNSTREAM CONSUMER AUDIT
+==============================================================================================================
+[WARNING] No executable subscription to MODEL_PROMOTED_EVENT detected.
+
+==============================================================================================================
+6. MODEL_ROLLBACK_EVENT DOWNSTREAM CONSUMER AUDIT
+==============================================================================================================
+[INFO] No executable MODEL_ROLLBACK_EVENT subscription detected.
+
+==============================================================================================================
+7. LAYER 23 DOWNSTREAM OBJECT GRAPH
+==============================================================================================================
+[INFO] Layer 23 Python files discovered: 5
+[L23 EVENT] backend_v2\layer23_monitoring\monitoring_manager.py contains MODEL_PROMOTED_EVENT.
+[L23 EVENT] backend_v2\layer23_monitoring\monitoring_runtime.py contains MODEL_PROMOTED_EVENT.
+[PASS] Layer 23 contains an explicit MODEL_PROMOTED_EVENT reference.
+
+==============================================================================================================
+8. LIFECYCLE LAYER 22 / LAYER 23 SERVICE GRAPH
+==============================================================================================================
+[PASS] Lifecycle contains promotion_manager.
+[PASS] Lifecycle contains promotion_runtime.
+[PASS] Lifecycle contains monitoring_manager.
+[PASS] Lifecycle contains monitoring_runtime.
+
+==============================================================================================================
+9. PROMOTION OUTPUT -> EXECUTION / BROKER CONTAMINATION AUDIT
+==============================================================================================================
+[PASS] No execution/broker/WebSocket/market-data lexical contamination found in Layer 22/23.
+
+==============================================================================================================
+10. MODEL_PROMOTED_EVENT PAYLOAD CONTRACT
+==============================================================================================================
+[PAYLOAD] backend_v2\layer22_promotion\promotion_manager.py:52 self._event_bus.publish_threadsafe(MODEL_PROMOTED_EVENT, {'model_id': candidate.get('model_id'), 'version_id': candidate.get('version_id')})
+[PASS] MODEL_PROMOTED_EVENT carries model_id.
+[PASS] MODEL_PROMOTED_EVENT carries version_id.
+[PASS] MODEL_PROMOTED_EVENT uses structured payload.
+
+==============================================================================================================
+11. PRODUCTION MODEL ACTIVATION BOUNDARY
+==============================================================================================================
+[PASS] Layer 22 invokes production model activation.
+[PASS] PRODUCTION_MODELS persistence surface exists.
+[PASS] ACTIVE_MODEL persistence surface exists.
+[PASS] PROMOTION_HISTORY persistence surface exists.
+[INFO] This diagnostic treats these as model-governance persistence operations, not trading execution.
+
+==============================================================================================================
+12. TEST / RUNTIME SAFETY GATE
+==============================================================================================================
+[PASS] Excluded test confirmed present: backend_v2\tests\test_current_decision_market_sync.py
+[PASS] Excluded test confirmed present: backend_v2\tests\test_execution_metadata_integrity.py
+[PASS] Excluded test confirmed present: backend_v2\tests\test_scheduler_runtime.py
+[PASS] No pytest command executed.
+[PASS] No application startup performed.
+[PASS] No LifecycleManager.bootstrap() performed.
+[PASS] No broker command executed.
+[PASS] No WebSocket command executed.
+[PASS] No market-data command executed.
+[PASS] No live-order command executed.
+[PASS] No source modification performed.
+
+==============================================================================================================
+13. B9.7.1I PROMOTION OUTPUT CLASSIFICATION
+==============================================================================================================
+[PASS] Layer 22 MODEL_PROMOTED_EVENT output is proven.
+[INFO] MODEL_PROMOTED_EVENT executable consumers: 0
+[INFO] MODEL_ROLLBACK_EVENT executable consumers: 0
+[PASS] Promotion output payload contains model_id and version_id.
+[PASS] Promotion output remains isolated from execution/broker lexical surfaces.
+[INFO] Layer 23 explicitly references MODEL_PROMOTED_EVENT.

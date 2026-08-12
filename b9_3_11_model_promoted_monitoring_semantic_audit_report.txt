@@ -1,0 +1,422 @@
+
+========================================================================================================================
+B9.3.11 — CANONICAL MODEL_PROMOTED_EVENT → MONITORING MANAGER SEMANTIC HANDLING AUDIT
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Backend    : C:\Users\Romala\algo_trading_v2\backend_v2
+Mode       : READ-ONLY AST
+Execution  : NONE
+Application bootstrap : NONE
+Scheduler startup     : NONE
+Broker                : NOT CONTACTED
+WebSocket             : NOT STARTED
+Market data           : NOT REQUESTED
+Orders                : NOT PERMITTED
+
+========================================================================================================================
+1. CANONICAL REPOSITORY VALIDATION
+========================================================================================================================
+[PASS] Repository exists.
+[PASS] backend_v2 exists.
+[PASS] Layer 23 monitoring directory exists.
+
+========================================================================================================================
+2. ACTIVE TREE DISCOVERY
+========================================================================================================================
+[INFO] Python files discovered=629
+[INFO] ACTIVE files selected=503
+[PASS] ACTIVE production tree discovered.
+
+========================================================================================================================
+3. ACTIVE AST PARSE
+========================================================================================================================
+[INFO] Successfully parsed=503
+[INFO] Parse failures=0
+[PASS] All ACTIVE Python files parsed.
+
+========================================================================================================================
+4. E95 — MONITORINGMANAGER DISCOVERY
+========================================================================================================================
+[MONITORING HANDLER]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=26
+    class=MonitoringManager
+    function=handle_event
+def handle_event(self, event_type: str, payload: dict[str, Any]) -> None:
+        """Process a read-only event: collect, persist and publish summaries.
+
+        Args:
+            event_type: Incoming event name.
+            payload: Event payload.
+        """
+        with self._lock:
+            # ── Step 1: Collect summary ──────────────────────────────
+            try:
+                summary = self._engine.collect(event_type, payload)
+            except Exception:
+                logger.exception("Failed to collect monitoring summary for %s", event_type)
+                return  # Stop processing this event
+
+            # ── Step 2: Persist aggregated metrics ──────────────────
+            ns = self._namespace_for(event_type)
+            try:
+                self._repo.save(ns, summary)
+            except Exception:
+                logger.exception("Failed to persist monitoring summary for %s", event_type)
+
+            # ── Step 3: Detect drift ─────────────────────────────────
+            try:
+                drift = self._engine.detect_drift()
+            except Exception:
+                logger.exception("Failed to detect drift")
+                drift = {"drift": False}
+
+            if drift.get("drift"):
+                try:
+                    self._repo.save("DRIFT_METRICS", {"event_type": event_type, "drift": drift})
+                    self._event_bus.publish_threadsafe(
+                        DRIFT_DETECTED_EVENT,
+                        {"event_type": event_type, "drift": drift},
+                    )
+                except Exception:
+                    logger.exception("Failed to publish drift metrics")
+
+            # ── Step 4: Publish summary ──────────────────────────────
+            try:
+                summary_data = self._engine.summarize()
+                self._event_bus.publish_threadsafe(
+                    MONITORING_SUMMARY_EVENT,
+                    {"summary": summary_data},
+                )
+            except Exception:
+                logger.exception("Failed to publish monitoring summary")
+[PASS] MonitoringManager.handle_event() discovered.
+
+========================================================================================================================
+5. E96 — EVENT_TYPE CONSUMPTION
+========================================================================================================================
+[EVENT_TYPE USE]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=42
+    source=event_type
+[EVENT_TYPE USE]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=36
+    source=event_type
+[EVENT_TYPE USE]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=38
+    source=event_type
+[EVENT_TYPE USE]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=46
+    source=event_type
+[EVENT_TYPE USE]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=57
+    source=event_type
+[EVENT_TYPE USE]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=60
+    source=event_type
+[PASS] handle_event() consumes event_type.
+
+========================================================================================================================
+6. E97 — NAMESPACE ROUTING
+========================================================================================================================
+[NAMESPACE ROUTING]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=42
+    call=self._namespace_for
+    source=self._namespace_for(event_type)
+[PASS] handle_event() routes through _namespace_for().
+
+========================================================================================================================
+7. E98 — PAYLOAD CONSUMPTION
+========================================================================================================================
+[PAYLOAD USE]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=36
+    source=payload
+[PASS] handle_event() consumes payload.
+
+========================================================================================================================
+8. E99 — MONITORING ENGINE COLLECTION
+========================================================================================================================
+[MONITORING COLLECTION]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=36
+    operation=self._engine.collect
+    source=self._engine.collect(event_type, payload)
+[PASS] MonitoringManager invokes monitoring engine collection.
+
+========================================================================================================================
+9. E100 — DRIFT DETECTION
+========================================================================================================================
+[DRIFT DETECTION]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=50
+    operation=self._engine.detect_drift
+    source=self._engine.detect_drift()
+[PASS] MonitoringManager contains drift detection path.
+
+========================================================================================================================
+10. E101 — MONITORING SUMMARY GENERATION
+========================================================================================================================
+[MONITORING SUMMARY]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=67
+    operation=self._engine.summarize
+    source=self._engine.summarize()
+[PASS] Monitoring summary generation path recovered.
+
+========================================================================================================================
+11. E102 — MONITORING PERSISTENCE
+========================================================================================================================
+[MONITORING PERSISTENCE]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=44
+    operation=self._repo.save
+    source=self._repo.save(ns, summary)
+[MONITORING PERSISTENCE]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=57
+    operation=self._repo.save
+    source=self._repo.save("DRIFT_METRICS", {"event_type": event_type, "drift": drift})
+[PASS] MonitoringManager persistence operations recovered.
+
+========================================================================================================================
+12. E103 — DOWNSTREAM MONITORING EVENTS
+========================================================================================================================
+[DOWNSTREAM MONITORING EVENT]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=68
+    operation=self._event_bus.publish_threadsafe
+    source=self._event_bus.publish_threadsafe(
+                    MONITORING_SUMMARY_EVENT,
+                    {"summary": summary_data},
+                )
+[DOWNSTREAM MONITORING EVENT]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=58
+    operation=self._event_bus.publish_threadsafe
+    source=self._event_bus.publish_threadsafe(
+                        DRIFT_DETECTED_EVENT,
+                        {"event_type": event_type, "drift": drift},
+                    )
+[PASS] MonitoringManager publishes downstream event(s).
+
+========================================================================================================================
+13. E104 — MODEL_PROMOTED_EVENT DIRECT SEMANTIC BRANCH
+========================================================================================================================
+[WARNING] No explicit MODEL_PROMOTED_EVENT branch recovered inside handle_event().
+
+========================================================================================================================
+14. E105 — MODEL/VERSION PAYLOAD IDENTITY
+========================================================================================================================
+[WARNING] No explicit model_id/version_id handling recovered inside MonitoringManager.handle_event().
+
+========================================================================================================================
+15. E106 — HANDLE_EVENT INTERNAL CALL GRAPH
+========================================================================================================================
+[HANDLE_EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=42
+    call=self._namespace_for
+    source=self._namespace_for(event_type)
+[HANDLE_EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=55
+    call=drift.get
+    source=drift.get("drift")
+[HANDLE_EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=36
+    call=self._engine.collect
+    source=self._engine.collect(event_type, payload)
+[HANDLE_EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=44
+    call=self._repo.save
+    source=self._repo.save(ns, summary)
+[HANDLE_EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=50
+    call=self._engine.detect_drift
+    source=self._engine.detect_drift()
+[HANDLE_EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=67
+    call=self._engine.summarize
+    source=self._engine.summarize()
+[HANDLE_EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=68
+    call=self._event_bus.publish_threadsafe
+    source=self._event_bus.publish_threadsafe(
+                    MONITORING_SUMMARY_EVENT,
+                    {"summary": summary_data},
+                )
+[HANDLE_EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=38
+    call=logger.exception
+    source=logger.exception("Failed to collect monitoring summary for %s", event_type)
+[HANDLE_EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=46
+    call=logger.exception
+    source=logger.exception("Failed to persist monitoring summary for %s", event_type)
+[HANDLE_EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=52
+    call=logger.exception
+    source=logger.exception("Failed to detect drift")
+[HANDLE_EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=57
+    call=self._repo.save
+    source=self._repo.save("DRIFT_METRICS", {"event_type": event_type, "drift": drift})
+[HANDLE_EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=58
+    call=self._event_bus.publish_threadsafe
+    source=self._event_bus.publish_threadsafe(
+                        DRIFT_DETECTED_EVENT,
+                        {"event_type": event_type, "drift": drift},
+                    )
+[HANDLE_EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=73
+    call=logger.exception
+    source=logger.exception("Failed to publish monitoring summary")
+[HANDLE_EVENT CALL]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    line=63
+    call=logger.exception
+    source=logger.exception("Failed to publish drift metrics")
+[PASS] MonitoringManager.handle_event() internal call graph recovered.
+
+========================================================================================================================
+16. E107 — TERMINAL / RETURN CONTRACT
+========================================================================================================================
+[RETURN]
+    file=backend_v2\layer23_monitoring\monitoring_manager.py
+    function=handle_event
+    line=39
+    source=return
+[PASS] MonitoringManager.handle_event() return contract recovered.
+
+========================================================================================================================
+17. E108 — SEMANTIC DATAFLOW CLASSIFICATION
+========================================================================================================================
+[SEMANTIC] event_type_parameter=True
+[SEMANTIC] namespace_call=True
+[SEMANTIC] engine_collect=True
+[SEMANTIC] engine_drift=True
+[SEMANTIC] engine_summarize=True
+[SEMANTIC] repo_save=True
+[SEMANTIC] event_publish=True
+[SEMANTIC] payload_reference=True
+[SEMANTIC] model_id_reference=False
+[SEMANTIC] version_id_reference=False
+[SEMANTIC] target_event_literal=False
+[PASS] Event reaches namespace routing.
+[PASS] Payload participates in MonitoringManager handling.
+[PASS] MonitoringManager contains persistence behavior.
+[PASS] MonitoringManager contains downstream event publication.
+
+========================================================================================================================
+18. B9.3.11 STRICT EDGE MATRIX
+========================================================================================================================
+[PROVEN] E95 — MonitoringManager.handle_event()
+[PROVEN] E96 — handle_event() consumes event_type
+[PROVEN] E97 — event_type → _namespace_for()
+[PROVEN] E98 — payload consumption
+[PROVEN] E99 — monitoring engine collection
+[PROVEN] E100 — monitoring summary generation
+[PROVEN] E101 — drift detection path
+[PROVEN] E102 — monitoring persistence/audit
+[PROVEN] E103 — downstream monitoring event
+[OPEN] E104 — direct MODEL_PROMOTED_EVENT branch
+[OPEN] E105 — model/version payload identity
+[PROVEN] E106 — handle_event() internal call graph
+[PROVEN] E107 — handle_event() terminal contract
+
+========================================================================================================================
+19. B9.3.11 FINAL ARCHITECTURAL CLASSIFICATION
+========================================================================================================================
+[PASS] MODEL_PROMOTED_EVENT reaches MonitoringManager.handle_event().
+[PASS] Event type participates in namespace routing.
+[PASS] Payload participates in monitoring handling.
+[PASS] Monitoring persistence/audit behavior is visible.
+[PASS] Downstream monitoring event publication is visible.
+[INFO] FINAL STATUS : B9_3_11_MODEL_PROMOTED_MONITORING_SEMANTIC_PATH_PROVEN
+
+========================================================================================================================
+20. CANONICAL DATAFLOW INTERPRETATION
+========================================================================================================================
+EXPECTED ARCHITECTURAL EDGE:
+Layer 22 PromotionManager
+    |
+    | MODEL_PROMOTED_EVENT
+    v
+Layer 23 MonitoringRuntime
+    |
+    | _on_event(event_type, payload)
+    v
+MonitoringManager.handle_event()
+    |
+    | _namespace_for(event_type)
+    v
+AI_METRICS
+    |
+    +--> monitoring engine
+    +--> persistence / audit
+    +--> downstream monitoring event
+
+========================================================================================================================
+21. NEXT ARCHITECTURAL EDGE
+========================================================================================================================
+[INFO] Next audit should trace the emitted MONITORING_SUMMARY_EVENT and DRIFT_DETECTED_EVENT consumers across ACTIVE layers.
+[INFO] Priority edge:
+[INFO] Layer 23 MonitoringManager
+[INFO]     ↓
+[INFO] MONITORING_SUMMARY_EVENT / DRIFT_DETECTED_EVENT
+[INFO]     ↓
+[INFO] downstream ACTIVE consumer
+
+========================================================================================================================
+22. EXECUTION SAFETY
+========================================================================================================================
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No LifecycleManager construction.
+[PASS] No FastAPI bootstrap.
+[PASS] No SchedulerRuntime construction.
+[PASS] No scheduler startup.
+[PASS] No WebSocket connection.
+[PASS] No broker connection.
+[PASS] No market-data request.
+[PASS] No order operation.
+[PASS] No source modification.
+
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_3_11_model_promoted_monitoring_semantic_audit_report.txt

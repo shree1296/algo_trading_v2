@@ -1,0 +1,339 @@
+
+========================================================================================================================
+B9.7.2L EXACT ACTIVATION STATE TRANSITION + CROSS-ENTRY GUARD PROOF
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+MODE       : READ-ONLY AST
+EXECUTION  : NONE
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+LIVE ORDER : NOT PERMITTED
+[PASS] Repository exists.
+
+========================================================================================================================
+0. TARGET FILE DISCOVERY
+========================================================================================================================
+[INFO] Target production files discovered: 11
+[PARSED] backend_v2\core\application.py
+[PARSED] backend_v2\core\lifecycle.py
+[PARSED] backend_v2\engines\scheduler.py
+[PARSED] backend_v2\layer1_market\market_feed.py
+[PARSED] backend_v2\layer1_market\sub_clean.py
+[PARSED] backend_v2\layer1_market\subscription_manager.py
+[PARSED] backend_v2\layer2_runtime\runtime_manager.py
+[PARSED] backend_v2\layer2_runtime\scheduler.py
+[PARSED] backend_v2\layer2_runtime\scheduler_runtime.py
+[PARSED] backend_v2\layer2_runtime\startup_pipeline.py
+[PARSED] backend_v2\mock_market\market_feed.py
+[INFO] Successfully parsed: 11
+
+========================================================================================================================
+1. EXACT ACTIVATION STATE VARIABLES
+========================================================================================================================
+
+[TARGET] WebsocketManager.start
+    implementation=backend_v2\layer1_market\market_feed.py:334
+[WARNING] [GUARD] line=339
+    if self.running:
+    logger.warning('⚠️ WebSocket already running')
+    return True
+[WARNING] [STATE MUTATION] line=343
+    self.running = True
+[WARNING] [GUARD] line=348
+    if not self._validate_session():
+    print(f'[DIAG:ws.start] FAILED at _validate_session')
+    self.running = False
+    return False
+[WARNING] [GUARD] line=354
+    if not self._create_ticker():
+    print(f'[DIAG:ws.start] FAILED at _create_ticker')
+    self.running = False
+    return False
+[WARNING] [GUARD] line=360
+    if not self._connect_with_timeout():
+    print(f'[DIAG:ws.start] FAILED at _connect_with_timeout')
+    self.running = False
+    self._set_connection_state(ConnectionState.FAILED)
+    return False
+[WARNING] [STATE MUTATION] line=350
+    self.running = False
+[WARNING] [STATE MUTATION] line=356
+    self.running = False
+[WARNING] [STATE MUTATION] line=362
+    self.running = False
+
+[TARGET] DynamicSubscriptionManager.startup
+    implementation=backend_v2\layer1_market\sub_clean.py:164
+[WARNING] [GUARD] line=167
+    if self._running:
+    logger.warning('Subscription manager already running')
+    return
+[WARNING] [STATE MUTATION] line=171
+    self._running = True
+    implementation=backend_v2\layer1_market\subscription_manager.py:145
+[WARNING] [GUARD] line=148
+    if self._running:
+    logger.warning('Subscription manager already running')
+    return
+[WARNING] [STATE MUTATION] line=152
+    self._running = True
+
+[TARGET] RuntimeManager.initialize
+    implementation=backend_v2\layer2_runtime\runtime_manager.py:21
+[WARNING] [GUARD] line=22
+    if self.status_value != 'NOT_STARTED':
+    return
+[WARNING] [STATE MUTATION] line=29
+    self.status_value = 'READY'
+
+========================================================================================================================
+2. EXACT GUARD -> RETURN -> SIDE-EFFECT ORDER
+========================================================================================================================
+
+[TARGET] WebsocketManager.start
+[GUARD] line=339
+    if self.running:
+    logger.warning('⚠️ WebSocket already running')
+    return True
+[GUARD] line=348
+    if not self._validate_session():
+    print(f'[DIAG:ws.start] FAILED at _validate_session')
+    self.running = False
+    return False
+[GUARD] line=354
+    if not self._create_ticker():
+    print(f'[DIAG:ws.start] FAILED at _create_ticker')
+    self.running = False
+    return False
+[GUARD] line=360
+    if not self._connect_with_timeout():
+    print(f'[DIAG:ws.start] FAILED at _connect_with_timeout')
+    self.running = False
+    self._set_connection_state(ConnectionState.FAILED)
+    return False
+[WARNING] [SIDE EFFECT] line=353
+    print(f'[DIAG:ws.start] _validate_session OK, calling _create_ticker...')
+[WARNING] [SIDE EFFECT] line=359
+    print(f'[DIAG:ws.start] _create_ticker OK, calling _connect_with_timeout...')
+[WARNING] [SIDE EFFECT] line=367
+    self._start_health_monitor()
+[WARNING] [SIDE EFFECT] line=354
+    self._create_ticker()
+[WARNING] [SIDE EFFECT] line=355
+    print(f'[DIAG:ws.start] FAILED at _create_ticker')
+[WARNING] [SIDE EFFECT] line=360
+    self._connect_with_timeout()
+[WARNING] [SIDE EFFECT] line=361
+    print(f'[DIAG:ws.start] FAILED at _connect_with_timeout')
+
+[INFO] guard_lines=[339, 348, 354, 360]
+[INFO] return_lines=[341, 351, 357, 364]
+[INFO] side_effect_lines=[353, 359, 367, 354, 355, 360, 361]
+[WARNING] Guard return ordering does not fully precede side effects.
+
+[TARGET] DynamicSubscriptionManager.startup
+[GUARD] line=167
+    if self._running:
+    logger.warning('Subscription manager already running')
+    return
+[WARNING] [SIDE EFFECT] line=210
+    asyncio.create_task(self.monitor_and_update())
+[WARNING] [SIDE EFFECT] line=198
+    self.ws_manager.subscribe(list(initial_tokens))
+[WARNING] [SIDE EFFECT] line=223
+    threading.Thread(target=run_monitor, daemon=True, name='SubscriptionManagerMonitorThread')
+[WARNING] [SIDE EFFECT] line=219
+    asyncio.run(self.monitor_and_update())
+
+[INFO] guard_lines=[167]
+[INFO] return_lines=[169]
+[INFO] side_effect_lines=[210, 198, 223, 219]
+[PASS] Guard return occurs before startup side-effect candidates.
+[GUARD] line=148
+    if self._running:
+    logger.warning('Subscription manager already running')
+    return
+[WARNING] [SIDE EFFECT] line=203
+    asyncio.create_task(self.monitor_and_update())
+[WARNING] [SIDE EFFECT] line=192
+    self.ws_manager.subscribe(list(initial_tokens))
+[WARNING] [SIDE EFFECT] line=216
+    threading.Thread(target=run_monitor, daemon=True, name='SubscriptionManagerMonitorThread')
+[WARNING] [SIDE EFFECT] line=212
+    asyncio.run(self.monitor_and_update())
+
+[INFO] guard_lines=[148]
+[INFO] return_lines=[150]
+[INFO] side_effect_lines=[203, 192, 216, 212]
+[PASS] Guard return occurs before startup side-effect candidates.
+
+[TARGET] RuntimeManager.initialize
+[GUARD] line=22
+    if self.status_value != 'NOT_STARTED':
+    return
+
+[INFO] guard_lines=[22]
+[INFO] return_lines=[23]
+[INFO] side_effect_lines=[]
+
+========================================================================================================================
+3. APPLICATION STARTUP -> ACTIVATION STATE WRITE TRACE
+========================================================================================================================
+[TARGET] _start_runtime_services:58-135
+[WARNING] [L1 STARTUP] line=107 _invoke_service('market_feed', 'startup', required=False)
+[WARNING] [SUB STARTUP] line=116 _invoke_service('subscription_manager', 'startup', required=False)
+[WARNING] [L1 STARTUP] line=112 service_monitor.services.setdefault('Broker', {}).update({'connected': market_feed_running, 'startup_invoked': market_feed_start_invoked})
+[WARNING] [RUNTIME INIT] line=102 runtime_manager.initialize()
+[WARNING] [RUNTIME INIT] line=103 logger.info('Startup runtime_manager.initialize() completed')
+
+========================================================================================================================
+4. MARKET_OPEN TARGET INVOCATION ORDER
+========================================================================================================================
+[TARGET] backend_v2\layer2_runtime\scheduler_runtime.py:61
+[WARNING] line=62
+    with self._lock:
+    self._duplicate_checks['market_open'] = self._duplicate_checks.get('market_open', 0) + 1
+[WARNING] line=64
+    await self._invoke('runtime_manager', 'initialize')
+[WARNING] line=65
+    await self._invoke('market_feed', 'startup')
+[WARNING] line=66
+    await self._invoke('subscription_manager', 'startup')
+[WARNING] line=67
+    await self._invoke('option_chain_manager', 'initialize')
+[WARNING] line=68
+    await self._invoke('market_cache', 'warmup')
+[WARNING] line=69
+    await self._invoke('service_monitor', 'update_status', 'market_open', 'READY')
+[WARNING] line=70
+    await self._invoke('runtime_state', 'touch')
+[WARNING] line=71
+    self._publish('MARKET_OPEN_EVENT', {'source': 'scheduler'})
+[INFO] Recovered market_open statement ordering.
+
+========================================================================================================================
+5. CROSS-ENTRY ACTIVATION MATRIX
+========================================================================================================================
+
+[TARGET] runtime_manager.initialize
+    application=True
+    market_open=True
+[WARNING] DUPLICATE INVOCATION PATH PRESENT.
+
+[TARGET] market_feed.startup
+    application=True
+    market_open=True
+[WARNING] DUPLICATE INVOCATION PATH PRESENT.
+
+[TARGET] subscription_manager.startup
+    application=True
+    market_open=True
+[WARNING] DUPLICATE INVOCATION PATH PRESENT.
+
+========================================================================================================================
+6. SECOND-ENTRY GUARD STATE ASSUMPTION ANALYSIS
+========================================================================================================================
+This section does NOT execute the application.
+It only determines whether application startup can establish the state checked by market_open's second invocation.
+
+[TARGET] market_feed.startup -> WebsocketManager.start
+[WARNING] WebSocket guard effectiveness is not proven.
+
+[TARGET] subscription_manager.startup
+[PASS] Subscription startup guard structurally returns before monitor/subscription side effects.
+[WARNING] Second-entry suppression still depends on self._running being TRUE at the second invocation.
+
+[TARGET] RuntimeManager.initialize
+[WARNING] RuntimeManager initialization guard effectiveness is incomplete.
+
+========================================================================================================================
+7. SUBSCRIPTION_MANAGER MULTIPLE IMPLEMENTATION ANALYSIS
+========================================================================================================================
+[WARNING] 2 production DynamicSubscriptionManager.startup implementations found.
+
+[IMPLEMENTATION 1] backend_v2\layer1_market\sub_clean.py:164
+[PASS] Implementation contains _running guard/state.
+[WARNING] Implementation creates async monitor task.
+[WARNING] Implementation can create monitor thread.
+[WARNING] Implementation performs WebSocket subscription.
+
+[IMPLEMENTATION 2] backend_v2\layer1_market\subscription_manager.py:145
+[PASS] Implementation contains _running guard/state.
+[WARNING] Implementation creates async monitor task.
+[WARNING] Implementation can create monitor thread.
+[WARNING] Implementation performs WebSocket subscription.
+[WARNING] Static analysis has not yet proven which implementation is the active container binding.
+[WARNING] Therefore duplicate-side-effect conclusions for subscription_manager remain binding-dependent.
+
+========================================================================================================================
+8. COMPLETE ACTIVATION STATE TRANSITION TABLE
+========================================================================================================================
+
+[STATE] market_feed
+    variable=self.running
+    entry=application startup
+    path=market_feed.startup -> start
+
+[STATE] market_feed
+    variable=self.running
+    entry=market_open
+    path=market_feed.startup -> start
+[WARNING] SECOND ENTRY OCCURS AFTER APPLICATION ENTRY IN THE PRODUCTION CALL GRAPH.
+
+[STATE] subscription_manager
+    variable=self._running
+    entry=application startup
+    path=subscription_manager.startup
+
+[STATE] subscription_manager
+    variable=self._running
+    entry=market_open
+    path=subscription_manager.startup
+[WARNING] SECOND ENTRY OCCURS AFTER APPLICATION ENTRY IN THE PRODUCTION CALL GRAPH.
+
+[STATE] runtime_manager
+    variable=status_value
+    entry=application startup
+    path=runtime_manager.initialize
+
+[STATE] runtime_manager
+    variable=status_value
+    entry=market_open
+    path=runtime_manager.initialize
+[WARNING] SECOND ENTRY OCCURS AFTER APPLICATION ENTRY IN THE PRODUCTION CALL GRAPH.
+
+========================================================================================================================
+9. B9.7.2L FINAL CLASSIFICATION
+========================================================================================================================
+[WARNING] Cross-entry duplicate targets=['runtime_manager.initialize', 'market_feed.startup', 'subscription_manager.startup']
+[WARNING] RuntimeManager.initialize guard effectiveness not completely proven.
+[WARNING] WebSocket duplicate entry is not structurally guarded.
+[WARNING] Subscription manager has multiple production implementations.
+[WARNING] Active binding must be established before declaring duplicate subscription behavior safe.
+[PASS] Subscription startup contains a guard-return before side-effect primitives.
+[WARNING] At least one duplicate activation target does not have a fully proven guard-before-side-effect structure.
+[WARNING] STATUS: DUPLICATE_SIDE_EFFECT_REACHABILITY_NOT_EXCLUDED
+
+========================================================================================================================
+10. REPORT / SAFETY
+========================================================================================================================
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_7_2l_exact_activation_state_transition_cross_entry_guard_trace_report.txt
+
+SAFETY:
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No scheduler startup.
+[PASS] No scheduler resume.
+[PASS] No RuntimeManager execution.
+[PASS] No SchedulerRuntime execution.
+[PASS] No WebSocket connection.
+[PASS] No broker contact.
+[PASS] No market-data request.
+[PASS] No live order.
+[PASS] No source modification.
+
+[INFO] FINAL STATUS : DUPLICATE_SIDE_EFFECT_REACHABILITY_NOT_EXCLUDED

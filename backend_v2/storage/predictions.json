@@ -477,7 +477,7 @@
       "created_at": "2026-01-01T00:00:00",
       "entry_price": 100.0,
       "evaluation_result": null,
-      "evaluation_timestamp": "2026-08-09T18:44:13.420402",
+      "evaluation_timestamp": "2026-08-12T09:06:13.538232",
       "execution_identity": "exec-1",
       "feature_metadata": null,
       "instrument": {
@@ -493,17 +493,17 @@
         {
           "reason": "created",
           "state": "WAITING_FOR_EVALUATION",
-          "timestamp": "2026-08-09T18:44:13.417401"
+          "timestamp": "2026-08-12T09:06:13.536232"
         },
         {
           "reason": "evaluated",
           "state": "EVALUATED",
-          "timestamp": "2026-08-09T18:44:13.420402"
+          "timestamp": "2026-08-12T09:06:13.538232"
         },
         {
           "reason": "B4 learning dataset row built",
           "state": "LEARNED",
-          "timestamp": "2026-08-09T18:44:13.422402"
+          "timestamp": "2026-08-12T09:06:13.541232"
         }
       ],
       "market_regime": "BULL",
@@ -534,7 +534,7 @@
       "created_at": "2026-01-01T00:00:00",
       "entry_price": 100.0,
       "evaluation_result": null,
-      "evaluation_timestamp": "2026-08-09T18:44:13.434400",
+      "evaluation_timestamp": "2026-08-12T09:06:13.556233",
       "execution_identity": "exec-2",
       "feature_metadata": null,
       "instrument": {
@@ -550,17 +550,17 @@
         {
           "reason": "created",
           "state": "WAITING_FOR_EVALUATION",
-          "timestamp": "2026-08-09T18:44:13.432401"
+          "timestamp": "2026-08-12T09:06:13.553233"
         },
         {
           "reason": "evaluated",
           "state": "EVALUATED",
-          "timestamp": "2026-08-09T18:44:13.434400"
+          "timestamp": "2026-08-12T09:06:13.556233"
         },
         {
           "reason": "B4 learning dataset row built",
           "state": "LEARNED",
-          "timestamp": "2026-08-09T18:44:13.436401"
+          "timestamp": "2026-08-12T09:06:13.559233"
         }
       ],
       "market_regime": "BULL",
@@ -591,7 +591,7 @@
       "created_at": "2026-01-01T00:00:00",
       "entry_price": 100.0,
       "evaluation_result": null,
-      "evaluation_timestamp": "2026-08-09T18:44:13.448401",
+      "evaluation_timestamp": "2026-08-12T09:06:13.578232",
       "execution_identity": "exec-3",
       "feature_metadata": null,
       "instrument": {
@@ -607,17 +607,17 @@
         {
           "reason": "created",
           "state": "WAITING_FOR_EVALUATION",
-          "timestamp": "2026-08-09T18:44:13.446401"
+          "timestamp": "2026-08-12T09:06:13.574231"
         },
         {
           "reason": "evaluated",
           "state": "EVALUATED",
-          "timestamp": "2026-08-09T18:44:13.448401"
+          "timestamp": "2026-08-12T09:06:13.578232"
         },
         {
           "reason": "B4 learning dataset row built",
           "state": "LEARNED",
-          "timestamp": "2026-08-09T18:44:13.450401"
+          "timestamp": "2026-08-12T09:06:13.580232"
         }
       ],
       "market_regime": "BULL",
@@ -648,7 +648,7 @@
       "created_at": "2026-01-01T00:00:00",
       "entry_price": 100.0,
       "evaluation_result": null,
-      "evaluation_timestamp": "2026-08-09T18:44:13.462401",
+      "evaluation_timestamp": "2026-08-12T09:06:13.596231",
       "execution_identity": "exec-4",
       "feature_metadata": null,
       "instrument": {
@@ -664,17 +664,17 @@
         {
           "reason": "created",
           "state": "WAITING_FOR_EVALUATION",
-          "timestamp": "2026-08-09T18:44:13.460401"
+          "timestamp": "2026-08-12T09:06:13.593232"
         },
         {
           "reason": "evaluated",
           "state": "EVALUATED",
-          "timestamp": "2026-08-09T18:44:13.462401"
+          "timestamp": "2026-08-12T09:06:13.596231"
         },
         {
           "reason": "B4 learning dataset row built",
           "state": "LEARNED",
-          "timestamp": "2026-08-09T18:44:13.464401"
+          "timestamp": "2026-08-12T09:06:13.599231"
         }
       ],
       "market_regime": "BULL",
@@ -705,7 +705,7 @@
       "created_at": "2026-01-01T00:00:00",
       "entry_price": 100.0,
       "evaluation_result": null,
-      "evaluation_timestamp": "2026-08-09T18:44:13.476401",
+      "evaluation_timestamp": "2026-08-12T09:06:13.616232",
       "execution_identity": "exec-5",
       "feature_metadata": null,
       "instrument": {
@@ -721,17 +721,17 @@
         {
           "reason": "created",
           "state": "WAITING_FOR_EVALUATION",
-          "timestamp": "2026-08-09T18:44:13.474401"
+          "timestamp": "2026-08-12T09:06:13.613235"
         },
         {
           "reason": "evaluated",
           "state": "EVALUATED",
-          "timestamp": "2026-08-09T18:44:13.476401"
+          "timestamp": "2026-08-12T09:06:13.616232"
         },
         {
           "reason": "B4 learning dataset row built",
           "state": "LEARNED",
-          "timestamp": "2026-08-09T18:44:13.478400"
+          "timestamp": "2026-08-12T09:06:13.619232"
         }
       ],
       "market_regime": "BULL",
@@ -762,7 +762,7 @@
       "created_at": "2026-01-01T00:00:00",
       "entry_price": 100.0,
       "evaluation_result": null,
-      "evaluation_timestamp": "2026-08-09T18:44:13.490401",
+      "evaluation_timestamp": "2026-08-12T09:06:13.639232",
       "execution_identity": "exec-6",
       "feature_metadata": null,
       "instrument": {
@@ -778,17 +778,17 @@
         {
           "reason": "created",
           "state": "WAITING_FOR_EVALUATION",
-          "timestamp": "2026-08-09T18:44:13.488402"
+          "timestamp": "2026-08-12T09:06:13.634235"
         },
         {
           "reason": "evaluated",
           "state": "EVALUATED",
-          "timestamp": "2026-08-09T18:44:13.490401"
+          "timestamp": "2026-08-12T09:06:13.639232"
         },
         {
           "reason": "B4 learning dataset row built",
           "state": "LEARNED",
-          "timestamp": "2026-08-09T18:44:13.492401"
+          "timestamp": "2026-08-12T09:06:13.643232"
         }
       ],
       "market_regime": "BULL",
@@ -885,6 +885,396 @@
       "symbol": "NIFTY",
       "target_price": null,
       "trace_id": "20260809-184227-000015",
+      "underlying_metadata": null,
+      "version": "v1"
+    },
+    {
+      "action": "BUY",
+      "audit_metadata": {},
+      "brain_score": null,
+      "candidate_id": "cand-1",
+      "confidence": null,
+      "created_at": "2026-08-12T01:30:45.855773",
+      "entry_price": 100.0,
+      "evaluation_result": null,
+      "evaluation_timestamp": null,
+      "execution_identity": "9bac881fe4884f4ba8da008ae3f76aa9",
+      "feature_metadata": null,
+      "instrument": null,
+      "learning_status": "PENDING",
+      "lifecycle_history": [
+        {
+          "reason": "Prediction created",
+          "state": "CREATED",
+          "timestamp": "2026-08-12T01:30:45.855773"
+        }
+      ],
+      "market_regime": null,
+      "order_id": null,
+      "pattern": null,
+      "prediction_horizon": 15,
+      "prediction_id": "pred-0a40d52c",
+      "probability": null,
+      "quantity": 1,
+      "regime": null,
+      "scanner_source": null,
+      "state": "CREATED",
+      "stop_loss": null,
+      "strategy": null,
+      "symbol": "NIFTY",
+      "target_price": null,
+      "trace_id": "20260812-013045-000009",
+      "underlying_metadata": null,
+      "version": "v1"
+    },
+    {
+      "action": "BUY",
+      "audit_metadata": {},
+      "brain_score": null,
+      "candidate_id": null,
+      "confidence": null,
+      "created_at": "2026-08-12T01:30:45.878773",
+      "entry_price": 100.0,
+      "evaluation_result": null,
+      "evaluation_timestamp": null,
+      "execution_identity": "e7e8ffb5e99f4f1392f7f07298369b95",
+      "feature_metadata": null,
+      "instrument": null,
+      "learning_status": "PENDING",
+      "lifecycle_history": [
+        {
+          "reason": "Prediction created",
+          "state": "CREATED",
+          "timestamp": "2026-08-12T01:30:45.878773"
+        }
+      ],
+      "market_regime": null,
+      "order_id": null,
+      "pattern": null,
+      "prediction_horizon": 15,
+      "prediction_id": "pred-3835506f",
+      "probability": null,
+      "quantity": 1,
+      "regime": null,
+      "scanner_source": null,
+      "state": "CREATED",
+      "stop_loss": null,
+      "strategy": null,
+      "symbol": "NIFTY",
+      "target_price": null,
+      "trace_id": "20260812-013045-000015",
+      "underlying_metadata": null,
+      "version": "v1"
+    },
+    {
+      "action": "BUY",
+      "audit_metadata": {},
+      "brain_score": null,
+      "candidate_id": "cand-1",
+      "confidence": null,
+      "created_at": "2026-08-12T05:46:07.112067",
+      "entry_price": 100.0,
+      "evaluation_result": null,
+      "evaluation_timestamp": null,
+      "execution_identity": "f969b7e5669948fc92f2772969196efd",
+      "feature_metadata": null,
+      "instrument": null,
+      "learning_status": "PENDING",
+      "lifecycle_history": [
+        {
+          "reason": "Prediction created",
+          "state": "CREATED",
+          "timestamp": "2026-08-12T05:46:07.112067"
+        }
+      ],
+      "market_regime": null,
+      "order_id": null,
+      "pattern": null,
+      "prediction_horizon": 15,
+      "prediction_id": "pred-3b094e9d",
+      "probability": null,
+      "quantity": 1,
+      "regime": null,
+      "scanner_source": null,
+      "state": "CREATED",
+      "stop_loss": null,
+      "strategy": null,
+      "symbol": "NIFTY",
+      "target_price": null,
+      "trace_id": "20260812-054607-000009",
+      "underlying_metadata": null,
+      "version": "v1"
+    },
+    {
+      "action": "BUY",
+      "audit_metadata": {},
+      "brain_score": null,
+      "candidate_id": null,
+      "confidence": null,
+      "created_at": "2026-08-12T05:46:07.132067",
+      "entry_price": 100.0,
+      "evaluation_result": null,
+      "evaluation_timestamp": null,
+      "execution_identity": "82edffdc4f604523bbbf3fd9bffc5d07",
+      "feature_metadata": null,
+      "instrument": null,
+      "learning_status": "PENDING",
+      "lifecycle_history": [
+        {
+          "reason": "Prediction created",
+          "state": "CREATED",
+          "timestamp": "2026-08-12T05:46:07.132067"
+        }
+      ],
+      "market_regime": null,
+      "order_id": null,
+      "pattern": null,
+      "prediction_horizon": 15,
+      "prediction_id": "pred-294d5947",
+      "probability": null,
+      "quantity": 1,
+      "regime": null,
+      "scanner_source": null,
+      "state": "CREATED",
+      "stop_loss": null,
+      "strategy": null,
+      "symbol": "NIFTY",
+      "target_price": null,
+      "trace_id": "20260812-054607-000015",
+      "underlying_metadata": null,
+      "version": "v1"
+    },
+    {
+      "action": "BUY",
+      "audit_metadata": {},
+      "brain_score": null,
+      "candidate_id": "cand-1",
+      "confidence": null,
+      "created_at": "2026-08-12T05:59:18.769729",
+      "entry_price": 100.0,
+      "evaluation_result": null,
+      "evaluation_timestamp": null,
+      "execution_identity": "2a997535aabc4ba8a86036c5a953a22a",
+      "feature_metadata": null,
+      "instrument": null,
+      "learning_status": "PENDING",
+      "lifecycle_history": [
+        {
+          "reason": "Prediction created",
+          "state": "CREATED",
+          "timestamp": "2026-08-12T05:59:18.769729"
+        }
+      ],
+      "market_regime": null,
+      "order_id": null,
+      "pattern": null,
+      "prediction_horizon": 15,
+      "prediction_id": "pred-831d6a6a",
+      "probability": null,
+      "quantity": 1,
+      "regime": null,
+      "scanner_source": null,
+      "state": "CREATED",
+      "stop_loss": null,
+      "strategy": null,
+      "symbol": "NIFTY",
+      "target_price": null,
+      "trace_id": "20260812-055918-000009",
+      "underlying_metadata": null,
+      "version": "v1"
+    },
+    {
+      "action": "BUY",
+      "audit_metadata": {},
+      "brain_score": null,
+      "candidate_id": null,
+      "confidence": null,
+      "created_at": "2026-08-12T05:59:18.789730",
+      "entry_price": 100.0,
+      "evaluation_result": null,
+      "evaluation_timestamp": null,
+      "execution_identity": "1faf617f5b7f4db6988b36b7e5615efc",
+      "feature_metadata": null,
+      "instrument": null,
+      "learning_status": "PENDING",
+      "lifecycle_history": [
+        {
+          "reason": "Prediction created",
+          "state": "CREATED",
+          "timestamp": "2026-08-12T05:59:18.789730"
+        }
+      ],
+      "market_regime": null,
+      "order_id": null,
+      "pattern": null,
+      "prediction_horizon": 15,
+      "prediction_id": "pred-1b7aa29b",
+      "probability": null,
+      "quantity": 1,
+      "regime": null,
+      "scanner_source": null,
+      "state": "CREATED",
+      "stop_loss": null,
+      "strategy": null,
+      "symbol": "NIFTY",
+      "target_price": null,
+      "trace_id": "20260812-055918-000015",
+      "underlying_metadata": null,
+      "version": "v1"
+    },
+    {
+      "action": "BUY",
+      "audit_metadata": {},
+      "brain_score": null,
+      "candidate_id": "cand-1",
+      "confidence": null,
+      "created_at": "2026-08-12T07:28:53.244398",
+      "entry_price": 100.0,
+      "evaluation_result": null,
+      "evaluation_timestamp": null,
+      "execution_identity": "0f9378ddde704e8b863bd5799305c1d4",
+      "feature_metadata": null,
+      "instrument": null,
+      "learning_status": "PENDING",
+      "lifecycle_history": [
+        {
+          "reason": "Prediction created",
+          "state": "CREATED",
+          "timestamp": "2026-08-12T07:28:53.244398"
+        }
+      ],
+      "market_regime": null,
+      "order_id": null,
+      "pattern": null,
+      "prediction_horizon": 15,
+      "prediction_id": "pred-23868e74",
+      "probability": null,
+      "quantity": 1,
+      "regime": null,
+      "scanner_source": null,
+      "state": "CREATED",
+      "stop_loss": null,
+      "strategy": null,
+      "symbol": "NIFTY",
+      "target_price": null,
+      "trace_id": "20260812-072853-000009",
+      "underlying_metadata": null,
+      "version": "v1"
+    },
+    {
+      "action": "BUY",
+      "audit_metadata": {},
+      "brain_score": null,
+      "candidate_id": null,
+      "confidence": null,
+      "created_at": "2026-08-12T07:28:53.266398",
+      "entry_price": 100.0,
+      "evaluation_result": null,
+      "evaluation_timestamp": null,
+      "execution_identity": "c426c9750fbf4f74a4c773b39c6675fe",
+      "feature_metadata": null,
+      "instrument": null,
+      "learning_status": "PENDING",
+      "lifecycle_history": [
+        {
+          "reason": "Prediction created",
+          "state": "CREATED",
+          "timestamp": "2026-08-12T07:28:53.266398"
+        }
+      ],
+      "market_regime": null,
+      "order_id": null,
+      "pattern": null,
+      "prediction_horizon": 15,
+      "prediction_id": "pred-4da9b669",
+      "probability": null,
+      "quantity": 1,
+      "regime": null,
+      "scanner_source": null,
+      "state": "CREATED",
+      "stop_loss": null,
+      "strategy": null,
+      "symbol": "NIFTY",
+      "target_price": null,
+      "trace_id": "20260812-072853-000015",
+      "underlying_metadata": null,
+      "version": "v1"
+    },
+    {
+      "action": "BUY",
+      "audit_metadata": {},
+      "brain_score": null,
+      "candidate_id": "cand-1",
+      "confidence": null,
+      "created_at": "2026-08-12T07:30:37.833739",
+      "entry_price": 100.0,
+      "evaluation_result": null,
+      "evaluation_timestamp": null,
+      "execution_identity": "655933a8b1ca4615978e7410b3cf53ff",
+      "feature_metadata": null,
+      "instrument": null,
+      "learning_status": "PENDING",
+      "lifecycle_history": [
+        {
+          "reason": "Prediction created",
+          "state": "CREATED",
+          "timestamp": "2026-08-12T07:30:37.833739"
+        }
+      ],
+      "market_regime": null,
+      "order_id": null,
+      "pattern": null,
+      "prediction_horizon": 15,
+      "prediction_id": "pred-0f89644e",
+      "probability": null,
+      "quantity": 1,
+      "regime": null,
+      "scanner_source": null,
+      "state": "CREATED",
+      "stop_loss": null,
+      "strategy": null,
+      "symbol": "NIFTY",
+      "target_price": null,
+      "trace_id": "20260812-073037-000009",
+      "underlying_metadata": null,
+      "version": "v1"
+    },
+    {
+      "action": "BUY",
+      "audit_metadata": {},
+      "brain_score": null,
+      "candidate_id": null,
+      "confidence": null,
+      "created_at": "2026-08-12T07:30:37.853740",
+      "entry_price": 100.0,
+      "evaluation_result": null,
+      "evaluation_timestamp": null,
+      "execution_identity": "f49ab490ca984281b350fd74c3953ac4",
+      "feature_metadata": null,
+      "instrument": null,
+      "learning_status": "PENDING",
+      "lifecycle_history": [
+        {
+          "reason": "Prediction created",
+          "state": "CREATED",
+          "timestamp": "2026-08-12T07:30:37.853740"
+        }
+      ],
+      "market_regime": null,
+      "order_id": null,
+      "pattern": null,
+      "prediction_horizon": 15,
+      "prediction_id": "pred-9a500b57",
+      "probability": null,
+      "quantity": 1,
+      "regime": null,
+      "scanner_source": null,
+      "state": "CREATED",
+      "stop_loss": null,
+      "strategy": null,
+      "symbol": "NIFTY",
+      "target_price": null,
+      "trace_id": "20260812-073037-000015",
       "underlying_metadata": null,
       "version": "v1"
     }

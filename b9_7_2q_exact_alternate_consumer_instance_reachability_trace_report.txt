@@ -1,0 +1,215 @@
+
+========================================================================================================================
+B9.7.2Q — EXACT ALTERNATE CONSUMER + INSTANCE CONSTRUCTION + RUNTIME REACHABILITY TRACE
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Canonical lifecycle : C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py
+Canonical application : C:\Users\Romala\algo_trading_v2\backend_v2\core\application.py
+Mode       : READ-ONLY AST
+Execution  : NONE
+Broker     : NOT CONTACTED
+WebSocket  : NOT STARTED
+Market     : NOT REQUESTED
+Orders     : NOT PERMITTED
+
+========================================================================================================================
+1. CANONICAL FILE VALIDATION
+========================================================================================================================
+[PASS] Canonical active file: backend_v2\core\lifecycle.py
+[PASS] Canonical active file: backend_v2\core\application.py
+
+========================================================================================================================
+2. FULL ACTIVE TREE CLASSIFICATION
+========================================================================================================================
+[INFO] Python files discovered=624
+[INFO] ACTIVE=491
+[INFO] DEBUG=3
+[INFO] TEST=125
+[INFO] BACKUP=5
+[INFO] GENERATED=0
+[INFO] Lifecycle backups excluded=5
+    backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+    backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+    backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+    backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+    backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[PASS] Backup/test/generated files have explicit non-ACTIVE classifications.
+
+========================================================================================================================
+3. ALL DynamicSubscriptionManager IMPORTS
+========================================================================================================================
+[IMPORT]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py
+    line=317
+    function=_bootstrap_layer1
+    module=backend_v2.layer1_market.subscription_manager
+[IMPORT]
+    classification=DEBUG
+    file=backend_v2\debug_market_pipeline.py
+    line=435
+    function=_section_6_subscription_manager
+    module=backend_v2.layer1_market.subscription_manager
+[INFO] Total target imports=2
+
+========================================================================================================================
+4. ALL DynamicSubscriptionManager CONSTRUCTOR CALLS
+========================================================================================================================
+[CONSTRUCTOR]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py
+    line=366
+    function=_bootstrap_layer1
+    symbol=DynamicSubscriptionManager
+    source=DynamicSubscriptionManager(market_feed)
+[CONSTRUCTOR]
+    classification=DEBUG
+    file=backend_v2\debug_market_pipeline.py
+    line=446
+    function=_section_6_subscription_manager
+    symbol=DynamicSubscriptionManager
+    source=DynamicSubscriptionManager(wsm)
+[INFO] Total constructor calls=2
+
+========================================================================================================================
+5. CANONICAL INSTANCE CONSTRUCTION PROOF
+========================================================================================================================
+[PASS] Canonical lifecycle constructs exactly ONE DynamicSubscriptionManager instance.
+    line=366
+    function=_bootstrap_layer1
+
+========================================================================================================================
+6. NON-CANONICAL CONSTRUCTOR MATRIX
+========================================================================================================================
+[ALTERNATE CONSTRUCTOR]
+    classification=DEBUG
+    file=backend_v2\debug_market_pipeline.py
+    line=446
+    function=_section_6_subscription_manager
+    source=DynamicSubscriptionManager(wsm)
+[INFO] This constructor belongs to DEBUG scope.
+
+========================================================================================================================
+7. ACTIVE PRODUCTION CONSTRUCTOR REACHABILITY
+========================================================================================================================
+[PASS] No alternate ACTIVE production constructor of DynamicSubscriptionManager found.
+
+========================================================================================================================
+8. CANONICAL APPLICATION -> LIFECYCLE REACHABILITY
+========================================================================================================================
+[APPLICATION -> LIFECYCLE REFERENCE]
+    line=47
+    from .lifecycle import LifecycleManager
+[APPLICATION -> LIFECYCLE REFERENCE]
+    line=58
+    def _start_runtime_services(lifecycle_manager) -> None:
+[APPLICATION -> LIFECYCLE REFERENCE]
+    line=139
+    async def lifespan(app: FastAPI):
+[APPLICATION -> LIFECYCLE REFERENCE]
+    line=144
+    lifecycle_manager = LifecycleManager(
+[APPLICATION -> LIFECYCLE REFERENCE]
+    line=212
+    _start_runtime_services(lifecycle_manager)
+[APPLICATION -> LIFECYCLE REFERENCE]
+    line=236
+    logger.info("LiquidityFilter initialized during lifespan")
+[APPLICATION -> LIFECYCLE REFERENCE]
+    line=330
+    app = FastAPI(title="Algo Trading V2", version="1.0", lifespan=lifespan)
+[PASS] Canonical application contains explicit lifecycle integration references.
+
+========================================================================================================================
+9. subscription_manager REGISTRY WRITE ANALYSIS
+========================================================================================================================
+[SERVICE REGISTRY WRITE]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py
+    line=367
+    source=self.service_registry.register('subscription_manager', subscription_manager)
+[WARNING] ACTIVE production registry write.
+
+========================================================================================================================
+10. dependency_container subscription_manager WRITES
+========================================================================================================================
+[DEPENDENCY CONTAINER WRITE]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py
+    line=368
+    source=self.dependency_container.register('subscription_manager', subscription_manager)
+
+========================================================================================================================
+11. MARKET_OPEN subscription_manager RESOLUTION
+========================================================================================================================
+[MARKET_OPEN -> SUBSCRIPTION_MANAGER]
+    line=66
+    function=run_market_open
+    service=subscription_manager
+    method=startup
+[PASS] market_open resolves subscription_manager through the service dispatch mechanism.
+[PASS] SchedulerRuntime contains no direct DynamicSubscriptionManager constructor.
+
+========================================================================================================================
+12. subscription_manager REGISTRY READS
+========================================================================================================================
+[SERVICE REGISTRY READ]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py
+    line=364
+[INFO] subscription_manager registry reads=1
+
+========================================================================================================================
+13. B9.7.2Q FINAL ARCHITECTURAL CLASSIFICATION
+========================================================================================================================
+
+[IMPORT MATRIX]
+    ACTIVE imports=1
+    DEBUG imports=1
+    BACKUP imports=0
+
+[CONSTRUCTOR MATRIX]
+    canonical constructors=1
+    alternate constructors=1
+    ACTIVE alternate constructors=0
+    DEBUG constructors=1
+    BACKUP constructors=0
+
+[REGISTRY MATRIX]
+    ACTIVE service_registry writes=1
+    ACTIVE dependency_container writes=1
+    registry reads=1
+
+[PASS] Exactly one canonical ACTIVE production DynamicSubscriptionManager constructor exists.
+[PASS] No alternate ACTIVE production constructor was found.
+[PASS] Exactly one ACTIVE service_registry registration write exists.
+[PASS] Exactly one ACTIVE dependency_container registration write exists.
+[INFO] DEBUG constructors exist but are isolated from canonical production classification.
+
+========================================================================================================================
+14. REPORT / SAFETY
+========================================================================================================================
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_7_2q_exact_alternate_consumer_instance_reachability_trace_report.txt
+
+SAFETY:
+[PASS] Read-only AST inspection.
+[PASS] Canonical lifecycle analyzed separately.
+[PASS] Backup files explicitly excluded.
+[PASS] Test files explicitly excluded.
+[PASS] Generated files explicitly excluded.
+[PASS] Debug files separately classified.
+[PASS] No backend_v2 imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No scheduler startup.
+[PASS] No scheduler resume.
+[PASS] No RuntimeManager execution.
+[PASS] No SchedulerRuntime execution.
+[PASS] No WebSocket connection.
+[PASS] No broker contact.
+[PASS] No market-data request.
+[PASS] No live order.
+[PASS] No source modification.
+
+[INFO] FINAL STATUS : SINGLE_CANONICAL_PRODUCTION_INSTANCE_PROVEN

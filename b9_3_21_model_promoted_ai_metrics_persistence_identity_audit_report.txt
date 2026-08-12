@@ -1,0 +1,465 @@
+
+========================================================================================================================
+B9.3.21 — CANONICAL MODEL_PROMOTED_EVENT → AI_METRICS PERSISTENCE SCHEMA / IDENTITY PRESERVATION AUDIT
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Backend    : C:\Users\Romala\algo_trading_v2\backend_v2
+Mode       : READ-ONLY AST
+Execution  : NONE
+Application bootstrap : NONE
+Scheduler startup     : NONE
+Broker                : NOT CONTACTED
+WebSocket             : NOT STARTED
+Market data           : NOT REQUESTED
+Orders                : NOT PERMITTED
+
+========================================================================================================================
+1. CANONICAL REPOSITORY VALIDATION
+========================================================================================================================
+[PASS] Repository exists.
+[PASS] backend_v2 exists.
+
+========================================================================================================================
+2. ACTIVE TREE DISCOVERY
+========================================================================================================================
+[INFO] Python files discovered=629
+[INFO] ACTIVE files selected=503
+[PASS] ACTIVE production tree discovered.
+
+========================================================================================================================
+3. ACTIVE AST PARSE
+========================================================================================================================
+[INFO] Successfully parsed=503
+[INFO] Parse failures=0
+[PASS] All ACTIVE Python files parsed.
+
+========================================================================================================================
+4. E225 — MONITORING ENGINE _aggregate() DISCOVERY
+========================================================================================================================
+[INFO] MonitoringEngine._aggregate() definitions=1
+[AGGREGATE METHOD]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_engine.py
+    class=MonitoringEngine
+    function=_aggregate
+    line=32
+[PROVEN] E225 — MonitoringEngine._aggregate() recovered.
+
+========================================================================================================================
+5. E226 — _aggregate() PARAMETER CONTRACT
+========================================================================================================================
+[PARAMETERS] ['self', 'event_type', 'payload']
+[PROVEN] E226A — _aggregate() receives event_type.
+[PROVEN] E226B — _aggregate() receives payload.
+
+========================================================================================================================
+6. E227/E228 — _aggregate() INPUT CONSUMPTION
+========================================================================================================================
+[EVENT_TYPE REFERENCES] [{'line': 40, 'name': 'event_type', 'context': 'LOAD', 'source': 'event_type'}]
+[PAYLOAD REFERENCES] [{'line': 46, 'name': 'payload', 'context': 'LOAD', 'source': 'payload'}, {'line': 33, 'name': 'payload', 'context': 'LOAD', 'source': 'payload'}]
+[PROVEN] E227 — event_type is consumed inside _aggregate().
+[PROVEN] E228 — payload is consumed inside _aggregate().
+
+========================================================================================================================
+7. E229/E230/E231 — PAYLOAD FIELD EXTRACTION
+========================================================================================================================
+[WARNING] E230 — _aggregate() does not explicitly extract model_id.
+[WARNING] E231 — _aggregate() does not explicitly extract version_id.
+
+========================================================================================================================
+8. E232 — _aggregate() OUTPUT CONSTRUCTION
+========================================================================================================================
+[INFO] dictionary constructions=1
+[INFO] assignments=7
+[INFO] returns=1
+[AGGREGATE ASSIGNMENT]
+    line=33
+    targets=['numeric_vals']
+    value=[v for v in payload.values() if isinstance(v, (int, float))]
+[AGGREGATE ASSIGNMENT]
+    line=34
+    targets=['count']
+    value=len(numeric_vals)
+[AGGREGATE ASSIGNMENT]
+    line=35
+    targets=['mean']
+    value=sum(numeric_vals) / count if count else 0.0
+[AGGREGATE ASSIGNMENT]
+    line=36
+    targets=['max_val']
+    value=max(numeric_vals) if numeric_vals else 0.0
+[AGGREGATE ASSIGNMENT]
+    line=37
+    targets=['min_val']
+    value=min(numeric_vals) if numeric_vals else 0.0
+[AGGREGATE ASSIGNMENT]
+    line=38
+    targets=['variance']
+    value=sum((value - mean) ** 2 for value in numeric_vals) / count if count else 0.0
+[AGGREGATE ASSIGNMENT]
+    line=39
+    targets=['agg']
+    value={
+            "event_type": event_type,
+            "count": count,
+            "mean": mean,
+            "max": max_val,
+            "min": min_val,
+            "variance": variance,
+            "raw": payload,
+        }
+[AGGREGATE DICT]
+    line=39
+    keys=['event_type', 'count', 'mean', 'max', 'min', 'variance', 'raw']
+    values=['event_type', 'count', 'mean', 'max_val', 'min_val', 'variance', 'payload']
+    source={
+            "event_type": event_type,
+            "count": count,
+            "mean": mean,
+            "max": max_val,
+            "min": min_val,
+            "variance": variance,
+            "raw": payload,
+        }
+[PROVEN] E232 — _aggregate() explicitly constructs dictionary-based output.
+
+========================================================================================================================
+9. E233 — _aggregate() OUTPUT IDENTITY
+========================================================================================================================
+[RETURN VALUES] ['agg']
+[WARNING] E233A — _aggregate() return path does not explicitly contain event_type.
+[WARNING] E233B — _aggregate() return path does not explicitly contain payload.
+[WARNING] E233C — _aggregate() return path does not explicitly contain model_id.
+[WARNING] E233D — _aggregate() return path does not explicitly contain version_id.
+
+========================================================================================================================
+10. E234/E235 — MONITORING REPOSITORY OBJECT DISCOVERY
+========================================================================================================================
+[INFO] MonitoringManager._repo assignments=1
+[REPOSITORY ASSIGNMENT]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+    line=23
+    targets=['self._repo']
+    value=repository
+    source=self._repo = repository
+[PROVEN] E234 — MonitoringManager repository dependency assignment recovered.
+[PROVEN] E235 — _repo initialization path recovered.
+
+========================================================================================================================
+11. E236 — REPOSITORY save() IMPLEMENTATION DISCOVERY
+========================================================================================================================
+[INFO] MonitoringManager repository save() calls=2
+[SAVE CALL]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+    line=44
+    operation=self._repo.save
+    args=['ns', 'summary']
+    source=self._repo.save(ns, summary)
+[SAVE CALL]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+    line=57
+    operation=self._repo.save
+    args=['"DRIFT_METRICS"', '{"event_type": event_type, "drift": drift}']
+    source=self._repo.save("DRIFT_METRICS", {"event_type": event_type, "drift": drift})
+[PROVEN] E236A — repository save() invocation recovered.
+
+========================================================================================================================
+12. E237 — AI_METRICS NAMESPACE ROUTING
+========================================================================================================================
+[INFO] AI_METRICS references recovered=1
+[AI_METRICS REFERENCE]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+    line=80
+    source=return "AI_METRICS"
+[PROVEN] E237 — AI_METRICS namespace is structurally present.
+
+========================================================================================================================
+13. E238 — REPOSITORY save() DATA CONTRACT
+========================================================================================================================
+[INFO] save() implementations discovered=20
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=1
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer13_library\pattern_repository.py
+    class=PatternRepository
+    function=save
+    line=19
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=2
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+    class=ProductionRepository
+    function=save
+    line=23
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=3
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\storage\analytics_repository.py
+    class=AnalyticsRepository
+    function=save
+    line=25
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=4
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\storage\capital_repository.py
+    class=CapitalRepository
+    function=save
+    line=17
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=5
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\storage\explanation_repository.py
+    class=ExplanationRepository
+    function=save
+    line=19
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=6
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\storage\governance_repository.py
+    class=GovernanceRepository
+    function=save
+    line=19
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=7
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\storage\learning_repository.py
+    class=LearningRepository
+    function=save
+    line=20
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=8
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\storage\market_memory_repository.py
+    class=MarketMemoryRepository
+    function=save
+    line=24
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=9
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\storage\monitoring_repository.py
+    class=MonitoringRepository
+    function=save
+    line=19
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=10
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\storage\outcome_repository.py
+    class=OutcomeRepository
+    function=save
+    line=16
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=11
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\storage\pattern_repository.py
+    class=PatternRepository
+    function=save
+    line=20
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=12
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\storage\portfolio_repository.py
+    class=PortfolioRepository
+    function=save
+    line=23
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=13
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\storage\prediction_repository.py
+    class=PredictionRepository
+    function=save
+    line=56
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=14
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\storage\research_repository.py
+    class=ResearchRepository
+    function=save
+    line=24
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=15
+    score=11
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\storage\strategy_repository.py
+    class=StrategyRepository
+    function=save
+    line=19
+    parameters=['self', 'namespace', 'payload']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=16
+    score=9
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\storage\order_repository.py
+    class=OrderRepository
+    function=save
+    line=86
+    parameters=['self', 'record']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=17
+    score=8
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\dependencies.py
+    class=_FallbackBrokerSessionRepository
+    function=save
+    line=98
+    parameters=['self', 'data']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=18
+    score=8
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\ev_repository.py
+    class=EVRepository
+    function=save
+    line=32
+    parameters=['self', 'record']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=19
+    score=1
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer3_optionchain\option_chain_snapshot_service.py
+    class=OptionChainSnapshotService
+    function=save
+    line=63
+    parameters=['self', 'symbol', 'snapshot']
+[SAVE IMPLEMENTATION CANDIDATE]
+    rank=20
+    score=0
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer1_market\market_snapshot_service.py
+    class=MarketSnapshotService
+    function=save
+    line=70
+    parameters=['self']
+
+========================================================================================================================
+14. E239 — REPOSITORY FIELD PRESERVATION
+========================================================================================================================
+[SELECTED REPOSITORY IMPLEMENTATION]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer13_library\pattern_repository.py
+    class=PatternRepository
+    function=save
+    score=11
+[PARAMETERS] ['self', 'namespace', 'payload']
+[REPOSITORY CALL]
+    line=21
+    operation=append
+    args=['payload']
+    source=self._storage.setdefault(namespace, []).append(payload)
+[REPOSITORY CALL]
+    line=21
+    operation=self._storage.setdefault
+    args=['namespace', '[]']
+    source=self._storage.setdefault(namespace, [])
+[WARNING] E239A — repository save() implementation contains no recovered model_id dataflow.
+[WARNING] E239B — repository save() implementation contains no recovered version_id dataflow.
+
+========================================================================================================================
+15. E240 — AI_METRICS PERSISTENCE PATH
+========================================================================================================================
+[WARNING] E240 — explicit AI_METRICS repository save call was not recovered from MonitoringManager.
+
+========================================================================================================================
+16. E241 — MODEL/VERSION IDENTITY AT PERSISTENCE BOUNDARY
+========================================================================================================================
+[WARNING] E241A — model/version identity does not reach the recovered aggregate output path.
+[WARNING] E241B — repository save() does not show explicit preservation of both model_id and version_id.
+
+========================================================================================================================
+17. E242 — COMPLETE PERSISTENCE IDENTITY CLASSIFICATION
+========================================================================================================================
+[SEMANTIC PERSISTENCE DATAFLOW]
+    MODEL_PROMOTED_EVENT=True
+    payload_contains_model_id=True
+    payload_contains_version_id=True
+    aggregate_model_id_consumption=False
+    aggregate_version_id_consumption=False
+    aggregate_output_model_id=False
+    aggregate_output_version_id=False
+    AI_METRICS_save=False
+    repository_model_id=False
+    repository_version_id=False
+[OPEN] E242 — complete persistence identity path remains open.
+
+========================================================================================================================
+18. STRICT EDGE MATRIX
+========================================================================================================================
+[PROVEN] E225 — _aggregate() implementation
+[PROVEN] E226A — _aggregate() event_type parameter
+[PROVEN] E226B — _aggregate() payload parameter
+[PROVEN] E227 — event_type consumption
+[PROVEN] E228 — payload consumption
+[OPEN] E229 — payload field extraction
+[OPEN] E230 — model_id extraction
+[OPEN] E231 — version_id extraction
+[PROVEN] E232 — aggregate output construction
+[OPEN] E233 — aggregate output identity
+[PROVEN] E234 — repository object discovery
+[PROVEN] E235 — repository initialization
+[PROVEN] E236 — repository save() invocation
+[OPEN] E237 — AI_METRICS namespace routing
+[PROVEN] E238 — repository save() implementation
+[OPEN] E239 — repository field preservation
+[OPEN] E240 — AI_METRICS persistence path
+[OPEN] E241A — identity into aggregate output
+[OPEN] E241B — identity into repository
+[PROVEN] E242 — persistence identity classification
+
+========================================================================================================================
+19. CANONICAL DATAFLOW INTERPRETATION
+========================================================================================================================
+MODEL_PROMOTED_EVENT
+    payload = {model_id, version_id}
+          ↓
+MonitoringRuntime._on_event(event_type, payload)
+          ↓
+MonitoringManager.handle_event(event_type, payload)
+          ↓
+AI_METRICS namespace
+          ↓
+MonitoringEngine.collect(event_type, payload)
+          ↓
+MonitoringEngine._aggregate(event_type, payload)
+          ↓
+summary
+          ↓
+MonitoringManager._repo.save(AI_METRICS, summary)
+          ↓
+actual repository persistence
+          ↓
+model_id / version_id identity
+
+========================================================================================================================
+20. FINAL ARCHITECTURAL CLASSIFICATION
+========================================================================================================================
+[INFO] FINAL STATUS : B9_3_21_MODEL_PROMOTED_PERSISTENCE_IDENTITY_OPEN
+[WARNING] The AI_METRICS persistence boundary remains unresolved.
+[INFO] NEXT: B9.3.22 — continue repository implementation resolution before auditing downstream consumers.
+
+========================================================================================================================
+21. EXECUTION SAFETY
+========================================================================================================================
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No LifecycleManager construction.
+[PASS] No FastAPI bootstrap.
+[PASS] No SchedulerRuntime construction.
+[PASS] No scheduler startup.
+[PASS] No WebSocket connection.
+[PASS] No broker connection.
+[PASS] No market-data request.
+[PASS] No order operation.
+[PASS] No source modification.
+
+========================================================================================================================
+22. REPORT
+========================================================================================================================
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_3_21_model_promoted_ai_metrics_persistence_identity_audit_report.txt

@@ -1,0 +1,331 @@
+
+========================================================================================================================
+B9.3.1 — CANONICAL LAYER 14 CONSUMPTION → MODEL UPDATE → LAYER 15 GOVERNANCE AUDIT
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Backend    : C:\Users\Romala\algo_trading_v2\backend_v2
+Mode       : READ-ONLY AST
+Execution  : NONE
+Application bootstrap : NONE
+Scheduler startup     : NONE
+Broker                : NOT CONTACTED
+WebSocket             : NOT STARTED
+Market data           : NOT REQUESTED
+Orders                : NOT PERMITTED
+
+========================================================================================================================
+1. TARGET FILE VALIDATION
+========================================================================================================================
+[PASS] backend_v2\layer14_learning\learning_manager.py exists.
+[PASS] backend_v2\layer14_learning\adaptive_learning.py exists.
+[PASS] backend_v2\layer15_governance\governance_manager.py exists.
+[PASS] backend_v2\layer14_learning\learning_runtime.py exists.
+[PASS] backend_v2\layer15_governance\governance_runtime.py exists.
+
+========================================================================================================================
+2. TARGET AST PARSE
+========================================================================================================================
+[PASS] learning_manager.py parsed successfully.
+[PASS] adaptive_learning.py parsed successfully.
+[PASS] governance_manager.py parsed successfully.
+[PASS] learning_runtime.py parsed successfully.
+[PASS] governance_runtime.py parsed successfully.
+
+========================================================================================================================
+3. E5 — LearningManager.handle_pattern_library_updated()
+========================================================================================================================
+[PASS] Canonical LearningManager handler found.
+def handle_pattern_library_updated(self, payload: dict[str, Any]) -> None:
+        if not isinstance(payload, dict):
+            return
+
+        with self._lock:
+            patterns = payload.get("discovered_patterns", [])
+            # Backward/forward compatibility: if upstream uses canonical key `patterns`
+            if not patterns:
+                patterns = payload.get("patterns", [])
+            self.adaptive_learning.consume_patterns(patterns)
+
+            # Persist lifecycle progression + learning versioning semantics.
+            # AdaptiveLearning.coordinate_optimizers() calls version_manager.create_version(...)
+            # which already clones/records the previous state via ModelVersionManager history.
+            # Here we just advance prediction state once pattern analysis is complete.
+            try:
+                for p in self.repository.get_learning_pending_predictions():
+                    pid = p.get("prediction_id")
+                    if pid:
+                        self.repository.update_prediction(
+                            pid,
+                            {
+                                "state": "PATTERN_ANALYZED",
+                                "pattern_analyzed_at": datetime.utcnow().isoformat(),
+                            },
+                        )
+            except Exception:
+                logger.exception(
+                    "Failed updating prediction learning state."
+                )
+
+            self._update_state()
+[PATTERN EXTRACTION] line=45
+    payload.get("discovered_patterns", [])
+[PATTERN EXTRACTION] line=48
+    payload.get("patterns", [])
+[PASS] E6: handler explicitly extracts pattern data from payload.
+[ADAPTIVE CONSUMPTION]
+    line=49
+    source=self.adaptive_learning.consume_patterns(patterns)
+[PASS] E5: LearningManager explicitly calls adaptive_learning.consume_patterns().
+
+========================================================================================================================
+4. E5 — AdaptiveLearning.consume_patterns() INTERNAL DATAFLOW
+========================================================================================================================
+[PASS] AdaptiveLearning.consume_patterns() found.
+def consume_patterns(self, patterns: list[dict[str, Any]]) -> None:
+        self.patterns = patterns or []
+[PASS] AdaptiveLearning.consume_patterns() contains state/learning operations: ['consume']
+
+========================================================================================================================
+5. E7 — LearningManager HANDLER → _update_state()
+========================================================================================================================
+[STATE UPDATE CALL]
+    line=71
+    source=self._update_state()
+[PASS] LearningManager handler explicitly reaches _update_state().
+
+========================================================================================================================
+6. E7 — _update_state() → MODEL_UPDATED_EVENT
+========================================================================================================================
+def _update_state(self) -> None:
+        dataset_payload = self.adaptive_learning.update_learning_dataset()
+        optimizer_payload = self.adaptive_learning.coordinate_optimizers()
+        model_version = optimizer_payload.get("version")
+        active_model = self.version_manager.get_active_version()
+
+        self.repository.save("AI_MODEL_HISTORY", {"active_model": active_model})
+
+        self.event_bus.publish_threadsafe(
+            "MODEL_UPDATED_EVENT",
+            {
+                "version": model_version,
+                "active_model": active_model,
+                "dataset_payload": dataset_payload,
+                "timestamp": dataset_payload.get("timestamp"),
+            },
+        )
+
+        # Downstream dashboards can consume these events instead of polling REST endpoints.
+        self.event_bus.publish_threadsafe(
+            "LEARNING_PROGRESS_EVENT",
+            {
+                "progress": dataset_payload,
+                "timestamp": dataset_payload.get("timestamp"),
+            },
+        )
+
+# Publish learning quality updates (if available)
+        self.event_bus.publish_threadsafe(
+            "LEARNING_QUALITY_EVENT",
+            {
+                "quality": optimizer_payload,
+            },
+        )
+[MODEL UPDATED PRODUCER]
+    line=81
+    source=self.event_bus.publish_threadsafe(
+            "MODEL_UPDATED_EVENT",
+            {
+                "version": model_version,
+                "active_model": active_model,
+                "dataset_payload": dataset_payload,
+                "timestamp": dataset_payload.get("timestamp"),
+            },
+        )
+[PASS] E7: _update_state() explicitly publishes MODEL_UPDATED_EVENT.
+
+========================================================================================================================
+7. E7 — MODEL_UPDATED_EVENT PAYLOAD CONTRACT
+========================================================================================================================
+[PAYLOAD KEYS] ['active_model', 'dataset_payload', 'progress', 'quality', 'timestamp', 'version']
+[PASS] E7 payload contract contains version, active_model, dataset_payload, timestamp.
+
+========================================================================================================================
+8. E8 — GOVERNANCE RUNTIME MODEL_UPDATED_EVENT SUBSCRIPTION
+========================================================================================================================
+def initialize(self) -> None:
+        self.bus.subscribe("MODEL_UPDATED_EVENT", self.manager.handle_model_updated)
+        self.registry.register_all(
+            self.manager,
+            self.manager.approval_engine,
+            self.manager.rollback_manager,
+            self.manager.model_registry,
+            self.manager.audit_tracker,
+            self,
+        )
+[GOVERNANCE SUBSCRIPTION]
+    line=18
+    source=self.bus.subscribe("MODEL_UPDATED_EVENT", self.manager.handle_model_updated)
+[PASS] E8: GovernanceRuntime subscribes to MODEL_UPDATED_EVENT with exact handler.
+
+========================================================================================================================
+9. E9 — GovernanceManager.handle_model_updated() PAYLOAD CONSUMPTION
+========================================================================================================================
+def handle_model_updated(self, payload: dict[str, Any]) -> None:
+        if not isinstance(payload, dict):
+            return
+
+        version = payload.get("version")
+        if not version:
+            return
+
+        with self._lock:
+            self.model_registry.register_model(version, payload)
+            if self.approval_engine.is_approvable(payload):
+                approved_model = self.model_registry.approve_model(version)
+                self.audit_tracker.track_action("APPROVED", {"version": version, "payload": payload})
+                self.event_bus.publish_threadsafe(
+                    "MODEL_APPROVED_EVENT",
+                    {
+                        "version": version,
+                        "active_model": self.model_registry.get_active_model(),
+                        "timestamp": payload.get("timestamp"),
+                    },
+                )
+            else:
+                self.model_registry.reject_model(version)
+                self.audit_tracker.track_action("REJECTED", {"version": version, "payload": payload})
+                self.event_bus.publish_threadsafe(
+                    "GOVERNANCE_AUDIT_EVENT",
+                    {
+                        "action": "REJECTED",
+                        "version": version,
+                        "reason": "thresholds_not_met",
+                    },
+                )
+[PAYLOAD READ]
+    line=29
+    source=payload.get("version")
+[PAYLOAD READ]
+    line=38
+    source=self.event_bus.publish_threadsafe(
+                    "MODEL_APPROVED_EVENT",
+                    {
+                        "version": version,
+                        "active_model": self.model_registry.get_active_model(),
+                        "timestamp": payload.get("timestamp"),
+                    },
+                )
+[PASS] E9: GovernanceManager consumes MODEL_UPDATED_EVENT payload version.
+
+========================================================================================================================
+10. E10 — GOVERNANCE DOWNSTREAM DATAFLOW
+========================================================================================================================
+[DOWNSTREAM]
+    matched=model_registry
+    line=34
+    source=self.model_registry.register_model(version, payload)
+[DOWNSTREAM]
+    matched=approval_engine
+    line=35
+    source=self.approval_engine.is_approvable(payload)
+[DOWNSTREAM]
+    matched=model_registry
+    line=36
+    source=self.model_registry.approve_model(version)
+[DOWNSTREAM]
+    matched=audit_tracker
+    line=37
+    source=self.audit_tracker.track_action("APPROVED", {"version": version, "payload": payload})
+[DOWNSTREAM]
+    matched=model_registry
+    line=38
+    source=self.event_bus.publish_threadsafe(
+                    "MODEL_APPROVED_EVENT",
+                    {
+                        "version": version,
+                        "active_model": self.model_registry.get_active_model(),
+                        "timestamp": payload.get("timestamp"),
+                    },
+                )
+[DOWNSTREAM]
+    matched=MODEL_APPROVED_EVENT
+    line=38
+    source=self.event_bus.publish_threadsafe(
+                    "MODEL_APPROVED_EVENT",
+                    {
+                        "version": version,
+                        "active_model": self.model_registry.get_active_model(),
+                        "timestamp": payload.get("timestamp"),
+                    },
+                )
+[DOWNSTREAM]
+    matched=model_registry
+    line=47
+    source=self.model_registry.reject_model(version)
+[DOWNSTREAM]
+    matched=audit_tracker
+    line=48
+    source=self.audit_tracker.track_action("REJECTED", {"version": version, "payload": payload})
+[DOWNSTREAM]
+    matched=GOVERNANCE_AUDIT_EVENT
+    line=49
+    source=self.event_bus.publish_threadsafe(
+                    "GOVERNANCE_AUDIT_EVENT",
+                    {
+                        "action": "REJECTED",
+                        "version": version,
+                        "reason": "thresholds_not_met",
+                    },
+                )
+[DOWNSTREAM]
+    matched=model_registry
+    line=42
+    source=self.model_registry.get_active_model()
+[PASS] E10: Governance handler has explicit downstream governance/event operations.
+
+========================================================================================================================
+11. E10 — ACTIVE META AI / META ENGINE DISCOVERY
+========================================================================================================================
+[WARNING] No ACTIVE Meta AI / MetaEngine class was discovered by canonical class-name search.
+
+========================================================================================================================
+12. B9.3.1 STRICT EDGE MATRIX
+========================================================================================================================
+[PROVEN] E5-A — LearningManager → adaptive_learning.consume_patterns()
+[PROVEN] E5-B — AdaptiveLearning.consume_patterns() contains learning/state operation
+[PROVEN] E6 — Handler explicitly extracts pattern payload
+[PROVEN] E7-A — Handler → _update_state()
+[PROVEN] E7-B — _update_state() → MODEL_UPDATED_EVENT
+[PROVEN] E7-C — MODEL_UPDATED_EVENT payload contract
+[PROVEN] E8 — GovernanceRuntime MODEL_UPDATED_EVENT subscription
+[PROVEN] E9 — GovernanceManager consumes model update payload
+[PROVEN] E10 — Governance → downstream governance operations
+[OPEN] E10-META — ACTIVE Meta AI implementation discovered
+
+========================================================================================================================
+13. B9.3.1 FINAL ARCHITECTURAL CLASSIFICATION
+========================================================================================================================
+[PASS] Layer 13 → LearningManager → AdaptiveLearning → MODEL_UPDATED_EVENT path is structurally proven.
+[PASS] MODEL_UPDATED_EVENT → GovernanceRuntime → GovernanceManager path is structurally proven.
+[PASS] Layer 14 → Layer 15 event lineage is proven through the governance boundary.
+[INFO] FINAL STATUS : B9_3_1_LAYER14_TO_LAYER15_EVENT_LINEAGE_PROVEN
+
+========================================================================================================================
+14. EXECUTION SAFETY
+========================================================================================================================
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 production imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No LifecycleManager construction.
+[PASS] No FastAPI bootstrap.
+[PASS] No SchedulerRuntime construction.
+[PASS] No scheduler startup.
+[PASS] No WebSocket connection.
+[PASS] No broker connection.
+[PASS] No market-data request.
+[PASS] No order operation.
+[PASS] No source modification.
+
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_3_1_layer14_consumption_model_update_layer15_governance_report.txt

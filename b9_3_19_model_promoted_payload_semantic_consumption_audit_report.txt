@@ -1,0 +1,250 @@
+
+========================================================================================================================
+B9.3.19 — CANONICAL MODEL_PROMOTED_EVENT → MONITORING MANAGER PAYLOAD SEMANTIC CONSUMPTION AUDIT
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Backend    : C:\Users\Romala\algo_trading_v2\backend_v2
+Mode       : READ-ONLY AST
+Execution  : NONE
+Application bootstrap : NONE
+Scheduler startup     : NONE
+Broker                : NOT CONTACTED
+WebSocket             : NOT STARTED
+Market data           : NOT REQUESTED
+Orders                : NOT PERMITTED
+
+========================================================================================================================
+1. CANONICAL REPOSITORY VALIDATION
+========================================================================================================================
+[PASS] Repository exists.
+[PASS] backend_v2 exists.
+
+========================================================================================================================
+2. ACTIVE TREE DISCOVERY
+========================================================================================================================
+[INFO] Python files discovered=629
+[INFO] ACTIVE files selected=503
+[PASS] ACTIVE production tree discovered.
+
+========================================================================================================================
+3. ACTIVE AST PARSE
+========================================================================================================================
+[INFO] Successfully parsed=503
+[INFO] Parse failures=0
+[PASS] All ACTIVE Python files parsed.
+
+========================================================================================================================
+4. E190 — MONITORINGMANAGER DISCOVERY
+========================================================================================================================
+[INFO] MonitoringManager.handle_event() definitions=1
+[MONITORING HANDLER]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+    class=MonitoringManager
+    function=handle_event
+    line=26
+[PROVEN] E190 — MonitoringManager.handle_event() recovered.
+
+========================================================================================================================
+5. E191/E192 — EVENT_TYPE / PAYLOAD PARAMETER RECOVERY
+========================================================================================================================
+[PARAMETERS] ['self', 'event_type', 'payload']
+[PROVEN] E191 — handle_event() explicitly receives event_type.
+[PROVEN] E192 — handle_event() explicitly receives payload.
+
+========================================================================================================================
+6. E193 — PAYLOAD → MONITORING ENGINE COLLECTION
+========================================================================================================================
+[COLLECT CALL]
+    line=36
+    operation=self._engine.collect
+    args=['event_type', 'payload']
+    source=self._engine.collect(event_type, payload)
+[PROVEN] E194 — event_type is passed into MonitoringEngine.collect().
+[PROVEN] E193 — payload is passed directly into MonitoringEngine.collect().
+
+========================================================================================================================
+7. E195/E196 — NAMESPACE ROUTING
+========================================================================================================================
+[NAMESPACE CALL]
+    line=42
+    operation=self._namespace_for
+    args=['event_type']
+[PROVEN] E195 — event_type reaches _namespace_for().
+[NAMESPACE ANALYSIS]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+    target_event_found=True
+    AI_METRICS_found=True
+    target_lines=[79]
+[PROVEN] E196 — MODEL_PROMOTED_EVENT is structurally classified into AI_METRICS.
+
+========================================================================================================================
+8. E197/E198 — MODEL/VERSION IDENTITY IN handle_event()
+========================================================================================================================
+[WARNING] E197 — no direct payload['model_id'] / payload.get('model_id') access recovered inside MonitoringManager.handle_event().
+[WARNING] E198 — no direct payload['version_id'] / payload.get('version_id') access recovered inside MonitoringManager.handle_event().
+
+========================================================================================================================
+9. E199 — PAYLOAD FIELD EXTRACTION
+========================================================================================================================
+[WARNING] E199 — no explicit payload field extraction was recovered in MonitoringManager.handle_event().
+
+========================================================================================================================
+10. E200 — PAYLOAD → PERSISTENCE / AUDIT
+========================================================================================================================
+[REPOSITORY SAVE]
+    line=44
+    operation=self._repo.save
+    args=['ns', 'summary']
+    source=self._repo.save(ns, summary)
+[REPOSITORY SAVE]
+    line=57
+    operation=self._repo.save
+    args=['"DRIFT_METRICS"', '{"event_type": event_type, "drift": drift}']
+    source=self._repo.save("DRIFT_METRICS", {"event_type": event_type, "drift": drift})
+[WARNING] E200 — no direct payload reference recovered inside repository save operations.
+
+========================================================================================================================
+11. E201 — PAYLOAD → DRIFT / ANALYSIS PATH
+========================================================================================================================
+[PROVEN] E201 — MonitoringManager contains a detect_drift() downstream analysis path.
+[DRIFT CALL]
+    line=50
+    operation=self._engine.detect_drift
+    args=[]
+
+========================================================================================================================
+12. E202 — PAYLOAD → DOWNSTREAM EVENT
+========================================================================================================================
+[DOWNSTREAM PUBLISH]
+    line=68
+    event=MONITORING_SUMMARY_EVENT
+    args=['MONITORING_SUMMARY_EVENT', '{"summary": summary_data}']
+    source=self._event_bus.publish_threadsafe(
+                    MONITORING_SUMMARY_EVENT,
+                    {"summary": summary_data},
+                )
+[DOWNSTREAM PUBLISH]
+    line=58
+    event=DRIFT_DETECTED_EVENT
+    args=['DRIFT_DETECTED_EVENT', '{"event_type": event_type, "drift": drift}']
+    source=self._event_bus.publish_threadsafe(
+                        DRIFT_DETECTED_EVENT,
+                        {"event_type": event_type, "drift": drift},
+                    )
+[INFO] E202 — no direct original payload reference was recovered in MonitoringManager publish calls.
+
+========================================================================================================================
+13. E203 — MONITORING ENGINE COLLECT() DISCOVERY
+========================================================================================================================
+[INFO] MonitoringEngine.collect() definitions=1
+[PROVEN] E203 — MonitoringEngine.collect() implementation recovered.
+[MONITORING ENGINE]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_engine.py
+    class=MonitoringEngine
+    function=collect
+    line=17
+
+========================================================================================================================
+14. E204 — MONITORING ENGINE PAYLOAD FIELD CONSUMPTION
+========================================================================================================================
+[ENGINE COLLECT SIGNATURE]
+    parameters=['self', 'event_type', 'payload']
+    event_param=event_type
+    payload_param=payload
+    event_refs=[{'line': 28, 'name': 'event_type', 'context': 'LOAD', 'source': 'event_type'}]
+    payload_refs=[]
+[WARNING] E204 — MonitoringEngine.collect() does not expose explicit payload field access in the recovered AST.
+
+========================================================================================================================
+15. E205 — MODEL/VERSION IDENTITY PRESERVATION
+========================================================================================================================
+[WARNING] E205A — model_id identity is carried by the incoming event but no semantic consumption point was recovered.
+[WARNING] E205B — version_id identity is carried by the incoming event but no semantic consumption point was recovered.
+
+========================================================================================================================
+16. E206 — COMPLETE SEMANTIC CLASSIFICATION
+========================================================================================================================
+[SEMANTIC DATAFLOW]
+    MODEL_PROMOTED_EVENT ingress=True
+    event_type → handle_event=True
+    payload → handle_event=True
+    event_type → collect=True
+    payload → collect=True
+    event_type → namespace=True
+    MODEL_PROMOTED_EVENT → AI_METRICS=True
+    model_id semantic consumption=False
+    version_id semantic consumption=False
+    payload → persistence=False
+    payload → downstream publish=False
+[WARNING] E206 — MODEL_PROMOTED_EVENT payload reaches monitoring collection but model/version identity is not semantically consumed by the recovered code.
+
+========================================================================================================================
+17. STRICT EDGE MATRIX
+========================================================================================================================
+[PROVEN] E190 — MonitoringManager.handle_event()
+[PROVEN] E191 — event_type consumption
+[PROVEN] E192 — payload consumption
+[PROVEN] E193 — payload → MonitoringEngine.collect()
+[PROVEN] E194 — event_type → MonitoringEngine.collect()
+[PROVEN] E195 — event_type → namespace routing
+[PROVEN] E196 — MODEL_PROMOTED_EVENT → AI_METRICS
+[OPEN] E197 — direct model_id semantic access
+[OPEN] E198 — direct version_id semantic access
+[OPEN] E199 — payload field extraction
+[OPEN] E200 — payload → persistence/audit
+[PROVEN] E201 — monitoring drift path
+[OPEN] E202 — payload → downstream event
+[PROVEN] E203 — MonitoringEngine.collect()
+[OPEN] E204 — MonitoringEngine payload field consumption
+[OPEN] E205A — model_id semantic identity preservation
+[OPEN] E205B — version_id semantic identity preservation
+[PROVEN] E206 — semantic classification executed
+
+========================================================================================================================
+18. CANONICAL DATAFLOW INTERPRETATION
+========================================================================================================================
+MODEL_PROMOTED_EVENT
+    payload = {model_id, version_id}
+          ↓
+MonitoringRuntime._on_event(event_type, payload)
+          ↓
+MonitoringManager.handle_event(event_type, payload)
+          ↓
+event_type → _namespace_for(event_type)
+          ↓
+AI_METRICS
+          ↓
+MonitoringEngine.collect(event_type, payload)
+          ↓
+monitoring persistence / drift / summary
+
+========================================================================================================================
+19. FINAL ARCHITECTURAL CLASSIFICATION
+========================================================================================================================
+[INFO] FINAL STATUS : B9_3_19_MODEL_PROMOTED_PAYLOAD_GENERIC_MONITORING_CONSUMPTION
+[PASS] MODEL_PROMOTED_EVENT payload reaches monitoring collection.
+[WARNING] No model_id/version_id-specific semantic handling was recovered.
+[INFO] NEXT: B9.3.20 — audit the MonitoringEngine.collect() output schema and determine exactly what monitoring record is generated from the generic event payload.
+
+========================================================================================================================
+20. EXECUTION SAFETY
+========================================================================================================================
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No LifecycleManager construction.
+[PASS] No FastAPI bootstrap.
+[PASS] No SchedulerRuntime construction.
+[PASS] No scheduler startup.
+[PASS] No WebSocket connection.
+[PASS] No broker connection.
+[PASS] No market-data request.
+[PASS] No order operation.
+[PASS] No source modification.
+
+========================================================================================================================
+21. REPORT
+========================================================================================================================
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_3_19_model_promoted_payload_semantic_consumption_audit_report.txt

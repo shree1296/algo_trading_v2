@@ -1,0 +1,195 @@
+
+========================================================================================================================
+B9.3.17 — MONITORING RUNTIME ACTUAL SUBSCRIPTION REGISTRATION & DATAFLOW AUDIT
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Backend    : C:\Users\Romala\algo_trading_v2\backend_v2
+Mode       : READ-ONLY AST
+Execution  : NONE
+Application bootstrap : NONE
+Scheduler startup     : NONE
+Broker                : NOT CONTACTED
+WebSocket             : NOT STARTED
+Market data           : NOT REQUESTED
+Orders                : NOT PERMITTED
+
+========================================================================================================================
+1. CANONICAL REPOSITORY VALIDATION
+========================================================================================================================
+[PASS] Repository exists.
+[PASS] backend_v2 exists.
+
+========================================================================================================================
+2. ACTIVE TREE DISCOVERY
+========================================================================================================================
+[INFO] Python files discovered=629
+[INFO] ACTIVE files selected=503
+[PASS] ACTIVE production tree discovered.
+
+========================================================================================================================
+3. ACTIVE AST PARSE
+========================================================================================================================
+[INFO] Successfully parsed=503
+[INFO] Parse failures=0
+[PASS] All ACTIVE Python files parsed.
+
+========================================================================================================================
+4. MONITORING RUNTIME RECOVERY
+========================================================================================================================
+[PASS] MonitoringRuntime recovered.
+[INFO] file=backend_v2\layer23_monitoring\monitoring_runtime.py
+[INFO] class=MonitoringRuntime
+[INFO] methods=['__init__', '_on_event', 'start']
+[PROVEN] MonitoringRuntime.start() recovered.
+[INFO] start_line=27
+[PROVEN] MonitoringRuntime._on_event() recovered.
+
+========================================================================================================================
+5. SUBSCRIBE_EVENTS RECOVERY
+========================================================================================================================
+[PROVEN] SUBSCRIBE_EVENTS assignment recovered.
+[SUBSCRIBE_EVENTS]
+    line=7
+    values=['ANALYTICS_UPDATED_EVENT', 'CAPITAL_SUMMARY_EVENT', 'MARKET_MEMORY_SUMMARY_EVENT', 'MODEL_PROMOTED_EVENT', 'MODEL_ROLLBACK_EVENT', 'PORTFOLIO_SUMMARY_EVENT', 'RESEARCH_COMPLETED_EVENT', 'SYSTEM_HEARTBEAT_EVENT']
+    source=SUBSCRIBE_EVENTS = [
+    "SYSTEM_HEARTBEAT_EVENT",
+    "ANALYTICS_UPDATED_EVENT",
+    "MODEL_PROMOTED_EVENT",
+    "MODEL_ROLLBACK_EVENT",
+    "PORTFOLIO_SUMMARY_EVENT",
+    "CAPITAL_SUMMARY_EVENT",
+    "MARKET_MEMORY_SUMMARY_EVENT",
+    "RESEARCH_COMPLETED_EVENT",
+]
+[PROVEN] MODEL_PROMOTED_EVENT is a member of SUBSCRIBE_EVENTS.
+
+========================================================================================================================
+6. ACTUAL MonitoringRuntime.start() AST BODY
+========================================================================================================================
+[START STATEMENT]
+    line=28
+    type=Expr
+    source="""Subscribe to monitoring events on the event bus."""
+[START STATEMENT]
+    line=29
+    type=With
+    source=with self._lock:
+            for ev in SUBSCRIBE_EVENTS:
+                try:
+                    self._event_bus.subscribe(ev, lambda payload, e=ev: self._on_event(e, payload))
+                except Exception:
+                    # best-effort subscribe
+                    pass
+
+========================================================================================================================
+7. LOCAL ALIAS DISCOVERY
+========================================================================================================================
+[INFO] No direct local alias such as 'events = SUBSCRIBE_EVENTS' recovered.
+
+========================================================================================================================
+8. ITERATION DISCOVERY
+========================================================================================================================
+[EVENT ITERATION]
+    kind=FOR
+    line=30
+    iterator=SUBSCRIBE_EVENTS
+    target=ev
+[PROVEN] SUBSCRIBE_EVENTS participates in an iterable dataflow inside start().
+
+========================================================================================================================
+9. DIRECT SUBSCRIPTION CALL DISCOVERY
+========================================================================================================================
+[INFO] Direct subscribe() calls inside start()=1
+[SUBSCRIBE CALL]
+    line=32
+    operation=self._event_bus.subscribe
+    source=self._event_bus.subscribe(ev, lambda payload, e=ev: self._on_event(e, payload))
+    event_argument={'kind': 'NAME', 'name': 'ev', 'resolved': False, 'source': 'ev'}
+
+========================================================================================================================
+10. HELPER / WRAPPER DATAFLOW
+========================================================================================================================
+[INFO] No helper/wrapper receiving SUBSCRIBE_EVENTS was recovered.
+
+========================================================================================================================
+11. SELF METHOD CALL GRAPH FROM start()
+========================================================================================================================
+[START → METHOD]
+    line=32
+    operation=self._event_bus.subscribe
+    source=self._event_bus.subscribe(ev, lambda payload, e=ev: self._on_event(e, payload))
+[START → METHOD]
+    line=32
+    operation=self._on_event
+    source=self._on_event(e, payload)
+
+========================================================================================================================
+12. INTERPROCEDURAL HELPER SUBSCRIPTION ANALYSIS
+========================================================================================================================
+
+========================================================================================================================
+13. CALLBACK DISCOVERY
+========================================================================================================================
+[CALLBACK]
+    subscribe_line=32
+    callback_type=LAMBDA
+    callback_source=lambda payload, e=ev: self._on_event(e, payload)
+    callback_call={'line': 32, 'operation': 'self._on_event', 'source': 'self._on_event(e, payload)'}
+[PROVEN] Subscription callback invokes MonitoringRuntime._on_event().
+
+========================================================================================================================
+14. _on_event() → MonitoringManager.handle_event()
+========================================================================================================================
+[_on_event → handle_event]
+    line=38
+    operation=self._manager.handle_event
+    arguments=['event_type', 'payload']
+[PROVEN] _on_event() → MonitoringManager.handle_event() proven.
+
+========================================================================================================================
+15. MODEL_PROMOTED_EVENT COMPLETE PATH
+========================================================================================================================
+[CANDIDATE] MODEL_PROMOTED_EVENT belongs to SUBSCRIBE_EVENTS and that collection participates in downstream control flow.
+[PROVEN] Subscription callback → _on_event() proven.
+[PROVEN] _on_event() → handle_event() proven.
+[WARNING] MODEL_PROMOTED_EVENT complete monitoring ingress path remains unresolved.
+
+========================================================================================================================
+16. STRICT EDGE MATRIX
+========================================================================================================================
+[PROVEN] E173 — MODEL_PROMOTED_EVENT ∈ SUBSCRIBE_EVENTS
+[PROVEN] E174 — SUBSCRIBE_EVENTS iteration
+[PROVEN] E175 — actual subscribe() discovery
+[OPEN] E176 — MODEL_PROMOTED_EVENT → subscribe()
+[PROVEN] E177 — subscription callback → _on_event()
+[PROVEN] E178 — _on_event() → handle_event()
+[OPEN] E179 — complete MODEL_PROMOTED_EVENT ingress
+
+========================================================================================================================
+17. ARCHITECTURAL INTERPRETATION
+========================================================================================================================
+[WARNING] The actual subscription mechanism has not yet been proven to carry MODEL_PROMOTED_EVENT.
+[INFO] NEXT: B9.3.18 — inspect the concrete helper or registration object identified above.
+[INFO] FINAL STATUS : B9_3_17_MODEL_PROMOTED_EVENT_ACTUAL_REGISTRATION_PATH_OPEN
+
+========================================================================================================================
+18. EXECUTION SAFETY
+========================================================================================================================
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No lifecycle bootstrap.
+[PASS] No FastAPI bootstrap.
+[PASS] No scheduler startup.
+[PASS] No WebSocket connection.
+[PASS] No broker connection.
+[PASS] No market-data request.
+[PASS] No order operation.
+[PASS] No source modification.
+
+========================================================================================================================
+19. REPORT
+========================================================================================================================
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_3_17_monitoring_runtime_actual_subscription_registration_audit_report.txt

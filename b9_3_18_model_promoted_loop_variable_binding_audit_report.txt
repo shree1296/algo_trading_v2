@@ -1,0 +1,206 @@
+
+========================================================================================================================
+B9.3.18 — MODEL_PROMOTED_EVENT LOOP-VARIABLE BINDING → SUBSCRIBE() ARGUMENT RESOLUTION AUDIT
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Backend    : C:\Users\Romala\algo_trading_v2\backend_v2
+Mode       : READ-ONLY AST
+Execution  : NONE
+Application bootstrap : NONE
+Scheduler startup     : NONE
+Broker                : NOT CONTACTED
+WebSocket             : NOT STARTED
+Market data           : NOT REQUESTED
+Orders                : NOT PERMITTED
+
+========================================================================================================================
+1. CANONICAL REPOSITORY VALIDATION
+========================================================================================================================
+[PASS] Repository exists.
+[PASS] backend_v2 exists.
+
+========================================================================================================================
+2. ACTIVE TREE DISCOVERY
+========================================================================================================================
+[INFO] Python files discovered=629
+[INFO] ACTIVE files selected=503
+[PASS] ACTIVE production tree discovered.
+
+========================================================================================================================
+3. ACTIVE AST PARSE
+========================================================================================================================
+[INFO] Successfully parsed=503
+[INFO] Parse failures=0
+[PASS] All ACTIVE Python files parsed.
+
+========================================================================================================================
+4. MONITORING RUNTIME RECOVERY
+========================================================================================================================
+[PASS] MonitoringRuntime recovered.
+[INFO] file=backend_v2\layer23_monitoring\monitoring_runtime.py
+[PROVEN] MonitoringRuntime.start() recovered.
+[PROVEN] MonitoringRuntime._on_event() recovered.
+
+========================================================================================================================
+5. SUBSCRIBE_EVENTS ELEMENT RECOVERY
+========================================================================================================================
+[SUBSCRIBE_EVENTS]
+    line=7
+    values_count=8
+    values=['SYSTEM_HEARTBEAT_EVENT', 'ANALYTICS_UPDATED_EVENT', 'MODEL_PROMOTED_EVENT', 'MODEL_ROLLBACK_EVENT', 'PORTFOLIO_SUMMARY_EVENT', 'CAPITAL_SUMMARY_EVENT', 'MARKET_MEMORY_SUMMARY_EVENT', 'RESEARCH_COMPLETED_EVENT']
+    source=SUBSCRIBE_EVENTS = [
+    "SYSTEM_HEARTBEAT_EVENT",
+    "ANALYTICS_UPDATED_EVENT",
+    "MODEL_PROMOTED_EVENT",
+    "MODEL_ROLLBACK_EVENT",
+    "PORTFOLIO_SUMMARY_EVENT",
+    "CAPITAL_SUMMARY_EVENT",
+    "MARKET_MEMORY_SUMMARY_EVENT",
+    "RESEARCH_COMPLETED_EVENT",
+]
+[PROVEN] E180 — SUBSCRIBE_EVENTS literal element set recovered.
+[PROVEN] E181 — MODEL_PROMOTED_EVENT is an explicit SUBSCRIBE_EVENTS element.
+
+========================================================================================================================
+6. SUBSCRIBE_EVENTS → LOOP TARGET
+========================================================================================================================
+[PROVEN] E182 — SUBSCRIBE_EVENTS loop(s) recovered=1
+[EVENT LOOP]
+    line=30
+    iterator=SUBSCRIBE_EVENTS
+    target_names=['ev']
+    target_source=ev
+    iterator_source=SUBSCRIBE_EVENTS
+
+========================================================================================================================
+7. LOOP TARGET → event_bus.subscribe()
+========================================================================================================================
+[LOOP SUBSCRIPTIONS] line=30 count=1
+[SUBSCRIBE DATAFLOW]
+    loop_line=30
+    subscribe_line=32
+    operation=self._event_bus.subscribe
+    event_resolution={'resolved': True, 'kind': 'LOOP_VARIABLE', 'name': 'ev', 'source': 'ev'}
+    source=self._event_bus.subscribe(ev, lambda payload, e=ev: self._on_event(e, payload))
+[PROVEN] E183 — subscribe() first argument is exactly the SUBSCRIBE_EVENTS loop variable.
+
+========================================================================================================================
+8. EVENT IDENTITY PRESERVATION
+========================================================================================================================
+[EVENT IDENTITY]
+    collection=SUBSCRIBE_EVENTS
+    collection_contains_target=True
+    loop_target=ev
+    subscribe_argument=ev
+[PROVEN] E184 — MODEL_PROMOTED_EVENT identity is preserved through the loop variable into subscribe().
+
+========================================================================================================================
+9. LAMBDA DEFAULT-CAPTURE ANALYSIS
+========================================================================================================================
+[CALLBACK CAPTURE]
+    subscribe_line=32
+    callback_type=Lambda
+    callback_source=lambda payload, e=ev: self._on_event(e, payload)
+    defaults=[{'argument': 'e', 'default': 'ev', 'captures_loop_variable': True}]
+    calls=[{'line': 32, 'operation': 'self._on_event', 'source': 'self._on_event(e, payload)', 'arguments': ['e', 'payload']}]
+    captures_loop_variable=True
+    passes_captured_event=True
+[PROVEN] E185 — callback lambda captures the loop event variable.
+[PROVEN] E186 — callback passes the captured event identity into _on_event().
+
+========================================================================================================================
+10. CALLBACK → _on_event()
+========================================================================================================================
+[CALLBACK → _on_event]
+    line=32
+    operation=self._on_event
+    arguments=['e', 'payload']
+[PROVEN] E187 — subscription callback reaches MonitoringRuntime._on_event().
+
+========================================================================================================================
+11. _on_event() → MonitoringManager.handle_event()
+========================================================================================================================
+[_on_event → handle_event]
+    line=38
+    operation=self._manager.handle_event
+    arguments=['event_type', 'payload']
+    source=self._manager.handle_event(event_type, payload)
+[PROVEN] E188 — _on_event() → MonitoringManager.handle_event() proven.
+
+========================================================================================================================
+12. COMPLETE MODEL_PROMOTED_EVENT INGRESS
+========================================================================================================================
+[DATAFLOW CHECK]
+    SUBSCRIBE_EVENTS contains MODEL_PROMOTED_EVENT=True
+    SUBSCRIBE_EVENTS → loop variable=True
+    loop variable → subscribe()=True
+    event identity preserved=True
+    lambda captures event=True
+    lambda passes event=True
+    callback → _on_event=True
+    _on_event → handle_event=True
+[PROVEN] E189 — COMPLETE MODEL_PROMOTED_EVENT → MonitoringManager.handle_event() ingress path is structurally proven.
+
+========================================================================================================================
+13. STRICT EDGE MATRIX
+========================================================================================================================
+[PROVEN] E180 — SUBSCRIBE_EVENTS element set
+[PROVEN] E181 — MODEL_PROMOTED_EVENT membership
+[PROVEN] E182 — SUBSCRIBE_EVENTS → loop target
+[PROVEN] E183 — loop target → subscribe() argument
+[PROVEN] E184 — event identity preservation
+[PROVEN] E185 — lambda event capture
+[PROVEN] E186 — captured event → _on_event
+[PROVEN] E187 — callback → _on_event
+[PROVEN] E188 — _on_event → handle_event
+[PROVEN] E189 — complete MODEL_PROMOTED_EVENT ingress
+
+========================================================================================================================
+14. CANONICAL ARCHITECTURAL DATAFLOW
+========================================================================================================================
+MODEL_PROMOTED_EVENT
+    ↓
+SUBSCRIBE_EVENTS
+    ↓
+for ev in SUBSCRIBE_EVENTS
+    ↓
+ev
+    ↓
+event_bus.subscribe(ev, callback)
+    ↓
+lambda payload, e=ev:
+    ↓
+self._on_event(e, payload)
+    ↓
+MonitoringManager.handle_event(event_type, payload)
+
+========================================================================================================================
+15. FINAL ARCHITECTURAL CLASSIFICATION
+========================================================================================================================
+[INFO] FINAL STATUS : B9_3_18_MODEL_PROMOTED_EVENT_MONITORING_INGRESS_PROVEN
+[PASS] The previously open B9.3.17 event-variable binding is resolved.
+[PASS] MODEL_PROMOTED_EVENT is proven to reach MonitoringManager.handle_event() through the dynamic subscription path.
+[INFO] NEXT: B9.3.19 — audit MonitoringManager.handle_event() payload semantics for MODEL_PROMOTED_EVENT.
+
+========================================================================================================================
+16. EXECUTION SAFETY
+========================================================================================================================
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No LifecycleManager construction.
+[PASS] No FastAPI bootstrap.
+[PASS] No SchedulerRuntime construction.
+[PASS] No scheduler startup.
+[PASS] No WebSocket connection.
+[PASS] No broker connection.
+[PASS] No market-data request.
+[PASS] No order operation.
+[PASS] No source modification.
+
+========================================================================================================================
+17. REPORT
+========================================================================================================================
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_3_18_model_promoted_loop_variable_binding_audit_report.txt

@@ -1,0 +1,437 @@
+
+==============================================================================================================
+B9.7.1N EXACT LAYER 23 DOWNSTREAM OUTPUT CONSUMPTION AUDIT
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+MODE       : READ-ONLY DOWNSTREAM OUTPUT DIAGNOSTIC
+RUNTIME    : NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+LIVE ORDER : NOT PERMITTED
+
+==============================================================================================================
+1. B9.7.1N TARGET VALIDATION
+==============================================================================================================
+[PASS] . exists.
+[PASS] backend_v2 exists.
+[PASS] backend_v2\layer23_monitoring exists.
+[PASS] backend_v2\layer23_monitoring\monitoring_manager.py exists.
+[PASS] backend_v2\layer23_monitoring\monitoring_runtime.py exists.
+[PASS] backend_v2\core\lifecycle.py exists.
+[PASS] backend_v2\core\event_bus.py exists.
+[PASS] backend_v2\eventbus\bus.py exists.
+
+==============================================================================================================
+2. READ-ONLY PYTHON SYNTAX VALIDATION
+==============================================================================================================
+[PASS] backend_v2\layer23_monitoring\monitoring_manager.py parses successfully.
+[PASS] backend_v2\layer23_monitoring\monitoring_runtime.py parses successfully.
+[PASS] backend_v2\core\lifecycle.py parses successfully.
+[PASS] backend_v2\core\event_bus.py parses successfully.
+[PASS] backend_v2\eventbus\bus.py parses successfully.
+
+==============================================================================================================
+3. EXACT LAYER 23 OUTPUT CONTRACT RECOVERY
+==============================================================================================================
+[CONTRACT] backend_v2\layer23_monitoring\monitoring_manager.py:11
+           DRIFT_DETECTED_EVENT = 'DRIFT_DETECTED_EVENT'
+[CONTRACT] backend_v2\layer23_monitoring\monitoring_manager.py:12
+           MONITORING_SUMMARY_EVENT = 'MONITORING_SUMMARY_EVENT'
+[PASS] MONITORING_SUMMARY_EVENT contract exists.
+[PASS] DRIFT_DETECTED_EVENT contract exists.
+
+==============================================================================================================
+4. EXACT LAYER 23 EXECUTABLE OUTPUT PUBLICATION
+==============================================================================================================
+[OUTPUT] backend_v2\layer23_monitoring\monitoring_manager.py:68
+         events=['MONITORING_SUMMARY_EVENT']
+         call=self._event_bus.publish_threadsafe(MONITORING_SUMMARY_EVENT, {'summary': summary_data})
+[OUTPUT] backend_v2\layer23_monitoring\monitoring_manager.py:58
+         events=['DRIFT_DETECTED_EVENT']
+         call=self._event_bus.publish_threadsafe(DRIFT_DETECTED_EVENT, {'event_type': event_type, 'drift': drift})
+[PASS] Executable Layer 23 output publications found: 2
+
+==============================================================================================================
+5. WHOLE REPOSITORY DOWNSTREAM EVENT REFERENCE SEARCH
+==============================================================================================================
+[REFERENCE] backend_v2\tests\test_layer23_monitoring.py -> MONITORING_SUMMARY_EVENT
+[REFERENCE] backend_v2\tests\test_layer23_monitoring.py -> DRIFT_DETECTED_EVENT
+[PASS] MONITORING_SUMMARY_EVENT referenced by 1 downstream/non-L23 file(s).
+[PASS] DRIFT_DETECTED_EVENT referenced by 1 downstream/non-L23 file(s).
+
+==============================================================================================================
+6. DOWNSTREAM EVENT-BUS SUBSCRIPTION AUDIT
+==============================================================================================================
+[SUBSCRIBE] backend_v2\tests\test_layer23_monitoring.py:58
+            events=['MONITORING_SUMMARY_EVENT']
+            call=bus.subscribe('MONITORING_SUMMARY_EVENT', on_summary)
+[SUBSCRIBE] backend_v2\tests\test_layer23_monitoring.py:59
+            events=['DRIFT_DETECTED_EVENT']
+            call=bus.subscribe('DRIFT_DETECTED_EVENT', on_drift)
+[PASS] Literal downstream subscriptions found: 2
+
+==============================================================================================================
+7. DOWNSTREAM DYNAMIC SUBSCRIPTION CONTAINER DISCOVERY
+==============================================================================================================
+[INFO] No local literal dynamic subscription container was resolved for Layer 23 outputs.
+
+==============================================================================================================
+8. DOWNSTREAM EXECUTABLE HANDLER BOUNDARY
+==============================================================================================================
+[HANDLER] backend_v2\tests\test_layer23_monitoring.py:39
+          method=test_manager_and_runtime_integration
+          events=['MONITORING_SUMMARY_EVENT', 'DRIFT_DETECTED_EVENT']
+[PASS] Potential downstream handler boundaries found: 1
+
+==============================================================================================================
+9. LAYER 23 OUTPUT PERSISTENCE / ARTIFACT CONSUMPTION AUDIT
+==============================================================================================================
+[ARTIFACT] backend_v2\tests\test_layer23_monitoring.py
+           events=['MONITORING_SUMMARY_EVENT', 'DRIFT_DETECTED_EVENT']
+[INFO] Potential downstream persistence/artifact consumers: 1
+
+==============================================================================================================
+10. LIFECYCLE NEXT-SERVICE DISCOVERY
+==============================================================================================================
+[LIFECYCLE]   201 | ("layer23", self._bootstrap_layer23),
+[LIFECYCLE]   238 | "Layer22", "Layer23"
+[LIFECYCLE]   293 | elif layer_name == "layer23":
+[LIFECYCLE]   294 | self._shutdown_layer23()
+[LIFECYCLE]  1401 | def _bootstrap_layer23(self) -> None:
+[LIFECYCLE]  1402 | from backend_v2.layer23_monitoring.monitoring_engine import MonitoringEngine
+[LIFECYCLE]  1403 | from backend_v2.layer23_monitoring.monitoring_manager import MonitoringManager
+[LIFECYCLE]  1404 | from backend_v2.layer23_monitoring.monitoring_runtime import MonitoringRuntime
+[LIFECYCLE]  1405 | from backend_v2.layer23_monitoring.monitoring_registry import register_all as MonitoringRegistry
+[LIFECYCLE]  1422 | self.service_registry.register("_layer23_initialized", True)
+[LIFECYCLE]  1524 | "layer18", "layer19", "layer20", "layer21", "layer22", "layer23"]:
+[LIFECYCLE]  1689 | def _shutdown_layer23(self) -> None:
+[LIFECYCLE]  1721 | ("layer23", self._shutdown_layer23),
+[INFO] Lifecycle references around Layer 23 / next layers: 13
+
+==============================================================================================================
+11. DOWNSTREAM EXECUTION SAFETY AUDIT
+==============================================================================================================
+[WARNING] Potential execution/runtime lexical references were found in downstream files.
+[SAFETY REF] backend_v2\config.py
+             terms=['kite', 'websocket']
+[SAFETY REF] backend_v2\debug_market_pipeline.py
+             terms=['broker', 'kite', 'websocket', 'zerodha']
+[SAFETY REF] backend_v2\launch.py
+             terms=['broker', 'kite', 'websocket', 'zerodha']
+[SAFETY REF] backend_v2\api\bot_log_service.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\api\broker_router.py
+             terms=['broker', 'zerodha']
+[SAFETY REF] backend_v2\api\broker_status_router.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\api\compat_router.py
+             terms=['broker']
+[SAFETY REF] backend_v2\api\dashboard_router.py
+             terms=['broker']
+[SAFETY REF] backend_v2\api\debug_router.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\api\learning_router.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\api\mappers.py
+             terms=['broker']
+[SAFETY REF] backend_v2\api\models.py
+             terms=['broker']
+[SAFETY REF] backend_v2\api\monitoring_router.py
+             terms=['broker', 'websocket', 'zerodha']
+[SAFETY REF] backend_v2\api\opportunities_router.py
+             terms=['broker']
+[SAFETY REF] backend_v2\api\option_chain_router.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\api\portfolio_mapper.py
+             terms=['broker']
+[SAFETY REF] backend_v2\api\portfolio_router.py
+             terms=['broker']
+[SAFETY REF] backend_v2\api\websocket_compat.py
+             terms=['broker', 'kite', 'websocket']
+[SAFETY REF] backend_v2\broker\__init__.py
+             terms=['broker']
+[SAFETY REF] backend_v2\broker\zerodha\auth.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\broker\zerodha\circuit_breaker.py
+             terms=['broker']
+[SAFETY REF] backend_v2\broker\zerodha\error_mapper.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\broker\zerodha\execution_audit.py
+             terms=['broker', 'kite', 'place_order']
+[SAFETY REF] backend_v2\broker\zerodha\kite_client.py
+             terms=['broker', 'kite', 'place_order', 'websocket', 'zerodha']
+[SAFETY REF] backend_v2\broker\zerodha\order_deduplicator.py
+             terms=['broker']
+[SAFETY REF] backend_v2\broker\zerodha\rate_limiter.py
+             terms=['broker', 'place_order']
+[SAFETY REF] backend_v2\broker\zerodha\retry_policy.py
+             terms=['kite', 'place_order']
+[SAFETY REF] backend_v2\broker\zerodha\session_manager.py
+             terms=['kite', 'zerodha']
+[SAFETY REF] backend_v2\broker\zerodha\structured_logger.py
+             terms=['broker', 'place_order', 'zerodha']
+[SAFETY REF] backend_v2\broker\zerodha\trace_context.py
+             terms=['broker', 'zerodha']
+[SAFETY REF] backend_v2\broker\zerodha\__init__.py
+             terms=['zerodha']
+[SAFETY REF] backend_v2\core\application.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\core\bot_log_events.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\core\current_decision_service.py
+             terms=['broker']
+[SAFETY REF] backend_v2\core\dependencies.py
+             terms=['broker', 'kite', 'websocket', 'zerodha']
+[SAFETY REF] backend_v2\core\engine_trace.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\core\event_presentation.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\core\feature_state.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\core\latency_utils.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+             terms=['broker', 'kite', 'websocket']
+[SAFETY REF] backend_v2\core\lifecycle.py
+             terms=['broker', 'kite', 'websocket']
+[SAFETY REF] backend_v2\core\performance_timer.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\core\pipeline_events.py
+             terms=['broker']
+[SAFETY REF] backend_v2\core\runtime_mode.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\core\runtime_observability.py
+             terms=['broker']
+[SAFETY REF] backend_v2\core\underlying_registry.py
+             terms=['broker']
+[SAFETY REF] backend_v2\core\contracts\execution.py
+             terms=['broker']
+[SAFETY REF] backend_v2\core\contracts\instrument.py
+             terms=['broker']
+[SAFETY REF] backend_v2\core\contracts\market_heatmap.py
+             terms=['zerodha']
+[SAFETY REF] backend_v2\core\contracts\market_industry_ranking.py
+             terms=['zerodha']
+[SAFETY REF] backend_v2\core\contracts\market_money_flow.py
+             terms=['zerodha']
+[SAFETY REF] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+             terms=['broker', 'kite', 'websocket']
+[SAFETY REF] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+             terms=['broker', 'kite', 'websocket']
+[SAFETY REF] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+             terms=['broker', 'kite', 'websocket']
+[SAFETY REF] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+             terms=['broker', 'kite', 'websocket']
+[SAFETY REF] backend_v2\data\instrument_service.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\engines\adapters\execution_adapter.py
+             terms=['broker']
+[SAFETY REF] backend_v2\layer0\broker_validator.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\layer0\configuration_validator.py
+             terms=['kite']
+[SAFETY REF] backend_v2\layer0\infrastructure_validator.py
+             terms=['broker']
+[SAFETY REF] backend_v2\layer0\startup_validator.py
+             terms=['broker', 'kite', 'websocket', 'zerodha']
+[SAFETY REF] backend_v2\layer0\__init__.py
+             terms=['broker']
+[SAFETY REF] backend_v2\layer10_outcomes\outcome_evaluator.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\layer11_analytics\performance_engine.py
+             terms=['broker']
+[SAFETY REF] backend_v2\layer15_governance\engine_contract.py
+             terms=['broker']
+[SAFETY REF] backend_v2\layer1_market\market_feed.py
+             terms=['broker', 'kite', 'websocket', 'zerodha']
+[SAFETY REF] backend_v2\layer1_market\market_state.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\layer1_market\market_status_service.py
+             terms=['broker', 'kite', 'websocket', 'zerodha']
+[SAFETY REF] backend_v2\layer1_market\subscription_manager.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\layer1_market\sub_clean.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\layer1_market\tick_normalizer.py
+             terms=['broker', 'zerodha']
+[SAFETY REF] backend_v2\layer1_market\websocket.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\layer1_market\__init__.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\layer2_runtime\heartbeat.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\layer2_runtime\shutdown_pipeline.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\layer3_optionchain\analytics_service.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\layer4_features\chain_aggregate.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\layer4_features\feature_contract.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\layer4_features\feature_engine.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\layer4_features\feature_service.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\layer5_scanners\scanner_enhancer.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\layer5_scanners\scanner_manager.py
+             terms=['market_data', 'websocket']
+[SAFETY REF] backend_v2\layer8_risk\liquidity_filter.py
+             terms=['broker']
+[SAFETY REF] backend_v2\layer9_execution\broker_router.py
+             terms=['broker', 'kite', 'place_order', 'zerodha']
+[SAFETY REF] backend_v2\layer9_execution\execution_engine.py
+             terms=['broker']
+[SAFETY REF] backend_v2\layer9_execution\execution_manager.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\layer9_execution\execution_registry.py
+             terms=['broker']
+[SAFETY REF] backend_v2\layer9_execution\execution_result.py
+             terms=['broker']
+[SAFETY REF] backend_v2\layer9_execution\order_builder.py
+             terms=['broker', 'kite', 'place_order', 'zerodha']
+[SAFETY REF] backend_v2\layer9_execution\order_manager.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\layer9_execution\order_monitor.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\layer9_execution\order_router.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\layer9_execution\order_status_poller.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\layer9_execution\order_status_tracker.py
+             terms=['broker', 'kite']
+[SAFETY REF] backend_v2\layer9_execution\order_validator.py
+             terms=['broker']
+[SAFETY REF] backend_v2\layer9_execution\position_synchronizer.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\market_intelligence\heatmap_engine.py
+             terms=['broker', 'zerodha']
+[SAFETY REF] backend_v2\market_intelligence\market_leaders_engine.py
+             terms=['zerodha']
+[SAFETY REF] backend_v2\market_intelligence\money_flow_engine.py
+             terms=['zerodha']
+[SAFETY REF] backend_v2\market_intelligence\sector_index_registry.py
+             terms=['zerodha']
+[SAFETY REF] backend_v2\market_intelligence\sector_rotation_engine.py
+             terms=['broker', 'zerodha']
+[SAFETY REF] backend_v2\market_intelligence\sector_rotation_manager.py
+             terms=['websocket', 'zerodha']
+[SAFETY REF] backend_v2\mock_market\market_feed.py
+             terms=['broker']
+[SAFETY REF] backend_v2\patches\patch_001_startup_market_feed_required.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\patches\patch_002_subscription_manager_wait_for_spot.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\patches\patch_004_market_feed_tick_normalizer_check.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\qa\trading_harness.py
+             terms=['broker']
+[SAFETY REF] backend_v2\scripts\diagnostic_pipeline.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\services\broker_account_service.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\services\broker_status_service.py
+             terms=['broker']
+[SAFETY REF] backend_v2\services\dashboard_header_service.py
+             terms=['broker', 'zerodha']
+[SAFETY REF] backend_v2\services\opportunities_service.py
+             terms=['broker']
+[SAFETY REF] backend_v2\services\portfolio_service.py
+             terms=['broker', 'zerodha']
+[SAFETY REF] backend_v2\services\shadow_dashboard_service.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\storage\order_repository.py
+             terms=['broker', 'zerodha']
+[SAFETY REF] backend_v2\tests\conftest.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\tests\test_broker_compat.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\tests\test_compat_adapter.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\tests\test_debug_scanner_router.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\tests\test_deterministic_replay.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\tests\test_engine_trace_report.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\tests\test_eventbus_integrity.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\tests\test_execution_metadata_integrity.py
+             terms=['broker', 'market_data']
+[SAFETY REF] backend_v2\tests\test_frontend_contracts.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\tests\test_index_websocket_fallback.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\tests\test_layer0_foundation.py
+             terms=['broker']
+[SAFETY REF] backend_v2\tests\test_layer1_runtime.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\tests\test_layer4_features.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\tests\test_layer8_execution.py
+             terms=['broker']
+[SAFETY REF] backend_v2\tests\test_live_engine_verification.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\tests\test_monitoring_compat.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\tests\test_phase2c_b1_full_chain.py
+             terms=['broker']
+[SAFETY REF] backend_v2\tests\test_pipeline.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\tests\test_pipeline_data_consistency.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\tests\test_production_readiness.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\tests\test_qa_trading_harness.py
+             terms=['broker']
+[SAFETY REF] backend_v2\tests\test_runtime_object_graph.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\tests\test_scheduler_runtime.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\tests\test_shadow_trading.py
+             terms=['broker']
+[SAFETY REF] backend_v2\tests\test_websocket_compatibility.py
+             terms=['websocket']
+[SAFETY REF] backend_v2\tests\debug\debug_inject.py
+             terms=['market_data']
+[SAFETY REF] backend_v2\tests\engines\test_specialized_adapters.py
+             terms=['broker']
+[SAFETY REF] backend_v2\tests\priority6_failure\mock_broker.py
+             terms=['broker', 'place_order']
+[SAFETY REF] backend_v2\tests\priority6_failure\test_broker_isolation.py
+             terms=['broker', 'zerodha']
+[SAFETY REF] backend_v2\tests\priority6_failure\test_execution_failures.py
+             terms=['broker', 'zerodha']
+[SAFETY REF] backend_v2\tests\priority6_failure\test_order_validation_failures.py
+             terms=['broker']
+[SAFETY REF] backend_v2\tests\priority6_failure\test_probability_failures.py
+             terms=['broker']
+[SAFETY REF] backend_v2\tests\priority6_failure\__init__.py
+             terms=['broker']
+[SAFETY REF] backend_v2\tests\production\production_pipeline_validator.py
+             terms=['broker', 'market_data']
+[SAFETY REF] backend_v2\tools\engine_trace_report.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\tools\live_engine_verification.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\tools\zerodha_auth_audit.py
+             terms=['broker', 'kite', 'zerodha']
+[SAFETY REF] backend_v2\validation\api_validator.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\validation\ownership_validator.py
+             terms=['broker', 'websocket']
+[SAFETY REF] backend_v2\validation\validation_models.py
+             terms=['broker', 'websocket']
+
+==============================================================================================================
+12. B9.7.1N LAYER 23 DOWNSTREAM OUTPUT CLASSIFICATION
+==============================================================================================================
+[INFO] MONITORING_SUMMARY_EVENT publications : 1
+[INFO] DRIFT_DETECTED_EVENT publications      : 1
+[INFO] MONITORING_SUMMARY_EVENT references   : 1
+[INFO] DRIFT_DETECTED_EVENT references        : 1
+[INFO] Literal downstream subscriptions       : 2
+[INFO] Dynamic downstream subscriptions       : 0
+[INFO] Potential downstream handlers           : 1
+[INFO] FINAL STATUS : LAYER23_OUTPUT_DOWNSTREAM_CONSUMPTION_PROVEN

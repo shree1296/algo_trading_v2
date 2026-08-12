@@ -1,0 +1,167 @@
+
+========================================================================================================================
+B9.7.2S — EXACT _invoke() RESOLUTION + CANONICAL INSTANCE DISPATCH PROOF
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Canonical lifecycle : C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py
+Canonical scheduler runtime : C:\Users\Romala\algo_trading_v2\backend_v2\layer2_runtime\scheduler_runtime.py
+Canonical dependency container : C:\Users\Romala\algo_trading_v2\backend_v2\core\dependency_container.py
+Mode       : READ-ONLY AST
+Execution  : NONE
+Broker     : NOT CONTACTED
+WebSocket  : NOT STARTED
+Market     : NOT REQUESTED
+Orders     : NOT PERMITTED
+
+========================================================================================================================
+1. CANONICAL FILE VALIDATION
+========================================================================================================================
+[PASS] backend_v2\core\lifecycle.py exists.
+[PASS] backend_v2\layer2_runtime\scheduler_runtime.py exists.
+[PASS] backend_v2\core\dependency_container.py exists.
+[PASS] backend_v2\core\application.py exists.
+
+========================================================================================================================
+2. CANONICAL AST PARSE
+========================================================================================================================
+[PASS] Canonical scheduler_runtime.py parsed.
+[PASS] Canonical dependency_container.py parsed.
+[PASS] Canonical lifecycle.py parsed.
+
+========================================================================================================================
+3. run_market_open TARGET INVOCATION
+========================================================================================================================
+[PASS] run_market_open() found.
+
+[INVOKE CALL]
+    line=64
+    function=run_market_open
+    source=self._invoke("runtime_manager", "initialize")
+[INVOKE CALL]
+    line=65
+    function=run_market_open
+    source=self._invoke("market_feed", "startup")
+[INVOKE CALL]
+    line=66
+    function=run_market_open
+    source=self._invoke("subscription_manager", "startup")
+[INVOKE CALL]
+    line=67
+    function=run_market_open
+    source=self._invoke("option_chain_manager", "initialize")
+[INVOKE CALL]
+    line=68
+    function=run_market_open
+    source=self._invoke("market_cache", "warmup")
+[INVOKE CALL]
+    line=69
+    function=run_market_open
+    source=self._invoke("service_monitor", "update_status", "market_open", "READY")
+[INVOKE CALL]
+    line=70
+    function=run_market_open
+    source=self._invoke("runtime_state", "touch")
+[PASS] Exactly one run_market_open() _invoke('subscription_manager', 'startup') call was recovered.
+
+========================================================================================================================
+4. SchedulerRuntime._invoke IMPLEMENTATION
+========================================================================================================================
+[PASS] SchedulerRuntime._invoke() definitions=1
+[GETATTR]
+    line=258
+    source=getattr(service, method, None)
+[TARGET DISPATCH]
+    line=261
+    source=target(*args)
+[AWAIT / ASYNC LOGIC]
+    line=263
+    source=await result
+
+========================================================================================================================
+5. DependencyContainer.resolve() IMPLEMENTATION
+========================================================================================================================
+[PASS] DependencyContainer.resolve() definition recovered.
+[RESOLVE FUNCTION]
+    line=45
+
+[RESOLVE RETURN]
+    line=48
+    source=return self._instances.get(name, default)
+
+========================================================================================================================
+6. CANONICAL subscription_manager REGISTRATION
+========================================================================================================================
+[CONSTRUCTOR]
+    line=366
+    source=DynamicSubscriptionManager(market_feed)
+[SERVICE REGISTRY]
+    line=367
+    source=self.service_registry.register("subscription_manager", subscription_manager)
+[DEPENDENCY CONTAINER]
+    line=368
+    source=self.dependency_container.register("subscription_manager", subscription_manager)
+
+========================================================================================================================
+7. ALL ACTIVE _invoke() DEFINITIONS
+========================================================================================================================
+[ACTIVE _invoke]
+    file=backend_v2\layer2_runtime\scheduler_runtime.py
+    line=254
+[PASS] Exactly one ACTIVE _invoke() implementation was recovered.
+
+========================================================================================================================
+8. EXACT DISPATCH CHAIN
+========================================================================================================================
+run_market_open()
+    -> _invoke('subscription_manager', 'startup')
+        -> container.resolve('subscription_manager')
+            -> resolved service
+                -> getattr(service, method)
+                    -> target(...)
+
+========================================================================================================================
+9. STRUCTURAL PROOF MATRIX
+========================================================================================================================
+[PASS] market_open_target
+[PASS] invoke_definition
+[WARNING] invoke_resolves_target
+[PASS] invoke_getattr
+[PASS] invoke_target_dispatch
+[PASS] dependency_resolve
+[PASS] canonical_constructor
+[PASS] canonical_registry
+[PASS] canonical_container
+
+========================================================================================================================
+10. STATIC VS RUNTIME BOUNDARY
+========================================================================================================================
+[PASS] This audit proves source-level dispatch structure only.
+[WARNING] This audit does NOT execute _invoke().
+[WARNING] This audit does NOT prove the runtime value identity with Python id() because production objects are not constructed.
+[WARNING] This audit does NOT contact WebSocket, broker, market data, scheduler, or order execution.
+
+========================================================================================================================
+11. B9.7.2S FINAL ARCHITECTURAL CLASSIFICATION
+========================================================================================================================
+[WARNING] The complete canonical dispatch chain was not structurally proven.
+
+[INFO] FINAL STATUS : CANONICAL_DISPATCH_CHAIN_INCOMPLETE
+
+========================================================================================================================
+12. REPORT / SAFETY
+========================================================================================================================
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_7_2s_exact_invoke_canonical_instance_dispatch_proof_report.txt
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No scheduler startup.
+[PASS] No scheduler resume.
+[PASS] No RuntimeManager execution.
+[PASS] No SchedulerRuntime execution.
+[PASS] No WebSocket connection.
+[PASS] No broker contact.
+[PASS] No market-data request.
+[PASS] No live order.
+[PASS] No source modification.

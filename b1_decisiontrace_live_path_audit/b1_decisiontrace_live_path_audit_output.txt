@@ -1,0 +1,1306 @@
+B1 DECISION-TRACE LIVE PATH AUDIT
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Output     : C:\Users\Romala\algo_trading_v2\b1_decisiontrace_live_path_audit\b1_decisiontrace_live_path_audit_output.txt
+MODE       : READ-ONLY
+MARKET     : SAFE
+RUNTIME    : NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+Timestamp  : 2026-08-12T10:52:19.733366
+
+==============================================================================================================
+1. PYTHON FILE DISCOVERY
+==============================================================================================================
+
+Python files inspected: 880
+
+==============================================================================================================
+2. AUTHORITATIVE DECISIONTRACE PRODUCER
+==============================================================================================================
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\decision_trace.py
+L68 [class DecisionTrace] .WAIT,             "MONITOR": cls.WATCH,         }         return mapping.get(key, cls.WATCH)   @dataclass(frozen=True) class DecisionTrace:     """Immutable audit record for a single decision.      Produced ONE time by the EV Engine for every evaluated opportunity and     never mutated afterwards. All fields are read
+L93 [trace_id] loat = field(default_factory=time.time)      # --- Phase 2B: identity / context / belief / decision / lifecycle ---     trace_id: Optional[str] = None                  # stable decision identity     opportunity_id: Optional[str] = None            # canonical opportunity id     symbol: Optional[str] = None
+L105 [trace_id] e)      # --- Phase 2C (B1): explicit reference to the live lifecycle trace ---     # Canonical lifecycle identity is ``trace_id_service.trace_id``. This field     # lets a DecisionTrace participating on the live path explicitly reference     # that lifecycle trace WITHOUT adopting it as its own identity. I
+L105 [trace_id] se 2C (B1): explicit reference to the live lifecycle trace ---     # Canonical lifecycle identity is ``trace_id_service.trace_id``. This field     # lets a DecisionTrace participating on the live path explicitly reference     # that lifecycle trace WITHOUT adopting it as its own identity. It is     # option
+L109 [trace_id] It is     # optional/defaulted (backward compatible) and NEVER inferred from naming:     # ``DecisionTrace.trace_id != trace_id_service.trace_id`` remain distinct,     # connected only through this explicit reference.     lifecycle_trace_id: Optional[str] = None        # live lifecycle trace reference (nul
+L109 [trace_id] onal/defaulted (backward compatible) and NEVER inferred from naming:     # ``DecisionTrace.trace_id != trace_id_service.trace_id`` remain distinct,     # connected only through this explicit reference.     lifecycle_trace_id: Optional[str] = None        # live lifecycle trace reference (nullable)      def t
+L109 [trace_id] wn identity. It is     # optional/defaulted (backward compatible) and NEVER inferred from naming:     # ``DecisionTrace.trace_id != trace_id_service.trace_id`` remain distinct,     # connected only through this explicit reference.     lifecycle_trace_id: Optional[str] = None        # live lifecycle trace re
+L111 [lifecycle_trace_id] race.trace_id != trace_id_service.trace_id`` remain distinct,     # connected only through this explicit reference.     lifecycle_trace_id: Optional[str] = None        # live lifecycle trace reference (nullable)      def to_dict(self) -> dict[str, Any]:         """Serialize to a plain dict (camelCase aliases for API
+L111 [trace_id] _id != trace_id_service.trace_id`` remain distinct,     # connected only through this explicit reference.     lifecycle_trace_id: Optional[str] = None        # live lifecycle trace reference (nullable)      def to_dict(self) -> dict[str, Any]:         """Serialize to a plain dict (camelCase aliases for API
+L126 [trace_id] del_version,             "timestamp": self.timestamp,             # --- Phase 2B fields ---             "traceId": self.trace_id,             "opportunityId": self.opportunity_id,             "symbol": self.symbol,             "strategy": self.strategy,             "confidence": self.confidence,
+L136 [lifecycle_trace_id] ": self.portfolio_context,             "outcomeReference": self.outcome_reference,             "lifecycleTraceId": self.lifecycle_trace_id,         }
+L136 [trace_id] rtfolio_context,             "outcomeReference": self.outcome_reference,             "lifecycleTraceId": self.lifecycle_trace_id,         }
+
+==============================================================================================================
+3. LAYER 7 SIGNAL_GENERATED_EVENT PRODUCER
+==============================================================================================================
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_manager.py
+
+--- L32 ---
+26:     generation logic.
+27: 
+28:     B5 entry-price contract: this manager only RECEIVES and VALIDATES a
+29:     strategy-defined ``payload["entry_price"]`` (numeric, finite, > 0). It
+30:     never calculates entry price and never falls back to ltp/spot/entry. A
+31:     missing or invalid entry_price, OR a non-positive/non-numeric probability,
+32:     means NO ``decision_artifact_id``, NO EV invocation and NO DecisionTrace
+33:     for that payload.
+34: 
+35:     B5 propagation contract: the authoritative upstream
+36:     ``payload["entry_price"]`` is preserved UNCHANGED into
+37:     ``SIGNAL_GENERATED_EVENT["entry_price"]`` and is never replaced by
+38:     ltp / spot / entry / strike / probability / scanner_score / brain_score /
+39:     timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+40:     published ONLY when the EVEngine actually produced a DecisionTrace (no
+
+--- L37 ---
+31:     missing or invalid entry_price, OR a non-positive/non-numeric probability,
+32:     means NO ``decision_artifact_id``, NO EV invocation and NO DecisionTrace
+33:     for that payload.
+34: 
+35:     B5 propagation contract: the authoritative upstream
+36:     ``payload["entry_price"]`` is preserved UNCHANGED into
+37:     ``SIGNAL_GENERATED_EVENT["entry_price"]`` and is never replaced by
+38:     ltp / spot / entry / strike / probability / scanner_score / brain_score /
+39:     timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+40:     published ONLY when the EVEngine actually produced a DecisionTrace (no
+41:     orphan artifacts).
+42:     """
+43: 
+44:     def __init__(
+45:         self,
+
+--- L39 ---
+33:     for that payload.
+34: 
+35:     B5 propagation contract: the authoritative upstream
+36:     ``payload["entry_price"]`` is preserved UNCHANGED into
+37:     ``SIGNAL_GENERATED_EVENT["entry_price"]`` and is never replaced by
+38:     ltp / spot / entry / strike / probability / scanner_score / brain_score /
+39:     timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+40:     published ONLY when the EVEngine actually produced a DecisionTrace (no
+41:     orphan artifacts).
+42:     """
+43: 
+44:     def __init__(
+45:         self,
+46:         bus: Any = None,
+47:         signal_engine: SignalEngine | None = None,
+
+--- L184 ---
+178:         valid_probability = (
+179:             _parsed_probability is not None
+180:             and math.isfinite(_parsed_probability)
+181:             and _parsed_probability > 0
+182:         )
+183: 
+184:         decision_artifact_id = None
+185:         decision_trace_id = None
+186: 
+187:         if (
+188:             validated_entry_price is not None
+189:             and valid_probability
+190:             and self.ev_engine is not None
+191:         ):
+192:             # Allocate exactly once: a fresh UUID, never derived from
+
+--- L185 ---
+179:             _parsed_probability is not None
+180:             and math.isfinite(_parsed_probability)
+181:             and _parsed_probability > 0
+182:         )
+183: 
+184:         decision_artifact_id = None
+185:         decision_trace_id = None
+186: 
+187:         if (
+188:             validated_entry_price is not None
+189:             and valid_probability
+190:             and self.ev_engine is not None
+191:         ):
+192:             # Allocate exactly once: a fresh UUID, never derived from
+193:             # candidate_id / opportunity_id / lifecycle_trace_id / timestamp.
+
+--- L209 ---
+203:                 decision_trace = ev_result.decision_trace
+204:                 if decision_trace:
+205:                     # ONLY a real DecisionTrace produced by the EVEngine can
+206:                     # publish identity downstream (no orphan artifacts). The
+207:                     # published id IS the DecisionTrace.trace_id (== the
+208:                     # allocated UUID), never the lifecycle trace.
+209:                     decision_artifact_id = decision_trace.trace_id
+210:                     decision_trace_id = decision_trace.trace_id
+211:                     meta["decision_trace"] = (
+212:                         decision_trace.to_dict()
+213:                         if hasattr(decision_trace, "to_dict")
+214:                         else decision_trace
+215:                     )
+216:                     meta["decision_trace_id"] = decision_trace_id
+217:                 meta["expected_value"] = ev_result.ev
+
+--- L210 ---
+204:                 if decision_trace:
+205:                     # ONLY a real DecisionTrace produced by the EVEngine can
+206:                     # publish identity downstream (no orphan artifacts). The
+207:                     # published id IS the DecisionTrace.trace_id (== the
+208:                     # allocated UUID), never the lifecycle trace.
+209:                     decision_artifact_id = decision_trace.trace_id
+210:                     decision_trace_id = decision_trace.trace_id
+211:                     meta["decision_trace"] = (
+212:                         decision_trace.to_dict()
+213:                         if hasattr(decision_trace, "to_dict")
+214:                         else decision_trace
+215:                     )
+216:                     meta["decision_trace_id"] = decision_trace_id
+217:                 meta["expected_value"] = ev_result.ev
+218:                 meta["ev_decision"] = ev_result.decision
+
+--- L216 ---
+210:                     decision_trace_id = decision_trace.trace_id
+211:                     meta["decision_trace"] = (
+212:                         decision_trace.to_dict()
+213:                         if hasattr(decision_trace, "to_dict")
+214:                         else decision_trace
+215:                     )
+216:                     meta["decision_trace_id"] = decision_trace_id
+217:                 meta["expected_value"] = ev_result.ev
+218:                 meta["ev_decision"] = ev_result.decision
+219:                 meta["ev_decision_state"] = ev_result.decision_state
+220:             except Exception:
+221:                 logger.exception(
+222:                     "EV enrichment failed for symbol %s", symbol
+223:                 )
+224: 
+
+--- L226 ---
+220:             except Exception:
+221:                 logger.exception(
+222:                     "EV enrichment failed for symbol %s", symbol
+223:                 )
+224: 
+225:         # ── Build published payload ──────────────────────────────────
+226:         payload_out: dict[str, Any] = {
+227:             "symbol": getattr(signal, "symbol", None) or symbol,
+228:             "action": getattr(signal, "action", None),
+229:             "strength": getattr(signal, "strength", None),
+230:             "confidence": payload.get("confidence"),
+231:             "timestamp": getattr(signal, "timestamp", None) or payload.get("timestamp"),
+232:             "score": payload.get("score"),
+233:             "probability": payload.get("probability"),
+234:             "brain_score": brain_score,
+
+--- L253 ---
+247:         # ---- B5: preserve the authoritative upstream entry_price UNCHANGED ----
+248:         # The raw payload["entry_price"] value is propagated verbatim (never
+249:         # derived from ltp / spot / entry / strike / probability /
+250:         # scanner_score / brain_score / timestamp). The key is only added when
+251:         # upstream supplied it — a value is never invented.
+252:         if "entry_price" in payload:
+253:             payload_out["entry_price"] = payload["entry_price"]
+254: 
+255:         # ---- B5: propagate explicit decision identity (only when created) ----
+256:         # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+257:         # produced a real DecisionTrace (valid probability > 0 AND valid
+258:         # strategy-defined entry_price AND successful EV). A failed EV or a
+259:         # missing DecisionTrace never publishes an orphan artifact id.
+260:         if decision_artifact_id is not None:
+261:             payload_out["decision_artifact_id"] = decision_artifact_id
+
+--- L256 ---
+250:         # scanner_score / brain_score / timestamp). The key is only added when
+251:         # upstream supplied it — a value is never invented.
+252:         if "entry_price" in payload:
+253:             payload_out["entry_price"] = payload["entry_price"]
+254: 
+255:         # ---- B5: propagate explicit decision identity (only when created) ----
+256:         # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+257:         # produced a real DecisionTrace (valid probability > 0 AND valid
+258:         # strategy-defined entry_price AND successful EV). A failed EV or a
+259:         # missing DecisionTrace never publishes an orphan artifact id.
+260:         if decision_artifact_id is not None:
+261:             payload_out["decision_artifact_id"] = decision_artifact_id
+262:         if decision_trace_id is not None:
+263:             payload_out["decision_trace_id"] = decision_trace_id
+264: 
+
+--- L260 ---
+254: 
+255:         # ---- B5: propagate explicit decision identity (only when created) ----
+256:         # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+257:         # produced a real DecisionTrace (valid probability > 0 AND valid
+258:         # strategy-defined entry_price AND successful EV). A failed EV or a
+259:         # missing DecisionTrace never publishes an orphan artifact id.
+260:         if decision_artifact_id is not None:
+261:             payload_out["decision_artifact_id"] = decision_artifact_id
+262:         if decision_trace_id is not None:
+263:             payload_out["decision_trace_id"] = decision_trace_id
+264: 
+265:         # ── Propagate candidate_id ──────────────────────────────────
+266:         if candidate_id is not None:
+267:             payload_out["candidate_id"] = candidate_id
+268: 
+
+--- L261 ---
+255:         # ---- B5: propagate explicit decision identity (only when created) ----
+256:         # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+257:         # produced a real DecisionTrace (valid probability > 0 AND valid
+258:         # strategy-defined entry_price AND successful EV). A failed EV or a
+259:         # missing DecisionTrace never publishes an orphan artifact id.
+260:         if decision_artifact_id is not None:
+261:             payload_out["decision_artifact_id"] = decision_artifact_id
+262:         if decision_trace_id is not None:
+263:             payload_out["decision_trace_id"] = decision_trace_id
+264: 
+265:         # ── Propagate candidate_id ──────────────────────────────────
+266:         if candidate_id is not None:
+267:             payload_out["candidate_id"] = candidate_id
+268: 
+269:         # ── Propagate instrument ────────────────────────────────────
+
+--- L262 ---
+256:         # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+257:         # produced a real DecisionTrace (valid probability > 0 AND valid
+258:         # strategy-defined entry_price AND successful EV). A failed EV or a
+259:         # missing DecisionTrace never publishes an orphan artifact id.
+260:         if decision_artifact_id is not None:
+261:             payload_out["decision_artifact_id"] = decision_artifact_id
+262:         if decision_trace_id is not None:
+263:             payload_out["decision_trace_id"] = decision_trace_id
+264: 
+265:         # ── Propagate candidate_id ──────────────────────────────────
+266:         if candidate_id is not None:
+267:             payload_out["candidate_id"] = candidate_id
+268: 
+269:         # ── Propagate instrument ────────────────────────────────────
+270:         if instrument is not None:
+
+--- L263 ---
+257:         # produced a real DecisionTrace (valid probability > 0 AND valid
+258:         # strategy-defined entry_price AND successful EV). A failed EV or a
+259:         # missing DecisionTrace never publishes an orphan artifact id.
+260:         if decision_artifact_id is not None:
+261:             payload_out["decision_artifact_id"] = decision_artifact_id
+262:         if decision_trace_id is not None:
+263:             payload_out["decision_trace_id"] = decision_trace_id
+264: 
+265:         # ── Propagate candidate_id ──────────────────────────────────
+266:         if candidate_id is not None:
+267:             payload_out["candidate_id"] = candidate_id
+268: 
+269:         # ── Propagate instrument ────────────────────────────────────
+270:         if instrument is not None:
+271:             payload_out["instrument"] = instrument
+
+--- L267 ---
+261:             payload_out["decision_artifact_id"] = decision_artifact_id
+262:         if decision_trace_id is not None:
+263:             payload_out["decision_trace_id"] = decision_trace_id
+264: 
+265:         # ── Propagate candidate_id ──────────────────────────────────
+266:         if candidate_id is not None:
+267:             payload_out["candidate_id"] = candidate_id
+268: 
+269:         # ── Propagate instrument ────────────────────────────────────
+270:         if instrument is not None:
+271:             payload_out["instrument"] = instrument
+272:         signal_instrument = getattr(signal, "instrument", None)
+273:         if signal_instrument is not None and "instrument" not in payload_out:
+274:             payload_out["instrument"] = signal_instrument
+275: 
+
+--- L271 ---
+265:         # ── Propagate candidate_id ──────────────────────────────────
+266:         if candidate_id is not None:
+267:             payload_out["candidate_id"] = candidate_id
+268: 
+269:         # ── Propagate instrument ────────────────────────────────────
+270:         if instrument is not None:
+271:             payload_out["instrument"] = instrument
+272:         signal_instrument = getattr(signal, "instrument", None)
+273:         if signal_instrument is not None and "instrument" not in payload_out:
+274:             payload_out["instrument"] = signal_instrument
+275: 
+276:         # ── Propagate metadata ─────────────────────────────────────
+277:         for key in ("underlying_metadata", "feature_metadata"):
+278:             if key in payload:
+279:                 payload_out[key] = payload[key]
+
+--- L273 ---
+267:             payload_out["candidate_id"] = candidate_id
+268: 
+269:         # ── Propagate instrument ────────────────────────────────────
+270:         if instrument is not None:
+271:             payload_out["instrument"] = instrument
+272:         signal_instrument = getattr(signal, "instrument", None)
+273:         if signal_instrument is not None and "instrument" not in payload_out:
+274:             payload_out["instrument"] = signal_instrument
+275: 
+276:         # ── Propagate metadata ─────────────────────────────────────
+277:         for key in ("underlying_metadata", "feature_metadata"):
+278:             if key in payload:
+279:                 payload_out[key] = payload[key]
+280: 
+281:         # ── Rejection flags ─────────────────────────────────────────
+
+--- L274 ---
+268: 
+269:         # ── Propagate instrument ────────────────────────────────────
+270:         if instrument is not None:
+271:             payload_out["instrument"] = instrument
+272:         signal_instrument = getattr(signal, "instrument", None)
+273:         if signal_instrument is not None and "instrument" not in payload_out:
+274:             payload_out["instrument"] = signal_instrument
+275: 
+276:         # ── Propagate metadata ─────────────────────────────────────
+277:         for key in ("underlying_metadata", "feature_metadata"):
+278:             if key in payload:
+279:                 payload_out[key] = payload[key]
+280: 
+281:         # ── Rejection flags ─────────────────────────────────────────
+282:         if rejection is not None:
+
+--- L279 ---
+273:         if signal_instrument is not None and "instrument" not in payload_out:
+274:             payload_out["instrument"] = signal_instrument
+275: 
+276:         # ── Propagate metadata ─────────────────────────────────────
+277:         for key in ("underlying_metadata", "feature_metadata"):
+278:             if key in payload:
+279:                 payload_out[key] = payload[key]
+280: 
+281:         # ── Rejection flags ─────────────────────────────────────────
+282:         if rejection is not None:
+283:             payload_out["rejection"] = rejection
+284:             payload_out["rejected"] = True
+285:             payload_out["confirmed"] = False
+286:         else:
+287:             payload_out["rejected"] = False
+
+--- L283 ---
+277:         for key in ("underlying_metadata", "feature_metadata"):
+278:             if key in payload:
+279:                 payload_out[key] = payload[key]
+280: 
+281:         # ── Rejection flags ─────────────────────────────────────────
+282:         if rejection is not None:
+283:             payload_out["rejection"] = rejection
+284:             payload_out["rejected"] = True
+285:             payload_out["confirmed"] = False
+286:         else:
+287:             payload_out["rejected"] = False
+288:             payload_out["confirmed"] = bool(getattr(signal, "confirmed", False))
+289: 
+290:         # ── Propagate observability metadata ──────────────────────
+291:         payload_out["signal_version"] = getattr(signal, "signal_version", "1.0")
+
+--- L284 ---
+278:             if key in payload:
+279:                 payload_out[key] = payload[key]
+280: 
+281:         # ── Rejection flags ─────────────────────────────────────────
+282:         if rejection is not None:
+283:             payload_out["rejection"] = rejection
+284:             payload_out["rejected"] = True
+285:             payload_out["confirmed"] = False
+286:         else:
+287:             payload_out["rejected"] = False
+288:             payload_out["confirmed"] = bool(getattr(signal, "confirmed", False))
+289: 
+290:         # ── Propagate observability metadata ──────────────────────
+291:         payload_out["signal_version"] = getattr(signal, "signal_version", "1.0")
+292:         if isinstance(meta, dict):
+
+--- L285 ---
+279:                 payload_out[key] = payload[key]
+280: 
+281:         # ── Rejection flags ─────────────────────────────────────────
+282:         if rejection is not None:
+283:             payload_out["rejection"] = rejection
+284:             payload_out["rejected"] = True
+285:             payload_out["confirmed"] = False
+286:         else:
+287:             payload_out["rejected"] = False
+288:             payload_out["confirmed"] = bool(getattr(signal, "confirmed", False))
+289: 
+290:         # ── Propagate observability metadata ──────────────────────
+291:         payload_out["signal_version"] = getattr(signal, "signal_version", "1.0")
+292:         if isinstance(meta, dict):
+293:             for key in ("confirmation_reason", "conflict_resolution", "signal_quality", "decision_trace"):
+
+--- L287 ---
+281:         # ── Rejection flags ─────────────────────────────────────────
+282:         if rejection is not None:
+283:             payload_out["rejection"] = rejection
+284:             payload_out["rejected"] = True
+285:             payload_out["confirmed"] = False
+286:         else:
+287:             payload_out["rejected"] = False
+288:             payload_out["confirmed"] = bool(getattr(signal, "confirmed", False))
+289: 
+290:         # ── Propagate observability metadata ──────────────────────
+291:         payload_out["signal_version"] = getattr(signal, "signal_version", "1.0")
+292:         if isinstance(meta, dict):
+293:             for key in ("confirmation_reason", "conflict_resolution", "signal_quality", "decision_trace"):
+294:                 if key in meta:
+295:                     payload_out[key] = meta[key]
+
+--- L288 ---
+282:         if rejection is not None:
+283:             payload_out["rejection"] = rejection
+284:             payload_out["rejected"] = True
+285:             payload_out["confirmed"] = False
+286:         else:
+287:             payload_out["rejected"] = False
+288:             payload_out["confirmed"] = bool(getattr(signal, "confirmed", False))
+289: 
+290:         # ── Propagate observability metadata ──────────────────────
+291:         payload_out["signal_version"] = getattr(signal, "signal_version", "1.0")
+292:         if isinstance(meta, dict):
+293:             for key in ("confirmation_reason", "conflict_resolution", "signal_quality", "decision_trace"):
+294:                 if key in meta:
+295:                     payload_out[key] = meta[key]
+296: 
+
+--- L291 ---
+285:             payload_out["confirmed"] = False
+286:         else:
+287:             payload_out["rejected"] = False
+288:             payload_out["confirmed"] = bool(getattr(signal, "confirmed", False))
+289: 
+290:         # ── Propagate observability metadata ──────────────────────
+291:         payload_out["signal_version"] = getattr(signal, "signal_version", "1.0")
+292:         if isinstance(meta, dict):
+293:             for key in ("confirmation_reason", "conflict_resolution", "signal_quality", "decision_trace"):
+294:                 if key in meta:
+295:                     payload_out[key] = meta[key]
+296: 
+297:         # ── Latency breakdown ──────────────────────────────────────
+298:         if isinstance(meta, dict):
+299:             for key in ("risk_filter_latency_ms", "confirmation_latency_ms", "entry_evaluation_latency_ms"):
+
+--- L295 ---
+289: 
+290:         # ── Propagate observability metadata ──────────────────────
+291:         payload_out["signal_version"] = getattr(signal, "signal_version", "1.0")
+292:         if isinstance(meta, dict):
+293:             for key in ("confirmation_reason", "conflict_resolution", "signal_quality", "decision_trace"):
+294:                 if key in meta:
+295:                     payload_out[key] = meta[key]
+296: 
+297:         # ── Latency breakdown ──────────────────────────────────────
+298:         if isinstance(meta, dict):
+299:             for key in ("risk_filter_latency_ms", "confirmation_latency_ms", "entry_evaluation_latency_ms"):
+300:                 if key in meta:
+301:                     payload_out[key] = meta[key]
+302: 
+303:         self._signals_published += 1
+
+--- L301 ---
+295:                     payload_out[key] = meta[key]
+296: 
+297:         # ── Latency breakdown ──────────────────────────────────────
+298:         if isinstance(meta, dict):
+299:             for key in ("risk_filter_latency_ms", "confirmation_latency_ms", "entry_evaluation_latency_ms"):
+300:                 if key in meta:
+301:                     payload_out[key] = meta[key]
+302: 
+303:         self._signals_published += 1
+304:         self.bus.publish_threadsafe("SIGNAL_GENERATED_EVENT", payload_out)
+305:         self._trace_pipeline_event("layer7.SIGNAL_GENERATED_EVENT_published", self._signals_published, symbol, self._last_timestamp)
+306: 
+307:     def get_latest(self, symbol: str, candidate_id: str | None = None) -> Signal | None:
+308:         """Retrieve a cached signal by symbol (and optional candidate_id)."""
+309:         cache_key = f"{symbol}:{candidate_id}" if candidate_id else symbol
+
+--- L304 ---
+298:         if isinstance(meta, dict):
+299:             for key in ("risk_filter_latency_ms", "confirmation_latency_ms", "entry_evaluation_latency_ms"):
+300:                 if key in meta:
+301:                     payload_out[key] = meta[key]
+302: 
+303:         self._signals_published += 1
+304:         self.bus.publish_threadsafe("SIGNAL_GENERATED_EVENT", payload_out)
+305:         self._trace_pipeline_event("layer7.SIGNAL_GENERATED_EVENT_published", self._signals_published, symbol, self._last_timestamp)
+306: 
+307:     def get_latest(self, symbol: str, candidate_id: str | None = None) -> Signal | None:
+308:         """Retrieve a cached signal by symbol (and optional candidate_id)."""
+309:         cache_key = f"{symbol}:{candidate_id}" if candidate_id else symbol
+310:         return self._cache.get(cache_key)
+311: 
+312:     def get_signals_for_symbol(self, symbol: str) -> list[dict[str, Any]]:
+
+--- L305 ---
+299:             for key in ("risk_filter_latency_ms", "confirmation_latency_ms", "entry_evaluation_latency_ms"):
+300:                 if key in meta:
+301:                     payload_out[key] = meta[key]
+302: 
+303:         self._signals_published += 1
+304:         self.bus.publish_threadsafe("SIGNAL_GENERATED_EVENT", payload_out)
+305:         self._trace_pipeline_event("layer7.SIGNAL_GENERATED_EVENT_published", self._signals_published, symbol, self._last_timestamp)
+306: 
+307:     def get_latest(self, symbol: str, candidate_id: str | None = None) -> Signal | None:
+308:         """Retrieve a cached signal by symbol (and optional candidate_id)."""
+309:         cache_key = f"{symbol}:{candidate_id}" if candidate_id else symbol
+310:         return self._cache.get(cache_key)
+311: 
+312:     def get_signals_for_symbol(self, symbol: str) -> list[dict[str, Any]]:
+313:         """Return all cached signals for a symbol (across candidates)."""
+
+==============================================================================================================
+4. LAYER 8 SIGNAL CONSUMER
+==============================================================================================================
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer8_risk\risk_manager.py
+
+--- L76 ---
+70:         except Exception:
+71:             return False
+72: 
+73:     def initialize(self) -> None:
+74:         if self._initialized:
+75:             return
+76:         self.bus.subscribe("SIGNAL_GENERATED_EVENT", self.handle_signal)
+77:         self._initialized = True
+78: 
+79:     def _extract_latencies(self, payload: Signal | dict[str, Any]) -> dict[str, float | None]:
+80:         """Pull upstream latency metrics from the incoming payload."""
+81:         if isinstance(payload, dict):
+82:             return {
+83:                 "signal_latency_ms": payload.get("latency_ms"),
+84:                 "probability_latency_ms": payload.get("probability_latency_ms"),
+85:                 "risk_filter_latency_ms": payload.get("risk_filter_latency_ms"),
+
+--- L97 ---
+91:             "probability_latency_ms": getattr(payload, "probability_latency_ms", None),
+92:             "risk_filter_latency_ms": getattr(payload, "risk_filter_latency_ms", None),
+93:             "confirmation_latency_ms": getattr(payload, "confirmation_latency_ms", None),
+94:             "entry_evaluation_latency_ms": getattr(payload, "entry_evaluation_latency_ms", None),
+95:         }
+96: 
+97:     def handle_signal(self, payload: Signal | dict[str, Any]) -> None:
+98:         if not isinstance(payload, (Signal, dict)):
+99:             return
+100: 
+101:         # Extract symbol and trace_id
+102:         symbol = None
+103:         trace_id = None
+104:         if isinstance(payload, dict):
+105:             symbol = payload.get("symbol", "UNKNOWN")
+106:             trace_id = payload.get("trace_id")
+
+--- L101 ---
+95:         }
+96: 
+97:     def handle_signal(self, payload: Signal | dict[str, Any]) -> None:
+98:         if not isinstance(payload, (Signal, dict)):
+99:             return
+100: 
+101:         # Extract symbol and trace_id
+102:         symbol = None
+103:         trace_id = None
+104:         if isinstance(payload, dict):
+105:             symbol = payload.get("symbol", "UNKNOWN")
+106:             trace_id = payload.get("trace_id")
+107:         else:
+108:             symbol = payload.symbol
+109:             trace_id = getattr(payload, "trace_id", None)
+110: 
+
+--- L103 ---
+97:     def handle_signal(self, payload: Signal | dict[str, Any]) -> None:
+98:         if not isinstance(payload, (Signal, dict)):
+99:             return
+100: 
+101:         # Extract symbol and trace_id
+102:         symbol = None
+103:         trace_id = None
+104:         if isinstance(payload, dict):
+105:             symbol = payload.get("symbol", "UNKNOWN")
+106:             trace_id = payload.get("trace_id")
+107:         else:
+108:             symbol = payload.symbol
+109:             trace_id = getattr(payload, "trace_id", None)
+110: 
+111:         # ── Strict trace_id enforcement ──────────────────────────────
+112:         # Never generate a new trace_id at Layer 8. If the upstream payload
+
+--- L106 ---
+100: 
+101:         # Extract symbol and trace_id
+102:         symbol = None
+103:         trace_id = None
+104:         if isinstance(payload, dict):
+105:             symbol = payload.get("symbol", "UNKNOWN")
+106:             trace_id = payload.get("trace_id")
+107:         else:
+108:             symbol = payload.symbol
+109:             trace_id = getattr(payload, "trace_id", None)
+110: 
+111:         # ── Strict trace_id enforcement ──────────────────────────────
+112:         # Never generate a new trace_id at Layer 8. If the upstream payload
+113:         # is missing it, this is a pipeline integrity failure — reject.
+114:         if not trace_id:
+115:             logger.error(
+
+--- L109 ---
+103:         trace_id = None
+104:         if isinstance(payload, dict):
+105:             symbol = payload.get("symbol", "UNKNOWN")
+106:             trace_id = payload.get("trace_id")
+107:         else:
+108:             symbol = payload.symbol
+109:             trace_id = getattr(payload, "trace_id", None)
+110: 
+111:         # ── Strict trace_id enforcement ──────────────────────────────
+112:         # Never generate a new trace_id at Layer 8. If the upstream payload
+113:         # is missing it, this is a pipeline integrity failure — reject.
+114:         if not trace_id:
+115:             logger.error(
+116:                 "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+117:                 symbol,
+118:             )
+
+--- L111 ---
+105:             symbol = payload.get("symbol", "UNKNOWN")
+106:             trace_id = payload.get("trace_id")
+107:         else:
+108:             symbol = payload.symbol
+109:             trace_id = getattr(payload, "trace_id", None)
+110: 
+111:         # ── Strict trace_id enforcement ──────────────────────────────
+112:         # Never generate a new trace_id at Layer 8. If the upstream payload
+113:         # is missing it, this is a pipeline integrity failure — reject.
+114:         if not trace_id:
+115:             logger.error(
+116:                 "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+117:                 symbol,
+118:             )
+119:             self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", {
+120:                 "approved": False,
+
+--- L112 ---
+106:             trace_id = payload.get("trace_id")
+107:         else:
+108:             symbol = payload.symbol
+109:             trace_id = getattr(payload, "trace_id", None)
+110: 
+111:         # ── Strict trace_id enforcement ──────────────────────────────
+112:         # Never generate a new trace_id at Layer 8. If the upstream payload
+113:         # is missing it, this is a pipeline integrity failure — reject.
+114:         if not trace_id:
+115:             logger.error(
+116:                 "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+117:                 symbol,
+118:             )
+119:             self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", {
+120:                 "approved": False,
+121:                 "symbol": symbol,
+
+--- L114 ---
+108:             symbol = payload.symbol
+109:             trace_id = getattr(payload, "trace_id", None)
+110: 
+111:         # ── Strict trace_id enforcement ──────────────────────────────
+112:         # Never generate a new trace_id at Layer 8. If the upstream payload
+113:         # is missing it, this is a pipeline integrity failure — reject.
+114:         if not trace_id:
+115:             logger.error(
+116:                 "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+117:                 symbol,
+118:             )
+119:             self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", {
+120:                 "approved": False,
+121:                 "symbol": symbol,
+122:                 "action": "NEUTRAL",
+123:                 "reasons": ["missing trace_id — pipeline integrity failure"],
+
+--- L116 ---
+110: 
+111:         # ── Strict trace_id enforcement ──────────────────────────────
+112:         # Never generate a new trace_id at Layer 8. If the upstream payload
+113:         # is missing it, this is a pipeline integrity failure — reject.
+114:         if not trace_id:
+115:             logger.error(
+116:                 "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+117:                 symbol,
+118:             )
+119:             self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", {
+120:                 "approved": False,
+121:                 "symbol": symbol,
+122:                 "action": "NEUTRAL",
+123:                 "reasons": ["missing trace_id — pipeline integrity failure"],
+124:                 "rejected_by": "RiskManager",
+125:                 "rejection": {
+
+--- L123 ---
+117:                 symbol,
+118:             )
+119:             self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", {
+120:                 "approved": False,
+121:                 "symbol": symbol,
+122:                 "action": "NEUTRAL",
+123:                 "reasons": ["missing trace_id — pipeline integrity failure"],
+124:                 "rejected_by": "RiskManager",
+125:                 "rejection": {
+126:                     "stage": "RiskManager",
+127:                     "reason": "missing trace_id",
+128:                 },
+129:                 "trace_id": None,
+130:             })
+131:             return
+132: 
+
+--- L127 ---
+121:                 "symbol": symbol,
+122:                 "action": "NEUTRAL",
+123:                 "reasons": ["missing trace_id — pipeline integrity failure"],
+124:                 "rejected_by": "RiskManager",
+125:                 "rejection": {
+126:                     "stage": "RiskManager",
+127:                     "reason": "missing trace_id",
+128:                 },
+129:                 "trace_id": None,
+130:             })
+131:             return
+132: 
+133:         self.bus.publish_threadsafe(
+134:             RISK_ENGINE_INVOKED,
+135:             {
+136:                 "symbol": symbol,
+
+--- L129 ---
+123:                 "reasons": ["missing trace_id — pipeline integrity failure"],
+124:                 "rejected_by": "RiskManager",
+125:                 "rejection": {
+126:                     "stage": "RiskManager",
+127:                     "reason": "missing trace_id",
+128:                 },
+129:                 "trace_id": None,
+130:             })
+131:             return
+132: 
+133:         self.bus.publish_threadsafe(
+134:             RISK_ENGINE_INVOKED,
+135:             {
+136:                 "symbol": symbol,
+137:                 "trace_id": trace_id,
+138:                 "message": f"Risk Engine started for {symbol}",
+
+--- L137 ---
+131:             return
+132: 
+133:         self.bus.publish_threadsafe(
+134:             RISK_ENGINE_INVOKED,
+135:             {
+136:                 "symbol": symbol,
+137:                 "trace_id": trace_id,
+138:                 "message": f"Risk Engine started for {symbol}",
+139:             },
+140:         )
+141: 
+142:         # Capture upstream latencies from the incoming payload
+143:         latencies = self._extract_latencies(payload)
+144: 
+145:         # Measure total risk layer latency
+146:         _t0 = time.perf_counter()
+
+--- L182 ---
+176:                 "rejection": {
+177:                     "stage": "Risk Engine",
+178:                     "rule": RiskRule.DUPLICATE_POSITION,
+179:                     "reason": f"Position already open for {symbol}",
+180:                 },
+181:                 "rejected_rules": [RiskRule.DUPLICATE_POSITION],
+182:                 "trace_id": trace_id,
+183:                 "max_risk": 0,
+184:                 "max_exposure": 0,
+185:                 "risk_latency_ms": risk_latency,
+186:                 **latencies,
+187:             }
+188:             for key in ("instrument", "metadata", "scanner", "scanner_score", "strategy", "pattern", "regime", "probability", "confidence", "brain_score", "intelligence"):
+189:                 if key in payload_dict:
+190:                     decision[key] = payload_dict[key]
+191:             self._cache[symbol] = decision
+
+--- L209 ---
+203:             "layer8.risk_evaluated",
+204:             self._risk_evaluated_count,
+205:             self._last_symbol,
+206:             self._last_timestamp,
+207:         )
+208: 
+209:         # Attach trace_id, rejection metadata, and full pipeline latencies to the decision
+210:         decision["trace_id"] = trace_id
+211:         decision["rejected_by"] = "Risk Engine"
+212:         decision["risk_latency_ms"] = risk_latency
+213:         for k, v in latencies.items():
+214:             if v is not None and k not in decision:
+215:                 decision[k] = v
+216:         for key in ("instrument", "metadata", "scanner", "scanner_score", "strategy", "pattern", "regime", "probability", "confidence", "brain_score", "intelligence"):
+217:             if key in payload_dict and key not in decision:
+218:                 decision[key] = payload_dict[key]
+
+--- L210 ---
+204:             self._risk_evaluated_count,
+205:             self._last_symbol,
+206:             self._last_timestamp,
+207:         )
+208: 
+209:         # Attach trace_id, rejection metadata, and full pipeline latencies to the decision
+210:         decision["trace_id"] = trace_id
+211:         decision["rejected_by"] = "Risk Engine"
+212:         decision["risk_latency_ms"] = risk_latency
+213:         for k, v in latencies.items():
+214:             if v is not None and k not in decision:
+215:                 decision[k] = v
+216:         for key in ("instrument", "metadata", "scanner", "scanner_score", "strategy", "pattern", "regime", "probability", "confidence", "brain_score", "intelligence"):
+217:             if key in payload_dict and key not in decision:
+218:                 decision[key] = payload_dict[key]
+219: 
+
+==============================================================================================================
+5. GLOBAL DECISION TRACE REFERENCE DISCOVERY
+==============================================================================================================
+
+Files containing explicit DecisionTrace identity references: 33
+
+FILE: C:\Users\Romala\algo_trading_v2\b1_correlation_audit.py
+  L55 [lifecycle_trace_id] ================================     [         "git", "grep", "-n", "-C", "15",         "-E",         "trace_id_service|lifecycle_trace_id|current_id|new_trace|start_trace|create_trace",         "--",         "backend_v2",     ],      # ========================================================     # 3. Layer 7 complet
+  L66 [decision_artifact_id] ========     [         "git", "grep", "-n", "-C", "15",         "-E",         "SIGNAL_GENERATED_EVENT|decision_trace_id|decision_artifact_id|trace_id",         "--",         "backend_v2/layer7_signals",     ],      # ========================================================     # 4. Layer 8 risk input/output + allocatio
+  L66 [decision_trace_id] ==========================     [         "git", "grep", "-n", "-C", "15",         "-E",         "SIGNAL_GENERATED_EVENT|decision_trace_id|decision_artifact_id|trace_id",         "--",         "backend_v2/layer7_signals",     ],      # ========================================================     # 4. Layer 8 risk inp
+  L77 [decision_artifact_id] -n", "-C", "15",         "-E",         "SIGNAL_GENERATED_EVENT|RISK_APPROVED_EVENT|RISK_BLOCKED_EVENT|decision_trace_id|decision_artifact_id|trace_id|allocation",         "--",         "backend_v2/layer8_risk",         "backend_v2/layer19_capital",     ],      # ========================================================
+  L77 [decision_trace_id] "git", "grep", "-n", "-C", "15",         "-E",         "SIGNAL_GENERATED_EVENT|RISK_APPROVED_EVENT|RISK_BLOCKED_EVENT|decision_trace_id|decision_artifact_id|trace_id|allocation",         "--",         "backend_v2/layer8_risk",         "backend_v2/layer19_capital",     ],      # ====================================
+  L89 [decision_artifact_id] [         "git", "grep", "-n", "-C", "20",         "-E",         "execution_identity|execution_id|decision_trace_id|decision_artifact_id|trace_id|Execution\\(|EXECUTION_CREATED_EVENT",         "--",         "backend_v2/layer9_execution",     ],      # ========================================================     # 6
+  L89 [decision_trace_id] =================     [         "git", "grep", "-n", "-C", "20",         "-E",         "execution_identity|execution_id|decision_trace_id|decision_artifact_id|trace_id|Execution\\(|EXECUTION_CREATED_EVENT",         "--",         "backend_v2/layer9_execution",     ],      # ===========================================
+  L100 [decision_artifact_id] [         "git", "grep", "-n", "-C", "20",         "-E",         "POSITION_OPENED_EVENT|event_payload|decision_trace_id|decision_artifact_id|execution_identity|trace_id",         "--",         "backend_v2/layer9_execution",     ],      # ========================================================     # 7. Layer 10 outcome
+  L100 [decision_trace_id] =============     [         "git", "grep", "-n", "-C", "20",         "-E",         "POSITION_OPENED_EVENT|event_payload|decision_trace_id|decision_artifact_id|execution_identity|trace_id",         "--",         "backend_v2/layer9_execution",     ],      # ========================================================
+  L111 [decision_artifact_id] t", "grep", "-n", "-C", "20",         "-E",         "POSITION_OPENED_EVENT|PREDICTION_EVALUATED_EVENT|decision_trace_id|decision_artifact_id|execution_identity|trace_id|prediction_id",         "--",         "backend_v2/layer10_outcomes",     ],      # ========================================================     # 8. Se
+  L111 [decision_trace_id] [         "git", "grep", "-n", "-C", "20",         "-E",         "POSITION_OPENED_EVENT|PREDICTION_EVALUATED_EVENT|decision_trace_id|decision_artifact_id|execution_identity|trace_id|prediction_id",         "--",         "backend_v2/layer10_outcomes",     ],      # ===============================================
+  L148 [decision_artifact_id] "git", "grep", "-n", "-C", "20",         "-E",         "CapitalAllocationResult|allocation_id|allocation_identity|decision_artifact_id|decision_trace_id|trace_id",         "--",         "backend_v2/layer8_risk",         "backend_v2/layer19_capital",     ],      # ==================================================
+  L148 [decision_trace_id] "-n", "-C", "20",         "-E",         "CapitalAllocationResult|allocation_id|allocation_identity|decision_artifact_id|decision_trace_id|trace_id",         "--",         "backend_v2/layer8_risk",         "backend_v2/layer19_capital",     ],      # ========================================================     # 11. E
+  L160 [decision_artifact_id] ===============================     [         "git", "grep", "-n", "-C", "12",         "-E",         "decision_trace_id|decision_artifact_id|lifecycle_trace_id|execution_identity|DecisionTrace|lineage|correlation",         "--",         "backend_v2/tests",     ],      # =================================================
+  L160 [decision_trace_id] =================================================     [         "git", "grep", "-n", "-C", "12",         "-E",         "decision_trace_id|decision_artifact_id|lifecycle_trace_id|execution_identity|DecisionTrace|lineage|correlation",         "--",         "backend_v2/tests",     ],      # ============================
+  L160 [lifecycle_trace_id] ==========     [         "git", "grep", "-n", "-C", "12",         "-E",         "decision_trace_id|decision_artifact_id|lifecycle_trace_id|execution_identity|DecisionTrace|lineage|correlation",         "--",         "backend_v2/tests",     ],      # ========================================================     # 12. E
+  L171 [decision_trace_id] ==============================     [         "git", "grep", "-n", "-C", "10",         "-E",         "execution_identity|decision_trace_id|prediction_id|outcome|lifecycle|lineage",         "--",         "backend_v2/tests/test_phase2b_decision_trace.py",         "backend_v2/tests/test_phase2c_b1_full_chain.py",
+  L185 [decision_artifact_id] ===============================     [         "git", "grep", "-n", "-C", "12",         "-E",         "decision_trace_id|decision_artifact_id|lifecycle_trace_id|execution_identity|trace_id|lineage",         "--",         "backend_v2/validation",         "backend_v2/tests",     ], ]   def run_command(command):     """
+  L185 [decision_trace_id] =================================================     [         "git", "grep", "-n", "-C", "12",         "-E",         "decision_trace_id|decision_artifact_id|lifecycle_trace_id|execution_identity|trace_id|lineage",         "--",         "backend_v2/validation",         "backend_v2/tests",     ], ]   def run_command
+  L185 [lifecycle_trace_id] ==========     [         "git", "grep", "-n", "-C", "12",         "-E",         "decision_trace_id|decision_artifact_id|lifecycle_trace_id|execution_identity|trace_id|lineage",         "--",         "backend_v2/validation",         "backend_v2/tests",     ], ]   def run_command(command):     """     Execute one git c
+
+FILE: C:\Users\Romala\algo_trading_v2\b1_decisiontrace_event_carrier_audit.py
+  L30 [decision_trace_id] ,     "PREDICTION_EVALUATED_EVENT",     "OUTCOME_RECORDED_EVENT",     "OUTCOME_RESOLVED_EVENT", ]   IDENTITIES = [     "decision_trace_id",     "decision_artifact_id",     "trace_id",     "lifecycle_trace_id",     "execution_identity",     "prediction_id",     "order_id",     "broker_order_id",     "exchange_order_i
+  L31 [decision_artifact_id] ED_EVENT",     "OUTCOME_RECORDED_EVENT",     "OUTCOME_RESOLVED_EVENT", ]   IDENTITIES = [     "decision_trace_id",     "decision_artifact_id",     "trace_id",     "lifecycle_trace_id",     "execution_identity",     "prediction_id",     "order_id",     "broker_order_id",     "exchange_order_id", ]   def py_files():
+  L33 [lifecycle_trace_id] "OUTCOME_RESOLVED_EVENT", ]   IDENTITIES = [     "decision_trace_id",     "decision_artifact_id",     "trace_id",     "lifecycle_trace_id",     "execution_identity",     "prediction_id",     "order_id",     "broker_order_id",     "exchange_order_id", ]   def py_files():     for directory in TARGET_DIRS:         if n
+  L410 [decision_trace_id] if any(                     identity in line                     for identity in [                         "decision_trace_id",                         "trace_id",                         "SIGNAL_GENERATED_EVENT",                     ]                 ):                     fh.write(
+  L534 [decision_trace_id] or any(                         identity in line                         for identity in [                             "decision_trace_id",                             "execution_identity",                             "trace_id",                             "prediction_id",                         ]
+  L581 [decision_trace_id] if any(                     identity in line                     for identity in [                         "decision_trace_id",                         "execution_identity",                         "trace_id",                         "prediction_id",                     ]                 ):
+  L650 [lifecycle_trace_id] fh,             "9. DECISION TRACE RECONSTRUCTION / SUBSTITUTION SCAN",         )          forbidden = [             "lifecycle_trace_id",             "candidate_id",             "opportunity_id",             "timestamp",             "ltp",             "spot",             "entry_price",             "prediction_id",
+  L683 [decision_trace_id] lines,                     start=1,                 ):                      if (                         "decision_trace_id" not in line                         and "decision_artifact_id" not in line                     ):                         continue                      suspicious = [
+  L684 [decision_artifact_id] ):                      if (                         "decision_trace_id" not in line                         and "decision_artifact_id" not in line                     ):                         continue                      suspicious = [                         term                         for term in forbidden
+  L723 [decision_trace_id] stages = [             (                 "Layer 7",                 "SIGNAL_GENERATED_EVENT",                 "decision_trace_id",             ),             (                 "Layer 8",                 "risk decision / allocation",                 "decision_trace_id",             ),             (
+  L728 [decision_trace_id] ),             (                 "Layer 8",                 "risk decision / allocation",                 "decision_trace_id",             ),             (                 "Layer 9",                 "EXECUTION_CREATED_EVENT / POSITION_OPENED_EVENT",                 "decision_trace_id",             ),
+  L733 [decision_trace_id] (                 "Layer 9",                 "EXECUTION_CREATED_EVENT / POSITION_OPENED_EVENT",                 "decision_trace_id",             ),             (                 "Layer 10",                 "prediction",                 "decision_trace_id",             ),             (                 "Layer 1
+  L738 [decision_trace_id] sion_trace_id",             ),             (                 "Layer 10",                 "prediction",                 "decision_trace_id",             ),             (                 "Layer 10",                 "outcome",                 "decision_trace_id",             ),             (                 "B5",
+  L743 [decision_trace_id] ecision_trace_id",             ),             (                 "Layer 10",                 "outcome",                 "decision_trace_id",             ),             (                 "B5",                 "learning dataset",                 "decision_trace_id",             ),         ]          for stage, event, i
+  L748 [decision_trace_id] sion_trace_id",             ),             (                 "B5",                 "learning dataset",                 "decision_trace_id",             ),         ]          for stage, event, identity in stages:              fh.write(                 f"{stage:<12} | "                 f"{event:<55} | "
+
+FILE: C:\Users\Romala\algo_trading_v2\b1_decisiontrace_live_path_audit.py
+  L33 [decision_trace_id] s" / "signal_manager.py",     REPO_ROOT / "backend_v2" / "layer8_risk" / "risk_manager.py", ]   IDENTITY_TERMS = [     "decision_trace_id",     "decision_artifact_id",     "lifecycle_trace_id",     "trace_id", ]   def banner(text: str) -> str:     return (         "\n"         + "=" * 110         + "\n"         + te
+  L34 [decision_artifact_id] REPO_ROOT / "backend_v2" / "layer8_risk" / "risk_manager.py", ]   IDENTITY_TERMS = [     "decision_trace_id",     "decision_artifact_id",     "lifecycle_trace_id",     "trace_id", ]   def banner(text: str) -> str:     return (         "\n"         + "=" * 110         + "\n"         + text         + "\n"         +
+  L35 [lifecycle_trace_id] " / "layer8_risk" / "risk_manager.py", ]   IDENTITY_TERMS = [     "decision_trace_id",     "decision_artifact_id",     "lifecycle_trace_id",     "trace_id", ]   def banner(text: str) -> str:     return (         "\n"         + "=" * 110         + "\n"         + text         + "\n"         + "=" * 110         + "\n"
+  L183 [decision_trace_id] "publish_threadsafe" in line             or "publish_sync" in line             or "payload_out" in line             or "decision_trace_id" in line             or "decision_artifact_id" in line         ):              start = max(0, idx - 6)             end = min(len(lines), idx + 9)              findings.append(
+  L184 [decision_artifact_id] "publish_sync" in line             or "payload_out" in line             or "decision_trace_id" in line             or "decision_artifact_id" in line         ):              start = max(0, idx - 6)             end = min(len(lines), idx + 9)              findings.append(                 {                     "line": idx
+  L218 [decision_trace_id] ines):          if any(             term in line             for term in (                 "trace_id",                 "decision_trace_id",                 "SIGNAL_GENERATED_EVENT",                 "handle_signal",             )         ):              start = max(0, idx - 6)             end = min(len(lines), idx +
+  L290 [lifecycle_trace_id] decision_trace,             [                 "class DecisionTrace",                 "trace_id",                 "lifecycle_trace_id",                 "decision_trace_id",                 "DecisionTrace(",             ],         )          for line, term, context in findings:             output.append(
+  L291 [decision_trace_id] "class DecisionTrace",                 "trace_id",                 "lifecycle_trace_id",                 "decision_trace_id",                 "DecisionTrace(",             ],         )          for line, term, context in findings:             output.append(                 f"L{line} [{term}] {context}"
+  L390 [decision_trace_id] nager,         }:             continue          findings = find_terms(             path,             [                 "decision_trace_id",                 "decision_artifact_id",                 "lifecycle_trace_id",             ],         )          if findings:             relevant.append((path, findings))      o
+  L391 [decision_artifact_id] e          findings = find_terms(             path,             [                 "decision_trace_id",                 "decision_artifact_id",                 "lifecycle_trace_id",             ],         )          if findings:             relevant.append((path, findings))      output.append(         f"Files containing
+  L392 [lifecycle_trace_id] path,             [                 "decision_trace_id",                 "decision_artifact_id",                 "lifecycle_trace_id",             ],         )          if findings:             relevant.append((path, findings))      output.append(         f"Files containing explicit DecisionTrace identity refer
+  L426 [decision_trace_id] output.append(         "Required B1 carrier:"     )      output.append(         "Layer 19 DecisionTrace"         " -> decision_trace_id"         " -> Layer 7 SIGNAL_GENERATED_EVENT"         " -> Layer 8 risk consumer"     )      output.append(         "\nRequired properties:"     )      output.append(         "1.
+  L436 [decision_trace_id] Layer 8 risk consumer"     )      output.append(         "\nRequired properties:"     )      output.append(         "1. decision_trace_id originates from authoritative DecisionTrace."     )     output.append(         "2. Layer 7 does not reconstruct the identity from timestamp/symbol/"         "prediction/execution
+  L443 [decision_trace_id] "prediction/execution identity."     )     output.append(         "3. SIGNAL_GENERATED_EVENT carries the exact decision_trace_id."     )     output.append(         "4. Layer 8 consumes the carried identity."     )     output.append(         "5. Layer 8 must reject missing identity rather than fabricate one.
+  L476 [decision_trace_id] ."     )      output.append("")     output.append(         "[NEXT GATE]"     )     output.append(         "If the exact decision_trace_id carrier is proven through "         "Layer 7 → Layer 8, proceed to the next static B1 acceptance test."     )     output.append(         "If it is not proven, STOP and remediate t
+
+FILE: C:\Users\Romala\algo_trading_v2\b1_lineage_audit.py
+  L26 [decision_artifact_id] [         "git",         "grep",         "-n",         "-C",         "8",         "-E",         "decision_trace_id|decision_artifact_id",         "--",         "backend_v2/layer7_signals",         "backend_v2/layer8_risk",         "backend_v2/layer9_execution",         "backend_v2/layer10_outcomes",         "backe
+  L26 [decision_trace_id] ------------------     [         "git",         "grep",         "-n",         "-C",         "8",         "-E",         "decision_trace_id|decision_artifact_id",         "--",         "backend_v2/layer7_signals",         "backend_v2/layer8_risk",         "backend_v2/layer9_execution",         "backend_v2/layer10_outc
+  L65 [decision_trace_id] ------------------     [         "git",         "grep",         "-n",         "-C",         "8",         "-E",         "decision_trace_id",         "--",         "backend_v2/tests",     ], ]   def run_command(command):     """Run a command and capture stdout + stderr."""     result = subprocess.run(         command,
+
+FILE: C:\Users\Romala\algo_trading_v2\b1_lineage_gitgrep_audit.py
+  L14 [decision_artifact_id] ace / artifact identity across B1 layers     [         "git", "grep", "-n", "-C", "8",         "-E", "decision_trace_id|decision_artifact_id",         "--",         "backend_v2/layer7_signals",         "backend_v2/layer8_risk",         "backend_v2/layer9_execution",         "backend_v2/layer10_outcomes",         "backe
+  L14 [decision_trace_id] # 1. DecisionTrace / artifact identity across B1 layers     [         "git", "grep", "-n", "-C", "8",         "-E", "decision_trace_id|decision_artifact_id",         "--",         "backend_v2/layer7_signals",         "backend_v2/layer8_risk",         "backend_v2/layer9_execution",         "backend_v2/layer10_outc
+  L37 [decision_trace_id] nd_v2/layer10_outcomes",     ],      # 3. B1-related tests     [         "git", "grep", "-n", "-C", "8",         "-E", "decision_trace_id",         "--",         "backend_v2/tests",     ], ]   def run_command(command):     """Run a command and capture stdout + stderr."""     result = subprocess.run(         command,
+
+FILE: C:\Users\Romala\algo_trading_v2\b1_live_event_lineage_audit.py
+  L26 [decision_trace_id] backend_v2" / "layer19_capital",     ROOT / "backend_v2" / "core",     ROOT / "governance", ]   IDENTITY_TERMS = [     "decision_trace_id",     "decision_artifact_id",     "lifecycle_trace_id",     "execution_identity",     "prediction_id",     "allocation_id",     "allocation_identity",     "order_id",     "trace_i
+  L27 [decision_artifact_id] pital",     ROOT / "backend_v2" / "core",     ROOT / "governance", ]   IDENTITY_TERMS = [     "decision_trace_id",     "decision_artifact_id",     "lifecycle_trace_id",     "execution_identity",     "prediction_id",     "allocation_id",     "allocation_identity",     "order_id",     "trace_id", ]   EVENT_TERMS = [
+  L28 [lifecycle_trace_id] v2" / "core",     ROOT / "governance", ]   IDENTITY_TERMS = [     "decision_trace_id",     "decision_artifact_id",     "lifecycle_trace_id",     "execution_identity",     "prediction_id",     "allocation_id",     "allocation_identity",     "order_id",     "trace_id", ]   EVENT_TERMS = [     "SIGNAL_GENERATED_EVENT",
+  L444 [decision_trace_id] ME / PREDICTION LINEAGE FORENSICS",         )          outcome_patterns = [             r"prediction_id",             r"decision_trace_id",             r"execution_identity",             r"trace_id",             r"lifecycle_trace_id",         ]          for path in files:             found = []              for patt
+  L447 [lifecycle_trace_id] iction_id",             r"decision_trace_id",             r"execution_identity",             r"trace_id",             r"lifecycle_trace_id",         ]          for path in files:             found = []              for pattern in outcome_patterns:                 for number, line in search_exact(path, pattern):
+  L573 [decision_trace_id] BIDDEN / INDIRECT IDENTITY INFERENCE SCAN",         )          inference_patterns = [             r"lifecycle_trace_id.*decision_trace_id",             r"decision_trace_id.*lifecycle_trace_id",             r"trace_id.*opportunity_id",             r"decision_trace_id.*opportunity_id",             r"execution_identity
+  L573 [lifecycle_trace_id] "10. FORBIDDEN / INDIRECT IDENTITY INFERENCE SCAN",         )          inference_patterns = [             r"lifecycle_trace_id.*decision_trace_id",             r"decision_trace_id.*lifecycle_trace_id",             r"trace_id.*opportunity_id",             r"decision_trace_id.*opportunity_id",             r
+  L574 [decision_trace_id] CE SCAN",         )          inference_patterns = [             r"lifecycle_trace_id.*decision_trace_id",             r"decision_trace_id.*lifecycle_trace_id",             r"trace_id.*opportunity_id",             r"decision_trace_id.*opportunity_id",             r"execution_identity.*trace_id",             r"trace_i
+  L574 [lifecycle_trace_id] inference_patterns = [             r"lifecycle_trace_id.*decision_trace_id",             r"decision_trace_id.*lifecycle_trace_id",             r"trace_id.*opportunity_id",             r"decision_trace_id.*opportunity_id",             r"execution_identity.*trace_id",             r"trace_id.*execution_identit
+  L576 [decision_trace_id] trace_id",             r"decision_trace_id.*lifecycle_trace_id",             r"trace_id.*opportunity_id",             r"decision_trace_id.*opportunity_id",             r"execution_identity.*trace_id",             r"trace_id.*execution_identity",             r"str\(.*timestamp",             r"f['\"].*trace.*timestamp
+  L653 [decision_trace_id] producer",                 [                     "EVEngine",                     "DecisionTrace",                     "decision_trace_id",                 ],             ),             (                 "Lifecycle correlation",                 [                     "lifecycle_trace_id",                     "trace_i
+  L659 [lifecycle_trace_id] ],             ),             (                 "Lifecycle correlation",                 [                     "lifecycle_trace_id",                     "trace_id_service",                 ],             ),             (                 "Layer 7 signal",                 [                     "SIGNAL_GENERATED
+  L667 [decision_trace_id] "Layer 7 signal",                 [                     "SIGNAL_GENERATED_EVENT",                     "decision_trace_id",                 ],             ),             (                 "Layer 8 allocation",                 [                     "allocation_id",                     "decision_trace_
+  L674 [decision_trace_id] (                 "Layer 8 allocation",                 [                     "allocation_id",                     "decision_trace_id",                 ],             ),             (                 "Layer 9 execution",                 [                     "execution_identity",                     "decision_tr
+  L681 [decision_trace_id] (                 "Layer 9 execution",                 [                     "execution_identity",                     "decision_trace_id",                 ],             ),             (                 "Layer 10 outcome",                 [                     "prediction_id",                     "decision_trace_id
+  L688 [decision_trace_id] (                 "Layer 10 outcome",                 [                     "prediction_id",                     "decision_trace_id",                     "execution_identity",                 ],             ),         ]          all_text = {}          for path in files:             all_text[rel(path)] = read_t
+
+FILE: C:\Users\Romala\algo_trading_v2\b1_manual_audit.py
+  L109 [decision_artifact_id] [                 "git",                 "grep",                 "-n",                 "-E",                 "decision_artifact_id|decision_trace_id|lifecycle_trace_id|execution_identity|trace_id",             ],         )     )      # ------------------------------------------------------------------     # 3
+  L109 [decision_trace_id] "git",                 "grep",                 "-n",                 "-E",                 "decision_artifact_id|decision_trace_id|lifecycle_trace_id|execution_identity|trace_id",             ],         )     )      # ------------------------------------------------------------------     # 3. DecisionTrace de
+  L109 [lifecycle_trace_id] "grep",                 "-n",                 "-E",                 "decision_artifact_id|decision_trace_id|lifecycle_trace_id|execution_identity|trace_id",             ],         )     )      # ------------------------------------------------------------------     # 3. DecisionTrace definitions/usages
+  L141 [decision_artifact_id] "grep",                 "-n",                 "-E",                 "allocation_id|allocation_identity|decision_artifact_id|decision_trace_id",                 "--",                 "backend_v2/layer8_risk",                 "backend_v2/layer19_capital",             ],         )     )      # -----------
+  L141 [decision_trace_id] p",                 "-n",                 "-E",                 "allocation_id|allocation_identity|decision_artifact_id|decision_trace_id",                 "--",                 "backend_v2/layer8_risk",                 "backend_v2/layer19_capital",             ],         )     )      # -----------------------------
+  L160 [decision_artifact_id] ",                 "grep",                 "-n",                 "-E",                 "execution_identity|execution_id|decision_artifact_id|decision_trace_id|trace_id",                 "--",                 "backend_v2/layer9_execution",             ],         )     )      # -------------------------------------------
+  L160 [decision_trace_id] rep",                 "-n",                 "-E",                 "execution_identity|execution_id|decision_artifact_id|decision_trace_id|trace_id",                 "--",                 "backend_v2/layer9_execution",             ],         )     )      # -------------------------------------------------------------
+  L178 [decision_artifact_id] ,                 "grep",                 "-n",                 "-E",                 "prediction_id|execution_identity|decision_artifact_id|decision_trace_id|trace_id",                 "--",                 "backend_v2/layer10_outcomes",             ],         )     )      # -------------------------------------------
+  L178 [decision_trace_id] ep",                 "-n",                 "-E",                 "prediction_id|execution_identity|decision_artifact_id|decision_trace_id|trace_id",                 "--",                 "backend_v2/layer10_outcomes",             ],         )     )      # -------------------------------------------------------------
+  L216 [decision_artifact_id] [                 "git",                 "grep",                 "-n",                 "-E",                 "decision_artifact_id|decision_trace_id|lifecycle_trace_id|execution_identity|DecisionTrace",                 "--",                 "backend_v2/tests",             ],         )     )      # -----------
+  L216 [decision_trace_id] "git",                 "grep",                 "-n",                 "-E",                 "decision_artifact_id|decision_trace_id|lifecycle_trace_id|execution_identity|DecisionTrace",                 "--",                 "backend_v2/tests",             ],         )     )      # -----------------------------
+  L216 [lifecycle_trace_id] "grep",                 "-n",                 "-E",                 "decision_artifact_id|decision_trace_id|lifecycle_trace_id|execution_identity|DecisionTrace",                 "--",                 "backend_v2/tests",             ],         )     )      # ------------------------------------------------
+
+FILE: C:\Users\Romala\algo_trading_v2\b2_execution_identity_audit.py
+  L106 [decision_trace_id] =====     [         "git", "grep", "-n", "-C", "25",         "-E",         "CapitalAllocationResult|allocation|trace_id|decision_trace_id|execution_identity",         "--",         "backend_v2/layer8_risk",         "backend_v2/layer19_capital",     ],      # ========================================================
+
+FILE: C:\Users\Romala\algo_trading_v2\b4_learning_dataset_runtime_audit.py
+  L49 [decision_trace_id] execution_identity #     = exact execution-attempt identity # # prediction_id #     = prediction lifecycle identity # # decision_trace_id #     = exact DecisionTrace artifact identity # # These identities MUST remain distinct. # # # B4 requirements # --------------- # # B4.T1  Runtime reachability #        PREDICTIO
+  L65 [decision_trace_id] rediction + evaluation result. # # B4.T3  Lineage preservation #        trace_id, execution_identity, prediction_id and decision_trace_id #        must not be reconstructed from unrelated fields. # # B4.T4  Idempotency #        Duplicate PREDICTION_EVALUATED_EVENT must not create duplicate #        learning dataset
+  L189 [decision_trace_id] "def build|"             "prediction_id|"             "trace_id|"             "execution_identity|"             "decision_trace_id"         ),         "--",         "backend_v2",     ],       # ========================================================================     # 5. Dataset repository     # =========
+  L232 [decision_trace_id] "grep",         "-n",         "-C",         "35",         "-E",         (             "DecisionTrace|"             "decision_trace_id|"             "lifecycle_trace_id|"             "trace_id"         ),         "--",         "backend_v2",     ],       # ==========================================================
+  L233 [lifecycle_trace_id] "-C",         "35",         "-E",         (             "DecisionTrace|"             "decision_trace_id|"             "lifecycle_trace_id|"             "trace_id"         ),         "--",         "backend_v2",     ],       # ========================================================================     # 7. Prediction
+  L256 [decision_trace_id] "-E",         (             "prediction_id|"             "trace_id|"             "execution_identity|"             "decision_trace_id"         ),         "--",         "backend_v2/layer10_outcomes/prediction_lifecycle_manager.py",     ],       # ===================================================================
+  L278 [decision_trace_id] "-E",         (             "prediction_id|"             "trace_id|"             "execution_identity|"             "decision_trace_id"         ),         "--",         "backend_v2/layer10_outcomes/outcome_runtime.py",     ],       # ========================================================================     # 9
+  L300 [decision_trace_id] "-E",         (             "prediction_id|"             "trace_id|"             "execution_identity|"             "decision_trace_id"         ),         "--",         "backend_v2",     ],       # ========================================================================     # 10. Duplicate protection     # ======
+  L416 [decision_trace_id] "grep",         "-n",         "-C",         "35",         "-E",         (             "resolve\\(|"             "decision_trace_id|"             "decision_reference|"             "DecisionTrace"         ),         "--",         "backend_v2",     ],       # =====================================================
+  L440 [decision_trace_id] "assert.*trace_id|"             "assert.*execution_identity|"             "assert.*prediction_id|"             "assert.*decision_trace_id|"             "assert.*LEARNED|"             "assert.*len\\("         ),         "--",         "backend_v2/tests/test_phase2c_b4_learning_dataset_runtime.py",     ],       # =====
+  L480 [decision_trace_id] atasetRecord|"             "DatasetRecord|"             "prediction_id|"             "execution_identity|"             "decision_trace_id"         ),         "--",         "backend_v2",     ],       # ========================================================================     # 18. Event publication / subscription
+  L548 [decision_trace_id] E",         (             "B4|"             "LearningDatasetBuilder|"             "LearningDatasetRecord|"             "decision_trace_id|"             "resolve\\("         ),         "--",         "PHASE2C_B5_ARCHITECTURE_DECISION.md",     ], ]   def run_command(command: list[str]) -> tuple[int, str]:     """     E
+  L619 [decision_trace_id] = execution-attempt identity",                 "prediction_id        = prediction lifecycle identity",                 "decision_trace_id    = DecisionTrace artifact identity",                 "",                 "These identities must remain DISTINCT.",             ]         )     )      for index, command in enume
+
+FILE: C:\Users\Romala\algo_trading_v2\b5_learning_test_forensics.py
+  L253 [decision_trace_id] "learning_consumption",         "decision_reference",         "INCOMPLETE",         "get_decision_trace",         "decision_trace_id",         "two_artifacts",         "lifecycle_trace",         "learning dataset",     ]      for term in test_terms:          rc, text = run_git(             [                 "gr
+  L365 [decision_trace_id] es)             if any(                 term.lower() in line.lower()                 for term in [                     "decision_trace_id",                     "decision_reference",                     "get_decision_trace",                     "learning",                     "INCOMPLETE",                     "trace_
+  L371 [lifecycle_trace_id] "learning",                     "INCOMPLETE",                     "trace_id",                     "lifecycle_trace_id",                 ]             )         ]          for number, line in interesting:             output.append(                 f"{number}: {line}"             )      # ---------
+
+FILE: C:\Users\Romala\algo_trading_v2\b5_live_decisiontrace_carrier_audit.py
+  L17 [decision_trace_id] e exact missing propagation point for: # #     DecisionTrace.trace_id #                 | #                 v #         decision_trace_id #                 | #                 v #       live decision payload #                 | #                 v #          ExecutionResult #                 | #                 v #
+  L56 [decision_trace_id] dentity. # 4. execution_identity is execution-attempt identity. # 5. prediction_id is Prediction/Outcome identity. # 6. decision_trace_id is the explicit reference to the DecisionTrace. # # NEVER collapse these identities. # # # FORBIDDEN # --------- # # DecisionTrace lookup through: #   - lifecycle trace #   - cand
+  L108 [decision_trace_id] "35",         "-E",         (             "DecisionTrace authoritative|"             "EVEngine.*SOLE|"             "decision_trace_id|"             "reference-carrier|"             "B3.*PARTIAL|"             "B5 REMEDIATION"         ),         "--",         "PHASE2C_B5_ARCHITECTURE_DECISION.md",     ],       # =
+  L133 [lifecycle_trace_id] "-E",         (             "class DecisionTrace|"             "DecisionTrace\\(|"             "trace_id|"             "lifecycle_trace_id|"             "outcome_reference"         ),         "--",         "backend_v2/layer19_capital/decision_trace.py",     ],       # =================================================
+  L157 [lifecycle_trace_id] "class EVEngine|"             "DecisionTrace|"             "compute_ev|"             "trace_id|"             "lifecycle_trace_id"         ),         "--",         "backend_v2",     ],       # ========================================================================     # ALL DECISIONTRACE CREATION SITES
+  L245 [decision_trace_id] "def allocate|"             "allocate\\(|"             "DecisionTrace|"             "compute_ev|"             "decision_trace_id|"             "trace_id"         ),         "--",         "backend_v2/layer19_capital",     ],       # ========================================================================
+  L287 [decision_trace_id] ==      [         "git",         "grep",         "-n",         "-C",         "45",         "-E",         (             "decision_trace_id|"             "DecisionTrace|"             "trace_id|"             "decision_payload|"             "decision"         ),         "--",         "backend_v2",     ],       # =======
+  L313 [decision_trace_id] (             "class ExecutionResult|"             "ExecutionResult\\(|"             "execution_identity|"             "decision_trace_id|"             "trace_id"         ),         "--",         "backend_v2",     ],       # ========================================================================     # EXECUTION MAN
+  L334 [decision_trace_id] grep",         "-n",         "-C",         "60",         "-E",         (             "execution_identity|"             "decision_trace_id|"             "trace_id|"             "POSITION_OPENED_EVENT|"             "TRADE_EXECUTED_EVENT|"             "ExecutionResult"         ),         "--",         "backend_v2",
+  L359 [decision_trace_id] "35",         "-E",         (             "POSITION_OPENED_EVENT|"             "position_opened|"             "decision_trace_id|"             "execution_identity"         ),         "--",         "backend_v2",     ],       # ========================================================================     # TRA
+  L380 [decision_trace_id] ep",         "-n",         "-C",         "35",         "-E",         (             "TRADE_EXECUTED_EVENT|"             "decision_trace_id|"             "execution_identity|"             "trace_id"         ),         "--",         "backend_v2",     ],       # ==========================================================
+  L403 [decision_trace_id] "55",         "-E",         (             "create_prediction|"             "PredictionLifecycleManager|"             "decision_trace_id|"             "execution_identity|"             "trace_id"         ),         "--",         "backend_v2/layer10_outcomes",     ],       # =========================================
+  L424 [decision_trace_id] ==      [         "git",         "grep",         "-n",         "-C",         "40",         "-E",         (             "decision_trace_id|"             "trace_id|"             "execution_identity|"             "prediction_id"         ),         "--",         "backend_v2/layer10_outcomes/prediction_lifecycle_manager.
+  L446 [decision_trace_id] ==      [         "git",         "grep",         "-n",         "-C",         "55",         "-E",         (             "decision_trace_id|"             "stored_prediction|"             "get_prediction|"             "PREDICTION_EVALUATED_EVENT|"             "LearningDatasetBuilder"         ),         "--",         "b
+  L471 [decision_trace_id] "70",         "-E",         (             "class LearningDatasetBuilder|"             "def build|"             "decision_trace_id|"             "resolver|"             "resolve|"             "DecisionTrace|"             "decision_reference"         ),         "--",         "backend_v2/layer10_outcomes/learni
+  L495 [decision_trace_id] grep",         "-n",         "-C",         "50",         "-E",         (             "get_decision_trace|"             "decision_trace_id|"             "trace_id|"             "DecisionTrace"         ),         "--",         "backend_v2",     ],       # ===============================================================
+  L624 [lifecycle_trace_id] ,         "-C",         "35",         "-E",         (             "DecisionTrace|"             "trace_id|"             "lifecycle_trace_id|"             "distinct|"             "unique"         ),         "--",         "backend_v2/tests",     ],       # ================================================================
+  L649 [decision_trace_id] "-E",         (             "B5-|"             "B5\\.A|"             "B5\\.D|"             "B5\\.E|"             "decision_trace_id"         ),         "--",         "backend_v2/tests",     ],       # ========================================================================     # GOVERNANCE VALIDATOR     # ====
+  L669 [decision_trace_id] "grep",         "-n",         "-C",         "40",         "-E",         (             "DecisionTrace|"             "decision_trace_id|"             "frozen|"             "immutable|"             "producer"         ),         "--",         "backend_v2/governance/validators",     ],       # =======================
+  L692 [decision_trace_id] ==============================      [         "git",         "grep",         "-n",         "-C",         "12",         "decision_trace_id",         "--",         "backend_v2/storage/predictions.json",     ],       # ========================================================================     # GIT HISTORY — B5 CHANG
+
+FILE: C:\Users\Romala\algo_trading_v2\b5_production_forensic_gate.py
+  L295 [lifecycle_trace_id] DecisionTrace constructor does not explicitly supply trace_id.",             )              passed = False          if "lifecycle_trace_id" in keywords:              value = ast.get_source_segment(                 source,                 keywords["lifecycle_trace_id"],             )              add(
+  L299 [lifecycle_trace_id] e_trace_id" in keywords:              value = ast.get_source_segment(                 source,                 keywords["lifecycle_trace_id"],             )              add(                 results,                 "PASS",                 f"lifecycle_trace_id supplied separately: {value}",             )          else
+  L305 [lifecycle_trace_id] ifecycle_trace_id"],             )              add(                 results,                 "PASS",                 f"lifecycle_trace_id supplied separately: {value}",             )          else:              add(                 results,                 "WARN",                 "DecisionTrace constructor has no ex
+  L313 [lifecycle_trace_id] add(                 results,                 "WARN",                 "DecisionTrace constructor has no explicit lifecycle_trace_id keyword.",             )      return passed   # ============================================================================= # GATE 03 # EVRepository exact resolver # ===========
+  L397 [decision_trace_id] node,         ) or ""          normalized = text.replace(" ", "")          if (             "trace.get(\"trace_id\")==decision_trace_id"             in normalized             or             "trace.get('trace_id')==decision_trace_id"             in normalized         ):              exact_trace_match = True      if
+  L400 [decision_trace_id] race.get(\"trace_id\")==decision_trace_id"             in normalized             or             "trace.get('trace_id')==decision_trace_id"             in normalized         ):              exact_trace_match = True      if exact_trace_match:          add(             results,             "PASS",             "Resolver
+  L411 [decision_trace_id] add(             results,             "PASS",             "Resolver explicitly matches persisted trace_id against decision_trace_id.",         )      else:          add(             results,             "FAIL",             "Could not prove exact trace_id == decision_trace_id resolution.",         )      # ----
+  L419 [decision_trace_id] )      else:          add(             results,             "FAIL",             "Could not prove exact trace_id == decision_trace_id resolution.",         )      # -------------------------------------------------------------------------     # lifecycle_trace_id is allowed to exist in comments/docstrings.     #
+  L423 [lifecycle_trace_id] trace_id resolution.",         )      # -------------------------------------------------------------------------     # lifecycle_trace_id is allowed to exist in comments/docstrings.     #     # We therefore inspect executable AST nodes rather than raw source text.     # ----------------------------------------------
+  L434 [lifecycle_trace_id] erence = False      for node in ast.walk(resolver):          if isinstance(node, ast.Name):              if node.id == "lifecycle_trace_id":                  executable_lifecycle_reference = True          elif isinstance(node, ast.Attribute):              if node.attr == "lifecycle_trace_id":                  executa
+  L440 [lifecycle_trace_id] executable_lifecycle_reference = True          elif isinstance(node, ast.Attribute):              if node.attr == "lifecycle_trace_id":                  executable_lifecycle_reference = True      if executable_lifecycle_reference:          add(             results,             "FAIL",             "Resolver execu
+  L449 [lifecycle_trace_id] ycle_reference:          add(             results,             "FAIL",             "Resolver executable code references lifecycle_trace_id.",         )      else:          add(             results,             "PASS",             "Resolver does not executablely select using lifecycle_trace_id.",         )      # ----
+  L457 [lifecycle_trace_id] else:          add(             results,             "PASS",             "Resolver does not executablely select using lifecycle_trace_id.",         )      # -------------------------------------------------------------------------     # Arbitrary selection protection     # ------------------------------------------
+  L566 [decision_trace_id] ==========================================  def gate_carrier_chain(results: list[str]) -> bool:      section("GATE 05 — decision_trace_id CARRIER CHAIN")      chain = [         (             "ExecutionManager",             ROOT             / "backend_v2"             / "layer9_execution"             / "execution_mana
+  L617 [decision_trace_id] s = []          for node in ast.walk(tree):              if isinstance(node, ast.Name):                  if node.id == "decision_trace_id":                     occurrences.append(node.lineno)              elif isinstance(node, ast.Constant):                  if node.value == "decision_trace_id":
+  L622 [decision_trace_id] occurrences.append(node.lineno)              elif isinstance(node, ast.Constant):                  if node.value == "decision_trace_id":                     occurrences.append(node.lineno)          if occurrences:              add(                 results,                 "PASS",                 f"{component}: de
+  L630 [decision_trace_id] if occurrences:              add(                 results,                 "PASS",                 f"{component}: decision_trace_id referenced at {occurrences}",             )          else:              add(                 results,                 "FAIL",                 f"{component}: no executable decision
+  L638 [decision_trace_id] else:              add(                 results,                 "FAIL",                 f"{component}: no executable decision_trace_id reference.",             )              passed = False      return passed   # ============================================================================= # GATE 06 # Identity se
+  L657 [decision_trace_id] bool:      section("GATE 06 — IDENTITY ROLE SEPARATION")      checks = {         "execution_manager.py": [             "decision_trace_id",             "trace_id",             "execution_identity",             "candidate_id",         ],         "prediction_lifecycle_manager.py": [             "decision_trace_id",
+  L663 [decision_trace_id] "execution_identity",             "candidate_id",         ],         "prediction_lifecycle_manager.py": [             "decision_trace_id",             "prediction_id",             "execution_identity",             "trace_id",         ],         "learning_dataset_builder.py": [             "decision_trace_id",
+
+FILE: C:\Users\Romala\algo_trading_v2\b5_remediation_gate.py
+  L36 [decision_trace_id] - alter runtime state # # # B5 TARGET LINEAGE # ----------------- # # DecisionTrace.trace_id #        | #        v # decision_trace_id #        | #        v # live decision payload #        | #        v # POSITION_OPENED_EVENT #        | #        v # Prediction.decision_trace_id #        | #        v # Outcome.de
+  L45 [decision_trace_id] | #        v # live decision payload #        | #        v # POSITION_OPENED_EVENT #        | #        v # Prediction.decision_trace_id #        | #        v # Outcome.decision_trace_id #        | #        v # LearningDatasetRecord.decision_trace_id #        | #        v # exact DecisionTrace resolution # # # B5 H
+  L48 [decision_trace_id] #        v # POSITION_OPENED_EVENT #        | #        v # Prediction.decision_trace_id #        | #        v # Outcome.decision_trace_id #        | #        v # LearningDatasetRecord.decision_trace_id #        | #        v # exact DecisionTrace resolution # # # B5 HARD RULES # ------------- # # 1. EVEngine is the S
+  L51 [decision_trace_id] ction.decision_trace_id #        | #        v # Outcome.decision_trace_id #        | #        v # LearningDatasetRecord.decision_trace_id #        | #        v # exact DecisionTrace resolution # # # B5 HARD RULES # ------------- # # 1. EVEngine is the SOLE DecisionTrace producer. # 2. DecisionTrace.trace_id is the a
+  L62 [lifecycle_trace_id] -------- # # 1. EVEngine is the SOLE DecisionTrace producer. # 2. DecisionTrace.trace_id is the artifact identity. # 3. lifecycle_trace_id is NOT a selector. # 4. decision_trace_id must be explicitly carried. # 5. Missing reference => INCOMPLETE. # 6. No timestamp/name/value inference. # 7. No DecisionTrace reconstru
+  L63 [decision_trace_id] onTrace producer. # 2. DecisionTrace.trace_id is the artifact identity. # 3. lifecycle_trace_id is NOT a selector. # 4. decision_trace_id must be explicitly carried. # 5. Missing reference => INCOMPLETE. # 6. No timestamp/name/value inference. # 7. No DecisionTrace reconstruction in Learning. # 8. Exact artifact res
+  L104 [lifecycle_trace_id] ==================================  FORBIDDEN_PATTERNS = [     "DecisionTrace(", ]   FORBIDDEN_INFERENCE_TERMS = [     "lifecycle_trace_id",     "candidate_id",     "opportunity_id",     "prediction_id",     "order_id", ]   # ============================================================================= # Test targets
+  L332 [decision_trace_id] )      return False   # ============================================================================= # 4. Explicit decision_trace_id propagation # =============================================================================  def check_reference_carrier(results: list[str]) -> bool:      print_section("GATE 04 —
+  L337 [decision_trace_id] ======================  def check_reference_carrier(results: list[str]) -> bool:      print_section("GATE 04 — EXPLICIT decision_trace_id CARRIER")      target_files = [         "backend_v2/layer9_execution/execution_manager.py",         "backend_v2/layer10_outcomes/prediction_lifecycle_manager.py",         "backend
+  L360 [decision_trace_id] FAIL] CARRIER FILE MISSING: {relative_path}"             )             passed = False             continue          if "decision_trace_id" not in text:              print(                 f"[FAIL] decision_trace_id absent: {relative_path}"             )              results.append(                 f"[FAIL] decision_
+  L363 [decision_trace_id] = False             continue          if "decision_trace_id" not in text:              print(                 f"[FAIL] decision_trace_id absent: {relative_path}"             )              results.append(                 f"[FAIL] decision_trace_id missing: {relative_path}"             )              passed = False
+  L367 [decision_trace_id] f"[FAIL] decision_trace_id absent: {relative_path}"             )              results.append(                 f"[FAIL] decision_trace_id missing: {relative_path}"             )              passed = False             continue          matches = line_numbers_containing(             text,             ["decision_trace
+  L375 [decision_trace_id] passed = False             continue          matches = line_numbers_containing(             text,             ["decision_trace_id"],         )          print(             f"[PASS] {relative_path}: "             f"{len(matches)} reference occurrence(s)"         )          results.append(             f"[PASS]
+  L418 [decision_trace_id] encoding="utf-8",         errors="replace",     )      required_terms = [         "get_decision_trace",         "decision_trace_id",         "trace_id",     ]      passed = True      for term in required_terms:          if term in source:              print(f"[PASS] EVRepository contains: {term}")
+  L452 [lifecycle_trace_id] ef get_decision_trace"     )      if resolver_start >= 0:          resolver_body = source[resolver_start:]          if "lifecycle_trace_id" in resolver_body:              print(                 "[FAIL] Resolver appears to use lifecycle_trace_id."             )              results.append(                 "[FAIL] B5-0
+  L455 [lifecycle_trace_id] if "lifecycle_trace_id" in resolver_body:              print(                 "[FAIL] Resolver appears to use lifecycle_trace_id."             )              results.append(                 "[FAIL] B5-003 — lifecycle_trace_id used in resolver."             )              passed = False          else:
+  L459 [lifecycle_trace_id] esolver appears to use lifecycle_trace_id."             )              results.append(                 "[FAIL] B5-003 — lifecycle_trace_id used in resolver."             )              passed = False          else:              print(                 "[PASS] Resolver does not use lifecycle_trace_id."             )
+  L467 [lifecycle_trace_id] )              passed = False          else:              print(                 "[PASS] Resolver does not use lifecycle_trace_id."             )              results.append(                 "[PASS] B5-003 — lifecycle_trace_id is not selector."             )      return passed   # ===========================
+  L471 [lifecycle_trace_id] Resolver does not use lifecycle_trace_id."             )              results.append(                 "[PASS] B5-003 — lifecycle_trace_id is not selector."             )      return passed   # ============================================================================= # 6. Learning reconstruction guard # =========
+  L552 [decision_trace_id] ="utf-8",         errors="replace",     )      required_terms = [         'decision_reference = "INCOMPLETE"',         "decision_trace_id",     ]      passed = True      for term in required_terms:          if term in source:              print(f"[PASS] {term}")              results.append(                 f"[PASS]
+
+FILE: C:\Users\Romala\algo_trading_v2\test_phase2c_b5_learning_consumption.py
+  L6 [decision_trace_id] ).   Proves the approved B5 architecture (Option D):       DecisionTrace (EVEngine sole producer, immutable)         └─ decision_trace_id = DecisionTrace.trace_id         └─ DecisionTrace.lifecycle_trace_id = trace_id_service.trace_id (1:N, NOT a selector)     → Prediction.decision_trace_id (persisted)     → Outcome
+  L7 [lifecycle_trace_id] race (EVEngine sole producer, immutable)         └─ decision_trace_id = DecisionTrace.trace_id         └─ DecisionTrace.lifecycle_trace_id = trace_id_service.trace_id (1:N, NOT a selector)     → Prediction.decision_trace_id (persisted)     → Outcome.decision_trace_id     → LearningDatasetBuilder (authoritative Predic
+  L8 [decision_trace_id] trace_id         └─ DecisionTrace.lifecycle_trace_id = trace_id_service.trace_id (1:N, NOT a selector)     → Prediction.decision_trace_id (persisted)     → Outcome.decision_trace_id     → LearningDatasetBuilder (authoritative Prediction + Outcome + decision_trace_id)     → LearningDatasetRecord (decision_trace_id +
+  L9 [decision_trace_id] trace_id = trace_id_service.trace_id (1:N, NOT a selector)     → Prediction.decision_trace_id (persisted)     → Outcome.decision_trace_id     → LearningDatasetBuilder (authoritative Prediction + Outcome + decision_trace_id)     → LearningDatasetRecord (decision_trace_id + lifecycle + execution + prediction identity)
+  L10 [decision_trace_id] trace_id (persisted)     → Outcome.decision_trace_id     → LearningDatasetBuilder (authoritative Prediction + Outcome + decision_trace_id)     → LearningDatasetRecord (decision_trace_id + lifecycle + execution + prediction identity)   Resolution contract:     resolve(decision_trace_id) → exactly 1 artifact | None (0
+  L11 [decision_trace_id] e_id     → LearningDatasetBuilder (authoritative Prediction + Outcome + decision_trace_id)     → LearningDatasetRecord (decision_trace_id + lifecycle + execution + prediction identity)   Resolution contract:     resolve(decision_trace_id) → exactly 1 artifact | None (0) | raise (>1, integrity failure)     NEVER sele
+  L14 [decision_trace_id] rningDatasetRecord (decision_trace_id + lifecycle + execution + prediction identity)   Resolution contract:     resolve(decision_trace_id) → exactly 1 artifact | None (0) | raise (>1, integrity failure)     NEVER select by lifecycle_trace_id, never infer from timestamps/names/matching values,     never reconstruct D
+  L15 [lifecycle_trace_id] act:     resolve(decision_trace_id) → exactly 1 artifact | None (0) | raise (>1, integrity failure)     NEVER select by lifecycle_trace_id, never infer from timestamps/names/matching values,     never reconstruct DecisionTrace, never recompute EV/probability/risk/capital.   Tests:   T1  Prediction gets exact decision
+  L19 [decision_trace_id] never reconstruct DecisionTrace, never recompute EV/probability/risk/capital.   Tests:   T1  Prediction gets exact decision_trace_id.   T2  Prediction persists it.   T3  Outcome preserves it.   T4  LearningDatasetRecord preserves it.   T5  Exact reference resolves to one DecisionTrace.   T6  lifecycle_trace_id
+  L24 [lifecycle_trace_id] come preserves it.   T4  LearningDatasetRecord preserves it.   T5  Exact reference resolves to one DecisionTrace.   T6  lifecycle_trace_id is NOT used as selector (1:N).   T7  Missing reference never fabricates (INCOMPLETE/UNRESOLVED).   T8  Multiple matches fail deterministically (integrity failure).   T9  DecisionT
+  L30 [decision_trace_id] ns immutable.   T10 EVEngine remains sole producer.   T11 execution_identity != lifecycle trace.   T12 prediction_id != decision_trace_id.   T13 Learning consumes authoritative DecisionTrace.   T14 No DecisionTrace reconstruction.   T15 Duplicate events remain idempotent.   T16 Restart/replay preserves lineage. """
+  L99 [decision_trace_id] trace, live_id     def _prediction_payload(     prediction_id: str,     trace_id: str,     execution_identity: str,     decision_trace_id: str | None, ) -> dict:     return {         "prediction_id": prediction_id,         "symbol": "NIFTY",         "action": "BUY",         "entry_price": 100.0,         "quantity":
+  L118 [decision_trace_id] "trace_id": trace_id,         "execution_identity": execution_identity,         "candidate_id": "cand-1",         "decision_trace_id": decision_trace_id,         "pattern": "flag",         "regime": "BULL",         "instrument": {"symbol": "NIFTY"},         "stop_loss": 95.0,         "target_price": 115.0,
+  L118 [decision_trace_id] ce_id,         "execution_identity": execution_identity,         "candidate_id": "cand-1",         "decision_trace_id": decision_trace_id,         "pattern": "flag",         "regime": "BULL",         "instrument": {"symbol": "NIFTY"},         "stop_loss": 95.0,         "target_price": 115.0,         "prediction_hori
+  L134 [decision_trace_id] lifecycle: PredictionLifecycleManager,     prediction_id: str,     trace_id: str,     execution_identity: str,     decision_trace_id: str | None, ) -> dict:     lifecycle.create_prediction(         _prediction_payload(prediction_id, trace_id, execution_identity, decision_trace_id)     )     lifecycle.transition
+  L137 [decision_trace_id] e, ) -> dict:     lifecycle.create_prediction(         _prediction_payload(prediction_id, trace_id, execution_identity, decision_trace_id)     )     lifecycle.transition_state(prediction_id, "WAITING_FOR_EVALUATION", reason="created")     lifecycle.transition_state(prediction_id, "EVALUATED", reason="evaluated")
+  L148 [decision_trace_id] on(prediction_id)     def _evaluated_event(     prediction_id: str,     trace_id: str,     execution_identity: str,     decision_trace_id: str | None, ) -> dict:     return {         "state": "EVALUATED",         "prediction_id": prediction_id,         "symbol": "NIFTY",         "strategy": "Momentum",         "mark
+  L162 [decision_trace_id] "trace_id": trace_id,         "execution_identity": execution_identity,         "candidate_id": "cand-1",         "decision_trace_id": decision_trace_id,         "brain_score": 60.0,         "confidence": 65.0,         "probability": 0.7,         "scanner_source": "MomentumScanner",         "pattern": "flag",
+  L162 [decision_trace_id] ce_id,         "execution_identity": execution_identity,         "candidate_id": "cand-1",         "decision_trace_id": decision_trace_id,         "brain_score": 60.0,         "confidence": 65.0,         "probability": 0.7,         "scanner_source": "MomentumScanner",         "pattern": "flag",         "evaluation_r
+  L199 [decision_trace_id] untime     # --------------------------------------------------------------------------- # # T1 — Prediction gets exact decision_trace_id # --------------------------------------------------------------------------- # def test_t1_prediction_receives_exact_decision_trace_id(tmp_path):     pred_repo = PredictionReposi
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer10_outcomes\learning_dataset_builder.py
+  L14 [decision_trace_id] and instrument context.      B5 (Option D): the row additionally carries the explicit DecisionTrace     reference (``decision_trace_id``) plus its resolution status. The builder     consumes the authoritative reference from the persisted prediction and, when     a resolver is supplied, resolves it against the EV
+  L18 [lifecycle_trace_id] ce owner (the     sole DecisionTrace owner). It NEVER reconstructs or infers a DecisionTrace     and NEVER selects by ``lifecycle_trace_id``.     """      def __init__(self, resolver: Callable[[str], dict[str, Any] | None] | None = None) -> None:         """Optionally accept a deterministic resolver (e.g. EVRepositor
+  L24 [decision_trace_id] one:         """Optionally accept a deterministic resolver (e.g. EVRepository.get_decision_trace).           ``resolver(decision_trace_id)`` must return the single DecisionTrace         artifact dict, ``None`` for zero matches, and raise for ambiguous         (multiple) matches. ``None`` disables resolution (referen
+  L31 [decision_trace_id] lver = resolver      def build(self, prediction: dict[str, Any], evaluation: dict[str, Any]) -> dict[str, Any]:         decision_trace_id = prediction.get("decision_trace_id")         decision_reference = "INCOMPLETE"         resolved_decision_trace = None         if decision_trace_id:             if self._resolver
+  L31 [decision_trace_id] prediction: dict[str, Any], evaluation: dict[str, Any]) -> dict[str, Any]:         decision_trace_id = prediction.get("decision_trace_id")         decision_reference = "INCOMPLETE"         resolved_decision_trace = None         if decision_trace_id:             if self._resolver is not None:                 artifac
+  L34 [decision_trace_id] on.get("decision_trace_id")         decision_reference = "INCOMPLETE"         resolved_decision_trace = None         if decision_trace_id:             if self._resolver is not None:                 artifact = self._resolver(decision_trace_id)                 if artifact is not None:                     decision_refe
+  L36 [decision_trace_id] None         if decision_trace_id:             if self._resolver is not None:                 artifact = self._resolver(decision_trace_id)                 if artifact is not None:                     decision_reference = "OK"                     resolved_decision_trace = artifact                 else:
+  L67 [decision_trace_id] entity": prediction.get("execution_identity"),             "candidate_id": prediction.get("candidate_id"),             "decision_trace_id": decision_trace_id,             "decision_reference": decision_reference,             "resolved_decision_trace": resolved_decision_trace,             "scanner": prediction.get("s
+  L67 [decision_trace_id] get("execution_identity"),             "candidate_id": prediction.get("candidate_id"),             "decision_trace_id": decision_trace_id,             "decision_reference": decision_reference,             "resolved_decision_trace": resolved_decision_trace,             "scanner": prediction.get("scanner"),
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer10_outcomes\outcome_runtime.py
+  L58 [decision_trace_id] aset persistence contract.         # No new engine/model.         # -- B5 (Option D): the builder resolves the explicit decision_trace_id         # against the EV persistence owner (sole DecisionTrace owner). The         # resolver is deterministic: exact artifact id, 0/1, raises on >1.         self._ev_repository =
+  L189 [decision_trace_id] ,             evaluation.get("outcome"),         )          # -- B5 (Option D): preserve the EXACT persisted Prediction.decision_trace_id.         # The persisted prediction is authoritative; the event payload normally         # carries the same value (PREDICTION_EVALUATED_EVENT is built from the         # full pred
+  L192 [lifecycle_trace_id] he same value (PREDICTION_EVALUATED_EVENT is built from the         # full prediction record), but never derive it from lifecycle_trace_id,         # timestamps, names, or value matching.         decision_trace_id = payload.get("decision_trace_id")         if self.prediction_lifecycle_manager is not None:
+  L194 [decision_trace_id] rediction record), but never derive it from lifecycle_trace_id,         # timestamps, names, or value matching.         decision_trace_id = payload.get("decision_trace_id")         if self.prediction_lifecycle_manager is not None:             stored_prediction = self.prediction_lifecycle_manager.get_prediction(predi
+  L194 [decision_trace_id] ve it from lifecycle_trace_id,         # timestamps, names, or value matching.         decision_trace_id = payload.get("decision_trace_id")         if self.prediction_lifecycle_manager is not None:             stored_prediction = self.prediction_lifecycle_manager.get_prediction(prediction_id)             if (
+  L199 [decision_trace_id] rediction_id)             if (                 stored_prediction is not None                 and stored_prediction.get("decision_trace_id") is not None             ):                 decision_trace_id = stored_prediction.get("decision_trace_id")          self.manager.update_lifecycle(             prediction_id,
+  L201 [decision_trace_id] ediction.get("decision_trace_id") is not None             ):                 decision_trace_id = stored_prediction.get("decision_trace_id")          self.manager.update_lifecycle(             prediction_id,             {                 "last_event": payload,             },         )          # -- Preserve full pipe
+  L201 [decision_trace_id] n is not None                 and stored_prediction.get("decision_trace_id") is not None             ):                 decision_trace_id = stored_prediction.get("decision_trace_id")          self.manager.update_lifecycle(             prediction_id,             {                 "last_event": payload,             },
+  L232 [decision_trace_id] ad.get("execution_identity"),             "candidate_id": payload.get("candidate_id"),             "decision_trace_id": decision_trace_id,             "brain_score": payload.get("brain_score"),             "scanner": payload.get("scanner_source"),             "pattern": payload.get("pattern"),         }          sel
+  L232 [decision_trace_id] ion_identity": payload.get("execution_identity"),             "candidate_id": payload.get("candidate_id"),             "decision_trace_id": decision_trace_id,             "brain_score": payload.get("brain_score"),             "scanner": payload.get("scanner_source"),             "pattern": payload.get("pattern"),
+  L294 [decision_trace_id] "trace_id": None,                 "execution_identity": None,                 "candidate_id": None,                 "decision_trace_id": None,                 "entry_price": evaluation.get("entry_price"),                 "exit_price": evaluation.get("exit_price"),                 "target": evaluation.get("target"
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+  L120 [lifecycle_trace_id] en a real DecisionTrace participated on the         # live decision path; None otherwise. NEVER inferred from         # lifecycle_trace_id / timestamps / names / matching values.         decision_trace_id = payload.get("decision_trace_id")          # Compute derived fields (optional)         strategy = scanner or "un
+  L121 [decision_trace_id] path; None otherwise. NEVER inferred from         # lifecycle_trace_id / timestamps / names / matching values.         decision_trace_id = payload.get("decision_trace_id")          # Compute derived fields (optional)         strategy = scanner or "unknown"         market_regime = regime or "UNKNOWN"         probabi
+  L121 [decision_trace_id] rred from         # lifecycle_trace_id / timestamps / names / matching values.         decision_trace_id = payload.get("decision_trace_id")          # Compute derived fields (optional)         strategy = scanner or "unknown"         market_regime = regime or "UNKNOWN"         probability = payload.get("probability")
+  L148 [decision_trace_id] "execution_identity": execution_identity,             "candidate_id": candidate_id,             "decision_trace_id": decision_trace_id,             "pattern": pattern,             "regime": regime,             "instrument": instrument,             "underlying_metadata": underlying_metadata,             "feature_m
+  L148 [decision_trace_id] trace_id,             "execution_identity": execution_identity,             "candidate_id": candidate_id,             "decision_trace_id": decision_trace_id,             "pattern": pattern,             "regime": regime,             "instrument": instrument,             "underlying_metadata": underlying_metadata,
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_competition.py
+  L57 [decision_artifact_id] self.total_capital = total_capital      def compete(         self,         payload: dict[str, Any] | None,         decision_artifact_id: str | None = None,     ) -> dict[str, Any]:         """Allocate capital across the EV-ranked opportunity universe.          Payload keys:           - ``opportunities`` : list of
+  L67 [decision_artifact_id] _pct`` : float (optional)           - ``portfolio_exposure`` : float (already-deployed capital, optional)          The `decision_artifact_id` is passed to EVEngine for deterministic         DecisionTrace identity.         """         with self._lock:             if not payload or not isinstance(payload, dict):
+  L91 [decision_artifact_id] if not isinstance(item, dict):                     continue                 ev_result = self.ev_engine.compute_ev(item, decision_artifact_id)                 enriched_item = self.ev_engine.enrich(item, decision_artifact_id)                 enriched_item["_ev_result"] = ev_result                 enriched.append(enriched
+  L92 [decision_artifact_id] ult = self.ev_engine.compute_ev(item, decision_artifact_id)                 enriched_item = self.ev_engine.enrich(item, decision_artifact_id)                 enriched_item["_ev_result"] = ev_result                 enriched.append(enriched_item)              # 2. Filter: drop negative-EV and risk-rejected opportunities.
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_engine.py
+  L78 [decision_artifact_id] market_session: str = "UNKNOWN",         symbol: str | None = None,         action: str | None = None,         decision_artifact_id: str | None = None,     ) -> CapitalAllocationResult:         """Produce the single authoritative CapitalAllocationResult.          Composes the allocator (allocation % / max_expo
+  L90 [decision_artifact_id] (concern #8) are asserted here so regressions         fail fast at the single Layer 19 ownership boundary.          If `decision_artifact_id` is provided, it is propagated to EVEngine         for deterministic DecisionTrace identity.         """         with self._lock:             if not payload or not isinstance(payl
+  L158 [decision_artifact_id] entry                     except (TypeError, ValueError):                         pass              # --- B5: Propagate decision_artifact_id to EVEngine via enrich ---             # We don't need to compute EV again here; but we ensure that             # the opportunity_allocator (if used) gets the ID. For consistency,
+  L163 [decision_artifact_id] also enrich the payload with EV if not already present.             ev_enriched_payload = dict(payload)             if decision_artifact_id:                 ev_enriched_payload["decision_artifact_id"] = decision_artifact_id             # Ensure EV is present (if not, compute it)             if "expected_value" not in
+  L164 [decision_artifact_id] ev_enriched_payload = dict(payload)             if decision_artifact_id:                 ev_enriched_payload["decision_artifact_id"] = decision_artifact_id             # Ensure EV is present (if not, compute it)             if "expected_value" not in ev_enriched_payload:                 enriched = self.ev_eng
+  L164 [decision_artifact_id] load = dict(payload)             if decision_artifact_id:                 ev_enriched_payload["decision_artifact_id"] = decision_artifact_id             # Ensure EV is present (if not, compute it)             if "expected_value" not in ev_enriched_payload:                 enriched = self.ev_engine.enrich(ev_enriched_pa
+  L167 [decision_artifact_id] if "expected_value" not in ev_enriched_payload:                 enriched = self.ev_engine.enrich(ev_enriched_payload, decision_artifact_id)                 ev_enriched_payload.update(enriched)              result = CapitalAllocationResult(                 allocated_capital=allocation.allocated_capital,
+  L192 [decision_artifact_id] "deployable": (allocation.details or {}).get("deployable"),                     },                     "decision_artifact_id": decision_artifact_id,                 },             )              # Re-assert invariants on the final composed result.             if result.calculation_status == CalculationS
+  L192 [decision_artifact_id] able": (allocation.details or {}).get("deployable"),                     },                     "decision_artifact_id": decision_artifact_id,                 },             )              # Re-assert invariants on the final composed result.             if result.calculation_status == CalculationStatus.SUCCESS:
+  L282 [decision_artifact_id] *payload,                 "allocated_capital": (allocation.allocated_capital or 0.0),             })             # Pass decision_artifact_id if present             decision_id = payload.get("decision_artifact_id") if payload else None             opportunity = self.opportunity_allocator.prioritize(payload, decision_id)
+  L283 [decision_artifact_id] pital or 0.0),             })             # Pass decision_artifact_id if present             decision_id = payload.get("decision_artifact_id") if payload else None             opportunity = self.opportunity_allocator.prioritize(payload, decision_id)             summary = self.summary.summarize({                 **paylo
+  L313 [decision_artifact_id] method is additive and backward compatible.         """         with self._lock:             decision_id = payload.get("decision_artifact_id") if payload else None             return self.competition.compete(payload, decision_id)
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\ev_engine.py
+  L93 [decision_artifact_id] -------------------------------------     def compute_ev(         self,         payload: dict[str, Any] | None,         decision_artifact_id: str | None = None,         entry_price: float | None = None,     ) -> ExpectedValueResult:         """Compute EV for a single opportunity. Returns the typed result.          If `
+  L98 [decision_artifact_id] e,     ) -> ExpectedValueResult:         """Compute EV for a single opportunity. Returns the typed result.          If `decision_artifact_id` is provided, it is used as the DecisionTrace         trace_id (canonical identity). Otherwise, a fallback is derived from         opportunity_id or timestamp (backward compatible
+  L223 [decision_artifact_id] l decision.             decision_state = DecisionState.from_legacy(decision).value              # ---- B5: Use explicit decision_artifact_id if provided ----             if decision_artifact_id:                 trace_id = decision_artifact_id             else:                 # Fallback for backward compatibility (deri
+  L224 [decision_artifact_id] e.from_legacy(decision).value              # ---- B5: Use explicit decision_artifact_id if provided ----             if decision_artifact_id:                 trace_id = decision_artifact_id             else:                 # Fallback for backward compatibility (derived from opp_id or timestamp)                 trace_i
+  L225 [decision_artifact_id] B5: Use explicit decision_artifact_id if provided ----             if decision_artifact_id:                 trace_id = decision_artifact_id             else:                 # Fallback for backward compatibility (derived from opp_id or timestamp)                 trace_id = str(opp_id) if opp_id else f"ev_{int(time.tim
+  L231 [lifecycle_trace_id] ev_{int(time.time() * 1000)}"              # Phase 2C (B1): explicit reference to the live lifecycle trace.             lifecycle_trace_id = trace_id_service.current_id              decision_trace = DecisionTrace(                 trace_id=trace_id,                 opportunity_id=str(opp_id) if opp_id else None,
+  L250 [lifecycle_trace_id] selected_features=tuple(payload.get("selected_features") or ()),                 model_version="ev_f1",                 lifecycle_trace_id=lifecycle_trace_id,             )              result = ExpectedValueResult(                 ev=ev,                 ev_decimal=round(ev_decimal, 4),                 expected_value
+  L250 [lifecycle_trace_id] uple(payload.get("selected_features") or ()),                 model_version="ev_f1",                 lifecycle_trace_id=lifecycle_trace_id,             )              result = ExpectedValueResult(                 ev=ev,                 ev_decimal=round(ev_decimal, 4),                 expected_value=ev,
+  L360 [decision_artifact_id] ---------------------------------------------------     def enrich(         self,         item: dict[str, Any],         decision_artifact_id: str | None = None,         entry_price: float | None = None,     ) -> dict[str, Any]:         """Enrich an opportunity dict with authoritative EV fields.          Writes ``expect
+  L369 [decision_artifact_id] e`` and ``reasoning``. This is the ONLY place in the         platform that computes EV for an opportunity.          If `decision_artifact_id` is provided, it will be used as the         DecisionTrace identity. If `entry_price` is provided, it is the ONLY         entry price accepted (B5 explicit strategy entry contract
+  L375 [decision_artifact_id] ategy entry contract).         """         result = self.compute_ev(             item,             decision_artifact_id=decision_artifact_id,             entry_price=entry_price,         )         enriched = dict(item)         enriched["expected_value"] = result.ev         enriched["expectedValue"] = result.ev
+  L375 [decision_artifact_id] pted (B5 explicit strategy entry contract).         """         result = self.compute_ev(             item,             decision_artifact_id=decision_artifact_id,             entry_price=entry_price,         )         enriched = dict(item)         enriched["expected_value"] = result.ev         enriched["expectedValue"]
+  L387 [decision_artifact_id] enriched["ev_reasoning"] = result.reasoning         enriched["ev_detail"] = result.to_dict()         enriched["decision_artifact_id"] = decision_artifact_id or result.decision_trace.trace_id if result.decision_trace else None         return enriched      def history_stats(self) -> dict[str, Any]:         """De
+  L387 [decision_artifact_id] soning"] = result.reasoning         enriched["ev_detail"] = result.to_dict()         enriched["decision_artifact_id"] = decision_artifact_id or result.decision_trace.trace_id if result.decision_trace else None         return enriched      def history_stats(self) -> dict[str, Any]:         """Delegate to the repository
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\ev_repository.py
+  L56 [decision_trace_id] elf._lock:             return list(self._by_opportunity.get(str(opportunity_id), []))      def get_decision_trace(self, decision_trace_id: str) -> dict[str, Any] | None:         """Resolve a DecisionTrace artifact by its exact artifact identity.           Deterministic lookup keyed by ``DecisionTrace.trace_id``
+  L64 [lifecycle_trace_id] n more than one exists         (integrity failure — an artifact id must be unique; never select         arbitrarily). ``lifecycle_trace_id`` is NOT used as a selector.         """         with self._lock:             matches = []             for record in self._records:                 trace = record.get("decision_tr
+  L72 [decision_trace_id] ace")                 if (                     isinstance(trace, dict)                     and trace.get("trace_id") == decision_trace_id                 ):                     matches.append(trace)             if len(matches) > 1:                 raise RuntimeError(                     f"Integrity failure: {len(mat
+  L78 [decision_trace_id] meError(                     f"Integrity failure: {len(matches)} DecisionTraces share "                     f"trace_id={decision_trace_id!r}; refusing to select arbitrarily"                 )             return matches[0] if matches else None      def history_stats(self) -> dict[str, Any]:         """Aggregate histo
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\opportunity_allocator.py
+  L46 [decision_artifact_id] lf.ev_engine = ev_engine or EVEngine()      def rank_all(         self,         payload: dict[str, Any] | None,         decision_artifact_id: str | None = None,     ) -> list[dict[str, Any]]:         """Enrich every opportunity with EV (EV Engine) and rank by EV.          This is the SINGLE backend owner of opportunity
+  L55 [decision_artifact_id] re-sorts or re-ranks. EV is produced by the EV Engine; this         allocator only reads it for ordering.          The `decision_artifact_id` is propagated to EVEngine for deterministic         DecisionTrace identity. If not provided, EVEngine falls back to its         default identity logic.         """         with s
+  L67 [decision_artifact_id] (item)                 # Single owner of EV: the EV Engine.                 enriched_item = self.ev_engine.enrich(item, decision_artifact_id)                 enriched.append(enriched_item)              # Rank by EV (EV-first). Confidence is a secondary tie-breaker.             enriched.sort(                 key=lambda
+  L83 [decision_artifact_id] )             return enriched      def prioritize(         self,         payload: dict[str, Any] | None,         decision_artifact_id: str | None = None,     ) -> dict[str, Any]:         """Capital-deployment view: top 5 ranked opportunities.          Reuses the same single-owner ranking as ``rank_all``.
+  L89 [decision_artifact_id] ies.          Reuses the same single-owner ranking as ``rank_all``.         """         ranked = self.rank_all(payload, decision_artifact_id)         return {"prioritized_opportunities": ranked[:5]}
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer9_execution\execution_manager.py
+  L238 [decision_trace_id] "execution_identity": execution_identity,                 "candidate_id": payload.get("candidate_id"),                 "decision_trace_id": payload.get("decision_trace_id"),                 "brain_score": payload.get("brain_score"),                 "scanner_score": payload.get("scanner_score"),                 "prob
+  L238 [decision_trace_id] dentity,                 "candidate_id": payload.get("candidate_id"),                 "decision_trace_id": payload.get("decision_trace_id"),                 "brain_score": payload.get("brain_score"),                 "scanner_score": payload.get("scanner_score"),                 "probability": payload.get("probabilit
+  L256 [decision_trace_id] "candidate_id": getattr(payload, "candidate_id", None),                 "decision_trace_id": getattr(payload, "decision_trace_id", None),                 "brain_score": getattr(payload, "brain_score", None),                 "scanner_score": getattr(payload, "scanner_score", None),                 "probabili
+  L256 [decision_trace_id] identity": execution_identity,                 "candidate_id": getattr(payload, "candidate_id", None),                 "decision_trace_id": getattr(payload, "decision_trace_id", None),                 "brain_score": getattr(payload, "brain_score", None),                 "scanner_score": getattr(payload, "scanner_sco
+  L413 [decision_trace_id] "candidate_id": position.get("candidate_id") if position else None,             "decision_trace_id": position.get("decision_trace_id") if position else None,             "brain_score": position.get("brain_score") if position else None,             "scanner_score": position.get("scanner_score") if position else
+  L413 [decision_trace_id] y") if position else None,             "candidate_id": position.get("candidate_id") if position else None,             "decision_trace_id": position.get("decision_trace_id") if position else None,             "brain_score": position.get("brain_score") if position else None,             "scanner_score": position.get(
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_phase2b_decision_trace.py
+  L117 [lifecycle_trace_id] dditive/optional; NOT the trace's             # own identity — stays distinct from DecisionTrace.trace_id.             "lifecycle_trace_id",         }, f"Unexpected field {field.name} on DecisionTrace"   # --------------------------------------------------------------------------- # # 3. Immutability (frozen) # -----
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_phase2c_b1_full_chain.py
+  L6 [lifecycle_trace_id] through the ACTUAL runtime path pieces (not manual cross-assignment of the same string to both sides):    DecisionTrace.lifecycle_trace_id         ↓  (explicit reference to trace_id_service.current_id)   live lifecycle trace (trace_id_service.trace_id)         ↓  (RiskEngine extracts inbound signal trace → CapitalEng
+  L26 [lifecycle_trace_id] ker-native order identity  No heuristic/timestamp/name/fuzzy join is used. The correlation is explicit:   DecisionTrace.lifecycle_trace_id == trace_id_service.current_id, and the SAME   value is propagated downstream via the runtime producers. """ from __future__ import annotations  import dataclasses  from backend_v
+  L116 [lifecycle_trace_id] v(_ev_payload())     # The correlation is an explicit additive field on the DecisionTrace.     assert ev.decision_trace.lifecycle_trace_id == live_id     # Distinct from the artifact identity (never collapsed).     assert ev.decision_trace.lifecycle_trace_id != ev.decision_trace.trace_id     trace_id_service.clear()
+  L118 [lifecycle_trace_id] lifecycle_trace_id == live_id     # Distinct from the artifact identity (never collapsed).     assert ev.decision_trace.lifecycle_trace_id != ev.decision_trace.trace_id     trace_id_service.clear()   # --------------------------------------------------------------------------- # # TEST 4 — Correlation is deterministi
+  L129 [lifecycle_trace_id] a = EVEngine().compute_ev(_ev_payload())     ev_b = EVEngine().compute_ev(_ev_payload())     assert ev_a.decision_trace.lifecycle_trace_id == live_id     assert ev_b.decision_trace.lifecycle_trace_id == live_id     assert ev_a.decision_trace.lifecycle_trace_id == ev_b.decision_trace.lifecycle_trace_id     trace_id_se
+  L130 [lifecycle_trace_id] ).compute_ev(_ev_payload())     assert ev_a.decision_trace.lifecycle_trace_id == live_id     assert ev_b.decision_trace.lifecycle_trace_id == live_id     assert ev_a.decision_trace.lifecycle_trace_id == ev_b.decision_trace.lifecycle_trace_id     trace_id_service.clear()   # -------------------------------------------
+  L131 [lifecycle_trace_id] b.decision_trace.lifecycle_trace_id == live_id     assert ev_a.decision_trace.lifecycle_trace_id == ev_b.decision_trace.lifecycle_trace_id     trace_id_service.clear()   # --------------------------------------------------------------------------- # # TEST 5 — Correlation does NOT depend on timestamps # -------------
+  L131 [lifecycle_trace_id] fecycle_trace_id == live_id     assert ev_b.decision_trace.lifecycle_trace_id == live_id     assert ev_a.decision_trace.lifecycle_trace_id == ev_b.decision_trace.lifecycle_trace_id     trace_id_service.clear()   # --------------------------------------------------------------------------- # # TEST 5 — Correlation doe
+  L142 [lifecycle_trace_id] ev_payload())     # The lifecycle reference is the singleton trace, not a timestamp value.     assert ev.decision_trace.lifecycle_trace_id == live_id     # It is not derived from the DecisionTrace timestamp (epoch float).     ts = ev.decision_trace.timestamp     assert str(ts) != live_id     assert live_id not in str
+  L160 [lifecycle_trace_id] ion_trace.symbol not in live_id     assert ev.decision_trace.opportunity_id not in live_id     assert ev.decision_trace.lifecycle_trace_id == live_id     trace_id_service.clear()   # --------------------------------------------------------------------------- # # TEST 7 — Correlation survives downstream (allocation) #
+  L280 [lifecycle_trace_id] mpute_ev(payload_b)     # Both reference the same live trace (correct — same lifecycle).     assert ev_a.decision_trace.lifecycle_trace_id == live_id     assert ev_b.decision_trace.lifecycle_trace_id == live_id     # But they remain DISTINCT artifacts with distinct artifact identities.     assert ev_a.decision_trace.
+  L281 [lifecycle_trace_id] (correct — same lifecycle).     assert ev_a.decision_trace.lifecycle_trace_id == live_id     assert ev_b.decision_trace.lifecycle_trace_id == live_id     # But they remain DISTINCT artifacts with distinct artifact identities.     assert ev_a.decision_trace.trace_id != ev_b.decision_trace.trace_id     trace_id_service
+  L297 [lifecycle_trace_id] ce.next_id()     ev_2 = EVEngine().compute_ev(_ev_payload())     assert live_1 != live_2     assert ev_1.decision_trace.lifecycle_trace_id == live_1     assert ev_2.decision_trace.lifecycle_trace_id == live_2     assert ev_1.decision_trace.lifecycle_trace_id != ev_2.decision_trace.lifecycle_trace_id     trace_id_serv
+  L298 [lifecycle_trace_id] assert live_1 != live_2     assert ev_1.decision_trace.lifecycle_trace_id == live_1     assert ev_2.decision_trace.lifecycle_trace_id == live_2     assert ev_1.decision_trace.lifecycle_trace_id != ev_2.decision_trace.lifecycle_trace_id     trace_id_service.clear()   # --------------------------------------------
+  L299 [lifecycle_trace_id] _2.decision_trace.lifecycle_trace_id == live_2     assert ev_1.decision_trace.lifecycle_trace_id != ev_2.decision_trace.lifecycle_trace_id     trace_id_service.clear()   # --------------------------------------------------------------------------- # # TEST 13 — Missing/invalid correlation fails explicitly (no silent
+  L299 [lifecycle_trace_id] lifecycle_trace_id == live_1     assert ev_2.decision_trace.lifecycle_trace_id == live_2     assert ev_1.decision_trace.lifecycle_trace_id != ev_2.decision_trace.lifecycle_trace_id     trace_id_service.clear()   # --------------------------------------------------------------------------- # # TEST 13 — Missing/invali
+  L308 [lifecycle_trace_id] ------------- # def test_missing_correlation_fails_explicitly():     _clear_live_trace()     # No live trace context -> lifecycle_trace_id is None (explicit, not inferred).     ev = EVEngine().compute_ev(_ev_payload())     assert ev.decision_trace.lifecycle_trace_id is None     # The artifact identity is still produc
+  L310 [lifecycle_trace_id] e_trace_id is None (explicit, not inferred).     ev = EVEngine().compute_ev(_ev_payload())     assert ev.decision_trace.lifecycle_trace_id is None     # The artifact identity is still produced (read path), NOT a fabricated lifecycle.     assert ev.decision_trace.trace_id is not None     trace_id_service.clear()   # -
+  L324 [lifecycle_trace_id] must NOT fabricate a second lifecycle trace.     ev = EVEngine().compute_ev(_ev_payload())     assert ev.decision_trace.lifecycle_trace_id == live_id     # The singleton still holds exactly one current trace.     assert trace_id_service.current_id == live_id     trace_id_service.clear()   # --------------------------
+  L338 [lifecycle_trace_id] _id = _start_live_cycle()      # 1) Decision     ev = EVEngine().compute_ev(_ev_payload())     assert ev.decision_trace.lifecycle_trace_id == live_id      # 2) Allocation     alloc = CapitalEngine().allocate(         _allocation_payload(),         trace_id=live_id,         market_session="OPEN",         symbol="NIFTY
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+  L245 [decision_trace_id] 1"     trace_id = "trc-live-3"          # lifecycle trace     exec_identity = "exec-3"         # execution identity     decision_trace_id = "trace-artifact-3"  # distinct DecisionTrace artifact id      # Authoritative prediction carries lifecycle + execution identities.     _create_authoritative_prediction(lifecycle
+  L252 [decision_trace_id] carries a DecisionTrace reference.     event = _make_evaluated_event(prediction_id, trace_id, exec_identity)     event["decision_trace_id"] = decision_trace_id     bus.publish_sync("PREDICTION_EVALUATED_EVENT", event)      rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+  L252 [decision_trace_id] e reference.     event = _make_evaluated_event(prediction_id, trace_id, exec_identity)     event["decision_trace_id"] = decision_trace_id     bus.publish_sync("PREDICTION_EVALUATED_EVENT", event)      rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]     assert len(rows) == 1
+  L265 [decision_trace_id] == exec_identity     assert prediction_id != trace_id     assert trace_id != exec_identity     assert exec_identity != decision_trace_id   # --------------------------------------------------------------------------- # # B4.T4 — DUPLICATE EVENT PRODUCES NO DUPLICATE ROW # -------------------------------------------
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_phase2c_b5_entry_contract.py
+  L9 [decision_trace_id] te for it. Missing/invalid entry_price => no decision_artifact       allocation, no EV invocation, no DecisionTrace, no decision_trace_id.    DECISIONTRACE IDENTITY       EVEngine remains the ONLY DecisionTrace producer.         DecisionTrace.trace_id          == decision_artifact_id (fresh UUID)         DecisionTra
+  L13 [decision_artifact_id] CISIONTRACE IDENTITY       EVEngine remains the ONLY DecisionTrace producer.         DecisionTrace.trace_id          == decision_artifact_id (fresh UUID)         DecisionTrace.trace_id          != DecisionTrace.lifecycle_trace_id         DecisionTrace.lifecycle_trace_id == trace_id_service.current_id    CANONICAL WIRIN
+  L14 [lifecycle_trace_id] onTrace.trace_id          == decision_artifact_id (fresh UUID)         DecisionTrace.trace_id          != DecisionTrace.lifecycle_trace_id         DecisionTrace.lifecycle_trace_id == trace_id_service.current_id    CANONICAL WIRING       ONE canonical EVRepository -> EVEngine pair, constructed by the       LifecycleMa
+  L15 [lifecycle_trace_id] ifact_id (fresh UUID)         DecisionTrace.trace_id          != DecisionTrace.lifecycle_trace_id         DecisionTrace.lifecycle_trace_id == trace_id_service.current_id    CANONICAL WIRING       ONE canonical EVRepository -> EVEngine pair, constructed by the       LifecycleManager bootstrap BEFORE the Layer 5 pipeli
+  L55 [decision_artifact_id] al: EVEngine) -> None:         self._real = real         self.calls: list[dict] = []      def compute_ev(self, payload, decision_artifact_id=None, entry_price=None):         self.calls.append(             {                 "decision_artifact_id": decision_artifact_id,                 "entry_price": entry_price,
+  L58 [decision_artifact_id] (self, payload, decision_artifact_id=None, entry_price=None):         self.calls.append(             {                 "decision_artifact_id": decision_artifact_id,                 "entry_price": entry_price,             }         )         return self._real.compute_ev(             payload, decision_artifact_id, entry_
+  L58 [decision_artifact_id] n_artifact_id=None, entry_price=None):         self.calls.append(             {                 "decision_artifact_id": decision_artifact_id,                 "entry_price": entry_price,             }         )         return self._real.compute_ev(             payload, decision_artifact_id, entry_price=entry_price
+  L63 [decision_artifact_id] "entry_price": entry_price,             }         )         return self._real.compute_ev(             payload, decision_artifact_id, entry_price=entry_price         )      def enrich(self, item, decision_artifact_id=None, entry_price=None):         return self._real.enrich(item, decision_artifact_id, entry_pri
+  L66 [decision_artifact_id] al.compute_ev(             payload, decision_artifact_id, entry_price=entry_price         )      def enrich(self, item, decision_artifact_id=None, entry_price=None):         return self._real.enrich(item, decision_artifact_id, entry_price=entry_price)      @property     def repository(self):         return self._real.r
+  L67 [decision_artifact_id] )      def enrich(self, item, decision_artifact_id=None, entry_price=None):         return self._real.enrich(item, decision_artifact_id, entry_price=entry_price)      @property     def repository(self):         return self._real.repository   class _FailingEVEngine:     """EVEngine whose compute_ev raises (orphan s
+  L77 [decision_artifact_id] gine:     """EVEngine whose compute_ev raises (orphan safety: no ids downstream)."""      def compute_ev(self, payload, decision_artifact_id=None, entry_price=None):         raise RuntimeError("simulated EV failure")      def enrich(self, item, decision_artifact_id=None, entry_price=None):         raise RuntimeError("s
+  L80 [decision_artifact_id] ion_artifact_id=None, entry_price=None):         raise RuntimeError("simulated EV failure")      def enrich(self, item, decision_artifact_id=None, entry_price=None):         raise RuntimeError("simulated EV failure")      @property     def repository(self):         raise RuntimeError("no repository")   class _NoTraceEV
+  L94 [decision_artifact_id] ionTrace (orphan safety)."""      def __init__(self) -> None:         self.calls = 0      def compute_ev(self, payload, decision_artifact_id=None, entry_price=None):         self.calls += 1         return _NoTraceEVResult()      def enrich(self, item, decision_artifact_id=None, entry_price=None):         return None
+  L98 [decision_artifact_id] ifact_id=None, entry_price=None):         self.calls += 1         return _NoTraceEVResult()      def enrich(self, item, decision_artifact_id=None, entry_price=None):         return None      @property     def repository(self):         return None   class _NoTraceEVResult:     decision_trace = None     ev = 1.0     deci
+  L144 [decision_artifact_id] ecision_trace():     artifact_id = str(uuid.uuid4())     result = EVEngine().compute_ev(         _ev_payload(),         decision_artifact_id=artifact_id,         entry_price=100.0,     )     assert isinstance(result.decision_trace, DecisionTrace)     assert result.calculation_status == "SUCCESS"     assert result.decis
+  L157 [decision_artifact_id] s_artifact_id():     artifact_id = str(uuid.uuid4())     result = EVEngine().compute_ev(         _ev_payload(),         decision_artifact_id=artifact_id,         entry_price=100.0,     )     assert result.decision_trace.trace_id == artifact_id   def test_b5_decisiontrace_trace_id_distinct_from_lifecycle_trace():     tr
+  L169 [decision_artifact_id] ervice.next_id()     artifact_id = str(uuid.uuid4())     result = EVEngine().compute_ev(         _ev_payload(),         decision_artifact_id=artifact_id,         entry_price=100.0,     )     assert result.decision_trace.trace_id == artifact_id     assert result.decision_trace.trace_id != lifecycle_id     assert result.
+  L174 [lifecycle_trace_id] race.trace_id == artifact_id     assert result.decision_trace.trace_id != lifecycle_id     assert result.decision_trace.lifecycle_trace_id == lifecycle_id     trace_id_service.clear()   def test_b5_lifecycle_trace_preserved_separately():     trace_id_service.clear()     lifecycle_id = trace_id_service.next_id()     r
+  L183 [decision_artifact_id] = trace_id_service.next_id()     result_a = EVEngine().compute_ev(         _ev_payload(opportunity_id="opp-A"),         decision_artifact_id="art-A",         entry_price=100.0,     )     result_b = EVEngine().compute_ev(         _ev_payload(opportunity_id="opp-B"),         decision_artifact_id="art-B",         entry_pr
+  L188 [decision_artifact_id] entry_price=100.0,     )     result_b = EVEngine().compute_ev(         _ev_payload(opportunity_id="opp-B"),         decision_artifact_id="art-B",         entry_price=100.0,     )     assert result_a.decision_trace.lifecycle_trace_id == lifecycle_id     assert result_b.decision_trace.lifecycle_trace_id == lifecycle_
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+  L7 [lifecycle_trace_id] oin tests.  Proves the authoritative lifecycle invariant:      trace_id_service.current_id         ==     DecisionTrace.lifecycle_trace_id         ==     CapitalAllocationResult.trace_id  for the SAME live lifecycle, exercising the ACTUAL production path (NOT manual cross-assignment of the same string to both sides).
+  L20 [lifecycle_trace_id] ute_ev`` (single DecisionTrace producer) reads     ``trace_id_service.current_id`` and stores it as     ``DecisionTrace.lifecycle_trace_id`` (additive, explicit reference; NOT     adopted as the trace's own ``trace_id``).   - ``RiskEngine.evaluate`` extracts the inbound signal ``trace_id`` and passes     it to ``Capi
+  L29 [lifecycle_trace_id] mented, NOT "fixed"):   - When ``EVEngine.compute_ev`` runs OUTSIDE a live trace context (no     ``current_id`` set), ``lifecycle_trace_id`` is ``None``. This is the     documented architectural limitation; no fallback identity is fabricated.  Identity separation (B2 preserved):   - ``lifecycle_trace_id`` (one per de
+  L33 [lifecycle_trace_id] documented architectural limitation; no fallback identity is fabricated.  Identity separation (B2 preserved):   - ``lifecycle_trace_id`` (one per decision/lifecycle) is distinct from     ``execution_identity`` (one per execution attempt).   - A single lifecycle may yield multiple execution attempts with the SAME
+  L115 [lifecycle_trace_id] ------------------------------------------------- # def test_decision_trace_captures_live_trace():     """DecisionTrace.lifecycle_trace_id == trace_id_service.trace_id.      EVEngine reads the singleton's current_id — the same live trace set by the     scanner via next_id(). No manual cross-assignment.     """     _c
+  L127 [lifecycle_trace_id] sult, ExpectedValueResult)     assert isinstance(result.decision_trace, DecisionTrace)     assert result.decision_trace.lifecycle_trace_id == live_id     trace_id_service.clear()   # --------------------------------------------------------------------------- # # TEST 3 — ALLOCATION CAPTURES SAME TRACE # -------------
+  L161 [lifecycle_trace_id] --------------------------------------- # def test_decisiontrace_allocation_same_lifecycle_join():     """DecisionTrace.lifecycle_trace_id == CapitalAllocationResult.trace_id.      Both derive from the SAME authoritative live trace through the actual     producer paths (EVEngine reads current_id; CapitalEngine receiv
+  L173 [lifecycle_trace_id] eton current_id.     ev_result = EVEngine().compute_ev(_ev_payload())     trace_lifecycle_id = ev_result.decision_trace.lifecycle_trace_id      # Allocation side: CapitalEngine receives the live trace directly (the     # same value the RiskEngine extracts from the inbound signal payload).     alloc_result = CapitalEn
+  L193 [lifecycle_trace_id] ear()   # --------------------------------------------------------------------------- # # TEST 5 — IDENTITY SEPARATION (lifecycle_trace_id != execution_identity) # --------------------------------------------------------------------------- # def test_lifecycle_trace_id_distinct_from_execution_identity():     """lifec
+  L195 [lifecycle_trace_id] race_id != execution_identity) # --------------------------------------------------------------------------- # def test_lifecycle_trace_id_distinct_from_execution_identity():     """lifecycle_trace_id (one per decision) != execution_identity (per attempt)."""     from backend_v2.layer9_execution.execution_engine impo
+  L196 [lifecycle_trace_id] ---------------------------------------------- # def test_lifecycle_trace_id_distinct_from_execution_identity():     """lifecycle_trace_id (one per decision) != execution_identity (per attempt)."""     from backend_v2.layer9_execution.execution_engine import ExecutionEngine      _clear_live_trace()     live_id = trac
+  L205 [lifecycle_trace_id] s the lifecycle trace.     ev_result = EVEngine().compute_ev(_ev_payload())     lifecycle_id = ev_result.decision_trace.lifecycle_trace_id     assert lifecycle_id == live_id      # ExecutionEngine surfaces the inbound trace_id AND generates a distinct     # execution_identity. Use a non-option symbol to hit the submi
+  L261 [lifecycle_trace_id] _no_second_lifecycle_trace_generated():     """DecisionTrace creation must NOT fabricate a new lifecycle identity.      lifecycle_trace_id MUST originate from trace_id_service.current_id, not     from uuid4 / timestamp / hash / candidate_id / prediction_id /     execution_identity.     """     _clear_live_trace()
+  L271 [lifecycle_trace_id] is not None      ev_result = EVEngine().compute_ev(_ev_payload())     trace = ev_result.decision_trace     assert trace.lifecycle_trace_id == live_id      # The trace's own identity (trace_id) is derived from opportunity_id, NOT     # from a new lifecycle id. lifecycle_trace_id must equal the live trace.     assert t
+  L274 [lifecycle_trace_id] = live_id      # The trace's own identity (trace_id) is derived from opportunity_id, NOT     # from a new lifecycle id. lifecycle_trace_id must equal the live trace.     assert trace.lifecycle_trace_id == live_id     # It must NOT be a fresh uuid/timestamp-style value.     assert trace.lifecycle_trace_id != trace.tra
+  L275 [lifecycle_trace_id] from opportunity_id, NOT     # from a new lifecycle id. lifecycle_trace_id must equal the live trace.     assert trace.lifecycle_trace_id == live_id     # It must NOT be a fresh uuid/timestamp-style value.     assert trace.lifecycle_trace_id != trace.trace_id  # distinct roles     trace_id_service.clear()   # ------
+  L277 [lifecycle_trace_id] assert trace.lifecycle_trace_id == live_id     # It must NOT be a fresh uuid/timestamp-style value.     assert trace.lifecycle_trace_id != trace.trace_id  # distinct roles     trace_id_service.clear()   # --------------------------------------------------------------------------- # # TEST 8 — TRACE SURVIVES DECISI
+  L291 [lifecycle_trace_id] _id is not None      ev_result = EVEngine().compute_ev(_ev_payload())     decision_lifecycle = ev_result.decision_trace.lifecycle_trace_id      alloc_result = CapitalEngine().allocate(         _allocation_payload(),         trace_id=live_id,         market_session="OPEN",         symbol="NIFTY25FEB",         action="
+  L321 [lifecycle_trace_id] _payload())     assert isinstance(ev_result.decision_trace, DecisionTrace)     # No live lifecycle trace established -> lifecycle_trace_id is None.     assert ev_result.decision_trace.lifecycle_trace_id is None     # The trace's own decision identity is still produced (read path).     assert ev_result.decision_trace.
+  L322 [lifecycle_trace_id] sionTrace)     # No live lifecycle trace established -> lifecycle_trace_id is None.     assert ev_result.decision_trace.lifecycle_trace_id is None     # The trace's own decision identity is still produced (read path).     assert ev_result.decision_trace.trace_id is not None   # ---------------------------------------
+
+FILE: C:\Users\Romala\algo_trading_v2\tools\analyze_b5_ev_wiring_report.py
+  L326 [decision_artifact_id] ipped)      return unique(results)   def extract_identity_evidence(text: str) -> List[str]:      patterns = [         r"decision_artifact_id",         r"decision_trace_id",         r"DecisionTrace",         r"trace_id",         r"candidate_id",         r"opportunity_id",         r"lifecycle_trace_id",         r"uuid\.u
+  L327 [decision_trace_id] )   def extract_identity_evidence(text: str) -> List[str]:      patterns = [         r"decision_artifact_id",         r"decision_trace_id",         r"DecisionTrace",         r"trace_id",         r"candidate_id",         r"opportunity_id",         r"lifecycle_trace_id",         r"uuid\.uuid4",         r"time\.time",
+  L332 [lifecycle_trace_id] trace_id",         r"DecisionTrace",         r"trace_id",         r"candidate_id",         r"opportunity_id",         r"lifecycle_trace_id",         r"uuid\.uuid4",         r"time\.time",         r"average_price",         r"entry_price",     ]      return lines_matching(text, patterns)   # ===========================
+  L754 [decision_artifact_id] =============      write(section("10. CRITICAL IDENTITY QUESTIONS"))      identity_questions = [         (             "decision_artifact_id exists",             r"\bdecision_artifact_id\b",         ),         (             "DecisionTrace.trace_id exists",             r"DecisionTrace\.trace_id",         ),         (
+  L755 [decision_artifact_id] IDENTITY QUESTIONS"))      identity_questions = [         (             "decision_artifact_id exists",             r"\bdecision_artifact_id\b",         ),         (             "DecisionTrace.trace_id exists",             r"DecisionTrace\.trace_id",         ),         (             "uuid.uuid4() exists",             r
+  L774 [lifecycle_trace_id] ),         (             "opportunity_id exists",             r"\bopportunity_id\b",         ),         (             "lifecycle_trace_id exists",             r"\blifecycle_trace_id\b",         ),         (             "timestamp identity generation exists",             r"time\.time",         ),     ]      for label
+  L775 [lifecycle_trace_id] ists",             r"\bopportunity_id\b",         ),         (             "lifecycle_trace_id exists",             r"\blifecycle_trace_id\b",         ),         (             "timestamp identity generation exists",             r"time\.time",         ),     ]      for label, pattern in identity_questions:          fo
+
+FILE: C:\Users\Romala\algo_trading_v2\tools\b5_extract_exact_wiring_sources.py
+  L787 [decision_artifact_id] DENCE")     add("=" * 100)     add()      identity_results = search_production(         root,         [             r"\bdecision_artifact_id\b",             r"\btrace_id\b",             r"uuid\.uuid4",             r"uuid4\(",         ],     )      if not identity_results:         add(             "NO PRODUCTION IDENTIT
+  L840 [decision_artifact_id] ly generated.",         "Confirm whether opportunity_id currently becomes trace_id.",         "Confirm whether explicit decision_artifact_id is already supported by production EVEngine.",         "Identify the smallest backward-compatible EVEngine identity change.",         "Identify the smallest SignalManager construc
+
+FILE: C:\Users\Romala\algo_trading_v2\tools\b5_final_bootstrap_check.py
+  L468 [decision_artifact_id] ntry_price."     )     output.append(         "Do NOT invoke EVEngine."     )     output.append(         "Do NOT create decision_artifact_id."     )     output.append(         "Do NOT modify EV mathematics."     )     output.append(         "Do NOT modify CapitalEngine.allocate()."     )      output_file.parent.mkdir(
+
+FILE: C:\Users\Romala\algo_trading_v2\tools\b5_find_ev_wiring_files.py
+  L107 [decision_trace_id] idate",     "generate_signal",     "generate_signal",     "score_candidate", }  IDENTITY_TERMS = {     "trace_id",     "decision_trace_id",     "decision_artifact_id",     "candidate_id",     "opportunity_id",     "lifecycle_trace_id",     "execution_identity",     "prediction_id",     "average_price",     "entry_pr
+  L108 [decision_artifact_id] nal",     "generate_signal",     "score_candidate", }  IDENTITY_TERMS = {     "trace_id",     "decision_trace_id",     "decision_artifact_id",     "candidate_id",     "opportunity_id",     "lifecycle_trace_id",     "execution_identity",     "prediction_id",     "average_price",     "entry_price",     "ltp", }  EVENT_TE
+  L111 [lifecycle_trace_id] = {     "trace_id",     "decision_trace_id",     "decision_artifact_id",     "candidate_id",     "opportunity_id",     "lifecycle_trace_id",     "execution_identity",     "prediction_id",     "average_price",     "entry_price",     "ltp", }  EVENT_TERMS = {     "PROBABILITY_UPDATED_EVENT",     "SIGNAL_GENERATED_EVENT
+  L462 [decision_artifact_id] results = []      patterns = {         "ENTRY_PRICE_REFERENCE": r"\bentry_price\b",         "DECISION_ARTIFACT_ID": r"\bdecision_artifact_id\b",         "DECISION_TRACE_ID": r"\bdecision_trace_id\b",         "TRACE_ID": r"\btrace_id\b",         "LIFECYCLE_TRACE_ID": r"\blifecycle_trace_id\b",         "CANDIDATE_ID": r"
+  L463 [decision_trace_id] NCE": r"\bentry_price\b",         "DECISION_ARTIFACT_ID": r"\bdecision_artifact_id\b",         "DECISION_TRACE_ID": r"\bdecision_trace_id\b",         "TRACE_ID": r"\btrace_id\b",         "LIFECYCLE_TRACE_ID": r"\blifecycle_trace_id\b",         "CANDIDATE_ID": r"\bcandidate_id\b",         "OPPORTUNITY_ID": r"\bopport
+  L465 [lifecycle_trace_id] "DECISION_TRACE_ID": r"\bdecision_trace_id\b",         "TRACE_ID": r"\btrace_id\b",         "LIFECYCLE_TRACE_ID": r"\blifecycle_trace_id\b",         "CANDIDATE_ID": r"\bcandidate_id\b",         "OPPORTUNITY_ID": r"\bopportunity_id\b",         "AVERAGE_PRICE": r"\baverage_price\b",         "LTP": r"\bltp\b",
+  L984 [decision_artifact_id] cls in scanner.classes                 )                 for f in repo_instantiations             ),          "Explicit decision_artifact_id references already exist":             bool(identity_groups.get("DECISION_ARTIFACT_ID")),          "entry_price references already exist":             bool(identity_groups.get("EN
+  L1067 [lifecycle_trace_id] o EVRepository was created.  No DecisionTrace was created.  No candidate_id was promoted to DecisionTrace identity.  No lifecycle_trace_id was used as a selector.  No CapitalEngine ownership was changed.  The output above is the evidence to use for the next manual implementation step. """     )      return 0   if __n
+
+FILE: C:\Users\Romala\algo_trading_v2\tools\b5_reduce_wiring_evidence.py
+  L582 [decision_artifact_id] after=15,         )      # Identity-specific evidence.     identity_patterns = (         "trace_id",         "decision_artifact_id",         "opportunity_id",         "candidate_id",         "lifecycle_trace_id",         "uuid4",         "uuid.uuid4",         "time.time",     )      output.append(         "ID
+  L585 [lifecycle_trace_id] erns = (         "trace_id",         "decision_artifact_id",         "opportunity_id",         "candidate_id",         "lifecycle_trace_id",         "uuid4",         "uuid.uuid4",         "time.time",     )      output.append(         "IDENTITY-SPECIFIC LINES:"     )     output.append("")      for number, line in enu
+  L738 [decision_trace_id] )     output.append("")      patterns = (         "entry_price",         "compute_ev",         "ev_engine",         "decision_trace_id",         "decision_artifact_id",         "candidate_id",         "lifecycle_trace_id",         "trace_id",         "uuid.uuid4",         "uuid4",     )      for number, line in e
+  L739 [decision_artifact_id] patterns = (         "entry_price",         "compute_ev",         "ev_engine",         "decision_trace_id",         "decision_artifact_id",         "candidate_id",         "lifecycle_trace_id",         "trace_id",         "uuid.uuid4",         "uuid4",     )      for number, line in enumerate(         lines,
+  L741 [lifecycle_trace_id] ev",         "ev_engine",         "decision_trace_id",         "decision_artifact_id",         "candidate_id",         "lifecycle_trace_id",         "trace_id",         "uuid.uuid4",         "uuid4",     )      for number, line in enumerate(         lines,         start=1,     ):          lower = line.lower()
+  L936 [lifecycle_trace_id] output.append(         "IDENTITY FIELDS:"     )     output.append("")      patterns = (         "trace_id",         "lifecycle_trace_id",         "opportunity_id",         "decision_artifact_id",     )      for number, line in enumerate(         lines,         start=1,     ):          lower = line.lower()
+  L938 [decision_artifact_id] utput.append("")      patterns = (         "trace_id",         "lifecycle_trace_id",         "opportunity_id",         "decision_artifact_id",     )      for number, line in enumerate(         lines,         start=1,     ):          lower = line.lower()          if any(             pattern.lower() in lower
+  L1375 [decision_artifact_id] ompute_ev signature?",         "What is the exact current DecisionTrace.trace_id assignment?",         "Can an explicit decision_artifact_id be added without changing EV mathematics?",         "Can existing non-B5 callers remain backward compatible?",         "Can SignalManager accept ev_engine additively?",         "C
+
+==============================================================================================================
+6. STATIC PRODUCER → CONSUMER CONTRACT
+==============================================================================================================
+
+Required B1 carrier:
+Layer 19 DecisionTrace -> decision_trace_id -> Layer 7 SIGNAL_GENERATED_EVENT -> Layer 8 risk consumer
+
+Required properties:
+1. decision_trace_id originates from authoritative DecisionTrace.
+2. Layer 7 does not reconstruct the identity from timestamp/symbol/prediction/execution identity.
+3. SIGNAL_GENERATED_EVENT carries the exact decision_trace_id.
+4. Layer 8 consumes the carried identity.
+5. Layer 8 must reject missing identity rather than fabricate one.
+
+==============================================================================================================
+7. FORENSIC CONCLUSION
+==============================================================================================================
+
+[STATIC-ONLY] This audit does not start the application.
+[STATIC-ONLY] No broker is contacted.
+[STATIC-ONLY] No WebSocket is started.
+[STATIC-ONLY] No market data is requested.
+
+[NEXT GATE]
+If the exact decision_trace_id carrier is proven through Layer 7 → Layer 8, proceed to the next static B1 acceptance test.
+If it is not proven, STOP and remediate the producer/carrier before any live application launch.
+
+IMPORTANT: Do NOT modify production code based solely on this audit output.

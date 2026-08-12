@@ -1,0 +1,2805 @@
+
+==============================================================================================================
+B9.7.2F EXACT RUNTIME IMPLEMENTATION-BODY + INTERNAL START TRACE
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+MODE       : READ-ONLY EXACT IMPLEMENTATION AST DIAGNOSTIC
+RUNTIME    : NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+LIVE ORDER : NOT PERMITTED
+[PASS] C:\Users\Romala\algo_trading_v2 exists.
+[PASS] backend_v2\core\application.py parses successfully.
+[PASS] backend_v2\core\lifecycle.py parses successfully.
+
+==============================================================================================================
+0. PRODUCTION AST DISCOVERY
+==============================================================================================================
+[INFO] Python files discovered: 619
+[INFO] Successfully parsed Python files: 619
+
+==============================================================================================================
+1. EXACT TARGET IMPLEMENTATION RECOVERY
+==============================================================================================================
+
+[TARGET] market_feed
+[IMPLEMENTATION] backend_v2\core\current_decision_service.py:988-1000
+    class=CurrentDecisionService
+    method=start
+[IMPLEMENTATION] backend_v2\core\engine_trace.py:254-262
+    class=EngineTraceRecorder
+    method=start
+[IMPLEMENTATION] backend_v2\layer1_market\market_feed.py:334-369
+    class=WebsocketManager
+    method=start
+[IMPLEMENTATION] backend_v2\layer1_market\market_feed.py:371-376
+    class=WebsocketManager
+    method=startup
+[IMPLEMENTATION] backend_v2\layer1_market\market_snapshot_service.py:49-52
+    class=MarketSnapshotService
+    method=start
+[IMPLEMENTATION] backend_v2\layer1_market\market_snapshot_service.py:62-64
+    class=MarketSnapshotService
+    method=startup
+[IMPLEMENTATION] backend_v2\layer1_market\sub_clean.py:164-224
+    class=DynamicSubscriptionManager
+    method=startup
+[IMPLEMENTATION] backend_v2\layer1_market\sub_clean.py:260-261
+    class=DynamicSubscriptionManager
+    method=start
+[IMPLEMENTATION] backend_v2\layer1_market\subscription_manager.py:145-217
+    class=DynamicSubscriptionManager
+    method=startup
+[IMPLEMENTATION] backend_v2\layer1_market\subscription_manager.py:273-274
+    class=DynamicSubscriptionManager
+    method=start
+[IMPLEMENTATION] backend_v2\mock_market\market_feed.py:18-22
+    class=MockMarketFeed
+    method=startup
+
+[TARGET] subscription_manager
+[IMPLEMENTATION] backend_v2\layer1_market\market_feed.py:334-369
+    class=WebsocketManager
+    method=start
+[IMPLEMENTATION] backend_v2\layer1_market\market_feed.py:371-376
+    class=WebsocketManager
+    method=startup
+[IMPLEMENTATION] backend_v2\layer1_market\market_snapshot_service.py:49-52
+    class=MarketSnapshotService
+    method=start
+[IMPLEMENTATION] backend_v2\layer1_market\market_snapshot_service.py:62-64
+    class=MarketSnapshotService
+    method=startup
+[IMPLEMENTATION] backend_v2\layer1_market\sub_clean.py:164-224
+    class=DynamicSubscriptionManager
+    method=startup
+[IMPLEMENTATION] backend_v2\layer1_market\sub_clean.py:260-261
+    class=DynamicSubscriptionManager
+    method=start
+[IMPLEMENTATION] backend_v2\layer1_market\subscription_manager.py:145-217
+    class=DynamicSubscriptionManager
+    method=startup
+[IMPLEMENTATION] backend_v2\layer1_market\subscription_manager.py:273-274
+    class=DynamicSubscriptionManager
+    method=start
+
+[TARGET] runtime_manager
+[IMPLEMENTATION] backend_v2\layer2_runtime\heartbeat.py:27-41
+    class=Heartbeat
+    method=start
+[IMPLEMENTATION] backend_v2\layer2_runtime\heartbeat.py:71-80
+    class=Heartbeat
+    method=stop
+[IMPLEMENTATION] backend_v2\layer2_runtime\runtime_manager.py:21-31
+    class=RuntimeManager
+    method=initialize
+[IMPLEMENTATION] backend_v2\layer2_runtime\runtime_manager.py:33-46
+    class=RuntimeManager
+    method=start
+[IMPLEMENTATION] backend_v2\layer2_runtime\runtime_manager.py:72-83
+    class=RuntimeManager
+    method=stop
+[IMPLEMENTATION] backend_v2\layer2_runtime\scheduler.py:111-126
+    class=Scheduler
+    method=start
+[IMPLEMENTATION] backend_v2\layer2_runtime\scheduler.py:246-247
+    class=Scheduler
+    method=stop
+
+[TARGET] scheduler
+[IMPLEMENTATION] backend_v2\engines\scheduler.py:85-90
+    class=Scheduler
+    method=start
+[IMPLEMENTATION] backend_v2\engines\scheduler.py:97-101
+    class=Scheduler
+    method=stop
+[IMPLEMENTATION] backend_v2\layer1_market\market_snapshot_service.py:49-52
+    class=MarketSnapshotService
+    method=start
+[IMPLEMENTATION] backend_v2\layer2_runtime\heartbeat.py:27-41
+    class=Heartbeat
+    method=start
+[IMPLEMENTATION] backend_v2\layer2_runtime\heartbeat.py:71-80
+    class=Heartbeat
+    method=stop
+[IMPLEMENTATION] backend_v2\layer2_runtime\runtime_manager.py:33-46
+    class=RuntimeManager
+    method=start
+[IMPLEMENTATION] backend_v2\layer2_runtime\runtime_manager.py:72-83
+    class=RuntimeManager
+    method=stop
+[IMPLEMENTATION] backend_v2\layer2_runtime\scheduler.py:108-109
+    class=Scheduler
+    method=register_task
+[IMPLEMENTATION] backend_v2\layer2_runtime\scheduler.py:111-126
+    class=Scheduler
+    method=start
+[IMPLEMENTATION] backend_v2\layer2_runtime\scheduler.py:246-247
+    class=Scheduler
+    method=stop
+
+[TARGET] heartbeat
+[IMPLEMENTATION] backend_v2\api\bot_log_service.py:457-469
+    class=BotLogService
+    method=start
+[IMPLEMENTATION] backend_v2\api\bot_log_service.py:471-493
+    class=BotLogService
+    method=stop
+[IMPLEMENTATION] backend_v2\layer2_runtime\heartbeat.py:27-41
+    class=Heartbeat
+    method=start
+[IMPLEMENTATION] backend_v2\layer2_runtime\heartbeat.py:71-80
+    class=Heartbeat
+    method=stop
+[IMPLEMENTATION] backend_v2\layer2_runtime\runtime_manager.py:33-46
+    class=RuntimeManager
+    method=start
+[IMPLEMENTATION] backend_v2\layer2_runtime\runtime_manager.py:72-83
+    class=RuntimeManager
+    method=stop
+[IMPLEMENTATION] backend_v2\layer2_runtime\scheduler.py:111-126
+    class=Scheduler
+    method=start
+[IMPLEMENTATION] backend_v2\layer2_runtime\scheduler.py:246-247
+    class=Scheduler
+    method=stop
+
+==============================================================================================================
+2. EXACT TARGET METHOD BODIES
+==============================================================================================================
+
+[METHOD BODY] market_feed
+    file=backend_v2\core\current_decision_service.py
+    class=CurrentDecisionService
+    method=start
+    lines=988-1000
+[BODY NODE] line=989 type=Expr
+    'Start the service: subscribe to events and start expiry checker.'
+[BODY NODE] line=990 type=If
+    if self._started:
+    return
+[BODY NODE] line=992 type=Expr
+    self._subscribe()
+[BODY NODE] line=993 type=Expr
+    self._sync_with_market_state()
+[BODY NODE] line=994 type=Try
+    try:
+    loop = asyncio.get_running_loop()
+    loop.create_task(self._signal_expiry_loop())
+except RuntimeError:
+    pass
+[BODY NODE] line=999 type=Assign
+    self._started = True
+[BODY NODE] line=1000 type=Expr
+    logger.info('✅ CurrentDecisionService started — subscribed to %d event types', len(self._subscriptions))
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] market_feed
+[WARNING] line=992 receiver=self method=_subscribe
+    self._subscribe()
+[WARNING] line=1000 receiver=logger method=info
+    logger.info('✅ CurrentDecisionService started — subscribed to %d event types', len(self._subscriptions))
+[WARNING] line=995 receiver=asyncio method=get_running_loop
+    asyncio.get_running_loop()
+[WARNING] line=996 receiver=loop method=create_task
+    loop.create_task(self._signal_expiry_loop())
+
+[SAFETY-SENSITIVE INTERNAL CALLS] market_feed
+[WARNING] backend_v2\core\current_decision_service.py:992
+    terms=['subscribe']
+    self._subscribe()
+[WARNING] backend_v2\core\current_decision_service.py:1000
+    terms=['subscription', 'subscribe']
+    logger.info('✅ CurrentDecisionService started — subscribed to %d event types', len(self._subscriptions))
+[WARNING] backend_v2\core\current_decision_service.py:995
+    terms=['asyncio']
+    asyncio.get_running_loop()
+[WARNING] backend_v2\core\current_decision_service.py:996
+    terms=['create_task']
+    loop.create_task(self._signal_expiry_loop())
+[WARNING] backend_v2\core\current_decision_service.py:1000
+    terms=['subscription']
+    len(self._subscriptions)
+
+[METHOD BODY] market_feed
+    file=backend_v2\core\engine_trace.py
+    class=EngineTraceRecorder
+    method=start
+    lines=254-262
+[BODY NODE] line=255 type=If
+    if self._started:
+    return
+[BODY NODE] line=257 type=For
+    for event_type in OBSERVED_EVENTS:
+    callback = self._make_callback(event_type)
+    event_bus.subscribe(event_type, callback)
+    self._subscriptions[event_type] = callback
+[BODY NODE] line=261 type=Assign
+    self._started = True
+[BODY NODE] line=262 type=Expr
+    logger.info('EngineTraceRecorder started with %d subscriptions', len(self._subscriptions))
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] market_feed
+[WARNING] line=259 receiver=event_bus method=subscribe
+    event_bus.subscribe(event_type, callback)
+
+[SAFETY-SENSITIVE INTERNAL CALLS] market_feed
+[WARNING] backend_v2\core\engine_trace.py:262
+    terms=['order', 'subscription']
+    logger.info('EngineTraceRecorder started with %d subscriptions', len(self._subscriptions))
+[WARNING] backend_v2\core\engine_trace.py:259
+    terms=['subscribe']
+    event_bus.subscribe(event_type, callback)
+[WARNING] backend_v2\core\engine_trace.py:262
+    terms=['subscription']
+    len(self._subscriptions)
+
+[METHOD BODY] market_feed
+    file=backend_v2\layer1_market\market_feed.py
+    class=WebsocketManager
+    method=start
+    lines=334-369
+[BODY NODE] line=335 type=Expr
+    'Start the WebSocket connection.'
+[BODY NODE] line=336 type=Expr
+    print('WebsocketManager.start() CALLED')
+[BODY NODE] line=337 type=Expr
+    log_index('WebsocketManager.start() CALLED')
+[BODY NODE] line=338 type=Expr
+    print(f'\n[DIAG:ws.start] CALLED running={self.running} api_key_set={settings.KITE_API_KEY is not None} thread={threading.current_thread().name}')
+[BODY NODE] line=339 type=If
+    if self.running:
+    logger.warning('⚠️ WebSocket already running')
+    return True
+[BODY NODE] line=343 type=Assign
+    self.running = True
+[BODY NODE] line=344 type=Expr
+    self._stop_event.clear()
+[BODY NODE] line=345 type=Expr
+    self._set_connection_state(ConnectionState.INITIALIZING)
+[BODY NODE] line=347 type=Expr
+    print(f'[DIAG:ws.start] Calling _validate_session...')
+[BODY NODE] line=348 type=If
+    if not self._validate_session():
+    print(f'[DIAG:ws.start] FAILED at _validate_session')
+    self.running = False
+    return False
+[BODY NODE] line=353 type=Expr
+    print(f'[DIAG:ws.start] _validate_session OK, calling _create_ticker...')
+[BODY NODE] line=354 type=If
+    if not self._create_ticker():
+    print(f'[DIAG:ws.start] FAILED at _create_ticker')
+    self.running = False
+    return False
+[BODY NODE] line=359 type=Expr
+    print(f'[DIAG:ws.start] _create_ticker OK, calling _connect_with_timeout...')
+[BODY NODE] line=360 type=If
+    if not self._connect_with_timeout():
+    print(f'[DIAG:ws.start] FAILED at _connect_with_timeout')
+    self.running = False
+    self._set_connection_state(ConnectionState.FAILED)
+    return False
+[BODY NODE] line=366 type=Expr
+    print(f'[DIAG:ws.start] SUCCESS! Websocket fully connected and subscribed.')
+[BODY NODE] line=367 type=Expr
+    self._start_health_monitor()
+[BODY NODE] line=368 type=Expr
+    logger.info('✅ WebSocket Manager started successfully')
+[BODY NODE] line=369 type=Return
+    return True
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] market_feed
+[WARNING] line=336 receiver=None method=print
+    print('WebsocketManager.start() CALLED')
+[WARNING] line=337 receiver=None method=log_index
+    log_index('WebsocketManager.start() CALLED')
+[WARNING] line=338 receiver=None method=print
+    print(f'\n[DIAG:ws.start] CALLED running={self.running} api_key_set={settings.KITE_API_KEY is not None} thread={threading.current_thread().name}')
+[WARNING] line=366 receiver=None method=print
+    print(f'[DIAG:ws.start] SUCCESS! Websocket fully connected and subscribed.')
+[WARNING] line=368 receiver=logger method=info
+    logger.info('✅ WebSocket Manager started successfully')
+[WARNING] line=340 receiver=logger method=warning
+    logger.warning('⚠️ WebSocket already running')
+[WARNING] line=338 receiver=threading method=current_thread
+    threading.current_thread()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] market_feed
+[WARNING] backend_v2\layer1_market\market_feed.py:336
+    terms=['websocket']
+    print('WebsocketManager.start() CALLED')
+[WARNING] backend_v2\layer1_market\market_feed.py:337
+    terms=['websocket']
+    log_index('WebsocketManager.start() CALLED')
+[WARNING] backend_v2\layer1_market\market_feed.py:338
+    terms=['threading', 'thread', 'kite']
+    print(f'\n[DIAG:ws.start] CALLED running={self.running} api_key_set={settings.KITE_API_KEY is not None} thread={threading.current_thread().name}')
+[WARNING] backend_v2\layer1_market\market_feed.py:345
+    terms=['connect']
+    self._set_connection_state(ConnectionState.INITIALIZING)
+[WARNING] backend_v2\layer1_market\market_feed.py:359
+    terms=['connect']
+    print(f'[DIAG:ws.start] _create_ticker OK, calling _connect_with_timeout...')
+[WARNING] backend_v2\layer1_market\market_feed.py:366
+    terms=['websocket', 'subscribe', 'connect']
+    print(f'[DIAG:ws.start] SUCCESS! Websocket fully connected and subscribed.')
+[WARNING] backend_v2\layer1_market\market_feed.py:368
+    terms=['websocket']
+    logger.info('✅ WebSocket Manager started successfully')
+[WARNING] backend_v2\layer1_market\market_feed.py:340
+    terms=['websocket']
+    logger.warning('⚠️ WebSocket already running')
+[WARNING] backend_v2\layer1_market\market_feed.py:360
+    terms=['connect']
+    self._connect_with_timeout()
+[WARNING] backend_v2\layer1_market\market_feed.py:361
+    terms=['connect']
+    print(f'[DIAG:ws.start] FAILED at _connect_with_timeout')
+[WARNING] backend_v2\layer1_market\market_feed.py:363
+    terms=['connect']
+    self._set_connection_state(ConnectionState.FAILED)
+[WARNING] backend_v2\layer1_market\market_feed.py:338
+    terms=['threading', 'thread']
+    threading.current_thread()
+
+[METHOD BODY] market_feed
+    file=backend_v2\layer1_market\market_feed.py
+    class=WebsocketManager
+    method=startup
+    lines=371-376
+[BODY NODE] line=372 type=Expr
+    'Async-compatible startup method (required by Layer 0).'
+[BODY NODE] line=373 type=Expr
+    print(f'[DIAG:ws.startup] CALLED delegating to start()')
+[BODY NODE] line=374 type=Assign
+    result = self.start()
+[BODY NODE] line=375 type=Expr
+    print(f'[DIAG:ws.startup] start() returned {result}')
+[BODY NODE] line=376 type=Return
+    return result
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] market_feed
+[WARNING] line=374 receiver=self method=start
+    self.start()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] market_feed
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] market_feed
+    file=backend_v2\layer1_market\market_snapshot_service.py
+    class=MarketSnapshotService
+    method=start
+    lines=49-52
+[BODY NODE] line=50 type=Expr
+    'Prepare the service (no-op; saves are driven by the scheduler).'
+[BODY NODE] line=51 type=Assign
+    self._running = True
+[BODY NODE] line=52 type=Expr
+    logger.info('MarketSnapshotService ready (save interval=%ss)', _SAVE_INTERVAL_SECONDS)
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] market_feed
+[PASS] No internal runtime-sensitive call was found in this method body.
+
+[SAFETY-SENSITIVE INTERNAL CALLS] market_feed
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] market_feed
+    file=backend_v2\layer1_market\market_snapshot_service.py
+    class=MarketSnapshotService
+    method=startup
+    lines=62-64
+[BODY NODE] line=63 type=Expr
+    'Lifecycle-compatible startup alias.'
+[BODY NODE] line=64 type=Expr
+    self.start()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] market_feed
+[WARNING] line=64 receiver=self method=start
+    self.start()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] market_feed
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] market_feed
+    file=backend_v2\layer1_market\sub_clean.py
+    class=DynamicSubscriptionManager
+    method=startup
+    lines=164-224
+[BODY NODE] line=165 type=Expr
+    'Start the subscription manager and schedule the monitor_and_update async task.\n        Required by SchedulerRuntime._invoke for market_open phase.'
+[BODY NODE] line=167 type=If
+    if self._running:
+    logger.warning('Subscription manager already running')
+    return
+[BODY NODE] line=171 type=Assign
+    self._running = True
+[BODY NODE] line=172 type=Expr
+    self._stop_event.clear()
+[BODY NODE] line=173 type=Expr
+    logger.info('Starting Subscription Manager async monitor task...')
+[BODY NODE] line=179 type=Assign
+    nifty_token = self.indices.get('NIFTY')
+[BODY NODE] line=180 type=Assign
+    wait_start = time.time()
+[BODY NODE] line=181 type=Assign
+    wait_max = 15.0
+[BODY NODE] line=182 type=Assign
+    spot_arrived = False
+[BODY NODE] line=183 type=While
+    while time.time() - wait_start < wait_max:
+    spot = LIVE_QUOTES.get(nifty_token, {}).get('ltp') if nifty_token else None
+    if spot and spot > 0:
+        spot_arrived = True
+        logger.info('[OK] NIFTY spot arrived (%s) after %.1fs', spot, time.time() - wait_start)
+        break
+    time.sleep(0.5)
+[BODY NODE] line=191 type=If
+    if not spot_arrived:
+    logger.warning('[WARN] NIFTY spot did not arrive within %ss timeout. Will subscribe when monitor_and_update runs.', wait_max)
+[BODY NODE] line=195 type=Try
+    try:
+    initial_tokens = self._compute_required_tokens()
+    if initial_tokens:
+        self.ws_manager.subscribe(list(initial_tokens))
+        self.managed_tokens.update(initial_tokens)
+        logger.info('[OK] Performed immediate initial option subscriptions', extra={'count': len(initial_tokens)})
+    else:
+        logger.warning('[WARN] Initial subscription computation returned 0 tokens (spot=%s). Will retry in monitor_and_update loop.', spot_arrived)
+except Exception:
+    logger.exception('Initial subscription computation failed')
+[BODY NODE] line=207 type=Try
+    try:
+    loop = asyncio.get_running_loop()
+    self._monitor_task = asyncio.create_task(self.monitor_and_update())
+    logger.info('Subscription Manager async task scheduled on running loop')
+except RuntimeError:
+    logger.info('No running event loop, launching subscription manager in separate thread')
+    self._executor = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix='subscription_monitor')
+
+    def run_monitor():
+        try:
+            asyncio.run(self.monitor_and_update())
+        except Exception:
+            logger.exception('Subscription monitor thread encountered an error')
+    self._monitor_thread = threading.Thread(target=run_monitor, daemon=True, name='SubscriptionManagerMonitorThread')
+    self._monitor_thread.start()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] market_feed
+[WARNING] line=192 receiver=logger method=warning
+    logger.warning('[WARN] NIFTY spot did not arrive within %ss timeout. Will subscribe when monitor_and_update runs.', wait_max)
+[WARNING] line=208 receiver=asyncio method=get_running_loop
+    asyncio.get_running_loop()
+[WARNING] line=210 receiver=asyncio method=create_task
+    asyncio.create_task(self.monitor_and_update())
+[WARNING] line=198 receiver=self.ws_manager method=subscribe
+    self.ws_manager.subscribe(list(initial_tokens))
+[WARNING] line=214 receiver=logger method=info
+    logger.info('No running event loop, launching subscription manager in separate thread')
+[WARNING] line=215 receiver=concurrent.futures method=ThreadPoolExecutor
+    concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix='subscription_monitor')
+[WARNING] line=223 receiver=threading method=Thread
+    threading.Thread(target=run_monitor, daemon=True, name='SubscriptionManagerMonitorThread')
+[WARNING] line=224 receiver=self._monitor_thread method=start
+    self._monitor_thread.start()
+[WARNING] line=219 receiver=asyncio method=run
+    asyncio.run(self.monitor_and_update())
+[WARNING] line=221 receiver=logger method=exception
+    logger.exception('Subscription monitor thread encountered an error')
+
+[SAFETY-SENSITIVE INTERNAL CALLS] market_feed
+[WARNING] backend_v2\layer1_market\sub_clean.py:173
+    terms=['subscription']
+    logger.info('Starting Subscription Manager async monitor task...')
+[WARNING] backend_v2\layer1_market\sub_clean.py:168
+    terms=['subscription']
+    logger.warning('Subscription manager already running')
+[WARNING] backend_v2\layer1_market\sub_clean.py:192
+    terms=['subscribe']
+    logger.warning('[WARN] NIFTY spot did not arrive within %ss timeout. Will subscribe when monitor_and_update runs.', wait_max)
+[WARNING] backend_v2\layer1_market\sub_clean.py:208
+    terms=['asyncio']
+    asyncio.get_running_loop()
+[WARNING] backend_v2\layer1_market\sub_clean.py:210
+    terms=['asyncio', 'create_task']
+    asyncio.create_task(self.monitor_and_update())
+[WARNING] backend_v2\layer1_market\sub_clean.py:211
+    terms=['subscription']
+    logger.info('Subscription Manager async task scheduled on running loop')
+[WARNING] backend_v2\layer1_market\sub_clean.py:198
+    terms=['subscribe']
+    self.ws_manager.subscribe(list(initial_tokens))
+[WARNING] backend_v2\layer1_market\sub_clean.py:200
+    terms=['subscription']
+    logger.info('[OK] Performed immediate initial option subscriptions', extra={'count': len(initial_tokens)})
+[WARNING] backend_v2\layer1_market\sub_clean.py:202
+    terms=['subscription']
+    logger.warning('[WARN] Initial subscription computation returned 0 tokens (spot=%s). Will retry in monitor_and_update loop.', spot_arrived)
+[WARNING] backend_v2\layer1_market\sub_clean.py:204
+    terms=['subscription']
+    logger.exception('Initial subscription computation failed')
+[WARNING] backend_v2\layer1_market\sub_clean.py:214
+    terms=['subscription', 'thread']
+    logger.info('No running event loop, launching subscription manager in separate thread')
+[WARNING] backend_v2\layer1_market\sub_clean.py:215
+    terms=['subscription', 'thread']
+    concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix='subscription_monitor')
+[WARNING] backend_v2\layer1_market\sub_clean.py:223
+    terms=['subscription', 'threading', 'thread']
+    threading.Thread(target=run_monitor, daemon=True, name='SubscriptionManagerMonitorThread')
+[WARNING] backend_v2\layer1_market\sub_clean.py:224
+    terms=['thread']
+    self._monitor_thread.start()
+[WARNING] backend_v2\layer1_market\sub_clean.py:219
+    terms=['asyncio']
+    asyncio.run(self.monitor_and_update())
+[WARNING] backend_v2\layer1_market\sub_clean.py:221
+    terms=['subscription', 'thread']
+    logger.exception('Subscription monitor thread encountered an error')
+
+[METHOD BODY] market_feed
+    file=backend_v2\layer1_market\sub_clean.py
+    class=DynamicSubscriptionManager
+    method=start
+    lines=260-261
+[BODY NODE] line=261 type=Return
+    return self.startup()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] market_feed
+[WARNING] line=261 receiver=self method=startup
+    self.startup()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] market_feed
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] market_feed
+    file=backend_v2\layer1_market\subscription_manager.py
+    class=DynamicSubscriptionManager
+    method=startup
+    lines=145-217
+[BODY NODE] line=146 type=Expr
+    'Start the subscription manager and schedule the monitor_and_update async task.\n        Required by SchedulerRuntime._invoke for market_open phase.'
+[BODY NODE] line=148 type=If
+    if self._running:
+    logger.warning('Subscription manager already running')
+    return
+[BODY NODE] line=152 type=Assign
+    self._running = True
+[BODY NODE] line=153 type=Expr
+    self._stop_event.clear()
+[BODY NODE] line=154 type=Expr
+    logger.info('Starting Subscription Manager async monitor task...')
+[BODY NODE] line=158 type=Assign
+    wait_start = time.time()
+[BODY NODE] line=159 type=Assign
+    wait_max = 15.0
+[BODY NODE] line=160 type=Assign
+    spots_ok = 0
+[BODY NODE] line=161 type=While
+    while time.time() - wait_start < wait_max:
+    with MARKET_STATE_LOCK:
+        all_ready = True
+        spot_values = {}
+        for symbol, token in self.underlyings.items():
+            quote = None
+            for key in underlying_registry.get_live_quote_keys(symbol):
+                quote = LIVE_QUOTES.get(key)
+                if quote:
+                    break
+            ltp = quote.get('ltp') if quote else None
+            if ltp is None or ltp <= 0:
+                all_ready = False
+                break
+            spot_values[symbol] = ltp
+        if all_ready:
+            spots_ok = len(spot_values)
+            logger.info('[OK] All %d indices arrived: %s', spots_ok, spot_values)
+            break
+    time.sleep(0.5)
+[BODY NODE] line=184 type=If
+    if spots_ok < len(self.underlyings):
+    logger.warning('[WARN] Indices arrived: %d/%d within %ss timeout. Will subscribe when monitor_and_update runs.', spots_ok, len(self.underlyings), wait_max)
+[BODY NODE] line=189 type=Try
+    try:
+    initial_tokens = self._compute_required_tokens()
+    if initial_tokens:
+        self.ws_manager.subscribe(list(initial_tokens))
+        self.managed_tokens.update(initial_tokens)
+        logger.info('[OK] Performed immediate initial option subscriptions', extra={'count': len(initial_tokens)})
+    else:
+        logger.warning('[WARN] Initial subscription computation returned 0 tokens. Will retry in monitor_and_update loop.')
+except Exception:
+    logger.exception('Initial subscription computation failed')
+[BODY NODE] line=201 type=Try
+    try:
+    loop = asyncio.get_running_loop()
+    self._monitor_task = asyncio.create_task(self.monitor_and_update())
+    logger.info('Subscription Manager async task scheduled on running loop')
+except RuntimeError:
+    logger.info('No running event loop, launching subscription manager in separate thread')
+    self._executor = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix='subscription_monitor')
+
+    def run_monitor():
+        try:
+            asyncio.run(self.monitor_and_update())
+        except Exception:
+            logger.exception('Subscription monitor thread encountered an error')
+    self._monitor_thread = threading.Thread(target=run_monitor, daemon=True, name='SubscriptionManagerMonitorThread')
+    self._monitor_thread.start()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] market_feed
+[WARNING] line=185 receiver=logger method=warning
+    logger.warning('[WARN] Indices arrived: %d/%d within %ss timeout. Will subscribe when monitor_and_update runs.', spots_ok, len(self.underlyings), wait_max)
+[WARNING] line=202 receiver=asyncio method=get_running_loop
+    asyncio.get_running_loop()
+[WARNING] line=203 receiver=asyncio method=create_task
+    asyncio.create_task(self.monitor_and_update())
+[WARNING] line=192 receiver=self.ws_manager method=subscribe
+    self.ws_manager.subscribe(list(initial_tokens))
+[WARNING] line=207 receiver=logger method=info
+    logger.info('No running event loop, launching subscription manager in separate thread')
+[WARNING] line=208 receiver=concurrent.futures method=ThreadPoolExecutor
+    concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix='subscription_monitor')
+[WARNING] line=216 receiver=threading method=Thread
+    threading.Thread(target=run_monitor, daemon=True, name='SubscriptionManagerMonitorThread')
+[WARNING] line=217 receiver=self._monitor_thread method=start
+    self._monitor_thread.start()
+[WARNING] line=212 receiver=asyncio method=run
+    asyncio.run(self.monitor_and_update())
+[WARNING] line=214 receiver=logger method=exception
+    logger.exception('Subscription monitor thread encountered an error')
+
+[SAFETY-SENSITIVE INTERNAL CALLS] market_feed
+[WARNING] backend_v2\layer1_market\subscription_manager.py:154
+    terms=['subscription']
+    logger.info('Starting Subscription Manager async monitor task...')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:149
+    terms=['subscription']
+    logger.warning('Subscription manager already running')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:185
+    terms=['subscribe']
+    logger.warning('[WARN] Indices arrived: %d/%d within %ss timeout. Will subscribe when monitor_and_update runs.', spots_ok, len(self.underlyings), wait_max)
+[WARNING] backend_v2\layer1_market\subscription_manager.py:202
+    terms=['asyncio']
+    asyncio.get_running_loop()
+[WARNING] backend_v2\layer1_market\subscription_manager.py:203
+    terms=['asyncio', 'create_task']
+    asyncio.create_task(self.monitor_and_update())
+[WARNING] backend_v2\layer1_market\subscription_manager.py:204
+    terms=['subscription']
+    logger.info('Subscription Manager async task scheduled on running loop')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:192
+    terms=['subscribe']
+    self.ws_manager.subscribe(list(initial_tokens))
+[WARNING] backend_v2\layer1_market\subscription_manager.py:194
+    terms=['subscription']
+    logger.info('[OK] Performed immediate initial option subscriptions', extra={'count': len(initial_tokens)})
+[WARNING] backend_v2\layer1_market\subscription_manager.py:196
+    terms=['subscription']
+    logger.warning('[WARN] Initial subscription computation returned 0 tokens. Will retry in monitor_and_update loop.')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:198
+    terms=['subscription']
+    logger.exception('Initial subscription computation failed')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:207
+    terms=['subscription', 'thread']
+    logger.info('No running event loop, launching subscription manager in separate thread')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:208
+    terms=['subscription', 'thread']
+    concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix='subscription_monitor')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:216
+    terms=['subscription', 'threading', 'thread']
+    threading.Thread(target=run_monitor, daemon=True, name='SubscriptionManagerMonitorThread')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:217
+    terms=['thread']
+    self._monitor_thread.start()
+[WARNING] backend_v2\layer1_market\subscription_manager.py:212
+    terms=['asyncio']
+    asyncio.run(self.monitor_and_update())
+[WARNING] backend_v2\layer1_market\subscription_manager.py:214
+    terms=['subscription', 'thread']
+    logger.exception('Subscription monitor thread encountered an error')
+
+[METHOD BODY] market_feed
+    file=backend_v2\layer1_market\subscription_manager.py
+    class=DynamicSubscriptionManager
+    method=start
+    lines=273-274
+[BODY NODE] line=274 type=Return
+    return self.startup()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] market_feed
+[WARNING] line=274 receiver=self method=startup
+    self.startup()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] market_feed
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] market_feed
+    file=backend_v2\mock_market\market_feed.py
+    class=MockMarketFeed
+    method=startup
+    lines=18-22
+[BODY NODE] line=19 type=Expr
+    'Start the mock market feed without opening any real network connections.'
+[BODY NODE] line=20 type=Assign
+    self.started = True
+[BODY NODE] line=21 type=Assign
+    self.running = True
+[BODY NODE] line=22 type=Expr
+    logger.info('✅ MockMarketFeed started in offline mode')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] market_feed
+[PASS] No internal runtime-sensitive call was found in this method body.
+
+[SAFETY-SENSITIVE INTERNAL CALLS] market_feed
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] subscription_manager
+    file=backend_v2\layer1_market\market_feed.py
+    class=WebsocketManager
+    method=start
+    lines=334-369
+[BODY NODE] line=335 type=Expr
+    'Start the WebSocket connection.'
+[BODY NODE] line=336 type=Expr
+    print('WebsocketManager.start() CALLED')
+[BODY NODE] line=337 type=Expr
+    log_index('WebsocketManager.start() CALLED')
+[BODY NODE] line=338 type=Expr
+    print(f'\n[DIAG:ws.start] CALLED running={self.running} api_key_set={settings.KITE_API_KEY is not None} thread={threading.current_thread().name}')
+[BODY NODE] line=339 type=If
+    if self.running:
+    logger.warning('⚠️ WebSocket already running')
+    return True
+[BODY NODE] line=343 type=Assign
+    self.running = True
+[BODY NODE] line=344 type=Expr
+    self._stop_event.clear()
+[BODY NODE] line=345 type=Expr
+    self._set_connection_state(ConnectionState.INITIALIZING)
+[BODY NODE] line=347 type=Expr
+    print(f'[DIAG:ws.start] Calling _validate_session...')
+[BODY NODE] line=348 type=If
+    if not self._validate_session():
+    print(f'[DIAG:ws.start] FAILED at _validate_session')
+    self.running = False
+    return False
+[BODY NODE] line=353 type=Expr
+    print(f'[DIAG:ws.start] _validate_session OK, calling _create_ticker...')
+[BODY NODE] line=354 type=If
+    if not self._create_ticker():
+    print(f'[DIAG:ws.start] FAILED at _create_ticker')
+    self.running = False
+    return False
+[BODY NODE] line=359 type=Expr
+    print(f'[DIAG:ws.start] _create_ticker OK, calling _connect_with_timeout...')
+[BODY NODE] line=360 type=If
+    if not self._connect_with_timeout():
+    print(f'[DIAG:ws.start] FAILED at _connect_with_timeout')
+    self.running = False
+    self._set_connection_state(ConnectionState.FAILED)
+    return False
+[BODY NODE] line=366 type=Expr
+    print(f'[DIAG:ws.start] SUCCESS! Websocket fully connected and subscribed.')
+[BODY NODE] line=367 type=Expr
+    self._start_health_monitor()
+[BODY NODE] line=368 type=Expr
+    logger.info('✅ WebSocket Manager started successfully')
+[BODY NODE] line=369 type=Return
+    return True
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] subscription_manager
+[WARNING] line=336 receiver=None method=print
+    print('WebsocketManager.start() CALLED')
+[WARNING] line=337 receiver=None method=log_index
+    log_index('WebsocketManager.start() CALLED')
+[WARNING] line=338 receiver=None method=print
+    print(f'\n[DIAG:ws.start] CALLED running={self.running} api_key_set={settings.KITE_API_KEY is not None} thread={threading.current_thread().name}')
+[WARNING] line=366 receiver=None method=print
+    print(f'[DIAG:ws.start] SUCCESS! Websocket fully connected and subscribed.')
+[WARNING] line=368 receiver=logger method=info
+    logger.info('✅ WebSocket Manager started successfully')
+[WARNING] line=340 receiver=logger method=warning
+    logger.warning('⚠️ WebSocket already running')
+[WARNING] line=338 receiver=threading method=current_thread
+    threading.current_thread()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] subscription_manager
+[WARNING] backend_v2\layer1_market\market_feed.py:336
+    terms=['websocket']
+    print('WebsocketManager.start() CALLED')
+[WARNING] backend_v2\layer1_market\market_feed.py:337
+    terms=['websocket']
+    log_index('WebsocketManager.start() CALLED')
+[WARNING] backend_v2\layer1_market\market_feed.py:338
+    terms=['threading', 'thread', 'kite']
+    print(f'\n[DIAG:ws.start] CALLED running={self.running} api_key_set={settings.KITE_API_KEY is not None} thread={threading.current_thread().name}')
+[WARNING] backend_v2\layer1_market\market_feed.py:345
+    terms=['connect']
+    self._set_connection_state(ConnectionState.INITIALIZING)
+[WARNING] backend_v2\layer1_market\market_feed.py:359
+    terms=['connect']
+    print(f'[DIAG:ws.start] _create_ticker OK, calling _connect_with_timeout...')
+[WARNING] backend_v2\layer1_market\market_feed.py:366
+    terms=['websocket', 'subscribe', 'connect']
+    print(f'[DIAG:ws.start] SUCCESS! Websocket fully connected and subscribed.')
+[WARNING] backend_v2\layer1_market\market_feed.py:368
+    terms=['websocket']
+    logger.info('✅ WebSocket Manager started successfully')
+[WARNING] backend_v2\layer1_market\market_feed.py:340
+    terms=['websocket']
+    logger.warning('⚠️ WebSocket already running')
+[WARNING] backend_v2\layer1_market\market_feed.py:360
+    terms=['connect']
+    self._connect_with_timeout()
+[WARNING] backend_v2\layer1_market\market_feed.py:361
+    terms=['connect']
+    print(f'[DIAG:ws.start] FAILED at _connect_with_timeout')
+[WARNING] backend_v2\layer1_market\market_feed.py:363
+    terms=['connect']
+    self._set_connection_state(ConnectionState.FAILED)
+[WARNING] backend_v2\layer1_market\market_feed.py:338
+    terms=['threading', 'thread']
+    threading.current_thread()
+
+[METHOD BODY] subscription_manager
+    file=backend_v2\layer1_market\market_feed.py
+    class=WebsocketManager
+    method=startup
+    lines=371-376
+[BODY NODE] line=372 type=Expr
+    'Async-compatible startup method (required by Layer 0).'
+[BODY NODE] line=373 type=Expr
+    print(f'[DIAG:ws.startup] CALLED delegating to start()')
+[BODY NODE] line=374 type=Assign
+    result = self.start()
+[BODY NODE] line=375 type=Expr
+    print(f'[DIAG:ws.startup] start() returned {result}')
+[BODY NODE] line=376 type=Return
+    return result
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] subscription_manager
+[WARNING] line=374 receiver=self method=start
+    self.start()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] subscription_manager
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] subscription_manager
+    file=backend_v2\layer1_market\market_snapshot_service.py
+    class=MarketSnapshotService
+    method=start
+    lines=49-52
+[BODY NODE] line=50 type=Expr
+    'Prepare the service (no-op; saves are driven by the scheduler).'
+[BODY NODE] line=51 type=Assign
+    self._running = True
+[BODY NODE] line=52 type=Expr
+    logger.info('MarketSnapshotService ready (save interval=%ss)', _SAVE_INTERVAL_SECONDS)
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] subscription_manager
+[PASS] No internal runtime-sensitive call was found in this method body.
+
+[SAFETY-SENSITIVE INTERNAL CALLS] subscription_manager
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] subscription_manager
+    file=backend_v2\layer1_market\market_snapshot_service.py
+    class=MarketSnapshotService
+    method=startup
+    lines=62-64
+[BODY NODE] line=63 type=Expr
+    'Lifecycle-compatible startup alias.'
+[BODY NODE] line=64 type=Expr
+    self.start()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] subscription_manager
+[WARNING] line=64 receiver=self method=start
+    self.start()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] subscription_manager
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] subscription_manager
+    file=backend_v2\layer1_market\sub_clean.py
+    class=DynamicSubscriptionManager
+    method=startup
+    lines=164-224
+[BODY NODE] line=165 type=Expr
+    'Start the subscription manager and schedule the monitor_and_update async task.\n        Required by SchedulerRuntime._invoke for market_open phase.'
+[BODY NODE] line=167 type=If
+    if self._running:
+    logger.warning('Subscription manager already running')
+    return
+[BODY NODE] line=171 type=Assign
+    self._running = True
+[BODY NODE] line=172 type=Expr
+    self._stop_event.clear()
+[BODY NODE] line=173 type=Expr
+    logger.info('Starting Subscription Manager async monitor task...')
+[BODY NODE] line=179 type=Assign
+    nifty_token = self.indices.get('NIFTY')
+[BODY NODE] line=180 type=Assign
+    wait_start = time.time()
+[BODY NODE] line=181 type=Assign
+    wait_max = 15.0
+[BODY NODE] line=182 type=Assign
+    spot_arrived = False
+[BODY NODE] line=183 type=While
+    while time.time() - wait_start < wait_max:
+    spot = LIVE_QUOTES.get(nifty_token, {}).get('ltp') if nifty_token else None
+    if spot and spot > 0:
+        spot_arrived = True
+        logger.info('[OK] NIFTY spot arrived (%s) after %.1fs', spot, time.time() - wait_start)
+        break
+    time.sleep(0.5)
+[BODY NODE] line=191 type=If
+    if not spot_arrived:
+    logger.warning('[WARN] NIFTY spot did not arrive within %ss timeout. Will subscribe when monitor_and_update runs.', wait_max)
+[BODY NODE] line=195 type=Try
+    try:
+    initial_tokens = self._compute_required_tokens()
+    if initial_tokens:
+        self.ws_manager.subscribe(list(initial_tokens))
+        self.managed_tokens.update(initial_tokens)
+        logger.info('[OK] Performed immediate initial option subscriptions', extra={'count': len(initial_tokens)})
+    else:
+        logger.warning('[WARN] Initial subscription computation returned 0 tokens (spot=%s). Will retry in monitor_and_update loop.', spot_arrived)
+except Exception:
+    logger.exception('Initial subscription computation failed')
+[BODY NODE] line=207 type=Try
+    try:
+    loop = asyncio.get_running_loop()
+    self._monitor_task = asyncio.create_task(self.monitor_and_update())
+    logger.info('Subscription Manager async task scheduled on running loop')
+except RuntimeError:
+    logger.info('No running event loop, launching subscription manager in separate thread')
+    self._executor = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix='subscription_monitor')
+
+    def run_monitor():
+        try:
+            asyncio.run(self.monitor_and_update())
+        except Exception:
+            logger.exception('Subscription monitor thread encountered an error')
+    self._monitor_thread = threading.Thread(target=run_monitor, daemon=True, name='SubscriptionManagerMonitorThread')
+    self._monitor_thread.start()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] subscription_manager
+[WARNING] line=192 receiver=logger method=warning
+    logger.warning('[WARN] NIFTY spot did not arrive within %ss timeout. Will subscribe when monitor_and_update runs.', wait_max)
+[WARNING] line=208 receiver=asyncio method=get_running_loop
+    asyncio.get_running_loop()
+[WARNING] line=210 receiver=asyncio method=create_task
+    asyncio.create_task(self.monitor_and_update())
+[WARNING] line=198 receiver=self.ws_manager method=subscribe
+    self.ws_manager.subscribe(list(initial_tokens))
+[WARNING] line=214 receiver=logger method=info
+    logger.info('No running event loop, launching subscription manager in separate thread')
+[WARNING] line=215 receiver=concurrent.futures method=ThreadPoolExecutor
+    concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix='subscription_monitor')
+[WARNING] line=223 receiver=threading method=Thread
+    threading.Thread(target=run_monitor, daemon=True, name='SubscriptionManagerMonitorThread')
+[WARNING] line=224 receiver=self._monitor_thread method=start
+    self._monitor_thread.start()
+[WARNING] line=219 receiver=asyncio method=run
+    asyncio.run(self.monitor_and_update())
+[WARNING] line=221 receiver=logger method=exception
+    logger.exception('Subscription monitor thread encountered an error')
+
+[SAFETY-SENSITIVE INTERNAL CALLS] subscription_manager
+[WARNING] backend_v2\layer1_market\sub_clean.py:173
+    terms=['subscription']
+    logger.info('Starting Subscription Manager async monitor task...')
+[WARNING] backend_v2\layer1_market\sub_clean.py:168
+    terms=['subscription']
+    logger.warning('Subscription manager already running')
+[WARNING] backend_v2\layer1_market\sub_clean.py:192
+    terms=['subscribe']
+    logger.warning('[WARN] NIFTY spot did not arrive within %ss timeout. Will subscribe when monitor_and_update runs.', wait_max)
+[WARNING] backend_v2\layer1_market\sub_clean.py:208
+    terms=['asyncio']
+    asyncio.get_running_loop()
+[WARNING] backend_v2\layer1_market\sub_clean.py:210
+    terms=['asyncio', 'create_task']
+    asyncio.create_task(self.monitor_and_update())
+[WARNING] backend_v2\layer1_market\sub_clean.py:211
+    terms=['subscription']
+    logger.info('Subscription Manager async task scheduled on running loop')
+[WARNING] backend_v2\layer1_market\sub_clean.py:198
+    terms=['subscribe']
+    self.ws_manager.subscribe(list(initial_tokens))
+[WARNING] backend_v2\layer1_market\sub_clean.py:200
+    terms=['subscription']
+    logger.info('[OK] Performed immediate initial option subscriptions', extra={'count': len(initial_tokens)})
+[WARNING] backend_v2\layer1_market\sub_clean.py:202
+    terms=['subscription']
+    logger.warning('[WARN] Initial subscription computation returned 0 tokens (spot=%s). Will retry in monitor_and_update loop.', spot_arrived)
+[WARNING] backend_v2\layer1_market\sub_clean.py:204
+    terms=['subscription']
+    logger.exception('Initial subscription computation failed')
+[WARNING] backend_v2\layer1_market\sub_clean.py:214
+    terms=['subscription', 'thread']
+    logger.info('No running event loop, launching subscription manager in separate thread')
+[WARNING] backend_v2\layer1_market\sub_clean.py:215
+    terms=['subscription', 'thread']
+    concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix='subscription_monitor')
+[WARNING] backend_v2\layer1_market\sub_clean.py:223
+    terms=['subscription', 'threading', 'thread']
+    threading.Thread(target=run_monitor, daemon=True, name='SubscriptionManagerMonitorThread')
+[WARNING] backend_v2\layer1_market\sub_clean.py:224
+    terms=['thread']
+    self._monitor_thread.start()
+[WARNING] backend_v2\layer1_market\sub_clean.py:219
+    terms=['asyncio']
+    asyncio.run(self.monitor_and_update())
+[WARNING] backend_v2\layer1_market\sub_clean.py:221
+    terms=['subscription', 'thread']
+    logger.exception('Subscription monitor thread encountered an error')
+
+[METHOD BODY] subscription_manager
+    file=backend_v2\layer1_market\sub_clean.py
+    class=DynamicSubscriptionManager
+    method=start
+    lines=260-261
+[BODY NODE] line=261 type=Return
+    return self.startup()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] subscription_manager
+[WARNING] line=261 receiver=self method=startup
+    self.startup()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] subscription_manager
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] subscription_manager
+    file=backend_v2\layer1_market\subscription_manager.py
+    class=DynamicSubscriptionManager
+    method=startup
+    lines=145-217
+[BODY NODE] line=146 type=Expr
+    'Start the subscription manager and schedule the monitor_and_update async task.\n        Required by SchedulerRuntime._invoke for market_open phase.'
+[BODY NODE] line=148 type=If
+    if self._running:
+    logger.warning('Subscription manager already running')
+    return
+[BODY NODE] line=152 type=Assign
+    self._running = True
+[BODY NODE] line=153 type=Expr
+    self._stop_event.clear()
+[BODY NODE] line=154 type=Expr
+    logger.info('Starting Subscription Manager async monitor task...')
+[BODY NODE] line=158 type=Assign
+    wait_start = time.time()
+[BODY NODE] line=159 type=Assign
+    wait_max = 15.0
+[BODY NODE] line=160 type=Assign
+    spots_ok = 0
+[BODY NODE] line=161 type=While
+    while time.time() - wait_start < wait_max:
+    with MARKET_STATE_LOCK:
+        all_ready = True
+        spot_values = {}
+        for symbol, token in self.underlyings.items():
+            quote = None
+            for key in underlying_registry.get_live_quote_keys(symbol):
+                quote = LIVE_QUOTES.get(key)
+                if quote:
+                    break
+            ltp = quote.get('ltp') if quote else None
+            if ltp is None or ltp <= 0:
+                all_ready = False
+                break
+            spot_values[symbol] = ltp
+        if all_ready:
+            spots_ok = len(spot_values)
+            logger.info('[OK] All %d indices arrived: %s', spots_ok, spot_values)
+            break
+    time.sleep(0.5)
+[BODY NODE] line=184 type=If
+    if spots_ok < len(self.underlyings):
+    logger.warning('[WARN] Indices arrived: %d/%d within %ss timeout. Will subscribe when monitor_and_update runs.', spots_ok, len(self.underlyings), wait_max)
+[BODY NODE] line=189 type=Try
+    try:
+    initial_tokens = self._compute_required_tokens()
+    if initial_tokens:
+        self.ws_manager.subscribe(list(initial_tokens))
+        self.managed_tokens.update(initial_tokens)
+        logger.info('[OK] Performed immediate initial option subscriptions', extra={'count': len(initial_tokens)})
+    else:
+        logger.warning('[WARN] Initial subscription computation returned 0 tokens. Will retry in monitor_and_update loop.')
+except Exception:
+    logger.exception('Initial subscription computation failed')
+[BODY NODE] line=201 type=Try
+    try:
+    loop = asyncio.get_running_loop()
+    self._monitor_task = asyncio.create_task(self.monitor_and_update())
+    logger.info('Subscription Manager async task scheduled on running loop')
+except RuntimeError:
+    logger.info('No running event loop, launching subscription manager in separate thread')
+    self._executor = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix='subscription_monitor')
+
+    def run_monitor():
+        try:
+            asyncio.run(self.monitor_and_update())
+        except Exception:
+            logger.exception('Subscription monitor thread encountered an error')
+    self._monitor_thread = threading.Thread(target=run_monitor, daemon=True, name='SubscriptionManagerMonitorThread')
+    self._monitor_thread.start()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] subscription_manager
+[WARNING] line=185 receiver=logger method=warning
+    logger.warning('[WARN] Indices arrived: %d/%d within %ss timeout. Will subscribe when monitor_and_update runs.', spots_ok, len(self.underlyings), wait_max)
+[WARNING] line=202 receiver=asyncio method=get_running_loop
+    asyncio.get_running_loop()
+[WARNING] line=203 receiver=asyncio method=create_task
+    asyncio.create_task(self.monitor_and_update())
+[WARNING] line=192 receiver=self.ws_manager method=subscribe
+    self.ws_manager.subscribe(list(initial_tokens))
+[WARNING] line=207 receiver=logger method=info
+    logger.info('No running event loop, launching subscription manager in separate thread')
+[WARNING] line=208 receiver=concurrent.futures method=ThreadPoolExecutor
+    concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix='subscription_monitor')
+[WARNING] line=216 receiver=threading method=Thread
+    threading.Thread(target=run_monitor, daemon=True, name='SubscriptionManagerMonitorThread')
+[WARNING] line=217 receiver=self._monitor_thread method=start
+    self._monitor_thread.start()
+[WARNING] line=212 receiver=asyncio method=run
+    asyncio.run(self.monitor_and_update())
+[WARNING] line=214 receiver=logger method=exception
+    logger.exception('Subscription monitor thread encountered an error')
+
+[SAFETY-SENSITIVE INTERNAL CALLS] subscription_manager
+[WARNING] backend_v2\layer1_market\subscription_manager.py:154
+    terms=['subscription']
+    logger.info('Starting Subscription Manager async monitor task...')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:149
+    terms=['subscription']
+    logger.warning('Subscription manager already running')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:185
+    terms=['subscribe']
+    logger.warning('[WARN] Indices arrived: %d/%d within %ss timeout. Will subscribe when monitor_and_update runs.', spots_ok, len(self.underlyings), wait_max)
+[WARNING] backend_v2\layer1_market\subscription_manager.py:202
+    terms=['asyncio']
+    asyncio.get_running_loop()
+[WARNING] backend_v2\layer1_market\subscription_manager.py:203
+    terms=['asyncio', 'create_task']
+    asyncio.create_task(self.monitor_and_update())
+[WARNING] backend_v2\layer1_market\subscription_manager.py:204
+    terms=['subscription']
+    logger.info('Subscription Manager async task scheduled on running loop')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:192
+    terms=['subscribe']
+    self.ws_manager.subscribe(list(initial_tokens))
+[WARNING] backend_v2\layer1_market\subscription_manager.py:194
+    terms=['subscription']
+    logger.info('[OK] Performed immediate initial option subscriptions', extra={'count': len(initial_tokens)})
+[WARNING] backend_v2\layer1_market\subscription_manager.py:196
+    terms=['subscription']
+    logger.warning('[WARN] Initial subscription computation returned 0 tokens. Will retry in monitor_and_update loop.')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:198
+    terms=['subscription']
+    logger.exception('Initial subscription computation failed')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:207
+    terms=['subscription', 'thread']
+    logger.info('No running event loop, launching subscription manager in separate thread')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:208
+    terms=['subscription', 'thread']
+    concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix='subscription_monitor')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:216
+    terms=['subscription', 'threading', 'thread']
+    threading.Thread(target=run_monitor, daemon=True, name='SubscriptionManagerMonitorThread')
+[WARNING] backend_v2\layer1_market\subscription_manager.py:217
+    terms=['thread']
+    self._monitor_thread.start()
+[WARNING] backend_v2\layer1_market\subscription_manager.py:212
+    terms=['asyncio']
+    asyncio.run(self.monitor_and_update())
+[WARNING] backend_v2\layer1_market\subscription_manager.py:214
+    terms=['subscription', 'thread']
+    logger.exception('Subscription monitor thread encountered an error')
+
+[METHOD BODY] subscription_manager
+    file=backend_v2\layer1_market\subscription_manager.py
+    class=DynamicSubscriptionManager
+    method=start
+    lines=273-274
+[BODY NODE] line=274 type=Return
+    return self.startup()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] subscription_manager
+[WARNING] line=274 receiver=self method=startup
+    self.startup()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] subscription_manager
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] runtime_manager
+    file=backend_v2\layer2_runtime\heartbeat.py
+    class=Heartbeat
+    method=start
+    lines=27-41
+[BODY NODE] line=28 type=If
+    if self.running:
+    return
+[BODY NODE] line=30 type=Try
+    try:
+    loop = asyncio.get_running_loop()
+except RuntimeError:
+    return
+[BODY NODE] line=35 type=Assign
+    self._task = loop.create_task(self._run())
+[BODY NODE] line=36 type=Assign
+    self.running = True
+[BODY NODE] line=37 type=If
+    if self.runtime_state:
+    self.runtime_state.heartbeat_status = 'RUNNING'
+    self.runtime_state.touch()
+[BODY NODE] line=40 type=If
+    if self.monitor:
+    self.monitor.update_status('Heartbeat', 'RUNNING')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] runtime_manager
+[WARNING] line=35 receiver=loop method=create_task
+    loop.create_task(self._run())
+[WARNING] line=31 receiver=asyncio method=get_running_loop
+    asyncio.get_running_loop()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] runtime_manager
+[WARNING] backend_v2\layer2_runtime\heartbeat.py:35
+    terms=['create_task']
+    loop.create_task(self._run())
+[WARNING] backend_v2\layer2_runtime\heartbeat.py:31
+    terms=['asyncio']
+    asyncio.get_running_loop()
+
+[METHOD BODY] runtime_manager
+    file=backend_v2\layer2_runtime\heartbeat.py
+    class=Heartbeat
+    method=stop
+    lines=71-80
+[BODY NODE] line=72 type=Assign
+    self.running = False
+[BODY NODE] line=73 type=If
+    if self._task:
+    self._task.cancel()
+    self._task = None
+[BODY NODE] line=76 type=If
+    if self.runtime_state:
+    self.runtime_state.heartbeat_status = 'STOPPED'
+    self.runtime_state.touch()
+[BODY NODE] line=79 type=If
+    if self.monitor:
+    self.monitor.update_status('Heartbeat', 'STOPPED')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] runtime_manager
+[PASS] No internal runtime-sensitive call was found in this method body.
+
+[SAFETY-SENSITIVE INTERNAL CALLS] runtime_manager
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] runtime_manager
+    file=backend_v2\layer2_runtime\runtime_manager.py
+    class=RuntimeManager
+    method=initialize
+    lines=21-31
+[BODY NODE] line=22 type=If
+    if self.status_value != 'NOT_STARTED':
+    return
+[BODY NODE] line=24 type=If
+    if self.runtime_state:
+    self.runtime_state.boot_time = time.time()
+    self.runtime_state.runtime_mode = 'INITIALIZED'
+    self.runtime_state.overall_health = 'INITIALIZED'
+    self.runtime_state.touch()
+[BODY NODE] line=29 type=Assign
+    self.status_value = 'READY'
+[BODY NODE] line=30 type=If
+    if self.service_monitor:
+    self.service_monitor.update_status('RuntimeManager', 'INITIALIZED')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] runtime_manager
+[PASS] No internal runtime-sensitive call was found in this method body.
+
+[SAFETY-SENSITIVE INTERNAL CALLS] runtime_manager
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] runtime_manager
+    file=backend_v2\layer2_runtime\runtime_manager.py
+    class=RuntimeManager
+    method=start
+    lines=33-46
+[BODY NODE] line=34 type=If
+    if self.status_value == 'RUNNING':
+    return
+[BODY NODE] line=36 type=If
+    if self.scheduler:
+    self.scheduler.resume()
+[BODY NODE] line=38 type=If
+    if self.heartbeat:
+    self.heartbeat.start()
+[BODY NODE] line=40 type=Assign
+    self.status_value = 'RUNNING'
+[BODY NODE] line=41 type=If
+    if self.runtime_state:
+    self.runtime_state.runtime_mode = 'RUNNING'
+    self.runtime_state.overall_health = 'RUNNING'
+    self.runtime_state.touch()
+[BODY NODE] line=45 type=If
+    if self.service_monitor:
+    self.service_monitor.update_status('RuntimeManager', 'RUNNING')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] runtime_manager
+[WARNING] line=37 receiver=self.scheduler method=resume
+    self.scheduler.resume()
+[WARNING] line=39 receiver=self.heartbeat method=start
+    self.heartbeat.start()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] runtime_manager
+[WARNING] backend_v2\layer2_runtime\runtime_manager.py:37
+    terms=['scheduler']
+    self.scheduler.resume()
+
+[METHOD BODY] runtime_manager
+    file=backend_v2\layer2_runtime\runtime_manager.py
+    class=RuntimeManager
+    method=stop
+    lines=72-83
+[BODY NODE] line=73 type=If
+    if self.heartbeat:
+    self.heartbeat.stop()
+[BODY NODE] line=75 type=If
+    if self.scheduler:
+    self.scheduler.cancel_all()
+[BODY NODE] line=77 type=Assign
+    self.status_value = 'STOPPED'
+[BODY NODE] line=78 type=If
+    if self.runtime_state:
+    self.runtime_state.runtime_mode = 'STOPPED'
+    self.runtime_state.overall_health = 'STOPPED'
+    self.runtime_state.touch()
+[BODY NODE] line=82 type=If
+    if self.service_monitor:
+    self.service_monitor.update_status('RuntimeManager', 'STOPPED')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] runtime_manager
+[WARNING] line=76 receiver=self.scheduler method=cancel_all
+    self.scheduler.cancel_all()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] runtime_manager
+[WARNING] backend_v2\layer2_runtime\runtime_manager.py:76
+    terms=['scheduler']
+    self.scheduler.cancel_all()
+
+[METHOD BODY] runtime_manager
+    file=backend_v2\layer2_runtime\scheduler.py
+    class=Scheduler
+    method=start
+    lines=111-126
+[BODY NODE] line=112 type=If
+    if self._started:
+    return
+[BODY NODE] line=115 type=Assign
+    self._started = True
+[BODY NODE] line=116 type=Assign
+    self._paused = False
+[BODY NODE] line=117 type=Expr
+    self._stop_event.clear()
+[BODY NODE] line=118 type=For
+    for name, job in self._jobs.items():
+    if job['interval'] is None:
+        continue
+    self._start_job(name, job['coro'], interval=job['interval'], retry=job.get('retry', 0), timeout=job.get('timeout'))
+[BODY NODE] line=123 type=Assign
+    self.status = 'RUNNING'
+[BODY NODE] line=124 type=If
+    if self.runtime_state:
+    self.runtime_state.scheduler_status = 'RUNNING'
+    self.runtime_state.touch()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] runtime_manager
+[PASS] No internal runtime-sensitive call was found in this method body.
+
+[SAFETY-SENSITIVE INTERNAL CALLS] runtime_manager
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] runtime_manager
+    file=backend_v2\layer2_runtime\scheduler.py
+    class=Scheduler
+    method=stop
+    lines=246-247
+[BODY NODE] line=247 type=Expr
+    self.cancel_all()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] runtime_manager
+[PASS] No internal runtime-sensitive call was found in this method body.
+
+[SAFETY-SENSITIVE INTERNAL CALLS] runtime_manager
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] scheduler
+    file=backend_v2\engines\scheduler.py
+    class=Scheduler
+    method=start
+    lines=85-90
+[BODY NODE] line=86 type=If
+    if self._thread is not None and self._thread.is_alive():
+    return
+[BODY NODE] line=88 type=Expr
+    self._stop.clear()
+[BODY NODE] line=89 type=Assign
+    self._thread = threading.Thread(target=self._loop, name='engine-scheduler', daemon=True)
+[BODY NODE] line=90 type=Expr
+    self._thread.start()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] scheduler
+[WARNING] line=89 receiver=threading method=Thread
+    threading.Thread(target=self._loop, name='engine-scheduler', daemon=True)
+[WARNING] line=90 receiver=self._thread method=start
+    self._thread.start()
+[WARNING] line=86 receiver=self._thread method=is_alive
+    self._thread.is_alive()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] scheduler
+[WARNING] backend_v2\engines\scheduler.py:89
+    terms=['scheduler', 'threading', 'thread']
+    threading.Thread(target=self._loop, name='engine-scheduler', daemon=True)
+[WARNING] backend_v2\engines\scheduler.py:90
+    terms=['thread']
+    self._thread.start()
+[WARNING] backend_v2\engines\scheduler.py:86
+    terms=['thread']
+    self._thread.is_alive()
+
+[METHOD BODY] scheduler
+    file=backend_v2\engines\scheduler.py
+    class=Scheduler
+    method=stop
+    lines=97-101
+[BODY NODE] line=98 type=Expr
+    self._stop.set()
+[BODY NODE] line=99 type=If
+    if self._thread is not None:
+    self._thread.join(timeout=2.0)
+    self._thread = None
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] scheduler
+[WARNING] line=100 receiver=self._thread method=join
+    self._thread.join(timeout=2.0)
+
+[SAFETY-SENSITIVE INTERNAL CALLS] scheduler
+[WARNING] backend_v2\engines\scheduler.py:100
+    terms=['thread']
+    self._thread.join(timeout=2.0)
+
+[METHOD BODY] scheduler
+    file=backend_v2\layer1_market\market_snapshot_service.py
+    class=MarketSnapshotService
+    method=start
+    lines=49-52
+[BODY NODE] line=50 type=Expr
+    'Prepare the service (no-op; saves are driven by the scheduler).'
+[BODY NODE] line=51 type=Assign
+    self._running = True
+[BODY NODE] line=52 type=Expr
+    logger.info('MarketSnapshotService ready (save interval=%ss)', _SAVE_INTERVAL_SECONDS)
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] scheduler
+[PASS] No internal runtime-sensitive call was found in this method body.
+
+[SAFETY-SENSITIVE INTERNAL CALLS] scheduler
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] scheduler
+    file=backend_v2\layer2_runtime\heartbeat.py
+    class=Heartbeat
+    method=start
+    lines=27-41
+[BODY NODE] line=28 type=If
+    if self.running:
+    return
+[BODY NODE] line=30 type=Try
+    try:
+    loop = asyncio.get_running_loop()
+except RuntimeError:
+    return
+[BODY NODE] line=35 type=Assign
+    self._task = loop.create_task(self._run())
+[BODY NODE] line=36 type=Assign
+    self.running = True
+[BODY NODE] line=37 type=If
+    if self.runtime_state:
+    self.runtime_state.heartbeat_status = 'RUNNING'
+    self.runtime_state.touch()
+[BODY NODE] line=40 type=If
+    if self.monitor:
+    self.monitor.update_status('Heartbeat', 'RUNNING')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] scheduler
+[WARNING] line=35 receiver=loop method=create_task
+    loop.create_task(self._run())
+[WARNING] line=31 receiver=asyncio method=get_running_loop
+    asyncio.get_running_loop()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] scheduler
+[WARNING] backend_v2\layer2_runtime\heartbeat.py:35
+    terms=['create_task']
+    loop.create_task(self._run())
+[WARNING] backend_v2\layer2_runtime\heartbeat.py:31
+    terms=['asyncio']
+    asyncio.get_running_loop()
+
+[METHOD BODY] scheduler
+    file=backend_v2\layer2_runtime\heartbeat.py
+    class=Heartbeat
+    method=stop
+    lines=71-80
+[BODY NODE] line=72 type=Assign
+    self.running = False
+[BODY NODE] line=73 type=If
+    if self._task:
+    self._task.cancel()
+    self._task = None
+[BODY NODE] line=76 type=If
+    if self.runtime_state:
+    self.runtime_state.heartbeat_status = 'STOPPED'
+    self.runtime_state.touch()
+[BODY NODE] line=79 type=If
+    if self.monitor:
+    self.monitor.update_status('Heartbeat', 'STOPPED')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] scheduler
+[PASS] No internal runtime-sensitive call was found in this method body.
+
+[SAFETY-SENSITIVE INTERNAL CALLS] scheduler
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] scheduler
+    file=backend_v2\layer2_runtime\runtime_manager.py
+    class=RuntimeManager
+    method=start
+    lines=33-46
+[BODY NODE] line=34 type=If
+    if self.status_value == 'RUNNING':
+    return
+[BODY NODE] line=36 type=If
+    if self.scheduler:
+    self.scheduler.resume()
+[BODY NODE] line=38 type=If
+    if self.heartbeat:
+    self.heartbeat.start()
+[BODY NODE] line=40 type=Assign
+    self.status_value = 'RUNNING'
+[BODY NODE] line=41 type=If
+    if self.runtime_state:
+    self.runtime_state.runtime_mode = 'RUNNING'
+    self.runtime_state.overall_health = 'RUNNING'
+    self.runtime_state.touch()
+[BODY NODE] line=45 type=If
+    if self.service_monitor:
+    self.service_monitor.update_status('RuntimeManager', 'RUNNING')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] scheduler
+[WARNING] line=37 receiver=self.scheduler method=resume
+    self.scheduler.resume()
+[WARNING] line=39 receiver=self.heartbeat method=start
+    self.heartbeat.start()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] scheduler
+[WARNING] backend_v2\layer2_runtime\runtime_manager.py:37
+    terms=['scheduler']
+    self.scheduler.resume()
+
+[METHOD BODY] scheduler
+    file=backend_v2\layer2_runtime\runtime_manager.py
+    class=RuntimeManager
+    method=stop
+    lines=72-83
+[BODY NODE] line=73 type=If
+    if self.heartbeat:
+    self.heartbeat.stop()
+[BODY NODE] line=75 type=If
+    if self.scheduler:
+    self.scheduler.cancel_all()
+[BODY NODE] line=77 type=Assign
+    self.status_value = 'STOPPED'
+[BODY NODE] line=78 type=If
+    if self.runtime_state:
+    self.runtime_state.runtime_mode = 'STOPPED'
+    self.runtime_state.overall_health = 'STOPPED'
+    self.runtime_state.touch()
+[BODY NODE] line=82 type=If
+    if self.service_monitor:
+    self.service_monitor.update_status('RuntimeManager', 'STOPPED')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] scheduler
+[WARNING] line=76 receiver=self.scheduler method=cancel_all
+    self.scheduler.cancel_all()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] scheduler
+[WARNING] backend_v2\layer2_runtime\runtime_manager.py:76
+    terms=['scheduler']
+    self.scheduler.cancel_all()
+
+[METHOD BODY] scheduler
+    file=backend_v2\layer2_runtime\scheduler.py
+    class=Scheduler
+    method=register_task
+    lines=108-109
+[BODY NODE] line=109 type=Expr
+    self.register_job(name, coro, interval=interval)
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] scheduler
+[WARNING] line=109 receiver=self method=register_job
+    self.register_job(name, coro, interval=interval)
+
+[SAFETY-SENSITIVE INTERNAL CALLS] scheduler
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] scheduler
+    file=backend_v2\layer2_runtime\scheduler.py
+    class=Scheduler
+    method=start
+    lines=111-126
+[BODY NODE] line=112 type=If
+    if self._started:
+    return
+[BODY NODE] line=115 type=Assign
+    self._started = True
+[BODY NODE] line=116 type=Assign
+    self._paused = False
+[BODY NODE] line=117 type=Expr
+    self._stop_event.clear()
+[BODY NODE] line=118 type=For
+    for name, job in self._jobs.items():
+    if job['interval'] is None:
+        continue
+    self._start_job(name, job['coro'], interval=job['interval'], retry=job.get('retry', 0), timeout=job.get('timeout'))
+[BODY NODE] line=123 type=Assign
+    self.status = 'RUNNING'
+[BODY NODE] line=124 type=If
+    if self.runtime_state:
+    self.runtime_state.scheduler_status = 'RUNNING'
+    self.runtime_state.touch()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] scheduler
+[PASS] No internal runtime-sensitive call was found in this method body.
+
+[SAFETY-SENSITIVE INTERNAL CALLS] scheduler
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] scheduler
+    file=backend_v2\layer2_runtime\scheduler.py
+    class=Scheduler
+    method=stop
+    lines=246-247
+[BODY NODE] line=247 type=Expr
+    self.cancel_all()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] scheduler
+[PASS] No internal runtime-sensitive call was found in this method body.
+
+[SAFETY-SENSITIVE INTERNAL CALLS] scheduler
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] heartbeat
+    file=backend_v2\api\bot_log_service.py
+    class=BotLogService
+    method=start
+    lines=457-469
+[BODY NODE] line=458 type=Expr
+    'Start the BotLogService: subscribe to events and start heartbeat.'
+[BODY NODE] line=459 type=If
+    if self._started:
+    return
+[BODY NODE] line=461 type=Expr
+    self._subscribe()
+[BODY NODE] line=463 type=Try
+    try:
+    loop = asyncio.get_running_loop()
+    self._heartbeat_task = loop.create_task(self._heartbeat_loop())
+except RuntimeError:
+    pass
+[BODY NODE] line=468 type=Assign
+    self._started = True
+[BODY NODE] line=469 type=Expr
+    logger.info('✅ BotLogService started — subscribed to %d event types', len(self._subscriptions))
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] heartbeat
+[WARNING] line=461 receiver=self method=_subscribe
+    self._subscribe()
+[WARNING] line=469 receiver=logger method=info
+    logger.info('✅ BotLogService started — subscribed to %d event types', len(self._subscriptions))
+[WARNING] line=464 receiver=asyncio method=get_running_loop
+    asyncio.get_running_loop()
+[WARNING] line=465 receiver=loop method=create_task
+    loop.create_task(self._heartbeat_loop())
+
+[SAFETY-SENSITIVE INTERNAL CALLS] heartbeat
+[WARNING] backend_v2\api\bot_log_service.py:461
+    terms=['subscribe']
+    self._subscribe()
+[WARNING] backend_v2\api\bot_log_service.py:469
+    terms=['subscription', 'subscribe']
+    logger.info('✅ BotLogService started — subscribed to %d event types', len(self._subscriptions))
+[WARNING] backend_v2\api\bot_log_service.py:464
+    terms=['asyncio']
+    asyncio.get_running_loop()
+[WARNING] backend_v2\api\bot_log_service.py:465
+    terms=['create_task']
+    loop.create_task(self._heartbeat_loop())
+[WARNING] backend_v2\api\bot_log_service.py:469
+    terms=['subscription']
+    len(self._subscriptions)
+
+[METHOD BODY] heartbeat
+    file=backend_v2\api\bot_log_service.py
+    class=BotLogService
+    method=stop
+    lines=471-493
+[BODY NODE] line=472 type=Expr
+    'Stop the BotLogService: unsubscribe and cancel heartbeat.'
+[BODY NODE] line=473 type=For
+    for event_type, callback in self._subscriptions.items():
+    try:
+        event_bus.unsubscribe(event_type, callback)
+    except Exception:
+        pass
+[BODY NODE] line=478 type=Expr
+    self._subscriptions.clear()
+[BODY NODE] line=480 type=If
+    if self._heartbeat_task is not None:
+    self._heartbeat_task.cancel()
+    self._heartbeat_task = None
+[BODY NODE] line=485 type=For
+    for ws in list(self._connections):
+    try:
+        ws.close(code=1001)
+    except Exception:
+        pass
+[BODY NODE] line=490 type=Expr
+    self._connections.clear()
+[BODY NODE] line=491 type=Expr
+    self._ring_buffer.clear()
+[BODY NODE] line=492 type=Assign
+    self._started = False
+[BODY NODE] line=493 type=Expr
+    logger.info('✅ BotLogService stopped')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] heartbeat
+[WARNING] line=475 receiver=event_bus method=unsubscribe
+    event_bus.unsubscribe(event_type, callback)
+
+[SAFETY-SENSITIVE INTERNAL CALLS] heartbeat
+[WARNING] backend_v2\api\bot_log_service.py:473
+    terms=['subscription']
+    self._subscriptions.items()
+[WARNING] backend_v2\api\bot_log_service.py:478
+    terms=['subscription']
+    self._subscriptions.clear()
+[WARNING] backend_v2\api\bot_log_service.py:485
+    terms=['connect']
+    list(self._connections)
+[WARNING] backend_v2\api\bot_log_service.py:490
+    terms=['connect']
+    self._connections.clear()
+[WARNING] backend_v2\api\bot_log_service.py:475
+    terms=['subscribe']
+    event_bus.unsubscribe(event_type, callback)
+
+[METHOD BODY] heartbeat
+    file=backend_v2\layer2_runtime\heartbeat.py
+    class=Heartbeat
+    method=start
+    lines=27-41
+[BODY NODE] line=28 type=If
+    if self.running:
+    return
+[BODY NODE] line=30 type=Try
+    try:
+    loop = asyncio.get_running_loop()
+except RuntimeError:
+    return
+[BODY NODE] line=35 type=Assign
+    self._task = loop.create_task(self._run())
+[BODY NODE] line=36 type=Assign
+    self.running = True
+[BODY NODE] line=37 type=If
+    if self.runtime_state:
+    self.runtime_state.heartbeat_status = 'RUNNING'
+    self.runtime_state.touch()
+[BODY NODE] line=40 type=If
+    if self.monitor:
+    self.monitor.update_status('Heartbeat', 'RUNNING')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] heartbeat
+[WARNING] line=35 receiver=loop method=create_task
+    loop.create_task(self._run())
+[WARNING] line=31 receiver=asyncio method=get_running_loop
+    asyncio.get_running_loop()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] heartbeat
+[WARNING] backend_v2\layer2_runtime\heartbeat.py:35
+    terms=['create_task']
+    loop.create_task(self._run())
+[WARNING] backend_v2\layer2_runtime\heartbeat.py:31
+    terms=['asyncio']
+    asyncio.get_running_loop()
+
+[METHOD BODY] heartbeat
+    file=backend_v2\layer2_runtime\heartbeat.py
+    class=Heartbeat
+    method=stop
+    lines=71-80
+[BODY NODE] line=72 type=Assign
+    self.running = False
+[BODY NODE] line=73 type=If
+    if self._task:
+    self._task.cancel()
+    self._task = None
+[BODY NODE] line=76 type=If
+    if self.runtime_state:
+    self.runtime_state.heartbeat_status = 'STOPPED'
+    self.runtime_state.touch()
+[BODY NODE] line=79 type=If
+    if self.monitor:
+    self.monitor.update_status('Heartbeat', 'STOPPED')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] heartbeat
+[PASS] No internal runtime-sensitive call was found in this method body.
+
+[SAFETY-SENSITIVE INTERNAL CALLS] heartbeat
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] heartbeat
+    file=backend_v2\layer2_runtime\runtime_manager.py
+    class=RuntimeManager
+    method=start
+    lines=33-46
+[BODY NODE] line=34 type=If
+    if self.status_value == 'RUNNING':
+    return
+[BODY NODE] line=36 type=If
+    if self.scheduler:
+    self.scheduler.resume()
+[BODY NODE] line=38 type=If
+    if self.heartbeat:
+    self.heartbeat.start()
+[BODY NODE] line=40 type=Assign
+    self.status_value = 'RUNNING'
+[BODY NODE] line=41 type=If
+    if self.runtime_state:
+    self.runtime_state.runtime_mode = 'RUNNING'
+    self.runtime_state.overall_health = 'RUNNING'
+    self.runtime_state.touch()
+[BODY NODE] line=45 type=If
+    if self.service_monitor:
+    self.service_monitor.update_status('RuntimeManager', 'RUNNING')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] heartbeat
+[WARNING] line=37 receiver=self.scheduler method=resume
+    self.scheduler.resume()
+[WARNING] line=39 receiver=self.heartbeat method=start
+    self.heartbeat.start()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] heartbeat
+[WARNING] backend_v2\layer2_runtime\runtime_manager.py:37
+    terms=['scheduler']
+    self.scheduler.resume()
+
+[METHOD BODY] heartbeat
+    file=backend_v2\layer2_runtime\runtime_manager.py
+    class=RuntimeManager
+    method=stop
+    lines=72-83
+[BODY NODE] line=73 type=If
+    if self.heartbeat:
+    self.heartbeat.stop()
+[BODY NODE] line=75 type=If
+    if self.scheduler:
+    self.scheduler.cancel_all()
+[BODY NODE] line=77 type=Assign
+    self.status_value = 'STOPPED'
+[BODY NODE] line=78 type=If
+    if self.runtime_state:
+    self.runtime_state.runtime_mode = 'STOPPED'
+    self.runtime_state.overall_health = 'STOPPED'
+    self.runtime_state.touch()
+[BODY NODE] line=82 type=If
+    if self.service_monitor:
+    self.service_monitor.update_status('RuntimeManager', 'STOPPED')
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] heartbeat
+[WARNING] line=76 receiver=self.scheduler method=cancel_all
+    self.scheduler.cancel_all()
+
+[SAFETY-SENSITIVE INTERNAL CALLS] heartbeat
+[WARNING] backend_v2\layer2_runtime\runtime_manager.py:76
+    terms=['scheduler']
+    self.scheduler.cancel_all()
+
+[METHOD BODY] heartbeat
+    file=backend_v2\layer2_runtime\scheduler.py
+    class=Scheduler
+    method=start
+    lines=111-126
+[BODY NODE] line=112 type=If
+    if self._started:
+    return
+[BODY NODE] line=115 type=Assign
+    self._started = True
+[BODY NODE] line=116 type=Assign
+    self._paused = False
+[BODY NODE] line=117 type=Expr
+    self._stop_event.clear()
+[BODY NODE] line=118 type=For
+    for name, job in self._jobs.items():
+    if job['interval'] is None:
+        continue
+    self._start_job(name, job['coro'], interval=job['interval'], retry=job.get('retry', 0), timeout=job.get('timeout'))
+[BODY NODE] line=123 type=Assign
+    self.status = 'RUNNING'
+[BODY NODE] line=124 type=If
+    if self.runtime_state:
+    self.runtime_state.scheduler_status = 'RUNNING'
+    self.runtime_state.touch()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] heartbeat
+[PASS] No internal runtime-sensitive call was found in this method body.
+
+[SAFETY-SENSITIVE INTERNAL CALLS] heartbeat
+[PASS] No safety-sensitive internal calls found.
+
+[METHOD BODY] heartbeat
+    file=backend_v2\layer2_runtime\scheduler.py
+    class=Scheduler
+    method=stop
+    lines=246-247
+[BODY NODE] line=247 type=Expr
+    self.cancel_all()
+
+[INTERNAL RUNTIME-ACTIVITY CALLS] heartbeat
+[PASS] No internal runtime-sensitive call was found in this method body.
+
+[SAFETY-SENSITIVE INTERNAL CALLS] heartbeat
+[PASS] No safety-sensitive internal calls found.
+
+==============================================================================================================
+3. EXACT CONSTRUCTOR TRACE
+==============================================================================================================
+
+==============================================================================================================
+CONSTRUCTOR TRACE: market_feed
+==============================================================================================================
+[CONSTRUCTOR] backend_v2\core\lifecycle.py:351
+    class=MockMarketFeed
+    MockMarketFeed()
+[CONSTRUCTOR] backend_v2\tests\priority9_cleanup\test_shutdown_cleanup.py:87
+    class=MockMarketFeed
+    MockMarketFeed()
+[CONSTRUCTOR] backend_v2\tests\test_mock_market_mode.py:35
+    class=MockMarketFeed
+    MockMarketFeed()
+[INFO] market_feed: constructor candidates=3
+
+==============================================================================================================
+CONSTRUCTOR TRACE: subscription_manager
+==============================================================================================================
+[CONSTRUCTOR] backend_v2\core\lifecycle.py:366
+    class=DynamicSubscriptionManager
+    DynamicSubscriptionManager(market_feed)
+[CONSTRUCTOR] backend_v2\debug_market_pipeline.py:446
+    class=DynamicSubscriptionManager
+    DynamicSubscriptionManager(wsm)
+[CONSTRUCTOR] backend_v2\tests\priority9_cleanup\test_shutdown_cleanup.py:87
+    class=DynamicSubscriptionManager
+    DynamicSubscriptionManager(MockMarketFeed())
+[INFO] subscription_manager: constructor candidates=3
+
+==============================================================================================================
+CONSTRUCTOR TRACE: runtime_manager
+==============================================================================================================
+[CONSTRUCTOR] backend_v2\core\lifecycle.py:427
+    class=RuntimeManager
+    RuntimeManager(self.dependency_container)
+[CONSTRUCTOR] backend_v2\tests\test_production_readiness.py:105
+    class=RuntimeManager
+    RuntimeManager(container)
+[INFO] runtime_manager: constructor candidates=2
+
+==============================================================================================================
+CONSTRUCTOR TRACE: scheduler
+==============================================================================================================
+[CONSTRUCTOR] backend_v2\core\lifecycle.py:407
+    class=Scheduler
+    Scheduler()
+[CONSTRUCTOR] backend_v2\tests\engines\test_scheduler.py:52
+    class=Scheduler
+    Scheduler()
+[CONSTRUCTOR] backend_v2\tests\engines\test_scheduler.py:61
+    class=Scheduler
+    Scheduler()
+[CONSTRUCTOR] backend_v2\tests\engines\test_scheduler.py:70
+    class=Scheduler
+    Scheduler()
+[CONSTRUCTOR] backend_v2\tests\test_production_readiness.py:73
+    class=Scheduler
+    Scheduler(monitor=monitor)
+[CONSTRUCTOR] backend_v2\tests\test_production_readiness.py:154
+    class=Scheduler
+    Scheduler()
+[CONSTRUCTOR] backend_v2\tests\test_scheduler_runtime.py:28
+    class=Scheduler
+    Scheduler()
+[CONSTRUCTOR] backend_v2\tests\test_scheduler_runtime.py:44
+    class=Scheduler
+    Scheduler(monitor=RecordingMonitor())
+[CONSTRUCTOR] backend_v2\tests\test_scheduler_runtime.py:63
+    class=Scheduler
+    Scheduler(monitor=monitor)
+[CONSTRUCTOR] backend_v2\tests\test_scheduler_runtime.py:79
+    class=Scheduler
+    Scheduler()
+[CONSTRUCTOR] backend_v2\tests\test_scheduler_runtime.py:139
+    class=Scheduler
+    Scheduler()
+[CONSTRUCTOR] backend_v2\tests\test_scheduler_runtime.py:129
+    class=Scheduler
+    Scheduler()
+[CONSTRUCTOR] backend_v2\tests\test_scheduler_runtime.py:192
+    class=Scheduler
+    Scheduler()
+[CONSTRUCTOR] backend_v2\tests\test_scheduler_runtime.py:238
+    class=Scheduler
+    Scheduler()
+[CONSTRUCTOR] backend_v2\tests\test_scheduler_runtime.py:274
+    class=Scheduler
+    Scheduler()
+[CONSTRUCTOR] backend_v2\tests\test_shutdown_lifecycle.py:60
+    class=Scheduler
+    Scheduler()
+[INFO] scheduler: constructor candidates=16
+
+==============================================================================================================
+CONSTRUCTOR TRACE: heartbeat
+==============================================================================================================
+[CONSTRUCTOR] backend_v2\core\lifecycle.py:409
+    class=Heartbeat
+    Heartbeat(self.dependency_container)
+[INFO] heartbeat: constructor candidates=1
+
+==============================================================================================================
+4. EXACT DEPENDENCY INJECTION / ASSIGNMENT TRACE
+==============================================================================================================
+
+==============================================================================================================
+DEPENDENCY ASSIGNMENT / INJECTION TRACE: market_feed
+==============================================================================================================
+[ASSIGNMENT] backend_v2\api\compat_router.py:205
+    healthy = getattr(market_feed, 'is_healthy', lambda: True)()
+[ASSIGNMENT] backend_v2\api\debug_router.py:58
+    feed = deps.get_market_feed()
+[ASSIGNMENT] backend_v2\api\debug_router.py:289
+    market_feed = _get_runtime_market_feed()
+[ASSIGNMENT] backend_v2\api\debug_router.py:290
+    buffered = list(getattr(market_feed, 'subscriptions', []))
+[ASSIGNMENT] backend_v2\api\debug_router.py:291
+    active = list(getattr(market_feed, 'active_subscriptions', getattr(market_feed, '_subscriptions', [])))
+[ASSIGNMENT] backend_v2\api\debug_router.py:292
+    pending = list(getattr(market_feed, 'pending_subscriptions', getattr(market_feed, '_pending', [])))
+[ASSIGNMENT] backend_v2\api\debug_router.py:293
+    subs = {'websocket_ticks_received': getattr(market_feed, 'ticks_received', 0), 'websocket_running': getattr(market_feed, 'running', False), 'buffered_subscription_count': len(buffered), 'active_subscription_count': len(active), 'pending_subscription_count': len(pending), 'websocket_buffered_subscriptions': buffered, 'websocket_active_subscriptions': active, 'websocket_pending_subscriptions': pending}
+[ASSIGNMENT] backend_v2\api\debug_router.py:322
+    market_feed = _get_runtime_market_feed()
+[ASSIGNMENT] backend_v2\api\debug_router.py:323
+    status = market_feed.health_check()
+[ASSIGNMENT] backend_v2\api\debug_router.py:334
+    feed = _get_runtime_market_feed()
+[ASSIGNMENT] backend_v2\api\debug_router.py:629
+    market_feed = _get_runtime_market_feed()
+[ASSIGNMENT] backend_v2\api\debug_router.py:630
+    ws_status = market_feed.health_check()
+[ASSIGNMENT] backend_v2\api\monitoring_router.py:472
+    feed = _get_market_feed()
+[ASSIGNMENT] backend_v2\api\monitoring_router.py:682
+    feed = _get_market_feed()
+[ASSIGNMENT] backend_v2\api\monitoring_router.py:755
+    feed = _get_market_feed()
+[ASSIGNMENT] backend_v2\api\monitoring_router.py:92
+    feed = _get_market_feed()
+[ASSIGNMENT] backend_v2\core\application.py:107
+    market_feed_start_invoked = _invoke_service('market_feed', 'startup', required=False)
+[ASSIGNMENT] backend_v2\core\application.py:108
+    market_feed = _get_service('market_feed')
+[ASSIGNMENT] backend_v2\core\application.py:109
+    market_feed_running = bool(getattr(market_feed, 'is_running', False)) if market_feed is not None else False
+[ASSIGNMENT] backend_v2\core\dependencies.py:1495
+    __all__ = ['set_dependency_container', 'get_container', 'get_event_bus', 'get_enterprise_event_bus', 'get_engine_registry', 'get_execution_coordinator', 'get_market_cache', 'get_market_feed', 'get_client_websocket', 'get_option_chain_service', 'get_subscription_manager', 'get_live_quotes', 'get_runtime_manager', 'get_scheduler', 'get_service_monitor', 'get_runtime_state', 'get_option_chain_manager', 'get_analytics_service', 'get_feature_manager', 'get_feature_service', 'get_scanner_manager', 'get_probability_manager', 'get_probability_engine', 'get_confidence_engine', 'get_signal_manager', 'get_signal_engine', 'get_risk_engine', 'get_risk_manager', 'get_execution_manager', 'get_execution_engine', 'get_broker_auth_service', 'get_broker_account_service', 'get_broker_session_repository', 'get_outcome_manager', 'get_outcome_runtime', 'get_analytics_manager', 'get_accuracy_engine', 'get_calibration_engine', 'get_pattern_manager', 'get_pattern_discovery', 'get_feature_importance', 'get_market_behavior', 'get_library_manager', 'get_pattern_library', 'get_pattern_versioning', 'get_learning_manager', 'get_weight_optimizer', 'get_threshold_optimizer', 'get_model_version_manager', 'get_learning_repository', 'get_adaptive_learning', 'get_learning_runtime', 'get_governance_manager', 'get_approval_engine', 'get_rollback_manager', 'get_model_registry', 'get_audit_tracker', 'get_governance_runtime', 'get_governance_repository', 'get_monitoring_manager', 'get_monitoring_runtime', 'get_strategy_engine', 'get_strategy_selector', 'get_strategy_manager', 'get_market_context', 'get_strategy_weights', 'get_strategy_runtime', 'get_portfolio_engine', 'get_portfolio_manager', 'get_correlation_engine', 'get_exposure_engine', 'get_sector_risk_engine', 'get_index_risk_engine', 'get_hedge_recommender', 'get_portfolio_probability', 'get_portfolio_runtime', 'get_capital_repository', 'get_capital_allocator', 'get_kelly_optimizer', 'get_scanner_budget', 'get_ev_repository', 'get_ev_engine', 'get_opportunity_allocator', 'get_capital_engine', 'get_capital_manager', 'get_capital_runtime', 'get_market_memory_repository', 'get_market_memory_engine', 'get_market_memory_manager', 'get_market_memory_runtime', 'get_research_repository', 'get_research_engine', 'get_research_manager', 'get_research_runtime', 'get_opportunities_service', 'get_portfolio_service']
+[ASSIGNMENT] backend_v2\core\dependencies.py:207
+    feed = container.resolve('market_feed')
+[ASSIGNMENT] backend_v2\core\lifecycle.py:114
+    feed = self.service_registry.get('replay_market_feed')
+[ASSIGNMENT] backend_v2\core\lifecycle.py:347
+    market_feed = self.service_registry.get('market_feed')
+[ASSIGNMENT] backend_v2\core\lifecycle.py:134
+    runtime = HistoricalReplayRuntime(replay_clock=clock, replay_market_feed=feed, dataset_registry=registry)
+[ASSIGNMENT] backend_v2\core\lifecycle.py:366
+    subscription_manager = DynamicSubscriptionManager(market_feed)
+[ASSIGNMENT] backend_v2\core\lifecycle.py:351
+    market_feed = MockMarketFeed()
+[ASSIGNMENT] backend_v2\core\lifecycle.py:353
+    market_feed = websocket_manager
+[ASSIGNMENT] backend_v2\core\runtime_mode.py:222
+    AUTHORITATIVE_SINGLETON_KEYS: set[str] = {'event_bus', 'market_cache', 'market_feed', 'market_state', 'live_quotes', 'market_state_lock', 'client_websocket', 'subscription_manager', 'option_chain_service', 'runtime_state', 'scheduler', 'service_monitor', 'heartbeat', 'runtime_manager', 'opportunities_service', 'portfolio_service', 'learning_service', 'current_decision_service', 'dashboard_header_service'}
+[ASSIGNMENT] backend_v2\core\runtime_observability.py:17
+    CORE_SERVICES = ['market_feed', 'scanner_manager', 'probability_manager', 'signal_manager', 'risk_manager', 'execution_manager']
+[ASSIGNMENT] backend_v2\core\runtime_observability.py:33
+    SERVICE_DEPENDENCIES: dict[str, list[str]] = {'market_feed': ['event_bus', 'market_cache'], 'subscription_manager': ['market_feed', 'option_chain_service'], 'scanner_manager': ['event_bus', 'feature_manager'], 'probability_manager': ['event_bus', 'scanner_manager'], 'signal_manager': ['event_bus', 'probability_manager'], 'risk_manager': ['event_bus', 'signal_manager'], 'execution_manager': ['event_bus', 'risk_manager', 'broker_router']}
+[ASSIGNMENT] backend_v2\debug_market_pipeline.py:125
+    targets = [('backend_v2.layer1_market.market_state', 'LIVE_QUOTES', 'market_state.LIVE_QUOTES'), ('backend_v2.layer1_market.market_state', 'TOKEN_SYMBOL_MAP', 'market_state.TOKEN_SYMBOL_MAP'), ('backend_v2.layer1_market.market_state', 'MARKET_STATE_LOCK', 'market_state.MARKET_STATE_LOCK'), ('backend_v2.core.event_bus', 'event_bus', 'event_bus.event_bus'), ('backend_v2.layer1_market.market_feed', 'websocket_manager', 'market_feed.websocket_manager'), ('backend_v2.layer1_market.market_feed', 'LIVE_QUOTES', 'market_feed.LIVE_QUOTES'), ('backend_v2.layer1_market.market_feed', 'TOKEN_SYMBOL_MAP', 'market_feed.TOKEN_SYMBOL_MAP'), ('backend_v2.layer1_market.market_feed', 'update_live_quote', 'market_feed.update_live_quote'), ('backend_v2.layer1_market.market_cache', 'LIVE_QUOTES', 'market_cache.LIVE_QUOTES'), ('backend_v2.layer1_market.market_cache', 'market_cache', 'market_cache.market_cache'), ('backend_v2.layer1_market.subscription_manager', 'LIVE_QUOTES', 'subscription_manager.LIVE_QUOTES'), ('backend_v2.layer1_market.subscription_manager', 'event_bus', 'subscription_manager.event_bus'), ('backend_v2.layer1_market.market_state', 'update_live_quote', 'market_state.update_live_quote'), ('backend_v2.layer1_market.tick_normalizer', 'TickNormalizer', 'tick_normalizer.TickNormalizer'), ('backend_v2.api.dashboard_router', 'MARKET_STATE_QUOTES', 'dashboard_router.MARKET_STATE_QUOTES'), ('backend_v2.api.dashboard_router', 'MARKET_STATE_LOCK', 'dashboard_router.MARKET_STATE_LOCK'), ('backend_v2.layer3_optionchain.analytics_service', 'LIVE_QUOTES', 'analytics_service.LIVE_QUOTES'), ('backend_v2.layer3_optionchain.analytics_service', 'MARKET_STATE_LOCK', 'analytics_service.MARKET_STATE_LOCK'), ('backend_v2.layer3_optionchain.analytics_service', 'event_bus', 'analytics_service.event_bus'), ('backend_v2.layer3_optionchain.option_chain_manager', 'event_bus', 'option_chain_manager.event_bus'), ('backend_v2.layer3_optionchain.option_chain_manager', 'AnalyticsService', 'option_chain_manager.AnalyticsService')]
+[ASSIGNMENT] backend_v2\layer17_strategy\strategy_sandbox_runtime.py:38
+    self.replay_market_feed = replay_market_feed
+[ASSIGNMENT] backend_v2\layer2_runtime\heartbeat.py:53
+    payload = {'timestamp': self.last_run, 'runtime_mode': self.runtime_state.runtime_mode if self.runtime_state else 'UNKNOWN', 'market_feed_running': bool(self.container.resolve('market_feed')) and getattr(self.container.resolve('market_feed'), 'running', False), 'client_websocket_count': len(getattr(self.container.resolve('client_websocket'), 'clients', [])) if self.container.resolve('client_websocket') else 0, 'cache_count': self.container.resolve('market_cache').get_count() if self.container.resolve('market_cache') else 0, 'event_bus_subscribers': len(self.event_bus.subscribers) if self.event_bus else 0, 'overall_health': self.runtime_state.overall_health if self.runtime_state else 'UNKNOWN'}
+[ASSIGNMENT] backend_v2\layer2_runtime\shutdown_pipeline.py:11
+    self.sequence = ['scheduler', 'heartbeat', 'market_feed', 'subscription_manager', 'client_websocket', 'market_cache', 'event_bus']
+[ASSIGNMENT] backend_v2\patches\patch_001_startup_market_feed_required.py:29
+    PATCH_DESCRIPTION = 'Make market_feed.startup() required to prevent silent zero-data startup'
+[ASSIGNMENT] backend_v2\patches\patch_001_startup_market_feed_required.py:31
+    PATCH_DIFF = '\nOLD (function _start_runtime_services, line ~70):\n    market_feed_start_invoked = _invoke_service("market_feed", "startup", required=False)\n\nNEW:\n    market_feed_start_invoked = _invoke_service("market_feed", "startup", required=True)\n'
+[ASSIGNMENT] backend_v2\patches\patch_004_market_feed_tick_normalizer_check.py:26
+    PATCH_TARGET = 'backend_v2/layer1_market/market_feed.py'
+[ASSIGNMENT] backend_v2\patches\patch_005_market_feed_update_live_quote_verify.py:32
+    PATCH_TARGET = 'backend_v2/layer1_market/market_feed.py'
+[ASSIGNMENT] backend_v2\services\replay_runtime.py:96
+    self.replay_market_feed = replay_market_feed
+[ASSIGNMENT] backend_v2\services\shadow_dashboard_service.py:249
+    websocket_status = services.get('market_feed') or services.get('websocket_manager') or {'healthy': 'UNKNOWN'}
+[ASSIGNMENT] backend_v2\tests\test_application_streaming_startup.py:44
+    market_feed = DummyMarketFeed()
+[ASSIGNMENT] backend_v2\tests\test_application_streaming_startup.py:46
+    lifecycle_manager = SimpleNamespace(service_registry=DummyServiceRegistry({'runtime_manager': runtime_manager, 'market_feed': market_feed, 'subscription_manager': subscription_manager}))
+[ASSIGNMENT] backend_v2\tests\test_backtest_phase2.py:43
+    runtime = HistoricalReplayRuntime(replay_clock=clock, replay_market_feed=feed, dataset_registry=registry)
+[ASSIGNMENT] backend_v2\tests\test_backtest_phase3.py:76
+    replay_market_feed = ReplayMarketFeed(replay_clock=replay_clock, dataset_registry=dataset_registry)
+[ASSIGNMENT] backend_v2\tests\test_backtest_phase3.py:77
+    replay_runtime = HistoricalReplayRuntime(replay_clock=replay_clock, replay_market_feed=replay_market_feed, dataset_registry=dataset_registry)
+[ASSIGNMENT] backend_v2\tests\test_backtest_phase3.py:85
+    sandbox_runtime = StrategySandboxRuntime(strategy_registry=strategy_registry, replay_runtime=replay_runtime, replay_market_feed=replay_market_feed, timeout_seconds=0.05)
+[ASSIGNMENT] backend_v2\tests\test_compat_adapter.py:59
+    app.dependency_overrides[deps.get_market_feed] = lambda: StubMarketFeed()
+[ASSIGNMENT] backend_v2\tests\test_layer1_runtime.py:156
+    feed1 = lm.dependency_container.resolve('market_feed')
+[ASSIGNMENT] backend_v2\tests\test_layer1_runtime.py:157
+    feed2 = lm.dependency_container.resolve('market_feed')
+[ASSIGNMENT] backend_v2\tests\test_layer1_runtime.py:170
+    feed = lm.dependency_container.resolve('market_feed')
+[ASSIGNMENT] backend_v2\tests\test_layer1_runtime.py:253
+    feed = lm.dependency_container.resolve('market_feed')
+[ASSIGNMENT] backend_v2\tests\test_layer1_runtime.py:295
+    feed1 = lm1.dependency_container.resolve('market_feed')
+[ASSIGNMENT] backend_v2\tests\test_layer1_runtime.py:358
+    feed = lm.dependency_container.resolve('market_feed')
+[ASSIGNMENT] backend_v2\tests\test_layer1_runtime.py:374
+    feed = lm.dependency_container.resolve('market_feed')
+[ASSIGNMENT] backend_v2\tests\test_layer1_runtime.py:388
+    services = ['event_bus', 'market_cache', 'market_feed', 'client_websocket', 'option_chain_service', 'subscription_manager', 'live_quotes', 'market_state_lock']
+[ASSIGNMENT] backend_v2\tests\test_layer1_runtime.py:451
+    feed = lm.dependency_container.resolve('market_feed')
+[ASSIGNMENT] backend_v2\tests\test_live_engine_verification.py:24
+    runtime = {'SECTION_10': {'health': {'subscriber_count': 7, 'event_types': ['FEATURE_VECTOR_UPDATED_EVENT', 'SCANNER_CANDIDATE_EVENT', 'PROBABILITY_UPDATED_EVENT', 'SIGNAL_GENERATED_EVENT', 'RISK_APPROVED_EVENT', 'EXECUTION_CREATED_EVENT', 'ORDER_EXECUTED_EVENT']}}, 'SECTION_13': {'services': {'market_feed': {'available': True}, 'scanner_manager': {'available': True}, 'probability_manager': {'available': True}, 'signal_manager': {'available': True}, 'risk_manager': {'available': True}, 'execution_manager': {'available': True}}}, 'SECTION_14': {'scanner_candidates': [{'symbol': 'BANKNIFTY', 'strike': '57900'}]}}
+[ASSIGNMENT] backend_v2\tests\test_mock_market_mode.py:29
+    market_feed = lm.dependency_container.resolve('market_feed')
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:101
+    container = SimpleNamespace(resolve=lambda name: {'runtime_manager': SimpleNamespace(initialize=lambda: None), 'market_feed': SimpleNamespace(connect=lambda: None), 'option_chain_manager': SimpleNamespace(initialize=lambda: None), 'feature_manager': SimpleNamespace(initialize=lambda: None), 'scanner_manager': SimpleNamespace(initialize=lambda: None), 'probability_manager': SimpleNamespace(initialize=lambda: None), 'signal_manager': SimpleNamespace(initialize=lambda: None), 'risk_manager': SimpleNamespace(initialize=lambda: None), 'execution_manager': SimpleNamespace(initialize=lambda: None), 'portfolio_manager': SimpleNamespace(analyze_portfolio=lambda payload=None: {'valid': True}), 'capital_manager': SimpleNamespace(optimize=lambda payload=None: {'valid': True}), 'monitoring_manager': SimpleNamespace(handle_event=lambda *_args, **_kwargs: None), 'outcome_manager': SimpleNamespace(update_latest=lambda *_args, **_kwargs: None), 'analytics_manager': SimpleNamespace(initialize=lambda: None), 'governance_manager': SimpleNamespace(list_patterns=lambda: []), 'learning_manager': SimpleNamespace(initialize=lambda: None), 'research_manager': SimpleNamespace(evaluate_event=lambda *_args, **_kwargs: None), 'promotion_manager': SimpleNamespace(handle_research_completed=lambda payload=None: None), 'heartbeat': SimpleNamespace(start=lambda: None), 'portfolio_repository': SimpleNamespace(initialize=lambda: None), 'capital_repository': SimpleNamespace(initialize=lambda: None), 'outcome_repository': SimpleNamespace(initialize=lambda: None), 'analytics_repository': SimpleNamespace(initialize=lambda: None), 'monitoring_repository': SimpleNamespace(initialize=lambda: None), 'research_repository': SimpleNamespace(initialize=lambda: None)}.get(name))
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:180
+    container = SimpleNamespace(resolve=lambda name: {'market_feed': FakeService(), 'subscription_manager': FakeService(), 'option_chain_manager': FakeService(), 'market_cache': FakeService(), 'broker_websocket': FakeService(), 'service_monitor': SimpleNamespace(update_status=lambda *_args, **_kwargs: None), 'runtime_state': SimpleNamespace(touch=lambda: None), 'heartbeat': SimpleNamespace(start=lambda: None)}.get(name))
+[ASSIGNMENT] backend_v2\tests\test_shutdown_lifecycle.py:30
+    market_feed = DummyService()
+[ASSIGNMENT] backend_v2\tests\test_shutdown_lifecycle.py:36
+    service_registry = SimpleNamespace(get=lambda name: {'runtime_manager': runtime_manager, 'heartbeat': heartbeat, 'scheduler': scheduler, 'market_feed': market_feed, 'subscription_manager': subscription_manager, 'event_bus': SimpleNamespace(subscribers={})}.get(name), all=lambda: {})
+[ASSIGNMENT] backend_v2\tools\engine_trace_report.py:158
+    required = ['market_feed', 'scanner_manager', 'probability_manager', 'signal_manager', 'risk_manager', 'execution_manager']
+[ASSIGNMENT] backend_v2\tools\live_engine_verification.py:217
+    expected_services = ['market_feed', 'scanner_manager', 'probability_manager', 'signal_manager', 'risk_manager', 'execution_manager']
+[ASSIGNMENT] backend_v2\validation\validation_models.py:155
+    LAYER_DEFINITIONS: list[dict[str, Any]] = [{'number': 'Layer 1', 'name': 'Market Feed', 'service_key': 'market_feed', 'events_subscribed': ['TICK_UPDATE_EVENT'], 'events_published': ['TICK_UPDATE_EVENT', 'OPTION_CHAIN_UPDATED_EVENT', 'MARKET_OPEN', 'MARKET_CLOSE']}, {'number': 'Layer 2', 'name': 'Runtime Orchestration', 'service_key': 'runtime_manager', 'events_subscribed': [], 'events_published': []}, {'number': 'Layer 3', 'name': 'Option Chain', 'service_key': 'option_chain_manager', 'events_subscribed': ['OPTION_CHAIN_UPDATED_EVENT'], 'events_published': ['OPTION_CHAIN_UPDATED_EVENT', 'PCR_COMPUTED', 'MAX_PAIN_COMPUTED', 'GAMMA_COMPUTED', 'OI_BUILDUP_COMPUTED']}, {'number': 'Layer 4', 'name': 'Feature Engineering', 'service_key': 'feature_manager', 'events_subscribed': ['TICK_UPDATE_EVENT', 'OPTION_CHAIN_UPDATED_EVENT'], 'events_published': ['FEATURE_VECTOR_UPDATED_EVENT']}, {'number': 'Layer 5', 'name': 'Scanner', 'service_key': 'scanner_manager', 'events_subscribed': ['FEATURE_VECTOR_UPDATED_EVENT'], 'events_published': ['SCAN_STARTED', 'SCANNER_CANDIDATE_EVENT', 'SCAN_COMPLETED', 'SCANNER_PROGRESS_EVENT', 'SCANNER_REJECT_EVENT']}, {'number': 'Layer 6', 'name': 'Probability', 'service_key': 'probability_manager', 'events_subscribed': ['SCANNER_CANDIDATE_EVENT'], 'events_published': ['PROBABILITY_UPDATED_EVENT', 'PROBABILITY_ENGINE_FAILED']}, {'number': 'Layer 7', 'name': 'Brain / Signal', 'service_key': 'signal_manager', 'events_subscribed': ['PROBABILITY_UPDATED_EVENT'], 'events_published': ['SIGNAL_GENERATED_EVENT']}, {'number': 'Layer 8', 'name': 'Risk', 'service_key': 'risk_manager', 'events_subscribed': ['SIGNAL_GENERATED_EVENT'], 'events_published': ['RISK_ENGINE_INVOKED', 'RISK_APPROVED_EVENT', 'RISK_BLOCKED_EVENT']}, {'number': 'Layer 8.5', 'name': 'Liquidity', 'service_key': 'liquidity_filter', 'events_subscribed': ['RISK_APPROVED_EVENT'], 'events_published': ['LIQUIDITY_CHECKED_EVENT', 'LIQUIDITY_APPROVED_EVENT', 'LIQUIDITY_REJECTED_EVENT']}, {'number': 'Layer 19', 'name': 'Capital', 'service_key': 'capital_engine', 'events_subscribed': [], 'events_published': []}, {'number': 'Layer 18', 'name': 'Portfolio', 'service_key': 'portfolio_manager', 'events_subscribed': ['PORTFOLIO_SUMMARY_EVENT'], 'events_published': ['PORTFOLIO_SUMMARY_EVENT', 'PORTFOLIO_UPDATED_EVENT']}, {'number': 'Layer 9', 'name': 'Execution', 'service_key': 'execution_manager', 'events_subscribed': ['RISK_APPROVED_EVENT', 'ORDER_FILLED_EVENT', 'ORDER_REJECTED_EVENT', 'ORDER_CANCELLED_EVENT'], 'events_published': ['ORDER_SUBMITTED_EVENT', 'ORDER_EXECUTED_EVENT', 'EXECUTION_CREATED_EVENT', 'POSITION_OPENED_EVENT', 'AUTO_TRADING_BLOCKED_EVENT']}, {'number': 'Layer 10', 'name': 'Outcome', 'service_key': 'outcome_runtime', 'events_subscribed': ['TRADE_EXECUTED_EVENT', 'POSITION_CLOSED_EVENT', 'PREDICTION_EVALUATED_EVENT'], 'events_published': []}, {'number': 'Layer 14', 'name': 'Learning', 'service_key': 'learning_runtime', 'events_subscribed': ['ANALYTICS_UPDATED_EVENT', 'PATTERN_LIBRARY_UPDATED_EVENT'], 'events_published': ['TRADE_RECORDED', 'MODEL_UPDATED', 'EDGE_RECALCULATED']}]
+[INFO] market_feed: assignment/injection candidates=65
+
+==============================================================================================================
+DEPENDENCY ASSIGNMENT / INJECTION TRACE: subscription_manager
+==============================================================================================================
+[ASSIGNMENT] backend_v2\api\debug_router.py:21
+    get_subscription_manager = None
+[ASSIGNMENT] backend_v2\api\debug_router.py:304
+    mgr = deps.get_subscription_manager()
+[ASSIGNMENT] backend_v2\api\debug_router.py:306
+    subs['subscription_manager_managed_tokens'] = managed_tokens
+[ASSIGNMENT] backend_v2\api\debug_router.py:308
+    subs['subscription_manager_last_atm'] = getattr(mgr, 'last_atm_strikes', {})
+[ASSIGNMENT] backend_v2\api\debug_router.py:309
+    subs['subscription_manager_indices'] = getattr(mgr, 'indices', {})
+[ASSIGNMENT] backend_v2\api\debug_router.py:336
+    sub_mgr = deps.get_subscription_manager()
+[ASSIGNMENT] backend_v2\api\debug_router.py:311
+    subs['subscription_manager_managed_tokens'] = []
+[ASSIGNMENT] backend_v2\core\dependencies.py:1495
+    __all__ = ['set_dependency_container', 'get_container', 'get_event_bus', 'get_enterprise_event_bus', 'get_engine_registry', 'get_execution_coordinator', 'get_market_cache', 'get_market_feed', 'get_client_websocket', 'get_option_chain_service', 'get_subscription_manager', 'get_live_quotes', 'get_runtime_manager', 'get_scheduler', 'get_service_monitor', 'get_runtime_state', 'get_option_chain_manager', 'get_analytics_service', 'get_feature_manager', 'get_feature_service', 'get_scanner_manager', 'get_probability_manager', 'get_probability_engine', 'get_confidence_engine', 'get_signal_manager', 'get_signal_engine', 'get_risk_engine', 'get_risk_manager', 'get_execution_manager', 'get_execution_engine', 'get_broker_auth_service', 'get_broker_account_service', 'get_broker_session_repository', 'get_outcome_manager', 'get_outcome_runtime', 'get_analytics_manager', 'get_accuracy_engine', 'get_calibration_engine', 'get_pattern_manager', 'get_pattern_discovery', 'get_feature_importance', 'get_market_behavior', 'get_library_manager', 'get_pattern_library', 'get_pattern_versioning', 'get_learning_manager', 'get_weight_optimizer', 'get_threshold_optimizer', 'get_model_version_manager', 'get_learning_repository', 'get_adaptive_learning', 'get_learning_runtime', 'get_governance_manager', 'get_approval_engine', 'get_rollback_manager', 'get_model_registry', 'get_audit_tracker', 'get_governance_runtime', 'get_governance_repository', 'get_monitoring_manager', 'get_monitoring_runtime', 'get_strategy_engine', 'get_strategy_selector', 'get_strategy_manager', 'get_market_context', 'get_strategy_weights', 'get_strategy_runtime', 'get_portfolio_engine', 'get_portfolio_manager', 'get_correlation_engine', 'get_exposure_engine', 'get_sector_risk_engine', 'get_index_risk_engine', 'get_hedge_recommender', 'get_portfolio_probability', 'get_portfolio_runtime', 'get_capital_repository', 'get_capital_allocator', 'get_kelly_optimizer', 'get_scanner_budget', 'get_ev_repository', 'get_ev_engine', 'get_opportunity_allocator', 'get_capital_engine', 'get_capital_manager', 'get_capital_runtime', 'get_market_memory_repository', 'get_market_memory_engine', 'get_market_memory_manager', 'get_market_memory_runtime', 'get_research_repository', 'get_research_engine', 'get_research_manager', 'get_research_runtime', 'get_opportunities_service', 'get_portfolio_service']
+[ASSIGNMENT] backend_v2\core\dependencies.py:234
+    mgr = container.resolve('subscription_manager')
+[ASSIGNMENT] backend_v2\core\lifecycle.py:364
+    subscription_manager = self.service_registry.get('subscription_manager')
+[ASSIGNMENT] backend_v2\core\lifecycle.py:366
+    subscription_manager = DynamicSubscriptionManager(market_feed)
+[ASSIGNMENT] backend_v2\core\runtime_mode.py:222
+    AUTHORITATIVE_SINGLETON_KEYS: set[str] = {'event_bus', 'market_cache', 'market_feed', 'market_state', 'live_quotes', 'market_state_lock', 'client_websocket', 'subscription_manager', 'option_chain_service', 'runtime_state', 'scheduler', 'service_monitor', 'heartbeat', 'runtime_manager', 'opportunities_service', 'portfolio_service', 'learning_service', 'current_decision_service', 'dashboard_header_service'}
+[ASSIGNMENT] backend_v2\core\runtime_observability.py:33
+    SERVICE_DEPENDENCIES: dict[str, list[str]] = {'market_feed': ['event_bus', 'market_cache'], 'subscription_manager': ['market_feed', 'option_chain_service'], 'scanner_manager': ['event_bus', 'feature_manager'], 'probability_manager': ['event_bus', 'scanner_manager'], 'signal_manager': ['event_bus', 'probability_manager'], 'risk_manager': ['event_bus', 'signal_manager'], 'execution_manager': ['event_bus', 'risk_manager', 'broker_router']}
+[ASSIGNMENT] backend_v2\debug_market_pipeline.py:125
+    targets = [('backend_v2.layer1_market.market_state', 'LIVE_QUOTES', 'market_state.LIVE_QUOTES'), ('backend_v2.layer1_market.market_state', 'TOKEN_SYMBOL_MAP', 'market_state.TOKEN_SYMBOL_MAP'), ('backend_v2.layer1_market.market_state', 'MARKET_STATE_LOCK', 'market_state.MARKET_STATE_LOCK'), ('backend_v2.core.event_bus', 'event_bus', 'event_bus.event_bus'), ('backend_v2.layer1_market.market_feed', 'websocket_manager', 'market_feed.websocket_manager'), ('backend_v2.layer1_market.market_feed', 'LIVE_QUOTES', 'market_feed.LIVE_QUOTES'), ('backend_v2.layer1_market.market_feed', 'TOKEN_SYMBOL_MAP', 'market_feed.TOKEN_SYMBOL_MAP'), ('backend_v2.layer1_market.market_feed', 'update_live_quote', 'market_feed.update_live_quote'), ('backend_v2.layer1_market.market_cache', 'LIVE_QUOTES', 'market_cache.LIVE_QUOTES'), ('backend_v2.layer1_market.market_cache', 'market_cache', 'market_cache.market_cache'), ('backend_v2.layer1_market.subscription_manager', 'LIVE_QUOTES', 'subscription_manager.LIVE_QUOTES'), ('backend_v2.layer1_market.subscription_manager', 'event_bus', 'subscription_manager.event_bus'), ('backend_v2.layer1_market.market_state', 'update_live_quote', 'market_state.update_live_quote'), ('backend_v2.layer1_market.tick_normalizer', 'TickNormalizer', 'tick_normalizer.TickNormalizer'), ('backend_v2.api.dashboard_router', 'MARKET_STATE_QUOTES', 'dashboard_router.MARKET_STATE_QUOTES'), ('backend_v2.api.dashboard_router', 'MARKET_STATE_LOCK', 'dashboard_router.MARKET_STATE_LOCK'), ('backend_v2.layer3_optionchain.analytics_service', 'LIVE_QUOTES', 'analytics_service.LIVE_QUOTES'), ('backend_v2.layer3_optionchain.analytics_service', 'MARKET_STATE_LOCK', 'analytics_service.MARKET_STATE_LOCK'), ('backend_v2.layer3_optionchain.analytics_service', 'event_bus', 'analytics_service.event_bus'), ('backend_v2.layer3_optionchain.option_chain_manager', 'event_bus', 'option_chain_manager.event_bus'), ('backend_v2.layer3_optionchain.option_chain_manager', 'AnalyticsService', 'option_chain_manager.AnalyticsService')]
+[ASSIGNMENT] backend_v2\debug_market_pipeline.py:439
+    sm = dc.resolve('subscription_manager')
+[ASSIGNMENT] backend_v2\debug_market_pipeline.py:489
+    sm_handlers = [cb for cb in tick_subscribers if 'subscription_manager' in str(getattr(cb, '__module__', ''))]
+[ASSIGNMENT] backend_v2\layer2_runtime\shutdown_pipeline.py:11
+    self.sequence = ['scheduler', 'heartbeat', 'market_feed', 'subscription_manager', 'client_websocket', 'market_cache', 'event_bus']
+[ASSIGNMENT] backend_v2\patches\patch_002_subscription_manager_wait_for_spot.py:30
+    PATCH_TARGET = 'backend_v2/layer1_market/subscription_manager.py'
+[ASSIGNMENT] backend_v2\scripts\diagnostic_pipeline.py:174
+    managed_tokens = subs.get('subscription_manager_managed_tokens', [])
+[ASSIGNMENT] backend_v2\tests\test_application_streaming_startup.py:45
+    subscription_manager = DummySubscriptionManager()
+[ASSIGNMENT] backend_v2\tests\test_application_streaming_startup.py:46
+    lifecycle_manager = SimpleNamespace(service_registry=DummyServiceRegistry({'runtime_manager': runtime_manager, 'market_feed': market_feed, 'subscription_manager': subscription_manager}))
+[ASSIGNMENT] backend_v2\tests\test_layer1_runtime.py:214
+    mgr = lm.dependency_container.resolve('subscription_manager')
+[ASSIGNMENT] backend_v2\tests\test_layer1_runtime.py:373
+    mgr = lm.dependency_container.resolve('subscription_manager')
+[ASSIGNMENT] backend_v2\tests\test_layer1_runtime.py:388
+    services = ['event_bus', 'market_cache', 'market_feed', 'client_websocket', 'option_chain_service', 'subscription_manager', 'live_quotes', 'market_state_lock']
+[ASSIGNMENT] backend_v2\tests\test_layer1_runtime.py:436
+    manager = lm.dependency_container.resolve('subscription_manager')
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:180
+    container = SimpleNamespace(resolve=lambda name: {'market_feed': FakeService(), 'subscription_manager': FakeService(), 'option_chain_manager': FakeService(), 'market_cache': FakeService(), 'broker_websocket': FakeService(), 'service_monitor': SimpleNamespace(update_status=lambda *_args, **_kwargs: None), 'runtime_state': SimpleNamespace(touch=lambda: None), 'heartbeat': SimpleNamespace(start=lambda: None)}.get(name))
+[ASSIGNMENT] backend_v2\tests\test_shutdown_lifecycle.py:31
+    subscription_manager = AsyncDummyService()
+[ASSIGNMENT] backend_v2\tests\test_shutdown_lifecycle.py:36
+    service_registry = SimpleNamespace(get=lambda name: {'runtime_manager': runtime_manager, 'heartbeat': heartbeat, 'scheduler': scheduler, 'market_feed': market_feed, 'subscription_manager': subscription_manager, 'event_bus': SimpleNamespace(subscribers={})}.get(name), all=lambda: {})
+[INFO] subscription_manager: assignment/injection candidates=28
+
+==============================================================================================================
+DEPENDENCY ASSIGNMENT / INJECTION TRACE: runtime_manager
+==============================================================================================================
+[ASSIGNMENT] backend_v2\core\application.py:97
+    runtime_manager = _get_service('runtime_manager')
+[ASSIGNMENT] backend_v2\core\dependencies.py:1495
+    __all__ = ['set_dependency_container', 'get_container', 'get_event_bus', 'get_enterprise_event_bus', 'get_engine_registry', 'get_execution_coordinator', 'get_market_cache', 'get_market_feed', 'get_client_websocket', 'get_option_chain_service', 'get_subscription_manager', 'get_live_quotes', 'get_runtime_manager', 'get_scheduler', 'get_service_monitor', 'get_runtime_state', 'get_option_chain_manager', 'get_analytics_service', 'get_feature_manager', 'get_feature_service', 'get_scanner_manager', 'get_probability_manager', 'get_probability_engine', 'get_confidence_engine', 'get_signal_manager', 'get_signal_engine', 'get_risk_engine', 'get_risk_manager', 'get_execution_manager', 'get_execution_engine', 'get_broker_auth_service', 'get_broker_account_service', 'get_broker_session_repository', 'get_outcome_manager', 'get_outcome_runtime', 'get_analytics_manager', 'get_accuracy_engine', 'get_calibration_engine', 'get_pattern_manager', 'get_pattern_discovery', 'get_feature_importance', 'get_market_behavior', 'get_library_manager', 'get_pattern_library', 'get_pattern_versioning', 'get_learning_manager', 'get_weight_optimizer', 'get_threshold_optimizer', 'get_model_version_manager', 'get_learning_repository', 'get_adaptive_learning', 'get_learning_runtime', 'get_governance_manager', 'get_approval_engine', 'get_rollback_manager', 'get_model_registry', 'get_audit_tracker', 'get_governance_runtime', 'get_governance_repository', 'get_monitoring_manager', 'get_monitoring_runtime', 'get_strategy_engine', 'get_strategy_selector', 'get_strategy_manager', 'get_market_context', 'get_strategy_weights', 'get_strategy_runtime', 'get_portfolio_engine', 'get_portfolio_manager', 'get_correlation_engine', 'get_exposure_engine', 'get_sector_risk_engine', 'get_index_risk_engine', 'get_hedge_recommender', 'get_portfolio_probability', 'get_portfolio_runtime', 'get_capital_repository', 'get_capital_allocator', 'get_kelly_optimizer', 'get_scanner_budget', 'get_ev_repository', 'get_ev_engine', 'get_opportunity_allocator', 'get_capital_engine', 'get_capital_manager', 'get_capital_runtime', 'get_market_memory_repository', 'get_market_memory_engine', 'get_market_memory_manager', 'get_market_memory_runtime', 'get_research_repository', 'get_research_engine', 'get_research_manager', 'get_research_runtime', 'get_opportunities_service', 'get_portfolio_service']
+[ASSIGNMENT] backend_v2\core\dependencies.py:252
+    manager = container.resolve('runtime_manager')
+[ASSIGNMENT] backend_v2\core\lifecycle.py:427
+    runtime_manager = RuntimeManager(self.dependency_container)
+[ASSIGNMENT] backend_v2\core\runtime_mode.py:222
+    AUTHORITATIVE_SINGLETON_KEYS: set[str] = {'event_bus', 'market_cache', 'market_feed', 'market_state', 'live_quotes', 'market_state_lock', 'client_websocket', 'subscription_manager', 'option_chain_service', 'runtime_state', 'scheduler', 'service_monitor', 'heartbeat', 'runtime_manager', 'opportunities_service', 'portfolio_service', 'learning_service', 'current_decision_service', 'dashboard_header_service'}
+[ASSIGNMENT] backend_v2\launch.py:229
+    required_services = ['event_bus', 'scheduler', 'runtime_manager', 'service_monitor', 'prediction_repository', 'prediction_lifecycle_manager', 'shadow_report_generator', 'execution_engine']
+[ASSIGNMENT] backend_v2\layer2_runtime\startup_pipeline.py:25
+    runtime_manager = self.container.resolve('runtime_manager')
+[ASSIGNMENT] backend_v2\tests\test_application_streaming_startup.py:43
+    runtime_manager = DummyRuntimeManager()
+[ASSIGNMENT] backend_v2\tests\test_application_streaming_startup.py:46
+    lifecycle_manager = SimpleNamespace(service_registry=DummyServiceRegistry({'runtime_manager': runtime_manager, 'market_feed': market_feed, 'subscription_manager': subscription_manager}))
+[ASSIGNMENT] backend_v2\tests\test_layer2_runtime.py:49
+    manager = get_runtime_manager()
+[ASSIGNMENT] backend_v2\tests\test_layer2_runtime.py:63
+    manager = get_runtime_manager()
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:101
+    container = SimpleNamespace(resolve=lambda name: {'runtime_manager': SimpleNamespace(initialize=lambda: None), 'market_feed': SimpleNamespace(connect=lambda: None), 'option_chain_manager': SimpleNamespace(initialize=lambda: None), 'feature_manager': SimpleNamespace(initialize=lambda: None), 'scanner_manager': SimpleNamespace(initialize=lambda: None), 'probability_manager': SimpleNamespace(initialize=lambda: None), 'signal_manager': SimpleNamespace(initialize=lambda: None), 'risk_manager': SimpleNamespace(initialize=lambda: None), 'execution_manager': SimpleNamespace(initialize=lambda: None), 'portfolio_manager': SimpleNamespace(analyze_portfolio=lambda payload=None: {'valid': True}), 'capital_manager': SimpleNamespace(optimize=lambda payload=None: {'valid': True}), 'monitoring_manager': SimpleNamespace(handle_event=lambda *_args, **_kwargs: None), 'outcome_manager': SimpleNamespace(update_latest=lambda *_args, **_kwargs: None), 'analytics_manager': SimpleNamespace(initialize=lambda: None), 'governance_manager': SimpleNamespace(list_patterns=lambda: []), 'learning_manager': SimpleNamespace(initialize=lambda: None), 'research_manager': SimpleNamespace(evaluate_event=lambda *_args, **_kwargs: None), 'promotion_manager': SimpleNamespace(handle_research_completed=lambda payload=None: None), 'heartbeat': SimpleNamespace(start=lambda: None), 'portfolio_repository': SimpleNamespace(initialize=lambda: None), 'capital_repository': SimpleNamespace(initialize=lambda: None), 'outcome_repository': SimpleNamespace(initialize=lambda: None), 'analytics_repository': SimpleNamespace(initialize=lambda: None), 'monitoring_repository': SimpleNamespace(initialize=lambda: None), 'research_repository': SimpleNamespace(initialize=lambda: None)}.get(name))
+[ASSIGNMENT] backend_v2\tests\test_shutdown_lifecycle.py:33
+    runtime_manager = DummyService()
+[ASSIGNMENT] backend_v2\tests\test_shutdown_lifecycle.py:36
+    service_registry = SimpleNamespace(get=lambda name: {'runtime_manager': runtime_manager, 'heartbeat': heartbeat, 'scheduler': scheduler, 'market_feed': market_feed, 'subscription_manager': subscription_manager, 'event_bus': SimpleNamespace(subscribers={})}.get(name), all=lambda: {})
+[ASSIGNMENT] backend_v2\validation\validation_models.py:155
+    LAYER_DEFINITIONS: list[dict[str, Any]] = [{'number': 'Layer 1', 'name': 'Market Feed', 'service_key': 'market_feed', 'events_subscribed': ['TICK_UPDATE_EVENT'], 'events_published': ['TICK_UPDATE_EVENT', 'OPTION_CHAIN_UPDATED_EVENT', 'MARKET_OPEN', 'MARKET_CLOSE']}, {'number': 'Layer 2', 'name': 'Runtime Orchestration', 'service_key': 'runtime_manager', 'events_subscribed': [], 'events_published': []}, {'number': 'Layer 3', 'name': 'Option Chain', 'service_key': 'option_chain_manager', 'events_subscribed': ['OPTION_CHAIN_UPDATED_EVENT'], 'events_published': ['OPTION_CHAIN_UPDATED_EVENT', 'PCR_COMPUTED', 'MAX_PAIN_COMPUTED', 'GAMMA_COMPUTED', 'OI_BUILDUP_COMPUTED']}, {'number': 'Layer 4', 'name': 'Feature Engineering', 'service_key': 'feature_manager', 'events_subscribed': ['TICK_UPDATE_EVENT', 'OPTION_CHAIN_UPDATED_EVENT'], 'events_published': ['FEATURE_VECTOR_UPDATED_EVENT']}, {'number': 'Layer 5', 'name': 'Scanner', 'service_key': 'scanner_manager', 'events_subscribed': ['FEATURE_VECTOR_UPDATED_EVENT'], 'events_published': ['SCAN_STARTED', 'SCANNER_CANDIDATE_EVENT', 'SCAN_COMPLETED', 'SCANNER_PROGRESS_EVENT', 'SCANNER_REJECT_EVENT']}, {'number': 'Layer 6', 'name': 'Probability', 'service_key': 'probability_manager', 'events_subscribed': ['SCANNER_CANDIDATE_EVENT'], 'events_published': ['PROBABILITY_UPDATED_EVENT', 'PROBABILITY_ENGINE_FAILED']}, {'number': 'Layer 7', 'name': 'Brain / Signal', 'service_key': 'signal_manager', 'events_subscribed': ['PROBABILITY_UPDATED_EVENT'], 'events_published': ['SIGNAL_GENERATED_EVENT']}, {'number': 'Layer 8', 'name': 'Risk', 'service_key': 'risk_manager', 'events_subscribed': ['SIGNAL_GENERATED_EVENT'], 'events_published': ['RISK_ENGINE_INVOKED', 'RISK_APPROVED_EVENT', 'RISK_BLOCKED_EVENT']}, {'number': 'Layer 8.5', 'name': 'Liquidity', 'service_key': 'liquidity_filter', 'events_subscribed': ['RISK_APPROVED_EVENT'], 'events_published': ['LIQUIDITY_CHECKED_EVENT', 'LIQUIDITY_APPROVED_EVENT', 'LIQUIDITY_REJECTED_EVENT']}, {'number': 'Layer 19', 'name': 'Capital', 'service_key': 'capital_engine', 'events_subscribed': [], 'events_published': []}, {'number': 'Layer 18', 'name': 'Portfolio', 'service_key': 'portfolio_manager', 'events_subscribed': ['PORTFOLIO_SUMMARY_EVENT'], 'events_published': ['PORTFOLIO_SUMMARY_EVENT', 'PORTFOLIO_UPDATED_EVENT']}, {'number': 'Layer 9', 'name': 'Execution', 'service_key': 'execution_manager', 'events_subscribed': ['RISK_APPROVED_EVENT', 'ORDER_FILLED_EVENT', 'ORDER_REJECTED_EVENT', 'ORDER_CANCELLED_EVENT'], 'events_published': ['ORDER_SUBMITTED_EVENT', 'ORDER_EXECUTED_EVENT', 'EXECUTION_CREATED_EVENT', 'POSITION_OPENED_EVENT', 'AUTO_TRADING_BLOCKED_EVENT']}, {'number': 'Layer 10', 'name': 'Outcome', 'service_key': 'outcome_runtime', 'events_subscribed': ['TRADE_EXECUTED_EVENT', 'POSITION_CLOSED_EVENT', 'PREDICTION_EVALUATED_EVENT'], 'events_published': []}, {'number': 'Layer 14', 'name': 'Learning', 'service_key': 'learning_runtime', 'events_subscribed': ['ANALYTICS_UPDATED_EVENT', 'PATTERN_LIBRARY_UPDATED_EVENT'], 'events_published': ['TRADE_RECORDED', 'MODEL_UPDATED', 'EDGE_RECALCULATED']}]
+[ASSIGNMENT] backend_v2\validation\validation_models.py:125
+    runtime_manager: Any = None
+[INFO] runtime_manager: assignment/injection candidates=16
+
+==============================================================================================================
+DEPENDENCY ASSIGNMENT / INJECTION TRACE: scheduler
+==============================================================================================================
+[ASSIGNMENT] backend_v2\api\monitoring_router.py:239
+    scheduler_status = 'unknown'
+[ASSIGNMENT] backend_v2\api\monitoring_router.py:387
+    scheduler = scheduler_status()
+[ASSIGNMENT] backend_v2\api\monitoring_router.py:435
+    scheduler_info = services.get('scheduler', {})
+[ASSIGNMENT] backend_v2\api\monitoring_router.py:436
+    scheduler_svc = None
+[ASSIGNMENT] backend_v2\api\monitoring_router.py:439
+    scheduler_svc = get_scheduler()
+[ASSIGNMENT] backend_v2\api\monitoring_router.py:444
+    status = scheduler_svc.get_status()
+[ASSIGNMENT] backend_v2\api\monitoring_router.py:254
+    scheduler_status = 'healthy' if s.get('running') else 'warning'
+[ASSIGNMENT] backend_v2\core\application.py:118
+    scheduler = _get_service('scheduler')
+[ASSIGNMENT] backend_v2\core\dependencies.py:1495
+    __all__ = ['set_dependency_container', 'get_container', 'get_event_bus', 'get_enterprise_event_bus', 'get_engine_registry', 'get_execution_coordinator', 'get_market_cache', 'get_market_feed', 'get_client_websocket', 'get_option_chain_service', 'get_subscription_manager', 'get_live_quotes', 'get_runtime_manager', 'get_scheduler', 'get_service_monitor', 'get_runtime_state', 'get_option_chain_manager', 'get_analytics_service', 'get_feature_manager', 'get_feature_service', 'get_scanner_manager', 'get_probability_manager', 'get_probability_engine', 'get_confidence_engine', 'get_signal_manager', 'get_signal_engine', 'get_risk_engine', 'get_risk_manager', 'get_execution_manager', 'get_execution_engine', 'get_broker_auth_service', 'get_broker_account_service', 'get_broker_session_repository', 'get_outcome_manager', 'get_outcome_runtime', 'get_analytics_manager', 'get_accuracy_engine', 'get_calibration_engine', 'get_pattern_manager', 'get_pattern_discovery', 'get_feature_importance', 'get_market_behavior', 'get_library_manager', 'get_pattern_library', 'get_pattern_versioning', 'get_learning_manager', 'get_weight_optimizer', 'get_threshold_optimizer', 'get_model_version_manager', 'get_learning_repository', 'get_adaptive_learning', 'get_learning_runtime', 'get_governance_manager', 'get_approval_engine', 'get_rollback_manager', 'get_model_registry', 'get_audit_tracker', 'get_governance_runtime', 'get_governance_repository', 'get_monitoring_manager', 'get_monitoring_runtime', 'get_strategy_engine', 'get_strategy_selector', 'get_strategy_manager', 'get_market_context', 'get_strategy_weights', 'get_strategy_runtime', 'get_portfolio_engine', 'get_portfolio_manager', 'get_correlation_engine', 'get_exposure_engine', 'get_sector_risk_engine', 'get_index_risk_engine', 'get_hedge_recommender', 'get_portfolio_probability', 'get_portfolio_runtime', 'get_capital_repository', 'get_capital_allocator', 'get_kelly_optimizer', 'get_scanner_budget', 'get_ev_repository', 'get_ev_engine', 'get_opportunity_allocator', 'get_capital_engine', 'get_capital_manager', 'get_capital_runtime', 'get_market_memory_repository', 'get_market_memory_engine', 'get_market_memory_manager', 'get_market_memory_runtime', 'get_research_repository', 'get_research_engine', 'get_research_manager', 'get_research_runtime', 'get_opportunities_service', 'get_portfolio_service']
+[ASSIGNMENT] backend_v2\core\dependencies.py:261
+    scheduler = container.resolve('scheduler')
+[ASSIGNMENT] backend_v2\core\lifecycle.py:230
+    layers = ['Layer0', 'Layer1 MarketFeed', 'Layer1 MarketCache', 'Layer1 SubscriptionManager', 'Layer1 EventBus', 'Layer1 ClientWebsocket', 'Layer1 MarketStatusService', 'Layer1 MarketSnapshotService', 'Layer2 RuntimeManager', 'Layer2 Scheduler', 'Layer2 Heartbeat', 'Layer2 ServiceMonitor', 'Layer3', 'Layer4', 'Layer5', 'Layer6', 'Layer7', 'Layer8', 'Layer9', 'Layer10', 'Layer11', 'Layer12', 'Layer13', 'Layer14', 'Layer15', 'Layer16', 'Layer17', 'Layer18', 'Layer19', 'Layer20', 'Layer21', 'Layer22', 'Layer23']
+[ASSIGNMENT] backend_v2\core\lifecycle.py:407
+    scheduler = Scheduler()
+[ASSIGNMENT] backend_v2\core\lifecycle.py:438
+    scheduler_runtime = SchedulerRuntime(self.dependency_container, scheduler=scheduler, event_bus=self.service_registry.get('event_bus'))
+[ASSIGNMENT] backend_v2\core\runtime_mode.py:222
+    AUTHORITATIVE_SINGLETON_KEYS: set[str] = {'event_bus', 'market_cache', 'market_feed', 'market_state', 'live_quotes', 'market_state_lock', 'client_websocket', 'subscription_manager', 'option_chain_service', 'runtime_state', 'scheduler', 'service_monitor', 'heartbeat', 'runtime_manager', 'opportunities_service', 'portfolio_service', 'learning_service', 'current_decision_service', 'dashboard_header_service'}
+[ASSIGNMENT] backend_v2\engines\scheduler.py:89
+    self._thread = threading.Thread(target=self._loop, name='engine-scheduler', daemon=True)
+[ASSIGNMENT] backend_v2\launch.py:58
+    report: dict[str, Any] = {'timestamp': time.strftime('%Y-%m-%d %H:%M:%S'), 'host': host, 'port': port, 'startup_timeout_seconds': startup_timeout, 'initialization_order': ['Environment validation', 'Configuration loading', 'Dependency injection initialization', 'Repository initialization', 'Lifecycle initialization', 'Event Bus initialization', 'Scheduler initialization', 'Layer registration', 'Runtime validation', 'FastAPI startup', 'WebSocket startup', 'Frontend launch', 'Health validation', 'Startup summary'], 'timings': {}, 'registered_services': [], 'registered_layers': [], 'scheduler_jobs': [], 'event_bus_subscribers': [], 'repositories': [], 'health_status': {}, 'fastapi_routes': [], 'websocket_status': {}, 'frontend_status': {}, 'route_checks': [], 'warnings': [], 'errors': [], 'status': 'STARTING'}
+[ASSIGNMENT] backend_v2\launch.py:394
+    scheduler = registry.get('scheduler')
+[ASSIGNMENT] backend_v2\launch.py:143
+    report['scheduler_jobs'] = _collect_scheduler_jobs(lifecycle_manager)
+[ASSIGNMENT] backend_v2\launch.py:229
+    required_services = ['event_bus', 'scheduler', 'runtime_manager', 'service_monitor', 'prediction_repository', 'prediction_lifecycle_manager', 'shadow_report_generator', 'execution_engine']
+[ASSIGNMENT] backend_v2\layer2_runtime\__init__.py:11
+    __all__ = ['Heartbeat', 'RuntimeManager', 'RuntimeState', 'Scheduler', 'ServiceMonitor', 'ShutdownPipeline', 'StartupPipeline']
+[ASSIGNMENT] backend_v2\layer2_runtime\runtime_manager.py:16
+    self.scheduler = container.resolve('scheduler')
+[ASSIGNMENT] backend_v2\layer2_runtime\runtime_state.py:12
+    scheduler_status: str = 'NOT_STARTED'
+[ASSIGNMENT] backend_v2\layer2_runtime\scheduler.py:292
+    self._thread = threading.Thread(target=self._loop, name='engine-scheduler', daemon=True)
+[ASSIGNMENT] backend_v2\layer2_runtime\scheduler.py:125
+    self.runtime_state.scheduler_status = 'RUNNING'
+[ASSIGNMENT] backend_v2\layer2_runtime\scheduler.py:154
+    self.runtime_state.scheduler_status = 'RUNNING'
+[ASSIGNMENT] backend_v2\layer2_runtime\scheduler.py:216
+    self.runtime_state.scheduler_status = 'STOPPED'
+[ASSIGNMENT] backend_v2\layer2_runtime\scheduler.py:223
+    self.runtime_state.scheduler_status = 'PAUSED'
+[ASSIGNMENT] backend_v2\layer2_runtime\scheduler.py:234
+    self.runtime_state.scheduler_status = 'RUNNING'
+[ASSIGNMENT] backend_v2\layer2_runtime\scheduler.py:243
+    self.runtime_state.scheduler_status = self.status
+[ASSIGNMENT] backend_v2\layer2_runtime\scheduler_runtime.py:19
+    self.scheduler = scheduler
+[ASSIGNMENT] backend_v2\layer2_runtime\shutdown_pipeline.py:11
+    self.sequence = ['scheduler', 'heartbeat', 'market_feed', 'subscription_manager', 'client_websocket', 'market_cache', 'event_bus']
+[ASSIGNMENT] backend_v2\services\shadow_dashboard_service.py:248
+    scheduler_health = services.get('scheduler', {'healthy': 'UNKNOWN'})
+[ASSIGNMENT] backend_v2\tests\engines\test_scheduler.py:52
+    s = Scheduler()
+[ASSIGNMENT] backend_v2\tests\engines\test_scheduler.py:61
+    s = Scheduler()
+[ASSIGNMENT] backend_v2\tests\engines\test_scheduler.py:70
+    s = Scheduler()
+[ASSIGNMENT] backend_v2\tests\test_layer2_runtime.py:47
+    scheduler = get_scheduler()
+[ASSIGNMENT] backend_v2\tests\test_production_readiness.py:73
+    scheduler = Scheduler(monitor=monitor)
+[ASSIGNMENT] backend_v2\tests\test_production_readiness.py:98
+    container = SimpleNamespace(resolve=lambda name: {'runtime_state': SimpleNamespace(boot_time=None, runtime_mode=None, overall_health=None, touch=lambda: None), 'scheduler': SimpleNamespace(resume=lambda: None, pause=lambda: None, cancel_all=lambda: None), 'heartbeat': SimpleNamespace(start=lambda: None, stop=lambda: None), 'service_monitor': SimpleNamespace(update_status=lambda *args, **kwargs: None, record_restart=lambda *args, **kwargs: None)}.get(name))
+[ASSIGNMENT] backend_v2\tests\test_production_readiness.py:154
+    runtime = SchedulerRuntime(container=container, scheduler=Scheduler(), event_bus=FakeBus())
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:21
+    runtime = SchedulerRuntime(container=container, scheduler=None, event_bus=None)
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:28
+    scheduler = Scheduler()
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:44
+    scheduler = Scheduler(monitor=RecordingMonitor())
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:63
+    scheduler = Scheduler(monitor=monitor)
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:79
+    scheduler = Scheduler()
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:129
+    runtime = SchedulerRuntime(container=container, scheduler=Scheduler(), event_bus=bus)
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:139
+    scheduler = Scheduler()
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:192
+    runtime = SchedulerRuntime(container=container, scheduler=Scheduler(), event_bus=bus)
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:238
+    runtime = SchedulerRuntime(container=FakeContainer(), scheduler=Scheduler(), event_bus=SimpleNamespace(publish_threadsafe=lambda *_args, **_kwargs: None))
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:274
+    runtime = SchedulerRuntime(container=container, scheduler=Scheduler(), event_bus=bus)
+[ASSIGNMENT] backend_v2\tests\test_shutdown_lifecycle.py:32
+    scheduler = DummyService()
+[ASSIGNMENT] backend_v2\tests\test_shutdown_lifecycle.py:36
+    service_registry = SimpleNamespace(get=lambda name: {'runtime_manager': runtime_manager, 'heartbeat': heartbeat, 'scheduler': scheduler, 'market_feed': market_feed, 'subscription_manager': subscription_manager, 'event_bus': SimpleNamespace(subscribers={})}.get(name), all=lambda: {})
+[ASSIGNMENT] backend_v2\tests\test_shutdown_lifecycle.py:60
+    scheduler = Scheduler()
+[ASSIGNMENT] backend_v2\tools\runtime_pipeline_diagnostic.py:693
+    out: Dict[str, Any] = {'note': 'Only detected live scheduler instances via in-memory scanning.'}
+[ASSIGNMENT] backend_v2\tools\runtime_pipeline_diagnostic.py:704
+    out['detected_scheduler_objects'] = found[:50]
+[ASSIGNMENT] backend_v2\tools\runtime_pipeline_diagnostic.py:716
+    schedulers = [o for o in gc.get_objects() if isinstance(o, BaseScheduler)]
+[ASSIGNMENT] backend_v2\tools\runtime_pipeline_diagnostic.py:717
+    out['apscheduler_instances_count'] = len(schedulers)
+[ASSIGNMENT] backend_v2\tools\runtime_pipeline_diagnostic.py:737
+    out['apscheduler_instances_count'] = 0
+[ASSIGNMENT] backend_v2\validation\validation_models.py:124
+    scheduler: Any = None
+[INFO] scheduler: assignment/injection candidates=58
+
+==============================================================================================================
+DEPENDENCY ASSIGNMENT / INJECTION TRACE: heartbeat
+==============================================================================================================
+[ASSIGNMENT] backend_v2\api\bot_log_service.py:40
+    HEARTBEAT_INTERVAL = 5.0
+[ASSIGNMENT] backend_v2\api\bot_log_service.py:238
+    self._heartbeat_task: asyncio.Task[None] | None = None
+[ASSIGNMENT] backend_v2\api\bot_log_service.py:437
+    heartbeat_event = {'timestamp': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.') + f'{datetime.now(timezone.utc).microsecond // 1000:03d}Z', 'layer': LAYER_SYSTEM, 'stage': 'System', 'event': SYSTEM_HEARTBEAT, 'symbol': '—', 'message': 'Heartbeat — backend alive', 'level': LEVEL_INFO, 'metadata': {'connections': len(self._connections), 'buffer_size': len(self._ring_buffer)}}
+[ASSIGNMENT] backend_v2\api\bot_log_service.py:465
+    self._heartbeat_task = loop.create_task(self._heartbeat_loop())
+[ASSIGNMENT] backend_v2\api\bot_log_service.py:482
+    self._heartbeat_task = None
+[ASSIGNMENT] backend_v2\api\websocket_compat.py:170
+    self._heartbeat_interval = 10.0
+[ASSIGNMENT] backend_v2\api\websocket_compat.py:292
+    heartbeat_task = asyncio.create_task(self._heartbeat_loop(websocket))
+[ASSIGNMENT] backend_v2\api\websocket_compat.py:579
+    self._heartbeat_interval = 10.0
+[ASSIGNMENT] backend_v2\api\websocket_compat.py:615
+    heartbeat_task = asyncio.create_task(self._heartbeat_loop(websocket))
+[ASSIGNMENT] backend_v2\api\websocket_compat.py:735
+    self._heartbeat_interval = 30.0
+[ASSIGNMENT] backend_v2\api\websocket_compat.py:777
+    heartbeat_task = asyncio.create_task(self._heartbeat_loop(websocket, stream_name))
+[ASSIGNMENT] backend_v2\core\application.py:129
+    heartbeat = _get_service('heartbeat')
+[ASSIGNMENT] backend_v2\core\bot_log_events.py:120
+    SYSTEM_HEARTBEAT = 'SYSTEM_HEARTBEAT'
+[ASSIGNMENT] backend_v2\core\lifecycle.py:230
+    layers = ['Layer0', 'Layer1 MarketFeed', 'Layer1 MarketCache', 'Layer1 SubscriptionManager', 'Layer1 EventBus', 'Layer1 ClientWebsocket', 'Layer1 MarketStatusService', 'Layer1 MarketSnapshotService', 'Layer2 RuntimeManager', 'Layer2 Scheduler', 'Layer2 Heartbeat', 'Layer2 ServiceMonitor', 'Layer3', 'Layer4', 'Layer5', 'Layer6', 'Layer7', 'Layer8', 'Layer9', 'Layer10', 'Layer11', 'Layer12', 'Layer13', 'Layer14', 'Layer15', 'Layer16', 'Layer17', 'Layer18', 'Layer19', 'Layer20', 'Layer21', 'Layer22', 'Layer23']
+[ASSIGNMENT] backend_v2\core\lifecycle.py:409
+    heartbeat = Heartbeat(self.dependency_container)
+[ASSIGNMENT] backend_v2\core\runtime_mode.py:222
+    AUTHORITATIVE_SINGLETON_KEYS: set[str] = {'event_bus', 'market_cache', 'market_feed', 'market_state', 'live_quotes', 'market_state_lock', 'client_websocket', 'subscription_manager', 'option_chain_service', 'runtime_state', 'scheduler', 'service_monitor', 'heartbeat', 'runtime_manager', 'opportunities_service', 'portfolio_service', 'learning_service', 'current_decision_service', 'dashboard_header_service'}
+[ASSIGNMENT] backend_v2\layer23_monitoring\monitoring_runtime.py:7
+    SUBSCRIBE_EVENTS = ['SYSTEM_HEARTBEAT_EVENT', 'ANALYTICS_UPDATED_EVENT', 'MODEL_PROMOTED_EVENT', 'MODEL_ROLLBACK_EVENT', 'PORTFOLIO_SUMMARY_EVENT', 'CAPITAL_SUMMARY_EVENT', 'MARKET_MEMORY_SUMMARY_EVENT', 'RESEARCH_COMPLETED_EVENT']
+[ASSIGNMENT] backend_v2\layer2_runtime\__init__.py:11
+    __all__ = ['Heartbeat', 'RuntimeManager', 'RuntimeState', 'Scheduler', 'ServiceMonitor', 'ShutdownPipeline', 'StartupPipeline']
+[ASSIGNMENT] backend_v2\layer2_runtime\heartbeat.py:38
+    self.runtime_state.heartbeat_status = 'RUNNING'
+[ASSIGNMENT] backend_v2\layer2_runtime\heartbeat.py:77
+    self.runtime_state.heartbeat_status = 'STOPPED'
+[ASSIGNMENT] backend_v2\layer2_runtime\runtime_manager.py:17
+    self.heartbeat = container.resolve('heartbeat')
+[ASSIGNMENT] backend_v2\layer2_runtime\runtime_state.py:13
+    heartbeat_status: str = 'NOT_STARTED'
+[ASSIGNMENT] backend_v2\layer2_runtime\service_monitor.py:14
+    self.services[name] = {'status': status, 'uptime': 0.0, 'last_heartbeat': None, 'errors': [], 'restart_count': 0, 'created_at': time.time()}
+[ASSIGNMENT] backend_v2\layer2_runtime\service_monitor.py:26
+    service['last_heartbeat'] = time.time()
+[ASSIGNMENT] backend_v2\layer2_runtime\service_monitor.py:30
+    service['last_heartbeat'] = time.time()
+[ASSIGNMENT] backend_v2\layer2_runtime\shutdown_pipeline.py:11
+    self.sequence = ['scheduler', 'heartbeat', 'market_feed', 'subscription_manager', 'client_websocket', 'market_cache', 'event_bus']
+[ASSIGNMENT] backend_v2\tests\test_engine_trace_report.py:133
+    client = FakeProbeClient(_payloads(trace_count=0), ws_messages=[{'type': 'replay', 'events': [{'event': 'SYSTEM_HEARTBEAT', 'message': 'Heartbeat backend alive'}]}])
+[ASSIGNMENT] backend_v2\tests\test_layer23_monitoring.py:33
+    s1 = engine.collect('SYSTEM_HEARTBEAT_EVENT', {'cpu': 1.0, 'mem': 2.0})
+[ASSIGNMENT] backend_v2\tests\test_layer23_monitoring.py:34
+    s2 = engine.collect('SYSTEM_HEARTBEAT_EVENT', {'cpu': 2.0, 'mem': 3.0})
+[ASSIGNMENT] backend_v2\tests\test_live_engine_verification.py:119
+    client = FakeProbeClient(payloads, ws_messages=[{'type': 'replay', 'events': [{'event': 'SYSTEM_HEARTBEAT', 'message': 'Heartbeat backend alive'}]}])
+[ASSIGNMENT] backend_v2\tests\test_production_readiness.py:98
+    container = SimpleNamespace(resolve=lambda name: {'runtime_state': SimpleNamespace(boot_time=None, runtime_mode=None, overall_health=None, touch=lambda: None), 'scheduler': SimpleNamespace(resume=lambda: None, pause=lambda: None, cancel_all=lambda: None), 'heartbeat': SimpleNamespace(start=lambda: None, stop=lambda: None), 'service_monitor': SimpleNamespace(update_status=lambda *args, **kwargs: None, record_restart=lambda *args, **kwargs: None)}.get(name))
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:101
+    container = SimpleNamespace(resolve=lambda name: {'runtime_manager': SimpleNamespace(initialize=lambda: None), 'market_feed': SimpleNamespace(connect=lambda: None), 'option_chain_manager': SimpleNamespace(initialize=lambda: None), 'feature_manager': SimpleNamespace(initialize=lambda: None), 'scanner_manager': SimpleNamespace(initialize=lambda: None), 'probability_manager': SimpleNamespace(initialize=lambda: None), 'signal_manager': SimpleNamespace(initialize=lambda: None), 'risk_manager': SimpleNamespace(initialize=lambda: None), 'execution_manager': SimpleNamespace(initialize=lambda: None), 'portfolio_manager': SimpleNamespace(analyze_portfolio=lambda payload=None: {'valid': True}), 'capital_manager': SimpleNamespace(optimize=lambda payload=None: {'valid': True}), 'monitoring_manager': SimpleNamespace(handle_event=lambda *_args, **_kwargs: None), 'outcome_manager': SimpleNamespace(update_latest=lambda *_args, **_kwargs: None), 'analytics_manager': SimpleNamespace(initialize=lambda: None), 'governance_manager': SimpleNamespace(list_patterns=lambda: []), 'learning_manager': SimpleNamespace(initialize=lambda: None), 'research_manager': SimpleNamespace(evaluate_event=lambda *_args, **_kwargs: None), 'promotion_manager': SimpleNamespace(handle_research_completed=lambda payload=None: None), 'heartbeat': SimpleNamespace(start=lambda: None), 'portfolio_repository': SimpleNamespace(initialize=lambda: None), 'capital_repository': SimpleNamespace(initialize=lambda: None), 'outcome_repository': SimpleNamespace(initialize=lambda: None), 'analytics_repository': SimpleNamespace(initialize=lambda: None), 'monitoring_repository': SimpleNamespace(initialize=lambda: None), 'research_repository': SimpleNamespace(initialize=lambda: None)}.get(name))
+[ASSIGNMENT] backend_v2\tests\test_scheduler_runtime.py:180
+    container = SimpleNamespace(resolve=lambda name: {'market_feed': FakeService(), 'subscription_manager': FakeService(), 'option_chain_manager': FakeService(), 'market_cache': FakeService(), 'broker_websocket': FakeService(), 'service_monitor': SimpleNamespace(update_status=lambda *_args, **_kwargs: None), 'runtime_state': SimpleNamespace(touch=lambda: None), 'heartbeat': SimpleNamespace(start=lambda: None)}.get(name))
+[ASSIGNMENT] backend_v2\tests\test_shutdown_lifecycle.py:34
+    heartbeat = DummyService()
+[ASSIGNMENT] backend_v2\tests\test_shutdown_lifecycle.py:36
+    service_registry = SimpleNamespace(get=lambda name: {'runtime_manager': runtime_manager, 'heartbeat': heartbeat, 'scheduler': scheduler, 'market_feed': market_feed, 'subscription_manager': subscription_manager, 'event_bus': SimpleNamespace(subscribers={})}.get(name), all=lambda: {})
+[ASSIGNMENT] backend_v2\validation\runtime_validator.py:199
+    result.heartbeat = result.running
+[ASSIGNMENT] backend_v2\validation\runtime_validator.py:193
+    result.heartbeat = health.get('status') in ('HEALTHY', 'READY', 'RUNNING', 'OK')
+[ASSIGNMENT] backend_v2\validation\runtime_validator.py:196
+    result.heartbeat = True
+[ASSIGNMENT] backend_v2\validation\validation_models.py:44
+    heartbeat: bool | None = None
+[INFO] heartbeat: assignment/injection candidates=39
+
+==============================================================================================================
+RUNTIME MANAGER INTERNAL DEPENDENCY TRACE
+==============================================================================================================
+
+[RUNTIME MANAGER METHOD] backend_v2\layer2_runtime\heartbeat.py:27-41
+[WARNING] [RUNTIME DEPENDENCY CALL] line=31
+    asyncio.get_running_loop()
+[SELF CALL] line=39
+    receiver=self.runtime_state
+    method=touch
+    self.runtime_state.touch()
+[SELF CALL] line=41
+    receiver=self.monitor
+    method=update_status
+    self.monitor.update_status('Heartbeat', 'RUNNING')
+
+[RUNTIME MANAGER METHOD] backend_v2\layer2_runtime\heartbeat.py:71-80
+[SELF CALL] line=74
+    receiver=self._task
+    method=cancel
+    self._task.cancel()
+[SELF CALL] line=78
+    receiver=self.runtime_state
+    method=touch
+    self.runtime_state.touch()
+[SELF CALL] line=80
+    receiver=self.monitor
+    method=update_status
+    self.monitor.update_status('Heartbeat', 'STOPPED')
+
+[RUNTIME MANAGER METHOD] backend_v2\layer2_runtime\runtime_manager.py:21-31
+[SELF CALL] line=28
+    receiver=self.runtime_state
+    method=touch
+    self.runtime_state.touch()
+[SELF CALL] line=31
+    receiver=self.service_monitor
+    method=update_status
+    self.service_monitor.update_status('RuntimeManager', 'INITIALIZED')
+
+[RUNTIME MANAGER METHOD] backend_v2\layer2_runtime\runtime_manager.py:33-46
+[SELF CALL] line=37
+    receiver=self.scheduler
+    method=resume
+    self.scheduler.resume()
+[SELF CALL] line=39
+    receiver=self.heartbeat
+    method=start
+    self.heartbeat.start()
+[SELF CALL] line=44
+    receiver=self.runtime_state
+    method=touch
+    self.runtime_state.touch()
+[SELF CALL] line=46
+    receiver=self.service_monitor
+    method=update_status
+    self.service_monitor.update_status('RuntimeManager', 'RUNNING')
+
+[RUNTIME MANAGER METHOD] backend_v2\layer2_runtime\runtime_manager.py:72-83
+[SELF CALL] line=74
+    receiver=self.heartbeat
+    method=stop
+    self.heartbeat.stop()
+[SELF CALL] line=76
+    receiver=self.scheduler
+    method=cancel_all
+    self.scheduler.cancel_all()
+[SELF CALL] line=81
+    receiver=self.runtime_state
+    method=touch
+    self.runtime_state.touch()
+[SELF CALL] line=83
+    receiver=self.service_monitor
+    method=update_status
+    self.service_monitor.update_status('RuntimeManager', 'STOPPED')
+
+[RUNTIME MANAGER METHOD] backend_v2\layer2_runtime\scheduler.py:111-126
+[SELF CALL] line=117
+    receiver=self._stop_event
+    method=clear
+    self._stop_event.clear()
+[SELF CALL] line=118
+    receiver=self._jobs
+    method=items
+    self._jobs.items()
+[SELF CALL] line=126
+    receiver=self.runtime_state
+    method=touch
+    self.runtime_state.touch()
+
+[RUNTIME MANAGER METHOD] backend_v2\layer2_runtime\scheduler.py:246-247
+
+==============================================================================================================
+SCHEDULER.register_task() EXACT IMPLEMENTATION TRACE
+==============================================================================================================
+[REGISTER_TASK IMPLEMENTATION] backend_v2\layer2_runtime\scheduler.py:108-109
+    class=Scheduler
+    method=register_task
+[BODY NODE] line=109
+    self.register_job(name, coro, interval=interval)
+
+==============================================================================================================
+HEARTBEAT START/STOP IMPLEMENTATION TRACE
+==============================================================================================================
+[HEARTBEAT] backend_v2\api\bot_log_service.py:457-469
+    class=BotLogService
+    method=start
+[HEARTBEAT] backend_v2\api\bot_log_service.py:471-493
+    class=BotLogService
+    method=stop
+[HEARTBEAT] backend_v2\layer2_runtime\heartbeat.py:27-41
+    class=Heartbeat
+    method=start
+[HEARTBEAT] backend_v2\layer2_runtime\heartbeat.py:71-80
+    class=Heartbeat
+    method=stop
+[HEARTBEAT] backend_v2\layer2_runtime\runtime_manager.py:33-46
+    class=RuntimeManager
+    method=start
+[HEARTBEAT] backend_v2\layer2_runtime\runtime_manager.py:72-83
+    class=RuntimeManager
+    method=stop
+[HEARTBEAT] backend_v2\layer2_runtime\scheduler.py:111-126
+    class=Scheduler
+    method=start
+[HEARTBEAT] backend_v2\layer2_runtime\scheduler.py:246-247
+    class=Scheduler
+    method=stop
+
+==============================================================================================================
+MARKET FEED STARTUP IMPLEMENTATION TRACE
+==============================================================================================================
+[MARKET FEED] backend_v2\core\current_decision_service.py:988-1000
+    class=CurrentDecisionService
+    method=start
+[MARKET FEED] backend_v2\core\engine_trace.py:254-262
+    class=EngineTraceRecorder
+    method=start
+[MARKET FEED] backend_v2\layer1_market\market_feed.py:334-369
+    class=WebsocketManager
+    method=start
+[MARKET FEED] backend_v2\layer1_market\market_feed.py:371-376
+    class=WebsocketManager
+    method=startup
+[MARKET FEED] backend_v2\layer1_market\market_snapshot_service.py:49-52
+    class=MarketSnapshotService
+    method=start
+[MARKET FEED] backend_v2\layer1_market\market_snapshot_service.py:62-64
+    class=MarketSnapshotService
+    method=startup
+[MARKET FEED] backend_v2\layer1_market\sub_clean.py:164-224
+    class=DynamicSubscriptionManager
+    method=startup
+[MARKET FEED] backend_v2\layer1_market\sub_clean.py:260-261
+    class=DynamicSubscriptionManager
+    method=start
+[MARKET FEED] backend_v2\layer1_market\subscription_manager.py:145-217
+    class=DynamicSubscriptionManager
+    method=startup
+[MARKET FEED] backend_v2\layer1_market\subscription_manager.py:273-274
+    class=DynamicSubscriptionManager
+    method=start
+[MARKET FEED] backend_v2\mock_market\market_feed.py:18-22
+    class=MockMarketFeed
+    method=startup
+
+==============================================================================================================
+SUBSCRIPTION MANAGER STARTUP IMPLEMENTATION TRACE
+==============================================================================================================
+[SUBSCRIPTION MANAGER] backend_v2\layer1_market\market_feed.py:334-369
+    class=WebsocketManager
+    method=start
+[SUBSCRIPTION MANAGER] backend_v2\layer1_market\market_feed.py:371-376
+    class=WebsocketManager
+    method=startup
+[SUBSCRIPTION MANAGER] backend_v2\layer1_market\market_snapshot_service.py:49-52
+    class=MarketSnapshotService
+    method=start
+[SUBSCRIPTION MANAGER] backend_v2\layer1_market\market_snapshot_service.py:62-64
+    class=MarketSnapshotService
+    method=startup
+[SUBSCRIPTION MANAGER] backend_v2\layer1_market\sub_clean.py:164-224
+    class=DynamicSubscriptionManager
+    method=startup
+[SUBSCRIPTION MANAGER] backend_v2\layer1_market\sub_clean.py:260-261
+    class=DynamicSubscriptionManager
+    method=start
+[SUBSCRIPTION MANAGER] backend_v2\layer1_market\subscription_manager.py:145-217
+    class=DynamicSubscriptionManager
+    method=startup
+[SUBSCRIPTION MANAGER] backend_v2\layer1_market\subscription_manager.py:273-274
+    class=DynamicSubscriptionManager
+    method=start
+
+==============================================================================================================
+APPLICATION -> EXACT IMPLEMENTATION CROSS-CHECK
+==============================================================================================================
+[PASS] market_feed.startup() implementation recovered at backend_v2\layer1_market\market_feed.py:371-376
+[PASS] market_feed.startup() implementation recovered at backend_v2\layer1_market\market_snapshot_service.py:62-64
+[PASS] market_feed.startup() implementation recovered at backend_v2\layer1_market\sub_clean.py:164-224
+[PASS] market_feed.startup() implementation recovered at backend_v2\layer1_market\subscription_manager.py:145-217
+[PASS] market_feed.startup() implementation recovered at backend_v2\mock_market\market_feed.py:18-22
+[PASS] subscription_manager.startup() implementation recovered at backend_v2\layer1_market\market_feed.py:371-376
+[PASS] subscription_manager.startup() implementation recovered at backend_v2\layer1_market\market_snapshot_service.py:62-64
+[PASS] subscription_manager.startup() implementation recovered at backend_v2\layer1_market\sub_clean.py:164-224
+[PASS] subscription_manager.startup() implementation recovered at backend_v2\layer1_market\subscription_manager.py:145-217
+[PASS] runtime_manager.initialize() implementation recovered at backend_v2\layer2_runtime\runtime_manager.py:21-31
+
+==============================================================================================================
+DUPLICATE START-PATH CANDIDATE AUDIT
+==============================================================================================================
+
+[START PATH] market_feed
+[INFO] market_feed: exact start-path calls=0
+
+[START PATH] subscription_manager
+[INFO] subscription_manager: exact start-path calls=0
+
+[START PATH] runtime_manager
+    backend_v2\core\application.py:134
+        runtime_manager.start()
+    backend_v2\core\application.py:102
+        runtime_manager.initialize()
+    backend_v2\layer2_runtime\startup_pipeline.py:27
+        runtime_manager.initialize()
+[INFO] runtime_manager: exact start-path calls=3
+
+[START PATH] scheduler
+    backend_v2\tests\test_shutdown_lifecycle.py:61
+        scheduler.start()
+[INFO] scheduler: exact start-path calls=1
+
+[START PATH] heartbeat
+[INFO] heartbeat: exact start-path calls=0
+
+==============================================================================================================
+B9.7.2F FINAL DIAGNOSTIC CLASSIFICATION
+==============================================================================================================
+[WARNING] Concrete runtime implementation bodies were recovered.
+
+OWNERSHIP DECISION:
+    NOT YET CLASSIFIED AS DUPLICATE.
+
+The next decision must be based on the internal implementation calls recovered above.
+
+Critical evidence to inspect:
+    1. RuntimeManager.initialize()
+    2. RuntimeManager.start()
+    3. DynamicSubscriptionManager.startup()
+    4. MarketFeed startup/start implementation
+    5. Scheduler.register_task()
+    6. Heartbeat.start()
+
+NEXT ACTION:
+Trace any internal start/initialize/register/create_task/thread/websocket/broker calls discovered above.
+[INFO] FINAL STATUS : DIAGNOSTIC_IMPLEMENTATION_BODIES_RECOVERED
+
+==============================================================================================================
+REPORT / SAFETY
+==============================================================================================================
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_7_2f_exact_runtime_implementation_internal_start_trace_report.txt
+
+SAFETY:
+[PASS] Read-only AST inspection.
+[PASS] No source modification.
+[PASS] No project import.
+[PASS] No service construction.
+[PASS] No LifecycleManager.bootstrap().
+[PASS] No LifecycleManager.shutdown().
+[PASS] No scheduler startup.
+[PASS] No runtime startup.
+[PASS] No broker contact.
+[PASS] No WebSocket startup.
+[PASS] No market-data request.
+[PASS] No live order.

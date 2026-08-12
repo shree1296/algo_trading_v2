@@ -1,0 +1,184 @@
+
+========================================================================================================================
+B9.7.2P — EXACT IMPORT PROVENANCE + CANONICAL CONSTRUCTOR RESOLUTION
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Canonical lifecycle : C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py
+Mode       : READ-ONLY AST
+Execution  : NONE
+Broker     : NOT CONTACTED
+WebSocket  : NOT STARTED
+Market     : NOT REQUESTED
+Orders     : NOT PERMITTED
+
+========================================================================================================================
+1. CANONICAL LIFECYCLE VALIDATION
+========================================================================================================================
+[PASS] backend_v2/core/lifecycle.py exists.
+[PASS] Canonical lifecycle filename is not a backup file.
+
+========================================================================================================================
+2. DynamicSubscriptionManager IMPORT PROVENANCE
+========================================================================================================================
+[IMPORT]
+    line=317
+    module=backend_v2.layer1_market.subscription_manager
+    imported=DynamicSubscriptionManager
+    local=DynamicSubscriptionManager
+[PASS] Recovered 1 relevant import provenance statement(s).
+
+========================================================================================================================
+3. IMPORT FUNCTION-SCOPE PROVENANCE
+========================================================================================================================
+[PROVENANCE]
+    line=317
+    function=_bootstrap_layer1
+    module=backend_v2.layer1_market.subscription_manager
+    local=DynamicSubscriptionManager
+
+========================================================================================================================
+4. IMPORT -> IMPLEMENTATION RESOLUTION
+========================================================================================================================
+[RESOLUTION]
+    imported module=backend_v2.layer1_market.subscription_manager
+    implementation=backend_v2.layer1_market.subscription_manager.py
+    local symbol=DynamicSubscriptionManager
+    source line=317
+
+========================================================================================================================
+5. CANONICAL DynamicSubscriptionManager CONSTRUCTOR CALLS
+========================================================================================================================
+[CONSTRUCTOR]
+    line=366
+    function=_bootstrap_layer1
+    symbol=DynamicSubscriptionManager
+    source=DynamicSubscriptionManager(market_feed)
+[PASS] Exactly ONE canonical lifecycle constructor call recovered.
+
+========================================================================================================================
+6. EXACT subscription_manager ASSIGNMENT PATH
+========================================================================================================================
+[ASSIGNMENT]
+    line=364
+    function=_bootstrap_layer1
+    subscription_manager = self.service_registry.get('subscription_manager')
+[ASSIGNMENT]
+    line=366
+    function=_bootstrap_layer1
+    subscription_manager = DynamicSubscriptionManager(market_feed)
+[PASS] Recovered 2 subscription_manager assignment(s).
+
+========================================================================================================================
+7. subscription_manager CONSTRUCTION GUARD
+========================================================================================================================
+[GUARD]
+    line=365
+    condition=subscription_manager is None
+[PASS] Constructor is conditionally guarded by subscription_manager None-state.
+
+========================================================================================================================
+8. IMPLEMENTATION DEFINITION PROVENANCE
+========================================================================================================================
+[IMPLEMENTATION]
+    module=sub_clean
+    class_line=24
+    init_line=29
+    startup_line=164
+[IMPLEMENTATION]
+    module=subscription_manager
+    class_line=27
+    init_line=33
+    startup_line=145
+
+========================================================================================================================
+9. ALTERNATE ACTIVE PRODUCTION IMPORT PROVENANCE
+========================================================================================================================
+[ALTERNATE IMPORT]
+    file=backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+    line=317
+    module=backend_v2.layer1_market.subscription_manager
+[ALTERNATE IMPORT]
+    file=backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+    line=317
+    module=backend_v2.layer1_market.subscription_manager
+[ALTERNATE IMPORT]
+    file=backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+    line=317
+    module=backend_v2.layer1_market.subscription_manager
+[ALTERNATE IMPORT]
+    file=backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+    line=317
+    module=backend_v2.layer1_market.subscription_manager
+[WARNING] Alternate ACTIVE production import sites=4
+
+========================================================================================================================
+10. DEBUG ENTRYPOINT SEPARATION
+========================================================================================================================
+[DEBUG ENTRYPOINT]
+    file=backend_v2\debug_market_pipeline.py
+    line=435
+    module=backend_v2.layer1_market.subscription_manager
+[WARNING] Debug entrypoints importing the class=1
+[WARNING] These are NOT treated as canonical application startup bindings.
+
+========================================================================================================================
+11. BACKUP LIFECYCLE ISOLATION VERIFICATION
+========================================================================================================================
+[INFO] Lifecycle backup files discovered=1
+    backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[PASS] Lifecycle backup files are explicitly excluded from canonical binding analysis.
+
+========================================================================================================================
+12. B9.7.2P FINAL ARCHITECTURAL CLASSIFICATION
+========================================================================================================================
+[CANONICAL IMPORT RESULT]
+    subscription_manager.py imports=1
+    sub_clean.py imports=0
+
+[CANONICAL CONSTRUCTOR RESULT]
+    constructor_calls=1
+
+[CANONICAL ASSIGNMENT RESULT]
+    subscription_manager_assignments=2
+
+[IMPLEMENTATION RESULT]
+    class_definitions=2
+
+[ALTERNATE ACTIVE IMPORT RESULT]
+    alternate_import_sites=4
+
+[DEBUG ENTRYPOINT RESULT]
+    debug_entrypoints=1
+[PASS] Canonical lifecycle imports DynamicSubscriptionManager exclusively from subscription_manager.py.
+[PASS] Canonical lifecycle contains exactly one constructor call using that imported symbol.
+[PASS] Two class definitions exist, but only subscription_manager.py is bound by the canonical lifecycle import.
+[WARNING] Other ACTIVE production files also import DynamicSubscriptionManager.
+[WARNING] These alternate consumers must be reviewed separately for runtime reachability.
+[PASS] At least one alternate consumer is a debug entrypoint and is separated from canonical lifecycle analysis.
+
+========================================================================================================================
+13. REPORT / SAFETY
+========================================================================================================================
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_7_2p_exact_import_provenance_canonical_constructor_resolution_report.txt
+
+SAFETY:
+[PASS] Read-only AST inspection.
+[PASS] Canonical lifecycle analyzed independently.
+[PASS] Function-local imports are included.
+[PASS] Backup lifecycle files excluded from canonical analysis.
+[PASS] Tests excluded from alternate production analysis.
+[PASS] No backend_v2 imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No scheduler startup.
+[PASS] No scheduler resume.
+[PASS] No RuntimeManager execution.
+[PASS] No SchedulerRuntime execution.
+[PASS] No WebSocket connection.
+[PASS] No broker contact.
+[PASS] No market-data request.
+[PASS] No live order.
+[PASS] No source modification.
+
+[INFO] FINAL STATUS : CANONICAL_BINDING_PROVEN_ALTERNATE_CONSUMERS_EXIST

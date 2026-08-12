@@ -1,0 +1,1578 @@
+B1 DECISION-TRACE EVENT CARRIER AUDIT
+========================================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+MODE: READ-ONLY
+MARKET SAFETY: ENABLED
+NO APPLICATION START
+NO BROKER ACCESS
+NO WEBSOCKET START
+NO MARKET DATA ACCESS
+PYTHON FILES INSPECTED: 619
+
+========================================================================================================================
+1. EVENT PRODUCER / CONSUMER DISCOVERY
+========================================================================================================================
+
+[SIGNAL_GENERATED_EVENT]
+  FILE: backend_v2\api\websocket_compat.py L837
+  CALL: handle_connection
+  SOURCE: adapter.handle_connection(websocket, 'signals', ['SIGNAL_GENERATED_EVENT'])
+  FILE: backend_v2\api\websocket_compat.py L847
+  CALL: handle_connection
+  SOURCE: adapter.handle_connection(websocket, 'signals', ['SIGNAL_GENERATED_EVENT'])
+  FILE: backend_v2\layer16_explainability\explanation_runtime.py L18
+  CALL: subscribe
+  SOURCE: self.bus.subscribe('SIGNAL_GENERATED_EVENT', self.manager.generate)
+  FILE: backend_v2\layer20_market_memory\market_memory_runtime.py L28
+  CALL: subscribe
+  SOURCE: self.bus.subscribe('SIGNAL_GENERATED_EVENT', lambda payload: self.manager.record_event('SIGNAL_GENERATED_EVENT', payload))
+  FILE: backend_v2\layer20_market_memory\market_memory_runtime.py L28
+  CALL: record_event
+  SOURCE: self.manager.record_event('SIGNAL_GENERATED_EVENT', payload)
+  FILE: backend_v2\layer7_signals\signal_manager.py L304
+  CALL: publish_threadsafe
+  SOURCE: self.bus.publish_threadsafe('SIGNAL_GENERATED_EVENT', payload_out)
+  FILE: backend_v2\layer7_signals\signal_manager.py L305
+  CALL: _trace_pipeline_event
+  SOURCE: self._trace_pipeline_event('layer7.SIGNAL_GENERATED_EVENT_published', self._signals_published, symbol, self._last_timestamp)
+  FILE: backend_v2\layer8_risk\risk_manager.py L76
+  CALL: subscribe
+  SOURCE: self.bus.subscribe('SIGNAL_GENERATED_EVENT', self.handle_signal)
+  FILE: backend_v2\layer8_risk\risk_manager.py L115
+  CALL: error
+  SOURCE: logger.error('Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload', symbol)
+  FILE: backend_v2\tests\test_eventbus_integrity.py L123
+  CALL: _subscribe_collector
+  SOURCE: _subscribe_collector('SIGNAL_GENERATED_EVENT', received_signals)
+  FILE: backend_v2\tests\test_eventbus_integrity.py L178
+  CALL: unsubscribe
+  SOURCE: event_bus.unsubscribe('SIGNAL_GENERATED_EVENT', s1)
+  FILE: backend_v2\tests\test_layer20_market_memory.py L67
+  CALL: publish_threadsafe
+  SOURCE: bus.publish_threadsafe('SIGNAL_GENERATED_EVENT', {'symbol': 'NIFTY', 'signal': 'BUY', 'confidence': 0.73, 'timestamp': '2026-01-01T10:06:00Z'})
+  FILE: backend_v2\tests\test_layer20_market_memory.py L80
+  CALL: record_event
+  SOURCE: manager.record_event('SIGNAL_GENERATED_EVENT', {'symbol': 'INFY', 'signal': 'BUY', 'confidence': 0.78})
+  FILE: backend_v2\tests\test_layer7_signals.py L128
+  CALL: subscribe
+  SOURCE: bus.subscribe('SIGNAL_GENERATED_EVENT', lambda payload: published.append(payload))
+  FILE: backend_v2\tests\test_layer8_risk.py L51
+  CALL: publish_sync
+  SOURCE: bus.publish_sync('SIGNAL_GENERATED_EVENT', signal_payload)
+  FILE: backend_v2\tests\test_phase2c_b5_entry_contract.py L219
+  CALL: subscribe
+  SOURCE: bus.subscribe('SIGNAL_GENERATED_EVENT', lambda p: published.append(p))
+  FILE: backend_v2\tests\test_pipeline.py L62
+  CALL: _collect_events
+  SOURCE: _collect_events(['SCANNER_CANDIDATE_EVENT', 'SIGNAL_GENERATED_EVENT', 'EXECUTION_CREATED_EVENT'])
+  FILE: backend_v2\tests\test_pipeline.py L98
+  CALL: _collect_events
+  SOURCE: _collect_events(['SCANNER_CANDIDATE_EVENT', 'SIGNAL_GENERATED_EVENT', 'EXECUTION_CREATED_EVENT'])
+  FILE: backend_v2\tests\test_pipeline.py L162
+  CALL: len
+  SOURCE: len(received['SIGNAL_GENERATED_EVENT'])
+  FILE: backend_v2\tests\test_pipeline_data_consistency.py L111
+  CALL: _subscribe_collect
+  SOURCE: _subscribe_collect('SIGNAL_GENERATED_EVENT', received_signal)
+  FILE: backend_v2\tests\test_pipeline_data_consistency.py L252
+  CALL: unsubscribe
+  SOURCE: event_bus.unsubscribe('SIGNAL_GENERATED_EVENT', s_cb)
+  FILE: backend_v2\tests\test_shadow_trading.py L118
+  CALL: record_event
+  SOURCE: market_memory_manager.record_event('SIGNAL_GENERATED_EVENT', {'symbol': 'NIFTY', 'action': 'BUY'})
+  FILE: backend_v2\tests\test_websocket_compatibility.py L8
+  CALL: parametrize
+  SOURCE: pytest.mark.parametrize(('path', 'event_type', 'payload'), [('/market-stream', 'TICK_UPDATE_EVENT', {'symbol': 'AAPL', 'ltp': 101.0}), ('/sim-stream', 'SIGNAL_GENERATED_EVENT', {'symbol': 'MSFT', 'signal': 'BUY'}), ('/api/v1/ws/market', 'TICK_UPDATE_EVENT', {'symbol': 'TSLA', 'ltp': 205.0}), ('/api/v1/ws/signals', 'SIGNAL_GENERATED_EVENT', {'symbol': 'NVDA', 'signal': 'SELL'})])
+
+[EXECUTION_CREATED_EVENT]
+  FILE: backend_v2\core\engine_trace.py L388
+  CALL: any
+  SOURCE: any((event.event_type in {'POSITION_CLOSED', 'ORDER_EXECUTED_EVENT', 'EXECUTION_CREATED_EVENT'} for event in trace.events))
+  FILE: backend_v2\layer9_execution\execution_manager.py L327
+  CALL: publish_threadsafe
+  SOURCE: self.bus.publish_threadsafe('EXECUTION_CREATED_EVENT', execution)
+  FILE: backend_v2\tests\test_eventbus_integrity.py L124
+  CALL: _subscribe_collector
+  SOURCE: _subscribe_collector('EXECUTION_CREATED_EVENT', received_executions)
+  FILE: backend_v2\tests\test_eventbus_integrity.py L179
+  CALL: unsubscribe
+  SOURCE: event_bus.unsubscribe('EXECUTION_CREATED_EVENT', e1)
+  FILE: backend_v2\tests\test_pipeline.py L62
+  CALL: _collect_events
+  SOURCE: _collect_events(['SCANNER_CANDIDATE_EVENT', 'SIGNAL_GENERATED_EVENT', 'EXECUTION_CREATED_EVENT'])
+  FILE: backend_v2\tests\test_pipeline.py L98
+  CALL: _collect_events
+  SOURCE: _collect_events(['SCANNER_CANDIDATE_EVENT', 'SIGNAL_GENERATED_EVENT', 'EXECUTION_CREATED_EVENT'])
+  FILE: backend_v2\tests\test_pipeline.py L163
+  CALL: len
+  SOURCE: len(received['EXECUTION_CREATED_EVENT'])
+  FILE: backend_v2\tests\test_pipeline_data_consistency.py L113
+  CALL: _subscribe_collect
+  SOURCE: _subscribe_collect('EXECUTION_CREATED_EVENT', received_exec_created)
+  FILE: backend_v2\tests\test_pipeline_data_consistency.py L254
+  CALL: unsubscribe
+  SOURCE: event_bus.unsubscribe('EXECUTION_CREATED_EVENT', e_cb)
+  FILE: backend_v2\tools\engine_trace_report.py L299
+  CALL: extend
+  SOURCE: execution_events.extend((event for event in completed_events if isinstance(event, dict) and event.get('event_type') in {'ORDER_EXECUTED_EVENT', 'EXECUTION_CREATED_EVENT'}))
+
+[ORDER_SUBMITTED_EVENT]
+  FILE: backend_v2\layer9_execution\order_monitor.py L139
+  CALL: _publish_event
+  SOURCE: self._publish_event('ORDER_SUBMITTED_EVENT', broker_order, broker_status)
+  FILE: backend_v2\layer9_execution\order_status_tracker.py L87
+  CALL: _transition
+  SOURCE: _transition('ORDER_SUBMITTED_EVENT', order_id, order_info)
+
+[ORDER_FILLED_EVENT]
+  FILE: backend_v2\layer9_execution\execution_manager.py L114
+  CALL: subscribe
+  SOURCE: self.bus.subscribe('ORDER_FILLED_EVENT', self._on_order_filled)
+  FILE: backend_v2\layer9_execution\execution_manager.py L364
+  CALL: info
+  SOURCE: logger.info('ORDER_FILLED_EVENT ignored — position %s already OPEN (duplicate fill)', symbol)
+
+[POSITION_OPENED_EVENT]
+  FILE: backend_v2\layer10_outcomes\prediction_lifecycle_manager.py L59
+  CALL: subscribe
+  SOURCE: self.event_bus.subscribe('POSITION_OPENED_EVENT', self._handle_position_opened)
+  FILE: backend_v2\layer9_execution\execution_manager.py L445
+  CALL: publish_threadsafe
+  SOURCE: self.bus.publish_threadsafe('POSITION_OPENED_EVENT', event_payload)
+  FILE: backend_v2\layer9_execution\position_synchronizer.py L135
+  CALL: _publish_event
+  SOURCE: self._publish_event('POSITION_OPENED_EVENT', symbol, bp)
+
+[POSITION_CLOSED_EVENT]
+  FILE: backend_v2\layer10_outcomes\outcome_runtime.py L98
+  CALL: subscribe
+  SOURCE: self.bus.subscribe('POSITION_CLOSED_EVENT', self._handle_event)
+  FILE: backend_v2\layer9_execution\position_synchronizer.py L172
+  CALL: _publish_event
+  SOURCE: self._publish_event('POSITION_CLOSED_EVENT', local_symbol, {})
+
+[PREDICTION_EVALUATED_EVENT]
+  FILE: backend_v2\layer10_outcomes\outcome_evaluator.py L159
+  CALL: _publish
+  SOURCE: self._publish('PREDICTION_EVALUATED_EVENT', event_payload)
+  FILE: backend_v2\layer10_outcomes\outcome_runtime.py L103
+  CALL: subscribe
+  SOURCE: self.bus.subscribe('PREDICTION_EVALUATED_EVENT', self._handle_event)
+  FILE: backend_v2\layer10_outcomes\prediction_lifecycle_manager.py L281
+  CALL: get
+  SOURCE: {'ACTIVE': 'PREDICTION_ACTIVATED_EVENT', 'WAITING_FOR_EVALUATION': 'PREDICTION_WAITING_EVENT', 'EVALUATED': 'PREDICTION_EVALUATED_EVENT', 'LEARNED': 'PREDICTION_LEARNED_EVENT', 'ARCHIVED': 'PREDICTION_ARCHIVED_EVENT'}.get(new_state)
+  FILE: backend_v2\layer12_patterns\pattern_manager.py L30
+  CALL: subscribe
+  SOURCE: self.bus.subscribe('PREDICTION_EVALUATED_EVENT', self.handle_outcome)
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L159
+  CALL: subscribe
+  SOURCE: bus.subscribe('PREDICTION_EVALUATED_EVENT', runtime._handle_event)
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L167
+  CALL: publish_sync
+  SOURCE: bus.publish_sync('PREDICTION_EVALUATED_EVENT', _make_evaluated_event(prediction_id, trace_id, exec_identity))
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L193
+  CALL: subscribe
+  SOURCE: bus.subscribe('PREDICTION_EVALUATED_EVENT', runtime._handle_event)
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L201
+  CALL: publish_sync
+  SOURCE: bus.publish_sync('PREDICTION_EVALUATED_EVENT', _make_evaluated_event(prediction_id, trace_id, exec_identity))
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L240
+  CALL: subscribe
+  SOURCE: bus.subscribe('PREDICTION_EVALUATED_EVENT', runtime._handle_event)
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L253
+  CALL: publish_sync
+  SOURCE: bus.publish_sync('PREDICTION_EVALUATED_EVENT', event)
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L285
+  CALL: subscribe
+  SOURCE: bus.subscribe('PREDICTION_EVALUATED_EVENT', runtime._handle_event)
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L295
+  CALL: publish_sync
+  SOURCE: bus.publish_sync('PREDICTION_EVALUATED_EVENT', dict(event))
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L296
+  CALL: publish_sync
+  SOURCE: bus.publish_sync('PREDICTION_EVALUATED_EVENT', dict(event))
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L331
+  CALL: subscribe
+  SOURCE: bus.subscribe('PREDICTION_EVALUATED_EVENT', runtime1._handle_event)
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L333
+  CALL: publish_sync
+  SOURCE: bus.publish_sync('PREDICTION_EVALUATED_EVENT', _make_evaluated_event(prediction_id, trace_id, exec_identity))
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L349
+  CALL: subscribe
+  SOURCE: bus2.subscribe('PREDICTION_EVALUATED_EVENT', runtime2._handle_event)
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L352
+  CALL: publish_sync
+  SOURCE: bus2.publish_sync('PREDICTION_EVALUATED_EVENT', _make_evaluated_event(prediction_id, trace_id, exec_identity))
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L382
+  CALL: subscribe
+  SOURCE: bus.subscribe('PREDICTION_EVALUATED_EVENT', r1._handle_event)
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L383
+  CALL: publish_sync
+  SOURCE: bus.publish_sync('PREDICTION_EVALUATED_EVENT', dict(event))
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L386
+  CALL: publish_sync
+  SOURCE: bus.publish_sync('PREDICTION_EVALUATED_EVENT', dict(event))
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L393
+  CALL: subscribe
+  SOURCE: bus2.subscribe('PREDICTION_EVALUATED_EVENT', r2._handle_event)
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L396
+  CALL: publish_sync
+  SOURCE: bus2.publish_sync('PREDICTION_EVALUATED_EVENT', dict(event))
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L419
+  CALL: subscribe
+  SOURCE: bus.subscribe('PREDICTION_EVALUATED_EVENT', runtime._handle_event)
+  FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L426
+  CALL: publish_sync
+  SOURCE: bus.publish_sync('PREDICTION_EVALUATED_EVENT', _make_evaluated_event(prediction_id, trace_id, exec_identity))
+  FILE: backend_v2\tests\test_shadow_prediction_validation.py L18
+  CALL: subscribe
+  SOURCE: bus.subscribe('PREDICTION_EVALUATED_EVENT', lambda payload: published.append(('evaluated', payload)))
+
+[OUTCOME_RECORDED_EVENT]
+  FILE: backend_v2\layer10_outcomes\outcome_evaluator.py L161
+  CALL: _publish
+  SOURCE: self._publish('OUTCOME_RECORDED_EVENT', event_payload)
+  FILE: backend_v2\layer12_patterns\pattern_manager.py L33
+  CALL: subscribe
+  SOURCE: self.bus.subscribe('OUTCOME_RECORDED_EVENT', self.handle_outcome)
+  FILE: backend_v2\tests\test_layer11_analytics.py L76
+  CALL: publish_sync
+  SOURCE: bus.publish_sync('OUTCOME_RECORDED_EVENT', {'prediction_id': 'p1', 'predicted_probability': 0.8, 'expected_direction': 'UP', 'outcome': 'UP', 'scanner': 'MOMENTUM', 'regime': 'TREND', 'pnl': 12.5})
+  FILE: backend_v2\tests\test_layer12_patterns.py L68
+  CALL: publish_sync
+  SOURCE: bus.publish_sync('OUTCOME_RECORDED_EVENT', {'prediction_id': 'p1', 'predicted_probability': 0.8, 'expected_direction': 'UP', 'outcome': 'UP', 'scanner': 'MOMENTUM', 'regime': 'TREND', 'pnl': 12.5, 'holding_time': 3})
+
+[OUTCOME_RESOLVED_EVENT]
+  FILE: backend_v2\layer10_outcomes\outcome_manager.py L132
+  CALL: debug
+  SOURCE: logger.debug('Publishing OUTCOME_RESOLVED_EVENT for prediction %s', prediction_id)
+  FILE: backend_v2\layer10_outcomes\outcome_manager.py L136
+  CALL: publish_threadsafe
+  SOURCE: self.event_bus.publish_threadsafe('OUTCOME_RESOLVED_EVENT', payload)
+  FILE: backend_v2\layer11_analytics\analytics_manager.py L109
+  CALL: subscribe
+  SOURCE: self.bus.subscribe('OUTCOME_RESOLVED_EVENT', self.handle_outcome)
+  FILE: backend_v2\layer11_analytics\analytics_manager.py L111
+  CALL: info
+  SOURCE: logger.info('AnalyticsManager initialized and subscribed to OUTCOME_RESOLVED_EVENT.')
+
+========================================================================================================================
+2. EVENT PAYLOAD IDENTITY CARRIER ANALYSIS
+========================================================================================================================
+
+### SIGNAL_GENERATED_EVENT
+
+FILE: backend_v2\api\websocket_compat.py L837
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\api\websocket_compat.py L847
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\layer16_explainability\explanation_runtime.py L18
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\layer20_market_memory\market_memory_runtime.py L28
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\layer20_market_memory\market_memory_runtime.py L28
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\layer7_signals\signal_manager.py L304
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\layer7_signals\signal_manager.py L305
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\layer8_risk\risk_manager.py L76
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\layer8_risk\risk_manager.py L115
+  L101 [trace_id] # Extract symbol and trace_id
+  L103 [trace_id] trace_id = None
+  L106 [trace_id] trace_id = payload.get("trace_id")
+  L109 [trace_id] trace_id = getattr(payload, "trace_id", None)
+  L111 [trace_id] # ── Strict trace_id enforcement ──────────────────────────────
+  L112 [trace_id] # Never generate a new trace_id at Layer 8. If the upstream payload
+  L114 [trace_id] if not trace_id:
+  L116 [trace_id] "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+  L123 [trace_id] "reasons": ["missing trace_id — pipeline integrity failure"],
+  L127 [trace_id] "reason": "missing trace_id",
+  L129 [trace_id] "trace_id": None,
+
+FILE: backend_v2\tests\test_eventbus_integrity.py L123
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_eventbus_integrity.py L178
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_layer20_market_memory.py L67
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_layer20_market_memory.py L80
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_layer7_signals.py L128
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_layer8_risk.py L51
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_phase2c_b5_entry_contract.py L219
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_pipeline.py L62
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_pipeline.py L98
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_pipeline.py L162
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_pipeline_data_consistency.py L111
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_pipeline_data_consistency.py L252
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_shadow_trading.py L118
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_websocket_compatibility.py L8
+  [WARNING] No identity field found near event operation.
+
+### EXECUTION_CREATED_EVENT
+
+FILE: backend_v2\core\engine_trace.py L388
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\layer9_execution\execution_manager.py L327
+  L315 [order_id] "broker_order_id": broker_order_id,
+  L315 [broker_order_id] "broker_order_id": broker_order_id,
+  L316 [order_id] "exchange_order_id": exchange_order_id,
+  L316 [exchange_order_id] "exchange_order_id": exchange_order_id,
+  L322 [order_id] self.order_status_poller.register_poll(order_id, {
+
+FILE: backend_v2\tests\test_eventbus_integrity.py L124
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_eventbus_integrity.py L179
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_pipeline.py L62
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_pipeline.py L98
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_pipeline.py L163
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_pipeline_data_consistency.py L113
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tests\test_pipeline_data_consistency.py L254
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\tools\engine_trace_report.py L299
+  [WARNING] No identity field found near event operation.
+
+### ORDER_SUBMITTED_EVENT
+
+FILE: backend_v2\layer9_execution\order_monitor.py L139
+  L127 [order_id] local = self.repository.find(broker_order_id)
+  L127 [broker_order_id] local = self.repository.find(broker_order_id)
+  L142 [order_id] broker_order_id,
+  L142 [broker_order_id] broker_order_id,
+  L153 [order_id] self.repository.update(broker_order_id, {
+  L153 [broker_order_id] self.repository.update(broker_order_id, {
+
+FILE: backend_v2\layer9_execution\order_status_tracker.py L87
+  L76 [order_id] self._orders: dict[str, dict[str, Any]] = {}  # order_id -> order_info
+  L77 [order_id] self._states: dict[str, OrderState] = {}  # order_id -> current state
+  L83 [order_id] def register_order(self, order_id: str, order_info: dict[str, Any]) -> None:
+  L85 [order_id] self._orders[order_id] = order_info
+  L86 [order_id] self._states[order_id] = OrderState.SUBMITTED
+  L87 [order_id] _transition("ORDER_SUBMITTED_EVENT", order_id, order_info)
+  L88 [order_id] logger.info("Order %s registered — state=SUBMITTED", order_id)
+  L90 [order_id] def on_status_update(self, order_id: str, broker_status: dict[str, Any]) -> None:
+  L96 [order_id] if order_id not in self._states:
+  L97 [order_id] logger.warning("on_status_update: unknown order %s", order_id)
+
+### ORDER_FILLED_EVENT
+
+FILE: backend_v2\layer9_execution\execution_manager.py L114
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\layer9_execution\execution_manager.py L364
+  L351 [order_id] "Resolved symbol via order_id mapping: %s -> %s",
+  L352 [order_id] order_id,
+
+### POSITION_OPENED_EVENT
+
+FILE: backend_v2\layer10_outcomes\prediction_lifecycle_manager.py L59
+  L67 [order_id] - symbol, action (BUY/SELL), entry_price, quantity, order_id
+  L68 [trace_id] - pipeline metadata: trace_id, execution_identity, candidate_id, brain_score,
+  L68 [execution_identity] - pipeline metadata: trace_id, execution_identity, candidate_id, brain_score,
+
+FILE: backend_v2\layer9_execution\execution_manager.py L445
+  L434 [order_id] "order_id": order_id,
+  L450 [order_id] order_id = payload.get("order_id")
+  L455 [order_id] resolved = self._order_symbol_map.get(order_id)
+
+FILE: backend_v2\layer9_execution\position_synchronizer.py L135
+  [WARNING] No identity field found near event operation.
+
+### POSITION_CLOSED_EVENT
+
+FILE: backend_v2\layer10_outcomes\outcome_runtime.py L98
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\layer9_execution\position_synchronizer.py L172
+  [WARNING] No identity field found near event operation.
+
+### PREDICTION_EVALUATED_EVENT
+
+FILE: backend_v2\layer10_outcomes\outcome_evaluator.py L159
+  L154 [prediction_id] prediction["prediction_id"],
+
+FILE: backend_v2\layer10_outcomes\outcome_runtime.py L103
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\layer10_outcomes\prediction_lifecycle_manager.py L281
+  L279 [prediction_id] self.repository.update_prediction(prediction_id, changes)
+  L291 [prediction_id] return self.repository.get_prediction(prediction_id)
+  L293 [prediction_id] def get_prediction(self, prediction_id: str) -> dict[str, Any] | None:
+  L294 [prediction_id] return self.repository.get_prediction(prediction_id)
+
+FILE: backend_v2\layer12_patterns\pattern_manager.py L30
+  L42 [prediction_id] prediction_id = payload.get("prediction_id") if isinstance(payload, dict) else None
+  L43 [prediction_id] if prediction_id:
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L159
+  L161 [prediction_id] prediction_id = "pred-reach-1"
+  L162 [trace_id] trace_id = "trc-live-1"
+  L164 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L164 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L168 [trace_id] prediction_id, trace_id, exec_identity
+  L168 [prediction_id] prediction_id, trace_id, exec_identity
+  L172 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L167
+  L161 [prediction_id] prediction_id = "pred-reach-1"
+  L162 [trace_id] trace_id = "trc-live-1"
+  L164 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L164 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L168 [trace_id] prediction_id, trace_id, exec_identity
+  L168 [prediction_id] prediction_id, trace_id, exec_identity
+  L172 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L193
+  L195 [prediction_id] prediction_id = "pred-auth-1"
+  L196 [trace_id] trace_id = "trc-live-2"
+  L199 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L199 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L202 [trace_id] prediction_id, trace_id, exec_identity
+  L202 [prediction_id] prediction_id, trace_id, exec_identity
+  L205 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L201
+  L195 [prediction_id] prediction_id = "pred-auth-1"
+  L196 [trace_id] trace_id = "trc-live-2"
+  L199 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L199 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L202 [trace_id] prediction_id, trace_id, exec_identity
+  L202 [prediction_id] prediction_id, trace_id, exec_identity
+  L205 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+  L210 [trace_id] assert row["trace_id"] == trace_id
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L240
+  L242 [prediction_id] prediction_id = "pred-lineage-1"
+  L243 [trace_id] trace_id = "trc-live-3"          # lifecycle trace
+  L245 [decision_trace_id] decision_trace_id = "trace-artifact-3"  # distinct DecisionTrace artifact id
+  L245 [trace_id] decision_trace_id = "trace-artifact-3"  # distinct DecisionTrace artifact id
+  L248 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L248 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L251 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L251 [prediction_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L252 [decision_trace_id] event["decision_trace_id"] = decision_trace_id
+  L252 [trace_id] event["decision_trace_id"] = decision_trace_id
+  L255 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L253
+  L242 [prediction_id] prediction_id = "pred-lineage-1"
+  L243 [trace_id] trace_id = "trc-live-3"          # lifecycle trace
+  L245 [decision_trace_id] decision_trace_id = "trace-artifact-3"  # distinct DecisionTrace artifact id
+  L245 [trace_id] decision_trace_id = "trace-artifact-3"  # distinct DecisionTrace artifact id
+  L248 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L248 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L251 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L251 [prediction_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L252 [decision_trace_id] event["decision_trace_id"] = decision_trace_id
+  L252 [trace_id] event["decision_trace_id"] = decision_trace_id
+  L255 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+  L260 [prediction_id] assert row["prediction_id"] == prediction_id
+  L261 [trace_id] assert row["trace_id"] == trace_id
+  L262 [execution_identity] assert row["execution_identity"] == exec_identity
+  L263 [trace_id] assert prediction_id != trace_id
+  L263 [prediction_id] assert prediction_id != trace_id
+  L264 [trace_id] assert trace_id != exec_identity
+  L265 [decision_trace_id] assert exec_identity != decision_trace_id
+  L265 [trace_id] assert exec_identity != decision_trace_id
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L285
+  L287 [prediction_id] prediction_id = "pred-dup-1"
+  L288 [trace_id] trace_id = "trc-live-4"
+  L290 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L290 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L292 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L292 [prediction_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L298 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L295
+  L287 [prediction_id] prediction_id = "pred-dup-1"
+  L288 [trace_id] trace_id = "trc-live-4"
+  L290 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L290 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L292 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L292 [prediction_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L298 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+  L302 [prediction_id] stored = pred_repo.get_prediction(prediction_id)
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L296
+  L287 [prediction_id] prediction_id = "pred-dup-1"
+  L288 [trace_id] trace_id = "trc-live-4"
+  L290 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L290 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L292 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L292 [prediction_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L298 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+  L302 [prediction_id] stored = pred_repo.get_prediction(prediction_id)
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L331
+  L319 [prediction_id] prediction_id = "pred-restart-1"
+  L320 [trace_id] trace_id = "trc-live-5"
+  L332 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L332 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L334 [trace_id] prediction_id, trace_id, exec_identity
+  L334 [prediction_id] prediction_id, trace_id, exec_identity
+  L336 [prediction_id] assert len([r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]) == 1
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L333
+  L319 [prediction_id] prediction_id = "pred-restart-1"
+  L320 [trace_id] trace_id = "trc-live-5"
+  L332 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L332 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L334 [trace_id] prediction_id, trace_id, exec_identity
+  L334 [prediction_id] prediction_id, trace_id, exec_identity
+  L336 [prediction_id] assert len([r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]) == 1
+  L347 [prediction_id] # _built_prediction_ids is empty in the new instance.
+  L348 [prediction_id] assert runtime2._built_prediction_ids == set()
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L349
+  L336 [prediction_id] assert len([r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]) == 1
+  L347 [prediction_id] # _built_prediction_ids is empty in the new instance.
+  L348 [prediction_id] assert runtime2._built_prediction_ids == set()
+  L353 [trace_id] prediction_id, trace_id, exec_identity
+  L353 [prediction_id] prediction_id, trace_id, exec_identity
+  L356 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L352
+  L347 [prediction_id] # _built_prediction_ids is empty in the new instance.
+  L348 [prediction_id] assert runtime2._built_prediction_ids == set()
+  L353 [trace_id] prediction_id, trace_id, exec_identity
+  L353 [prediction_id] prediction_id, trace_id, exec_identity
+  L356 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L382
+  L371 [prediction_id] prediction_id = "pred-no-dup-1"
+  L372 [trace_id] trace_id = "trc-live-6"
+  L374 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L374 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L376 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L376 [prediction_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L383
+  L371 [prediction_id] prediction_id = "pred-no-dup-1"
+  L372 [trace_id] trace_id = "trc-live-6"
+  L374 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L374 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L376 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L376 [prediction_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L398 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L386
+  L372 [trace_id] trace_id = "trc-live-6"
+  L374 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L374 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+  L376 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L376 [prediction_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+  L398 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L393
+  L398 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L396
+  L398 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L419
+  L421 [prediction_id] prediction_id = "pred-no-store-1"
+  L422 [trace_id] trace_id = "trc-live-7"
+  L427 [trace_id] prediction_id, trace_id, exec_identity
+  L427 [prediction_id] prediction_id, trace_id, exec_identity
+  L432 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py L426
+  L421 [prediction_id] prediction_id = "pred-no-store-1"
+  L422 [trace_id] trace_id = "trc-live-7"
+  L427 [trace_id] prediction_id, trace_id, exec_identity
+  L427 [prediction_id] prediction_id, trace_id, exec_identity
+  L432 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+
+FILE: backend_v2\tests\test_shadow_prediction_validation.py L18
+  [WARNING] No identity field found near event operation.
+
+### OUTCOME_RECORDED_EVENT
+
+FILE: backend_v2\layer10_outcomes\outcome_evaluator.py L161
+  L154 [prediction_id] prediction["prediction_id"],
+
+FILE: backend_v2\layer12_patterns\pattern_manager.py L33
+  L42 [prediction_id] prediction_id = payload.get("prediction_id") if isinstance(payload, dict) else None
+  L43 [prediction_id] if prediction_id:
+  L47 [prediction_id] if isinstance(p, dict) and p.get("prediction_id") != prediction_id
+
+FILE: backend_v2\tests\test_layer11_analytics.py L76
+  L79 [prediction_id] "prediction_id": "p1",
+
+FILE: backend_v2\tests\test_layer12_patterns.py L68
+  L71 [prediction_id] "prediction_id": "p1",
+
+### OUTCOME_RESOLVED_EVENT
+
+FILE: backend_v2\layer10_outcomes\outcome_manager.py L132
+  L134 [prediction_id] prediction_id,
+
+FILE: backend_v2\layer10_outcomes\outcome_manager.py L136
+  L134 [prediction_id] prediction_id,
+  L149 [prediction_id] prediction_id: str,
+
+FILE: backend_v2\layer11_analytics\analytics_manager.py L109
+  [WARNING] No identity field found near event operation.
+
+FILE: backend_v2\layer11_analytics\analytics_manager.py L111
+  [WARNING] No identity field found near event operation.
+
+========================================================================================================================
+3. SIGNAL_GENERATED_EVENT → LAYER 8 RISK CARRIER
+========================================================================================================================
+
+FILE: backend_v2\api\websocket_compat.py L837
+      830: @router.websocket("/market-stream")
+      831: async def market_stream(websocket: WebSocket) -> None:
+      832:     await adapter.handle_connection(websocket, "market", ["TICK_UPDATE_EVENT"])
+      833: 
+      834: 
+      835: @router.websocket("/sim-stream")
+      836: async def sim_stream(websocket: WebSocket) -> None:
+>>>   837:     await adapter.handle_connection(websocket, "signals", ["SIGNAL_GENERATED_EVENT"])
+      838: 
+      839: 
+      840: @router.websocket("/api/v1/ws/market")
+      841: async def market_stream_v1(websocket: WebSocket) -> None:
+      842:     await adapter.handle_connection(websocket, "market", ["TICK_UPDATE_EVENT"])
+      843: 
+      844: 
+      845: @router.websocket("/api/v1/ws/signals")
+      846: async def signals_stream_v1(websocket: WebSocket) -> None:
+      847:     await adapter.handle_connection(websocket, "signals", ["SIGNAL_GENERATED_EVENT"])
+      848: 
+      849: 
+
+FILE: backend_v2\api\websocket_compat.py L847
+      840: @router.websocket("/api/v1/ws/market")
+      841: async def market_stream_v1(websocket: WebSocket) -> None:
+      842:     await adapter.handle_connection(websocket, "market", ["TICK_UPDATE_EVENT"])
+      843: 
+      844: 
+      845: @router.websocket("/api/v1/ws/signals")
+      846: async def signals_stream_v1(websocket: WebSocket) -> None:
+>>>   847:     await adapter.handle_connection(websocket, "signals", ["SIGNAL_GENERATED_EVENT"])
+      848: 
+      849: 
+      850: @router.websocket("/api/v1/ws/scanner")
+      851: async def scanner_stream_v1(websocket: WebSocket) -> None:
+      852:     # Scanner stream: Layer5-owned events only.
+      853:     await adapter.handle_connection(
+      854:         websocket,
+      855:         "scanner",
+      856:         [
+      857:             "SCANNER_PROGRESS_EVENT",
+      858:             "SCANNER_STAGE_EVENT",
+      859:             "SCANNER_REJECT_EVENT",
+
+FILE: backend_v2\layer16_explainability\explanation_runtime.py L18
+       11: 
+       12:     def __init__(self, bus: Any = None, registry: Any = None, manager: Any = None) -> None:
+       13:         self.bus = bus or event_bus
+       14:         self.registry = registry or ExplanationRegistry()
+       15:         self.manager = manager
+       16: 
+       17:     def initialize(self) -> None:
+>>>    18:         self.bus.subscribe("SIGNAL_GENERATED_EVENT", self.manager.generate)
+       19:         self.bus.subscribe("MODEL_UPDATED_EVENT", self.manager.generate)
+       20:         self.registry.register_all(
+       21:             self.manager,
+       22:             self.manager.engine,
+       23:             self.manager.engine.feature_attribution,
+       24:             self.manager.engine.confidence_explainer,
+       25:             self.manager.engine.prediction_trace,
+       26:             self.manager.engine.decision_summary,
+       27:             self,
+       28:         )
+
+FILE: backend_v2\layer20_market_memory\market_memory_runtime.py L28
+       21: 
+       22:         self.bus.subscribe("MARKET_REGIME_EVENT", lambda payload: self.manager.record_event("MARKET_REGIME_EVENT", payload))
+       23:         self.bus.subscribe("PORTFOLIO_SUMMARY_EVENT", lambda payload: self.manager.record_event("PORTFOLIO_SUMMARY_EVENT", payload))
+       24:         self.bus.subscribe("STRATEGY_SELECTED_EVENT", lambda payload: self.manager.record_event("STRATEGY_SELECTED_EVENT", payload))
+       25:         self.bus.subscribe("OPTION_CHAIN_UPDATED_EVENT", lambda payload: self.manager.record_event("OPTION_CHAIN_UPDATED_EVENT", payload))
+       26:         self.bus.subscribe("ANALYTICS_UPDATED_EVENT", lambda payload: self.manager.record_event("ANALYTICS_UPDATED_EVENT", payload))
+       27:         self.bus.subscribe("PATTERN_DISCOVERED_EVENT", lambda payload: self.manager.record_event("PATTERN_DISCOVERED_EVENT", payload))
+>>>    28:         self.bus.subscribe("SIGNAL_GENERATED_EVENT", lambda payload: self.manager.record_event("SIGNAL_GENERATED_EVENT", payload))
+       29: 
+       30:         self._initialized = True
+       31: 
+
+FILE: backend_v2\layer20_market_memory\market_memory_runtime.py L28
+       21: 
+       22:         self.bus.subscribe("MARKET_REGIME_EVENT", lambda payload: self.manager.record_event("MARKET_REGIME_EVENT", payload))
+       23:         self.bus.subscribe("PORTFOLIO_SUMMARY_EVENT", lambda payload: self.manager.record_event("PORTFOLIO_SUMMARY_EVENT", payload))
+       24:         self.bus.subscribe("STRATEGY_SELECTED_EVENT", lambda payload: self.manager.record_event("STRATEGY_SELECTED_EVENT", payload))
+       25:         self.bus.subscribe("OPTION_CHAIN_UPDATED_EVENT", lambda payload: self.manager.record_event("OPTION_CHAIN_UPDATED_EVENT", payload))
+       26:         self.bus.subscribe("ANALYTICS_UPDATED_EVENT", lambda payload: self.manager.record_event("ANALYTICS_UPDATED_EVENT", payload))
+       27:         self.bus.subscribe("PATTERN_DISCOVERED_EVENT", lambda payload: self.manager.record_event("PATTERN_DISCOVERED_EVENT", payload))
+>>>    28:         self.bus.subscribe("SIGNAL_GENERATED_EVENT", lambda payload: self.manager.record_event("SIGNAL_GENERATED_EVENT", payload))
+       29: 
+       30:         self._initialized = True
+       31: 
+
+FILE: backend_v2\layer7_signals\signal_manager.py L304
+      297:         # ── Latency breakdown ──────────────────────────────────────
+      298:         if isinstance(meta, dict):
+      299:             for key in ("risk_filter_latency_ms", "confirmation_latency_ms", "entry_evaluation_latency_ms"):
+      300:                 if key in meta:
+      301:                     payload_out[key] = meta[key]
+      302: 
+      303:         self._signals_published += 1
+>>>   304:         self.bus.publish_threadsafe("SIGNAL_GENERATED_EVENT", payload_out)
+      305:         self._trace_pipeline_event("layer7.SIGNAL_GENERATED_EVENT_published", self._signals_published, symbol, self._last_timestamp)
+      306: 
+      307:     def get_latest(self, symbol: str, candidate_id: str | None = None) -> Signal | None:
+      308:         """Retrieve a cached signal by symbol (and optional candidate_id)."""
+      309:         cache_key = f"{symbol}:{candidate_id}" if candidate_id else symbol
+      310:         return self._cache.get(cache_key)
+      311: 
+      312:     def get_signals_for_symbol(self, symbol: str) -> list[dict[str, Any]]:
+      313:         """Return all cached signals for a symbol (across candidates)."""
+      314:         results = []
+      315:         for key, signal in self._cache.items():
+      316:             if key.startswith(f"{symbol}:"):
+
+FILE: backend_v2\layer7_signals\signal_manager.py L305
+      298:         if isinstance(meta, dict):
+      299:             for key in ("risk_filter_latency_ms", "confirmation_latency_ms", "entry_evaluation_latency_ms"):
+      300:                 if key in meta:
+      301:                     payload_out[key] = meta[key]
+      302: 
+      303:         self._signals_published += 1
+      304:         self.bus.publish_threadsafe("SIGNAL_GENERATED_EVENT", payload_out)
+>>>   305:         self._trace_pipeline_event("layer7.SIGNAL_GENERATED_EVENT_published", self._signals_published, symbol, self._last_timestamp)
+      306: 
+      307:     def get_latest(self, symbol: str, candidate_id: str | None = None) -> Signal | None:
+      308:         """Retrieve a cached signal by symbol (and optional candidate_id)."""
+      309:         cache_key = f"{symbol}:{candidate_id}" if candidate_id else symbol
+      310:         return self._cache.get(cache_key)
+      311: 
+      312:     def get_signals_for_symbol(self, symbol: str) -> list[dict[str, Any]]:
+      313:         """Return all cached signals for a symbol (across candidates)."""
+      314:         results = []
+      315:         for key, signal in self._cache.items():
+      316:             if key.startswith(f"{symbol}:"):
+      317:                 results.append({
+
+FILE: backend_v2\layer8_risk\risk_manager.py L76
+       69:             return pm.has_open_position(symbol)
+       70:         except Exception:
+       71:             return False
+       72: 
+       73:     def initialize(self) -> None:
+       74:         if self._initialized:
+       75:             return
+>>>    76:         self.bus.subscribe("SIGNAL_GENERATED_EVENT", self.handle_signal)
+       77:         self._initialized = True
+       78: 
+       79:     def _extract_latencies(self, payload: Signal | dict[str, Any]) -> dict[str, float | None]:
+       80:         """Pull upstream latency metrics from the incoming payload."""
+       81:         if isinstance(payload, dict):
+       82:             return {
+       83:                 "signal_latency_ms": payload.get("latency_ms"),
+       84:                 "probability_latency_ms": payload.get("probability_latency_ms"),
+       85:                 "risk_filter_latency_ms": payload.get("risk_filter_latency_ms"),
+       86:                 "confirmation_latency_ms": payload.get("confirmation_latency_ms"),
+       87:                 "entry_evaluation_latency_ms": payload.get("entry_evaluation_latency_ms"),
+       88:             }
+
+FILE: backend_v2\layer8_risk\risk_manager.py L115
+      108:             symbol = payload.symbol
+      109:             trace_id = getattr(payload, "trace_id", None)
+      110: 
+      111:         # ── Strict trace_id enforcement ──────────────────────────────
+      112:         # Never generate a new trace_id at Layer 8. If the upstream payload
+      113:         # is missing it, this is a pipeline integrity failure — reject.
+      114:         if not trace_id:
+>>>   115:             logger.error(
+      116:                 "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+      117:                 symbol,
+      118:             )
+      119:             self.bus.publish_threadsafe("RISK_BLOCKED_EVENT", {
+      120:                 "approved": False,
+      121:                 "symbol": symbol,
+      122:                 "action": "NEUTRAL",
+      123:                 "reasons": ["missing trace_id — pipeline integrity failure"],
+      124:                 "rejected_by": "RiskManager",
+      125:                 "rejection": {
+      126:                     "stage": "RiskManager",
+      127:                     "reason": "missing trace_id",
+
+FILE: backend_v2\tests\test_eventbus_integrity.py L123
+      116:     """
+      117: 
+      118:     received_candidates: list[dict] = []
+      119:     received_signals: list[dict] = []
+      120:     received_executions: list[dict] = []
+      121: 
+      122:     c1 = _subscribe_collector("SCANNER_CANDIDATE_EVENT", received_candidates)
+>>>   123:     s1 = _subscribe_collector("SIGNAL_GENERATED_EVENT", received_signals)
+      124:     e1 = _subscribe_collector("EXECUTION_CREATED_EVENT", received_executions)
+      125: 
+      126:     try:
+      127:         lm = LifecycleManager()
+      128:         lm.bootstrap()
+      129: 
+      130:         scanner_manager = lm.service_registry.get("scanner_manager")
+      131:         assert scanner_manager is not None, "scanner_manager not registered"
+      132: 
+      133:         # --- Force scanner outputs (deterministic single candidate) ---
+      134:         forced_candidate = {
+      135:             "symbol": "NIFTY",
+
+FILE: backend_v2\tests\test_eventbus_integrity.py L178
+      171:             f"Expected 1 execution event, got {len(received_executions)}"
+      172:         )
+      173: 
+      174:         # Candidate payload must include our forced symbol.
+      175:         assert received_candidates[0].get("symbol") == "NIFTY"
+      176:     finally:
+      177:         event_bus.unsubscribe("SCANNER_CANDIDATE_EVENT", c1)
+>>>   178:         event_bus.unsubscribe("SIGNAL_GENERATED_EVENT", s1)
+      179:         event_bus.unsubscribe("EXECUTION_CREATED_EVENT", e1)
+      180: 
+      181: 
+      182: 
+      183: def test_eventbus_duplicate_bootstrap_prevents_extra_subscriptions() -> None:
+      184:     # NOTE: LifecycleManager.bootstrap() can register extra subscribers for some
+      185:     # event types in the current architecture. This test is therefore limited
+      186:     # to asserting counts for the downstream events do not multiply.
+      187:     """Test 2 — Bootstrap twice; subscriber counts must remain equal to baseline (no duplicates)."""
+      188: 
+      189:     lm = LifecycleManager()
+      190:     lm.bootstrap()
+
+FILE: backend_v2\tests\test_layer20_market_memory.py L67
+       60:     repository = MarketMemoryRepository()
+       61:     manager = MarketMemoryManager(repository=repository)
+       62:     runtime = MarketMemoryRuntime(manager=manager, bus=bus)
+       63:     runtime.start()
+       64: 
+       65:     bus.publish_threadsafe("MARKET_REGIME_EVENT", {"regime": "BULL", "confidence": 0.82, "timestamp": "2026-01-01T10:00:00Z"})
+       66:     bus.publish_threadsafe("PORTFOLIO_SUMMARY_EVENT", {"total_capital": 500000, "portfolio_win_probability": 0.6, "win_loss_ratio": 1.7, "timestamp": "2026-01-01T10:05:00Z"})
+>>>    67:     bus.publish_threadsafe("SIGNAL_GENERATED_EVENT", {"symbol": "NIFTY", "signal": "BUY", "confidence": 0.73, "timestamp": "2026-01-01T10:06:00Z"})
+       68: 
+       69:     assert repository.get_latest("MARKET_REGIME_HISTORY") is not None
+       70:     assert repository.get_latest("PORTFOLIO_SUMMARY_HISTORY") is not None
+       71:     assert repository.get_latest("SIGNAL_HISTORY") is not None
+       72:     assert repository.get_latest("MARKET_MEMORY_SUMMARIES") is not None
+       73: 
+       74: 
+       75: def test_thread_safety_of_market_memory_manager():
+       76:     repository = MarketMemoryRepository()
+       77:     manager = MarketMemoryManager(repository=repository)
+       78: 
+       79:     def task() -> None:
+
+FILE: backend_v2\tests\test_layer20_market_memory.py L80
+       73: 
+       74: 
+       75: def test_thread_safety_of_market_memory_manager():
+       76:     repository = MarketMemoryRepository()
+       77:     manager = MarketMemoryManager(repository=repository)
+       78: 
+       79:     def task() -> None:
+>>>    80:         manager.record_event("SIGNAL_GENERATED_EVENT", {"symbol": "INFY", "signal": "BUY", "confidence": 0.78})
+       81: 
+       82:     with ThreadPoolExecutor(max_workers=5) as ex:
+       83:         futures = [ex.submit(task) for _ in range(10)]
+       84:         for future in futures:
+       85:             future.result()
+       86: 
+       87:     assert len(repository.list("SIGNAL_HISTORY")) >= 10
+
+FILE: backend_v2\tests\test_layer7_signals.py L128
+      121: 
+      122: def test_signal_manager_subscribes_and_publishes(probability_payload):
+      123:     bus = EventBus()
+      124:     manager = SignalManager(bus=bus)
+      125:     manager.initialize()
+      126: 
+      127:     published = []
+>>>   128:     bus.subscribe("SIGNAL_GENERATED_EVENT", lambda payload: published.append(payload))
+      129: 
+      130:     bus.publish_sync("PROBABILITY_UPDATED_EVENT", probability_payload)
+      131: 
+      132:     assert published
+      133:     assert isinstance(published[0], Signal)
+      134: 
+      135: 
+      136: def test_runtime_initialization_registers_layer7_services():
+      137:     lifecycle = LifecycleManager(
+      138:         health_manager=HealthManager(),
+      139:         service_registry=ServiceRegistry(),
+      140:         dependency_container=DependencyContainer(),
+
+FILE: backend_v2\tests\test_layer8_risk.py L51
+       44:     bus = EventBus()
+       45:     manager = RiskManager(bus=bus, risk_engine=RiskEngine())
+       46:     manager.initialize()
+       47: 
+       48:     approved = []
+       49:     bus.subscribe("RISK_APPROVED_EVENT", lambda payload: approved.append(payload))
+       50: 
+>>>    51:     bus.publish_sync("SIGNAL_GENERATED_EVENT", signal_payload)
+       52: 
+       53:     assert approved
+       54:     assert approved[0]["symbol"] == "NIFTY"
+       55: 
+       56: 
+       57: def test_runtime_initialization_registers_layer8_risk_services():
+       58:     lifecycle = LifecycleManager(
+       59:         health_manager=HealthManager(),
+       60:         service_registry=ServiceRegistry(),
+       61:         dependency_container=DependencyContainer(),
+       62:     )
+       63:     result = lifecycle.bootstrap()
+
+FILE: backend_v2\tests\test_phase2c_b5_entry_contract.py L219
+      212:     manager = SignalManager(bus=bus, signal_engine=signal_engine, ev_engine=ev_engine)
+      213:     manager.initialize()
+      214:     return manager, bus, ev_engine
+      215: 
+      216: 
+      217: def _publish_probability(manager: SignalManager, bus: EventBus, payload: dict) -> dict:
+      218:     published: list[dict] = []
+>>>   219:     bus.subscribe("SIGNAL_GENERATED_EVENT", lambda p: published.append(p))
+      220:     bus.publish_sync("PROBABILITY_UPDATED_EVENT", payload)
+      221:     assert published, "no signal was published"
+      222:     return published[0]
+      223: 
+      224: 
+      225: # --------------------------------------------------------------------------- #
+      226: # 5-8. Missing / invalid / fallback entry_price => NO EV invocation
+      227: # --------------------------------------------------------------------------- #
+      228: def test_b5_missing_entry_price_causes_no_ev_call():
+      229:     manager, bus, ev = _signal_manager_with(None)
+      230:     payload = _ev_payload()
+      231:     payload.pop("target")
+
+FILE: backend_v2\tests\test_pipeline.py L62
+       55: 
+       56:     return received
+       57: 
+       58: 
+       59: def test_pipeline_layer5_runs():
+       60:     """Test 1 — Pipeline test (Layer4 → Layer5 → ScannerManager)."""
+       61: 
+>>>    62:     received = _collect_events(
+       63:         [
+       64:             "SCANNER_CANDIDATE_EVENT",
+       65:             "SIGNAL_GENERATED_EVENT",
+       66:             "EXECUTION_CREATED_EVENT",
+       67:         ]
+       68:     )
+       69: 
+       70:     lm = LifecycleManager()
+       71:     lm.bootstrap()
+       72: 
+       73:     scanner_manager = lm.service_registry.get("scanner_manager")
+       74:     assert scanner_manager is not None, "scanner_manager not registered"
+
+FILE: backend_v2\tests\test_pipeline.py L98
+       91:     """Test 2 — Candidate generation test.
+       92: 
+       93:     Isolate downstream behavior from scanner conditions by forcing one scanner to
+       94:     return a deterministic candidate.
+       95:     """
+       96: 
+       97:     # Reset/collect events so we can verify downstream pipeline steps execute.
+>>>    98:     received = _collect_events(
+       99:         [
+      100:             "SCANNER_CANDIDATE_EVENT",
+      101:             "SIGNAL_GENERATED_EVENT",
+      102:             "EXECUTION_CREATED_EVENT",
+      103:         ]
+      104:     )
+      105: 
+      106:     lm = LifecycleManager()
+      107:     lm.bootstrap()
+      108: 
+      109:     scanner_manager = lm.service_registry.get("scanner_manager")
+      110:     assert scanner_manager is not None, "scanner_manager not registered"
+
+FILE: backend_v2\tests\test_pipeline.py L162
+      155:         if isinstance(evt, dict)
+      156:     )
+      157: 
+      158:     assert len(received["SCANNER_CANDIDATE_EVENT"]) == 1
+      159:     # Layer5 publish-to-downstream may include repeated notifications due to
+      160:     # concurrent/internal listeners during LifecycleManager bootstrap.
+      161:     # Validate single candidate flow, not exact per-event fanout.
+>>>   162:     assert len(received["SIGNAL_GENERATED_EVENT"]) >= 1
+      163:     assert len(received["EXECUTION_CREATED_EVENT"]) >= 1
+      164: 
+      165: 
+      166: 
+
+FILE: backend_v2\tests\test_pipeline_data_consistency.py L111
+      104:     received_signal: list[dict[str, Any]] = []
+      105:     received_risk: list[dict[str, Any]] = []
+      106:     received_exec_created: list[dict[str, Any]] = []
+      107:     received_order_executed: list[dict[str, Any]] = []
+      108: 
+      109:     c_cb = _subscribe_collect("SCANNER_CANDIDATE_EVENT", received_candidate)
+      110:     p_cb = _subscribe_collect("PROBABILITY_UPDATED_EVENT", received_probability)
+>>>   111:     s_cb = _subscribe_collect("SIGNAL_GENERATED_EVENT", received_signal)
+      112:     r_cb = _subscribe_collect("RISK_APPROVED_EVENT", received_risk)
+      113:     e_cb = _subscribe_collect("EXECUTION_CREATED_EVENT", received_exec_created)
+      114:     o_cb = _subscribe_collect("ORDER_EXECUTED_EVENT", received_order_executed)
+      115: 
+      116:     try:
+      117:         lm = LifecycleManager()
+      118:         lm.bootstrap()
+      119: 
+      120:         # Force a deterministic single candidate so the cross-event checks are stable.
+      121:         scanner_manager = lm.service_registry.get("scanner_manager")
+      122:         assert scanner_manager is not None, "scanner_manager not registered"
+      123: 
+
+FILE: backend_v2\tests\test_pipeline_data_consistency.py L252
+      245:         assert exec_created_present or order_executed_present, (
+      246:             "No execution-related events captured (neither EXECUTION_CREATED_EVENT nor ORDER_EXECUTED_EVENT)."
+      247:         )
+      248: 
+      249:     finally:
+      250:         event_bus.unsubscribe("SCANNER_CANDIDATE_EVENT", c_cb)
+      251:         event_bus.unsubscribe("PROBABILITY_UPDATED_EVENT", p_cb)
+>>>   252:         event_bus.unsubscribe("SIGNAL_GENERATED_EVENT", s_cb)
+      253:         event_bus.unsubscribe("RISK_APPROVED_EVENT", r_cb)
+      254:         event_bus.unsubscribe("EXECUTION_CREATED_EVENT", e_cb)
+      255:         event_bus.unsubscribe("ORDER_EXECUTED_EVENT", o_cb)
+      256: 
+
+FILE: backend_v2\tests\test_shadow_trading.py L118
+      111:     }
+      112:     portfolio_manager.analyze_portfolio(portfolio_payload)
+      113: 
+      114:     capital_manager = lifecycle.service_registry.get("capital_manager")
+      115:     capital_manager.optimize({"total_capital": 1000000, "portfolio_win_probability": 0.6, "win_loss_ratio": 1.6})
+      116: 
+      117:     market_memory_manager = lifecycle.service_registry.get("market_memory_manager")
+>>>   118:     market_memory_manager.record_event("SIGNAL_GENERATED_EVENT", {"symbol": "NIFTY", "action": "BUY"})
+      119: 
+      120:     research_manager = lifecycle.service_registry.get("research_manager")
+      121:     research_manager.evaluate_event("MODEL_APPROVED_EVENT", {"historical_data": [1, 2, 3], "experiment_id": "exp-1"})
+      122: 
+      123:     promotion_manager = lifecycle.service_registry.get("promotion_manager")
+      124:     promotion_manager.handle_research_completed({
+      125:         "candidate": {
+      126:             "model_id": "m1",
+      127:             "version_id": "v1",
+      128:             "checksum": "abc",
+      129:             "model_blob": "blob",
+      130:             "benchmarks": {"score": 0.9},
+
+FILE: backend_v2\tests\test_websocket_compatibility.py L8
+        1: import pytest
+        2: from fastapi.testclient import TestClient
+        3: 
+        4: from backend_v2.core.application import create_app
+        5: from backend_v2.core.event_bus import event_bus
+        6: 
+        7: 
+>>>     8: @pytest.mark.parametrize(
+        9:     ("path", "event_type", "payload"),
+       10:     [
+       11:         ("/market-stream", "TICK_UPDATE_EVENT", {"symbol": "AAPL", "ltp": 101.0}),
+       12:         ("/sim-stream", "SIGNAL_GENERATED_EVENT", {"symbol": "MSFT", "signal": "BUY"}),
+       13:         ("/api/v1/ws/market", "TICK_UPDATE_EVENT", {"symbol": "TSLA", "ltp": 205.0}),
+       14:         ("/api/v1/ws/signals", "SIGNAL_GENERATED_EVENT", {"symbol": "NVDA", "signal": "SELL"}),
+       15:     ],
+       16: )
+       17: def test_legacy_websocket_endpoints_relay_backend_events(path, event_type, payload):
+       18:     app = create_app()
+       19: 
+       20:     with TestClient(app) as client:
+
+FILE: backend_v2\layer8_risk\risk_manager.py
+L76: self.bus.subscribe("SIGNAL_GENERATED_EVENT", self.handle_signal)
+L101: # Extract symbol and trace_id
+L103: trace_id = None
+L106: trace_id = payload.get("trace_id")
+L109: trace_id = getattr(payload, "trace_id", None)
+L111: # ── Strict trace_id enforcement ──────────────────────────────
+L112: # Never generate a new trace_id at Layer 8. If the upstream payload
+L114: if not trace_id:
+L116: "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+L123: "reasons": ["missing trace_id — pipeline integrity failure"],
+L127: "reason": "missing trace_id",
+L129: "trace_id": None,
+L137: "trace_id": trace_id,
+L182: "trace_id": trace_id,
+L209: # Attach trace_id, rejection metadata, and full pipeline latencies to the decision
+L210: decision["trace_id"] = trace_id
+
+FILE: backend_v2\layer8_risk\risk_engine.py
+L304: # Input trace_id extraction (Signal or dict contract)
+L307: def _extract_trace_id(payload: Signal | dict[str, Any]) -> str:
+L308: """Safely extract the inbound trace_id from either input contract.
+L310: The canonical ``Signal`` dataclass exposes ``trace_id`` as an
+L312: This helper never generates a new trace_id and preserves the exact
+L313: pipeline-integrity semantics: an absent trace_id yields "" and is
+L317: return str(payload.get("trace_id") or payload.get("decision_trace") or "")
+L318: return str(getattr(payload, "trace_id", None) or getattr(payload, "decision_trace", None) or "")
+L422: trace_id=self._extract_trace_id(payload),
+
+========================================================================================================================
+4. LAYER 8 RISK → LAYER 9 EXECUTION CARRIER
+========================================================================================================================
+
+FILE: backend_v2\layer9_execution\execution_engine.py
+L13: with the real ``broker_order_id`` and ``exchange_order_id``.
+L76: # Phase 2C (B2): surface the canonical lifecycle trace_id from the
+L80: trace_id = payload.get("trace_id") if isinstance(payload, dict) else None
+L84: # from trace_id (lifecycle) and broker order ids. It is present even
+L86: execution_identity = uuid.uuid4().hex
+L99: trace_id=trace_id,
+L100: execution_identity=execution_identity,
+L106: trace_id=trace_id,
+L107: execution_identity=execution_identity,
+L136: trace_id=trace_id,
+L137: execution_identity=execution_identity,
+L151: trace_id=trace_id,
+L152: execution_identity=execution_identity,
+L158: routed_order_id = routed.get("order_id")
+L160: routed_order_id, routed_status, metadata=routed
+L169: trace_id=trace_id,
+L170: execution_identity=execution_identity,
+L176: broker_order_id=routed.get("order_id"),
+L177: exchange_order_id=routed.get("exchange_order_id"),
+L181: trace_id=trace_id,
+L182: execution_identity=execution_identity,
+L191: trace_id=trace_id,
+L192: execution_identity=execution_identity,
+L260: broker_order_id: str | None,
+L261: exchange_order_id: str | None,
+L265: trace_id: str | None = None,
+L266: execution_identity: str | None = None,
+L273: order_id=broker_order_id,
+L278: "order_id": broker_order_id,
+L279: "exchange_order_id": exchange_order_id,
+L285: broker_order_id=broker_order_id,
+L286: exchange_order_id=exchange_order_id,
+L290: trace_id=trace_id,
+L291: execution_identity=execution_identity,
+L300: trace_id: str | None = None,
+L301: execution_identity: str | None = None,
+L308: order_id=None,
+L313: "order_id": None,
+L314: "exchange_order_id": None,
+L320: broker_order_id=None,
+L321: exchange_order_id=None,
+L325: trace_id=trace_id,
+L326: execution_identity=execution_identity,
+
+FILE: backend_v2\layer9_execution\execution_manager.py
+L93: # Map order_id -> symbol to resolve positions when the symbol is ambiguous
+L142: trace_id = None
+L144: trace_id = payload.get("trace_id")
+L146: trace_id = getattr(payload, "trace_id", None)
+L169: gate_result["trace_id"] = trace_id
+L177: # from trace_id (lifecycle) and broker order ids. Forward it through
+L180: execution_identity = getattr(execution, "execution_identity", None)
+L207: "order_id": execution.order_id,
+L212: "trace_id": trace_id,
+L213: "execution_identity": execution_identity,
+L219: order_id = execution.broker_order_id or execution.order_id
+L220: broker_order_id = execution.broker_order_id
+L221: exchange_order_id = execution.exchange_order_id
+L224: if order_id:
+L225: self._order_symbol_map[order_id] = execution.symbol
+L235: "trace_id": trace_id,
+L236: "execution_identity": execution_identity,
+L238: "decision_trace_id": payload.get("decision_trace_id"),
+L253: "trace_id": trace_id,
+L254: "execution_identity": execution_identity,
+L256: "decision_trace_id": getattr(payload, "decision_trace_id", None),
+L281: "order_id": order_id,
+L282: "broker_order_id": broker_order_id,
+L283: "exchange_order_id": exchange_order_id,
+L293: "trace_id": trace_id,
+L294: "execution_identity": execution_identity,
+L308: if order_id:
+L310: order_id,
+L315: "broker_order_id": broker_order_id,
+L316: "exchange_order_id": exchange_order_id,
+L322: self.order_status_poller.register_poll(order_id, {
+L343: order_id = payload.get("order_id")
+L345: # If symbol is "UNKNOWN" or not found in position_manager, try to resolve via order_id mapping
+L347: resolved_symbol = self._order_symbol_map.get(order_id)
+L351: "Resolved symbol via order_id mapping: %s -> %s",
+L352: order_id,
+L388: if order_id:
+L389: self.order_status_poller.unregister_poll(order_id)
+L393: if order_id:
+L395: order_id,
+L410: "trace_id": position.get("trace_id") if position else None,
+L411: "execution_identity": position.get("execution_identity") if position else None,
+L413: "decision_trace_id": position.get("decision_trace_id") if position else None,
+L434: "order_id": order_id,
+L450: order_id = payload.get("order_id")
+L455: resolved = self._order_symbol_map.get(order_id)
+L465: if order_id:
+L466: self.order_status_poller.unregister_poll(order_id)
+L473: order_id = payload.get("order_id")
+L477: resolved = self._order_symbol_map.get(order_id)
+L483: if order_id:
+L484: self.order_status_poller.unregister_poll(order_id)
+
+FILE: backend_v2\layer9_execution\order_builder.py
+L391: order_id: str | None = None,
+L400: order_id=order_id,
+
+FILE: backend_v2\layer9_execution\order_status_tracker.py
+L47: def _transition(event_type: str, order_id: str, order_info: dict[str, Any]) -> None:
+L50: "order_id": order_id,
+L52: "broker_order_id": order_info.get("broker_order_id"),
+L53: "exchange_order_id": order_info.get("exchange_order_id"),
+L76: self._orders: dict[str, dict[str, Any]] = {}  # order_id -> order_info
+L77: self._states: dict[str, OrderState] = {}  # order_id -> current state
+L83: def register_order(self, order_id: str, order_info: dict[str, Any]) -> None:
+L85: self._orders[order_id] = order_info
+L86: self._states[order_id] = OrderState.SUBMITTED
+L87: _transition("ORDER_SUBMITTED_EVENT", order_id, order_info)
+L88: logger.info("Order %s registered — state=SUBMITTED", order_id)
+L90: def on_status_update(self, order_id: str, broker_status: dict[str, Any]) -> None:
+L96: if order_id not in self._states:
+L97: logger.warning("on_status_update: unknown order %s", order_id)
+L105: current = self._states[order_id]
+L112: current.value, new_state.value, order_id,
+L116: self._states[order_id] = new_state
+L117: info = self._orders.get(order_id, {})
+L137: _transition(event_type, order_id, info)
+L140: order_id, current.value, new_state.value,
+L143: def get_state(self, order_id: str) -> OrderState | None:
+L145: return self._states.get(order_id)
+L147: def get_order_info(self, order_id: str) -> dict[str, Any] | None:
+L149: return self._orders.get(order_id)
+L151: def mark_rejected(self, order_id: str, reason: str = "") -> None:
+L153: current = self._states.get(order_id)
+L156: self._states[order_id] = OrderState.REJECTED
+L157: info = self._orders.get(order_id, {})
+L159: _transition("ORDER_REJECTED_EVENT", order_id, {**info, "rejection_reason": reason})
+L160: logger.info("Order %s force-marked REJECTED: %s", order_id, reason)
+
+========================================================================================================================
+5. EXECUTION → POSITION_OPENED_EVENT CARRIER
+========================================================================================================================
+
+L23: - POSITION_OPENED_EVENT published
+       16:     SUBMITTED → PENDING → PARTIALLY_FILLED → FILLED → OPEN
+       17:     SUBMITTED → REJECTED
+       18:     SUBMITTED → CANCELLED
+       19:     ↓
+       20:   On ORDER_FILLED_EVENT:
+       21:     - Position updated to "OPEN"
+       22:     - SL/Target/Trailing calculated
+>>>    23:     - POSITION_OPENED_EVENT published
+       24:   On ORDER_REJECTED_EVENT:
+       25:     - Position marked "REJECTED"
+       26:   On ORDER_CANCELLED_EVENT:
+       27:     - Position marked "CLOSED"
+       28: """
+       29: 
+       30: from __future__ import annotations
+       31: 
+       32: import time
+       33: from datetime import datetime, timezone
+       34: from typing import Any
+       35: 
+
+L338: are not recomputed and no duplicate POSITION_OPENED_EVENT is published.
+      331:     # ------------------------------------------------------------------
+      332: 
+      333:     def _on_order_filled(self, payload: dict[str, Any]) -> None:
+      334:         """Handle ORDER_FILLED_EVENT: promote position from SUBMITTED to OPEN.
+      335: 
+      336:         Idempotent — if the position is already OPEN (e.g. broker resends
+      337:         a duplicate fill event), this method returns early so SL/Target
+>>>   338:         are not recomputed and no duplicate POSITION_OPENED_EVENT is published.
+      339:         """
+      340:         symbol = payload.get("symbol", "UNKNOWN")
+      341:         filled_qty = payload.get("filled_quantity", 0)
+      342:         avg_price = payload.get("average_price", 0.0)
+      343:         order_id = payload.get("order_id")
+      344: 
+      345:         # If symbol is "UNKNOWN" or not found in position_manager, try to resolve via order_id mapping
+      346:         if symbol == "UNKNOWN" or symbol not in self.position_manager._positions:
+      347:             resolved_symbol = self._order_symbol_map.get(order_id)
+      348:             if resolved_symbol:
+      349:                 symbol = resolved_symbol
+      350:                 logger.debug(
+
+L431: # Publish POSITION_OPENED_EVENT so downstream layers can react
+      424:             "intelligence": position.get("intelligence") if position else None,
+      425:             "broker": position.get("broker") if position else None,
+      426:         }
+      427: 
+      428:         # Extract instrument from stored position for complete lineage
+      429:         position_instrument = position.get("instrument") if position else None
+      430: 
+>>>   431:         # Publish POSITION_OPENED_EVENT so downstream layers can react
+      432:         event_payload = {
+      433:             "symbol": symbol,
+      434:             "order_id": order_id,
+      435:             "entry_price": avg_price,
+      436:             "quantity": filled_qty,
+      437:             "stop_loss": sl_price,
+      438:             "target": target_price,
+      439:             "status": "OPEN",
+      440:             "instrument": position_instrument,
+      441:             "approval_reason": position.get("approval_reason") if position else None,
+      442:             "risk_reasons": position.get("risk_reasons") if position else None,
+      443:             **intelligence_ctx,
+
+L445: self.bus.publish_threadsafe("POSITION_OPENED_EVENT", event_payload)
+      438:             "target": target_price,
+      439:             "status": "OPEN",
+      440:             "instrument": position_instrument,
+      441:             "approval_reason": position.get("approval_reason") if position else None,
+      442:             "risk_reasons": position.get("risk_reasons") if position else None,
+      443:             **intelligence_ctx,
+      444:         }
+>>>   445:         self.bus.publish_threadsafe("POSITION_OPENED_EVENT", event_payload)
+      446: 
+      447:     def _on_order_rejected(self, payload: dict[str, Any]) -> None:
+      448:         """Handle ORDER_REJECTED_EVENT: mark position as REJECTED."""
+      449:         symbol = payload.get("symbol", "UNKNOWN")
+      450:         order_id = payload.get("order_id")
+      451:         reason = payload.get("rejection_reason", "unknown")
+      452: 
+      453:         # Resolve symbol via mapping if needed
+      454:         if symbol == "UNKNOWN":
+      455:             resolved = self._order_symbol_map.get(order_id)
+      456:             if resolved:
+      457:                 symbol = resolved
+
+========================================================================================================================
+6. POSITION_OPENED_EVENT → PREDICTION CARRIER
+========================================================================================================================
+L19: Predictions are created only when a position is actually opened (via POSITION_OPENED_EVENT).
+L20: All pipeline metadata (trace_id, execution_identity, candidate_id, brain_score, scanner,
+L59: self.event_bus.subscribe("POSITION_OPENED_EVENT", self._handle_position_opened)
+L68: - pipeline metadata: trace_id, execution_identity, candidate_id, brain_score,
+L82: prediction_id = prediction.get("prediction_id")
+L83: if prediction_id:
+L87: prediction_id,
+L93: """Extract and structure the prediction data from a POSITION_OPENED_EVENT."""
+L105: trace_id = payload.get("trace_id")
+L106: execution_identity = payload.get("execution_identity")
+L118: # DecisionTrace.trace_id when a real DecisionTrace participated on the
+L120: # lifecycle_trace_id / timestamps / names / matching values.
+L121: decision_trace_id = payload.get("decision_trace_id")
+L145: "trace_id": trace_id,
+L146: "execution_identity": execution_identity,
+L148: "decision_trace_id": decision_trace_id,
+L171: prediction_id = payload.get("prediction_id") or f"pred-{uuid.uuid4().hex[:8]}"
+L174: "prediction_id": prediction_id,
+L192: "trace_id": payload.get("trace_id"),
+L193: "execution_identity": payload.get("execution_identity"),
+L227: return self.repository.get_prediction(prediction_id) or record
+L229: def transition_state(self, prediction_id: str, new_state: str, reason: str = "") -> dict[str, Any] | None:
+L232: current = self.repository.get_prediction(prediction_id)
+L279: self.repository.update_prediction(prediction_id, changes)
+L291: return self.repository.get_prediction(prediction_id)
+L293: def get_prediction(self, prediction_id: str) -> dict[str, Any] | None:
+L294: return self.repository.get_prediction(prediction_id)
+L312: def replay(self, prediction_id: str) -> dict[str, Any] | None:
+L313: prediction = self.get_prediction(prediction_id)
+L318: self.repository.update_prediction(prediction_id, {"audit_metadata": replay_metadata})
+L319: return self.repository.get_prediction(prediction_id)
+
+========================================================================================================================
+7. PREDICTION → OUTCOME CARRIER
+========================================================================================================================
+
+FILE: backend_v2\layer10_outcomes\outcome_evaluator.py
+L154: prediction["prediction_id"],
+L379: "prediction_id": prediction.get("prediction_id"),
+L505: "prediction_id": prediction.get("prediction_id"),
+
+FILE: backend_v2\layer10_outcomes\outcome_runtime.py
+L58: # -- B5 (Option D): the builder resolves the explicit decision_trace_id
+L78: self._built_prediction_ids: set[str] = set()
+L134: prediction_id = payload.get("prediction_id")
+L135: if prediction_id:
+L137: prediction_id,
+L174: prediction_id = payload.get("prediction_id")
+L175: if not prediction_id:
+L177: "OutcomeRuntime SKIP -> missing prediction_id for symbol=%s",
+L184: prediction_id,
+L189: # -- B5 (Option D): preserve the EXACT persisted Prediction.decision_trace_id.
+L192: # full prediction record), but never derive it from lifecycle_trace_id,
+L194: decision_trace_id = payload.get("decision_trace_id")
+L196: stored_prediction = self.prediction_lifecycle_manager.get_prediction(prediction_id)
+L199: and stored_prediction.get("decision_trace_id") is not None
+L201: decision_trace_id = stored_prediction.get("decision_trace_id")
+L204: prediction_id,
+L212: "prediction_id": prediction_id,
+L229: "trace_id": payload.get("trace_id"),
+L230: "execution_identity": payload.get("execution_identity"),
+L232: "decision_trace_id": decision_trace_id,
+L238: self.manager.update_latest(prediction_id, outcome)
+L243: prediction_id,
+L249: self._build_and_persist_dataset_row(prediction_id, evaluation)
+L255: prediction_id: str,
+L261: - Fast-path: in-process ``_built_prediction_ids`` set (avoids repeat
+L272: if prediction_id in self._built_prediction_ids:
+L278: record = lifecycle.get_prediction(prediction_id)
+L281: self._built_prediction_ids.add(prediction_id)
+L285: prediction = lifecycle.get_prediction(prediction_id) if lifecycle is not None else None
+L290: "prediction_id": prediction_id,
+L291: "trace_id": None,
+L292: "execution_identity": None,
+L294: "decision_trace_id": None,
+L305: logger.exception("LearningDatasetBuilder.build failed for %s", prediction_id)
+L310: self._built_prediction_ids.add(prediction_id)
+L316: lifecycle.transition_state(prediction_id, "LEARNED", reason="B4 learning dataset row built")
+L318: logger.exception("Failed to mark prediction learned for %s", prediction_id)
+
+FILE: backend_v2\layer10_outcomes\outcome_manager.py
+L56: prediction_id: str,
+L62: prediction_id,
+L66: self.latest_outcomes[prediction_id] = outcome
+L68: self._last_prediction = prediction_id
+L74: prediction_id,
+L77: prediction_id,
+L91: prediction_id,
+L99: prediction_id,
+L114: "prediction_id": prediction_id,
+L117: "trace_id": outcome.get("trace_id"),
+L134: prediction_id,
+L149: prediction_id: str,
+L153: self.prediction_lifecycle_cache[prediction_id] = lifecycle
+L154: self._last_prediction = prediction_id
+
+========================================================================================================================
+8. OUTCOME → LEARNING DATASET CARRIER
+========================================================================================================================
+
+FILE: backend_v2\layer10_outcomes\learning_dataset_builder.py
+L14: reference (``decision_trace_id``) plus its resolution status. The builder
+L18: and NEVER selects by ``lifecycle_trace_id``.
+L24: ``resolver(decision_trace_id)`` must return the single DecisionTrace
+L31: decision_trace_id = prediction.get("decision_trace_id")
+L34: if decision_trace_id:
+L36: artifact = self._resolver(decision_trace_id)
+L46: "prediction_id": prediction.get("prediction_id"),
+L64: "trace_id": prediction.get("trace_id"),
+L65: "execution_identity": prediction.get("execution_identity"),
+L67: "decision_trace_id": decision_trace_id,
+
+FILE: backend_v2\layer10_outcomes\outcome_runtime.py
+L58: # -- B5 (Option D): the builder resolves the explicit decision_trace_id
+L78: self._built_prediction_ids: set[str] = set()
+L134: prediction_id = payload.get("prediction_id")
+L135: if prediction_id:
+L137: prediction_id,
+L174: prediction_id = payload.get("prediction_id")
+L175: if not prediction_id:
+L177: "OutcomeRuntime SKIP -> missing prediction_id for symbol=%s",
+L184: prediction_id,
+L189: # -- B5 (Option D): preserve the EXACT persisted Prediction.decision_trace_id.
+L192: # full prediction record), but never derive it from lifecycle_trace_id,
+L194: decision_trace_id = payload.get("decision_trace_id")
+L196: stored_prediction = self.prediction_lifecycle_manager.get_prediction(prediction_id)
+L199: and stored_prediction.get("decision_trace_id") is not None
+L201: decision_trace_id = stored_prediction.get("decision_trace_id")
+L204: prediction_id,
+L212: "prediction_id": prediction_id,
+L229: "trace_id": payload.get("trace_id"),
+L230: "execution_identity": payload.get("execution_identity"),
+L232: "decision_trace_id": decision_trace_id,
+L238: self.manager.update_latest(prediction_id, outcome)
+L243: prediction_id,
+L249: self._build_and_persist_dataset_row(prediction_id, evaluation)
+L255: prediction_id: str,
+L261: - Fast-path: in-process ``_built_prediction_ids`` set (avoids repeat
+L272: if prediction_id in self._built_prediction_ids:
+L278: record = lifecycle.get_prediction(prediction_id)
+L281: self._built_prediction_ids.add(prediction_id)
+L285: prediction = lifecycle.get_prediction(prediction_id) if lifecycle is not None else None
+L290: "prediction_id": prediction_id,
+L291: "trace_id": None,
+L292: "execution_identity": None,
+L294: "decision_trace_id": None,
+L305: logger.exception("LearningDatasetBuilder.build failed for %s", prediction_id)
+L310: self._built_prediction_ids.add(prediction_id)
+L316: lifecycle.transition_state(prediction_id, "LEARNED", reason="B4 learning dataset row built")
+L318: logger.exception("Failed to mark prediction learned for %s", prediction_id)
+
+========================================================================================================================
+9. DECISION TRACE RECONSTRUCTION / SUBSTITUTION SCAN
+========================================================================================================================
+
+FILE: backend_v2\layer7_signals\signal_manager.py L39
+  SUSPICIOUS TERMS: timestamp
+  timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+
+========================================================================================================================
+10. B1 DECISION TRACE CARRIER MATRIX
+========================================================================================================================
+Layer 7      | SIGNAL_GENERATED_EVENT                                  | decision_trace_id
+Layer 8      | risk decision / allocation                              | decision_trace_id
+Layer 9      | EXECUTION_CREATED_EVENT / POSITION_OPENED_EVENT         | decision_trace_id
+Layer 10     | prediction                                              | decision_trace_id
+Layer 10     | outcome                                                 | decision_trace_id
+B5           | learning dataset                                        | decision_trace_id
+
+========================================================================================================================
+11. FORENSIC CONCLUSION
+========================================================================================================================
+This audit is static-only.
+No runtime was started.
+No broker was contacted.
+No websocket was started.
+No market data was requested.
+
+The purpose is to establish whether the authoritative DecisionTrace identity is physically carried through the event payload chain rather than reconstructed from another identity.
+
+Do NOT modify production code based solely on this scan. The next remediation decision must be based on the specific producer/consumer evidence recorded above.

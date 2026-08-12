@@ -1,0 +1,282 @@
+
+========================================================================================================================
+B9.2.10 — CANONICAL REGISTRY → MANAGER → RUNTIME RESOLUTION PROOF
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Backend    : C:\Users\Romala\algo_trading_v2\backend_v2
+Lifecycle  : C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py
+Mode       : READ-ONLY AST
+Execution  : NONE
+Application bootstrap : NONE
+Scheduler startup     : NONE
+Broker                : NOT CONTACTED
+WebSocket             : NOT STARTED
+Market data           : NOT REQUESTED
+Orders                : NOT PERMITTED
+
+========================================================================================================================
+1. CANONICAL FILE VALIDATION
+========================================================================================================================
+[PASS] Canonical lifecycle.py parsed.
+
+========================================================================================================================
+2. LEARNING / GOVERNANCE REGISTRY DISCOVERY
+========================================================================================================================
+[PASS] LearningRegistry implementation uniquely resolved.
+file=backend_v2\layer14_learning\learning_registry.py
+class_line=6
+[PASS] GovernanceRegistry implementation uniquely resolved.
+file=backend_v2\layer15_governance\governance_registry.py
+class_line=6
+
+========================================================================================================================
+3. LEARNING / GOVERNANCE RUNTIME DISCOVERY
+========================================================================================================================
+[PASS] LearningRuntime implementation uniquely resolved.
+file=backend_v2\layer14_learning\learning_runtime.py
+class_line=9
+[PASS] GovernanceRuntime implementation uniquely resolved.
+file=backend_v2\layer15_governance\governance_runtime.py
+class_line=9
+
+========================================================================================================================
+4. REGISTRY CONSTRUCTOR CONTRACTS
+========================================================================================================================
+
+[LearningRegistry]
+init_line=9
+parameters=['self', 'registry']
+[PASS] LearningRegistry constructor contract recovered.
+
+[GovernanceRegistry]
+init_line=9
+parameters=['self', 'registry']
+[PASS] GovernanceRegistry constructor contract recovered.
+
+========================================================================================================================
+5. REGISTRY → MANAGER REFERENCE ANALYSIS
+========================================================================================================================
+
+[LearningRegistry]
+[INFO] LearningRegistry: no manager-related attribute reads recovered.
+[INFO] LearningRegistry: no manager attribute assignments recovered.
+
+[GovernanceRegistry]
+[INFO] GovernanceRegistry: no manager-related attribute reads recovered.
+[INFO] GovernanceRegistry: no manager attribute assignments recovered.
+
+========================================================================================================================
+6. REGISTRY RESOLUTION METHOD ANALYSIS
+========================================================================================================================
+
+[LearningRegistry]
+[REGISTRY METHOD]
+name=register_all
+line=12
+source=def register_all(
+        self,
+        learning_manager: Any,
+        adaptive_learning: Any,
+        weight_optimizer: Any,
+        threshold_optimizer: Any,
+        model_version_manager: Any,
+        learning_runtime: Any,
+    ) -> None:
+        self.registry.register("learning_manager", learning_manager)
+        self.registry.register("adaptive_learning", adaptive_learning)
+        self.registry.register("weight_optimizer", weight_optimizer)
+        self.registry.register("threshold_optimizer", threshold_optimizer)
+        self.registry.register("model_version_manager", model_version_manager)
+        self.registry.register("learning_runtime", learning_runtime)
+[RELEVANT CALL]
+line=21
+name=self.registry.register
+source=self.registry.register("learning_manager", learning_manager)
+[RELEVANT CALL]
+line=25
+name=self.registry.register
+source=self.registry.register("model_version_manager", model_version_manager)
+
+[GovernanceRegistry]
+[REGISTRY METHOD]
+name=register_all
+line=12
+source=def register_all(
+        self,
+        governance_manager: Any,
+        approval_engine: Any,
+        rollback_manager: Any,
+        model_registry: Any,
+        audit_tracker: Any,
+        governance_runtime: Any,
+    ) -> None:
+        self.registry.register("governance_manager", governance_manager)
+        self.registry.register("approval_engine", approval_engine)
+        self.registry.register("rollback_manager", rollback_manager)
+        self.registry.register("model_registry", model_registry)
+        self.registry.register("audit_tracker", audit_tracker)
+        self.registry.register("governance_runtime", governance_runtime)
+[RELEVANT CALL]
+line=21
+name=self.registry.register
+source=self.registry.register("governance_manager", governance_manager)
+[RELEVANT CALL]
+line=23
+name=self.registry.register
+source=self.registry.register("rollback_manager", rollback_manager)
+
+========================================================================================================================
+7. RUNTIME __init__ MANAGER RESOLUTION
+========================================================================================================================
+
+[LearningRuntime]
+init_line=12
+source=def __init__(self, bus: Any = None, registry: Any = None, manager: Any = None) -> None:
+        self.bus = bus or event_bus
+        self.registry = registry or LearningRegistry()
+        self.manager = manager
+[RUNTIME DEPENDENCY READ]
+line=14
+attribute=registry
+source=self.registry
+[RUNTIME DEPENDENCY READ]
+line=15
+attribute=manager
+source=self.manager
+[RUNTIME MANAGER ASSIGNMENT]
+line=15
+target=self.manager
+value=manager
+[RUNTIME MANAGER ASSIGNMENT]
+line=15
+target=self.manager
+value=manager
+
+[GovernanceRuntime]
+init_line=12
+source=def __init__(self, bus: Any = None, registry: Any = None, manager: Any = None) -> None:
+        self.bus = bus or event_bus
+        self.registry = registry or GovernanceRegistry()
+        self.manager = manager
+[RUNTIME DEPENDENCY READ]
+line=14
+attribute=registry
+source=self.registry
+[RUNTIME DEPENDENCY READ]
+line=15
+attribute=manager
+source=self.manager
+[RUNTIME MANAGER ASSIGNMENT]
+line=15
+target=self.manager
+value=manager
+[RUNTIME MANAGER ASSIGNMENT]
+line=15
+target=self.manager
+value=manager
+
+========================================================================================================================
+8. RUNTIME initialize() MANAGER USAGE
+========================================================================================================================
+
+[LearningRuntime]
+initialize_line=17
+source=def initialize(self) -> None:
+        if self.manager is None:
+            raise RuntimeError("LearningManager is required.")
+
+        self.bus.subscribe("ANALYTICS_UPDATED_EVENT", self.manager.handle_analytics_updated)
+        self.bus.subscribe("PATTERN_LIBRARY_UPDATED_EVENT", self.manager.handle_pattern_library_updated)
+        self.registry.register_all(
+
+            self.manager,
+            self.manager.adaptive_learning,
+            self.manager.adaptive_learning.weight_optimizer,
+            self.manager.adaptive_learning.threshold_optimizer,
+            self.manager.version_manager,
+            self,
+        )
+[PASS] LearningRuntime: initialize() explicitly depends on self.manager or registry.
+
+[GovernanceRuntime]
+initialize_line=17
+source=def initialize(self) -> None:
+        self.bus.subscribe("MODEL_UPDATED_EVENT", self.manager.handle_model_updated)
+        self.registry.register_all(
+            self.manager,
+            self.manager.approval_engine,
+            self.manager.rollback_manager,
+            self.manager.model_registry,
+            self.manager.audit_tracker,
+            self,
+        )
+[PASS] GovernanceRuntime: initialize() explicitly depends on self.manager or registry.
+
+========================================================================================================================
+9. CANONICAL LIFECYCLE OBJECT GRAPH ORDERING
+========================================================================================================================
+learning_manager: [1000, 1018, 1033, 1627]
+learning_registry: [1001, 1024, 1025, 1034]
+learning_runtime: [1006, 1025, 1035]
+governance_manager: [1046, 1062, 1078, 1634]
+governance_registry: [1047, 1069, 1070, 1079]
+governance_runtime: [1051, 1070, 1080]
+
+========================================================================================================================
+10. LIFECYCLE SERVICES MAP ANALYSIS
+========================================================================================================================
+[SERVICES MAP]
+services = {
+            "learning_repository": learning_repository,
+            "weight_optimizer": weight_optimizer,
+            "threshold_optimizer": threshold_optimizer,
+            "model_version_manager": model_version_manager,
+            "adaptive_learning": adaptive_learning,
+            "learning_manager": learning_manager,
+            "learning_registry": learning_registry,
+            "learning_runtime": learning_runtime,
+        }
+[SERVICES MAP]
+services = {
+            "governance_repository": governance_repository,
+            "model_registry": model_registry,
+            "audit_tracker": audit_tracker,
+            "rollback_manager": rollback_manager,
+            "approval_engine": approval_engine,
+            "governance_manager": governance_manager,
+            "governance_registry": governance_registry,
+            "governance_runtime": governance_runtime,
+        }
+[PASS] Lifecycle services maps contain Layer 14/15 manager objects.
+
+========================================================================================================================
+11. B9.2.10 CRITICAL STRUCTURAL DECISION
+========================================================================================================================
+[LEARNING]
+runtime_manager_resolution=True
+[GOVERNANCE]
+runtime_manager_resolution=True
+[REGISTRY]
+manager_resolution_capability=True
+[PASS] Both runtimes structurally expose manager resolution.
+
+========================================================================================================================
+12. REPORT / SAFETY
+========================================================================================================================
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 production imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No LifecycleManager construction.
+[PASS] No FastAPI bootstrap.
+[PASS] No SchedulerRuntime construction.
+[PASS] No scheduler startup.
+[PASS] No WebSocket connection.
+[PASS] No broker contact.
+[PASS] No market-data request.
+[PASS] No live order.
+
+[INFO] FINAL STATUS : B9_2_10_RUNTIME_MANAGER_RESOLUTION_STRUCTURALLY_PROVEN
+
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_2_10_registry_manager_resolution_proof_report.txt

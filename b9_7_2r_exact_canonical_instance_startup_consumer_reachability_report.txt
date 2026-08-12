@@ -1,0 +1,390 @@
+
+========================================================================================================================
+B9.7.2R — EXACT CANONICAL INSTANCE CONSUMER + STARTUP INVOCATION + RUNTIME REACHABILITY TRACE
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Canonical lifecycle : C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py
+Canonical application : C:\Users\Romala\algo_trading_v2\backend_v2\core\application.py
+Mode       : READ-ONLY AST
+Execution  : NONE
+Broker     : NOT CONTACTED
+WebSocket  : NOT STARTED
+Market     : NOT REQUESTED
+Orders     : NOT PERMITTED
+
+========================================================================================================================
+1. CANONICAL FILE VALIDATION
+========================================================================================================================
+[PASS] Canonical lifecycle.py exists.
+[PASS] Canonical application.py exists.
+
+========================================================================================================================
+2. ACTIVE TREE CLASSIFICATION
+========================================================================================================================
+[INFO] Python files discovered=624
+[INFO] ACTIVE=495
+[INFO] DEBUG=3
+[INFO] TEST=125
+[INFO] BACKUP=1
+[INFO] GENERATED=0
+[INFO] Successfully parsed=624
+
+========================================================================================================================
+3. ALL DynamicSubscriptionManager IMPORTS
+========================================================================================================================
+[IMPORT]
+    classification=BACKUP
+    file=backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+    line=317
+    module=backend_v2.layer1_market.subscription_manager
+    local=DynamicSubscriptionManager
+[IMPORT]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py
+    line=317
+    module=backend_v2.layer1_market.subscription_manager
+    local=DynamicSubscriptionManager
+[IMPORT]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+    line=317
+    module=backend_v2.layer1_market.subscription_manager
+    local=DynamicSubscriptionManager
+[IMPORT]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+    line=317
+    module=backend_v2.layer1_market.subscription_manager
+    local=DynamicSubscriptionManager
+[IMPORT]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+    line=317
+    module=backend_v2.layer1_market.subscription_manager
+    local=DynamicSubscriptionManager
+[IMPORT]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+    line=317
+    module=backend_v2.layer1_market.subscription_manager
+    local=DynamicSubscriptionManager
+[IMPORT]
+    classification=DEBUG
+    file=backend_v2\debug_market_pipeline.py
+    line=435
+    module=backend_v2.layer1_market.subscription_manager
+    local=DynamicSubscriptionManager
+[IMPORT]
+    classification=ACTIVE
+    file=backend_v2\layer1_market\__init__.py
+    line=32
+    module=subscription_manager
+    local=DynamicSubscriptionManager
+[IMPORT]
+    classification=TEST
+    file=backend_v2\tests\priority9_cleanup\test_shutdown_cleanup.py
+    line=10
+    module=backend_v2.layer1_market.subscription_manager
+    local=DynamicSubscriptionManager
+[IMPORT]
+    classification=TEST
+    file=backend_v2\tests\test_layer1_runtime.py
+    line=10
+    module=backend_v2.layer1_market
+    local=DynamicSubscriptionManager
+[IMPORT]
+    classification=TEST
+    file=backend_v2\tests\test_layer1_runtime.py
+    line=476
+    module=backend_v2.layer1_market
+    local=DynamicSubscriptionManager
+[INFO] Total target imports=11
+
+========================================================================================================================
+4. ALL DynamicSubscriptionManager CONSTRUCTOR CALLS
+========================================================================================================================
+[CONSTRUCTOR]
+    classification=BACKUP
+    file=backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+    line=366
+    function=_bootstrap_layer1
+    source=DynamicSubscriptionManager(market_feed)
+[CONSTRUCTOR]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py
+    line=366
+    function=_bootstrap_layer1
+    source=DynamicSubscriptionManager(market_feed)
+[CONSTRUCTOR]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+    line=366
+    function=_bootstrap_layer1
+    source=DynamicSubscriptionManager(market_feed)
+[CONSTRUCTOR]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+    line=366
+    function=_bootstrap_layer1
+    source=DynamicSubscriptionManager(market_feed)
+[CONSTRUCTOR]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+    line=366
+    function=_bootstrap_layer1
+    source=DynamicSubscriptionManager(market_feed)
+[CONSTRUCTOR]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+    line=366
+    function=_bootstrap_layer1
+    source=DynamicSubscriptionManager(market_feed)
+[CONSTRUCTOR]
+    classification=DEBUG
+    file=backend_v2\debug_market_pipeline.py
+    line=446
+    function=_section_6_subscription_manager
+    source=DynamicSubscriptionManager(wsm)
+[CONSTRUCTOR]
+    classification=TEST
+    file=backend_v2\tests\priority9_cleanup\test_shutdown_cleanup.py
+    line=87
+    function=test_dynamic_subscription_manager_shutdown_releases_threads
+    source=DynamicSubscriptionManager(MockMarketFeed())
+[INFO] Total constructor calls=8
+
+========================================================================================================================
+5. ALL subscription_manager.startup() INVOCATIONS
+========================================================================================================================
+[STARTUP INVOCATION]
+    classification=ACTIVE
+    file=backend_v2\layer2_runtime\scheduler_runtime.py
+    line=66
+    function=run_market_open
+    source=self._invoke("subscription_manager", "startup")
+[INFO] Total startup invocations=1
+
+========================================================================================================================
+6. CANONICAL subscription_manager REGISTRY READS
+========================================================================================================================
+[REGISTRY READ]
+    classification=ACTIVE
+    file=backend_v2\core\dependencies.py
+    line=234
+    function=get_subscription_manager
+[REGISTRY READ]
+    classification=BACKUP
+    file=backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+    line=364
+    function=_bootstrap_layer1
+[REGISTRY READ]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py
+    line=364
+    function=_bootstrap_layer1
+[REGISTRY READ]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+    line=364
+    function=_bootstrap_layer1
+[REGISTRY READ]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+    line=364
+    function=_bootstrap_layer1
+[REGISTRY READ]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+    line=364
+    function=_bootstrap_layer1
+[REGISTRY READ]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+    line=364
+    function=_bootstrap_layer1
+[REGISTRY READ]
+    classification=DEBUG
+    file=backend_v2\debug_market_pipeline.py
+    line=439
+    function=_section_6_subscription_manager
+[REGISTRY READ]
+    classification=TEST
+    file=backend_v2\tests\test_layer1_runtime.py
+    line=214
+    function=test_subscription_manager_registered
+[REGISTRY READ]
+    classification=TEST
+    file=backend_v2\tests\test_layer1_runtime.py
+    line=373
+    function=test_subscription_manager_has_market_feed_reference
+[REGISTRY READ]
+    classification=TEST
+    file=backend_v2\tests\test_layer1_runtime.py
+    line=436
+    function=test_subscription_manager_subscribes_to_tick_updates
+[REGISTRY READ]
+    classification=TEST
+    file=backend_v2\tests\test_layer1_runtime.py
+    line=117
+    function=test_container_resolves_all_services
+[INFO] Total registry reads=12
+
+========================================================================================================================
+7. subscription_manager REGISTRATION WRITES
+========================================================================================================================
+[REGISTRATION WRITE]
+    classification=BACKUP
+    file=backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+    line=367
+    function=_bootstrap_layer1
+    source=self.service_registry.register("subscription_manager", subscription_manager)
+[REGISTRATION WRITE]
+    classification=BACKUP
+    file=backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+    line=368
+    function=_bootstrap_layer1
+    source=self.dependency_container.register("subscription_manager", subscription_manager)
+[REGISTRATION WRITE]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py
+    line=367
+    function=_bootstrap_layer1
+    source=self.service_registry.register("subscription_manager", subscription_manager)
+[REGISTRATION WRITE]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py
+    line=368
+    function=_bootstrap_layer1
+    source=self.dependency_container.register("subscription_manager", subscription_manager)
+[REGISTRATION WRITE]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+    line=367
+    function=_bootstrap_layer1
+    source=self.service_registry.register("subscription_manager", subscription_manager)
+[REGISTRATION WRITE]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+    line=368
+    function=_bootstrap_layer1
+    source=self.dependency_container.register("subscription_manager", subscription_manager)
+[REGISTRATION WRITE]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+    line=367
+    function=_bootstrap_layer1
+    source=self.service_registry.register("subscription_manager", subscription_manager)
+[REGISTRATION WRITE]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+    line=368
+    function=_bootstrap_layer1
+    source=self.dependency_container.register("subscription_manager", subscription_manager)
+[REGISTRATION WRITE]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+    line=367
+    function=_bootstrap_layer1
+    source=self.service_registry.register("subscription_manager", subscription_manager)
+[REGISTRATION WRITE]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+    line=368
+    function=_bootstrap_layer1
+    source=self.dependency_container.register("subscription_manager", subscription_manager)
+[REGISTRATION WRITE]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+    line=367
+    function=_bootstrap_layer1
+    source=self.service_registry.register("subscription_manager", subscription_manager)
+[REGISTRATION WRITE]
+    classification=ACTIVE
+    file=backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+    line=368
+    function=_bootstrap_layer1
+    source=self.dependency_container.register("subscription_manager", subscription_manager)
+
+========================================================================================================================
+8. CANONICAL APPLICATION -> LIFECYCLE REACHABILITY
+========================================================================================================================
+[APPLICATION -> LIFECYCLE]
+    kind=LIFECYCLE_CALL
+    line=144
+    source=LifecycleManager(
+        service_registry=ServiceRegistry(),
+        dependency_container=DependencyContainer()
+    )
+[PASS] Canonical application contains lifecycle integration references.
+
+========================================================================================================================
+9. CANONICAL LIFECYCLE INSTANCE OWNERSHIP
+========================================================================================================================
+[PASS] _bootstrap_layer1 exists in canonical lifecycle.
+
+[CANONICAL CONSTRUCTOR]
+    lines=[366]
+[CANONICAL SERVICE REGISTRATION]
+    service_registry lines=[367]
+    dependency_container lines=[368]
+
+========================================================================================================================
+10. CANONICAL INSTANCE CONSUMER MATRIX
+========================================================================================================================
+[CANONICAL INSTANCE]
+    construction=1
+    service_registry registration=1
+    dependency_container registration=1
+
+[STARTUP CONSUMERS]
+    ACTIVE=1
+    DEBUG=0
+    TEST=0
+    BACKUP=0
+
+========================================================================================================================
+11. CROSS-ENTRY startup() INVOCATION MATRIX
+========================================================================================================================
+[ACTIVE CONSUMER]
+    file=backend_v2\layer2_runtime\scheduler_runtime.py
+    function=run_market_open
+[PASS] Only one ACTIVE production startup consumer was recovered.
+
+========================================================================================================================
+12. DEBUG CONSUMER ISOLATION
+========================================================================================================================
+[DEBUG CONSTRUCTOR]
+    file=backend_v2\debug_market_pipeline.py
+    line=446
+    function=_section_6_subscription_manager
+[PASS] No DEBUG startup consumer was recovered.
+
+========================================================================================================================
+13. B9.7.2R FINAL ARCHITECTURAL CLASSIFICATION
+========================================================================================================================
+[PASS] Canonical subscription_manager instance construction is unique.
+[PASS] Canonical service_registry ownership is unique.
+[PASS] Canonical dependency_container ownership is unique.
+[PASS] Exactly one ACTIVE production subscription_manager.startup() invocation was recovered.
+
+
+[INFO] FINAL STATUS : SINGLE_ACTIVE_STARTUP_CONSUMER_PROVEN
+
+========================================================================================================================
+14. REPORT / SAFETY
+========================================================================================================================
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_7_2r_exact_canonical_instance_startup_consumer_reachability_report.txt
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No scheduler startup.
+[PASS] No scheduler resume.
+[PASS] No RuntimeManager execution.
+[PASS] No SchedulerRuntime execution.
+[PASS] No WebSocket connection.
+[PASS] No broker contact.
+[PASS] No market-data request.
+[PASS] No live order.
+[PASS] No source modification.

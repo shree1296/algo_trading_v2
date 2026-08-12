@@ -1,0 +1,333 @@
+# B7 PATTERN LIBRARY PERSISTENCE / IDENTITY AUDIT
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Timestamp  : 2026-08-12T11:33:37.764450
+MODE       : READ-ONLY + ISOLATED TESTS
+RUNTIME    : APPLICATION NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+LIVE ORDER : NOT PERMITTED
+
+==============================================================================================================
+1. TARGETED B7 FILE VALIDATION
+==============================================================================================================
+[PASS] backend_v2\layer12_patterns\pattern_discovery.py
+[PASS] backend_v2\layer12_patterns\pattern_manager.py
+[PASS] backend_v2\layer12_patterns\pattern_runtime.py
+[PASS] backend_v2\layer12_patterns\pattern_registry.py
+[PASS] backend_v2\layer13_library\pattern_library.py
+[PASS] backend_v2\layer13_library\library_manager.py
+[PASS] backend_v2\layer13_library\library_runtime.py
+[PASS] backend_v2\layer13_library\library_registry.py
+[PASS] backend_v2\layer13_library\pattern_repository.py
+[PASS] backend_v2\storage\pattern_repository.py
+
+==============================================================================================================
+2. PATTERN LIBRARY IDENTITY CONTRACT
+==============================================================================================================
+trace_id
+    = lifecycle identity
+    = must be preserved exactly
+
+execution_identity
+    = execution-attempt identity
+    = must be preserved exactly
+    = must remain distinct from trace_id
+
+decision_trace_id
+    = authoritative DecisionTrace artifact identity
+    = must be preserved exactly
+    = must remain distinct from trace_id
+    = must remain distinct from execution_identity
+
+pattern_id
+    = Pattern Library identity
+    = must not silently replace pipeline lineage
+
+==============================================================================================================
+3. TARGETED STATIC IDENTITY INSPECTION
+==============================================================================================================
+
+FILE: backend_v2\layer12_patterns\pattern_discovery.py
+[PASS] No forbidden identity operation detected.
+[WARNING] No decision_trace_id reference detected.
+[WARNING] No trace_id reference detected.
+[WARNING] No execution_identity reference detected.
+
+FILE: backend_v2\layer12_patterns\pattern_manager.py
+[PASS] No forbidden identity operation detected.
+[WARNING] No decision_trace_id reference detected.
+[WARNING] No trace_id reference detected.
+[WARNING] No execution_identity reference detected.
+
+FILE: backend_v2\layer12_patterns\pattern_runtime.py
+[PASS] No forbidden identity operation detected.
+[WARNING] No decision_trace_id reference detected.
+[WARNING] No trace_id reference detected.
+[WARNING] No execution_identity reference detected.
+
+FILE: backend_v2\layer12_patterns\pattern_registry.py
+[PASS] No forbidden identity operation detected.
+[WARNING] No decision_trace_id reference detected.
+[WARNING] No trace_id reference detected.
+[WARNING] No execution_identity reference detected.
+
+FILE: backend_v2\layer13_library\pattern_library.py
+[PASS] No forbidden identity operation detected.
+[WARNING] No decision_trace_id reference detected.
+[WARNING] No trace_id reference detected.
+[WARNING] No execution_identity reference detected.
+
+FILE: backend_v2\layer13_library\library_manager.py
+[PASS] No forbidden identity operation detected.
+[WARNING] No decision_trace_id reference detected.
+[WARNING] No trace_id reference detected.
+[WARNING] No execution_identity reference detected.
+
+FILE: backend_v2\layer13_library\library_runtime.py
+[PASS] No forbidden identity operation detected.
+[WARNING] No decision_trace_id reference detected.
+[WARNING] No trace_id reference detected.
+[WARNING] No execution_identity reference detected.
+
+FILE: backend_v2\layer13_library\library_registry.py
+[PASS] No forbidden identity operation detected.
+[WARNING] No decision_trace_id reference detected.
+[WARNING] No trace_id reference detected.
+[WARNING] No execution_identity reference detected.
+
+FILE: backend_v2\layer13_library\pattern_repository.py
+[PASS] No forbidden identity operation detected.
+[WARNING] No decision_trace_id reference detected.
+[WARNING] No trace_id reference detected.
+[WARNING] No execution_identity reference detected.
+
+FILE: backend_v2\storage\pattern_repository.py
+[PASS] No forbidden identity operation detected.
+[WARNING] No decision_trace_id reference detected.
+[WARNING] No trace_id reference detected.
+[WARNING] No execution_identity reference detected.
+
+==============================================================================================================
+4. PATTERN DISCOVERY → LIBRARY STRUCTURAL CONTRACT
+==============================================================================================================
+
+FILE: backend_v2\layer12_patterns\pattern_discovery.py
+[WARNING] pattern_event_present
+[WARNING] repository_persistence_present
+[WARNING] pattern_identity_present
+[WARNING] decision_trace_identity_present
+[WARNING] lifecycle_identity_present
+[WARNING] execution_identity_present
+
+FILE: backend_v2\layer12_patterns\pattern_manager.py
+[PASS] pattern_event_present
+[PASS] repository_persistence_present
+[WARNING] pattern_identity_present
+[WARNING] decision_trace_identity_present
+[WARNING] lifecycle_identity_present
+[WARNING] execution_identity_present
+
+FILE: backend_v2\layer12_patterns\pattern_runtime.py
+[WARNING] pattern_event_present
+[WARNING] repository_persistence_present
+[WARNING] pattern_identity_present
+[WARNING] decision_trace_identity_present
+[WARNING] lifecycle_identity_present
+[WARNING] execution_identity_present
+
+FILE: backend_v2\layer12_patterns\pattern_registry.py
+[WARNING] pattern_event_present
+[WARNING] repository_persistence_present
+[WARNING] pattern_identity_present
+[WARNING] decision_trace_identity_present
+[WARNING] lifecycle_identity_present
+[WARNING] execution_identity_present
+
+FILE: backend_v2\layer13_library\pattern_library.py
+[WARNING] pattern_event_present
+[WARNING] repository_persistence_present
+[PASS] pattern_identity_present
+[WARNING] decision_trace_identity_present
+[WARNING] lifecycle_identity_present
+[WARNING] execution_identity_present
+
+FILE: backend_v2\layer13_library\library_manager.py
+[WARNING] pattern_event_present
+[PASS] repository_persistence_present
+[PASS] pattern_identity_present
+[WARNING] decision_trace_identity_present
+[WARNING] lifecycle_identity_present
+[WARNING] execution_identity_present
+
+FILE: backend_v2\layer13_library\library_runtime.py
+[PASS] pattern_event_present
+[WARNING] repository_persistence_present
+[PASS] pattern_identity_present
+[WARNING] decision_trace_identity_present
+[WARNING] lifecycle_identity_present
+[WARNING] execution_identity_present
+
+FILE: backend_v2\layer13_library\library_registry.py
+[WARNING] pattern_event_present
+[WARNING] repository_persistence_present
+[WARNING] pattern_identity_present
+[WARNING] decision_trace_identity_present
+[WARNING] lifecycle_identity_present
+[WARNING] execution_identity_present
+
+FILE: backend_v2\layer13_library\pattern_repository.py
+[WARNING] pattern_event_present
+[WARNING] repository_persistence_present
+[WARNING] pattern_identity_present
+[WARNING] decision_trace_identity_present
+[WARNING] lifecycle_identity_present
+[WARNING] execution_identity_present
+
+FILE: backend_v2\storage\pattern_repository.py
+[WARNING] pattern_event_present
+[WARNING] repository_persistence_present
+[WARNING] pattern_identity_present
+[WARNING] decision_trace_identity_present
+[WARNING] lifecycle_identity_present
+[WARNING] execution_identity_present
+
+==============================================================================================================
+5. LINEAGE / PERSISTENCE EVIDENCE
+==============================================================================================================
+backend_v2\layer12_patterns\pattern_manager.py:52 [repository.save] self.repository.save("DISCOVERED_PATTERNS", payload)
+backend_v2\layer12_patterns\pattern_manager.py:61 [repository.save] self.repository.save("PATTERN_HISTORY", payload)
+backend_v2\layer12_patterns\pattern_manager.py:73 [PATTERN_LIBRARY] # Canonical namespace: PATTERN_LIBRARY (contains patterns + metadata)
+backend_v2\layer12_patterns\pattern_manager.py:74 [repository.save] self.repository.save("PATTERN_LIBRARY", pattern_payload)
+backend_v2\layer12_patterns\pattern_manager.py:85 [PATTERN_LIBRARY] self.bus.publish_threadsafe("PATTERN_LIBRARY_UPDATED_EVENT", learning_payload)
+backend_v2\layer12_patterns\pattern_manager.py:91 [pattern_discovered_event] self.bus.publish_threadsafe("PATTERN_DISCOVERED_EVENT", legacy_payload)
+backend_v2\layer13_library\pattern_library.py:8 [promote] """Maintain active, promoted, retired, and archived patterns."""
+backend_v2\layer13_library\pattern_library.py:12 [promote] self.promoted_patterns: dict[str, dict[str, Any]] = {}
+backend_v2\layer13_library\pattern_library.py:17 [pattern_id] def add_candidate(self, pattern_id: str, pattern_data: dict[str, Any]) -> None:
+backend_v2\layer13_library\pattern_library.py:18 [pattern_id] self.active_patterns[pattern_id] = {
+backend_v2\layer13_library\pattern_library.py:24 [pattern_id] def promote(self, pattern_id: str, version: str, reason: str, performance: dict[str, Any]) -> None:
+backend_v2\layer13_library\pattern_library.py:25 [pattern_id] pattern = self.active_patterns.pop(pattern_id, None)
+backend_v2\layer13_library\pattern_library.py:28 [promote] pattern["status"] = "PROMOTED"
+backend_v2\layer13_library\pattern_library.py:29 [promote] pattern["promoted_at"] = datetime.utcnow().isoformat()
+backend_v2\layer13_library\pattern_library.py:32 [pattern_id] self.promoted_patterns[pattern_id] = pattern
+backend_v2\layer13_library\pattern_library.py:34 [pattern_id] "pattern_id": pattern_id,
+backend_v2\layer13_library\pattern_library.py:36 [promote] "promoted_at": pattern["promoted_at"],
+backend_v2\layer13_library\pattern_library.py:42 [pattern_id] def retire(self, pattern_id: str, version: str, reason: str) -> None:
+backend_v2\layer13_library\pattern_library.py:43 [pattern_id] pattern = self.promoted_patterns.pop(pattern_id, None)
+backend_v2\layer13_library\pattern_library.py:49 [pattern_id] self.retired_patterns[pattern_id] = pattern
+backend_v2\layer13_library\pattern_library.py:51 [pattern_id] "pattern_id": pattern_id,
+backend_v2\layer13_library\pattern_library.py:53 [promote] "promoted_at": pattern.get("promoted_at"),
+backend_v2\layer13_library\pattern_library.py:60 [pattern_id] def archive(self, pattern_id: str, version: str, reason: str) -> None:
+backend_v2\layer13_library\pattern_library.py:61 [pattern_id] pattern = self.retired_patterns.pop(pattern_id, None)
+backend_v2\layer13_library\pattern_library.py:67 [pattern_id] self.archived_patterns[pattern_id] = pattern
+backend_v2\layer13_library\pattern_library.py:69 [pattern_id] "pattern_id": pattern_id,
+backend_v2\layer13_library\pattern_library.py:71 [promote] "promoted_at": pattern.get("promoted_at"),
+backend_v2\layer13_library\pattern_library.py:79 [pattern_id] def get(self, pattern_id: str) -> dict[str, Any] | None:
+backend_v2\layer13_library\pattern_library.py:80 [pattern_id] return self.active_patterns.get(pattern_id) or self.promoted_patterns.get(pattern_id) or self.retired_patterns.get(pattern_id) or self.archived_patterns.get(pattern_id)
+backend_v2\layer13_library\pattern_library.py:85 [promote] def list_promoted(self) -> list[dict[str, Any]]:
+backend_v2\layer13_library\pattern_library.py:86 [promote] return list(self.promoted_patterns.values())
+backend_v2\layer13_library\library_manager.py:18 [pattern_id] def add_candidate(self, pattern_id: str, pattern_data: dict[str, Any]) -> None:
+backend_v2\layer13_library\library_manager.py:20 [pattern_id] self.library.add_candidate(pattern_id, pattern_data)
+backend_v2\layer13_library\library_manager.py:21 [pattern_id] self.repository.save("PATTERN_LIBRARY", {"action": "candidate", "pattern_id": pattern_id, "data": pattern_data})
+backend_v2\layer13_library\library_manager.py:23 [pattern_id] def promote(self, pattern_id: str, reason: str, performance: dict[str, Any]) -> None:
+backend_v2\layer13_library\library_manager.py:25 [pattern_id] version = self.versioning.create_version(pattern_id, reason, performance)
+backend_v2\layer13_library\library_manager.py:26 [pattern_id] self.library.promote(pattern_id, version, reason, performance)
+backend_v2\layer13_library\library_manager.py:27 [pattern_id] self.repository.save("PATTERN_VERSIONS", {"version": version, "pattern_id": pattern_id, "reason": reason, "performance": performance})
+backend_v2\layer13_library\library_manager.py:28 [pattern_id] self.repository.save("PATTERN_HISTORY", {"action": "promote", "version": version, "pattern_id": pattern_id, "reason": reason, "performance": performance})
+backend_v2\layer13_library\library_manager.py:29 [pattern_id] self.repository.save("PATTERN_LIBRARY", {"action": "promote", "pattern_id": pattern_id, "version": version})
+backend_v2\layer13_library\library_manager.py:32 [pattern_id] def retire(self, pattern_id: str, version: str, reason: str) -> None:
+backend_v2\layer13_library\library_manager.py:34 [pattern_id] self.library.retire(pattern_id, version, reason)
+backend_v2\layer13_library\library_manager.py:36 [pattern_id] self.repository.save("PATTERN_HISTORY", {"action": "retire", "version": version, "pattern_id": pattern_id, "reason": reason})
+backend_v2\layer13_library\library_manager.py:37 [pattern_id] self.repository.save("ARCHIVED_PATTERNS", {"version": version, "pattern_id": pattern_id, "reason": reason})
+backend_v2\layer13_library\library_manager.py:43 [pattern_id] self.repository.save("PATTERN_HISTORY", {"action": "rollback", "version": version, "pattern_id": result.get("pattern_id"), "reason": result.get("reason")})
+backend_v2\layer13_library\library_manager.py:50 [promote] def list_promoted(self) -> list[dict[str, Any]]:
+backend_v2\layer13_library\library_manager.py:52 [promote] return self.library.list_promoted()
+backend_v2\layer13_library\library_runtime.py:9 [PATTERN_LIBRARY] from .pattern_library import PatternLibrary
+backend_v2\layer13_library\library_runtime.py:21 [PATTERN_LIBRARY] self.pattern_library = PatternLibrary()
+backend_v2\layer13_library\library_runtime.py:24 [PATTERN_LIBRARY] library=self.pattern_library,
+backend_v2\layer13_library\library_runtime.py:30 [pattern_discovered_event] self.bus.subscribe("PATTERN_DISCOVERED_EVENT", self.handle_pattern_discovered)
+backend_v2\layer13_library\library_runtime.py:33 [PATTERN_LIBRARY] self.pattern_library,
+backend_v2\layer13_library\library_runtime.py:49 [pattern_id] pattern_id = f"{scanner}-{regime}-{support_count}"
+backend_v2\layer13_library\library_runtime.py:50 [pattern_id] self.library_manager.add_candidate(pattern_id, pattern_data)
+backend_v2\layer13_library\library_runtime.py:52 [PATTERN_LIBRARY] self.bus.publish_threadsafe("PATTERN_LIBRARY_UPDATED_EVENT", {"patterns": self.library_manager.list_active()})
+backend_v2\layer13_library\library_registry.py:12 [PATTERN_LIBRARY] def register_all(self, library_manager, pattern_library, pattern_versioning, library_runtime) -> None:
+backend_v2\layer13_library\library_registry.py:14 [PATTERN_LIBRARY] self.registry.register("pattern_library", pattern_library)
+backend_v2\layer13_library\pattern_repository.py:13 [PATTERN_LIBRARY] "PATTERN_LIBRARY": [],
+backend_v2\layer13_library\pattern_repository.py:14 [PATTERN_HISTORY] "PATTERN_HISTORY": [],
+backend_v2\layer13_library\pattern_repository.py:15 [PATTERN_VERSIONS] "PATTERN_VERSIONS": [],
+backend_v2\storage\pattern_repository.py:13 [PATTERN_LIBRARY] "PATTERN_LIBRARY": [],
+backend_v2\storage\pattern_repository.py:14 [PATTERN_HISTORY] "PATTERN_HISTORY": [],
+
+==============================================================================================================
+6. PATTERN_DISCOVERED_EVENT BOUNDARY
+==============================================================================================================
+[FOUND] backend_v2\layer12_patterns\pattern_manager.py
+[PASS] Pattern discovery event contract is referenced.
+[FOUND] backend_v2\layer13_library\library_runtime.py
+[PASS] Pattern discovery event contract is referenced.
+
+==============================================================================================================
+7. PATTERN LIBRARY PERSISTENCE
+==============================================================================================================
+[PASS] Persistence operation found: backend_v2\layer12_patterns\pattern_manager.py
+[PASS] Persistence operation found: backend_v2\layer13_library\library_manager.py
+
+==============================================================================================================
+8. PATTERN VERSION / PROMOTION IDENTITY
+==============================================================================================================
+[FOUND] backend_v2\layer13_library\pattern_library.py
+[FOUND] backend_v2\layer13_library\library_manager.py
+[FOUND] backend_v2\layer13_library\library_runtime.py
+[FOUND] backend_v2\layer13_library\library_registry.py
+[FOUND] backend_v2\layer13_library\pattern_repository.py
+[PASS] Pattern versioning/promotion boundary was located.
+
+==============================================================================================================
+9. TARGETED B7 TEST DISCOVERY
+==============================================================================================================
+[FOUND] backend_v2\tests\test_layer12_patterns.py
+[FOUND] backend_v2\tests\test_layer13_library.py
+[FOUND] backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+[FOUND] test_phase2c_b5_learning_consumption.py
+
+==============================================================================================================
+10. ISOLATED B7 TEST EXECUTION
+==============================================================================================================
+EXIT=1
+.........F..........................                                     [100%]
+================================== FAILURES ===================================
+_________________ test_lifecycle_initializes_layer13_services _________________
+backend_v2\tests\test_layer13_library.py:53: in test_lifecycle_initializes_layer13_services
+    assert lifecycle.service_registry.has("library_manager")
+E   AssertionError: assert False
+E    +  where False = has('library_manager')
+E    +    where has = <backend_v2.core.registry.ServiceRegistry object at 0x000001CCFF15A890>.has
+E    +      where <backend_v2.core.registry.ServiceRegistry object at 0x000001CCFF15A890> = <backend_v2.core.lifecycle.LifecycleManager object at 0x000001CC94663150>.service_registry
+---------------------------- Captured stderr call -----------------------------
+2026-08-12 11:33:52,656 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped\n2026-08-12 11:33:53,070 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments\n2026-08-12 11:33:53,071 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped\n2026-08-12 11:33:53,071 INFO [backend_v2.core.lifecycle] \u2705 Layer layer2 bootstrapped\n2026-08-12 11:33:53,071 INFO [backend_v2.core.lifecycle] \u2705 Layer layer3 bootstrapped\n2026-08-12 11:33:53,073 INFO [backend_v2.core.lifecycle] \u2705 Layer layer4 bootstrapped\n2026-08-12 11:33:53,073 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5 bootstrapped\n2026-08-12 11:33:53,073 INFO [backend_v2.core.lifecycle] \u2705 Layer layer6 bootstrapped\n2026-08-12 11:33:53,073 INFO [backend_v2.core.lifecycle] \u2705 Layer layer7 bootstrapped\n2026-08-12 11:33:53,073 INFO [backend_v2.core.lifecycle] \u2705 Layer layer8 bootstrapped\n2026-08-12 11:33:53,074 INFO [backend_v2.core.lifecycle] \u2705 Layer layer9 bootstrapped\n2026-08-12 11:33:53,074 INFO [backend_v2.core.lifecycle] \u2705 Layer ev bootstrapped\n2026-08-12 11:33:53,074 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime\n2026-08-12 11:33:53,074 INFO [backend_v2.layer6_probability.probability_manager] ProbabilityManager initialized (engine_id=1977950560784, subscriber_count=1)\n2026-08-12 11:33:53,074 INFO [backend_v2.layer7_signals.signal_manager] SignalManager initialized (engine_id=1977950563472, ev_engine=True, subscriber_count=1)\n2026-08-12 11:33:53,074 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5_wire bootstrapped\n2026-08-12 11:33:53,075 INFO [backend_v2.storage.prediction_repository] PredictionRepository loaded 26 predictions.\n2026-08-12 11:33:53,075 INFO [backend_v2.layer10_outcomes.outcome_manager] OutcomeManager initialized (prediction_repo=1977950519760 outcome_repo=1977950552272)\n2026-08-12 11:33:53,075 INFO [backend_v2.layer10_outcomes.outcome_runtime] Initializing OutcomeRuntime.\n2026-08-12 11:33:53,075 INFO [backend_v2.layer10_outcomes.outcome_runtime] OutcomeRuntime ready.\n2026-08-12 11:33:53,076 INFO [backend_v2.core.lifecycle] \u2705 Layer layer10 bootstrapped\n2026-08-12 11:33:53,076 INFO [backend_v2.core.lifecycle] \u2705 Layer layer11 bootstrapped\n2026-08-12 11:33:53,076 INFO [backend_v2.core.lifecycle] \u2705 Layer layer12 bootstrapped\n2026-08-12 11:33:53,076 INFO [backend_v2.core.lifecycle] \u2705 Layer layer13 bootstrapped\n2026-08-12 11:33:53,076 INFO [backend_v2.core.lifecycle] \u2705 Layer layer14 bootstrapped\n2026-08-12 11:33:53,076 INFO [backend_v2.core.lifecycle] \u2705 Layer layer15 bootstrapped\n2026-08-12 11:33:53,076 INFO [backend_v2.core.lifecycle] \u2705 Layer layer16 bootstrapped\n2026-08-12 11:33:53,076 INFO [backend_v2.core.lifecycle] \u2705 Layer layer17 bootstrapped\n2026-08-12 11:33:53,076 INFO [backend_v2.core.lifecycle] \u2705 Layer layer18 bootstrapped\n2026-08-12 11:33:53,077 INFO [backend_v2.core.lifecycle] \u2705 Layer layer19 bootstrapped\n2026-08-12 11:33:53,077 INFO [backend_v2.core.lifecycle] \u2705 Layer layer20 bootstrapped\n2026-08-12 11:33:53,077 INFO [backend_v2.core.lifecycle] \u2705 Layer layer21 bootstrapped\n2026-08-12 11:33:53,077 INFO [backend_v2.core.lifecycle] \u2705 Layer layer22 bootstrapped\n2026-08-12 11:33:53,078 INFO [backend_v2.core.lifecycle] \u2705 Layer layer23 bootstrapped\n2026-08-12 11:33:53,078 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: CapitalManager\n2026-08-12 11:33:53,078 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: MarketMemoryManager\n2026-08-12 11:33:53,078 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: ResearchManager
+------------------------------ Captured log call ------------------------------
+INFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer0 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:343 \u2705 Token symbol mapping initialized: 118664 instruments\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer1 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer2 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer3 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer4 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer5 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer6 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer7 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer8 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer9 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer ev bootstrapped\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:124 ScannerManager.initialize() activated Layer 5 runtime\nINFO     backend_v2.layer6_probability.probability_manager:probability_manager.py:68 ProbabilityManager initialized (engine_id=1977950560784, subscriber_count=1)\nINFO     backend_v2.layer7_signals.signal_manager:signal_manager.py:86 SignalManager initialized (engine_id=1977950563472, ev_engine=True, subscriber_count=1)\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer5_wire bootstrapped\nINFO     backend_v2.storage.prediction_repository:prediction_repository.py:45 PredictionRepository loaded 26 predictions.\nINFO     backend_v2.layer10_outcomes.outcome_manager:outcome_manager.py:46 OutcomeManager initialized (prediction_repo=1977950519760 outcome_repo=1977950552272)\nINFO     backend_v2.layer10_outcomes.outcome_runtime:outcome_runtime.py:90 Initializing OutcomeRuntime.\nINFO     backend_v2.layer10_outcomes.outcome_runtime:outcome_runtime.py:121 OutcomeRuntime ready.\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer10 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer11 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer12 bootstrapped\nWARNING  backend_v2.core.dependency_container:dependency_container.py:38 Duplicate registration attempt for service 'pattern_repository' (overwrite=False).\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer13 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer14 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer15 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer16 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer17 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer18 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer19 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer20 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer21 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer22 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer23 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:38 \u2705 Started deferred runtime: CapitalManager\nINFO     backend_v2.core.lifecycle:lifecycle.py:38 \u2705 Started deferred runtime: MarketMemoryManager\nINFO     backend_v2.core.lifecycle:lifecycle.py:38 \u2705 Started deferred runtime: ResearchManager
+=========================== short test summary info ===========================
+FAILED backend_v2/tests/test_layer13_library.py::test_lifecycle_initializes_layer13_services
+1 failed, 35 passed in 10.71s
+[FAIL] Targeted B7 test suite failed.
+
+==============================================================================================================
+11. B7 RELEASE GATE
+==============================================================================================================
+STATUS: HOLD — TARGETED B7 TEST GATE DID NOT PASS
+
+==============================================================================================================
+12. SAFETY / CHANGE CONTROL
+==============================================================================================================
+READ-ONLY source inspection.
+Only explicitly targeted Layer 12/13 files are inspected.
+Unrelated repository syntax failures are NOT used as B7 failures.
+Audit scripts are excluded from B7 production inspection.
+Application startup is prohibited.
+Broker contact is prohibited.
+WebSocket startup is prohibited.
+Market-data requests are prohibited.
+Live orders are prohibited.
+No production source files are modified.

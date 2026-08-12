@@ -1,0 +1,1176 @@
+B1 CANONICAL IDENTITY BRIDGE AUDIT
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Timestamp  : 2026-08-12T11:04:51.083518
+MODE       : READ-ONLY
+RUNTIME    : NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+
+==============================================================================================================
+1. TARGET FILE DISCOVERY
+==============================================================================================================
+
+Python files inspected: 224
+
+==============================================================================================================
+2. DECISIONTRACE DEFINITIONS
+==============================================================================================================
+
+
+FILE: backend_v2\core\dependencies.py
+L1254 [DecisionTrace] B5: Layer 19 owns the single live EVEngine (EV + DecisionTrace owner).
+
+FILE: backend_v2\layer7_signals\signal_manager.py
+L11 [trace_id] from backend_v2.core.trace_id_service import trace_id_service
+L23 [DecisionTrace] B5: Injects the canonical EVEngine so that DecisionTrace identity can be
+L32 [DecisionTrace] means NO ``decision_artifact_id``, NO EV invocation and NO DecisionTrace
+L39 [trace_id] timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+L40 [DecisionTrace] published ONLY when the EVEngine actually produced a DecisionTrace (no
+L69 [trace_id] self._last_trace_id = None
+L102 [trace_id] trace_id = payload.get("trace_id") or trace_id_service.ensure_id()
+L106 [trace_id] self._last_trace_id = trace_id
+L159 [DecisionTrace] # allocation, NO EV invocation and NO DecisionTrace for this payload.
+L185 [trace_id] decision_trace_id = None
+L193 [trace_id] # candidate_id / opportunity_id / lifecycle_trace_id / timestamp.
+L205 [DecisionTrace] # ONLY a real DecisionTrace produced by the EVEngine can
+L207 [DecisionTrace] # published id IS the DecisionTrace.trace_id (== the
+L207 [trace_id] # published id IS the DecisionTrace.trace_id (== the
+L209 [trace_id] decision_artifact_id = decision_trace.trace_id
+L210 [trace_id] decision_trace_id = decision_trace.trace_id
+L216 [trace_id] meta["decision_trace_id"] = decision_trace_id
+L243 [trace_id] "trace_id": trace_id,
+L256 [trace_id] # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+L257 [DecisionTrace] # produced a real DecisionTrace (valid probability > 0 AND valid
+L259 [DecisionTrace] # missing DecisionTrace never publishes an orphan artifact id.
+L262 [trace_id] if decision_trace_id is not None:
+L263 [trace_id] payload_out["decision_trace_id"] = decision_trace_id
+L334 [trace_id] "last_trace_id": self._last_trace_id,
+
+FILE: backend_v2\layer10_outcomes\learning_dataset_builder.py
+L13 [DecisionTrace] B5 (Option D): the row additionally carries the explicit DecisionTrace
+L14 [trace_id] reference (``decision_trace_id``) plus its resolution status. The builder
+L17 [DecisionTrace] sole DecisionTrace owner). It NEVER reconstructs or infers a DecisionTrace
+L18 [trace_id] and NEVER selects by ``lifecycle_trace_id``.
+L24 [DecisionTrace] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+L24 [trace_id] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+L31 [trace_id] decision_trace_id = prediction.get("decision_trace_id")
+L34 [trace_id] if decision_trace_id:
+L36 [trace_id] artifact = self._resolver(decision_trace_id)
+L64 [trace_id] "trace_id": prediction.get("trace_id"),
+L67 [trace_id] "decision_trace_id": decision_trace_id,
+
+FILE: backend_v2\layer10_outcomes\outcome_runtime.py
+L58 [trace_id] # -- B5 (Option D): the builder resolves the explicit decision_trace_id
+L59 [DecisionTrace] # against the EV persistence owner (sole DecisionTrace owner). The
+L189 [trace_id] # -- B5 (Option D): preserve the EXACT persisted Prediction.decision_trace_id.
+L192 [trace_id] # full prediction record), but never derive it from lifecycle_trace_id,
+L194 [trace_id] decision_trace_id = payload.get("decision_trace_id")
+L199 [trace_id] and stored_prediction.get("decision_trace_id") is not None
+L201 [trace_id] decision_trace_id = stored_prediction.get("decision_trace_id")
+L229 [trace_id] "trace_id": payload.get("trace_id"),
+L232 [trace_id] "decision_trace_id": decision_trace_id,
+L269 [DecisionTrace] authoritative evaluation_result. No DecisionTrace reconstruction, no
+L291 [trace_id] "trace_id": None,
+L294 [trace_id] "decision_trace_id": None,
+
+FILE: backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+L20 [trace_id] All pipeline metadata (trace_id, execution_identity, candidate_id, brain_score, scanner,
+L68 [trace_id] - pipeline metadata: trace_id, execution_identity, candidate_id, brain_score,
+L105 [trace_id] trace_id = payload.get("trace_id")
+L117 [DecisionTrace] # B5 (Option D): explicit DecisionTrace reference. Exact
+L118 [DecisionTrace] # DecisionTrace.trace_id when a real DecisionTrace participated on the
+L118 [trace_id] # DecisionTrace.trace_id when a real DecisionTrace participated on the
+L120 [trace_id] # lifecycle_trace_id / timestamps / names / matching values.
+L121 [trace_id] decision_trace_id = payload.get("decision_trace_id")
+L145 [trace_id] "trace_id": trace_id,
+L148 [trace_id] "decision_trace_id": decision_trace_id,
+L192 [trace_id] "trace_id": payload.get("trace_id"),
+
+FILE: backend_v2\tests\test_phase2b_decision_trace.py
+L1 [DecisionTrace] """Phase 2B — Canonical DecisionTrace contract & DecisionState lifecycle tests.
+L7 [DecisionTrace] - ``DecisionTrace`` is the single canonical, immutable (frozen) decision
+L13 [DecisionTrace] DecisionTrace does NOT embed it and does NOT become a capital owner.
+L26 [DecisionTrace] from backend_v2.layer19_capital.decision_trace import DecisionState, DecisionTrace
+L32 [DecisionTrace] # 1. DecisionTrace construction
+L35 [DecisionTrace] """DecisionTrace can be constructed with no arguments (all defaults)."""
+L36 [DecisionTrace] trace = DecisionTrace()
+L37 [DecisionTrace] assert isinstance(trace, DecisionTrace)
+L42 [trace_id] assert trace.trace_id is None
+L55 [DecisionTrace] """DecisionTrace can be constructed with all Phase 2B canonical fields."""
+L56 [DecisionTrace] trace = DecisionTrace(
+L57 [trace_id] trace_id="opp-1",
+L76 [trace_id] assert trace.trace_id == "opp-1"
+L91 [DecisionTrace] """The canonical DecisionTrace contract fields must all be present."""
+L92 [DecisionTrace] trace = DecisionTrace()
+L104 [trace_id] "trace_id",
+L115 [trace_id] # (trace_id_service.trace_id). Additive/optional; NOT the trace's
+L116 [DecisionTrace] # own identity — stays distinct from DecisionTrace.trace_id.
+L116 [trace_id] # own identity — stays distinct from DecisionTrace.trace_id.
+L117 [trace_id] "lifecycle_trace_id",
+L118 [DecisionTrace] }, f"Unexpected field {field.name} on DecisionTrace"
+L125 [DecisionTrace] """DecisionTrace must be an immutable frozen dataclass."""
+L126 [DecisionTrace] assert dataclasses.is_dataclass(DecisionTrace)
+L127 [DecisionTrace] assert DecisionTrace.__dataclass_params__.frozen is True
+L131 [DecisionTrace] """Modifying any DecisionTrace field must raise FrozenInstanceError."""
+L132 [DecisionTrace] trace = DecisionTrace(trace_id="opp-1", decision_state="ACCEPT")
+L132 [trace_id] trace = DecisionTrace(trace_id="opp-1", decision_state="ACCEPT")
+L140 [DecisionTrace] """DecisionTrace must expose no mutation methods (no set_/update)."""
+L142 [DecisionTrace] assert not hasattr(DecisionTrace, attr), f"DecisionTrace must not expose {attr}()"
+L185 [DecisionTrace] """EVEngine.compute_ev must attach a DecisionTrace to the result."""
+L201 [DecisionTrace] assert isinstance(result.decision_trace, DecisionTrace)
+L208 [DecisionTrace] """DecisionTrace must NOT compute EV/probability/capital inside itself."""
+L211 [DecisionTrace] assert forbidden not in src, f"DecisionTrace must not contain {forbidden}"
+L241 [DecisionTrace] """DecisionTrace must not own/create a decision itself."""
+L254 [DecisionTrace] DecisionTrace does NOT embed the allocation; the relationship is
+L269 [trace_id] trace_id="opp-1",
+L281 [DecisionTrace] """DecisionTrace must NOT become a capital owner.
+L285 [DecisionTrace] trace = DecisionTrace()
+L288 [DecisionTrace] assert not hasattr(trace, attr), f"DecisionTrace must not own {attr}"
+L296 [DecisionTrace] trace = DecisionTrace()
+L298 [DecisionTrace] trace_with_ref = DecisionTrace(outcome_reference="outcome-123")
+L303 [DecisionTrace] """DecisionTrace must not store synthetic outcome/execution/order data."""
+L304 [DecisionTrace] trace = DecisionTrace()
+L306 [DecisionTrace] assert not hasattr(trace, attr), f"DecisionTrace must not own {attr}"
+L315 [DecisionTrace] """DecisionTrace.to_dict() must produce a serializable flat dict."""
+L316 [DecisionTrace] trace = DecisionTrace(
+L317 [trace_id] trace_id="opp-1",
+L353 [DecisionTrace] assert dataclasses.is_dataclass(DecisionTrace)
+L354 [DecisionTrace] assert DecisionTrace.__dataclass_params__.frozen is True
+
+FILE: backend_v2\tests\test_phase2c_b1_full_chain.py
+L1 [DecisionTrace] """Phase 2C (B1) — Full DecisionTrace ↔ live lifecycle lineage propagation tests.
+L6 [DecisionTrace] DecisionTrace.lifecycle_trace_id
+L6 [trace_id] DecisionTrace.lifecycle_trace_id
+L7 [trace_id] ↓  (explicit reference to trace_id_service.current_id)
+L8 [trace_id] live lifecycle trace (trace_id_service.trace_id)
+L10 [trace_id] CapitalAllocationResult.trace_id
+L11 [trace_id] ↓  (ExecutionEngine surfaces inbound trace_id + generates execution_identity)
+L12 [trace_id] Execution.trace_id / execution_identity
+L14 [trace_id] PredictionLifecycleManager → prediction (trace_id + execution_identity)
+L16 [trace_id] outcome (trace_id + execution_identity)
+L19 [DecisionTrace] DecisionTrace.trace_id      = canonical DecisionTrace artifact identity
+L19 [trace_id] DecisionTrace.trace_id      = canonical DecisionTrace artifact identity
+L20 [trace_id] lifecycle trace_id          = end-to-end lifecycle correlation identity
+L26 [DecisionTrace] DecisionTrace.lifecycle_trace_id == trace_id_service.current_id, and the SAME
+L26 [trace_id] DecisionTrace.lifecycle_trace_id == trace_id_service.current_id, and the SAME
+L33 [trace_id] from backend_v2.core.trace_id_service import trace_id_service
+L40 [DecisionTrace] from backend_v2.layer19_capital.decision_trace import DecisionTrace
+L46 [trace_id] trace_id_service.clear()
+L52 [trace_id] live_id = trace_id_service.next_id()
+L86 [DecisionTrace] # TEST 1 — DecisionTrace is produced by EVEngine (single producer)
+L91 [DecisionTrace] assert isinstance(result.decision_trace, DecisionTrace)
+L94 [trace_id] trace_id_service.clear()
+L102 [DecisionTrace] # Independent of any DecisionTrace: the singleton owns it.
+L103 [trace_id] assert trace_id_service.current_id == live_id
+L104 [trace_id] from backend_v2.core.trace_id_service import TraceIdService
+L105 [trace_id] assert isinstance(trace_id_service, TraceIdService)
+L106 [trace_id] trace_id_service.clear()
+L115 [DecisionTrace] # The correlation is an explicit additive field on the DecisionTrace.
+L116 [trace_id] assert ev.decision_trace.lifecycle_trace_id == live_id
+L118 [trace_id] assert ev.decision_trace.lifecycle_trace_id != ev.decision_trace.trace_id
+L119 [trace_id] trace_id_service.clear()
+L129 [trace_id] assert ev_a.decision_trace.lifecycle_trace_id == live_id
+L130 [trace_id] assert ev_b.decision_trace.lifecycle_trace_id == live_id
+L131 [trace_id] assert ev_a.decision_trace.lifecycle_trace_id == ev_b.decision_trace.lifecycle_trace_id
+L132 [trace_id] trace_id_service.clear()
+L142 [trace_id] assert ev.decision_trace.lifecycle_trace_id == live_id
+L143 [DecisionTrace] # It is not derived from the DecisionTrace timestamp (epoch float).
+L147 [trace_id] trace_id_service.clear()
+L160 [trace_id] assert ev.decision_trace.lifecycle_trace_id == live_id
+L161 [trace_id] trace_id_service.clear()
+L171 [trace_id] trace_id=live_id,
+L178 [trace_id] assert alloc.trace_id == live_id
+L179 [trace_id] trace_id_service.clear()
+L188 [trace_id] {"symbol": "NIFTY", "action": "BUY", "quantity": 1, "trace_id": live_id}
+L190 [trace_id] assert exec_result.trace_id == live_id
+L193 [trace_id] trace_id_service.clear()
+L202 [trace_id] {"symbol": "NIFTY", "action": "BUY", "quantity": 1, "trace_id": live_id}
+L213 [trace_id] "trace_id": live_id,
+L219 [trace_id] assert pred["trace_id"] == live_id
+L221 [trace_id] assert pred["execution_identity"] != pred["trace_id"]
+L222 [trace_id] trace_id_service.clear()
+L231 [trace_id] {"symbol": "NIFTY", "action": "BUY", "quantity": 1, "trace_id": live_id}
+L247 [trace_id] "trace_id": live_id,
+L263 [trace_id] assert outcome["trace_id"] == live_id
+L265 [trace_id] assert outcome["execution_identity"] != outcome["trace_id"]
+L266 [trace_id] trace_id_service.clear()
+L270 [DecisionTrace] # TEST 11 — Multiple DecisionTraces cannot accidentally join the same live cycle
+L280 [trace_id] assert ev_a.decision_trace.lifecycle_trace_id == live_id
+L281 [trace_id] assert ev_b.decision_trace.lifecycle_trace_id == live_id
+L283 [trace_id] assert ev_a.decision_trace.trace_id != ev_b.decision_trace.trace_id
+L284 [trace_id] trace_id_service.clear()
+L288 [DecisionTrace] # TEST 12 — Multiple live lifecycles resolve to different DecisionTrace refs
+L292 [trace_id] live_1 = trace_id_service.next_id()
+L294 [trace_id] live_2 = trace_id_service.next_id()
+L297 [trace_id] assert ev_1.decision_trace.lifecycle_trace_id == live_1
+L298 [trace_id] assert ev_2.decision_trace.lifecycle_trace_id == live_2
+L299 [trace_id] assert ev_1.decision_trace.lifecycle_trace_id != ev_2.decision_trace.lifecycle_trace_id
+L300 [trace_id] trace_id_service.clear()
+L308 [trace_id] # No live trace context -> lifecycle_trace_id is None (explicit, not inferred).
+L310 [trace_id] assert ev.decision_trace.lifecycle_trace_id is None
+L312 [trace_id] assert ev.decision_trace.trace_id is not None
+L313 [trace_id] trace_id_service.clear()
+L321 [trace_id] live_id = trace_id_service.next_id()
+L324 [trace_id] assert ev.decision_trace.lifecycle_trace_id == live_id
+L326 [trace_id] assert trace_id_service.current_id == live_id
+L327 [trace_id] trace_id_service.clear()
+L338 [trace_id] assert ev.decision_trace.lifecycle_trace_id == live_id
+L343 [trace_id] trace_id=live_id,
+L348 [trace_id] assert alloc.trace_id == live_id
+L352 [trace_id] {"symbol": "NIFTY", "action": "BUY", "quantity": 1, "trace_id": live_id}
+L354 [trace_id] assert exec_result.trace_id == live_id
+L365 [trace_id] "trace_id": live_id,
+L369 [trace_id] assert pred["trace_id"] == live_id
+L385 [trace_id] "trace_id": live_id,
+L397 [trace_id] assert outcome["trace_id"] == live_id
+L399 [trace_id] trace_id_service.clear()
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+L22 [DecisionTrace] NOT reconstructed from fabricated DecisionTrace / signal / opportunity /
+L24 [trace_id] B4.T3  Lineage preservation — trace_id (lifecycle), execution_identity,
+L56 [trace_id] trace_id: str,
+L70 [trace_id] "trace_id": trace_id,
+L93 [trace_id] trace_id: str,
+L118 [trace_id] "trace_id": trace_id,
+L162 [trace_id] trace_id = "trc-live-1"
+L164 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L168 [trace_id] prediction_id, trace_id, exec_identity
+L196 [trace_id] trace_id = "trc-live-2"
+L199 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L202 [trace_id] prediction_id, trace_id, exec_identity
+L210 [trace_id] assert row["trace_id"] == trace_id
+L227 [DecisionTrace] """DecisionTrace identity / lifecycle identity / execution identity /
+L243 [trace_id] trace_id = "trc-live-3"          # lifecycle trace
+L245 [DecisionTrace] decision_trace_id = "trace-artifact-3"  # distinct DecisionTrace artifact id
+L245 [trace_id] decision_trace_id = "trace-artifact-3"  # distinct DecisionTrace artifact id
+L248 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L250 [DecisionTrace] # Deliver the event; the payload also carries a DecisionTrace reference.
+L251 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+L252 [trace_id] event["decision_trace_id"] = decision_trace_id
+L261 [trace_id] assert row["trace_id"] == trace_id
+L263 [trace_id] assert prediction_id != trace_id
+L264 [trace_id] assert trace_id != exec_identity
+L265 [trace_id] assert exec_identity != decision_trace_id
+L288 [trace_id] trace_id = "trc-live-4"
+L290 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L292 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+L320 [trace_id] trace_id = "trc-live-5"
+L332 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L334 [trace_id] prediction_id, trace_id, exec_identity
+L353 [trace_id] prediction_id, trace_id, exec_identity
+L372 [trace_id] trace_id = "trc-live-6"
+L374 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L376 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+L422 [trace_id] trace_id = "trc-live-7"
+L427 [trace_id] prediction_id, trace_id, exec_identity
+
+FILE: backend_v2\tests\test_phase2c_b5_entry_contract.py
+L9 [DecisionTrace] allocation, no EV invocation, no DecisionTrace, no decision_trace_id.
+L9 [trace_id] allocation, no EV invocation, no DecisionTrace, no decision_trace_id.
+L12 [DecisionTrace] EVEngine remains the ONLY DecisionTrace producer.
+L13 [DecisionTrace] DecisionTrace.trace_id          == decision_artifact_id (fresh UUID)
+L13 [trace_id] DecisionTrace.trace_id          == decision_artifact_id (fresh UUID)
+L14 [DecisionTrace] DecisionTrace.trace_id          != DecisionTrace.lifecycle_trace_id
+L14 [trace_id] DecisionTrace.trace_id          != DecisionTrace.lifecycle_trace_id
+L15 [DecisionTrace] DecisionTrace.lifecycle_trace_id == trace_id_service.current_id
+L15 [trace_id] DecisionTrace.lifecycle_trace_id == trace_id_service.current_id
+L36 [trace_id] from backend_v2.core.trace_id_service import trace_id_service
+L38 [DecisionTrace] from backend_v2.layer19_capital.decision_trace import DecisionTrace
+L89 [DecisionTrace] """EVEngine that returns a result WITHOUT a DecisionTrace (orphan safety)."""
+L138 [DecisionTrace] # 1-4. EVEngine direct — valid B5 decision + DecisionTrace identity
+L147 [DecisionTrace] assert isinstance(result.decision_trace, DecisionTrace)
+L150 [trace_id] assert result.decision_trace.trace_id is not None
+L153 [trace_id] def test_b5_decisiontrace_trace_id_equals_artifact_id():
+L160 [trace_id] assert result.decision_trace.trace_id == artifact_id
+L163 [trace_id] def test_b5_decisiontrace_trace_id_distinct_from_lifecycle_trace():
+L164 [trace_id] trace_id_service.clear()
+L165 [trace_id] lifecycle_id = trace_id_service.next_id()
+L172 [trace_id] assert result.decision_trace.trace_id == artifact_id
+L173 [trace_id] assert result.decision_trace.trace_id != lifecycle_id
+L174 [trace_id] assert result.decision_trace.lifecycle_trace_id == lifecycle_id
+L175 [trace_id] trace_id_service.clear()
+L179 [trace_id] trace_id_service.clear()
+L180 [trace_id] lifecycle_id = trace_id_service.next_id()
+L191 [trace_id] assert result_a.decision_trace.lifecycle_trace_id == lifecycle_id
+L192 [trace_id] assert result_b.decision_trace.lifecycle_trace_id == lifecycle_id
+L193 [trace_id] assert result_a.decision_trace.trace_id == "art-A"
+L194 [trace_id] assert result_b.decision_trace.trace_id == "art-B"
+L195 [trace_id] assert result_a.decision_trace.trace_id != result_b.decision_trace.trace_id
+L196 [trace_id] trace_id_service.clear()
+L237 [trace_id] assert "decision_trace_id" not in out
+L245 [trace_id] assert "decision_trace_id" not in out
+L271 [trace_id] assert "decision_trace_id" not in out
+L281 [trace_id] assert "decision_trace_id" not in out
+L293 [trace_id] assert "decision_trace_id" not in out
+L310 [DecisionTrace] # DecisionTrace identity is propagated downstream.
+L312 [trace_id] assert out["decision_trace_id"] == ev.calls[0]["decision_artifact_id"]
+L332 [DecisionTrace] # DecisionTrace identity is the single source of the published ids.
+L333 [trace_id] assert out["decision_trace_id"] == out["decision_artifact_id"]
+L341 [trace_id] assert "decision_trace_id" not in out
+L348 [DecisionTrace] # EV ran but produced no DecisionTrace => no artifact/trace identity.
+L351 [trace_id] assert "decision_trace_id" not in out
+
+FILE: backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+L1 [DecisionTrace] """Phase 2C (B1) — DecisionTrace ↔ live trace_id_service join tests.
+L1 [trace_id] """Phase 2C (B1) — DecisionTrace ↔ live trace_id_service join tests.
+L5 [trace_id] trace_id_service.current_id
+L7 [DecisionTrace] DecisionTrace.lifecycle_trace_id
+L7 [trace_id] DecisionTrace.lifecycle_trace_id
+L9 [trace_id] CapitalAllocationResult.trace_id
+L15 [trace_id] - ``trace_id_service`` is the module-level singleton (canonical lifecycle
+L18 [DecisionTrace] - ``EVEngine.compute_ev`` (single DecisionTrace producer) reads
+L19 [trace_id] ``trace_id_service.current_id`` and stores it as
+L20 [DecisionTrace] ``DecisionTrace.lifecycle_trace_id`` (additive, explicit reference; NOT
+L20 [trace_id] ``DecisionTrace.lifecycle_trace_id`` (additive, explicit reference; NOT
+L21 [trace_id] adopted as the trace's own ``trace_id``).
+L22 [trace_id] - ``RiskEngine.evaluate`` extracts the inbound signal ``trace_id`` and passes
+L23 [trace_id] it to ``CapitalEngine.allocate(trace_id=...)`` which stores it as
+L24 [trace_id] ``CapitalAllocationResult.trace_id``.
+L29 [trace_id] ``current_id`` set), ``lifecycle_trace_id`` is ``None``. This is the
+L33 [trace_id] - ``lifecycle_trace_id`` (one per decision/lifecycle) is distinct from
+L36 [trace_id] ``trace_id`` but DIFFERENT ``execution_identity``.
+L42 [trace_id] from backend_v2.core.trace_id_service import trace_id_service
+L45 [DecisionTrace] from backend_v2.layer19_capital.decision_trace import DecisionTrace
+L55 [trace_id] trace_id_service.clear()
+L64 [trace_id] trace_id_service.set_current(live_id)
+L98 [trace_id] def test_live_trace_id_is_available_from_authoritative_source():
+L99 [trace_id] """The canonical lifecycle trace source produces a live trace_id."""
+L101 [trace_id] live_id = trace_id_service.next_id()
+L107 [trace_id] assert trace_id_service.current_id == live_id
+L108 [trace_id] trace_id_service.clear()
+L115 [DecisionTrace] """DecisionTrace.lifecycle_trace_id == trace_id_service.trace_id.
+L115 [trace_id] """DecisionTrace.lifecycle_trace_id == trace_id_service.trace_id.
+L121 [trace_id] live_id = trace_id_service.next_id()
+L126 [DecisionTrace] assert isinstance(result.decision_trace, DecisionTrace)
+L127 [trace_id] assert result.decision_trace.lifecycle_trace_id == live_id
+L128 [trace_id] trace_id_service.clear()
+L135 [trace_id] """CapitalAllocationResult.trace_id == trace_id_service.trace_id.
+L137 [trace_id] RiskEngine passes the inbound payload's trace_id (= live trace) into
+L138 [trace_id] CapitalEngine.allocate(trace_id=...).
+L141 [trace_id] live_id = trace_id_service.next_id()
+L146 [trace_id] trace_id=live_id,
+L153 [trace_id] assert result.trace_id == live_id
+L154 [trace_id] trace_id_service.clear()
+L161 [DecisionTrace] """DecisionTrace.lifecycle_trace_id == CapitalAllocationResult.trace_id.
+L161 [trace_id] """DecisionTrace.lifecycle_trace_id == CapitalAllocationResult.trace_id.
+L168 [trace_id] live_id = trace_id_service.next_id()
+L173 [trace_id] trace_lifecycle_id = ev_result.decision_trace.lifecycle_trace_id
+L179 [trace_id] trace_id=live_id,
+L187 [trace_id] assert alloc_result.trace_id == live_id
+L188 [trace_id] assert trace_lifecycle_id == alloc_result.trace_id
+L189 [trace_id] trace_id_service.clear()
+L193 [trace_id] # TEST 5 — IDENTITY SEPARATION (lifecycle_trace_id != execution_identity)
+L195 [trace_id] def test_lifecycle_trace_id_distinct_from_execution_identity():
+L196 [trace_id] """lifecycle_trace_id (one per decision) != execution_identity (per attempt)."""
+L200 [trace_id] live_id = trace_id_service.next_id()
+L203 [DecisionTrace] # DecisionTrace captures the lifecycle trace.
+L205 [trace_id] lifecycle_id = ev_result.decision_trace.lifecycle_trace_id
+L208 [trace_id] # ExecutionEngine surfaces the inbound trace_id AND generates a distinct
+L215 [trace_id] "trace_id": live_id,
+L218 [trace_id] assert exec_result.trace_id == live_id
+L221 [trace_id] trace_id_service.clear()
+L228 [trace_id] """Same lifecycle trace_id across executions; distinct execution identities."""
+L232 [trace_id] live_id = trace_id_service.next_id()
+L237 [trace_id] {"symbol": "NIFTY", "action": "BUY", "quantity": 1, "trace_id": live_id}
+L240 [trace_id] {"symbol": "NIFTY", "action": "BUY", "quantity": 1, "trace_id": live_id}
+L243 [trace_id] # Same lifecycle trace_id propagated into both executions.
+L244 [trace_id] assert exec_a.trace_id == live_id
+L245 [trace_id] assert exec_b.trace_id == live_id
+L246 [trace_id] assert exec_a.trace_id == exec_b.trace_id
+L252 [trace_id] trace_id_service.clear()
+L259 [DecisionTrace] """DecisionTrace creation must NOT fabricate a new lifecycle identity.
+L261 [trace_id] lifecycle_trace_id MUST originate from trace_id_service.current_id, not
+L266 [trace_id] live_id = trace_id_service.next_id()
+L271 [trace_id] assert trace.lifecycle_trace_id == live_id
+L273 [trace_id] # The trace's own identity (trace_id) is derived from opportunity_id, NOT
+L274 [trace_id] # from a new lifecycle id. lifecycle_trace_id must equal the live trace.
+L275 [trace_id] assert trace.lifecycle_trace_id == live_id
+L277 [trace_id] assert trace.lifecycle_trace_id != trace.trace_id  # distinct roles
+L278 [trace_id] trace_id_service.clear()
+L287 [trace_id] live_id = trace_id_service.next_id()
+L291 [trace_id] decision_lifecycle = ev_result.decision_trace.lifecycle_trace_id
+L295 [trace_id] trace_id=live_id,
+L303 [trace_id] assert alloc_result.trace_id == live_id
+L304 [trace_id] assert decision_lifecycle == alloc_result.trace_id
+L305 [trace_id] trace_id_service.clear()
+L317 [trace_id] assert trace_id_service.current_id is None
+L320 [DecisionTrace] assert isinstance(ev_result.decision_trace, DecisionTrace)
+L321 [trace_id] # No live lifecycle trace established -> lifecycle_trace_id is None.
+L322 [trace_id] assert ev_result.decision_trace.lifecycle_trace_id is None
+L324 [trace_id] assert ev_result.decision_trace.trace_id is not None
+L330 [trace_id] def test_lifecycle_trace_id_serialized_and_distinct():
+L331 [trace_id] """lifecycle_trace_id is present, serialized, and distinct from trace_id."""
+L333 [trace_id] live_id = trace_id_service.next_id()
+L336 [DecisionTrace] assert isinstance(trace, DecisionTrace)
+L337 [trace_id] assert trace.lifecycle_trace_id == live_id
+L342 [trace_id] trace_id_service.clear()
+L346 [DecisionTrace] """DecisionTrace (with lifecycle_trace_id) is still an immutable frozen
+L346 [trace_id] """DecisionTrace (with lifecycle_trace_id) is still an immutable frozen
+L351 [trace_id] live_id = trace_id_service.next_id()
+L355 [trace_id] assert trace.lifecycle_trace_id == live_id
+L356 [trace_id] trace_id_service.clear()
+
+==============================================================================================================
+3. SIGNAL IDENTITY MODEL
+==============================================================================================================
+
+
+FILE: backend_v2\core\contracts\signal.py
+L19 [trace_id] ``trace_id`` and ``signal_version`` are observability metadata to support
+L29 [trace_id] trace_id: str | None = None
+
+FILE: backend_v2\layer7_signals\signal_engine.py
+L27 [trace_id] All upstream context (instrument, candidate_id, trace_id, etc.) is
+L106 [trace_id] for key in ("instrument", "candidate_id", "trace_id", "underlying_metadata", "feature_metadata"):
+L131 [trace_id] signal.trace_id = payload.get("trace_id")
+
+FILE: backend_v2\layer7_signals\signal_manager.py
+L11 [trace_id] from backend_v2.core.trace_id_service import trace_id_service
+L23 [DecisionTrace] B5: Injects the canonical EVEngine so that DecisionTrace identity can be
+L32 [DecisionTrace] means NO ``decision_artifact_id``, NO EV invocation and NO DecisionTrace
+L39 [trace_id] timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+L39 [decision_trace_id] timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+L40 [DecisionTrace] published ONLY when the EVEngine actually produced a DecisionTrace (no
+L69 [trace_id] self._last_trace_id = None
+L102 [trace_id] trace_id = payload.get("trace_id") or trace_id_service.ensure_id()
+L106 [trace_id] self._last_trace_id = trace_id
+L159 [DecisionTrace] # allocation, NO EV invocation and NO DecisionTrace for this payload.
+L185 [trace_id] decision_trace_id = None
+L185 [decision_trace_id] decision_trace_id = None
+L193 [trace_id] # candidate_id / opportunity_id / lifecycle_trace_id / timestamp.
+L205 [DecisionTrace] # ONLY a real DecisionTrace produced by the EVEngine can
+L207 [trace_id] # published id IS the DecisionTrace.trace_id (== the
+L207 [DecisionTrace] # published id IS the DecisionTrace.trace_id (== the
+L209 [trace_id] decision_artifact_id = decision_trace.trace_id
+L210 [trace_id] decision_trace_id = decision_trace.trace_id
+L210 [decision_trace_id] decision_trace_id = decision_trace.trace_id
+L216 [trace_id] meta["decision_trace_id"] = decision_trace_id
+L216 [decision_trace_id] meta["decision_trace_id"] = decision_trace_id
+L243 [trace_id] "trace_id": trace_id,
+L256 [trace_id] # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+L256 [decision_trace_id] # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+L257 [DecisionTrace] # produced a real DecisionTrace (valid probability > 0 AND valid
+L259 [DecisionTrace] # missing DecisionTrace never publishes an orphan artifact id.
+L262 [trace_id] if decision_trace_id is not None:
+L262 [decision_trace_id] if decision_trace_id is not None:
+L263 [trace_id] payload_out["decision_trace_id"] = decision_trace_id
+L263 [decision_trace_id] payload_out["decision_trace_id"] = decision_trace_id
+L334 [trace_id] "last_trace_id": self._last_trace_id,
+
+==============================================================================================================
+4. LAYER 7 IDENTITY PRODUCTION
+==============================================================================================================
+
+
+FILE: backend_v2\layer7_signals\signal_engine.py
+L27 [trace_id] All upstream context (instrument, candidate_id, trace_id, etc.) is
+L106 [trace_id] for key in ("instrument", "candidate_id", "trace_id", "underlying_metadata", "feature_metadata"):
+L131 [trace_id] signal.trace_id = payload.get("trace_id")
+
+FILE: backend_v2\layer7_signals\signal_manager.py
+L11 [trace_id] from backend_v2.core.trace_id_service import trace_id_service
+L23 [DecisionTrace] B5: Injects the canonical EVEngine so that DecisionTrace identity can be
+L32 [decision_artifact_id] means NO ``decision_artifact_id``, NO EV invocation and NO DecisionTrace
+L32 [DecisionTrace] means NO ``decision_artifact_id``, NO EV invocation and NO DecisionTrace
+L37 [SIGNAL_GENERATED_EVENT] ``SIGNAL_GENERATED_EVENT["entry_price"]`` and is never replaced by
+L39 [trace_id] timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+L39 [decision_trace_id] timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+L39 [decision_artifact_id] timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+L40 [DecisionTrace] published ONLY when the EVEngine actually produced a DecisionTrace (no
+L69 [trace_id] self._last_trace_id = None
+L102 [trace_id] trace_id = payload.get("trace_id") or trace_id_service.ensure_id()
+L106 [trace_id] self._last_trace_id = trace_id
+L159 [DecisionTrace] # allocation, NO EV invocation and NO DecisionTrace for this payload.
+L184 [decision_artifact_id] decision_artifact_id = None
+L185 [trace_id] decision_trace_id = None
+L185 [decision_trace_id] decision_trace_id = None
+L193 [trace_id] # candidate_id / opportunity_id / lifecycle_trace_id / timestamp.
+L205 [DecisionTrace] # ONLY a real DecisionTrace produced by the EVEngine can
+L207 [trace_id] # published id IS the DecisionTrace.trace_id (== the
+L207 [DecisionTrace] # published id IS the DecisionTrace.trace_id (== the
+L209 [trace_id] decision_artifact_id = decision_trace.trace_id
+L209 [decision_artifact_id] decision_artifact_id = decision_trace.trace_id
+L210 [trace_id] decision_trace_id = decision_trace.trace_id
+L210 [decision_trace_id] decision_trace_id = decision_trace.trace_id
+L216 [trace_id] meta["decision_trace_id"] = decision_trace_id
+L216 [decision_trace_id] meta["decision_trace_id"] = decision_trace_id
+L243 [trace_id] "trace_id": trace_id,
+L256 [trace_id] # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+L256 [decision_trace_id] # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+L256 [decision_artifact_id] # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+L257 [DecisionTrace] # produced a real DecisionTrace (valid probability > 0 AND valid
+L259 [DecisionTrace] # missing DecisionTrace never publishes an orphan artifact id.
+L260 [decision_artifact_id] if decision_artifact_id is not None:
+L261 [decision_artifact_id] payload_out["decision_artifact_id"] = decision_artifact_id
+L262 [trace_id] if decision_trace_id is not None:
+L262 [decision_trace_id] if decision_trace_id is not None:
+L263 [trace_id] payload_out["decision_trace_id"] = decision_trace_id
+L263 [decision_trace_id] payload_out["decision_trace_id"] = decision_trace_id
+L304 [SIGNAL_GENERATED_EVENT] self.bus.publish_threadsafe("SIGNAL_GENERATED_EVENT", payload_out)
+L305 [SIGNAL_GENERATED_EVENT] self._trace_pipeline_event("layer7.SIGNAL_GENERATED_EVENT_published", self._signals_published, symbol, self._last_timestamp)
+L334 [trace_id] "last_trace_id": self._last_trace_id,
+
+FILE: backend_v2\tests\test_layer7_signals.py
+L128 [SIGNAL_GENERATED_EVENT] bus.subscribe("SIGNAL_GENERATED_EVENT", lambda payload: published.append(payload))
+
+==============================================================================================================
+5. LAYER 8 INPUT IDENTITY EXTRACTION
+==============================================================================================================
+
+
+FILE: backend_v2\layer8_risk\liquidity_filter.py
+L95 [trace_id] trace_id = payload.get("trace_id")
+L130 [trace_id] "trace_id": trace_id,
+
+FILE: backend_v2\layer8_risk\risk_engine.py
+L304 [trace_id] # Input trace_id extraction (Signal or dict contract)
+L307 [trace_id] def _extract_trace_id(payload: Signal | dict[str, Any]) -> str:
+L308 [trace_id] """Safely extract the inbound trace_id from either input contract.
+L310 [trace_id] The canonical ``Signal`` dataclass exposes ``trace_id`` as an
+L312 [trace_id] This helper never generates a new trace_id and preserves the exact
+L313 [trace_id] pipeline-integrity semantics: an absent trace_id yields "" and is
+L317 [trace_id] return str(payload.get("trace_id") or payload.get("decision_trace") or "")
+L317 [decision_trace] return str(payload.get("trace_id") or payload.get("decision_trace") or "")
+L318 [trace_id] return str(getattr(payload, "trace_id", None) or getattr(payload, "decision_trace", None) or "")
+L318 [decision_trace] return str(getattr(payload, "trace_id", None) or getattr(payload, "decision_trace", None) or "")
+L422 [trace_id] trace_id=self._extract_trace_id(payload),
+
+FILE: backend_v2\layer8_risk\risk_manager.py
+L76 [SIGNAL_GENERATED_EVENT] self.bus.subscribe("SIGNAL_GENERATED_EVENT", self.handle_signal)
+L101 [trace_id] # Extract symbol and trace_id
+L103 [trace_id] trace_id = None
+L106 [trace_id] trace_id = payload.get("trace_id")
+L109 [trace_id] trace_id = getattr(payload, "trace_id", None)
+L111 [trace_id] # ── Strict trace_id enforcement ──────────────────────────────
+L112 [trace_id] # Never generate a new trace_id at Layer 8. If the upstream payload
+L114 [trace_id] if not trace_id:
+L116 [trace_id] "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+L116 [SIGNAL_GENERATED_EVENT] "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+L123 [trace_id] "reasons": ["missing trace_id — pipeline integrity failure"],
+L127 [trace_id] "reason": "missing trace_id",
+L129 [trace_id] "trace_id": None,
+L137 [trace_id] "trace_id": trace_id,
+L182 [trace_id] "trace_id": trace_id,
+L209 [trace_id] # Attach trace_id, rejection metadata, and full pipeline latencies to the decision
+L210 [trace_id] decision["trace_id"] = trace_id
+
+FILE: backend_v2\tests\test_layer8_risk.py
+L20 [trace_id] trace_id="test-trace-001",
+L51 [SIGNAL_GENERATED_EVENT] bus.publish_sync("SIGNAL_GENERATED_EVENT", signal_payload)
+
+==============================================================================================================
+6. TRACE_ID ↔ DECISION_TRACE_ID BRIDGE DETECTION
+==============================================================================================================
+
+backend_v2\core\current_decision_service.py:674 [BRIDGE] trace_id = payload.get("trace_id") if isinstance(payload, dict) else None
+backend_v2\layer7_signals\signal_engine.py:131 [BRIDGE] signal.trace_id = payload.get("trace_id")
+backend_v2\layer7_signals\signal_manager.py:102 [BRIDGE] trace_id = payload.get("trace_id") or trace_id_service.ensure_id()
+backend_v2\layer8_risk\liquidity_filter.py:95 [BRIDGE] trace_id = payload.get("trace_id")
+backend_v2\layer8_risk\risk_manager.py:106 [BRIDGE] trace_id = payload.get("trace_id")
+backend_v2\layer9_execution\execution_engine.py:80 [BRIDGE] trace_id = payload.get("trace_id") if isinstance(payload, dict) else None
+backend_v2\layer9_execution\execution_manager.py:144 [BRIDGE] trace_id = payload.get("trace_id")
+backend_v2\layer10_outcomes\outcome_runtime.py:194 [BRIDGE] decision_trace_id = payload.get("decision_trace_id")
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:105 [BRIDGE] trace_id = payload.get("trace_id")
+backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:121 [BRIDGE] decision_trace_id = payload.get("decision_trace_id")
+
+==============================================================================================================
+7. LAYER 8 ALIAS / FALLBACK ANALYSIS
+==============================================================================================================
+
+backend_v2\layer8_risk\liquidity_filter.py:95 trace_id = payload.get("trace_id")
+backend_v2\layer8_risk\risk_engine.py:317 return str(payload.get("trace_id") or payload.get("decision_trace") or "")
+backend_v2\layer8_risk\risk_engine.py:318 return str(getattr(payload, "trace_id", None) or getattr(payload, "decision_trace", None) or "")
+backend_v2\layer8_risk\risk_manager.py:106 trace_id = payload.get("trace_id")
+backend_v2\layer8_risk\risk_manager.py:109 trace_id = getattr(payload, "trace_id", None)
+
+==============================================================================================================
+8. LAYER 9 DECISION TRACE PRESERVATION
+==============================================================================================================
+
+
+FILE: backend_v2\layer9_execution\execution_engine.py
+L76 [trace_id] # Phase 2C (B2): surface the canonical lifecycle trace_id from the
+L80 [trace_id] trace_id = payload.get("trace_id") if isinstance(payload, dict) else None
+L84 [trace_id] # from trace_id (lifecycle) and broker order ids. It is present even
+L86 [execution_identity] execution_identity = uuid.uuid4().hex
+L99 [trace_id] trace_id=trace_id,
+L100 [execution_identity] execution_identity=execution_identity,
+L106 [trace_id] trace_id=trace_id,
+L107 [execution_identity] execution_identity=execution_identity,
+L136 [trace_id] trace_id=trace_id,
+L137 [execution_identity] execution_identity=execution_identity,
+L151 [trace_id] trace_id=trace_id,
+L152 [execution_identity] execution_identity=execution_identity,
+L169 [trace_id] trace_id=trace_id,
+L170 [execution_identity] execution_identity=execution_identity,
+L181 [trace_id] trace_id=trace_id,
+L182 [execution_identity] execution_identity=execution_identity,
+L191 [trace_id] trace_id=trace_id,
+L192 [execution_identity] execution_identity=execution_identity,
+L265 [trace_id] trace_id: str | None = None,
+L266 [execution_identity] execution_identity: str | None = None,
+L290 [trace_id] trace_id=trace_id,
+L291 [execution_identity] execution_identity=execution_identity,
+L300 [trace_id] trace_id: str | None = None,
+L301 [execution_identity] execution_identity: str | None = None,
+L325 [trace_id] trace_id=trace_id,
+L326 [execution_identity] execution_identity=execution_identity,
+
+FILE: backend_v2\layer9_execution\execution_manager.py
+L23 [POSITION_OPENED_EVENT] - POSITION_OPENED_EVENT published
+L142 [trace_id] trace_id = None
+L144 [trace_id] trace_id = payload.get("trace_id")
+L146 [trace_id] trace_id = getattr(payload, "trace_id", None)
+L169 [trace_id] gate_result["trace_id"] = trace_id
+L177 [trace_id] # from trace_id (lifecycle) and broker order ids. Forward it through
+L180 [execution_identity] execution_identity = getattr(execution, "execution_identity", None)
+L212 [trace_id] "trace_id": trace_id,
+L213 [execution_identity] "execution_identity": execution_identity,
+L235 [trace_id] "trace_id": trace_id,
+L236 [execution_identity] "execution_identity": execution_identity,
+L238 [decision_trace_id] "decision_trace_id": payload.get("decision_trace_id"),
+L238 [trace_id] "decision_trace_id": payload.get("decision_trace_id"),
+L253 [trace_id] "trace_id": trace_id,
+L254 [execution_identity] "execution_identity": execution_identity,
+L256 [decision_trace_id] "decision_trace_id": getattr(payload, "decision_trace_id", None),
+L256 [trace_id] "decision_trace_id": getattr(payload, "decision_trace_id", None),
+L293 [trace_id] "trace_id": trace_id,
+L294 [execution_identity] "execution_identity": execution_identity,
+L327 [EXECUTION_CREATED_EVENT] self.bus.publish_threadsafe("EXECUTION_CREATED_EVENT", execution)
+L338 [POSITION_OPENED_EVENT] are not recomputed and no duplicate POSITION_OPENED_EVENT is published.
+L410 [trace_id] "trace_id": position.get("trace_id") if position else None,
+L411 [execution_identity] "execution_identity": position.get("execution_identity") if position else None,
+L413 [decision_trace_id] "decision_trace_id": position.get("decision_trace_id") if position else None,
+L413 [trace_id] "decision_trace_id": position.get("decision_trace_id") if position else None,
+L431 [POSITION_OPENED_EVENT] # Publish POSITION_OPENED_EVENT so downstream layers can react
+L445 [POSITION_OPENED_EVENT] self.bus.publish_threadsafe("POSITION_OPENED_EVENT", event_payload)
+
+FILE: backend_v2\layer9_execution\execution_result.py
+L24 [trace_id] # Same semantics as ``Execution.trace_id``: the live ``trace_id_service``
+L27 [trace_id] trace_id: str | None = None
+L32 [execution_identity] # source ``Execution.execution_identity`` (never independently generated).
+L34 [execution_identity] execution_identity: str | None = None
+
+FILE: backend_v2\layer9_execution\order_status_tracker.py
+L132 [POSITION_OPENED_EVENT] OrderState.OPEN: "POSITION_OPENED_EVENT",
+
+FILE: backend_v2\layer9_execution\position_synchronizer.py
+L135 [POSITION_OPENED_EVENT] self._publish_event("POSITION_OPENED_EVENT", symbol, bp)
+
+==============================================================================================================
+9. LAYER 10 / B5 DECISION TRACE CONSUMPTION
+==============================================================================================================
+
+
+FILE: backend_v2\layer10_outcomes\learning_dataset_builder.py
+L13 [DecisionTrace] B5 (Option D): the row additionally carries the explicit DecisionTrace
+L14 [decision_trace_id] reference (``decision_trace_id``) plus its resolution status. The builder
+L14 [trace_id] reference (``decision_trace_id``) plus its resolution status. The builder
+L17 [DecisionTrace] sole DecisionTrace owner). It NEVER reconstructs or infers a DecisionTrace
+L18 [trace_id] and NEVER selects by ``lifecycle_trace_id``.
+L18 [lifecycle_trace_id] and NEVER selects by ``lifecycle_trace_id``.
+L24 [decision_trace_id] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+L24 [trace_id] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+L24 [resolver(decision_trace_id)] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+L24 [DecisionTrace] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+L31 [decision_trace_id] decision_trace_id = prediction.get("decision_trace_id")
+L31 [trace_id] decision_trace_id = prediction.get("decision_trace_id")
+L34 [decision_trace_id] if decision_trace_id:
+L34 [trace_id] if decision_trace_id:
+L36 [decision_trace_id] artifact = self._resolver(decision_trace_id)
+L36 [trace_id] artifact = self._resolver(decision_trace_id)
+L36 [resolver(decision_trace_id)] artifact = self._resolver(decision_trace_id)
+L64 [trace_id] "trace_id": prediction.get("trace_id"),
+L67 [decision_trace_id] "decision_trace_id": decision_trace_id,
+L67 [trace_id] "decision_trace_id": decision_trace_id,
+
+FILE: backend_v2\layer10_outcomes\outcome_manager.py
+L117 [trace_id] "trace_id": outcome.get("trace_id"),
+
+FILE: backend_v2\layer10_outcomes\outcome_runtime.py
+L58 [decision_trace_id] # -- B5 (Option D): the builder resolves the explicit decision_trace_id
+L58 [trace_id] # -- B5 (Option D): the builder resolves the explicit decision_trace_id
+L59 [DecisionTrace] # against the EV persistence owner (sole DecisionTrace owner). The
+L189 [decision_trace_id] # -- B5 (Option D): preserve the EXACT persisted Prediction.decision_trace_id.
+L189 [trace_id] # -- B5 (Option D): preserve the EXACT persisted Prediction.decision_trace_id.
+L192 [trace_id] # full prediction record), but never derive it from lifecycle_trace_id,
+L192 [lifecycle_trace_id] # full prediction record), but never derive it from lifecycle_trace_id,
+L194 [decision_trace_id] decision_trace_id = payload.get("decision_trace_id")
+L194 [trace_id] decision_trace_id = payload.get("decision_trace_id")
+L199 [decision_trace_id] and stored_prediction.get("decision_trace_id") is not None
+L199 [trace_id] and stored_prediction.get("decision_trace_id") is not None
+L201 [decision_trace_id] decision_trace_id = stored_prediction.get("decision_trace_id")
+L201 [trace_id] decision_trace_id = stored_prediction.get("decision_trace_id")
+L229 [trace_id] "trace_id": payload.get("trace_id"),
+L232 [decision_trace_id] "decision_trace_id": decision_trace_id,
+L232 [trace_id] "decision_trace_id": decision_trace_id,
+L269 [DecisionTrace] authoritative evaluation_result. No DecisionTrace reconstruction, no
+L291 [trace_id] "trace_id": None,
+L294 [decision_trace_id] "decision_trace_id": None,
+L294 [trace_id] "decision_trace_id": None,
+
+FILE: backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+L20 [trace_id] All pipeline metadata (trace_id, execution_identity, candidate_id, brain_score, scanner,
+L68 [trace_id] - pipeline metadata: trace_id, execution_identity, candidate_id, brain_score,
+L105 [trace_id] trace_id = payload.get("trace_id")
+L117 [DecisionTrace] # B5 (Option D): explicit DecisionTrace reference. Exact
+L118 [trace_id] # DecisionTrace.trace_id when a real DecisionTrace participated on the
+L118 [DecisionTrace] # DecisionTrace.trace_id when a real DecisionTrace participated on the
+L120 [trace_id] # lifecycle_trace_id / timestamps / names / matching values.
+L120 [lifecycle_trace_id] # lifecycle_trace_id / timestamps / names / matching values.
+L121 [decision_trace_id] decision_trace_id = payload.get("decision_trace_id")
+L121 [trace_id] decision_trace_id = payload.get("decision_trace_id")
+L145 [trace_id] "trace_id": trace_id,
+L148 [decision_trace_id] "decision_trace_id": decision_trace_id,
+L148 [trace_id] "decision_trace_id": decision_trace_id,
+L192 [trace_id] "trace_id": payload.get("trace_id"),
+
+==============================================================================================================
+10. TEST CONTRACT IDENTITY EXPECTATIONS
+==============================================================================================================
+
+
+TEST: backend_v2\tests\debug_eventbus_subscriptions.py
+L13 [SIGNAL_GENERATED_EVENT] "SIGNAL_GENERATED_EVENT",
+
+TEST: backend_v2\tests\test_deterministic_replay.py
+L84 [SIGNAL_GENERATED_EVENT] "SIGNAL_GENERATED_EVENT",
+L107 [SIGNAL_GENERATED_EVENT] assert received["SIGNAL_GENERATED_EVENT"], "No SIGNAL_GENERATED_EVENT captured"
+L112 [SIGNAL_GENERATED_EVENT] signal = received["SIGNAL_GENERATED_EVENT"][0]
+
+TEST: backend_v2\tests\test_engine_trace_observability.py
+L6 [trace_id] def test_trace_reuses_explicit_trace_id_and_records_stage_latency() -> None:
+L11 [trace_id] {"trace_id": "TRACE-1", "symbol": "NIFTY", "strike": 24500, "latency_ms": 12},
+L15 [trace_id] {"trace_id": "TRACE-1", "symbol": "NIFTY", "probability": 71.5, "latency_ms": 3.5},
+L21 [trace_id] assert event.trace_id == "TRACE-1"
+L23 [trace_id] assert snapshot["traces"][0]["trace_id"] == "TRACE-1"
+L31 [trace_id] recorder.record_event("SCANNER_CANDIDATE_EVENT", {"trace_id": "TRACE-2", "symbol": "BANKNIFTY"})
+L34 [trace_id] {"trace_id": "TRACE-2", "symbol": "BANKNIFTY", "reasons": ["max loss exceeded"]},
+L36 [trace_id] downstream = recorder.record_event("ORDER_EXECUTED_EVENT", {"trace_id": "TRACE-2", "symbol": "BANKNIFTY"})
+L49 [trace_id] def test_candidate_key_generates_stable_trace_id_when_event_has_no_trace_id() -> None:
+L57 [trace_id] assert first.trace_id == second.trace_id
+
+TEST: backend_v2\tests\test_engine_trace_report.py
+L44 [SIGNAL_GENERATED_EVENT] "SIGNAL_GENERATED_EVENT",
+L69 [trace_id] "active_trace_id": "TRACE-1" if trace_count else None,
+L71 [trace_id] "events": [{"event_type": "ORDER_EXECUTED_EVENT", "trace_id": "TRACE-1"}]
+
+TEST: backend_v2\tests\test_eventbus_integrity.py
+L80 [SIGNAL_GENERATED_EVENT] "SIGNAL_GENERATED_EVENT",
+L123 [SIGNAL_GENERATED_EVENT] s1 = _subscribe_collector("SIGNAL_GENERATED_EVENT", received_signals)
+L178 [SIGNAL_GENERATED_EVENT] event_bus.unsubscribe("SIGNAL_GENERATED_EVENT", s1)
+L195 [SIGNAL_GENERATED_EVENT] "SIGNAL_GENERATED_EVENT",
+
+TEST: backend_v2\tests\test_layer20_market_memory.py
+L67 [SIGNAL_GENERATED_EVENT] bus.publish_threadsafe("SIGNAL_GENERATED_EVENT", {"symbol": "NIFTY", "signal": "BUY", "confidence": 0.73, "timestamp": "2026-01-01T10:06:00Z"})
+L80 [SIGNAL_GENERATED_EVENT] manager.record_event("SIGNAL_GENERATED_EVENT", {"symbol": "INFY", "signal": "BUY", "confidence": 0.78})
+
+TEST: backend_v2\tests\test_layer7_signals.py
+L128 [SIGNAL_GENERATED_EVENT] bus.subscribe("SIGNAL_GENERATED_EVENT", lambda payload: published.append(payload))
+
+TEST: backend_v2\tests\test_layer8_risk.py
+L20 [trace_id] trace_id="test-trace-001",
+L51 [SIGNAL_GENERATED_EVENT] bus.publish_sync("SIGNAL_GENERATED_EVENT", signal_payload)
+
+TEST: backend_v2\tests\test_live_engine_verification.py
+L32 [SIGNAL_GENERATED_EVENT] "SIGNAL_GENERATED_EVENT",
+
+TEST: backend_v2\tests\test_phase2b_decision_trace.py
+L1 [DecisionTrace] """Phase 2B — Canonical DecisionTrace contract & DecisionState lifecycle tests.
+L7 [DecisionTrace] - ``DecisionTrace`` is the single canonical, immutable (frozen) decision
+L13 [DecisionTrace] DecisionTrace does NOT embed it and does NOT become a capital owner.
+L26 [DecisionTrace] from backend_v2.layer19_capital.decision_trace import DecisionState, DecisionTrace
+L32 [DecisionTrace] # 1. DecisionTrace construction
+L35 [DecisionTrace] """DecisionTrace can be constructed with no arguments (all defaults)."""
+L36 [DecisionTrace] trace = DecisionTrace()
+L37 [DecisionTrace] assert isinstance(trace, DecisionTrace)
+L42 [trace_id] assert trace.trace_id is None
+L55 [DecisionTrace] """DecisionTrace can be constructed with all Phase 2B canonical fields."""
+L56 [DecisionTrace] trace = DecisionTrace(
+L57 [trace_id] trace_id="opp-1",
+L76 [trace_id] assert trace.trace_id == "opp-1"
+L91 [DecisionTrace] """The canonical DecisionTrace contract fields must all be present."""
+L92 [DecisionTrace] trace = DecisionTrace()
+L104 [trace_id] "trace_id",
+L115 [trace_id] # (trace_id_service.trace_id). Additive/optional; NOT the trace's
+L116 [trace_id] # own identity — stays distinct from DecisionTrace.trace_id.
+L116 [DecisionTrace] # own identity — stays distinct from DecisionTrace.trace_id.
+L117 [trace_id] "lifecycle_trace_id",
+L118 [DecisionTrace] }, f"Unexpected field {field.name} on DecisionTrace"
+L125 [DecisionTrace] """DecisionTrace must be an immutable frozen dataclass."""
+L126 [DecisionTrace] assert dataclasses.is_dataclass(DecisionTrace)
+L127 [DecisionTrace] assert DecisionTrace.__dataclass_params__.frozen is True
+L131 [DecisionTrace] """Modifying any DecisionTrace field must raise FrozenInstanceError."""
+L132 [trace_id] trace = DecisionTrace(trace_id="opp-1", decision_state="ACCEPT")
+L132 [DecisionTrace] trace = DecisionTrace(trace_id="opp-1", decision_state="ACCEPT")
+L140 [DecisionTrace] """DecisionTrace must expose no mutation methods (no set_/update)."""
+L142 [DecisionTrace] assert not hasattr(DecisionTrace, attr), f"DecisionTrace must not expose {attr}()"
+L185 [DecisionTrace] """EVEngine.compute_ev must attach a DecisionTrace to the result."""
+L201 [DecisionTrace] assert isinstance(result.decision_trace, DecisionTrace)
+L208 [DecisionTrace] """DecisionTrace must NOT compute EV/probability/capital inside itself."""
+L211 [DecisionTrace] assert forbidden not in src, f"DecisionTrace must not contain {forbidden}"
+L241 [DecisionTrace] """DecisionTrace must not own/create a decision itself."""
+L254 [DecisionTrace] DecisionTrace does NOT embed the allocation; the relationship is
+L269 [trace_id] trace_id="opp-1",
+L281 [DecisionTrace] """DecisionTrace must NOT become a capital owner.
+L285 [DecisionTrace] trace = DecisionTrace()
+L288 [DecisionTrace] assert not hasattr(trace, attr), f"DecisionTrace must not own {attr}"
+L296 [DecisionTrace] trace = DecisionTrace()
+L298 [DecisionTrace] trace_with_ref = DecisionTrace(outcome_reference="outcome-123")
+L303 [DecisionTrace] """DecisionTrace must not store synthetic outcome/execution/order data."""
+L304 [DecisionTrace] trace = DecisionTrace()
+L306 [DecisionTrace] assert not hasattr(trace, attr), f"DecisionTrace must not own {attr}"
+L315 [DecisionTrace] """DecisionTrace.to_dict() must produce a serializable flat dict."""
+L316 [DecisionTrace] trace = DecisionTrace(
+L317 [trace_id] trace_id="opp-1",
+L353 [DecisionTrace] assert dataclasses.is_dataclass(DecisionTrace)
+L354 [DecisionTrace] assert DecisionTrace.__dataclass_params__.frozen is True
+
+TEST: backend_v2\tests\test_phase2c_b1_full_chain.py
+L1 [DecisionTrace] """Phase 2C (B1) — Full DecisionTrace ↔ live lifecycle lineage propagation tests.
+L6 [trace_id] DecisionTrace.lifecycle_trace_id
+L6 [DecisionTrace] DecisionTrace.lifecycle_trace_id
+L7 [trace_id] ↓  (explicit reference to trace_id_service.current_id)
+L8 [trace_id] live lifecycle trace (trace_id_service.trace_id)
+L10 [trace_id] CapitalAllocationResult.trace_id
+L11 [trace_id] ↓  (ExecutionEngine surfaces inbound trace_id + generates execution_identity)
+L12 [trace_id] Execution.trace_id / execution_identity
+L14 [trace_id] PredictionLifecycleManager → prediction (trace_id + execution_identity)
+L16 [trace_id] outcome (trace_id + execution_identity)
+L19 [trace_id] DecisionTrace.trace_id      = canonical DecisionTrace artifact identity
+L19 [DecisionTrace] DecisionTrace.trace_id      = canonical DecisionTrace artifact identity
+L20 [trace_id] lifecycle trace_id          = end-to-end lifecycle correlation identity
+L26 [trace_id] DecisionTrace.lifecycle_trace_id == trace_id_service.current_id, and the SAME
+L26 [DecisionTrace] DecisionTrace.lifecycle_trace_id == trace_id_service.current_id, and the SAME
+L33 [trace_id] from backend_v2.core.trace_id_service import trace_id_service
+L40 [DecisionTrace] from backend_v2.layer19_capital.decision_trace import DecisionTrace
+L46 [trace_id] trace_id_service.clear()
+L52 [trace_id] live_id = trace_id_service.next_id()
+L86 [DecisionTrace] # TEST 1 — DecisionTrace is produced by EVEngine (single producer)
+L91 [DecisionTrace] assert isinstance(result.decision_trace, DecisionTrace)
+L94 [trace_id] trace_id_service.clear()
+L102 [DecisionTrace] # Independent of any DecisionTrace: the singleton owns it.
+L103 [trace_id] assert trace_id_service.current_id == live_id
+L104 [trace_id] from backend_v2.core.trace_id_service import TraceIdService
+L105 [trace_id] assert isinstance(trace_id_service, TraceIdService)
+L106 [trace_id] trace_id_service.clear()
+L115 [DecisionTrace] # The correlation is an explicit additive field on the DecisionTrace.
+L116 [trace_id] assert ev.decision_trace.lifecycle_trace_id == live_id
+L118 [trace_id] assert ev.decision_trace.lifecycle_trace_id != ev.decision_trace.trace_id
+L119 [trace_id] trace_id_service.clear()
+L129 [trace_id] assert ev_a.decision_trace.lifecycle_trace_id == live_id
+L130 [trace_id] assert ev_b.decision_trace.lifecycle_trace_id == live_id
+L131 [trace_id] assert ev_a.decision_trace.lifecycle_trace_id == ev_b.decision_trace.lifecycle_trace_id
+L132 [trace_id] trace_id_service.clear()
+L142 [trace_id] assert ev.decision_trace.lifecycle_trace_id == live_id
+L143 [DecisionTrace] # It is not derived from the DecisionTrace timestamp (epoch float).
+L147 [trace_id] trace_id_service.clear()
+L160 [trace_id] assert ev.decision_trace.lifecycle_trace_id == live_id
+L161 [trace_id] trace_id_service.clear()
+L171 [trace_id] trace_id=live_id,
+L178 [trace_id] assert alloc.trace_id == live_id
+L179 [trace_id] trace_id_service.clear()
+L188 [trace_id] {"symbol": "NIFTY", "action": "BUY", "quantity": 1, "trace_id": live_id}
+L190 [trace_id] assert exec_result.trace_id == live_id
+L193 [trace_id] trace_id_service.clear()
+L202 [trace_id] {"symbol": "NIFTY", "action": "BUY", "quantity": 1, "trace_id": live_id}
+L213 [trace_id] "trace_id": live_id,
+L219 [trace_id] assert pred["trace_id"] == live_id
+L221 [trace_id] assert pred["execution_identity"] != pred["trace_id"]
+L222 [trace_id] trace_id_service.clear()
+L231 [trace_id] {"symbol": "NIFTY", "action": "BUY", "quantity": 1, "trace_id": live_id}
+L247 [trace_id] "trace_id": live_id,
+L263 [trace_id] assert outcome["trace_id"] == live_id
+L265 [trace_id] assert outcome["execution_identity"] != outcome["trace_id"]
+L266 [trace_id] trace_id_service.clear()
+L270 [DecisionTrace] # TEST 11 — Multiple DecisionTraces cannot accidentally join the same live cycle
+L280 [trace_id] assert ev_a.decision_trace.lifecycle_trace_id == live_id
+L281 [trace_id] assert ev_b.decision_trace.lifecycle_trace_id == live_id
+L283 [trace_id] assert ev_a.decision_trace.trace_id != ev_b.decision_trace.trace_id
+L284 [trace_id] trace_id_service.clear()
+L288 [DecisionTrace] # TEST 12 — Multiple live lifecycles resolve to different DecisionTrace refs
+L292 [trace_id] live_1 = trace_id_service.next_id()
+L294 [trace_id] live_2 = trace_id_service.next_id()
+L297 [trace_id] assert ev_1.decision_trace.lifecycle_trace_id == live_1
+L298 [trace_id] assert ev_2.decision_trace.lifecycle_trace_id == live_2
+L299 [trace_id] assert ev_1.decision_trace.lifecycle_trace_id != ev_2.decision_trace.lifecycle_trace_id
+L300 [trace_id] trace_id_service.clear()
+L308 [trace_id] # No live trace context -> lifecycle_trace_id is None (explicit, not inferred).
+L310 [trace_id] assert ev.decision_trace.lifecycle_trace_id is None
+L312 [trace_id] assert ev.decision_trace.trace_id is not None
+L313 [trace_id] trace_id_service.clear()
+L321 [trace_id] live_id = trace_id_service.next_id()
+L324 [trace_id] assert ev.decision_trace.lifecycle_trace_id == live_id
+L326 [trace_id] assert trace_id_service.current_id == live_id
+L327 [trace_id] trace_id_service.clear()
+L338 [trace_id] assert ev.decision_trace.lifecycle_trace_id == live_id
+L343 [trace_id] trace_id=live_id,
+L348 [trace_id] assert alloc.trace_id == live_id
+L352 [trace_id] {"symbol": "NIFTY", "action": "BUY", "quantity": 1, "trace_id": live_id}
+L354 [trace_id] assert exec_result.trace_id == live_id
+L365 [trace_id] "trace_id": live_id,
+L369 [trace_id] assert pred["trace_id"] == live_id
+L385 [trace_id] "trace_id": live_id,
+L397 [trace_id] assert outcome["trace_id"] == live_id
+L399 [trace_id] trace_id_service.clear()
+
+TEST: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+L22 [DecisionTrace] NOT reconstructed from fabricated DecisionTrace / signal / opportunity /
+L24 [trace_id] B4.T3  Lineage preservation — trace_id (lifecycle), execution_identity,
+L56 [trace_id] trace_id: str,
+L70 [trace_id] "trace_id": trace_id,
+L93 [trace_id] trace_id: str,
+L118 [trace_id] "trace_id": trace_id,
+L162 [trace_id] trace_id = "trc-live-1"
+L164 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L168 [trace_id] prediction_id, trace_id, exec_identity
+L196 [trace_id] trace_id = "trc-live-2"
+L199 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L202 [trace_id] prediction_id, trace_id, exec_identity
+L210 [trace_id] assert row["trace_id"] == trace_id
+L227 [DecisionTrace] """DecisionTrace identity / lifecycle identity / execution identity /
+L243 [trace_id] trace_id = "trc-live-3"          # lifecycle trace
+L245 [decision_trace_id] decision_trace_id = "trace-artifact-3"  # distinct DecisionTrace artifact id
+L245 [trace_id] decision_trace_id = "trace-artifact-3"  # distinct DecisionTrace artifact id
+L245 [DecisionTrace] decision_trace_id = "trace-artifact-3"  # distinct DecisionTrace artifact id
+L248 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L250 [DecisionTrace] # Deliver the event; the payload also carries a DecisionTrace reference.
+L251 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+L252 [decision_trace_id] event["decision_trace_id"] = decision_trace_id
+L252 [trace_id] event["decision_trace_id"] = decision_trace_id
+L261 [trace_id] assert row["trace_id"] == trace_id
+L263 [trace_id] assert prediction_id != trace_id
+L264 [trace_id] assert trace_id != exec_identity
+L265 [decision_trace_id] assert exec_identity != decision_trace_id
+L265 [trace_id] assert exec_identity != decision_trace_id
+L288 [trace_id] trace_id = "trc-live-4"
+L290 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L292 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+L320 [trace_id] trace_id = "trc-live-5"
+L332 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L334 [trace_id] prediction_id, trace_id, exec_identity
+L353 [trace_id] prediction_id, trace_id, exec_identity
+L372 [trace_id] trace_id = "trc-live-6"
+L374 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L376 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+L422 [trace_id] trace_id = "trc-live-7"
+L427 [trace_id] prediction_id, trace_id, exec_identity
+
+TEST: backend_v2\tests\test_phase2c_b5_entry_contract.py
+L9 [decision_trace_id] allocation, no EV invocation, no DecisionTrace, no decision_trace_id.
+L9 [trace_id] allocation, no EV invocation, no DecisionTrace, no decision_trace_id.
+L9 [DecisionTrace] allocation, no EV invocation, no DecisionTrace, no decision_trace_id.
+L12 [DecisionTrace] EVEngine remains the ONLY DecisionTrace producer.
+L13 [trace_id] DecisionTrace.trace_id          == decision_artifact_id (fresh UUID)
+L13 [DecisionTrace] DecisionTrace.trace_id          == decision_artifact_id (fresh UUID)
+L14 [trace_id] DecisionTrace.trace_id          != DecisionTrace.lifecycle_trace_id
+L14 [DecisionTrace] DecisionTrace.trace_id          != DecisionTrace.lifecycle_trace_id
+L15 [trace_id] DecisionTrace.lifecycle_trace_id == trace_id_service.current_id
+L15 [DecisionTrace] DecisionTrace.lifecycle_trace_id == trace_id_service.current_id
+L36 [trace_id] from backend_v2.core.trace_id_service import trace_id_service
+L38 [DecisionTrace] from backend_v2.layer19_capital.decision_trace import DecisionTrace
+L89 [DecisionTrace] """EVEngine that returns a result WITHOUT a DecisionTrace (orphan safety)."""
+L138 [DecisionTrace] # 1-4. EVEngine direct — valid B5 decision + DecisionTrace identity
+L147 [DecisionTrace] assert isinstance(result.decision_trace, DecisionTrace)
+L150 [trace_id] assert result.decision_trace.trace_id is not None
+L153 [trace_id] def test_b5_decisiontrace_trace_id_equals_artifact_id():
+L160 [trace_id] assert result.decision_trace.trace_id == artifact_id
+L163 [trace_id] def test_b5_decisiontrace_trace_id_distinct_from_lifecycle_trace():
+L164 [trace_id] trace_id_service.clear()
+L165 [trace_id] lifecycle_id = trace_id_service.next_id()
+L172 [trace_id] assert result.decision_trace.trace_id == artifact_id
+L173 [trace_id] assert result.decision_trace.trace_id != lifecycle_id
+L174 [trace_id] assert result.decision_trace.lifecycle_trace_id == lifecycle_id
+L175 [trace_id] trace_id_service.clear()
+L179 [trace_id] trace_id_service.clear()
+L180 [trace_id] lifecycle_id = trace_id_service.next_id()
+L191 [trace_id] assert result_a.decision_trace.lifecycle_trace_id == lifecycle_id
+L192 [trace_id] assert result_b.decision_trace.lifecycle_trace_id == lifecycle_id
+L193 [trace_id] assert result_a.decision_trace.trace_id == "art-A"
+L194 [trace_id] assert result_b.decision_trace.trace_id == "art-B"
+L195 [trace_id] assert result_a.decision_trace.trace_id != result_b.decision_trace.trace_id
+L196 [trace_id] trace_id_service.clear()
+L219 [SIGNAL_GENERATED_EVENT] bus.subscribe("SIGNAL_GENERATED_EVENT", lambda p: published.append(p))
+L237 [decision_trace_id] assert "decision_trace_id" not in out
+L237 [trace_id] assert "decision_trace_id" not in out
+L245 [decision_trace_id] assert "decision_trace_id" not in out
+L245 [trace_id] assert "decision_trace_id" not in out
+L271 [decision_trace_id] assert "decision_trace_id" not in out
+L271 [trace_id] assert "decision_trace_id" not in out
+L281 [decision_trace_id] assert "decision_trace_id" not in out
+L281 [trace_id] assert "decision_trace_id" not in out
+L293 [decision_trace_id] assert "decision_trace_id" not in out
+L293 [trace_id] assert "decision_trace_id" not in out
+L310 [DecisionTrace] # DecisionTrace identity is propagated downstream.
+L312 [decision_trace_id] assert out["decision_trace_id"] == ev.calls[0]["decision_artifact_id"]
+L312 [trace_id] assert out["decision_trace_id"] == ev.calls[0]["decision_artifact_id"]
+L330 [SIGNAL_GENERATED_EVENT] # SIGNAL_GENERATED_EVENT and is never replaced by ltp / spot / entry.
+L332 [DecisionTrace] # DecisionTrace identity is the single source of the published ids.
+L333 [decision_trace_id] assert out["decision_trace_id"] == out["decision_artifact_id"]
+L333 [trace_id] assert out["decision_trace_id"] == out["decision_artifact_id"]
+L341 [decision_trace_id] assert "decision_trace_id" not in out
+L341 [trace_id] assert "decision_trace_id" not in out
+L348 [DecisionTrace] # EV ran but produced no DecisionTrace => no artifact/trace identity.
+L351 [decision_trace_id] assert "decision_trace_id" not in out
+L351 [trace_id] assert "decision_trace_id" not in out
+
+TEST: backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+L1 [trace_id] """Phase 2C (B1) — DecisionTrace ↔ live trace_id_service join tests.
+L1 [DecisionTrace] """Phase 2C (B1) — DecisionTrace ↔ live trace_id_service join tests.
+L5 [trace_id] trace_id_service.current_id
+L7 [trace_id] DecisionTrace.lifecycle_trace_id
+L7 [DecisionTrace] DecisionTrace.lifecycle_trace_id
+L9 [trace_id] CapitalAllocationResult.trace_id
+L15 [trace_id] - ``trace_id_service`` is the module-level singleton (canonical lifecycle
+L18 [DecisionTrace] - ``EVEngine.compute_ev`` (single DecisionTrace producer) reads
+L19 [trace_id] ``trace_id_service.current_id`` and stores it as
+L20 [trace_id] ``DecisionTrace.lifecycle_trace_id`` (additive, explicit reference; NOT
+L20 [DecisionTrace] ``DecisionTrace.lifecycle_trace_id`` (additive, explicit reference; NOT
+L21 [trace_id] adopted as the trace's own ``trace_id``).
+L22 [trace_id] - ``RiskEngine.evaluate`` extracts the inbound signal ``trace_id`` and passes
+L23 [trace_id] it to ``CapitalEngine.allocate(trace_id=...)`` which stores it as
+L24 [trace_id] ``CapitalAllocationResult.trace_id``.
+L29 [trace_id] ``current_id`` set), ``lifecycle_trace_id`` is ``None``. This is the
+L33 [trace_id] - ``lifecycle_trace_id`` (one per decision/lifecycle) is distinct from
+L36 [trace_id] ``trace_id`` but DIFFERENT ``execution_identity``.
+L42 [trace_id] from backend_v2.core.trace_id_service import trace_id_service
+L45 [DecisionTrace] from backend_v2.layer19_capital.decision_trace import DecisionTrace
+L55 [trace_id] trace_id_service.clear()
+L64 [trace_id] trace_id_service.set_current(live_id)
+L98 [trace_id] def test_live_trace_id_is_available_from_authoritative_source():
+L99 [trace_id] """The canonical lifecycle trace source produces a live trace_id."""
+L101 [trace_id] live_id = trace_id_service.next_id()
+L107 [trace_id] assert trace_id_service.current_id == live_id
+L108 [trace_id] trace_id_service.clear()
+L115 [trace_id] """DecisionTrace.lifecycle_trace_id == trace_id_service.trace_id.
+L115 [DecisionTrace] """DecisionTrace.lifecycle_trace_id == trace_id_service.trace_id.
+L121 [trace_id] live_id = trace_id_service.next_id()
+L126 [DecisionTrace] assert isinstance(result.decision_trace, DecisionTrace)
+L127 [trace_id] assert result.decision_trace.lifecycle_trace_id == live_id
+L128 [trace_id] trace_id_service.clear()
+L135 [trace_id] """CapitalAllocationResult.trace_id == trace_id_service.trace_id.
+L137 [trace_id] RiskEngine passes the inbound payload's trace_id (= live trace) into
+L138 [trace_id] CapitalEngine.allocate(trace_id=...).
+L141 [trace_id] live_id = trace_id_service.next_id()
+L146 [trace_id] trace_id=live_id,
+L153 [trace_id] assert result.trace_id == live_id
+L154 [trace_id] trace_id_service.clear()
+L161 [trace_id] """DecisionTrace.lifecycle_trace_id == CapitalAllocationResult.trace_id.
+L161 [DecisionTrace] """DecisionTrace.lifecycle_trace_id == CapitalAllocationResult.trace_id.
+L168 [trace_id] live_id = trace_id_service.next_id()
+L173 [trace_id] trace_lifecycle_id = ev_result.decision_trace.lifecycle_trace_id
+L179 [trace_id] trace_id=live_id,
+L187 [trace_id] assert alloc_result.trace_id == live_id
+L188 [trace_id] assert trace_lifecycle_id == alloc_result.trace_id
+L189 [trace_id] trace_id_service.clear()
+L193 [trace_id] # TEST 5 — IDENTITY SEPARATION (lifecycle_trace_id != execution_identity)
+L195 [trace_id] def test_lifecycle_trace_id_distinct_from_execution_identity():
+L196 [trace_id] """lifecycle_trace_id (one per decision) != execution_identity (per attempt)."""
+L200 [trace_id] live_id = trace_id_service.next_id()
+L203 [DecisionTrace] # DecisionTrace captures the lifecycle trace.
+L205 [trace_id] lifecycle_id = ev_result.decision_trace.lifecycle_trace_id
+L208 [trace_id] # ExecutionEngine surfaces the inbound trace_id AND generates a distinct
+L215 [trace_id] "trace_id": live_id,
+L218 [trace_id] assert exec_result.trace_id == live_id
+L221 [trace_id] trace_id_service.clear()
+L228 [trace_id] """Same lifecycle trace_id across executions; distinct execution identities."""
+L232 [trace_id] live_id = trace_id_service.next_id()
+L237 [trace_id] {"symbol": "NIFTY", "action": "BUY", "quantity": 1, "trace_id": live_id}
+L240 [trace_id] {"symbol": "NIFTY", "action": "BUY", "quantity": 1, "trace_id": live_id}
+L243 [trace_id] # Same lifecycle trace_id propagated into both executions.
+L244 [trace_id] assert exec_a.trace_id == live_id
+L245 [trace_id] assert exec_b.trace_id == live_id
+L246 [trace_id] assert exec_a.trace_id == exec_b.trace_id
+L252 [trace_id] trace_id_service.clear()
+L259 [DecisionTrace] """DecisionTrace creation must NOT fabricate a new lifecycle identity.
+L261 [trace_id] lifecycle_trace_id MUST originate from trace_id_service.current_id, not
+L266 [trace_id] live_id = trace_id_service.next_id()
+L271 [trace_id] assert trace.lifecycle_trace_id == live_id
+L273 [trace_id] # The trace's own identity (trace_id) is derived from opportunity_id, NOT
+L274 [trace_id] # from a new lifecycle id. lifecycle_trace_id must equal the live trace.
+L275 [trace_id] assert trace.lifecycle_trace_id == live_id
+L277 [trace_id] assert trace.lifecycle_trace_id != trace.trace_id  # distinct roles
+L278 [trace_id] trace_id_service.clear()
+L287 [trace_id] live_id = trace_id_service.next_id()
+L291 [trace_id] decision_lifecycle = ev_result.decision_trace.lifecycle_trace_id
+L295 [trace_id] trace_id=live_id,
+L303 [trace_id] assert alloc_result.trace_id == live_id
+L304 [trace_id] assert decision_lifecycle == alloc_result.trace_id
+L305 [trace_id] trace_id_service.clear()
+L317 [trace_id] assert trace_id_service.current_id is None
+L320 [DecisionTrace] assert isinstance(ev_result.decision_trace, DecisionTrace)
+L321 [trace_id] # No live lifecycle trace established -> lifecycle_trace_id is None.
+L322 [trace_id] assert ev_result.decision_trace.lifecycle_trace_id is None
+L324 [trace_id] assert ev_result.decision_trace.trace_id is not None
+L330 [trace_id] def test_lifecycle_trace_id_serialized_and_distinct():
+L331 [trace_id] """lifecycle_trace_id is present, serialized, and distinct from trace_id."""
+L333 [trace_id] live_id = trace_id_service.next_id()
+L336 [DecisionTrace] assert isinstance(trace, DecisionTrace)
+L337 [trace_id] assert trace.lifecycle_trace_id == live_id
+L342 [trace_id] trace_id_service.clear()
+L346 [trace_id] """DecisionTrace (with lifecycle_trace_id) is still an immutable frozen
+L346 [DecisionTrace] """DecisionTrace (with lifecycle_trace_id) is still an immutable frozen
+L351 [trace_id] live_id = trace_id_service.next_id()
+L355 [trace_id] assert trace.lifecycle_trace_id == live_id
+L356 [trace_id] trace_id_service.clear()
+
+TEST: backend_v2\tests\test_pipeline.py
+L65 [SIGNAL_GENERATED_EVENT] "SIGNAL_GENERATED_EVENT",
+L101 [SIGNAL_GENERATED_EVENT] "SIGNAL_GENERATED_EVENT",
+L162 [SIGNAL_GENERATED_EVENT] assert len(received["SIGNAL_GENERATED_EVENT"]) >= 1
+
+TEST: backend_v2\tests\test_pipeline_data_consistency.py
+L81 [SIGNAL_GENERATED_EVENT] SIGNAL_GENERATED_EVENT
+L111 [SIGNAL_GENERATED_EVENT] s_cb = _subscribe_collect("SIGNAL_GENERATED_EVENT", received_signal)
+L159 [SIGNAL_GENERATED_EVENT] assert received_signal, "No SIGNAL_GENERATED_EVENT captured"
+L195 [SIGNAL_GENERATED_EVENT] # SIGNAL_GENERATED_EVENT payload structure is Signal contract; EXECUTION_CREATED_EVENT is inline.
+L252 [SIGNAL_GENERATED_EVENT] event_bus.unsubscribe("SIGNAL_GENERATED_EVENT", s_cb)
+
+TEST: backend_v2\tests\test_shadow_trading.py
+L118 [SIGNAL_GENERATED_EVENT] market_memory_manager.record_event("SIGNAL_GENERATED_EVENT", {"symbol": "NIFTY", "action": "BUY"})
+
+TEST: backend_v2\tests\test_websocket_compatibility.py
+L12 [SIGNAL_GENERATED_EVENT] ("/sim-stream", "SIGNAL_GENERATED_EVENT", {"symbol": "MSFT", "signal": "BUY"}),
+L14 [SIGNAL_GENERATED_EVENT] ("/api/v1/ws/signals", "SIGNAL_GENERATED_EVENT", {"symbol": "NVDA", "signal": "SELL"}),
+
+==============================================================================================================
+11. STATIC IDENTITY CONTRACT MATRIX
+==============================================================================================================
+
+Authoritative object:
+    DecisionTrace
+
+Candidate identity fields:
+    trace_id
+    decision_trace_id
+    decision_artifact_id
+    lifecycle_trace_id
+
+The audit will NOT assume these fields are equivalent.
+Equivalence must be explicitly demonstrated by source code or an explicit contract.
+
+==============================================================================================================
+12. B1 RELEASE-GATE DECISION
+==============================================================================================================
+
+CURRENT STATE:
+    STATIC IDENTITY CONTRACT REQUIRES RECONCILIATION
+
+KNOWN OBSERVATION:
+    Layer 8 requires trace_id.
+    Layer 7 currently exposes decision_trace_id as the explicit DecisionTrace carrier.
+
+NEXT REQUIRED PROOF:
+    Prove whether Layer 7's trace_id and decision_trace_id are intentionally identical.
+    If they are identical, prove where that equality is established.
+    If they are different, prove which one is the authoritative lifecycle identity.
+
+SAFETY:
+    DO NOT launch application.
+    DO NOT start WebSocket.
+    DO NOT contact broker.
+    DO NOT perform live trading validation.
+
+NO FILES WERE MODIFIED.

@@ -1,0 +1,450 @@
+
+==============================================================================================================
+B9.7.1W EXACT BOOTSTRAP DISPATCH / INDIRECT LAYER INVOCATION TRACE
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+MODE       : READ-ONLY AST DISPATCH DIAGNOSTIC
+RUNTIME    : NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+LIVE ORDER : NOT PERMITTED
+
+==============================================================================================================
+1. B9.7.1W TARGET VALIDATION
+==============================================================================================================
+[PASS] C:\Users\Romala\algo_trading_v2 exists.
+[PASS] backend_v2\core\lifecycle.py exists.
+
+==============================================================================================================
+2. READ-ONLY PYTHON SYNTAX VALIDATION
+==============================================================================================================
+[PASS] backend_v2\core\lifecycle.py parses successfully.
+
+==============================================================================================================
+2. EXACT bootstrap() RECOVERY
+==============================================================================================================
+[BOOTSTRAP] line=140 end=226
+
+==============================================================================================================
+3. EXACT bootstrap() AST STRUCTURE
+==============================================================================================================
+[BOOTSTRAP NODE] 000 line=141 type=Expr
+    'Bootstrap Layer 0 and register all layers.'
+[BOOTSTRAP NODE] 001 line=142 type=ImportFrom
+    from backend_v2.core.registry import ServiceRegistry
+[BOOTSTRAP NODE] 002 line=143 type=ImportFrom
+    from backend_v2.core.dependency_container import DependencyContainer
+[BOOTSTRAP NODE] 003 line=145 type=If
+    if self.service_registry is None:
+    self.service_registry = ServiceRegistry()
+[BOOTSTRAP NODE] 004 line=147 type=If
+    if self.dependency_container is None:
+    self.dependency_container = DependencyContainer()
+[BOOTSTRAP NODE] 005 line=149 type=If
+    if self.health_manager is None:
+    existing_health_manager = self.service_registry.get('health_manager')
+    if existing_health_manager is not None:
+        self.health_manager = existing_health_manager
+    else:
+        from backend_v2.layer0.health_manager import HealthManager
+        self.health_manager = HealthManager()
+        self.service_registry.register('health_manager', self.health_manager)
+        self.dependency_container.register('health_manager', self.health_manager)
+[BOOTSTRAP NODE] 006 line=159 type=If
+    if LifecycleManager._bootstrapped:
+    logger.info('Lifecycle already bootstrapped. Reusing existing services.')
+    return LifecycleManager._bootstrap_result or {}
+[BOOTSTRAP NODE] 007 line=164 type=Expr
+    self._init_health_components()
+[BOOTSTRAP NODE] 008 line=167 type=Assign
+    layer_order = [('layer0', self._bootstrap_layer0), ('layer1', self._bootstrap_layer1), ('layer2', self._bootstrap_layer2), ('layer3', self._bootstrap_layer3), ('layer4', self._bootstrap_layer4), ('layer5', self._bootstrap_layer5), ('layer6', self._bootstrap_layer6), ('layer7', self._bootstrap_layer7), ('layer8', self._bootstrap_layer8), ('layer9', self._bootstrap_layer9), ('ev', self._bootstrap_ev), ('layer5_wire', lambda: self._wire_layer5_pipeline()), ('layer10', self._bootstrap_layer10), ('layer11', self._bootstrap_layer11), ('layer12', self._bootstrap_layer12), ('layer13', self._bootstrap_layer13), ('layer14', self._bootstrap_layer14), ('layer15', self._bootstrap_layer15), ('layer16', self._bootstrap_layer16), ('layer17', self._bootstrap_layer17), ('layer18', self._bootstrap_layer18), ('layer19', self._bootstrap_layer19), ('layer20', self._bootstrap_layer20), ('layer21', self._bootstrap_layer21), ('layer22', self._bootstrap_layer22), ('layer23', self._bootstrap_layer23)]
+[BOOTSTRAP NODE] 009 line=204 type=AnnAssign
+    initialized_layers: List[str] = []
+[BOOTSTRAP NODE] 010 line=205 type=Try
+    try:
+    for layer_name, init_func in layer_order:
+        try:
+            init_func()
+            initialized_layers.append(layer_name)
+            logger.info(f'✅ Layer {layer_name} bootstrapped')
+        except Exception as e:
+            logger.exception(f'❌ Layer {layer_name} bootstrap failed: {e}')
+            self._rollback_layers(initialized_layers)
+            raise
+except Exception as e:
+    logger.exception('Bootstrap failed; rolling back initialized layers')
+    raise
+[BOOTSTRAP NODE] 011 line=221 type=If
+    if getattr(self, '_deferred_runtimes', None):
+    self._start_deferred_runtimes()
+[BOOTSTRAP NODE] 012 line=224 type=Assign
+    LifecycleManager._bootstrapped = True
+[BOOTSTRAP NODE] 013 line=225 type=Assign
+    LifecycleManager._bootstrap_complete = True
+[BOOTSTRAP NODE] 014 line=226 type=Return
+    return self._collect_bootstrap_result()
+
+==============================================================================================================
+4. ALL CALL EXPRESSIONS INSIDE bootstrap()
+==============================================================================================================
+[CALL] line=164
+       self._init_health_components()
+[CALL] line=221
+       getattr(self, '_deferred_runtimes', None)
+[CALL] line=226
+       self._collect_bootstrap_result()
+[CALL] line=146
+       ServiceRegistry()
+[CALL] line=148
+       DependencyContainer()
+[CALL] line=150
+       self.service_registry.get('health_manager')
+[CALL] line=160
+       logger.info('Lifecycle already bootstrapped. Reusing existing services.')
+[CALL] line=222
+       self._start_deferred_runtimes()
+[CALL] line=155
+       HealthManager()
+[CALL] line=156
+       self.service_registry.register('health_manager', self.health_manager)
+[CALL] line=157
+       self.dependency_container.register('health_manager', self.health_manager)
+[CALL] line=217
+       logger.exception('Bootstrap failed; rolling back initialized layers')
+[CALL] line=187
+       self._wire_layer5_pipeline()
+[CALL] line=208
+       init_func()
+[CALL] line=209
+       initialized_layers.append(layer_name)
+[CALL] line=210
+       logger.info(f'✅ Layer {layer_name} bootstrapped')
+[CALL] line=212
+       logger.exception(f'❌ Layer {layer_name} bootstrap failed: {e}')
+[CALL] line=214
+       self._rollback_layers(initialized_layers)
+[INFO] Total call expressions inside bootstrap(): 18
+
+==============================================================================================================
+5. INDIRECT _bootstrap_layerN() CALL DISCOVERY
+==============================================================================================================
+[INFO] Layer bootstrap references anywhere inside bootstrap(): 0
+
+==============================================================================================================
+6. ATTRIBUTE / METHOD DISPATCH ANALYSIS
+==============================================================================================================
+[METHOD DISPATCH] line=226
+    receiver: self
+    method: _collect_bootstrap_result
+    call: self._collect_bootstrap_result()
+[METHOD DISPATCH] line=222
+    receiver: self
+    method: _start_deferred_runtimes
+    call: self._start_deferred_runtimes()
+[INFO] Bootstrap lifecycle method calls: 2
+
+==============================================================================================================
+7. CALLABLE / FUNCTION-VARIABLE ASSIGNMENT DISCOVERY
+==============================================================================================================
+[CALLABLE ASSIGNMENT] line=167
+    layer_order = [('layer0', self._bootstrap_layer0), ('layer1', self._bootstrap_layer1), ('layer2', self._bootstrap_layer2), ('layer3', self._bootstrap_layer3), ('layer4', self._bootstrap_layer4), ('layer5', self._bootstrap_layer5), ('layer6', self._bootstrap_layer6), ('layer7', self._bootstrap_layer7), ('layer8', self._bootstrap_layer8), ('layer9', self._bootstrap_layer9), ('ev', self._bootstrap_ev), ('layer5_wire', lambda: self._wire_layer5_pipeline()), ('layer10', self._bootstrap_layer10), ('layer11', self._bootstrap_layer11), ('layer12', self._bootstrap_layer12), ('layer13', self._bootstrap_layer13), ('layer14', self._bootstrap_layer14), ('layer15', self._bootstrap_layer15), ('layer16', self._bootstrap_layer16), ('layer17', self._bootstrap_layer17), ('layer18', self._bootstrap_layer18), ('layer19', self._bootstrap_layer19), ('layer20', self._bootstrap_layer20), ('layer21', self._bootstrap_layer21), ('layer22', self._bootstrap_layer22), ('layer23', self._bootstrap_layer23)]
+[INFO] Potential callable/layer assignments: 1
+
+==============================================================================================================
+8. LAYER DISPATCH COLLECTION DISCOVERY
+==============================================================================================================
+[DISPATCH COLLECTION] line=167
+    [('layer0', self._bootstrap_layer0), ('layer1', self._bootstrap_layer1), ('layer2', self._bootstrap_layer2), ('layer3', self._bootstrap_layer3), ('layer4', self._bootstrap_layer4), ('layer5', self._bootstrap_layer5), ('layer6', self._bootstrap_layer6), ('layer7', self._bootstrap_layer7), ('layer8', self._bootstrap_layer8), ('layer9', self._bootstrap_layer9), ('ev', self._bootstrap_ev), ('layer5_wire', lambda: self._wire_layer5_pipeline()), ('layer10', self._bootstrap_layer10), ('layer11', self._bootstrap_layer11), ('layer12', self._bootstrap_layer12), ('layer13', self._bootstrap_layer13), ('layer14', self._bootstrap_layer14), ('layer15', self._bootstrap_layer15), ('layer16', self._bootstrap_layer16), ('layer17', self._bootstrap_layer17), ('layer18', self._bootstrap_layer18), ('layer19', self._bootstrap_layer19), ('layer20', self._bootstrap_layer20), ('layer21', self._bootstrap_layer21), ('layer22', self._bootstrap_layer22), ('layer23', self._bootstrap_layer23)]
+[DISPATCH COLLECTION] line=168
+    ('layer0', self._bootstrap_layer0)
+[DISPATCH COLLECTION] line=169
+    ('layer1', self._bootstrap_layer1)
+[DISPATCH COLLECTION] line=170
+    ('layer2', self._bootstrap_layer2)
+[DISPATCH COLLECTION] line=171
+    ('layer3', self._bootstrap_layer3)
+[DISPATCH COLLECTION] line=172
+    ('layer4', self._bootstrap_layer4)
+[DISPATCH COLLECTION] line=173
+    ('layer5', self._bootstrap_layer5)
+[DISPATCH COLLECTION] line=174
+    ('layer6', self._bootstrap_layer6)
+[DISPATCH COLLECTION] line=175
+    ('layer7', self._bootstrap_layer7)
+[DISPATCH COLLECTION] line=176
+    ('layer8', self._bootstrap_layer8)
+[DISPATCH COLLECTION] line=177
+    ('layer9', self._bootstrap_layer9)
+[DISPATCH COLLECTION] line=182
+    ('ev', self._bootstrap_ev)
+[DISPATCH COLLECTION] line=187
+    ('layer5_wire', lambda: self._wire_layer5_pipeline())
+[DISPATCH COLLECTION] line=188
+    ('layer10', self._bootstrap_layer10)
+[DISPATCH COLLECTION] line=189
+    ('layer11', self._bootstrap_layer11)
+[DISPATCH COLLECTION] line=190
+    ('layer12', self._bootstrap_layer12)
+[DISPATCH COLLECTION] line=191
+    ('layer13', self._bootstrap_layer13)
+[DISPATCH COLLECTION] line=192
+    ('layer14', self._bootstrap_layer14)
+[DISPATCH COLLECTION] line=193
+    ('layer15', self._bootstrap_layer15)
+[DISPATCH COLLECTION] line=194
+    ('layer16', self._bootstrap_layer16)
+[DISPATCH COLLECTION] line=195
+    ('layer17', self._bootstrap_layer17)
+[DISPATCH COLLECTION] line=196
+    ('layer18', self._bootstrap_layer18)
+[DISPATCH COLLECTION] line=197
+    ('layer19', self._bootstrap_layer19)
+[DISPATCH COLLECTION] line=198
+    ('layer20', self._bootstrap_layer20)
+[DISPATCH COLLECTION] line=199
+    ('layer21', self._bootstrap_layer21)
+[DISPATCH COLLECTION] line=200
+    ('layer22', self._bootstrap_layer22)
+[DISPATCH COLLECTION] line=201
+    ('layer23', self._bootstrap_layer23)
+[DISPATCH COLLECTION] line=206
+    (layer_name, init_func)
+[INFO] Potential dispatch collections: 28
+
+==============================================================================================================
+9. LOOP-BASED BOOTSTRAP DISPATCH DISCOVERY
+==============================================================================================================
+[LOOP] line=206 type=For
+    for layer_name, init_func in layer_order:
+    try:
+        init_func()
+        initialized_layers.append(layer_name)
+        logger.info(f'✅ Layer {layer_name} bootstrapped')
+    except Exception as e:
+        logger.exception(f'❌ Layer {layer_name} bootstrap failed: {e}')
+        self._rollback_layers(initialized_layers)
+        raise
+[INFO] Loops inside bootstrap(): 1
+
+==============================================================================================================
+10. DISPATCH-LIKE METHOD DISCOVERY IN lifecycle.py
+==============================================================================================================
+[METHOD] initialize_backtest_runtime line=65 end=96
+[METHOD] initialize_replay_runtime line=98 end=138
+[METHOD] bootstrap line=140 end=226
+[METHOD] _bootstrap_layer0 line=302 end=307
+[METHOD] _bootstrap_layer1 line=309 end=396
+[METHOD] _bootstrap_layer2 line=398 end=453
+[METHOD] _bootstrap_layer3 line=455 end=506
+[METHOD] _bootstrap_layer4 line=508 end=537
+[METHOD] _bootstrap_layer5 line=539 end=559
+[METHOD] _bootstrap_layer6 line=561 end=599
+[METHOD] _bootstrap_layer7 line=601 end=650
+[METHOD] _bootstrap_layer8 line=652 end=685
+[METHOD] _bootstrap_layer9 line=687 end=784
+[METHOD] _bootstrap_layer10 line=786 end=845
+[METHOD] _bootstrap_layer11 line=847 end=882
+[METHOD] _bootstrap_layer12 line=884 end=911
+[METHOD] _bootstrap_layer13 line=913 end=996
+[METHOD] _bootstrap_layer14 line=998 end=1041
+[METHOD] _bootstrap_layer15 line=1043 end=1086
+[METHOD] _bootstrap_layer16 line=1088 end=1126
+[METHOD] _bootstrap_layer17 line=1128 end=1167
+[METHOD] _bootstrap_layer18 line=1169 end=1223
+[METHOD] _bootstrap_ev line=1225 end=1255
+[METHOD] _bootstrap_layer19 line=1257 end=1317
+[METHOD] _bootstrap_layer20 line=1319 end=1347
+[METHOD] _bootstrap_layer21 line=1349 end=1371
+[METHOD] _bootstrap_layer22 line=1373 end=1399
+[METHOD] _bootstrap_layer23 line=1401 end=1422
+[METHOD] _wire_layer5_pipeline line=1427 end=1517
+[METHOD] _collect_bootstrap_result line=1519 end=1527
+[METHOD] get_or_initialize_layer1 line=1706 end=1716
+[INFO] Lifecycle dispatch/bootstrap-related methods: 31
+
+==============================================================================================================
+11. GLOBAL _bootstrap_layer23 REFERENCE MAP
+==============================================================================================================
+[ATTRIBUTE REFERENCE] line=201
+[INFO] Global _bootstrap_layer23 references: 1
+
+==============================================================================================================
+12. GLOBAL _bootstrap_layerN REFERENCE MAP
+==============================================================================================================
+[LAYER REF] _bootstrap_layer0 -> 1
+    line=168
+[LAYER REF] _bootstrap_layer1 -> 2
+    line=169
+    line=1710
+[LAYER REF] _bootstrap_layer2 -> 1
+    line=170
+[LAYER REF] _bootstrap_layer3 -> 1
+    line=171
+[LAYER REF] _bootstrap_layer4 -> 1
+    line=172
+[LAYER REF] _bootstrap_layer5 -> 1
+    line=173
+[LAYER REF] _bootstrap_layer6 -> 1
+    line=174
+[LAYER REF] _bootstrap_layer7 -> 1
+    line=175
+[LAYER REF] _bootstrap_layer8 -> 1
+    line=176
+[LAYER REF] _bootstrap_layer9 -> 1
+    line=177
+[LAYER REF] _bootstrap_layer10 -> 1
+    line=188
+[LAYER REF] _bootstrap_layer11 -> 1
+    line=189
+[LAYER REF] _bootstrap_layer12 -> 1
+    line=190
+[LAYER REF] _bootstrap_layer13 -> 1
+    line=191
+[LAYER REF] _bootstrap_layer14 -> 1
+    line=192
+[LAYER REF] _bootstrap_layer15 -> 1
+    line=193
+[LAYER REF] _bootstrap_layer16 -> 1
+    line=194
+[LAYER REF] _bootstrap_layer17 -> 1
+    line=195
+[LAYER REF] _bootstrap_layer18 -> 1
+    line=196
+[LAYER REF] _bootstrap_layer19 -> 1
+    line=197
+[LAYER REF] _bootstrap_layer20 -> 1
+    line=198
+[LAYER REF] _bootstrap_layer21 -> 1
+    line=199
+[LAYER REF] _bootstrap_layer22 -> 1
+    line=200
+[LAYER REF] _bootstrap_layer23 -> 1
+    line=201
+
+==============================================================================================================
+13. CLASS-LEVEL LAYER DISPATCH TABLE DISCOVERY
+==============================================================================================================
+[CLASS DISPATCH] LifecycleManager line=17
+    _bootstrapped = False
+[CLASS DISPATCH] LifecycleManager line=18
+    _bootstrap_result: dict[str, object] | None = None
+[CLASS DISPATCH] LifecycleManager line=19
+    _bootstrap_complete = False
+[INFO] Class-level dispatch candidates: 3
+
+==============================================================================================================
+14. bootstrap() CONTROL-FLOW NODE AUDIT
+==============================================================================================================
+[AST NODE COUNT] AnnAssign: 1
+[AST NODE COUNT] Assign: 8
+[AST NODE COUNT] Attribute: 54
+[AST NODE COUNT] BoolOp: 1
+[AST NODE COUNT] Call: 18
+[AST NODE COUNT] Compare: 4
+[AST NODE COUNT] Constant: 44
+[AST NODE COUNT] Dict: 1
+[AST NODE COUNT] ExceptHandler: 2
+[AST NODE COUNT] Expr: 12
+[AST NODE COUNT] For: 1
+[AST NODE COUNT] FormattedValue: 3
+[AST NODE COUNT] FunctionDef: 1
+[AST NODE COUNT] If: 6
+[AST NODE COUNT] ImportFrom: 3
+[AST NODE COUNT] Is: 3
+[AST NODE COUNT] IsNot: 1
+[AST NODE COUNT] JoinedStr: 2
+[AST NODE COUNT] Lambda: 1
+[AST NODE COUNT] List: 2
+[AST NODE COUNT] Load: 151
+[AST NODE COUNT] Name: 77
+[AST NODE COUNT] Or: 1
+[AST NODE COUNT] Raise: 2
+[AST NODE COUNT] Return: 2
+[AST NODE COUNT] Store: 12
+[AST NODE COUNT] Subscript: 2
+[AST NODE COUNT] Try: 2
+[AST NODE COUNT] Tuple: 28
+[AST NODE COUNT] alias: 3
+[AST NODE COUNT] arg: 1
+[AST NODE COUNT] arguments: 2
+[INFO] Control-flow constructs inside bootstrap(): 9
+[CONTROL] If line=145
+    if self.service_registry is None:
+    self.service_registry = ServiceRegistry()
+[CONTROL] If line=147
+    if self.dependency_container is None:
+    self.dependency_container = DependencyContainer()
+[CONTROL] If line=149
+    if self.health_manager is None:
+    existing_health_manager = self.service_registry.get('health_manager')
+    if existing_health_manager is not None:
+        self.health_manager = existing_health_manager
+    else:
+        from backend_v2.layer0.health_manager import HealthManager
+        self.health_manager = HealthManager()
+        self.service_registry.register('health_manager', self.health_manager)
+        self.dependency_container.register('health_manager', self.health_manager)
+[CONTROL] If line=159
+    if LifecycleManager._bootstrapped:
+    logger.info('Lifecycle already bootstrapped. Reusing existing services.')
+    return LifecycleManager._bootstrap_result or {}
+[CONTROL] Try line=205
+    try:
+    for layer_name, init_func in layer_order:
+        try:
+            init_func()
+            initialized_layers.append(layer_name)
+            logger.info(f'✅ Layer {layer_name} bootstrapped')
+        except Exception as e:
+            logger.exception(f'❌ Layer {layer_name} bootstrap failed: {e}')
+            self._rollback_layers(initialized_layers)
+            raise
+except Exception as e:
+    logger.exception('Bootstrap failed; rolling back initialized layers')
+    raise
+[CONTROL] If line=221
+    if getattr(self, '_deferred_runtimes', None):
+    self._start_deferred_runtimes()
+[CONTROL] If line=151
+    if existing_health_manager is not None:
+    self.health_manager = existing_health_manager
+else:
+    from backend_v2.layer0.health_manager import HealthManager
+    self.health_manager = HealthManager()
+    self.service_registry.register('health_manager', self.health_manager)
+    self.dependency_container.register('health_manager', self.health_manager)
+[CONTROL] For line=206
+    for layer_name, init_func in layer_order:
+    try:
+        init_func()
+        initialized_layers.append(layer_name)
+        logger.info(f'✅ Layer {layer_name} bootstrapped')
+    except Exception as e:
+        logger.exception(f'❌ Layer {layer_name} bootstrap failed: {e}')
+        self._rollback_layers(initialized_layers)
+        raise
+[CONTROL] Try line=207
+    try:
+    init_func()
+    initialized_layers.append(layer_name)
+    logger.info(f'✅ Layer {layer_name} bootstrapped')
+except Exception as e:
+    logger.exception(f'❌ Layer {layer_name} bootstrap failed: {e}')
+    self._rollback_layers(initialized_layers)
+    raise
+
+==============================================================================================================
+15. bootstrap() RETURN PATH
+==============================================================================================================
+[RETURN] line=226
+    return self._collect_bootstrap_result()
+[RETURN] line=161
+    return LifecycleManager._bootstrap_result or {}
+[INFO] Return statements inside bootstrap(): 2
+
+==============================================================================================================
+16. B9.7.1W DISPATCH CLASSIFICATION
+==============================================================================================================
+[PASS] Layer bootstrap invocation appears to occur through nested/indirect control flow.
+[INFO] FINAL STATUS : INDIRECT_LAYER_BOOTSTRAP_DISPATCH_PROVEN

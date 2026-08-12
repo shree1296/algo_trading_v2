@@ -912,6 +912,8 @@ class LifecycleManager:
 
     def _bootstrap_layer13(self) -> None:
         from backend_v2.layer13_library.library_registry import LibraryRegistry
+        from backend_v2.layer13_library.library_runtime import LibraryRuntime
+        from backend_v2.layer13_library.library_manager import LibraryManager
         from backend_v2.layer13_library.pattern_library import PatternLibrary
         from backend_v2.layer13_library.pattern_repository import PatternRepository
         from backend_v2.layer13_library.pattern_versioning import PatternVersioning
@@ -956,11 +958,36 @@ class LifecycleManager:
 
         library_registry = LibraryRegistry(registry=self.service_registry)
 
+        library_manager = LibraryManager(
+            library=pattern_library,
+            repository=pattern_repository,
+            versioning=pattern_versioning,
+        )
+
+        library_runtime = LibraryRuntime(
+            bus=self.service_registry.get("event_bus"),
+            repository=pattern_repository,
+            registry=library_registry,
+        )
+
+        library_runtime.pattern_library = pattern_library
+        library_runtime.pattern_versioning = pattern_versioning
+        library_runtime.library_manager = library_manager
+
+        library_registry.register_all(
+            library_manager,
+            pattern_library,
+            pattern_versioning,
+            library_runtime,
+        )
+
         services = {
             "pattern_repository": pattern_repository,
             "pattern_library": pattern_library,
             "pattern_versioning": pattern_versioning,
             "library_registry": library_registry,
+            "library_manager": library_manager,
+            "library_runtime": library_runtime,
         }
         for name, svc in services.items():
             self.service_registry.register(name, svc)
@@ -976,6 +1003,7 @@ class LifecycleManager:
         from backend_v2.layer14_learning.threshold_optimizer import ThresholdOptimizer
         from backend_v2.layer14_learning.weight_optimizer import WeightOptimizer
         from backend_v2.storage.learning_repository import LearningRepository
+        from backend_v2.layer14_learning.learning_runtime import LearningRuntime
 
         learning_repository = LearningRepository()
         weight_optimizer = WeightOptimizer()
@@ -994,6 +1022,8 @@ class LifecycleManager:
             event_bus=self.service_registry.get("event_bus"),
         )
         learning_registry = LearningRegistry(registry=self.service_registry)
+        learning_runtime = LearningRuntime(registry=learning_registry, manager=learning_manager)
+        learning_runtime.initialize()
 
         services = {
             "learning_repository": learning_repository,
@@ -1003,6 +1033,7 @@ class LifecycleManager:
             "adaptive_learning": adaptive_learning,
             "learning_manager": learning_manager,
             "learning_registry": learning_registry,
+            "learning_runtime": learning_runtime,
         }
         for name, svc in services.items():
             self.service_registry.register(name, svc)
@@ -1018,6 +1049,7 @@ class LifecycleManager:
         from backend_v2.layer15_governance.model_registry import ModelRegistry
         from backend_v2.layer15_governance.rollback_manager import RollbackManager
         from backend_v2.storage.governance_repository import GovernanceRepository
+        from backend_v2.layer15_governance.governance_runtime import GovernanceRuntime
 
         governance_repository = GovernanceRepository()
         model_registry = ModelRegistry()
@@ -1036,6 +1068,8 @@ class LifecycleManager:
             event_bus=self.service_registry.get("event_bus"),
         )
         governance_registry = GovernanceRegistry(registry=self.service_registry)
+        governance_runtime = GovernanceRuntime(registry=governance_registry, manager=governance_manager)
+        governance_runtime.initialize()
 
         services = {
             "governance_repository": governance_repository,
@@ -1045,6 +1079,7 @@ class LifecycleManager:
             "approval_engine": approval_engine,
             "governance_manager": governance_manager,
             "governance_registry": governance_registry,
+            "governance_runtime": governance_runtime,
         }
         for name, svc in services.items():
             self.service_registry.register(name, svc)
@@ -1142,6 +1177,7 @@ class LifecycleManager:
         from backend_v2.layer18_portfolio.portfolio_manager import PortfolioManager
         from backend_v2.layer18_portfolio.portfolio_probability import PortfolioProbability
         from backend_v2.layer18_portfolio.portfolio_registry import PortfolioRegistry
+        from backend_v2.layer18_portfolio.portfolio_runtime import PortfolioRuntime
         from backend_v2.layer18_portfolio.portfolio_validator import PortfolioValidator
         from backend_v2.layer18_portfolio.sector_risk_engine import SectorRiskEngine
         from backend_v2.storage.portfolio_repository import PortfolioRepository
@@ -1166,6 +1202,7 @@ class LifecycleManager:
         )
         portfolio_manager = PortfolioManager(repository=repository, engine=portfolio_engine)
         portfolio_registry = PortfolioRegistry(registry=self.service_registry)
+        portfolio_runtime = PortfolioRuntime(manager=portfolio_manager)
 
         services = {
             "portfolio_repository": repository,
@@ -1179,6 +1216,7 @@ class LifecycleManager:
             "portfolio_engine": portfolio_engine,
             "portfolio_manager": portfolio_manager,
             "portfolio_registry": portfolio_registry,
+            "portfolio_runtime": portfolio_runtime,
         }
         for name, svc in services.items():
             self.service_registry.register(name, svc)
@@ -1283,6 +1321,7 @@ class LifecycleManager:
     def _bootstrap_layer20(self) -> None:
         from backend_v2.layer20_market_memory.market_memory_engine import MarketMemoryEngine
         from backend_v2.layer20_market_memory.market_memory_manager import MarketMemoryManager
+        from backend_v2.layer20_market_memory.market_memory_runtime import MarketMemoryRuntime
         from backend_v2.layer20_market_memory.market_memory_registry import MarketMemoryRegistry
         from backend_v2.layer20_market_memory.market_memory_validator import MarketMemoryValidator
         from backend_v2.storage.market_memory_repository import MarketMemoryRepository
@@ -1292,6 +1331,7 @@ class LifecycleManager:
         engine = MarketMemoryEngine(validator=validator)
         manager = MarketMemoryManager(repository=repository, engine=engine)
         registry = MarketMemoryRegistry(registry=self.service_registry)
+        market_memory_runtime = MarketMemoryRuntime(manager=manager)
 
         services = {
             "market_memory_repository": repository,
@@ -1299,6 +1339,7 @@ class LifecycleManager:
             "market_memory_engine": engine,
             "market_memory_manager": manager,
             "market_memory_registry": registry,
+            "market_memory_runtime": market_memory_runtime,
         }
         for name, svc in services.items():
             self.service_registry.register(name, svc)

@@ -1,0 +1,154 @@
+# B3 EXECUTION IDENTITY CONTRACT AUDIT
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Timestamp  : 2026-08-12T11:16:04.410377
+MODE       : READ-ONLY + ISOLATED TESTS
+RUNTIME    : APPLICATION NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+LIVE ORDER : NOT PERMITTED
+
+==============================================================================================================
+1. TARGETED STATIC HEALTH
+==============================================================================================================
+[PASS] All B3 target production/test files parse successfully.
+
+==============================================================================================================
+2. CANONICAL EXECUTION IDENTITY CONTRACT
+==============================================================================================================
+trace_id
+    Lifecycle identity.
+    Must be propagated from upstream lifecycle context.
+
+execution_identity
+    Unique identity of an execution attempt.
+    Must be distinct from trace_id.
+
+decision_trace_id
+    Explicit DecisionTrace artifact reference.
+    Must remain distinct from execution_identity.
+
+==============================================================================================================
+3. EXECUTION CONTRACT DEFINITION
+==============================================================================================================
+backend_v2\core\contracts\execution.py:10 [class Execution] class Execution:
+backend_v2\core\contracts\execution.py:31 [trace_id] # ``trace_id`` is the live ``trace_id_service`` lifecycle anchor propagated
+backend_v2\core\contracts\execution.py:36 [trace_id] trace_id: str | None = None
+backend_v2\core\contracts\execution.py:39 [execution_identity] # ``execution_identity`` uniquely identifies THIS execution attempt. It is
+backend_v2\core\contracts\execution.py:45 [execution_identity] #   execution_identity = identity of this execution attempt (canonical)
+backend_v2\core\contracts\execution.py:46 [trace_id] #   trace_id           = lifecycle identity (multiple executions per lifecycle)
+backend_v2\core\contracts\execution.py:51 [execution_identity] execution_identity: str | None = None
+[PASS] Execution contract contains both trace_id and execution_identity.
+
+==============================================================================================================
+4. LAYER 9 EXECUTION IDENTITY GENERATION
+==============================================================================================================
+
+FILE: backend_v2\layer9_execution\execution_engine.py
+backend_v2\layer9_execution\execution_engine.py:80 [trace_id =] trace_id = payload.get("trace_id") if isinstance(payload, dict) else None
+backend_v2\layer9_execution\execution_engine.py:80 ["trace_id"] trace_id = payload.get("trace_id") if isinstance(payload, dict) else None
+backend_v2\layer9_execution\execution_engine.py:86 [execution_identity =] execution_identity = uuid.uuid4().hex
+backend_v2\layer9_execution\execution_engine.py:86 [uuid.uuid4] execution_identity = uuid.uuid4().hex
+backend_v2\layer9_execution\execution_engine.py:100 [execution_identity=] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:107 [execution_identity=] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:137 [execution_identity=] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:152 [execution_identity=] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:170 [execution_identity=] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:182 [execution_identity=] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:192 [execution_identity=] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:291 [execution_identity=] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:326 [execution_identity=] execution_identity=execution_identity,
+
+FILE: backend_v2\layer9_execution\execution_manager.py
+backend_v2\layer9_execution\execution_manager.py:142 [trace_id =] trace_id = None
+backend_v2\layer9_execution\execution_manager.py:144 [trace_id =] trace_id = payload.get("trace_id")
+backend_v2\layer9_execution\execution_manager.py:144 ["trace_id"] trace_id = payload.get("trace_id")
+backend_v2\layer9_execution\execution_manager.py:146 [trace_id =] trace_id = getattr(payload, "trace_id", None)
+backend_v2\layer9_execution\execution_manager.py:146 ["trace_id"] trace_id = getattr(payload, "trace_id", None)
+backend_v2\layer9_execution\execution_manager.py:169 ["trace_id"] gate_result["trace_id"] = trace_id
+backend_v2\layer9_execution\execution_manager.py:180 [execution_identity =] execution_identity = getattr(execution, "execution_identity", None)
+backend_v2\layer9_execution\execution_manager.py:180 ["execution_identity"] execution_identity = getattr(execution, "execution_identity", None)
+backend_v2\layer9_execution\execution_manager.py:212 ["trace_id"] "trace_id": trace_id,
+backend_v2\layer9_execution\execution_manager.py:213 ["execution_identity"] "execution_identity": execution_identity,
+backend_v2\layer9_execution\execution_manager.py:235 ["trace_id"] "trace_id": trace_id,
+backend_v2\layer9_execution\execution_manager.py:236 ["execution_identity"] "execution_identity": execution_identity,
+backend_v2\layer9_execution\execution_manager.py:253 ["trace_id"] "trace_id": trace_id,
+backend_v2\layer9_execution\execution_manager.py:254 ["execution_identity"] "execution_identity": execution_identity,
+backend_v2\layer9_execution\execution_manager.py:293 ["trace_id"] "trace_id": trace_id,
+backend_v2\layer9_execution\execution_manager.py:294 ["execution_identity"] "execution_identity": execution_identity,
+backend_v2\layer9_execution\execution_manager.py:410 ["trace_id"] "trace_id": position.get("trace_id") if position else None,
+backend_v2\layer9_execution\execution_manager.py:411 ["execution_identity"] "execution_identity": position.get("execution_identity") if position else None,
+
+[PASS] Layer 9 explicitly generates execution_identity.
+
+==============================================================================================================
+5. EXECUTION IDENTITY RECONSTRUCTION CHECK
+==============================================================================================================
+[PASS] No direct execution_identity reconstruction from trace/lifecycle/DecisionTrace identity detected.
+
+==============================================================================================================
+6. LAYER 9 → PREDICTION PROPAGATION
+==============================================================================================================
+[PASS] Prediction propagation contains: "trace_id": trace_id
+[PASS] Prediction propagation contains: "execution_identity": execution_identity
+[PASS] Prediction propagation contains: "decision_trace_id": decision_trace_id
+
+==============================================================================================================
+7. PREDICTION → OUTCOME PROPAGATION
+==============================================================================================================
+[PASS] Outcome propagation contains: "trace_id": payload.get("trace_id")
+[PASS] Outcome propagation contains: "execution_identity": payload.get("execution_identity")
+[PASS] Outcome propagation contains: "decision_trace_id": decision_trace_id
+
+==============================================================================================================
+8. ISOLATED EXECUTION-IDENTITY TESTS
+==============================================================================================================
+
+TEST: backend_v2\tests\test_phase2c_b1_full_chain.py
+EXIT=0
+...............                                                          [100%]
+15 passed in 0.22s
+
+[PASS] backend_v2\tests\test_phase2c_b1_full_chain.py
+
+TEST: backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+EXIT=0
+...........                                                              [100%]
+11 passed in 0.17s
+
+[PASS] backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+
+TEST: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+EXIT=0
+.......                                                                  [100%]
+7 passed in 0.20s
+
+[PASS] backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+
+==============================================================================================================
+9. B3 RELEASE GATE
+==============================================================================================================
+STATUS: PASS — EXECUTION IDENTITY CONTRACT VERIFIED
+
+Verified contract:
+    trace_id              = lifecycle identity
+    execution_identity    = execution-attempt identity
+    decision_trace_id     = DecisionTrace artifact identity
+
+Identity separation is preserved through the tested Layer 9 → Prediction → Outcome path.
+
+NEXT ACTION:
+Proceed to B4 runtime learning-dataset identity audit.
+
+==============================================================================================================
+10. SAFETY / CHANGE CONTROL
+==============================================================================================================
+This script performs targeted static inspection and isolated pytest execution.
+It does not scan venv.
+It does not scan unrelated repository tooling for the B3 gate.
+It does not start the application.
+It does not contact the broker.
+It does not request market data.
+It does not place live orders.
+No production source files are modified.

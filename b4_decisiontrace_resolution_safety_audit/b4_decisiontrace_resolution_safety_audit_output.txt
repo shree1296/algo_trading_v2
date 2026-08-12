@@ -1,0 +1,136 @@
+# B4 DECISIONTRACE RESOLUTION SAFETY AUDIT
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Timestamp  : 2026-08-12T11:24:47.546746
+MODE       : READ-ONLY + ISOLATED TESTS
+RUNTIME    : APPLICATION NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+LIVE ORDER : NOT PERMITTED
+
+==============================================================================================================
+1. TARGET FILE VALIDATION
+==============================================================================================================
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer10_outcomes\learning_dataset_builder.py
+
+==============================================================================================================
+2. TARGETED PYTHON PARSE CHECK
+==============================================================================================================
+[PASS] backend_v2\layer10_outcomes\learning_dataset_builder.py
+[PASS] backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+[PASS] backend_v2\tests\test_phase2c_b5_entry_contract.py
+[PASS] backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+
+==============================================================================================================
+3. BUILDER RESOLUTION CONTRACT
+==============================================================================================================
+[PASS] reads_decision_trace_id
+[PASS] resolver_uses_decision_trace_id
+[PASS] preserves_trace_id
+[PASS] preserves_execution_identity
+[PASS] preserves_decision_trace_id
+[PASS] does_not_construct_decision_trace
+[PASS] does_not_select_by_lifecycle
+[PASS] does_not_select_by_execution_identity
+[PASS] checks_missing_reference
+[PASS] checks_unresolved_artifact
+
+==============================================================================================================
+4. EXACT RESOLUTION LOGIC
+==============================================================================================================
+[PASS] build_function_found
+[PASS] resolver_call_present
+[PASS] none_guard_present
+[PASS] explicit_unresolved_status_present
+[WARNING] return_none_on_unresolved_evidence
+[WARNING] row_created_after_resolution_check
+
+==============================================================================================================
+5. POTENTIAL FORBIDDEN SELECTORS
+==============================================================================================================
+[PASS] No forbidden lifecycle/execution resolver selector found.
+
+==============================================================================================================
+6. DECISIONTRACE RECONSTRUCTION CHECK
+==============================================================================================================
+[PASS] LearningDatasetBuilder does not directly construct a DecisionTrace.
+
+==============================================================================================================
+7. UNRESOLVED ARTIFACT SAFETY
+==============================================================================================================
+[FOUND] artifact is not None
+[FOUND] unresolved
+
+==============================================================================================================
+8. ROW CREATION / RESOLUTION ORDER
+==============================================================================================================
+backend_v2\layer10_outcomes\learning_dataset_builder.py:7 [row] """Build a single training row per prediction without introducing learning logic.
+backend_v2\layer10_outcomes\learning_dataset_builder.py:9 [row] The dataset row includes all pipeline lineage fields so that downstream
+backend_v2\layer10_outcomes\learning_dataset_builder.py:13 [row] B5 (Option D): the row additionally carries the explicit DecisionTrace
+backend_v2\layer10_outcomes\learning_dataset_builder.py:14 [decision_trace_id] reference (``decision_trace_id``) plus its resolution status. The builder
+backend_v2\layer10_outcomes\learning_dataset_builder.py:15 [persist] consumes the authoritative reference from the persisted prediction and, when
+backend_v2\layer10_outcomes\learning_dataset_builder.py:16 [resolver] a resolver is supplied, resolves it against the EV persistence owner (the
+backend_v2\layer10_outcomes\learning_dataset_builder.py:21 [resolver] def __init__(self, resolver: Callable[[str], dict[str, Any] | None] | None = None) -> None:
+backend_v2\layer10_outcomes\learning_dataset_builder.py:22 [resolver] """Optionally accept a deterministic resolver (e.g. EVRepository.get_decision_trace).
+backend_v2\layer10_outcomes\learning_dataset_builder.py:24 [resolver] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+backend_v2\layer10_outcomes\learning_dataset_builder.py:25 [artifact] artifact dict, ``None`` for zero matches, and raise for ambiguous
+backend_v2\layer10_outcomes\learning_dataset_builder.py:28 [resolver] self._resolver = resolver
+backend_v2\layer10_outcomes\learning_dataset_builder.py:31 [decision_trace_id] decision_trace_id = prediction.get("decision_trace_id")
+backend_v2\layer10_outcomes\learning_dataset_builder.py:34 [decision_trace_id] if decision_trace_id:
+backend_v2\layer10_outcomes\learning_dataset_builder.py:35 [resolver] if self._resolver is not None:
+backend_v2\layer10_outcomes\learning_dataset_builder.py:36 [artifact] artifact = self._resolver(decision_trace_id)
+backend_v2\layer10_outcomes\learning_dataset_builder.py:37 [artifact] if artifact is not None:
+backend_v2\layer10_outcomes\learning_dataset_builder.py:39 [artifact] resolved_decision_trace = artifact
+backend_v2\layer10_outcomes\learning_dataset_builder.py:44 [return] return {
+backend_v2\layer10_outcomes\learning_dataset_builder.py:67 [decision_trace_id] "decision_trace_id": decision_trace_id,
+
+==============================================================================================================
+9. ISOLATED B4 TEST EXECUTION
+==============================================================================================================
+
+TEST: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+EXIT=0
+.......                                                                  [100%]
+7 passed in 0.20s
+[PASS] backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+
+TEST: backend_v2\tests\test_phase2c_b5_entry_contract.py
+EXIT=0
+..................                                                       [100%]
+18 passed in 10.28s
+[PASS] backend_v2\tests\test_phase2c_b5_entry_contract.py
+
+TEST: backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+EXIT=0
+...........                                                              [100%]
+11 passed in 0.17s
+[PASS] backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+
+==============================================================================================================
+10. B4 RESOLUTION-SAFETY GATE
+==============================================================================================================
+STATUS: PASS — DECISIONTRACE RESOLUTION SAFETY CONTRACT VERIFIED STATICALLY
+
+==============================================================================================================
+11. REQUIRED SAFETY BOUNDARY
+==============================================================================================================
+DO NOT launch the application.
+DO NOT start WebSocket streaming.
+DO NOT contact the broker.
+DO NOT request market data.
+DO NOT perform live trading validation.
+DO NOT place live orders.
+
+==============================================================================================================
+12. CHANGE CONTROL
+==============================================================================================================
+READ-ONLY source inspection.
+Only targeted B4 files are parsed.
+venv is not scanned.
+No application startup.
+No broker contact.
+No websocket startup.
+No market-data request.
+No live orders.
+No production source files are modified.

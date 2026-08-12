@@ -1,0 +1,1198 @@
+
+========================================================================================================================
+B9.7.2M EXACT ACTIVE SERVICE BINDING + STATE MUTATION + SECOND-ENTRY REACHABILITY TRACE
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+MODE       : READ-ONLY AST
+EXECUTION  : NONE
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+LIVE ORDER : NOT PERMITTED
+[PASS] Repository exists.
+
+========================================================================================================================
+0. TARGET FILE DISCOVERY
+========================================================================================================================
+[INFO] Production Python files discovered: 490
+[PARSED] backend_v2\__init__.py
+[PARSED] backend_v2\api\backtest_router.py
+[PARSED] backend_v2\api\bot_log_service.py
+[PARSED] backend_v2\api\broker_mapper.py
+[PARSED] backend_v2\api\broker_router.py
+[PARSED] backend_v2\api\broker_status_router.py
+[PARSED] backend_v2\api\compat_router.py
+[PARSED] backend_v2\api\current_decision_router.py
+[PARSED] backend_v2\api\dashboard_router.py
+[PARSED] backend_v2\api\dashboard_utils.py
+[PARSED] backend_v2\api\debug_router.py
+[PARSED] backend_v2\api\learning_mapper.py
+[PARSED] backend_v2\api\learning_router.py
+[PARSED] backend_v2\api\mappers.py
+[PARSED] backend_v2\api\market_intelligence_mapper.py
+[PARSED] backend_v2\api\market_intelligence_router.py
+[PARSED] backend_v2\api\models.py
+[PARSED] backend_v2\api\monitoring_mapper.py
+[PARSED] backend_v2\api\monitoring_router.py
+[PARSED] backend_v2\api\opportunities_router.py
+[PARSED] backend_v2\api\opportunity_mapper.py
+[PARSED] backend_v2\api\option_chain_mapper.py
+[PARSED] backend_v2\api\option_chain_router.py
+[PARSED] backend_v2\api\portfolio_mapper.py
+[PARSED] backend_v2\api\portfolio_router.py
+[PARSED] backend_v2\api\scanner_mapper.py
+[PARSED] backend_v2\api\scanner_router.py
+[PARSED] backend_v2\api\signal_mapper.py
+[PARSED] backend_v2\api\websocket_compat.py
+[PARSED] backend_v2\app.py
+[PARSED] backend_v2\broker\__init__.py
+[PARSED] backend_v2\broker\zerodha\__init__.py
+[PARSED] backend_v2\broker\zerodha\auth.py
+[PARSED] backend_v2\broker\zerodha\circuit_breaker.py
+[PARSED] backend_v2\broker\zerodha\error_mapper.py
+[PARSED] backend_v2\broker\zerodha\execution_audit.py
+[PARSED] backend_v2\broker\zerodha\kite_client.py
+[PARSED] backend_v2\broker\zerodha\order_deduplicator.py
+[PARSED] backend_v2\broker\zerodha\rate_limiter.py
+[PARSED] backend_v2\broker\zerodha\retry_policy.py
+[PARSED] backend_v2\broker\zerodha\session_manager.py
+[PARSED] backend_v2\broker\zerodha\structured_logger.py
+[PARSED] backend_v2\broker\zerodha\trace_context.py
+[PARSED] backend_v2\config.py
+[PARSED] backend_v2\core\__init__.py
+[PARSED] backend_v2\core\application.py
+[PARSED] backend_v2\core\application_lifecycle.py
+[PARSED] backend_v2\core\bot_log_events.py
+[PARSED] backend_v2\core\constants.py
+[PARSED] backend_v2\core\contracts\__init__.py
+[PARSED] backend_v2\core\contracts\execution.py
+[PARSED] backend_v2\core\contracts\feature_vector.py
+[PARSED] backend_v2\core\contracts\instrument.py
+[PARSED] backend_v2\core\contracts\market_breadth.py
+[PARSED] backend_v2\core\contracts\market_commentary.py
+[PARSED] backend_v2\core\contracts\market_composite.py
+[PARSED] backend_v2\core\contracts\market_heatmap.py
+[PARSED] backend_v2\core\contracts\market_industry_ranking.py
+[PARSED] backend_v2\core\contracts\market_leaders.py
+[PARSED] backend_v2\core\contracts\market_money_flow.py
+[PARSED] backend_v2\core\contracts\market_regime.py
+[PARSED] backend_v2\core\contracts\market_relative_strength.py
+[PARSED] backend_v2\core\contracts\market_sector_rotation.py
+[PARSED] backend_v2\core\contracts\market_state.py
+[PARSED] backend_v2\core\contracts\market_summary.py
+[PARSED] backend_v2\core\contracts\option_chain.py
+[PARSED] backend_v2\core\contracts\prediction.py
+[PARSED] backend_v2\core\contracts\regime.py
+[PARSED] backend_v2\core\contracts\scanner_candidate.py
+[PARSED] backend_v2\core\contracts\signal.py
+[PARSED] backend_v2\core\contracts\tick.py
+[PARSED] backend_v2\core\current_decision_service.py
+[PARSED] backend_v2\core\dependencies.py
+[PARSED] backend_v2\core\dependency_container.py
+[PARSED] backend_v2\core\engine_trace.py
+[PARSED] backend_v2\core\event_bus.py
+[PARSED] backend_v2\core\event_presentation.py
+[PARSED] backend_v2\core\exceptions.py
+[PARSED] backend_v2\core\feature_state.py
+[PARSED] backend_v2\core\latency_utils.py
+[PARSED] backend_v2\core\lifecycle.py
+[PARSED] backend_v2\core\logger.py
+[PARSED] backend_v2\core\market_calendar.py
+[PARSED] backend_v2\core\nse_holidays.py
+[PARSED] backend_v2\core\performance_timer.py
+[PARSED] backend_v2\core\pipeline_events.py
+[PARSED] backend_v2\core\pipeline_logger.py
+[PARSED] backend_v2\core\processing_context.py
+[PARSED] backend_v2\core\registry.py
+[PARSED] backend_v2\core\rejection_rules.py
+[PARSED] backend_v2\core\runtime_mode.py
+[PARSED] backend_v2\core\runtime_observability.py
+[PARSED] backend_v2\core\trace_id_service.py
+[PARSED] backend_v2\core\underlying_registry.py
+[PARSED] backend_v2\data\__init__.py
+[PARSED] backend_v2\data\feature_store.py
+[PARSED] backend_v2\data\instrument_service.py
+[PARSED] backend_v2\debug_market_pipeline.py
+[PARSED] backend_v2\engines\__init__.py
+[PARSED] backend_v2\engines\adapters\__init__.py
+[PARSED] backend_v2\engines\adapters\execution_adapter.py
+[PARSED] backend_v2\engines\adapters\generic_adapter.py
+[PARSED] backend_v2\engines\adapters\market_adapter.py
+[PARSED] backend_v2\engines\adapters\probability_adapter.py
+[PARSED] backend_v2\engines\adapters\risk_adapter.py
+[PARSED] backend_v2\engines\circuit_breaker.py
+[PARSED] backend_v2\engines\engine_context.py
+[PARSED] backend_v2\engines\execution_coordinator.py
+[PARSED] backend_v2\engines\health.py
+[PARSED] backend_v2\engines\metrics.py
+[PARSED] backend_v2\engines\scheduler.py
+[PARSED] backend_v2\eventbus\__init__.py
+[PARSED] backend_v2\eventbus\bus.py
+[PARSED] backend_v2\eventbus\dead_letter.py
+[PARSED] backend_v2\eventbus\envelope.py
+[PARSED] backend_v2\eventbus\event_contract_registry.py
+[PARSED] backend_v2\eventbus\event_store.py
+[PARSED] backend_v2\eventbus\idempotency.py
+[PARSED] backend_v2\eventbus\instance.py
+[PARSED] backend_v2\eventbus\metrics.py
+[PARSED] backend_v2\eventbus\ordering.py
+[PARSED] backend_v2\eventbus\partition.py
+[PARSED] backend_v2\eventbus\replay.py
+[PARSED] backend_v2\eventbus\retry.py
+[PARSED] backend_v2\eventbus\router.py
+[PARSED] backend_v2\eventbus\snapshot.py
+[PARSED] backend_v2\eventbus\subscriptions.py
+[PARSED] backend_v2\launch.py
+[PARSED] backend_v2\layer0\__init__.py
+[PARSED] backend_v2\layer0\broker_validator.py
+[PARSED] backend_v2\layer0\configuration_validator.py
+[PARSED] backend_v2\layer0\database_monitor.py
+[PARSED] backend_v2\layer0\health_manager.py
+[PARSED] backend_v2\layer0\infrastructure_validator.py
+[PARSED] backend_v2\layer0\startup_validator.py
+[PARSED] backend_v2\layer0_system\__init__.py
+[PARSED] backend_v2\layer0_system\archive_manager.py
+[PARSED] backend_v2\layer0_system\compression_manager.py
+[PARSED] backend_v2\layer0_system\database_optimizer.py
+[PARSED] backend_v2\layer0_system\retention_manager.py
+[PARSED] backend_v2\layer0_system\snapshot_manager.py
+[PARSED] backend_v2\layer0_system\storage_lifecycle_manager.py
+[PARSED] backend_v2\layer0_system\storage_report.py
+[PARSED] backend_v2\layer10_outcomes\__init__.py
+[PARSED] backend_v2\layer10_outcomes\learning_dataset_builder.py
+[PARSED] backend_v2\layer10_outcomes\outcome_evaluator.py
+[PARSED] backend_v2\layer10_outcomes\outcome_manager.py
+[PARSED] backend_v2\layer10_outcomes\outcome_registry.py
+[PARSED] backend_v2\layer10_outcomes\outcome_runtime.py
+[PARSED] backend_v2\layer10_outcomes\outcome_tracker.py
+[PARSED] backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+[PARSED] backend_v2\layer10_outcomes\prediction_tracker.py
+[PARSED] backend_v2\layer10_outcomes\shadow_report_generator.py
+[PARSED] backend_v2\layer11_analytics\__init__.py
+[PARSED] backend_v2\layer11_analytics\accuracy_engine.py
+[PARSED] backend_v2\layer11_analytics\analytics_manager.py
+[PARSED] backend_v2\layer11_analytics\analytics_registry.py
+[PARSED] backend_v2\layer11_analytics\analytics_runtime.py
+[PARSED] backend_v2\layer11_analytics\calibration_engine.py
+[PARSED] backend_v2\layer11_analytics\performance_engine.py
+[PARSED] backend_v2\layer11_analytics\scanner_metrics.py
+[PARSED] backend_v2\layer11_analytics\statistics.py
+[PARSED] backend_v2\layer12_patterns\__init__.py
+[PARSED] backend_v2\layer12_patterns\feature_importance.py
+[PARSED] backend_v2\layer12_patterns\market_behavior.py
+[PARSED] backend_v2\layer12_patterns\pattern_discovery.py
+[PARSED] backend_v2\layer12_patterns\pattern_manager.py
+[PARSED] backend_v2\layer12_patterns\pattern_registry.py
+[PARSED] backend_v2\layer12_patterns\pattern_runtime.py
+[PARSED] backend_v2\layer13_library\__init__.py
+[PARSED] backend_v2\layer13_library\library_manager.py
+[PARSED] backend_v2\layer13_library\library_registry.py
+[PARSED] backend_v2\layer13_library\library_runtime.py
+[PARSED] backend_v2\layer13_library\pattern_library.py
+[PARSED] backend_v2\layer13_library\pattern_repository.py
+[PARSED] backend_v2\layer13_library\pattern_versioning.py
+[PARSED] backend_v2\layer14_learning\__init__.py
+[PARSED] backend_v2\layer14_learning\adaptive_learning.py
+[PARSED] backend_v2\layer14_learning\learning_manager.py
+[PARSED] backend_v2\layer14_learning\learning_registry.py
+[PARSED] backend_v2\layer14_learning\learning_runtime.py
+[PARSED] backend_v2\layer14_learning\model_version_manager.py
+[PARSED] backend_v2\layer14_learning\threshold_optimizer.py
+[PARSED] backend_v2\layer14_learning\weight_optimizer.py
+[PARSED] backend_v2\layer15_governance\__init__.py
+[PARSED] backend_v2\layer15_governance\approval_engine.py
+[PARSED] backend_v2\layer15_governance\audit_tracker.py
+[PARSED] backend_v2\layer15_governance\dependency_graph.py
+[PARSED] backend_v2\layer15_governance\engine_contract.py
+[PARSED] backend_v2\layer15_governance\engine_registry.py
+[PARSED] backend_v2\layer15_governance\governance_manager.py
+[PARSED] backend_v2\layer15_governance\governance_registry.py
+[PARSED] backend_v2\layer15_governance\governance_runtime.py
+[PARSED] backend_v2\layer15_governance\model_registry.py
+[PARSED] backend_v2\layer15_governance\rollback_manager.py
+[PARSED] backend_v2\layer16_explainability\__init__.py
+[PARSED] backend_v2\layer16_explainability\confidence_explainer.py
+[PARSED] backend_v2\layer16_explainability\decision_summary.py
+[PARSED] backend_v2\layer16_explainability\explainability_engine.py
+[PARSED] backend_v2\layer16_explainability\explanation_manager.py
+[PARSED] backend_v2\layer16_explainability\explanation_registry.py
+[PARSED] backend_v2\layer16_explainability\explanation_runtime.py
+[PARSED] backend_v2\layer16_explainability\feature_attribution.py
+[PARSED] backend_v2\layer16_explainability\prediction_trace.py
+[PARSED] backend_v2\layer17_strategy\__init__.py
+[PARSED] backend_v2\layer17_strategy\market_context.py
+[PARSED] backend_v2\layer17_strategy\strategy_engine.py
+[PARSED] backend_v2\layer17_strategy\strategy_manager.py
+[PARSED] backend_v2\layer17_strategy\strategy_registry.py
+[PARSED] backend_v2\layer17_strategy\strategy_runtime.py
+[PARSED] backend_v2\layer17_strategy\strategy_sandbox_runtime.py
+[PARSED] backend_v2\layer17_strategy\strategy_selector.py
+[PARSED] backend_v2\layer17_strategy\strategy_validator.py
+[PARSED] backend_v2\layer17_strategy\strategy_weights.py
+[PARSED] backend_v2\layer18_portfolio\__init__.py
+[PARSED] backend_v2\layer18_portfolio\correlation_engine.py
+[PARSED] backend_v2\layer18_portfolio\exposure_engine.py
+[PARSED] backend_v2\layer18_portfolio\hedge_recommender.py
+[PARSED] backend_v2\layer18_portfolio\index_risk_engine.py
+[PARSED] backend_v2\layer18_portfolio\portfolio_engine.py
+[PARSED] backend_v2\layer18_portfolio\portfolio_manager.py
+[PARSED] backend_v2\layer18_portfolio\portfolio_probability.py
+[PARSED] backend_v2\layer18_portfolio\portfolio_registry.py
+[PARSED] backend_v2\layer18_portfolio\portfolio_runtime.py
+[PARSED] backend_v2\layer18_portfolio\portfolio_summary.py
+[PARSED] backend_v2\layer18_portfolio\portfolio_validator.py
+[PARSED] backend_v2\layer18_portfolio\sector_risk_engine.py
+[PARSED] backend_v2\layer19_capital\__init__.py
+[PARSED] backend_v2\layer19_capital\capital_allocator.py
+[PARSED] backend_v2\layer19_capital\capital_competition.py
+[PARSED] backend_v2\layer19_capital\capital_engine.py
+[PARSED] backend_v2\layer19_capital\capital_manager.py
+[PARSED] backend_v2\layer19_capital\capital_orchestrator.py
+[PARSED] backend_v2\layer19_capital\capital_registry.py
+[PARSED] backend_v2\layer19_capital\capital_result.py
+[PARSED] backend_v2\layer19_capital\capital_runtime.py
+[PARSED] backend_v2\layer19_capital\capital_summary.py
+[PARSED] backend_v2\layer19_capital\capital_validator.py
+[PARSED] backend_v2\layer19_capital\daily_allocator.py
+[PARSED] backend_v2\layer19_capital\decision_trace.py
+[PARSED] backend_v2\layer19_capital\ev_engine.py
+[PARSED] backend_v2\layer19_capital\ev_repository.py
+[PARSED] backend_v2\layer19_capital\expected_value_models.py
+[PARSED] backend_v2\layer19_capital\kelly_optimizer.py
+[PARSED] backend_v2\layer19_capital\opportunity_allocator.py
+[PARSED] backend_v2\layer19_capital\position_sizer.py
+[PARSED] backend_v2\layer19_capital\scanner_budget.py
+[PARSED] backend_v2\layer1_market\__init__.py
+[PARSED] backend_v2\layer1_market\market_cache.py
+[PARSED] backend_v2\layer1_market\market_feed.py
+[PARSED] backend_v2\layer1_market\market_hours.py
+[PARSED] backend_v2\layer1_market\market_snapshot_service.py
+[PARSED] backend_v2\layer1_market\market_state.py
+[PARSED] backend_v2\layer1_market\market_status_service.py
+[PARSED] backend_v2\layer1_market\option_chain_service.py
+[PARSED] backend_v2\layer1_market\recover.py
+[PARSED] backend_v2\layer1_market\sub_clean.py
+[PARSED] backend_v2\layer1_market\subscription_manager.py
+[PARSED] backend_v2\layer1_market\tick_normalizer.py
+[PARSED] backend_v2\layer1_market\websocket.py
+[PARSED] backend_v2\layer20_market_memory\__init__.py
+[PARSED] backend_v2\layer20_market_memory\market_memory_engine.py
+[PARSED] backend_v2\layer20_market_memory\market_memory_manager.py
+[PARSED] backend_v2\layer20_market_memory\market_memory_registry.py
+[PARSED] backend_v2\layer20_market_memory\market_memory_runtime.py
+[PARSED] backend_v2\layer20_market_memory\market_memory_validator.py
+[PARSED] backend_v2\layer20_market_memory\memory_summary.py
+[PARSED] backend_v2\layer21_research\__init__.py
+[PARSED] backend_v2\layer21_research\architecture_comparator.py
+[PARSED] backend_v2\layer21_research\benchmark_engine.py
+[PARSED] backend_v2\layer21_research\candidate_model_manager.py
+[PARSED] backend_v2\layer21_research\dataset_builder.py
+[PARSED] backend_v2\layer21_research\experiment_runner.py
+[PARSED] backend_v2\layer21_research\hyperparameter_search.py
+[PARSED] backend_v2\layer21_research\model_trainer.py
+[PARSED] backend_v2\layer21_research\research_engine.py
+[PARSED] backend_v2\layer21_research\research_manager.py
+[PARSED] backend_v2\layer21_research\research_registry.py
+[PARSED] backend_v2\layer21_research\research_runtime.py
+[PARSED] backend_v2\layer21_research\research_summary.py
+[PARSED] backend_v2\layer21_research\research_validator.py
+[PARSED] backend_v2\layer22_promotion\__init__.py
+[PARSED] backend_v2\layer22_promotion\canary_evaluator.py
+[PARSED] backend_v2\layer22_promotion\production_repository.py
+[PARSED] backend_v2\layer22_promotion\promotion_engine.py
+[PARSED] backend_v2\layer22_promotion\promotion_manager.py
+[PARSED] backend_v2\layer22_promotion\promotion_registry.py
+[PARSED] backend_v2\layer22_promotion\promotion_runtime.py
+[PARSED] backend_v2\layer22_promotion\promotion_validator.py
+[PARSED] backend_v2\layer23_monitoring\__init__.py
+[PARSED] backend_v2\layer23_monitoring\monitoring_engine.py
+[PARSED] backend_v2\layer23_monitoring\monitoring_manager.py
+[PARSED] backend_v2\layer23_monitoring\monitoring_registry.py
+[PARSED] backend_v2\layer23_monitoring\monitoring_runtime.py
+[PARSED] backend_v2\layer2_runtime\__init__.py
+[PARSED] backend_v2\layer2_runtime\execution_coordinator.py
+[PARSED] backend_v2\layer2_runtime\heartbeat.py
+[PARSED] backend_v2\layer2_runtime\runtime_manager.py
+[PARSED] backend_v2\layer2_runtime\runtime_state.py
+[PARSED] backend_v2\layer2_runtime\scheduler.py
+[PARSED] backend_v2\layer2_runtime\scheduler_runtime.py
+[PARSED] backend_v2\layer2_runtime\service_monitor.py
+[PARSED] backend_v2\layer2_runtime\shutdown_pipeline.py
+[PARSED] backend_v2\layer2_runtime\startup_pipeline.py
+[PARSED] backend_v2\layer3_optionchain\__init__.py
+[PARSED] backend_v2\layer3_optionchain\analytics_service.py
+[PARSED] backend_v2\layer3_optionchain\chain_builder.py
+[PARSED] backend_v2\layer3_optionchain\chain_snapshot.py
+[PARSED] backend_v2\layer3_optionchain\chain_validator.py
+[PARSED] backend_v2\layer3_optionchain\expiry_manager.py
+[PARSED] backend_v2\layer3_optionchain\greeks_engine.py
+[PARSED] backend_v2\layer3_optionchain\insights_runtime.py
+[PARSED] backend_v2\layer3_optionchain\intraday_runtime.py
+[PARSED] backend_v2\layer3_optionchain\iv_engine.py
+[PARSED] backend_v2\layer3_optionchain\max_pain_engine.py
+[PARSED] backend_v2\layer3_optionchain\oi_buildup_engine.py
+[PARSED] backend_v2\layer3_optionchain\option_chain_manager.py
+[PARSED] backend_v2\layer3_optionchain\option_chain_snapshot_service.py
+[PARSED] backend_v2\layer3_optionchain\pcr_engine.py
+[PARSED] backend_v2\layer3_optionchain\strike_selector.py
+[PARSED] backend_v2\layer4_features\__init__.py
+[PARSED] backend_v2\layer4_features\chain_aggregate.py
+[PARSED] backend_v2\layer4_features\feature_contract.py
+[PARSED] backend_v2\layer4_features\feature_engine.py
+[PARSED] backend_v2\layer4_features\feature_manager.py
+[PARSED] backend_v2\layer4_features\feature_service.py
+[PARSED] backend_v2\layer4_features\market_state_store.py
+[PARSED] backend_v2\layer5_scanners\__init__.py
+[PARSED] backend_v2\layer5_scanners\candidate_ranker.py
+[PARSED] backend_v2\layer5_scanners\scanner_enhancer.py
+[PARSED] backend_v2\layer5_scanners\scanner_manager.py
+[PARSED] backend_v2\layer5_scanners\scanner_registry.py
+[PARSED] backend_v2\layer5_scanners\scanner_runtime.py
+[PARSED] backend_v2\layer6_probability\__init__.py
+[PARSED] backend_v2\layer6_probability\brain_score_engine.py
+[PARSED] backend_v2\layer6_probability\confidence_engine.py
+[PARSED] backend_v2\layer6_probability\probability_engine.py
+[PARSED] backend_v2\layer6_probability\probability_enhancers.py
+[PARSED] backend_v2\layer6_probability\probability_manager.py
+[PARSED] backend_v2\layer6_probability\probability_registry.py
+[PARSED] backend_v2\layer6_probability\probability_runtime.py
+[PARSED] backend_v2\layer6_probability\probability_specialists.py
+[PARSED] backend_v2\layer6_probability\scoring_engine.py
+[PARSED] backend_v2\layer7_signals\__init__.py
+[PARSED] backend_v2\layer7_signals\confirmation_engine.py
+[PARSED] backend_v2\layer7_signals\entry_signal.py
+[PARSED] backend_v2\layer7_signals\exit_signal.py
+[PARSED] backend_v2\layer7_signals\risk_filter.py
+[PARSED] backend_v2\layer7_signals\signal_engine.py
+[PARSED] backend_v2\layer7_signals\signal_manager.py
+[PARSED] backend_v2\layer7_signals\signal_registry.py
+[PARSED] backend_v2\layer7_signals\signal_runtime.py
+[PARSED] backend_v2\layer8_risk\__init__.py
+[PARSED] backend_v2\layer8_risk\capital_manager.py
+[PARSED] backend_v2\layer8_risk\liquidity_filter.py
+[PARSED] backend_v2\layer8_risk\liquidity_runtime.py
+[PARSED] backend_v2\layer8_risk\position_sizer.py
+[PARSED] backend_v2\layer8_risk\risk_engine.py
+[PARSED] backend_v2\layer8_risk\risk_manager.py
+[PARSED] backend_v2\layer8_risk\risk_registry.py
+[PARSED] backend_v2\layer8_risk\risk_runtime.py
+[PARSED] backend_v2\layer8_risk\risk_validator.py
+[PARSED] backend_v2\layer8_risk\stoploss_engine.py
+[PARSED] backend_v2\layer9_execution\__init__.py
+[PARSED] backend_v2\layer9_execution\auto_trading.py
+[PARSED] backend_v2\layer9_execution\broker_router.py
+[PARSED] backend_v2\layer9_execution\execution_engine.py
+[PARSED] backend_v2\layer9_execution\execution_manager.py
+[PARSED] backend_v2\layer9_execution\execution_monitor.py
+[PARSED] backend_v2\layer9_execution\execution_registry.py
+[PARSED] backend_v2\layer9_execution\execution_result.py
+[PARSED] backend_v2\layer9_execution\execution_runtime.py
+[PARSED] backend_v2\layer9_execution\order_builder.py
+[PARSED] backend_v2\layer9_execution\order_manager.py
+[PARSED] backend_v2\layer9_execution\order_monitor.py
+[PARSED] backend_v2\layer9_execution\order_router.py
+[PARSED] backend_v2\layer9_execution\order_status_poller.py
+[PARSED] backend_v2\layer9_execution\order_status_tracker.py
+[PARSED] backend_v2\layer9_execution\order_validator.py
+[PARSED] backend_v2\layer9_execution\position_manager.py
+[PARSED] backend_v2\layer9_execution\position_synchronizer.py
+[PARSED] backend_v2\layer9_execution\slippage_engine.py
+[PARSED] backend_v2\layer9_execution\trailing_stop.py
+[PARSED] backend_v2\main.py
+[PARSED] backend_v2\market_intelligence\__init__.py
+[PARSED] backend_v2\market_intelligence\breadth_engine.py
+[PARSED] backend_v2\market_intelligence\breadth_manager.py
+[PARSED] backend_v2\market_intelligence\breadth_runtime.py
+[PARSED] backend_v2\market_intelligence\composite_engine.py
+[PARSED] backend_v2\market_intelligence\composite_manager.py
+[PARSED] backend_v2\market_intelligence\composite_runtime.py
+[PARSED] backend_v2\market_intelligence\heatmap_engine.py
+[PARSED] backend_v2\market_intelligence\heatmap_manager.py
+[PARSED] backend_v2\market_intelligence\heatmap_runtime.py
+[PARSED] backend_v2\market_intelligence\industry_ranking_engine.py
+[PARSED] backend_v2\market_intelligence\industry_ranking_manager.py
+[PARSED] backend_v2\market_intelligence\industry_ranking_runtime.py
+[PARSED] backend_v2\market_intelligence\market_commentary_engine.py
+[PARSED] backend_v2\market_intelligence\market_commentary_manager.py
+[PARSED] backend_v2\market_intelligence\market_commentary_runtime.py
+[PARSED] backend_v2\market_intelligence\market_leaders_engine.py
+[PARSED] backend_v2\market_intelligence\market_leaders_manager.py
+[PARSED] backend_v2\market_intelligence\market_leaders_runtime.py
+[PARSED] backend_v2\market_intelligence\money_flow_engine.py
+[PARSED] backend_v2\market_intelligence\money_flow_manager.py
+[PARSED] backend_v2\market_intelligence\money_flow_runtime.py
+[PARSED] backend_v2\market_intelligence\price_history_store.py
+[PARSED] backend_v2\market_intelligence\regime_engine.py
+[PARSED] backend_v2\market_intelligence\regime_manager.py
+[PARSED] backend_v2\market_intelligence\regime_runtime.py
+[PARSED] backend_v2\market_intelligence\relative_strength_engine.py
+[PARSED] backend_v2\market_intelligence\relative_strength_manager.py
+[PARSED] backend_v2\market_intelligence\relative_strength_runtime.py
+[PARSED] backend_v2\market_intelligence\sector_index_registry.py
+[PARSED] backend_v2\market_intelligence\sector_registry.py
+[PARSED] backend_v2\market_intelligence\sector_rotation_engine.py
+[PARSED] backend_v2\market_intelligence\sector_rotation_manager.py
+[PARSED] backend_v2\market_intelligence\sector_rotation_runtime.py
+[PARSED] backend_v2\mock_market\__init__.py
+[PARSED] backend_v2\mock_market\market_feed.py
+[PARSED] backend_v2\mock_market\sample_vectors.py
+[PARSED] backend_v2\qa\__init__.py
+[PARSED] backend_v2\qa\trading_harness.py
+[PARSED] backend_v2\scripts\diagnostic_pipeline.py
+[PARSED] backend_v2\services\__init__.py
+[PARSED] backend_v2\services\backtest_orchestrator.py
+[PARSED] backend_v2\services\backtest_projection_service.py
+[PARSED] backend_v2\services\backtest_repository.py
+[PARSED] backend_v2\services\broker_account_service.py
+[PARSED] backend_v2\services\broker_status_service.py
+[PARSED] backend_v2\services\dashboard_header_service.py
+[PARSED] backend_v2\services\dashboard_status_builder.py
+[PARSED] backend_v2\services\learning_service.py
+[PARSED] backend_v2\services\market_intelligence_service.py
+[PARSED] backend_v2\services\opportunities_service.py
+[PARSED] backend_v2\services\portfolio_service.py
+[PARSED] backend_v2\services\replay_runtime.py
+[PARSED] backend_v2\services\shadow_dashboard_service.py
+[PARSED] backend_v2\settings.py
+[PARSED] backend_v2\storage\analytics_repository.py
+[PARSED] backend_v2\storage\capital_repository.py
+[PARSED] backend_v2\storage\explanation_repository.py
+[PARSED] backend_v2\storage\governance_repository.py
+[PARSED] backend_v2\storage\learning_repository.py
+[PARSED] backend_v2\storage\market_memory_repository.py
+[PARSED] backend_v2\storage\monitoring_repository.py
+[PARSED] backend_v2\storage\order_repository.py
+[PARSED] backend_v2\storage\outcome_repository.py
+[PARSED] backend_v2\storage\pattern_repository.py
+[PARSED] backend_v2\storage\portfolio_repository.py
+[PARSED] backend_v2\storage\prediction_repository.py
+[PARSED] backend_v2\storage\research_repository.py
+[PARSED] backend_v2\storage\strategy_repository.py
+[PARSED] backend_v2\tools\debug_event_chain.py
+[PARSED] backend_v2\tools\engine_trace_report.py
+[PARSED] backend_v2\tools\event_validator\__init__.py
+[PARSED] backend_v2\tools\event_validator\__main__.py
+[PARSED] backend_v2\tools\event_validator\ast_parser.py
+[PARSED] backend_v2\tools\event_validator\cli.py
+[PARSED] backend_v2\tools\event_validator\config.py
+[PARSED] backend_v2\tools\event_validator\graph.py
+[PARSED] backend_v2\tools\event_validator\graph_builder.py
+[PARSED] backend_v2\tools\event_validator\pipeline_validator.py
+[PARSED] backend_v2\tools\event_validator\registry_builder.py
+[PARSED] backend_v2\tools\event_validator\scanner.py
+[PARSED] backend_v2\tools\event_validator\validator.py
+[PARSED] backend_v2\tools\find_current_decision_dependencies.py
+[PARSED] backend_v2\tools\find_prediction_boundaries.py
+[PARSED] backend_v2\tools\layer4_to_layer8_pipeline_validator.py
+[PARSED] backend_v2\tools\live_engine_verification.py
+[PARSED] backend_v2\tools\runtime_diagnostics\runtime_candidate_trace.py
+[PARSED] backend_v2\tools\runtime_diagnostics\runtime_environment_snapshot.py
+[PARSED] backend_v2\tools\runtime_diagnostics\runtime_event_bus_inspector.py
+[PARSED] backend_v2\tools\runtime_diagnostics\runtime_object_graph.py
+[PARSED] backend_v2\tools\runtime_diagnostics\runtime_runtime_search.py
+[PARSED] backend_v2\tools\runtime_diagnostics\runtime_source_verification.py
+[PARSED] backend_v2\tools\runtime_introspection.py
+[PARSED] backend_v2\tools\runtime_module_verification.py
+[PARSED] backend_v2\tools\runtime_pipeline_diagnostic.py
+[PARSED] backend_v2\tools\zerodha_auth_audit.py
+[PARSED] backend_v2\utils\__init__.py
+[PARSED] backend_v2\utils\index_tick_logger.py
+[PARSED] backend_v2\validation\__init__.py
+[PARSED] backend_v2\validation\api_validator.py
+[PARSED] backend_v2\validation\event_validator.py
+[PARSED] backend_v2\validation\ownership_validator.py
+[PARSED] backend_v2\validation\production_validator.py
+[PARSED] backend_v2\validation\runtime_validator.py
+[PARSED] backend_v2\validation\trace_validator.py
+[PARSED] backend_v2\validation\validation_models.py
+[INFO] Successfully parsed: 490
+
+========================================================================================================================
+1. EXACT SERVICE CONTAINER REFERENCES
+========================================================================================================================
+[SERVICE REF] backend_v2\api\monitoring_router.py:123 'heartbeat'
+[SERVICE REF] backend_v2\api\monitoring_router.py:292 'scheduler'
+[SERVICE REF] backend_v2\api\monitoring_router.py:396 'scheduler'
+[SERVICE REF] backend_v2\api\monitoring_router.py:435 'scheduler'
+[SERVICE REF] backend_v2\api\monitoring_router.py:460 'scheduler'
+[SERVICE REF] backend_v2\api\monitoring_router.py:516 'heartbeat'
+[SERVICE REF] backend_v2\api\monitoring_router.py:123 'heartbeat'
+[SERVICE REF] backend_v2\api\monitoring_router.py:253 'scheduler'
+[SERVICE REF] backend_v2\api\monitoring_router.py:449 'scheduler'
+[SERVICE REF] backend_v2\api\websocket_compat.py:555 'heartbeat'
+[SERVICE REF] backend_v2\api\websocket_compat.py:714 'heartbeat'
+[SERVICE REF] backend_v2\core\application.py:96 'service_monitor'
+[SERVICE REF] backend_v2\core\application.py:97 'runtime_manager'
+[SERVICE REF] backend_v2\core\application.py:107 'market_feed'
+[SERVICE REF] backend_v2\core\application.py:108 'market_feed'
+[SERVICE REF] backend_v2\core\application.py:116 'subscription_manager'
+[SERVICE REF] backend_v2\core\application.py:118 'scheduler'
+[SERVICE REF] backend_v2\core\application.py:129 'heartbeat'
+[SERVICE REF] backend_v2\core\application.py:363 'market_cache'
+[SERVICE REF] backend_v2\core\application.py:364 'market_cache'
+[SERVICE REF] backend_v2\core\dependencies.py:198 'market_cache'
+[SERVICE REF] backend_v2\core\dependencies.py:207 'market_feed'
+[SERVICE REF] backend_v2\core\dependencies.py:234 'subscription_manager'
+[SERVICE REF] backend_v2\core\dependencies.py:252 'runtime_manager'
+[SERVICE REF] backend_v2\core\dependencies.py:261 'scheduler'
+[SERVICE REF] backend_v2\core\dependencies.py:270 'service_monitor'
+[SERVICE REF] backend_v2\core\dependencies.py:279 'runtime_state'
+[SERVICE REF] backend_v2\core\dependencies.py:288 'option_chain_manager'
+[SERVICE REF] backend_v2\core\lifecycle.py:331 'market_cache'
+[SERVICE REF] backend_v2\core\lifecycle.py:332 'market_cache'
+[SERVICE REF] backend_v2\core\lifecycle.py:347 'market_feed'
+[SERVICE REF] backend_v2\core\lifecycle.py:354 'market_feed'
+[SERVICE REF] backend_v2\core\lifecycle.py:355 'market_feed'
+[SERVICE REF] backend_v2\core\lifecycle.py:364 'subscription_manager'
+[SERVICE REF] backend_v2\core\lifecycle.py:367 'subscription_manager'
+[SERVICE REF] backend_v2\core\lifecycle.py:368 'subscription_manager'
+[SERVICE REF] backend_v2\core\lifecycle.py:411 'runtime_state'
+[SERVICE REF] backend_v2\core\lifecycle.py:412 'runtime_state'
+[SERVICE REF] backend_v2\core\lifecycle.py:415 'scheduler'
+[SERVICE REF] backend_v2\core\lifecycle.py:416 'scheduler'
+[SERVICE REF] backend_v2\core\lifecycle.py:419 'service_monitor'
+[SERVICE REF] backend_v2\core\lifecycle.py:420 'service_monitor'
+[SERVICE REF] backend_v2\core\lifecycle.py:423 'heartbeat'
+[SERVICE REF] backend_v2\core\lifecycle.py:424 'heartbeat'
+[SERVICE REF] backend_v2\core\lifecycle.py:428 'runtime_manager'
+[SERVICE REF] backend_v2\core\lifecycle.py:429 'runtime_manager'
+[SERVICE REF] backend_v2\core\lifecycle.py:487 'option_chain_manager'
+[SERVICE REF] backend_v2\core\lifecycle.py:1533 'market_feed'
+[SERVICE REF] backend_v2\core\lifecycle.py:1533 'subscription_manager'
+[SERVICE REF] backend_v2\core\lifecycle.py:1541 'scheduler'
+[SERVICE REF] backend_v2\core\lifecycle.py:1541 'heartbeat'
+[SERVICE REF] backend_v2\core\lifecycle.py:1541 'runtime_manager'
+[SERVICE REF] backend_v2\core\runtime_mode.py:224 'market_cache'
+[SERVICE REF] backend_v2\core\runtime_mode.py:225 'market_feed'
+[SERVICE REF] backend_v2\core\runtime_mode.py:230 'subscription_manager'
+[SERVICE REF] backend_v2\core\runtime_mode.py:232 'runtime_state'
+[SERVICE REF] backend_v2\core\runtime_mode.py:233 'scheduler'
+[SERVICE REF] backend_v2\core\runtime_mode.py:234 'service_monitor'
+[SERVICE REF] backend_v2\core\runtime_mode.py:235 'heartbeat'
+[SERVICE REF] backend_v2\core\runtime_mode.py:236 'runtime_manager'
+[SERVICE REF] backend_v2\core\runtime_observability.py:18 'market_feed'
+[SERVICE REF] backend_v2\core\runtime_observability.py:34 'market_feed'
+[SERVICE REF] backend_v2\core\runtime_observability.py:35 'subscription_manager'
+[SERVICE REF] backend_v2\core\runtime_observability.py:34 'market_cache'
+[SERVICE REF] backend_v2\core\runtime_observability.py:35 'market_feed'
+[SERVICE REF] backend_v2\debug_market_pipeline.py:136 'market_cache'
+[SERVICE REF] backend_v2\debug_market_pipeline.py:439 'subscription_manager'
+[SERVICE REF] backend_v2\debug_market_pipeline.py:757 'option_chain_manager'
+[SERVICE REF] backend_v2\debug_market_pipeline.py:489 'subscription_manager'
+[SERVICE REF] backend_v2\launch.py:394 'scheduler'
+[SERVICE REF] backend_v2\launch.py:231 'scheduler'
+[SERVICE REF] backend_v2\launch.py:232 'runtime_manager'
+[SERVICE REF] backend_v2\launch.py:233 'service_monitor'
+[SERVICE REF] backend_v2\launch.py:342 'service_monitor'
+[SERVICE REF] backend_v2\layer1_market\__init__.py:52 'market_cache'
+[SERVICE REF] backend_v2\layer2_runtime\heartbeat.py:23 'service_monitor'
+[SERVICE REF] backend_v2\layer2_runtime\heartbeat.py:24 'runtime_state'
+[SERVICE REF] backend_v2\layer2_runtime\heartbeat.py:58 'market_cache'
+[SERVICE REF] backend_v2\layer2_runtime\heartbeat.py:56 'market_feed'
+[SERVICE REF] backend_v2\layer2_runtime\heartbeat.py:56 'market_feed'
+[SERVICE REF] backend_v2\layer2_runtime\heartbeat.py:58 'market_cache'
+[SERVICE REF] backend_v2\layer2_runtime\runtime_manager.py:15 'runtime_state'
+[SERVICE REF] backend_v2\layer2_runtime\runtime_manager.py:16 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\runtime_manager.py:17 'heartbeat'
+[SERVICE REF] backend_v2\layer2_runtime\runtime_manager.py:18 'service_monitor'
+[SERVICE REF] backend_v2\layer2_runtime\runtime_manager.py:98 'runtime_state'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler.py:175 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:64 'runtime_manager'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:65 'market_feed'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:66 'subscription_manager'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:67 'option_chain_manager'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:68 'market_cache'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:69 'service_monitor'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:70 'runtime_state'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:71 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:77 'option_chain_manager'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:78 'option_chain_manager'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:106 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:114 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:119 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:127 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:132 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:137 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:142 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:145 'option_chain_manager'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:175 'option_chain_manager'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:200 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:204 'subscription_manager'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:205 'market_feed'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:206 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:215 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:229 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\scheduler_runtime.py:206 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\shutdown_pipeline.py:12 'scheduler'
+[SERVICE REF] backend_v2\layer2_runtime\shutdown_pipeline.py:13 'heartbeat'
+[SERVICE REF] backend_v2\layer2_runtime\shutdown_pipeline.py:14 'market_feed'
+[SERVICE REF] backend_v2\layer2_runtime\shutdown_pipeline.py:15 'subscription_manager'
+[SERVICE REF] backend_v2\layer2_runtime\shutdown_pipeline.py:17 'market_cache'
+[SERVICE REF] backend_v2\layer2_runtime\startup_pipeline.py:25 'runtime_manager'
+[SERVICE REF] backend_v2\services\shadow_dashboard_service.py:248 'scheduler'
+[SERVICE REF] backend_v2\services\shadow_dashboard_service.py:250 'market_feed'
+[SERVICE REF] backend_v2\tools\engine_trace_report.py:159 'market_feed'
+[SERVICE REF] backend_v2\tools\engine_trace_report.py:232 'market_feed'
+[SERVICE REF] backend_v2\tools\live_engine_verification.py:218 'market_feed'
+[SERVICE REF] backend_v2\tools\runtime_pipeline_diagnostic.py:699 'scheduler'
+[SERVICE REF] backend_v2\validation\ownership_validator.py:240 'option_chain_manager'
+[SERVICE REF] backend_v2\validation\ownership_validator.py:249 'service_monitor'
+[SERVICE REF] backend_v2\validation\validation_models.py:156 'market_feed'
+[SERVICE REF] backend_v2\validation\validation_models.py:159 'runtime_manager'
+[SERVICE REF] backend_v2\validation\validation_models.py:162 'option_chain_manager'
+[SERVICE REF] backend_v2\validation\validation_models.py:218 'option_chain_manager'
+[SERVICE REF] backend_v2\validation\validation_models.py:638 'service_monitor'
+[SERVICE REF] backend_v2\validation\validation_models.py:639 'service_monitor'
+
+========================================================================================================================
+2. EXACT CONTAINER RESOLUTION IMPLEMENTATION
+========================================================================================================================
+
+[TARGET] backend_v2\core\registry.py:22 ServiceRegistry.register
+def register(self, name: str, service: Any, overwrite: bool=False) -> None:
+    if not overwrite and name in self._services:
+        return
+    if overwrite and name in self._services:
+        logger = get_logger(__name__)
+        old = self._services[name]
+        logger.info('Replacing service registration: %s old=%s new=%s', name, hex(id(old)), hex(id(service)))
+    self._services[name] = service
+
+[TARGET] backend_v2\core\registry.py:36 ServiceRegistry.get
+def get(self, name: str, default: Any=None) -> Any:
+    return self._services.get(name, default)
+
+[TARGET] backend_v2\core\underlying_registry.py:288 UnderlyingRegistry.register
+@classmethod
+def register(cls, symbol: str, metadata: dict[str, Any]) -> None:
+    """Register or update an underlying (static or dynamic)."""
+    if not cls._initialized:
+        cls._initialized = True
+        cls.initialize()
+    existing = cls._registry.get(symbol, {})
+    cls._register_internal(symbol, metadata, is_static=False)
+    logger.info('Registered underlying: %s', symbol)
+
+[TARGET] backend_v2\layer19_capital\capital_manager.py:76 CapitalManager.register
+def register(self, registry: CapitalRegistry) -> None:
+    registry.register('Layer19 CapitalManager', self)
+
+[TARGET] backend_v2\layer19_capital\capital_registry.py:10 CapitalRegistry.register
+def register(self, name: str, service: Any) -> None:
+    self.registry.register(name, service)
+
+[TARGET] backend_v2\layer20_market_memory\market_memory_manager.py:54 MarketMemoryManager.register
+def register(self, registry: Any) -> None:
+    registry.register('Layer20 MarketMemoryManager', self)
+
+[TARGET] backend_v2\layer21_research\research_manager.py:55 ResearchManager.register
+def register(self, registry: Any) -> None:
+    registry.register('Layer21 ResearchManager', self)
+
+========================================================================================================================
+3. EXACT SERVICE REGISTRATION / ACTIVE BINDING CANDIDATES
+========================================================================================================================
+[WARNING] [BINDING CANDIDATE] backend_v2\core\application.py:97
+    _get_service('runtime_manager')
+[WARNING] [BINDING CANDIDATE] backend_v2\core\application.py:107
+    _invoke_service('market_feed', 'startup', required=False)
+[WARNING] [BINDING CANDIDATE] backend_v2\core\application.py:108
+    _get_service('market_feed')
+[WARNING] [BINDING CANDIDATE] backend_v2\core\application.py:116
+    _invoke_service('subscription_manager', 'startup', required=False)
+[WARNING] [BINDING CANDIDATE] backend_v2\core\application.py:100
+    app_lifecycle.register(runtime_manager)
+[WARNING] [BINDING CANDIDATE] backend_v2\core\application.py:111
+    service_monitor.update_status('Broker', 'CONNECTED' if market_feed_running else 'AUTH_REQUIRED')
+[WARNING] [BINDING CANDIDATE] backend_v2\core\lifecycle.py:114
+    self.service_registry.get('replay_market_feed')
+[WARNING] [BINDING CANDIDATE] backend_v2\core\lifecycle.py:347
+    self.service_registry.get('market_feed')
+[WARNING] [BINDING CANDIDATE] backend_v2\core\lifecycle.py:354
+    self.service_registry.register('market_feed', market_feed)
+[WARNING] [BINDING CANDIDATE] backend_v2\core\lifecycle.py:355
+    self.dependency_container.register('market_feed', market_feed)
+[WARNING] [BINDING CANDIDATE] backend_v2\core\lifecycle.py:364
+    self.service_registry.get('subscription_manager')
+[WARNING] [BINDING CANDIDATE] backend_v2\core\lifecycle.py:367
+    self.service_registry.register('subscription_manager', subscription_manager)
+[WARNING] [BINDING CANDIDATE] backend_v2\core\lifecycle.py:368
+    self.dependency_container.register('subscription_manager', subscription_manager)
+[WARNING] [BINDING CANDIDATE] backend_v2\core\lifecycle.py:428
+    self.service_registry.register('runtime_manager', runtime_manager)
+[WARNING] [BINDING CANDIDATE] backend_v2\core\lifecycle.py:429
+    self.dependency_container.register('runtime_manager', runtime_manager)
+[WARNING] [BINDING CANDIDATE] backend_v2\core\lifecycle.py:130
+    self.service_registry.register('replay_market_feed', feed)
+[WARNING] [BINDING CANDIDATE] backend_v2\core\lifecycle.py:131
+    self.dependency_container.register('replay_market_feed', feed)
+[WARNING] [BINDING CANDIDATE] backend_v2\core\lifecycle.py:384
+    market_status_service.initialize(kite_client=getattr(market_feed, 'kite', None), snapshot_service=market_snapshot_service)
+[WARNING] [BINDING CANDIDATE] backend_v2\services\shadow_dashboard_service.py:250
+    services.get('market_feed')
+
+[WARNING] 4 binding candidates recovered for 'runtime_manager'.
+
+[WARNING] 11 binding candidates recovered for 'market_feed'.
+
+[WARNING] 4 binding candidates recovered for 'subscription_manager'.
+
+========================================================================================================================
+4. EXACT DynamicSubscriptionManager IMPLEMENTATION MAP
+========================================================================================================================
+
+[IMPLEMENTATION] backend_v2\layer1_market\sub_clean.py
+    class line=24
+    startup line=164
+[PASS] startup() uses self._running.
+[WARNING] startup() performs WebSocket subscription.
+[WARNING] startup() creates async task.
+[WARNING] startup() creates thread.
+
+[IMPLEMENTATION] backend_v2\layer1_market\subscription_manager.py
+    class line=27
+    startup line=145
+[PASS] startup() uses self._running.
+[WARNING] startup() performs WebSocket subscription.
+[WARNING] startup() creates async task.
+[WARNING] startup() creates thread.
+[INFO] DynamicSubscriptionManager implementations=2
+
+========================================================================================================================
+5. EXACT ACTIVATION STATE MUTATION TRACE
+========================================================================================================================
+[WARNING] [STATE WRITE] backend_v2\layer1_market\market_feed.py:131 __init__
+    state=self.running
+    self.running: bool = False
+[WARNING] [STATE WRITE] backend_v2\layer1_market\market_feed.py:343 start
+    state=self.running
+    self.running = True
+[WARNING] [STATE WRITE] backend_v2\layer1_market\market_feed.py:350 start
+    state=self.running
+    self.running = False
+[WARNING] [STATE WRITE] backend_v2\layer1_market\market_feed.py:356 start
+    state=self.running
+    self.running = False
+[WARNING] [STATE WRITE] backend_v2\layer1_market\market_feed.py:362 start
+    state=self.running
+    self.running = False
+[WARNING] [STATE WRITE] backend_v2\layer1_market\market_feed.py:381 stop
+    state=self.running
+    self.running = False
+[WARNING] [STATE WRITE] backend_v2\layer1_market\market_snapshot_service.py:45 __init__
+    state=self._running
+    self._running = False
+[WARNING] [STATE WRITE] backend_v2\layer1_market\market_snapshot_service.py:51 start
+    state=self._running
+    self._running = True
+[WARNING] [STATE WRITE] backend_v2\layer1_market\market_snapshot_service.py:58 stop
+    state=self._running
+    self._running = False
+[WARNING] [STATE WRITE] backend_v2\layer1_market\sub_clean.py:44 __init__
+    state=self._running
+    self._running = False
+[WARNING] [STATE WRITE] backend_v2\layer1_market\sub_clean.py:171 startup
+    state=self._running
+    self._running = True
+[WARNING] [STATE WRITE] backend_v2\layer1_market\sub_clean.py:273 disconnect
+    state=self._running
+    self._running = False
+[WARNING] [STATE WRITE] backend_v2\layer1_market\subscription_manager.py:54 __init__
+    state=self._running
+    self._running = False
+[WARNING] [STATE WRITE] backend_v2\layer1_market\subscription_manager.py:152 startup
+    state=self._running
+    self._running = True
+[WARNING] [STATE WRITE] backend_v2\layer1_market\subscription_manager.py:286 disconnect
+    state=self._running
+    self._running = False
+[WARNING] [STATE WRITE] backend_v2\layer2_runtime\heartbeat.py:20 __init__
+    state=self.running
+    self.running = False
+[WARNING] [STATE WRITE] backend_v2\layer2_runtime\heartbeat.py:36 start
+    state=self.running
+    self.running = True
+[WARNING] [STATE WRITE] backend_v2\layer2_runtime\heartbeat.py:72 stop
+    state=self.running
+    self.running = False
+[WARNING] [STATE WRITE] backend_v2\layer2_runtime\runtime_manager.py:19 __init__
+    state=self.status_value
+    self.status_value = 'NOT_STARTED'
+[WARNING] [STATE WRITE] backend_v2\layer2_runtime\runtime_manager.py:29 initialize
+    state=self.status_value
+    self.status_value = 'READY'
+[WARNING] [STATE WRITE] backend_v2\layer2_runtime\runtime_manager.py:40 start
+    state=self.status_value
+    self.status_value = 'RUNNING'
+[WARNING] [STATE WRITE] backend_v2\layer2_runtime\runtime_manager.py:51 pause
+    state=self.status_value
+    self.status_value = 'PAUSED'
+[WARNING] [STATE WRITE] backend_v2\layer2_runtime\runtime_manager.py:65 resume
+    state=self.status_value
+    self.status_value = 'RUNNING'
+[WARNING] [STATE WRITE] backend_v2\layer2_runtime\runtime_manager.py:77 stop
+    state=self.status_value
+    self.status_value = 'STOPPED'
+[WARNING] [STATE WRITE] backend_v2\layer5_scanners\scanner_manager.py:69 __init__
+    state=self._running
+    self._running = False
+[WARNING] [STATE WRITE] backend_v2\layer5_scanners\scanner_manager.py:123 initialize
+    state=self._running
+    self._running = True
+[WARNING] [STATE WRITE] backend_v2\layer5_scanners\scanner_manager.py:129 start
+    state=self._running
+    self._running = True
+[WARNING] [STATE WRITE] backend_v2\layer5_scanners\scanner_manager.py:138 stop
+    state=self._running
+    self._running = False
+[WARNING] [STATE WRITE] backend_v2\layer9_execution\order_monitor.py:63 __init__
+    state=self._running
+    self._running = False
+[WARNING] [STATE WRITE] backend_v2\layer9_execution\order_monitor.py:74 start
+    state=self._running
+    self._running = True
+[WARNING] [STATE WRITE] backend_v2\layer9_execution\order_monitor.py:85 stop
+    state=self._running
+    self._running = False
+[WARNING] [STATE WRITE] backend_v2\layer9_execution\order_status_poller.py:53 __init__
+    state=self._running
+    self._running = False
+[WARNING] [STATE WRITE] backend_v2\layer9_execution\order_status_poller.py:74 start
+    state=self._running
+    self._running = True
+[WARNING] [STATE WRITE] backend_v2\layer9_execution\order_status_poller.py:83 stop
+    state=self._running
+    self._running = False
+[WARNING] [STATE WRITE] backend_v2\layer9_execution\position_synchronizer.py:54 __init__
+    state=self._running
+    self._running = False
+[WARNING] [STATE WRITE] backend_v2\layer9_execution\position_synchronizer.py:65 start
+    state=self._running
+    self._running = True
+[WARNING] [STATE WRITE] backend_v2\layer9_execution\position_synchronizer.py:76 stop
+    state=self._running
+    self._running = False
+[WARNING] [STATE WRITE] backend_v2\mock_market\market_feed.py:14 __init__
+    state=self.running
+    self.running = False
+[WARNING] [STATE WRITE] backend_v2\mock_market\market_feed.py:21 startup
+    state=self.running
+    self.running = True
+[WARNING] [STATE WRITE] backend_v2\mock_market\market_feed.py:25 stop
+    state=self.running
+    self.running = False
+
+========================================================================================================================
+6. EXACT WEBSOCKET START CONTROL FLOW
+========================================================================================================================
+
+[TARGET] backend_v2\layer1_market\market_feed.py:334
+[FLOW 03] line=338
+    print(f'\n[DIAG:ws.start] CALLED running={self.running} api_key_set={settings.KITE_API_KEY is not None} thread={threading.current_thread().name}')
+[FLOW 04] line=339
+    if self.running:
+    logger.warning('⚠️ WebSocket already running')
+    return True
+[FLOW 05] line=343
+    self.running = True
+[FLOW 08] line=347
+    print(f'[DIAG:ws.start] Calling _validate_session...')
+[FLOW 09] line=348
+    if not self._validate_session():
+    print(f'[DIAG:ws.start] FAILED at _validate_session')
+    self.running = False
+    return False
+[FLOW 10] line=353
+    print(f'[DIAG:ws.start] _validate_session OK, calling _create_ticker...')
+[FLOW 11] line=354
+    if not self._create_ticker():
+    print(f'[DIAG:ws.start] FAILED at _create_ticker')
+    self.running = False
+    return False
+[FLOW 12] line=359
+    print(f'[DIAG:ws.start] _create_ticker OK, calling _connect_with_timeout...')
+[FLOW 13] line=360
+    if not self._connect_with_timeout():
+    print(f'[DIAG:ws.start] FAILED at _connect_with_timeout')
+    self.running = False
+    self._set_connection_state(ConnectionState.FAILED)
+    return False
+[FLOW 15] line=367
+    self._start_health_monitor()
+[FLOW 17] line=369
+    return True
+
+========================================================================================================================
+7. EXACT RuntimeManager.initialize STATE TRANSITION
+========================================================================================================================
+
+[TARGET] backend_v2\layer2_runtime\runtime_manager.py:21
+[FLOW 00] line=22
+    if self.status_value != 'NOT_STARTED':
+    return
+[FLOW 01] line=24
+    if self.runtime_state:
+    self.runtime_state.boot_time = time.time()
+    self.runtime_state.runtime_mode = 'INITIALIZED'
+    self.runtime_state.overall_health = 'INITIALIZED'
+    self.runtime_state.touch()
+[FLOW 02] line=29
+    self.status_value = 'READY'
+[FLOW 03] line=30
+    if self.service_monitor:
+    self.service_monitor.update_status('RuntimeManager', 'INITIALIZED')
+
+========================================================================================================================
+8. APPLICATION ENTRY -> SCHEDULED MARKET_OPEN ORDER
+========================================================================================================================
+[WARNING] [APPLICATION] backend_v2\core\application.py:107
+    _invoke_service('market_feed', 'startup', required=False)
+[WARNING] [APPLICATION] backend_v2\core\application.py:108
+    _get_service('market_feed')
+[WARNING] [APPLICATION] backend_v2\core\application.py:116
+    _invoke_service('subscription_manager', 'startup', required=False)
+[WARNING] [APPLICATION] backend_v2\core\application.py:109
+    bool(getattr(market_feed, 'is_running', False))
+[WARNING] [APPLICATION] backend_v2\core\application.py:111
+    service_monitor.update_status('Broker', 'CONNECTED' if market_feed_running else 'AUTH_REQUIRED')
+[WARNING] [APPLICATION] backend_v2\core\application.py:112
+    service_monitor.services.setdefault('Broker', {}).update({'connected': market_feed_running, 'startup_invoked': market_feed_start_invoked})
+[WARNING] [APPLICATION] backend_v2\core\application.py:134
+    runtime_manager.start()
+[WARNING] [APPLICATION] backend_v2\core\application.py:135
+    logger.info('Startup runtime_manager.start() completed')
+[WARNING] [APPLICATION] backend_v2\core\application.py:102
+    runtime_manager.initialize()
+[WARNING] [APPLICATION] backend_v2\core\application.py:103
+    logger.info('Startup runtime_manager.initialize() completed')
+[WARNING] [APPLICATION] backend_v2\core\application.py:109
+    getattr(market_feed, 'is_running', False)
+[WARNING] [MARKET_OPEN] backend_v2\layer2_runtime\scheduler_runtime.py:64
+    self._invoke('runtime_manager', 'initialize')
+[WARNING] [MARKET_OPEN] backend_v2\layer2_runtime\scheduler_runtime.py:65
+    self._invoke('market_feed', 'startup')
+[WARNING] [MARKET_OPEN] backend_v2\layer2_runtime\scheduler_runtime.py:66
+    self._invoke('subscription_manager', 'startup')
+
+========================================================================================================================
+9. EXACT GUARD CONDITION + INITIAL STATE ANALYSIS
+========================================================================================================================
+
+[GUARD] backend_v2\layer1_market\market_feed.py:339 start
+    if self.running:
+    logger.warning('⚠️ WebSocket already running')
+    return True
+[PASS] WebSocket guard explicitly references self.running.
+
+[GUARD] backend_v2\layer1_market\market_feed.py:348 start
+    if not self._validate_session():
+    print(f'[DIAG:ws.start] FAILED at _validate_session')
+    self.running = False
+    return False
+[PASS] WebSocket guard explicitly references self.running.
+
+[GUARD] backend_v2\layer1_market\market_feed.py:354 start
+    if not self._create_ticker():
+    print(f'[DIAG:ws.start] FAILED at _create_ticker')
+    self.running = False
+    return False
+[PASS] WebSocket guard explicitly references self.running.
+
+[GUARD] backend_v2\layer1_market\market_feed.py:360 start
+    if not self._connect_with_timeout():
+    print(f'[DIAG:ws.start] FAILED at _connect_with_timeout')
+    self.running = False
+    self._set_connection_state(ConnectionState.FAILED)
+    return False
+[PASS] WebSocket guard explicitly references self.running.
+
+[GUARD] backend_v2\layer1_market\market_feed.py:407 connect
+    if not self.running:
+    self.start()
+[PASS] WebSocket guard explicitly references self.running.
+
+[GUARD] backend_v2\layer1_market\market_feed.py:450 _on_close
+    if self.running:
+    self._trigger_reconnect()
+[PASS] WebSocket guard explicitly references self.running.
+
+[GUARD] backend_v2\layer1_market\market_feed.py:460 _on_error
+    if self.running:
+    self._trigger_reconnect()
+[PASS] WebSocket guard explicitly references self.running.
+
+[GUARD] backend_v2\layer1_market\market_snapshot_service.py:56 stop
+    if not self._running:
+    return
+[PASS] Subscription guard explicitly references self._running.
+
+[GUARD] backend_v2\layer1_market\sub_clean.py:167 startup
+    if self._running:
+    logger.warning('Subscription manager already running')
+    return
+[PASS] Subscription guard explicitly references self._running.
+
+[GUARD] backend_v2\layer1_market\sub_clean.py:269 disconnect
+    if not self._running:
+    logger.warning('Subscription manager not running')
+    return
+[PASS] Subscription guard explicitly references self._running.
+
+[GUARD] backend_v2\layer1_market\subscription_manager.py:148 startup
+    if self._running:
+    logger.warning('Subscription manager already running')
+    return
+[PASS] Subscription guard explicitly references self._running.
+
+[GUARD] backend_v2\layer1_market\subscription_manager.py:282 disconnect
+    if not self._running:
+    logger.warning('Subscription manager not running')
+    return
+[PASS] Subscription guard explicitly references self._running.
+
+[GUARD] backend_v2\layer2_runtime\heartbeat.py:28 start
+    if self.running:
+    return
+[PASS] WebSocket guard explicitly references self.running.
+
+[GUARD] backend_v2\layer2_runtime\runtime_manager.py:22 initialize
+    if self.status_value != 'NOT_STARTED':
+    return
+[PASS] RuntimeManager guard explicitly references NOT_STARTED.
+
+[GUARD] backend_v2\layer2_runtime\runtime_manager.py:34 start
+    if self.status_value == 'RUNNING':
+    return
+
+[GUARD] backend_v2\layer2_runtime\runtime_manager.py:59 resume
+    if self.status_value != 'PAUSED':
+    return
+
+[GUARD] backend_v2\layer5_scanners\scanner_manager.py:122 initialize
+    if not self._running:
+    self._running = True
+    logger.info('ScannerManager.initialize() activated Layer 5 runtime')
+[PASS] Subscription guard explicitly references self._running.
+
+[GUARD] backend_v2\layer5_scanners\scanner_manager.py:452 handle_feature_vector
+    if not self._running:
+    return
+[PASS] Subscription guard explicitly references self._running.
+
+[GUARD] backend_v2\layer9_execution\order_monitor.py:72 start
+    if self._running:
+    return
+[PASS] Subscription guard explicitly references self._running.
+
+[GUARD] backend_v2\layer9_execution\order_status_poller.py:72 start
+    if self._running:
+    return
+[PASS] Subscription guard explicitly references self._running.
+
+[GUARD] backend_v2\layer9_execution\position_synchronizer.py:63 start
+    if self._running:
+    return
+[PASS] Subscription guard explicitly references self._running.
+
+========================================================================================================================
+10. CROSS-ENTRY SECOND INVOCATION PROOF
+========================================================================================================================
+
+[TARGET] runtime_manager.initialize
+[WARNING] RuntimeManager.status_value has production state writes.
+    backend_v2\layer2_runtime\runtime_manager.py:19 __init__ self.status_value = 'NOT_STARTED'
+    backend_v2\layer2_runtime\runtime_manager.py:29 initialize self.status_value = 'READY'
+    backend_v2\layer2_runtime\runtime_manager.py:40 start self.status_value = 'RUNNING'
+    backend_v2\layer2_runtime\runtime_manager.py:51 pause self.status_value = 'PAUSED'
+    backend_v2\layer2_runtime\runtime_manager.py:65 resume self.status_value = 'RUNNING'
+    backend_v2\layer2_runtime\runtime_manager.py:77 stop self.status_value = 'STOPPED'
+[PASS] RuntimeManager has a guard based on status_value.
+[WARNING] RuntimeManager second-entry suppression depends on startup reaching the state write before market_open executes.
+
+[TARGET] market_feed.startup
+[WARNING] WebSocket running state has production writes.
+    backend_v2\layer1_market\market_feed.py:131 __init__ self.running: bool = False
+    backend_v2\layer1_market\market_feed.py:343 start self.running = True
+    backend_v2\layer1_market\market_feed.py:350 start self.running = False
+    backend_v2\layer1_market\market_feed.py:356 start self.running = False
+    backend_v2\layer1_market\market_feed.py:362 start self.running = False
+    backend_v2\layer1_market\market_feed.py:381 stop self.running = False
+    backend_v2\layer2_runtime\heartbeat.py:20 __init__ self.running = False
+    backend_v2\layer2_runtime\heartbeat.py:36 start self.running = True
+    backend_v2\layer2_runtime\heartbeat.py:72 stop self.running = False
+    backend_v2\mock_market\market_feed.py:14 __init__ self.running = False
+    backend_v2\mock_market\market_feed.py:21 startup self.running = True
+    backend_v2\mock_market\market_feed.py:25 stop self.running = False
+[PASS] WebSocket start has a running-state guard.
+[WARNING] WebSocket duplicate suppression depends on self.running being TRUE at second entry.
+
+[TARGET] subscription_manager.startup
+[WARNING] Multiple DynamicSubscriptionManager implementations prevent a unique side-effect conclusion.
+[WARNING] Subscription manager running state has production writes.
+    backend_v2\layer1_market\market_snapshot_service.py:45 __init__ self._running = False
+    backend_v2\layer1_market\market_snapshot_service.py:51 start self._running = True
+    backend_v2\layer1_market\market_snapshot_service.py:58 stop self._running = False
+    backend_v2\layer1_market\sub_clean.py:44 __init__ self._running = False
+    backend_v2\layer1_market\sub_clean.py:171 startup self._running = True
+    backend_v2\layer1_market\sub_clean.py:273 disconnect self._running = False
+    backend_v2\layer1_market\subscription_manager.py:54 __init__ self._running = False
+    backend_v2\layer1_market\subscription_manager.py:152 startup self._running = True
+    backend_v2\layer1_market\subscription_manager.py:286 disconnect self._running = False
+    backend_v2\layer5_scanners\scanner_manager.py:69 __init__ self._running = False
+    backend_v2\layer5_scanners\scanner_manager.py:123 initialize self._running = True
+    backend_v2\layer5_scanners\scanner_manager.py:129 start self._running = True
+    backend_v2\layer5_scanners\scanner_manager.py:138 stop self._running = False
+    backend_v2\layer9_execution\order_monitor.py:63 __init__ self._running = False
+    backend_v2\layer9_execution\order_monitor.py:74 start self._running = True
+    backend_v2\layer9_execution\order_monitor.py:85 stop self._running = False
+    backend_v2\layer9_execution\order_status_poller.py:53 __init__ self._running = False
+    backend_v2\layer9_execution\order_status_poller.py:74 start self._running = True
+    backend_v2\layer9_execution\order_status_poller.py:83 stop self._running = False
+    backend_v2\layer9_execution\position_synchronizer.py:54 __init__ self._running = False
+    backend_v2\layer9_execution\position_synchronizer.py:65 start self._running = True
+    backend_v2\layer9_execution\position_synchronizer.py:76 stop self._running = False
+[PASS] Subscription manager startup has a self._running guard.
+
+========================================================================================================================
+11. ACTIVE SERVICE BINDING DECISION
+========================================================================================================================
+
+[TARGET] runtime_manager
+[WARNING] 4 binding candidates recovered.
+
+[TARGET] market_feed
+[WARNING] 11 binding candidates recovered.
+
+[TARGET] subscription_manager
+[WARNING] 4 binding candidates recovered.
+
+[WARNING] DynamicSubscriptionManager implementation ambiguity remains.
+
+========================================================================================================================
+12. B9.7.2M FINAL ARCHITECTURAL CLASSIFICATION
+========================================================================================================================
+[WARNING] Service implementation binding remains ambiguous.
+[WARNING] STATUS: SECOND_ENTRY_GUARD_PROOF_BLOCKED_BY_BINDING_AMBIGUITY
+
+========================================================================================================================
+13. REPORT / SAFETY
+========================================================================================================================
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_7_2m_exact_active_binding_state_mutation_second_entry_trace_report.txt
+
+SAFETY:
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No scheduler startup.
+[PASS] No scheduler resume.
+[PASS] No RuntimeManager execution.
+[PASS] No SchedulerRuntime execution.
+[PASS] No WebSocket connection.
+[PASS] No broker contact.
+[PASS] No market-data request.
+[PASS] No live order.
+[PASS] No source modification.
+
+[INFO] FINAL STATUS : SECOND_ENTRY_GUARD_PROOF_BLOCKED_BY_BINDING_AMBIGUITY

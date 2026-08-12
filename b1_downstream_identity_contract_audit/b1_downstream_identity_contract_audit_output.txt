@@ -1,0 +1,1095 @@
+B1 DOWNSTREAM IDENTITY CONTRACT AUDIT
+==============================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Timestamp  : 2026-08-12T11:02:38.791396
+MODE       : READ-ONLY
+RUNTIME    : NOT STARTED
+BROKER     : NOT CONTACTED
+WEBSOCKET  : NOT STARTED
+MARKET DATA: NOT REQUESTED
+
+==============================================================================================================
+1. DOWNSTREAM PYTHON FILE DISCOVERY
+==============================================================================================================
+
+Python files inspected: 174
+
+==============================================================================================================
+2. IDENTITY FIELD USAGE BY FILE
+==============================================================================================================
+
+
+decision_trace_id: 7 files
+  backend_v2\layer7_signals\signal_manager.py
+  backend_v2\layer9_execution\execution_manager.py
+  backend_v2\layer10_outcomes\learning_dataset_builder.py
+  backend_v2\layer10_outcomes\outcome_runtime.py
+  backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+  backend_v2\tests\test_phase2c_b5_entry_contract.py
+
+decision_artifact_id: 2 files
+  backend_v2\layer7_signals\signal_manager.py
+  backend_v2\tests\test_phase2c_b5_entry_contract.py
+
+trace_id: 20 files
+  backend_v2\layer7_signals\signal_engine.py
+  backend_v2\layer7_signals\signal_manager.py
+  backend_v2\layer8_risk\liquidity_filter.py
+  backend_v2\layer8_risk\risk_engine.py
+  backend_v2\layer8_risk\risk_manager.py
+  backend_v2\layer9_execution\execution_engine.py
+  backend_v2\layer9_execution\execution_manager.py
+  backend_v2\layer9_execution\execution_result.py
+  backend_v2\layer10_outcomes\learning_dataset_builder.py
+  backend_v2\layer10_outcomes\outcome_manager.py
+  backend_v2\layer10_outcomes\outcome_runtime.py
+  backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+  backend_v2\tests\test_engine_trace_observability.py
+  backend_v2\tests\test_engine_trace_report.py
+  backend_v2\tests\test_layer8_risk.py
+  backend_v2\tests\test_phase2b_decision_trace.py
+  backend_v2\tests\test_phase2c_b1_full_chain.py
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+  backend_v2\tests\test_phase2c_b5_entry_contract.py
+  backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+
+lifecycle_trace_id: 8 files
+  backend_v2\layer7_signals\signal_manager.py
+  backend_v2\layer10_outcomes\learning_dataset_builder.py
+  backend_v2\layer10_outcomes\outcome_runtime.py
+  backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+  backend_v2\tests\test_phase2b_decision_trace.py
+  backend_v2\tests\test_phase2c_b1_full_chain.py
+  backend_v2\tests\test_phase2c_b5_entry_contract.py
+  backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+
+execution_identity: 9 files
+  backend_v2\layer9_execution\execution_engine.py
+  backend_v2\layer9_execution\execution_manager.py
+  backend_v2\layer9_execution\execution_result.py
+  backend_v2\layer10_outcomes\learning_dataset_builder.py
+  backend_v2\layer10_outcomes\outcome_runtime.py
+  backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+  backend_v2\tests\test_phase2c_b1_full_chain.py
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+  backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+
+execution_id: 9 files
+  backend_v2\layer9_execution\execution_engine.py
+  backend_v2\layer9_execution\execution_manager.py
+  backend_v2\layer9_execution\execution_result.py
+  backend_v2\layer10_outcomes\learning_dataset_builder.py
+  backend_v2\layer10_outcomes\outcome_runtime.py
+  backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+  backend_v2\tests\test_phase2c_b1_full_chain.py
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+  backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+
+prediction_id: 15 files
+  backend_v2\layer10_outcomes\learning_dataset_builder.py
+  backend_v2\layer10_outcomes\outcome_evaluator.py
+  backend_v2\layer10_outcomes\outcome_manager.py
+  backend_v2\layer10_outcomes\outcome_runtime.py
+  backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+  backend_v2\layer10_outcomes\prediction_tracker.py
+  backend_v2\layer10_outcomes\shadow_report_generator.py
+  backend_v2\tests\test_layer10_outcomes.py
+  backend_v2\tests\test_layer11_analytics.py
+  backend_v2\tests\test_layer12_patterns.py
+  backend_v2\tests\test_phase2c_b1_full_chain.py
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+  backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+  backend_v2\tests\test_shadow_prediction_validation.py
+  backend_v2\tests\test_shadow_trading.py
+
+order_id: 24 files
+  backend_v2\layer9_execution\broker_router.py
+  backend_v2\layer9_execution\execution_engine.py
+  backend_v2\layer9_execution\execution_manager.py
+  backend_v2\layer9_execution\execution_monitor.py
+  backend_v2\layer9_execution\execution_result.py
+  backend_v2\layer9_execution\order_builder.py
+  backend_v2\layer9_execution\order_manager.py
+  backend_v2\layer9_execution\order_monitor.py
+  backend_v2\layer9_execution\order_router.py
+  backend_v2\layer9_execution\order_status_poller.py
+  backend_v2\layer9_execution\order_status_tracker.py
+  backend_v2\layer9_execution\position_manager.py
+  backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+  backend_v2\tests\test_compat_adapter.py
+  backend_v2\tests\test_execution_metadata_integrity.py
+  backend_v2\tests\test_phase2b_decision_trace.py
+  backend_v2\tests\test_phase2c_b1_full_chain.py
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+  backend_v2\tests\test_shadow_trading.py
+  backend_v2\tests\engines\test_specialized_adapters.py
+  backend_v2\tests\priority6_failure\mock_broker.py
+  backend_v2\tests\priority6_failure\test_broker_isolation.py
+  backend_v2\tests\priority6_failure\test_execution_failures.py
+  backend_v2\tests\priority6_failure\test_order_validation_failures.py
+
+broker_order_id: 5 files
+  backend_v2\layer9_execution\execution_engine.py
+  backend_v2\layer9_execution\execution_manager.py
+  backend_v2\layer9_execution\order_manager.py
+  backend_v2\layer9_execution\order_monitor.py
+  backend_v2\layer9_execution\order_status_tracker.py
+
+exchange_order_id: 5 files
+  backend_v2\layer9_execution\broker_router.py
+  backend_v2\layer9_execution\execution_engine.py
+  backend_v2\layer9_execution\execution_manager.py
+  backend_v2\layer9_execution\order_monitor.py
+  backend_v2\layer9_execution\order_status_tracker.py
+
+==============================================================================================================
+3. EVENT → IDENTITY FIELD MATRIX
+==============================================================================================================
+
+
+EVENT: SIGNAL_GENERATED_EVENT
+  backend_v2\layer7_signals\signal_manager.py
+      identities: decision_trace_id, decision_artifact_id, trace_id, lifecycle_trace_id
+  backend_v2\layer8_risk\risk_manager.py
+      identities: trace_id
+  backend_v2\tests\test_engine_trace_report.py
+      identities: trace_id
+  backend_v2\tests\test_layer8_risk.py
+      identities: trace_id
+  backend_v2\tests\test_phase2c_b5_entry_contract.py
+      identities: decision_trace_id, decision_artifact_id, trace_id, lifecycle_trace_id
+  backend_v2\tests\test_shadow_trading.py
+      identities: prediction_id, order_id
+
+EVENT: RISK_ENGINE_INVOKED
+  backend_v2\layer8_risk\risk_manager.py
+      identities: trace_id
+
+EVENT: RISK_APPROVED_EVENT
+  backend_v2\layer8_risk\liquidity_filter.py
+      identities: trace_id
+  backend_v2\layer8_risk\risk_manager.py
+      identities: trace_id
+  backend_v2\layer9_execution\execution_manager.py
+      identities: decision_trace_id, trace_id, execution_identity, execution_id, order_id, broker_order_id, exchange_order_id
+  backend_v2\tests\test_engine_trace_report.py
+      identities: trace_id
+  backend_v2\tests\test_layer8_risk.py
+      identities: trace_id
+
+EVENT: RISK_BLOCKED_EVENT
+  backend_v2\layer8_risk\risk_manager.py
+      identities: trace_id
+  backend_v2\tests\test_engine_trace_observability.py
+      identities: trace_id
+  backend_v2\tests\test_engine_trace_report.py
+      identities: trace_id
+
+EVENT: EXECUTION_CREATED_EVENT
+  backend_v2\layer9_execution\execution_manager.py
+      identities: decision_trace_id, trace_id, execution_identity, execution_id, order_id, broker_order_id, exchange_order_id
+  backend_v2\tests\test_engine_trace_report.py
+      identities: trace_id
+
+EVENT: POSITION_OPENED_EVENT
+  backend_v2\layer9_execution\execution_manager.py
+      identities: decision_trace_id, trace_id, execution_identity, execution_id, order_id, broker_order_id, exchange_order_id
+  backend_v2\layer9_execution\order_status_tracker.py
+      identities: order_id, broker_order_id, exchange_order_id
+  backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+      identities: decision_trace_id, trace_id, lifecycle_trace_id, execution_identity, execution_id, prediction_id, order_id
+  backend_v2\tests\test_phase2c_b1_full_chain.py
+      identities: trace_id, lifecycle_trace_id, execution_identity, execution_id, prediction_id, order_id
+
+EVENT: PREDICTION_EVALUATED_EVENT
+  backend_v2\layer10_outcomes\outcome_evaluator.py
+      identities: prediction_id
+  backend_v2\layer10_outcomes\outcome_runtime.py
+      identities: decision_trace_id, trace_id, lifecycle_trace_id, execution_identity, execution_id, prediction_id
+  backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+      identities: decision_trace_id, trace_id, lifecycle_trace_id, execution_identity, execution_id, prediction_id, order_id
+  backend_v2\tests\test_layer10_outcomes.py
+      identities: prediction_id
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+      identities: decision_trace_id, trace_id, execution_identity, execution_id, prediction_id, order_id
+  backend_v2\tests\test_shadow_prediction_validation.py
+      identities: prediction_id
+
+EVENT: OUTCOME_RECORDED_EVENT
+  backend_v2\layer10_outcomes\outcome_evaluator.py
+      identities: prediction_id
+  backend_v2\tests\test_layer11_analytics.py
+      identities: prediction_id
+  backend_v2\tests\test_layer12_patterns.py
+      identities: prediction_id
+
+EVENT: OUTCOME_RESOLVED_EVENT
+  backend_v2\layer10_outcomes\outcome_manager.py
+      identities: trace_id, prediction_id
+
+==============================================================================================================
+4. LAYER 8 → LAYER 9 IDENTITY CARRIER
+==============================================================================================================
+
+
+LAYER 8 IDENTITY REFERENCES:
+backend_v2\layer8_risk\liquidity_filter.py:95 [trace_id] trace_id = payload.get("trace_id")
+backend_v2\layer8_risk\liquidity_filter.py:130 [trace_id] "trace_id": trace_id,
+backend_v2\layer8_risk\risk_engine.py:304 [trace_id] # Input trace_id extraction (Signal or dict contract)
+backend_v2\layer8_risk\risk_engine.py:307 [trace_id] def _extract_trace_id(payload: Signal | dict[str, Any]) -> str:
+backend_v2\layer8_risk\risk_engine.py:308 [trace_id] """Safely extract the inbound trace_id from either input contract.
+backend_v2\layer8_risk\risk_engine.py:310 [trace_id] The canonical ``Signal`` dataclass exposes ``trace_id`` as an
+backend_v2\layer8_risk\risk_engine.py:312 [trace_id] This helper never generates a new trace_id and preserves the exact
+backend_v2\layer8_risk\risk_engine.py:313 [trace_id] pipeline-integrity semantics: an absent trace_id yields "" and is
+backend_v2\layer8_risk\risk_engine.py:317 [trace_id] return str(payload.get("trace_id") or payload.get("decision_trace") or "")
+backend_v2\layer8_risk\risk_engine.py:318 [trace_id] return str(getattr(payload, "trace_id", None) or getattr(payload, "decision_trace", None) or "")
+backend_v2\layer8_risk\risk_engine.py:422 [trace_id] trace_id=self._extract_trace_id(payload),
+backend_v2\layer8_risk\risk_manager.py:101 [trace_id] # Extract symbol and trace_id
+backend_v2\layer8_risk\risk_manager.py:103 [trace_id] trace_id = None
+backend_v2\layer8_risk\risk_manager.py:106 [trace_id] trace_id = payload.get("trace_id")
+backend_v2\layer8_risk\risk_manager.py:109 [trace_id] trace_id = getattr(payload, "trace_id", None)
+backend_v2\layer8_risk\risk_manager.py:111 [trace_id] # ── Strict trace_id enforcement ──────────────────────────────
+backend_v2\layer8_risk\risk_manager.py:112 [trace_id] # Never generate a new trace_id at Layer 8. If the upstream payload
+backend_v2\layer8_risk\risk_manager.py:114 [trace_id] if not trace_id:
+backend_v2\layer8_risk\risk_manager.py:116 [trace_id] "Missing trace_id in SIGNAL_GENERATED_EVENT for symbol=%s — rejecting payload",
+backend_v2\layer8_risk\risk_manager.py:123 [trace_id] "reasons": ["missing trace_id — pipeline integrity failure"],
+backend_v2\layer8_risk\risk_manager.py:127 [trace_id] "reason": "missing trace_id",
+backend_v2\layer8_risk\risk_manager.py:129 [trace_id] "trace_id": None,
+backend_v2\layer8_risk\risk_manager.py:137 [trace_id] "trace_id": trace_id,
+backend_v2\layer8_risk\risk_manager.py:182 [trace_id] "trace_id": trace_id,
+backend_v2\layer8_risk\risk_manager.py:209 [trace_id] # Attach trace_id, rejection metadata, and full pipeline latencies to the decision
+backend_v2\layer8_risk\risk_manager.py:210 [trace_id] decision["trace_id"] = trace_id
+backend_v2\tests\test_layer8_risk.py:20 [trace_id] trace_id="test-trace-001",
+
+LAYER 9 IDENTITY REFERENCES:
+backend_v2\layer9_execution\broker_router.py:33 [order_id] # result contains order_id, exchange_order_id, status, broker, etc.
+backend_v2\layer9_execution\broker_router.py:33 [exchange_order_id] # result contains order_id, exchange_order_id, status, broker, etc.
+backend_v2\layer9_execution\broker_router.py:106 [order_id] order_id = f"sim-order-{abs(hash(symbol))}-{datetime.now(timezone.utc).strftime('%H%M%S')}"
+backend_v2\layer9_execution\broker_router.py:108 [order_id] "order_id": order_id,
+backend_v2\layer9_execution\broker_router.py:109 [order_id] "exchange_order_id": order_id,
+backend_v2\layer9_execution\broker_router.py:109 [exchange_order_id] "exchange_order_id": order_id,
+backend_v2\layer9_execution\broker_router.py:206 [order_id] - ``order_id``         — broker order ID
+backend_v2\layer9_execution\broker_router.py:207 [order_id] - ``exchange_order_id``— exchange order ID (may be same as order_id)
+backend_v2\layer9_execution\broker_router.py:207 [exchange_order_id] - ``exchange_order_id``— exchange order ID (may be same as order_id)
+backend_v2\layer9_execution\broker_router.py:220 [order_id] "order_id": None,
+backend_v2\layer9_execution\broker_router.py:221 [order_id] "exchange_order_id": None,
+backend_v2\layer9_execution\broker_router.py:221 [exchange_order_id] "exchange_order_id": None,
+backend_v2\layer9_execution\broker_router.py:243 [order_id] "order_id": None,
+backend_v2\layer9_execution\broker_router.py:244 [order_id] "exchange_order_id": None,
+backend_v2\layer9_execution\broker_router.py:244 [exchange_order_id] "exchange_order_id": None,
+backend_v2\layer9_execution\broker_router.py:267 [order_id] "order_id": None,
+backend_v2\layer9_execution\broker_router.py:268 [order_id] "exchange_order_id": None,
+backend_v2\layer9_execution\broker_router.py:268 [exchange_order_id] "exchange_order_id": None,
+backend_v2\layer9_execution\broker_router.py:278 [order_id] raw = {"order_id": str(raw)}
+backend_v2\layer9_execution\broker_router.py:280 [order_id] order_id = raw.get("order_id", "")
+backend_v2\layer9_execution\broker_router.py:281 [order_id] exchange_order_id = raw.get("exchange_order_id", raw.get("order_id", ""))
+backend_v2\layer9_execution\broker_router.py:281 [exchange_order_id] exchange_order_id = raw.get("exchange_order_id", raw.get("order_id", ""))
+backend_v2\layer9_execution\broker_router.py:284 [order_id] "order_id": order_id,
+backend_v2\layer9_execution\broker_router.py:285 [order_id] "exchange_order_id": exchange_order_id,
+backend_v2\layer9_execution\broker_router.py:285 [exchange_order_id] "exchange_order_id": exchange_order_id,
+backend_v2\layer9_execution\broker_router.py:295 [order_id] order_id,
+backend_v2\layer9_execution\execution_engine.py:13 [order_id] with the real ``broker_order_id`` and ``exchange_order_id``.
+backend_v2\layer9_execution\execution_engine.py:13 [broker_order_id] with the real ``broker_order_id`` and ``exchange_order_id``.
+backend_v2\layer9_execution\execution_engine.py:13 [exchange_order_id] with the real ``broker_order_id`` and ``exchange_order_id``.
+backend_v2\layer9_execution\execution_engine.py:76 [trace_id] # Phase 2C (B2): surface the canonical lifecycle trace_id from the
+backend_v2\layer9_execution\execution_engine.py:80 [trace_id] trace_id = payload.get("trace_id") if isinstance(payload, dict) else None
+backend_v2\layer9_execution\execution_engine.py:84 [trace_id] # from trace_id (lifecycle) and broker order ids. It is present even
+backend_v2\layer9_execution\execution_engine.py:86 [execution_identity] execution_identity = uuid.uuid4().hex
+backend_v2\layer9_execution\execution_engine.py:86 [execution_id] execution_identity = uuid.uuid4().hex
+backend_v2\layer9_execution\execution_engine.py:99 [trace_id] trace_id=trace_id,
+backend_v2\layer9_execution\execution_engine.py:100 [execution_identity] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:100 [execution_id] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:106 [trace_id] trace_id=trace_id,
+backend_v2\layer9_execution\execution_engine.py:107 [execution_identity] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:107 [execution_id] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:136 [trace_id] trace_id=trace_id,
+backend_v2\layer9_execution\execution_engine.py:137 [execution_identity] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:137 [execution_id] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:151 [trace_id] trace_id=trace_id,
+backend_v2\layer9_execution\execution_engine.py:152 [execution_identity] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:152 [execution_id] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:158 [order_id] routed_order_id = routed.get("order_id")
+backend_v2\layer9_execution\execution_engine.py:160 [order_id] routed_order_id, routed_status, metadata=routed
+backend_v2\layer9_execution\execution_engine.py:169 [trace_id] trace_id=trace_id,
+backend_v2\layer9_execution\execution_engine.py:170 [execution_identity] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:170 [execution_id] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:176 [order_id] broker_order_id=routed.get("order_id"),
+backend_v2\layer9_execution\execution_engine.py:176 [broker_order_id] broker_order_id=routed.get("order_id"),
+backend_v2\layer9_execution\execution_engine.py:177 [order_id] exchange_order_id=routed.get("exchange_order_id"),
+backend_v2\layer9_execution\execution_engine.py:177 [exchange_order_id] exchange_order_id=routed.get("exchange_order_id"),
+backend_v2\layer9_execution\execution_engine.py:181 [trace_id] trace_id=trace_id,
+backend_v2\layer9_execution\execution_engine.py:182 [execution_identity] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:182 [execution_id] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:191 [trace_id] trace_id=trace_id,
+backend_v2\layer9_execution\execution_engine.py:192 [execution_identity] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:192 [execution_id] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:260 [order_id] broker_order_id: str | None,
+backend_v2\layer9_execution\execution_engine.py:260 [broker_order_id] broker_order_id: str | None,
+backend_v2\layer9_execution\execution_engine.py:261 [order_id] exchange_order_id: str | None,
+backend_v2\layer9_execution\execution_engine.py:261 [exchange_order_id] exchange_order_id: str | None,
+backend_v2\layer9_execution\execution_engine.py:265 [trace_id] trace_id: str | None = None,
+backend_v2\layer9_execution\execution_engine.py:266 [execution_identity] execution_identity: str | None = None,
+backend_v2\layer9_execution\execution_engine.py:266 [execution_id] execution_identity: str | None = None,
+backend_v2\layer9_execution\execution_engine.py:273 [order_id] order_id=broker_order_id,
+backend_v2\layer9_execution\execution_engine.py:273 [broker_order_id] order_id=broker_order_id,
+backend_v2\layer9_execution\execution_engine.py:278 [order_id] "order_id": broker_order_id,
+backend_v2\layer9_execution\execution_engine.py:278 [broker_order_id] "order_id": broker_order_id,
+backend_v2\layer9_execution\execution_engine.py:279 [order_id] "exchange_order_id": exchange_order_id,
+backend_v2\layer9_execution\execution_engine.py:279 [exchange_order_id] "exchange_order_id": exchange_order_id,
+backend_v2\layer9_execution\execution_engine.py:285 [order_id] broker_order_id=broker_order_id,
+backend_v2\layer9_execution\execution_engine.py:285 [broker_order_id] broker_order_id=broker_order_id,
+backend_v2\layer9_execution\execution_engine.py:286 [order_id] exchange_order_id=exchange_order_id,
+backend_v2\layer9_execution\execution_engine.py:286 [exchange_order_id] exchange_order_id=exchange_order_id,
+backend_v2\layer9_execution\execution_engine.py:290 [trace_id] trace_id=trace_id,
+backend_v2\layer9_execution\execution_engine.py:291 [execution_identity] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:291 [execution_id] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:300 [trace_id] trace_id: str | None = None,
+backend_v2\layer9_execution\execution_engine.py:301 [execution_identity] execution_identity: str | None = None,
+backend_v2\layer9_execution\execution_engine.py:301 [execution_id] execution_identity: str | None = None,
+backend_v2\layer9_execution\execution_engine.py:308 [order_id] order_id=None,
+backend_v2\layer9_execution\execution_engine.py:313 [order_id] "order_id": None,
+backend_v2\layer9_execution\execution_engine.py:314 [order_id] "exchange_order_id": None,
+backend_v2\layer9_execution\execution_engine.py:314 [exchange_order_id] "exchange_order_id": None,
+backend_v2\layer9_execution\execution_engine.py:320 [order_id] broker_order_id=None,
+backend_v2\layer9_execution\execution_engine.py:320 [broker_order_id] broker_order_id=None,
+backend_v2\layer9_execution\execution_engine.py:321 [order_id] exchange_order_id=None,
+backend_v2\layer9_execution\execution_engine.py:321 [exchange_order_id] exchange_order_id=None,
+backend_v2\layer9_execution\execution_engine.py:325 [trace_id] trace_id=trace_id,
+backend_v2\layer9_execution\execution_engine.py:326 [execution_identity] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_engine.py:326 [execution_id] execution_identity=execution_identity,
+backend_v2\layer9_execution\execution_manager.py:93 [order_id] # Map order_id -> symbol to resolve positions when the symbol is ambiguous
+backend_v2\layer9_execution\execution_manager.py:142 [trace_id] trace_id = None
+backend_v2\layer9_execution\execution_manager.py:144 [trace_id] trace_id = payload.get("trace_id")
+backend_v2\layer9_execution\execution_manager.py:146 [trace_id] trace_id = getattr(payload, "trace_id", None)
+backend_v2\layer9_execution\execution_manager.py:169 [trace_id] gate_result["trace_id"] = trace_id
+backend_v2\layer9_execution\execution_manager.py:177 [trace_id] # from trace_id (lifecycle) and broker order ids. Forward it through
+backend_v2\layer9_execution\execution_manager.py:180 [execution_identity] execution_identity = getattr(execution, "execution_identity", None)
+backend_v2\layer9_execution\execution_manager.py:180 [execution_id] execution_identity = getattr(execution, "execution_identity", None)
+backend_v2\layer9_execution\execution_manager.py:207 [order_id] "order_id": execution.order_id,
+backend_v2\layer9_execution\execution_manager.py:212 [trace_id] "trace_id": trace_id,
+backend_v2\layer9_execution\execution_manager.py:213 [execution_identity] "execution_identity": execution_identity,
+backend_v2\layer9_execution\execution_manager.py:213 [execution_id] "execution_identity": execution_identity,
+backend_v2\layer9_execution\execution_manager.py:219 [order_id] order_id = execution.broker_order_id or execution.order_id
+backend_v2\layer9_execution\execution_manager.py:219 [broker_order_id] order_id = execution.broker_order_id or execution.order_id
+backend_v2\layer9_execution\execution_manager.py:220 [order_id] broker_order_id = execution.broker_order_id
+backend_v2\layer9_execution\execution_manager.py:220 [broker_order_id] broker_order_id = execution.broker_order_id
+backend_v2\layer9_execution\execution_manager.py:221 [order_id] exchange_order_id = execution.exchange_order_id
+backend_v2\layer9_execution\execution_manager.py:221 [exchange_order_id] exchange_order_id = execution.exchange_order_id
+backend_v2\layer9_execution\execution_manager.py:224 [order_id] if order_id:
+backend_v2\layer9_execution\execution_manager.py:225 [order_id] self._order_symbol_map[order_id] = execution.symbol
+backend_v2\layer9_execution\execution_manager.py:235 [trace_id] "trace_id": trace_id,
+backend_v2\layer9_execution\execution_manager.py:236 [execution_identity] "execution_identity": execution_identity,
+backend_v2\layer9_execution\execution_manager.py:236 [execution_id] "execution_identity": execution_identity,
+backend_v2\layer9_execution\execution_manager.py:238 [decision_trace_id] "decision_trace_id": payload.get("decision_trace_id"),
+backend_v2\layer9_execution\execution_manager.py:238 [trace_id] "decision_trace_id": payload.get("decision_trace_id"),
+backend_v2\layer9_execution\execution_manager.py:253 [trace_id] "trace_id": trace_id,
+backend_v2\layer9_execution\execution_manager.py:254 [execution_identity] "execution_identity": execution_identity,
+backend_v2\layer9_execution\execution_manager.py:254 [execution_id] "execution_identity": execution_identity,
+backend_v2\layer9_execution\execution_manager.py:256 [decision_trace_id] "decision_trace_id": getattr(payload, "decision_trace_id", None),
+backend_v2\layer9_execution\execution_manager.py:256 [trace_id] "decision_trace_id": getattr(payload, "decision_trace_id", None),
+backend_v2\layer9_execution\execution_manager.py:281 [order_id] "order_id": order_id,
+backend_v2\layer9_execution\execution_manager.py:282 [order_id] "broker_order_id": broker_order_id,
+backend_v2\layer9_execution\execution_manager.py:282 [broker_order_id] "broker_order_id": broker_order_id,
+backend_v2\layer9_execution\execution_manager.py:283 [order_id] "exchange_order_id": exchange_order_id,
+backend_v2\layer9_execution\execution_manager.py:283 [exchange_order_id] "exchange_order_id": exchange_order_id,
+backend_v2\layer9_execution\execution_manager.py:293 [trace_id] "trace_id": trace_id,
+backend_v2\layer9_execution\execution_manager.py:294 [execution_identity] "execution_identity": execution_identity,
+backend_v2\layer9_execution\execution_manager.py:294 [execution_id] "execution_identity": execution_identity,
+backend_v2\layer9_execution\execution_manager.py:308 [order_id] if order_id:
+backend_v2\layer9_execution\execution_manager.py:310 [order_id] order_id,
+backend_v2\layer9_execution\execution_manager.py:315 [order_id] "broker_order_id": broker_order_id,
+backend_v2\layer9_execution\execution_manager.py:315 [broker_order_id] "broker_order_id": broker_order_id,
+backend_v2\layer9_execution\execution_manager.py:316 [order_id] "exchange_order_id": exchange_order_id,
+backend_v2\layer9_execution\execution_manager.py:316 [exchange_order_id] "exchange_order_id": exchange_order_id,
+backend_v2\layer9_execution\execution_manager.py:322 [order_id] self.order_status_poller.register_poll(order_id, {
+backend_v2\layer9_execution\execution_manager.py:343 [order_id] order_id = payload.get("order_id")
+backend_v2\layer9_execution\execution_manager.py:345 [order_id] # If symbol is "UNKNOWN" or not found in position_manager, try to resolve via order_id mapping
+backend_v2\layer9_execution\execution_manager.py:347 [order_id] resolved_symbol = self._order_symbol_map.get(order_id)
+backend_v2\layer9_execution\execution_manager.py:351 [order_id] "Resolved symbol via order_id mapping: %s -> %s",
+backend_v2\layer9_execution\execution_manager.py:352 [order_id] order_id,
+backend_v2\layer9_execution\execution_manager.py:388 [order_id] if order_id:
+backend_v2\layer9_execution\execution_manager.py:389 [order_id] self.order_status_poller.unregister_poll(order_id)
+backend_v2\layer9_execution\execution_manager.py:393 [order_id] if order_id:
+backend_v2\layer9_execution\execution_manager.py:395 [order_id] order_id,
+backend_v2\layer9_execution\execution_manager.py:410 [trace_id] "trace_id": position.get("trace_id") if position else None,
+backend_v2\layer9_execution\execution_manager.py:411 [execution_identity] "execution_identity": position.get("execution_identity") if position else None,
+backend_v2\layer9_execution\execution_manager.py:411 [execution_id] "execution_identity": position.get("execution_identity") if position else None,
+backend_v2\layer9_execution\execution_manager.py:413 [decision_trace_id] "decision_trace_id": position.get("decision_trace_id") if position else None,
+backend_v2\layer9_execution\execution_manager.py:413 [trace_id] "decision_trace_id": position.get("decision_trace_id") if position else None,
+backend_v2\layer9_execution\execution_manager.py:434 [order_id] "order_id": order_id,
+backend_v2\layer9_execution\execution_manager.py:450 [order_id] order_id = payload.get("order_id")
+backend_v2\layer9_execution\execution_manager.py:455 [order_id] resolved = self._order_symbol_map.get(order_id)
+backend_v2\layer9_execution\execution_manager.py:465 [order_id] if order_id:
+backend_v2\layer9_execution\execution_manager.py:466 [order_id] self.order_status_poller.unregister_poll(order_id)
+backend_v2\layer9_execution\execution_manager.py:473 [order_id] order_id = payload.get("order_id")
+backend_v2\layer9_execution\execution_manager.py:477 [order_id] resolved = self._order_symbol_map.get(order_id)
+backend_v2\layer9_execution\execution_manager.py:483 [order_id] if order_id:
+backend_v2\layer9_execution\execution_manager.py:484 [order_id] self.order_status_poller.unregister_poll(order_id)
+backend_v2\layer9_execution\execution_monitor.py:12 [order_id] def track(self, order_id: str | None, status: str, metadata: dict[str, Any] | None = None) -> dict[str, Any]:
+backend_v2\layer9_execution\execution_monitor.py:13 [order_id] if order_id is not None:
+backend_v2\layer9_execution\execution_monitor.py:14 [order_id] self._states[order_id] = status
+backend_v2\layer9_execution\execution_monitor.py:15 [order_id] return {"order_id": order_id, "status": status, "metadata": metadata or {}}
+backend_v2\layer9_execution\execution_result.py:15 [order_id] order_id: str | None = None
+backend_v2\layer9_execution\execution_result.py:24 [trace_id] # Same semantics as ``Execution.trace_id``: the live ``trace_id_service``
+backend_v2\layer9_execution\execution_result.py:27 [trace_id] trace_id: str | None = None
+backend_v2\layer9_execution\execution_result.py:32 [execution_identity] # source ``Execution.execution_identity`` (never independently generated).
+backend_v2\layer9_execution\execution_result.py:32 [execution_id] # source ``Execution.execution_identity`` (never independently generated).
+backend_v2\layer9_execution\execution_result.py:34 [execution_identity] execution_identity: str | None = None
+backend_v2\layer9_execution\execution_result.py:34 [execution_id] execution_identity: str | None = None
+backend_v2\layer9_execution\order_builder.py:391 [order_id] order_id: str | None = None,
+backend_v2\layer9_execution\order_builder.py:400 [order_id] order_id=order_id,
+backend_v2\layer9_execution\order_manager.py:25 [order_id] - get_order()        — lookup by order_id
+backend_v2\layer9_execution\order_manager.py:30 [order_id] - order_history()    — return full history for an order_id
+backend_v2\layer9_execution\order_manager.py:40 [order_id] def register_order(self, order_id: str, order_data: dict[str, Any]) -> None:
+backend_v2\layer9_execution\order_manager.py:44 [order_id] order_id: Unique broker order ID.
+backend_v2\layer9_execution\order_manager.py:51 [order_id] entry.setdefault("order_id", order_id)
+backend_v2\layer9_execution\order_manager.py:61 [order_id] self.orders[order_id] = entry
+backend_v2\layer9_execution\order_manager.py:62 [order_id] logger.info("OrderManager: registered order %s — %s", order_id, entry.get("symbol", "?"))
+backend_v2\layer9_execution\order_manager.py:64 [order_id] def get_order(self, order_id: str) -> dict[str, Any] | None:
+backend_v2\layer9_execution\order_manager.py:65 [order_id] """Return order data for a specific order_id, or None."""
+backend_v2\layer9_execution\order_manager.py:66 [order_id] return self.orders.get(order_id)
+backend_v2\layer9_execution\order_manager.py:87 [order_id] fields: tuple[str, ...] = ("symbol", "order_id", "broker_order_id", "tag"),
+backend_v2\layer9_execution\order_manager.py:87 [broker_order_id] fields: tuple[str, ...] = ("symbol", "order_id", "broker_order_id", "tag"),
+backend_v2\layer9_execution\order_manager.py:101 [order_id] def order_history(self, order_id: str) -> list[dict[str, Any]]:
+backend_v2\layer9_execution\order_manager.py:103 [order_id] entry = self.orders.get(order_id)
+backend_v2\layer9_execution\order_manager.py:114 [order_id] order_id: str,
+backend_v2\layer9_execution\order_manager.py:119 [order_id] entry = self.orders.get(order_id)
+backend_v2\layer9_execution\order_manager.py:121 [order_id] logger.warning("OrderManager: update_order_status — unknown order %s", order_id)
+backend_v2\layer9_execution\order_manager.py:138 [order_id] order_id, old_status, new_status,
+backend_v2\layer9_execution\order_manager.py:154 [order_id] def cancel_order(self, order_id: str, variety: str = "regular") -> dict[str, Any]:
+backend_v2\layer9_execution\order_manager.py:162 [order_id] result = {"order_id": order_id, "status": "CANCELLED", "simulated": True}
+backend_v2\layer9_execution\order_manager.py:163 [order_id] self.update_order_status(order_id, "CANCELLED", {"cancel_result": result})
+backend_v2\layer9_execution\order_manager.py:168 [order_id] return {"order_id": order_id, "status": "ERROR", "error": "KiteClient unavailable"}
+backend_v2\layer9_execution\order_manager.py:171 [order_id] raw = client.cancel_order(variety=variety, order_id=order_id)
+backend_v2\layer9_execution\order_manager.py:172 [order_id] result = raw if isinstance(raw, dict) else {"order_id": str(raw)}
+backend_v2\layer9_execution\order_manager.py:173 [order_id] self.update_order_status(order_id, "CANCELLED", {"cancel_result": result})
+backend_v2\layer9_execution\order_manager.py:174 [order_id] logger.info("OrderManager: cancelled order %s — %s", order_id, result)
+backend_v2\layer9_execution\order_manager.py:177 [order_id] logger.warning("OrderManager: cancel_order(%s) failed: %s", order_id, exc)
+backend_v2\layer9_execution\order_manager.py:178 [order_id] return {"order_id": order_id, "status": "ERROR", "error": str(exc)}
+backend_v2\layer9_execution\order_manager.py:182 [order_id] order_id: str,
+backend_v2\layer9_execution\order_manager.py:197 [order_id] "order_id": order_id,
+backend_v2\layer9_execution\order_manager.py:208 [order_id] self.update_order_status(order_id, "MODIFIED", {"modify_result": result})
+backend_v2\layer9_execution\order_manager.py:213 [order_id] return {"order_id": order_id, "status": "ERROR", "error": "KiteClient unavailable"}
+backend_v2\layer9_execution\order_manager.py:215 [order_id] kwargs: dict[str, Any] = {"variety": variety, "order_id": order_id}
+backend_v2\layer9_execution\order_manager.py:227 [order_id] result = raw if isinstance(raw, dict) else {"order_id": str(raw)}
+backend_v2\layer9_execution\order_manager.py:228 [order_id] meta = {k: v for k, v in kwargs.items() if k != "variety" and k != "order_id"}
+backend_v2\layer9_execution\order_manager.py:229 [order_id] self.update_order_status(order_id, "MODIFIED", {"modify_result": result})
+backend_v2\layer9_execution\order_manager.py:230 [order_id] logger.info("OrderManager: modified order %s — %s", order_id, result)
+backend_v2\layer9_execution\order_manager.py:233 [order_id] logger.warning("OrderManager: modify_order(%s) failed: %s", order_id, exc)
+backend_v2\layer9_execution\order_manager.py:234 [order_id] return {"order_id": order_id, "status": "ERROR", "error": str(exc)}
+backend_v2\layer9_execution\order_monitor.py:114 [order_id] broker_order_id = self._resolve_order_id(broker_order)
+backend_v2\layer9_execution\order_monitor.py:114 [broker_order_id] broker_order_id = self._resolve_order_id(broker_order)
+backend_v2\layer9_execution\order_monitor.py:115 [order_id] if not broker_order_id:
+backend_v2\layer9_execution\order_monitor.py:115 [broker_order_id] if not broker_order_id:
+backend_v2\layer9_execution\order_monitor.py:127 [order_id] local = self.repository.find(broker_order_id)
+backend_v2\layer9_execution\order_monitor.py:127 [broker_order_id] local = self.repository.find(broker_order_id)
+backend_v2\layer9_execution\order_monitor.py:142 [order_id] broker_order_id,
+backend_v2\layer9_execution\order_monitor.py:142 [broker_order_id] broker_order_id,
+backend_v2\layer9_execution\order_monitor.py:153 [order_id] self.repository.update(broker_order_id, {
+backend_v2\layer9_execution\order_monitor.py:153 [broker_order_id] self.repository.update(broker_order_id, {
+backend_v2\layer9_execution\order_monitor.py:155 [order_id] "exchange_order_id": broker_order.get("exchange_order_id")
+backend_v2\layer9_execution\order_monitor.py:155 [exchange_order_id] "exchange_order_id": broker_order.get("exchange_order_id")
+backend_v2\layer9_execution\order_monitor.py:175 [order_id] broker_order_id,
+backend_v2\layer9_execution\order_monitor.py:175 [broker_order_id] broker_order_id,
+backend_v2\layer9_execution\order_monitor.py:208 [order_id] "order_id": "MOCK-ORD-001",
+backend_v2\layer9_execution\order_monitor.py:209 [order_id] "exchange_order_id": "25072210000001",
+backend_v2\layer9_execution\order_monitor.py:209 [exchange_order_id] "exchange_order_id": "25072210000001",
+backend_v2\layer9_execution\order_monitor.py:224 [order_id] "order_id": "MOCK-ORD-002",
+backend_v2\layer9_execution\order_monitor.py:225 [order_id] "exchange_order_id": "25072210000002",
+backend_v2\layer9_execution\order_monitor.py:225 [exchange_order_id] "exchange_order_id": "25072210000002",
+backend_v2\layer9_execution\order_monitor.py:240 [order_id] "order_id": "MOCK-ORD-003",
+backend_v2\layer9_execution\order_monitor.py:241 [order_id] "exchange_order_id": "25072210000003",
+backend_v2\layer9_execution\order_monitor.py:241 [exchange_order_id] "exchange_order_id": "25072210000003",
+backend_v2\layer9_execution\order_monitor.py:262 [order_id] def _resolve_order_id(order: dict[str, Any]) -> str | None:
+backend_v2\layer9_execution\order_monitor.py:265 [order_id] order.get("order_id")
+backend_v2\layer9_execution\order_monitor.py:266 [order_id] or order.get("broker_order_id")
+backend_v2\layer9_execution\order_monitor.py:266 [broker_order_id] or order.get("broker_order_id")
+backend_v2\layer9_execution\order_monitor.py:267 [order_id] or order.get("exchange_order_id")
+backend_v2\layer9_execution\order_monitor.py:267 [exchange_order_id] or order.get("exchange_order_id")
+backend_v2\layer9_execution\order_monitor.py:309 [order_id] "order_id": order.get("order_id"),
+backend_v2\layer9_execution\order_monitor.py:310 [order_id] "exchange_order_id": order.get("exchange_order_id")
+backend_v2\layer9_execution\order_monitor.py:310 [exchange_order_id] "exchange_order_id": order.get("exchange_order_id")
+backend_v2\layer9_execution\order_monitor.py:355 [order_id] "exchange_order_id": broker_order.get("exchange_order_id"),
+backend_v2\layer9_execution\order_monitor.py:355 [exchange_order_id] "exchange_order_id": broker_order.get("exchange_order_id"),
+backend_v2\layer9_execution\order_monitor.py:365 [order_id] "exchange_order_id": broker_order.get("exchange_order_id"),
+backend_v2\layer9_execution\order_monitor.py:365 [exchange_order_id] "exchange_order_id": broker_order.get("exchange_order_id"),
+backend_v2\layer9_execution\order_monitor.py:391 [order_id] "order_id": order.get("order_id")
+backend_v2\layer9_execution\order_monitor.py:392 [order_id] or order.get("exchange_order_id"),
+backend_v2\layer9_execution\order_monitor.py:392 [exchange_order_id] or order.get("exchange_order_id"),
+backend_v2\layer9_execution\order_monitor.py:393 [order_id] "exchange_order_id": order.get("exchange_order_id"),
+backend_v2\layer9_execution\order_monitor.py:393 [exchange_order_id] "exchange_order_id": order.get("exchange_order_id"),
+backend_v2\layer9_execution\order_router.py:20 [order_id] "order_id": f"order-{abs(hash(order.get('symbol', 'unknown')))}",
+backend_v2\layer9_execution\order_status_poller.py:51 [order_id] self._registered: dict[str, float] = {}  # order_id -> submit_time
+backend_v2\layer9_execution\order_status_poller.py:52 [order_id] self._failure_counts: dict[str, int] = {}  # order_id -> consecutive failures
+backend_v2\layer9_execution\order_status_poller.py:60 [order_id] def register_poll(self, order_id: str, order_info: dict[str, Any]) -> None:
+backend_v2\layer9_execution\order_status_poller.py:62 [order_id] self._registered[order_id] = time.monotonic()
+backend_v2\layer9_execution\order_status_poller.py:63 [order_id] logger.info("OrderStatusPoller: registered %s for polling", order_id)
+backend_v2\layer9_execution\order_status_poller.py:65 [order_id] def unregister_poll(self, order_id: str) -> None:
+backend_v2\layer9_execution\order_status_poller.py:67 [order_id] self._registered.pop(order_id, None)
+backend_v2\layer9_execution\order_status_poller.py:68 [order_id] self._failure_counts.pop(order_id, None)
+backend_v2\layer9_execution\order_status_poller.py:109 [order_id] for order_id, submit_time in list(self._registered.items()):
+backend_v2\layer9_execution\order_status_poller.py:110 [order_id] current_state = self.tracker.get_state(order_id)
+backend_v2\layer9_execution\order_status_poller.py:117 [order_id] self.unregister_poll(order_id)
+backend_v2\layer9_execution\order_status_poller.py:124 [order_id] f"Order {order_id} has been in state "
+backend_v2\layer9_execution\order_status_poller.py:135 [order_id] "order_id": order_id,
+backend_v2\layer9_execution\order_status_poller.py:144 [order_id] order_id,
+backend_v2\layer9_execution\order_status_poller.py:149 [order_id] self._cancel_order_on_broker(order_id)
+backend_v2\layer9_execution\order_status_poller.py:150 [order_id] self.unregister_poll(order_id)
+backend_v2\layer9_execution\order_status_poller.py:154 [order_id] self._mock_poll(order_id, submit_time)
+backend_v2\layer9_execution\order_status_poller.py:156 [order_id] self._live_poll(order_id)
+backend_v2\layer9_execution\order_status_poller.py:158 [order_id] def _cancel_order_on_broker(self, order_id: str) -> None:
+backend_v2\layer9_execution\order_status_poller.py:168 [order_id] result = client.cancel_order(variety="regular", order_id=order_id)
+backend_v2\layer9_execution\order_status_poller.py:171 [order_id] order_id, result,
+backend_v2\layer9_execution\order_status_poller.py:176 [order_id] order_id, exc,
+backend_v2\layer9_execution\order_status_poller.py:179 [order_id] def _mock_poll(self, order_id: str, submit_time: float) -> None:
+backend_v2\layer9_execution\order_status_poller.py:182 [order_id] current_state = self.tracker.get_state(order_id)
+backend_v2\layer9_execution\order_status_poller.py:190 [order_id] order_id,
+backend_v2\layer9_execution\order_status_poller.py:201 [order_id] order_info = self.tracker.get_order_info(order_id) or {}
+backend_v2\layer9_execution\order_status_poller.py:204 [order_id] order_id,
+backend_v2\layer9_execution\order_status_poller.py:212 [order_id] logger.info("OrderStatusPoller: MOCK fill for %s", order_id)
+backend_v2\layer9_execution\order_status_poller.py:214 [order_id] def _live_poll(self, order_id: str) -> None:
+backend_v2\layer9_execution\order_status_poller.py:222 [order_id] ``KiteClient.order_history(order_id)`` or similar.
+backend_v2\layer9_execution\order_status_poller.py:228 [order_id] history = client.order_history(order_id)
+backend_v2\layer9_execution\order_status_poller.py:237 [order_id] self.tracker.on_status_update(order_id, broker_status)
+backend_v2\layer9_execution\order_status_poller.py:239 [order_id] self._failure_counts.pop(order_id, None)
+backend_v2\layer9_execution\order_status_poller.py:241 [order_id] failures = self._failure_counts.get(order_id, 0) + 1
+backend_v2\layer9_execution\order_status_poller.py:242 [order_id] self._failure_counts[order_id] = failures
+backend_v2\layer9_execution\order_status_poller.py:246 [order_id] order_id, failures, self.max_live_failures, exc,
+backend_v2\layer9_execution\order_status_poller.py:253 [order_id] order_id, self.max_live_failures,
+backend_v2\layer9_execution\order_status_poller.py:258 [order_id] "order_id": order_id,
+backend_v2\layer9_execution\order_status_poller.py:263 [order_id] self.unregister_poll(order_id)
+backend_v2\layer9_execution\order_status_poller.py:264 [order_id] self._failure_counts.pop(order_id, None)
+backend_v2\layer9_execution\order_status_tracker.py:47 [order_id] def _transition(event_type: str, order_id: str, order_info: dict[str, Any]) -> None:
+backend_v2\layer9_execution\order_status_tracker.py:50 [order_id] "order_id": order_id,
+backend_v2\layer9_execution\order_status_tracker.py:52 [order_id] "broker_order_id": order_info.get("broker_order_id"),
+backend_v2\layer9_execution\order_status_tracker.py:52 [broker_order_id] "broker_order_id": order_info.get("broker_order_id"),
+backend_v2\layer9_execution\order_status_tracker.py:53 [order_id] "exchange_order_id": order_info.get("exchange_order_id"),
+backend_v2\layer9_execution\order_status_tracker.py:53 [exchange_order_id] "exchange_order_id": order_info.get("exchange_order_id"),
+backend_v2\layer9_execution\order_status_tracker.py:76 [order_id] self._orders: dict[str, dict[str, Any]] = {}  # order_id -> order_info
+backend_v2\layer9_execution\order_status_tracker.py:77 [order_id] self._states: dict[str, OrderState] = {}  # order_id -> current state
+backend_v2\layer9_execution\order_status_tracker.py:83 [order_id] def register_order(self, order_id: str, order_info: dict[str, Any]) -> None:
+backend_v2\layer9_execution\order_status_tracker.py:85 [order_id] self._orders[order_id] = order_info
+backend_v2\layer9_execution\order_status_tracker.py:86 [order_id] self._states[order_id] = OrderState.SUBMITTED
+backend_v2\layer9_execution\order_status_tracker.py:87 [order_id] _transition("ORDER_SUBMITTED_EVENT", order_id, order_info)
+backend_v2\layer9_execution\order_status_tracker.py:88 [order_id] logger.info("Order %s registered — state=SUBMITTED", order_id)
+backend_v2\layer9_execution\order_status_tracker.py:90 [order_id] def on_status_update(self, order_id: str, broker_status: dict[str, Any]) -> None:
+backend_v2\layer9_execution\order_status_tracker.py:96 [order_id] if order_id not in self._states:
+backend_v2\layer9_execution\order_status_tracker.py:97 [order_id] logger.warning("on_status_update: unknown order %s", order_id)
+backend_v2\layer9_execution\order_status_tracker.py:105 [order_id] current = self._states[order_id]
+backend_v2\layer9_execution\order_status_tracker.py:112 [order_id] current.value, new_state.value, order_id,
+backend_v2\layer9_execution\order_status_tracker.py:116 [order_id] self._states[order_id] = new_state
+backend_v2\layer9_execution\order_status_tracker.py:117 [order_id] info = self._orders.get(order_id, {})
+backend_v2\layer9_execution\order_status_tracker.py:137 [order_id] _transition(event_type, order_id, info)
+backend_v2\layer9_execution\order_status_tracker.py:140 [order_id] order_id, current.value, new_state.value,
+backend_v2\layer9_execution\order_status_tracker.py:143 [order_id] def get_state(self, order_id: str) -> OrderState | None:
+backend_v2\layer9_execution\order_status_tracker.py:145 [order_id] return self._states.get(order_id)
+backend_v2\layer9_execution\order_status_tracker.py:147 [order_id] def get_order_info(self, order_id: str) -> dict[str, Any] | None:
+backend_v2\layer9_execution\order_status_tracker.py:149 [order_id] return self._orders.get(order_id)
+backend_v2\layer9_execution\order_status_tracker.py:151 [order_id] def mark_rejected(self, order_id: str, reason: str = "") -> None:
+backend_v2\layer9_execution\order_status_tracker.py:153 [order_id] current = self._states.get(order_id)
+backend_v2\layer9_execution\order_status_tracker.py:156 [order_id] self._states[order_id] = OrderState.REJECTED
+backend_v2\layer9_execution\order_status_tracker.py:157 [order_id] info = self._orders.get(order_id, {})
+backend_v2\layer9_execution\order_status_tracker.py:159 [order_id] _transition("ORDER_REJECTED_EVENT", order_id, {**info, "rejection_reason": reason})
+backend_v2\layer9_execution\order_status_tracker.py:160 [order_id] logger.info("Order %s force-marked REJECTED: %s", order_id, reason)
+backend_v2\layer9_execution\position_manager.py:111 [order_id] data: Position data including entry_price, quantity, order_id,
+
+==============================================================================================================
+5. LAYER 9 → LAYER 10 IDENTITY CARRIER
+==============================================================================================================
+
+
+FILE: backend_v2\layer10_outcomes\learning_dataset_builder.py
+L14 [decision_trace_id] reference (``decision_trace_id``) plus its resolution status. The builder
+L14 [trace_id] reference (``decision_trace_id``) plus its resolution status. The builder
+L18 [trace_id] and NEVER selects by ``lifecycle_trace_id``.
+L18 [lifecycle_trace_id] and NEVER selects by ``lifecycle_trace_id``.
+L24 [decision_trace_id] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+L24 [trace_id] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+L31 [decision_trace_id] decision_trace_id = prediction.get("decision_trace_id")
+L31 [trace_id] decision_trace_id = prediction.get("decision_trace_id")
+L34 [decision_trace_id] if decision_trace_id:
+L34 [trace_id] if decision_trace_id:
+L36 [decision_trace_id] artifact = self._resolver(decision_trace_id)
+L36 [trace_id] artifact = self._resolver(decision_trace_id)
+L46 [prediction_id] "prediction_id": prediction.get("prediction_id"),
+L64 [trace_id] "trace_id": prediction.get("trace_id"),
+L65 [execution_identity] "execution_identity": prediction.get("execution_identity"),
+L65 [execution_id] "execution_identity": prediction.get("execution_identity"),
+L67 [decision_trace_id] "decision_trace_id": decision_trace_id,
+L67 [trace_id] "decision_trace_id": decision_trace_id,
+
+FILE: backend_v2\layer10_outcomes\outcome_evaluator.py
+L154 [prediction_id] prediction["prediction_id"],
+L159 [PREDICTION_EVALUATED_EVENT] self._publish("PREDICTION_EVALUATED_EVENT", event_payload)
+L161 [OUTCOME_RECORDED_EVENT] self._publish("OUTCOME_RECORDED_EVENT", event_payload)
+L379 [prediction_id] "prediction_id": prediction.get("prediction_id"),
+L505 [prediction_id] "prediction_id": prediction.get("prediction_id"),
+
+FILE: backend_v2\layer10_outcomes\outcome_manager.py
+L24 [OUTCOME_RESOLVED_EVENT] 4. Publish OUTCOME_RESOLVED_EVENT
+L56 [prediction_id] prediction_id: str,
+L62 [prediction_id] prediction_id,
+L66 [prediction_id] self.latest_outcomes[prediction_id] = outcome
+L68 [prediction_id] self._last_prediction = prediction_id
+L74 [prediction_id] prediction_id,
+L77 [prediction_id] prediction_id,
+L91 [prediction_id] prediction_id,
+L99 [prediction_id] prediction_id,
+L114 [prediction_id] "prediction_id": prediction_id,
+L117 [trace_id] "trace_id": outcome.get("trace_id"),
+L133 [OUTCOME_RESOLVED_EVENT] "Publishing OUTCOME_RESOLVED_EVENT for prediction %s",
+L134 [prediction_id] prediction_id,
+L137 [OUTCOME_RESOLVED_EVENT] "OUTCOME_RESOLVED_EVENT",
+L149 [prediction_id] prediction_id: str,
+L153 [prediction_id] self.prediction_lifecycle_cache[prediction_id] = lifecycle
+L154 [prediction_id] self._last_prediction = prediction_id
+
+FILE: backend_v2\layer10_outcomes\outcome_runtime.py
+L58 [decision_trace_id] # -- B5 (Option D): the builder resolves the explicit decision_trace_id
+L58 [trace_id] # -- B5 (Option D): the builder resolves the explicit decision_trace_id
+L78 [prediction_id] self._built_prediction_ids: set[str] = set()
+L104 [PREDICTION_EVALUATED_EVENT] "PREDICTION_EVALUATED_EVENT",
+L134 [prediction_id] prediction_id = payload.get("prediction_id")
+L135 [prediction_id] if prediction_id:
+L137 [prediction_id] prediction_id,
+L174 [prediction_id] prediction_id = payload.get("prediction_id")
+L175 [prediction_id] if not prediction_id:
+L177 [prediction_id] "OutcomeRuntime SKIP -> missing prediction_id for symbol=%s",
+L184 [prediction_id] prediction_id,
+L189 [decision_trace_id] # -- B5 (Option D): preserve the EXACT persisted Prediction.decision_trace_id.
+L189 [trace_id] # -- B5 (Option D): preserve the EXACT persisted Prediction.decision_trace_id.
+L191 [PREDICTION_EVALUATED_EVENT] # carries the same value (PREDICTION_EVALUATED_EVENT is built from the
+L192 [trace_id] # full prediction record), but never derive it from lifecycle_trace_id,
+L192 [lifecycle_trace_id] # full prediction record), but never derive it from lifecycle_trace_id,
+L194 [decision_trace_id] decision_trace_id = payload.get("decision_trace_id")
+L194 [trace_id] decision_trace_id = payload.get("decision_trace_id")
+L196 [prediction_id] stored_prediction = self.prediction_lifecycle_manager.get_prediction(prediction_id)
+L199 [decision_trace_id] and stored_prediction.get("decision_trace_id") is not None
+L199 [trace_id] and stored_prediction.get("decision_trace_id") is not None
+L201 [decision_trace_id] decision_trace_id = stored_prediction.get("decision_trace_id")
+L201 [trace_id] decision_trace_id = stored_prediction.get("decision_trace_id")
+L204 [prediction_id] prediction_id,
+L212 [prediction_id] "prediction_id": prediction_id,
+L229 [trace_id] "trace_id": payload.get("trace_id"),
+L230 [execution_identity] "execution_identity": payload.get("execution_identity"),
+L230 [execution_id] "execution_identity": payload.get("execution_identity"),
+L232 [decision_trace_id] "decision_trace_id": decision_trace_id,
+L232 [trace_id] "decision_trace_id": decision_trace_id,
+L238 [prediction_id] self.manager.update_latest(prediction_id, outcome)
+L243 [prediction_id] prediction_id,
+L249 [prediction_id] self._build_and_persist_dataset_row(prediction_id, evaluation)
+L255 [prediction_id] prediction_id: str,
+L261 [prediction_id] - Fast-path: in-process ``_built_prediction_ids`` set (avoids repeat
+L272 [prediction_id] if prediction_id in self._built_prediction_ids:
+L278 [prediction_id] record = lifecycle.get_prediction(prediction_id)
+L281 [prediction_id] self._built_prediction_ids.add(prediction_id)
+L285 [prediction_id] prediction = lifecycle.get_prediction(prediction_id) if lifecycle is not None else None
+L290 [prediction_id] "prediction_id": prediction_id,
+L291 [trace_id] "trace_id": None,
+L292 [execution_identity] "execution_identity": None,
+L292 [execution_id] "execution_identity": None,
+L294 [decision_trace_id] "decision_trace_id": None,
+L294 [trace_id] "decision_trace_id": None,
+L305 [prediction_id] logger.exception("LearningDatasetBuilder.build failed for %s", prediction_id)
+L310 [prediction_id] self._built_prediction_ids.add(prediction_id)
+L316 [prediction_id] lifecycle.transition_state(prediction_id, "LEARNED", reason="B4 learning dataset row built")
+L318 [prediction_id] logger.exception("Failed to mark prediction learned for %s", prediction_id)
+
+FILE: backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+L19 [POSITION_OPENED_EVENT] Predictions are created only when a position is actually opened (via POSITION_OPENED_EVENT).
+L20 [trace_id] All pipeline metadata (trace_id, execution_identity, candidate_id, brain_score, scanner,
+L20 [execution_identity] All pipeline metadata (trace_id, execution_identity, candidate_id, brain_score, scanner,
+L20 [execution_id] All pipeline metadata (trace_id, execution_identity, candidate_id, brain_score, scanner,
+L59 [POSITION_OPENED_EVENT] self.event_bus.subscribe("POSITION_OPENED_EVENT", self._handle_position_opened)
+L67 [order_id] - symbol, action (BUY/SELL), entry_price, quantity, order_id
+L68 [trace_id] - pipeline metadata: trace_id, execution_identity, candidate_id, brain_score,
+L68 [execution_identity] - pipeline metadata: trace_id, execution_identity, candidate_id, brain_score,
+L68 [execution_id] - pipeline metadata: trace_id, execution_identity, candidate_id, brain_score,
+L82 [prediction_id] prediction_id = prediction.get("prediction_id")
+L83 [prediction_id] if prediction_id:
+L87 [prediction_id] prediction_id,
+L93 [POSITION_OPENED_EVENT] """Extract and structure the prediction data from a POSITION_OPENED_EVENT."""
+L102 [order_id] order_id = payload.get("order_id")
+L105 [trace_id] trace_id = payload.get("trace_id")
+L106 [execution_identity] execution_identity = payload.get("execution_identity")
+L106 [execution_id] execution_identity = payload.get("execution_identity")
+L118 [trace_id] # DecisionTrace.trace_id when a real DecisionTrace participated on the
+L120 [trace_id] # lifecycle_trace_id / timestamps / names / matching values.
+L120 [lifecycle_trace_id] # lifecycle_trace_id / timestamps / names / matching values.
+L121 [decision_trace_id] decision_trace_id = payload.get("decision_trace_id")
+L121 [trace_id] decision_trace_id = payload.get("decision_trace_id")
+L138 [order_id] "order_id": order_id,
+L145 [trace_id] "trace_id": trace_id,
+L146 [execution_identity] "execution_identity": execution_identity,
+L146 [execution_id] "execution_identity": execution_identity,
+L148 [decision_trace_id] "decision_trace_id": decision_trace_id,
+L148 [trace_id] "decision_trace_id": decision_trace_id,
+L160 [order_id] "order_id": order_id,
+L171 [prediction_id] prediction_id = payload.get("prediction_id") or f"pred-{uuid.uuid4().hex[:8]}"
+L174 [prediction_id] "prediction_id": prediction_id,
+L191 [order_id] "order_id": payload.get("order_id"),
+L192 [trace_id] "trace_id": payload.get("trace_id"),
+L193 [execution_identity] "execution_identity": payload.get("execution_identity"),
+L193 [execution_id] "execution_identity": payload.get("execution_identity"),
+L227 [prediction_id] return self.repository.get_prediction(prediction_id) or record
+L229 [prediction_id] def transition_state(self, prediction_id: str, new_state: str, reason: str = "") -> dict[str, Any] | None:
+L232 [prediction_id] current = self.repository.get_prediction(prediction_id)
+L279 [prediction_id] self.repository.update_prediction(prediction_id, changes)
+L284 [PREDICTION_EVALUATED_EVENT] "EVALUATED": "PREDICTION_EVALUATED_EVENT",
+L291 [prediction_id] return self.repository.get_prediction(prediction_id)
+L293 [prediction_id] def get_prediction(self, prediction_id: str) -> dict[str, Any] | None:
+L294 [prediction_id] return self.repository.get_prediction(prediction_id)
+L312 [prediction_id] def replay(self, prediction_id: str) -> dict[str, Any] | None:
+L313 [prediction_id] prediction = self.get_prediction(prediction_id)
+L318 [prediction_id] self.repository.update_prediction(prediction_id, {"audit_metadata": replay_metadata})
+L319 [prediction_id] return self.repository.get_prediction(prediction_id)
+
+FILE: backend_v2\layer10_outcomes\prediction_tracker.py
+L19 [prediction_id] prediction_id = payload.get("prediction_id") or f"pred-{len(self._predictions) + 1}"
+L21 [prediction_id] record["prediction_id"] = prediction_id
+L22 [prediction_id] self._predictions[prediction_id] = record
+L36 [prediction_id] def get(self, prediction_id: str) -> dict[str, Any] | None:
+L38 [prediction_id] return self._predictions.get(prediction_id)
+
+FILE: backend_v2\layer10_outcomes\shadow_report_generator.py
+L84 [prediction_id] writer.writerow(["prediction_id", "symbol", "strategy", "state", "confidence", "probability", "outcome", "pnl_pct"])
+L87 [prediction_id] writer.writerow([item.get("prediction_id"), item.get("symbol"), item.get("strategy"), item.get("state"), item.get("confidence"), item.get("probability"), evaluation.get("outcome"), evaluation.get("pnl_pct")])
+
+FILE: backend_v2\tests\test_layer10_outcomes.py
+L20 [prediction_id] payload = tracker.record({"prediction_id": "pred-1", "status": "executed"})
+L21 [prediction_id] assert payload["prediction_id"] == "pred-1"
+L24 [prediction_id] def test_prediction_tracker_assigns_prediction_id():
+L27 [prediction_id] assert payload["prediction_id"] == "pred-1"
+L32 [prediction_id] evaluation = evaluator.evaluate({"prediction_id": "pred-1", "probability": 0.7, "expected_direction": "UP"}, {"outcome": "UP", "probability": 0.8, "pnl": 25.0})
+L39 [prediction_id] row = builder.build({"prediction_id": "pred-1", "market_regime": "trend", "signal": "BUY"}, {"outcome": "UP", "pnl": 25.0, "correct": True, "direction_accuracy": 1.0})
+L40 [prediction_id] assert row["prediction_id"] == "pred-1"
+L46 [prediction_id] repo.save_outcome({"prediction_id": "pred-1", "outcome": "UP"})
+L47 [prediction_id] repo.save_dataset_row({"prediction_id": "pred-1", "correct": True})
+L48 [prediction_id] repo.save_prediction_history({"prediction_id": "pred-1", "event": "executed"})
+L60 [PREDICTION_EVALUATED_EVENT] - PREDICTION_EVALUATED_EVENT
+L75 [PREDICTION_EVALUATED_EVENT] assert "PREDICTION_EVALUATED_EVENT" in subs
+
+==============================================================================================================
+6. B5 LEARNING / DATASET IDENTITY CONSUMPTION
+==============================================================================================================
+
+
+FILE: backend_v2\layer10_outcomes\learning_dataset_builder.py
+L14 [decision_trace_id] reference (``decision_trace_id``) plus its resolution status. The builder
+L14 [trace_id] reference (``decision_trace_id``) plus its resolution status. The builder
+L18 [trace_id] and NEVER selects by ``lifecycle_trace_id``.
+L18 [lifecycle_trace_id] and NEVER selects by ``lifecycle_trace_id``.
+L24 [decision_trace_id] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+L24 [trace_id] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+L31 [decision_trace_id] decision_trace_id = prediction.get("decision_trace_id")
+L31 [trace_id] decision_trace_id = prediction.get("decision_trace_id")
+L34 [decision_trace_id] if decision_trace_id:
+L34 [trace_id] if decision_trace_id:
+L36 [decision_trace_id] artifact = self._resolver(decision_trace_id)
+L36 [trace_id] artifact = self._resolver(decision_trace_id)
+L46 [prediction_id] "prediction_id": prediction.get("prediction_id"),
+L64 [trace_id] "trace_id": prediction.get("trace_id"),
+L65 [execution_identity] "execution_identity": prediction.get("execution_identity"),
+L65 [execution_id] "execution_identity": prediction.get("execution_identity"),
+L67 [decision_trace_id] "decision_trace_id": decision_trace_id,
+L67 [trace_id] "decision_trace_id": decision_trace_id,
+
+FILE: backend_v2\tests\test_layer12_patterns.py
+L71 [prediction_id] "prediction_id": "p1",
+L94 [prediction_id] {"prediction_id": f"p{i}", "scanner": "MOMENTUM", "regime": "TREND", "outcome": "UP", "predicted_probability": 0.8, "pnl": 4.0, "holding_time": 2}
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+L11 [prediction_id] prediction_lifecycle_manager.get_prediction(prediction_id)
+L24 [trace_id] B4.T3  Lineage preservation — trace_id (lifecycle), execution_identity,
+L24 [execution_identity] B4.T3  Lineage preservation — trace_id (lifecycle), execution_identity,
+L24 [execution_id] B4.T3  Lineage preservation — trace_id (lifecycle), execution_identity,
+L25 [prediction_id] prediction_id preserved and remain DISTINCT.
+L55 [prediction_id] prediction_id: str,
+L56 [trace_id] trace_id: str,
+L57 [execution_identity] execution_identity: str,
+L57 [execution_id] execution_identity: str,
+L63 [prediction_id] "prediction_id": prediction_id,
+L70 [trace_id] "trace_id": trace_id,
+L71 [execution_identity] "execution_identity": execution_identity,
+L71 [execution_id] "execution_identity": execution_identity,
+L92 [prediction_id] prediction_id: str,
+L93 [trace_id] trace_id: str,
+L94 [execution_identity] execution_identity: str,
+L94 [execution_id] execution_identity: str,
+L105 [prediction_id] "prediction_id": prediction_id,
+L110 [order_id] "order_id": "order-1",
+L118 [trace_id] "trace_id": trace_id,
+L119 [execution_identity] "execution_identity": execution_identity,
+L119 [execution_id] "execution_identity": execution_identity,
+L131 [prediction_id] lifecycle.transition_state(prediction_id, "WAITING_FOR_EVALUATION", reason="created")
+L132 [prediction_id] lifecycle.transition_state(prediction_id, "EVALUATED", reason="evaluated")
+L133 [prediction_id] return lifecycle.get_prediction(prediction_id)
+L161 [prediction_id] prediction_id = "pred-reach-1"
+L162 [trace_id] trace_id = "trc-live-1"
+L164 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L164 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L168 [trace_id] prediction_id, trace_id, exec_identity
+L168 [prediction_id] prediction_id, trace_id, exec_identity
+L172 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+L195 [prediction_id] prediction_id = "pred-auth-1"
+L196 [trace_id] trace_id = "trc-live-2"
+L199 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L199 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L202 [trace_id] prediction_id, trace_id, exec_identity
+L202 [prediction_id] prediction_id, trace_id, exec_identity
+L205 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+L210 [trace_id] assert row["trace_id"] == trace_id
+L242 [prediction_id] prediction_id = "pred-lineage-1"
+L243 [trace_id] trace_id = "trc-live-3"          # lifecycle trace
+L245 [decision_trace_id] decision_trace_id = "trace-artifact-3"  # distinct DecisionTrace artifact id
+L245 [trace_id] decision_trace_id = "trace-artifact-3"  # distinct DecisionTrace artifact id
+L248 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L248 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L251 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+L251 [prediction_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+L252 [decision_trace_id] event["decision_trace_id"] = decision_trace_id
+L252 [trace_id] event["decision_trace_id"] = decision_trace_id
+L255 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+L260 [prediction_id] assert row["prediction_id"] == prediction_id
+L261 [trace_id] assert row["trace_id"] == trace_id
+L262 [execution_identity] assert row["execution_identity"] == exec_identity
+L262 [execution_id] assert row["execution_identity"] == exec_identity
+L263 [trace_id] assert prediction_id != trace_id
+L263 [prediction_id] assert prediction_id != trace_id
+L264 [trace_id] assert trace_id != exec_identity
+L265 [decision_trace_id] assert exec_identity != decision_trace_id
+L265 [trace_id] assert exec_identity != decision_trace_id
+L287 [prediction_id] prediction_id = "pred-dup-1"
+L288 [trace_id] trace_id = "trc-live-4"
+L290 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L290 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L292 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+L292 [prediction_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+L298 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+L302 [prediction_id] stored = pred_repo.get_prediction(prediction_id)
+L319 [prediction_id] prediction_id = "pred-restart-1"
+L320 [trace_id] trace_id = "trc-live-5"
+L332 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L332 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L334 [trace_id] prediction_id, trace_id, exec_identity
+L334 [prediction_id] prediction_id, trace_id, exec_identity
+L336 [prediction_id] assert len([r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]) == 1
+L347 [prediction_id] # _built_prediction_ids is empty in the new instance.
+L348 [prediction_id] assert runtime2._built_prediction_ids == set()
+L353 [trace_id] prediction_id, trace_id, exec_identity
+L353 [prediction_id] prediction_id, trace_id, exec_identity
+L356 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+L371 [prediction_id] prediction_id = "pred-no-dup-1"
+L372 [trace_id] trace_id = "trc-live-6"
+L374 [trace_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L374 [prediction_id] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L376 [trace_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+L376 [prediction_id] event = _make_evaluated_event(prediction_id, trace_id, exec_identity)
+L398 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+L421 [prediction_id] prediction_id = "pred-no-store-1"
+L422 [trace_id] trace_id = "trc-live-7"
+L427 [trace_id] prediction_id, trace_id, exec_identity
+L427 [prediction_id] prediction_id, trace_id, exec_identity
+L432 [prediction_id] rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+
+==============================================================================================================
+7. CANONICAL / AUTHORITATIVE IDENTITY DECLARATIONS
+==============================================================================================================
+
+
+FILE: backend_v2\layer7_signals\signal_manager.py
+L23 [canonical] B5: Injects the canonical EVEngine so that DecisionTrace identity can be
+L23 [DecisionTrace] B5: Injects the canonical EVEngine so that DecisionTrace identity can be
+L32 [DecisionTrace] means NO ``decision_artifact_id``, NO EV invocation and NO DecisionTrace
+L40 [DecisionTrace] published ONLY when the EVEngine actually produced a DecisionTrace (no
+L159 [DecisionTrace] # allocation, NO EV invocation and NO DecisionTrace for this payload.
+L205 [DecisionTrace] # ONLY a real DecisionTrace produced by the EVEngine can
+L207 [DecisionTrace] # published id IS the DecisionTrace.trace_id (== the
+L257 [DecisionTrace] # produced a real DecisionTrace (valid probability > 0 AND valid
+L259 [DecisionTrace] # missing DecisionTrace never publishes an orphan artifact id.
+
+FILE: backend_v2\layer8_risk\risk_engine.py
+L310 [canonical] The canonical ``Signal`` dataclass exposes ``trace_id`` as an
+L312 [never generate] This helper never generates a new trace_id and preserves the exact
+
+FILE: backend_v2\layer9_execution\execution_engine.py
+L76 [canonical] # Phase 2C (B2): surface the canonical lifecycle trace_id from the
+
+FILE: backend_v2\layer10_outcomes\learning_dataset_builder.py
+L13 [DecisionTrace] B5 (Option D): the row additionally carries the explicit DecisionTrace
+L17 [DecisionTrace] sole DecisionTrace owner). It NEVER reconstructs or infers a DecisionTrace
+L24 [DecisionTrace] ``resolver(decision_trace_id)`` must return the single DecisionTrace
+
+FILE: backend_v2\layer10_outcomes\outcome_runtime.py
+L59 [DecisionTrace] # against the EV persistence owner (sole DecisionTrace owner). The
+L269 [authoritative] authoritative evaluation_result. No DecisionTrace reconstruction, no
+L269 [DecisionTrace] authoritative evaluation_result. No DecisionTrace reconstruction, no
+
+FILE: backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+L117 [DecisionTrace] # B5 (Option D): explicit DecisionTrace reference. Exact
+L118 [DecisionTrace] # DecisionTrace.trace_id when a real DecisionTrace participated on the
+
+FILE: backend_v2\tests\test_phase2b_decision_trace.py
+L1 [DecisionTrace] """Phase 2B — Canonical DecisionTrace contract & DecisionState lifecycle tests.
+L7 [canonical] - ``DecisionTrace`` is the single canonical, immutable (frozen) decision
+L7 [immutable] - ``DecisionTrace`` is the single canonical, immutable (frozen) decision
+L7 [DecisionTrace] - ``DecisionTrace`` is the single canonical, immutable (frozen) decision
+L13 [DecisionTrace] DecisionTrace does NOT embed it and does NOT become a capital owner.
+L26 [DecisionTrace] from backend_v2.layer19_capital.decision_trace import DecisionState, DecisionTrace
+L32 [DecisionTrace] # 1. DecisionTrace construction
+L35 [DecisionTrace] """DecisionTrace can be constructed with no arguments (all defaults)."""
+L36 [DecisionTrace] trace = DecisionTrace()
+L37 [DecisionTrace] assert isinstance(trace, DecisionTrace)
+L55 [canonical] """DecisionTrace can be constructed with all Phase 2B canonical fields."""
+L55 [DecisionTrace] """DecisionTrace can be constructed with all Phase 2B canonical fields."""
+L56 [DecisionTrace] trace = DecisionTrace(
+L91 [canonical] """The canonical DecisionTrace contract fields must all be present."""
+L91 [DecisionTrace] """The canonical DecisionTrace contract fields must all be present."""
+L92 [DecisionTrace] trace = DecisionTrace()
+L116 [DecisionTrace] # own identity — stays distinct from DecisionTrace.trace_id.
+L118 [DecisionTrace] }, f"Unexpected field {field.name} on DecisionTrace"
+L125 [immutable] """DecisionTrace must be an immutable frozen dataclass."""
+L125 [DecisionTrace] """DecisionTrace must be an immutable frozen dataclass."""
+L126 [DecisionTrace] assert dataclasses.is_dataclass(DecisionTrace)
+L127 [DecisionTrace] assert DecisionTrace.__dataclass_params__.frozen is True
+L131 [DecisionTrace] """Modifying any DecisionTrace field must raise FrozenInstanceError."""
+L132 [DecisionTrace] trace = DecisionTrace(trace_id="opp-1", decision_state="ACCEPT")
+L140 [DecisionTrace] """DecisionTrace must expose no mutation methods (no set_/update)."""
+L142 [DecisionTrace] assert not hasattr(DecisionTrace, attr), f"DecisionTrace must not expose {attr}()"
+L185 [DecisionTrace] """EVEngine.compute_ev must attach a DecisionTrace to the result."""
+L201 [DecisionTrace] assert isinstance(result.decision_trace, DecisionTrace)
+L208 [DecisionTrace] """DecisionTrace must NOT compute EV/probability/capital inside itself."""
+L211 [DecisionTrace] assert forbidden not in src, f"DecisionTrace must not contain {forbidden}"
+L241 [DecisionTrace] """DecisionTrace must not own/create a decision itself."""
+L254 [DecisionTrace] DecisionTrace does NOT embed the allocation; the relationship is
+L281 [DecisionTrace] """DecisionTrace must NOT become a capital owner.
+L285 [DecisionTrace] trace = DecisionTrace()
+L288 [DecisionTrace] assert not hasattr(trace, attr), f"DecisionTrace must not own {attr}"
+L296 [DecisionTrace] trace = DecisionTrace()
+L298 [DecisionTrace] trace_with_ref = DecisionTrace(outcome_reference="outcome-123")
+L303 [DecisionTrace] """DecisionTrace must not store synthetic outcome/execution/order data."""
+L304 [DecisionTrace] trace = DecisionTrace()
+L306 [DecisionTrace] assert not hasattr(trace, attr), f"DecisionTrace must not own {attr}"
+L315 [DecisionTrace] """DecisionTrace.to_dict() must produce a serializable flat dict."""
+L316 [DecisionTrace] trace = DecisionTrace(
+L353 [DecisionTrace] assert dataclasses.is_dataclass(DecisionTrace)
+L354 [DecisionTrace] assert DecisionTrace.__dataclass_params__.frozen is True
+
+FILE: backend_v2\tests\test_phase2c_b1_full_chain.py
+L1 [DecisionTrace] """Phase 2C (B1) — Full DecisionTrace ↔ live lifecycle lineage propagation tests.
+L6 [DecisionTrace] DecisionTrace.lifecycle_trace_id
+L19 [canonical] DecisionTrace.trace_id      = canonical DecisionTrace artifact identity
+L19 [DecisionTrace] DecisionTrace.trace_id      = canonical DecisionTrace artifact identity
+L26 [DecisionTrace] DecisionTrace.lifecycle_trace_id == trace_id_service.current_id, and the SAME
+L40 [DecisionTrace] from backend_v2.layer19_capital.decision_trace import DecisionTrace
+L86 [DecisionTrace] # TEST 1 — DecisionTrace is produced by EVEngine (single producer)
+L91 [DecisionTrace] assert isinstance(result.decision_trace, DecisionTrace)
+L102 [DecisionTrace] # Independent of any DecisionTrace: the singleton owns it.
+L115 [DecisionTrace] # The correlation is an explicit additive field on the DecisionTrace.
+L143 [DecisionTrace] # It is not derived from the DecisionTrace timestamp (epoch float).
+L270 [DecisionTrace] # TEST 11 — Multiple DecisionTraces cannot accidentally join the same live cycle
+L288 [DecisionTrace] # TEST 12 — Multiple live lifecycles resolve to different DecisionTrace refs
+
+FILE: backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+L22 [DecisionTrace] NOT reconstructed from fabricated DecisionTrace / signal / opportunity /
+L164 [authoritative] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L199 [authoritative] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L227 [DecisionTrace] """DecisionTrace identity / lifecycle identity / execution identity /
+L245 [DecisionTrace] decision_trace_id = "trace-artifact-3"  # distinct DecisionTrace artifact id
+L248 [authoritative] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L250 [DecisionTrace] # Deliver the event; the payload also carries a DecisionTrace reference.
+L290 [authoritative] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L332 [authoritative] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+L374 [authoritative] _create_authoritative_prediction(lifecycle, prediction_id, trace_id, exec_identity)
+
+FILE: backend_v2\tests\test_phase2c_b5_entry_contract.py
+L9 [DecisionTrace] allocation, no EV invocation, no DecisionTrace, no decision_trace_id.
+L12 [DecisionTrace] EVEngine remains the ONLY DecisionTrace producer.
+L13 [DecisionTrace] DecisionTrace.trace_id          == decision_artifact_id (fresh UUID)
+L14 [DecisionTrace] DecisionTrace.trace_id          != DecisionTrace.lifecycle_trace_id
+L15 [DecisionTrace] DecisionTrace.lifecycle_trace_id == trace_id_service.current_id
+L38 [DecisionTrace] from backend_v2.layer19_capital.decision_trace import DecisionTrace
+L89 [DecisionTrace] """EVEngine that returns a result WITHOUT a DecisionTrace (orphan safety)."""
+L138 [DecisionTrace] # 1-4. EVEngine direct — valid B5 decision + DecisionTrace identity
+L147 [DecisionTrace] assert isinstance(result.decision_trace, DecisionTrace)
+L310 [DecisionTrace] # DecisionTrace identity is propagated downstream.
+L332 [DecisionTrace] # DecisionTrace identity is the single source of the published ids.
+L348 [DecisionTrace] # EV ran but produced no DecisionTrace => no artifact/trace identity.
+
+FILE: backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+L1 [DecisionTrace] """Phase 2C (B1) — DecisionTrace ↔ live trace_id_service join tests.
+L7 [DecisionTrace] DecisionTrace.lifecycle_trace_id
+L15 [canonical] - ``trace_id_service`` is the module-level singleton (canonical lifecycle
+L18 [DecisionTrace] - ``EVEngine.compute_ev`` (single DecisionTrace producer) reads
+L20 [DecisionTrace] ``DecisionTrace.lifecycle_trace_id`` (additive, explicit reference; NOT
+L45 [DecisionTrace] from backend_v2.layer19_capital.decision_trace import DecisionTrace
+L98 [authoritative] def test_live_trace_id_is_available_from_authoritative_source():
+L99 [canonical] """The canonical lifecycle trace source produces a live trace_id."""
+L115 [DecisionTrace] """DecisionTrace.lifecycle_trace_id == trace_id_service.trace_id.
+L126 [DecisionTrace] assert isinstance(result.decision_trace, DecisionTrace)
+L161 [DecisionTrace] """DecisionTrace.lifecycle_trace_id == CapitalAllocationResult.trace_id.
+L203 [DecisionTrace] # DecisionTrace captures the lifecycle trace.
+L259 [DecisionTrace] """DecisionTrace creation must NOT fabricate a new lifecycle identity.
+L320 [DecisionTrace] assert isinstance(ev_result.decision_trace, DecisionTrace)
+L336 [DecisionTrace] assert isinstance(trace, DecisionTrace)
+L346 [immutable] """DecisionTrace (with lifecycle_trace_id) is still an immutable frozen
+L346 [DecisionTrace] """DecisionTrace (with lifecycle_trace_id) is still an immutable frozen
+
+==============================================================================================================
+8. IDENTITY ALIAS / FIELD-RENAMING DETECTION
+==============================================================================================================
+
+
+PAIR: decision_trace_id <-> trace_id
+  decision_trace_id: 7 files
+  trace_id: 20 files
+  [IMPORTANT] These fields must NOT be assumed equivalent merely because both contain 'trace'.
+  Their canonical relationship must be explicitly established by the repository contract.
+
+PAIR: decision_artifact_id <-> decision_trace_id
+  decision_artifact_id: 2 files
+  decision_trace_id: 7 files
+
+PAIR: execution_identity <-> execution_id
+  execution_identity: 9 files
+  execution_id: 9 files
+
+PAIR: broker_order_id <-> order_id
+  broker_order_id: 5 files
+  order_id: 24 files
+
+==============================================================================================================
+9. DECISION TRACE RECONSTRUCTION SCAN
+==============================================================================================================
+
+backend_v2\layer7_signals\signal_manager.py:39 [timestamp] timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+backend_v2\tests\test_phase2c_b5_entry_contract.py:55 [entry_price] def compute_ev(self, payload, decision_artifact_id=None, entry_price=None):
+backend_v2\tests\test_phase2c_b5_entry_contract.py:63 [entry_price] payload, decision_artifact_id, entry_price=entry_price
+backend_v2\tests\test_phase2c_b5_entry_contract.py:66 [entry_price] def enrich(self, item, decision_artifact_id=None, entry_price=None):
+backend_v2\tests\test_phase2c_b5_entry_contract.py:67 [entry_price] return self._real.enrich(item, decision_artifact_id, entry_price=entry_price)
+backend_v2\tests\test_phase2c_b5_entry_contract.py:77 [entry_price] def compute_ev(self, payload, decision_artifact_id=None, entry_price=None):
+backend_v2\tests\test_phase2c_b5_entry_contract.py:80 [entry_price] def enrich(self, item, decision_artifact_id=None, entry_price=None):
+backend_v2\tests\test_phase2c_b5_entry_contract.py:94 [entry_price] def compute_ev(self, payload, decision_artifact_id=None, entry_price=None):
+backend_v2\tests\test_phase2c_b5_entry_contract.py:98 [entry_price] def enrich(self, item, decision_artifact_id=None, entry_price=None):
+
+==============================================================================================================
+10. FORENSIC CONCLUSION
+==============================================================================================================
+
+This audit DOES NOT modify code.
+This audit DOES NOT launch the application.
+This audit DOES NOT contact the broker.
+This audit DOES NOT start WebSocket streaming.
+
+CURRENT KNOWN BREAK:
+Layer 7 publishes: decision_trace_id
+Layer 8 consumes : trace_id
+
+NEXT QUESTION:
+Which identity field is the canonical downstream carrier from Layer 8 through Layer 9, Layer 10, and B5 learning?
+
+RELEASE GATE:
+FAIL — do not launch live runtime until the identity contract is reconciled and separately validated.
+
+NO CODE CHANGES WERE MADE.

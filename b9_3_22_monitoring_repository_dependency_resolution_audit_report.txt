@@ -1,0 +1,367 @@
+
+========================================================================================================================
+B9.3.22 — CANONICAL MONITORING REPOSITORY DEPENDENCY RESOLUTION / AI_METRICS PERSISTENCE AUDIT
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Backend    : C:\Users\Romala\algo_trading_v2\backend_v2
+Mode       : READ-ONLY AST
+Execution  : NONE
+Application bootstrap : NONE
+Scheduler startup     : NONE
+Broker                : NOT CONTACTED
+WebSocket             : NOT STARTED
+Market data           : NOT REQUESTED
+Orders                : NOT PERMITTED
+
+========================================================================================================================
+1. CANONICAL REPOSITORY VALIDATION
+========================================================================================================================
+[PASS] Repository exists.
+[PASS] backend_v2 exists.
+
+========================================================================================================================
+2. ACTIVE TREE DISCOVERY
+========================================================================================================================
+[INFO] Python files discovered=629
+[INFO] ACTIVE files selected=503
+[PASS] ACTIVE production tree discovered.
+
+========================================================================================================================
+3. ACTIVE AST PARSE
+========================================================================================================================
+[INFO] Successfully parsed=503
+[INFO] Parse failures=0
+[PASS] All ACTIVE Python files parsed.
+
+========================================================================================================================
+4. E243 — MonitoringManager DISCOVERY
+========================================================================================================================
+[INFO] MonitoringManager classes recovered=1
+[MONITORING MANAGER]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+    line=17
+
+========================================================================================================================
+5. E244 — MonitoringManager.__init__ REPOSITORY PARAMETER
+========================================================================================================================
+[PARAMETERS] ['self', 'engine', 'repository', 'event_bus']
+[PROVEN] E244 — repository dependency parameter recovered.
+[REPOSITORY PARAMETERS] ['repository']
+
+========================================================================================================================
+6. E245 — self._repo ASSIGNMENT
+========================================================================================================================
+[REPOSITORY ASSIGNMENT]
+    line=23
+    target=self._repo
+    owner=self
+    value=repository
+    source=self._repo = repository
+[PROVEN] E245 — MonitoringManager._repo assignment recovered.
+[PROVEN] E245A — self._repo receives constructor parameter 'repository'.
+
+========================================================================================================================
+7. E246 — MonitoringManager CONSTRUCTOR CALL DISCOVERY
+========================================================================================================================
+[INFO] MonitoringManager constructor calls recovered=10
+[MONITORING MANAGER CONSTRUCTOR]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+    line=1411
+    args=['monitoring_engine', 'monitoring_repo', 'event_bus']
+    keywords={}
+    source=MonitoringManager(monitoring_engine, monitoring_repo, event_bus)
+[MONITORING MANAGER CONSTRUCTOR]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+    line=1411
+    args=['monitoring_engine', 'monitoring_repo', 'event_bus']
+    keywords={}
+    source=MonitoringManager(monitoring_engine, monitoring_repo, event_bus)
+[MONITORING MANAGER CONSTRUCTOR]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+    line=1411
+    args=['monitoring_engine', 'monitoring_repo', 'event_bus']
+    keywords={}
+    source=MonitoringManager(monitoring_engine, monitoring_repo, event_bus)
+[MONITORING MANAGER CONSTRUCTOR]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+    line=1411
+    args=['monitoring_engine', 'monitoring_repo', 'event_bus']
+    keywords={}
+    source=MonitoringManager(monitoring_engine, monitoring_repo, event_bus)
+[MONITORING MANAGER CONSTRUCTOR]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+    line=1411
+    args=['monitoring_engine', 'monitoring_repo', 'event_bus']
+    keywords={}
+    source=MonitoringManager(monitoring_engine, monitoring_repo, event_bus)
+[MONITORING MANAGER CONSTRUCTOR]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py
+    line=1413
+    args=['monitoring_engine', 'monitoring_repo', 'event_bus']
+    keywords={}
+    source=MonitoringManager(monitoring_engine, monitoring_repo, event_bus)
+[MONITORING MANAGER CONSTRUCTOR]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+    line=1399
+    args=['monitoring_engine', 'monitoring_repo', 'event_bus']
+    keywords={}
+    source=MonitoringManager(monitoring_engine, monitoring_repo, event_bus)
+[MONITORING MANAGER CONSTRUCTOR]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+    line=1399
+    args=['monitoring_engine', 'monitoring_repo', 'event_bus']
+    keywords={}
+    source=MonitoringManager(monitoring_engine, monitoring_repo, event_bus)
+[MONITORING MANAGER CONSTRUCTOR]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+    line=1399
+    args=['monitoring_engine', 'monitoring_repo', 'event_bus']
+    keywords={}
+    source=MonitoringManager(monitoring_engine, monitoring_repo, event_bus)
+[MONITORING MANAGER CONSTRUCTOR]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+    line=1399
+    args=['monitoring_engine', 'monitoring_repo', 'event_bus']
+    keywords={}
+    source=MonitoringManager(monitoring_engine, monitoring_repo, event_bus)
+[PROVEN] E246 — MonitoringManager constructor invocation(s) recovered.
+
+========================================================================================================================
+8. E247 — CONSTRUCTOR ARGUMENT → REPOSITORY PARAMETER
+========================================================================================================================
+[REPOSITORY ARGUMENT BINDING]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+    line=1411
+    parameter=repository
+    argument=monitoring_repo
+    kind=POSITIONAL
+[REPOSITORY ARGUMENT BINDING]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+    line=1411
+    parameter=repository
+    argument=monitoring_repo
+    kind=POSITIONAL
+[REPOSITORY ARGUMENT BINDING]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+    line=1411
+    parameter=repository
+    argument=monitoring_repo
+    kind=POSITIONAL
+[REPOSITORY ARGUMENT BINDING]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+    line=1411
+    parameter=repository
+    argument=monitoring_repo
+    kind=POSITIONAL
+[REPOSITORY ARGUMENT BINDING]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+    line=1411
+    parameter=repository
+    argument=monitoring_repo
+    kind=POSITIONAL
+[REPOSITORY ARGUMENT BINDING]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py
+    line=1413
+    parameter=repository
+    argument=monitoring_repo
+    kind=POSITIONAL
+[REPOSITORY ARGUMENT BINDING]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+    line=1399
+    parameter=repository
+    argument=monitoring_repo
+    kind=POSITIONAL
+[REPOSITORY ARGUMENT BINDING]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+    line=1399
+    parameter=repository
+    argument=monitoring_repo
+    kind=POSITIONAL
+[REPOSITORY ARGUMENT BINDING]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+    line=1399
+    parameter=repository
+    argument=monitoring_repo
+    kind=POSITIONAL
+[REPOSITORY ARGUMENT BINDING]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+    line=1399
+    parameter=repository
+    argument=monitoring_repo
+    kind=POSITIONAL
+[PROVEN] E247 — constructor repository argument binding recovered.
+
+========================================================================================================================
+9. E248 — CONCRETE REPOSITORY SYMBOL RESOLUTION
+========================================================================================================================
+[REPOSITORY ARGUMENT]
+    expression=monitoring_repo
+    inferred={'kind': 'Name', 'text': 'monitoring_repo', 'symbol': 'monitoring_repo', 'class': None}
+[REPOSITORY ARGUMENT]
+    expression=monitoring_repo
+    inferred={'kind': 'Name', 'text': 'monitoring_repo', 'symbol': 'monitoring_repo', 'class': None}
+[REPOSITORY ARGUMENT]
+    expression=monitoring_repo
+    inferred={'kind': 'Name', 'text': 'monitoring_repo', 'symbol': 'monitoring_repo', 'class': None}
+[REPOSITORY ARGUMENT]
+    expression=monitoring_repo
+    inferred={'kind': 'Name', 'text': 'monitoring_repo', 'symbol': 'monitoring_repo', 'class': None}
+[REPOSITORY ARGUMENT]
+    expression=monitoring_repo
+    inferred={'kind': 'Name', 'text': 'monitoring_repo', 'symbol': 'monitoring_repo', 'class': None}
+[REPOSITORY ARGUMENT]
+    expression=monitoring_repo
+    inferred={'kind': 'Name', 'text': 'monitoring_repo', 'symbol': 'monitoring_repo', 'class': None}
+[REPOSITORY ARGUMENT]
+    expression=monitoring_repo
+    inferred={'kind': 'Name', 'text': 'monitoring_repo', 'symbol': 'monitoring_repo', 'class': None}
+[REPOSITORY ARGUMENT]
+    expression=monitoring_repo
+    inferred={'kind': 'Name', 'text': 'monitoring_repo', 'symbol': 'monitoring_repo', 'class': None}
+[REPOSITORY ARGUMENT]
+    expression=monitoring_repo
+    inferred={'kind': 'Name', 'text': 'monitoring_repo', 'symbol': 'monitoring_repo', 'class': None}
+[REPOSITORY ARGUMENT]
+    expression=monitoring_repo
+    inferred={'kind': 'Name', 'text': 'monitoring_repo', 'symbol': 'monitoring_repo', 'class': None}
+[WARNING] Repository symbol 'monitoring_repo' was not resolved through imports.
+[WARNING] Repository symbol 'monitoring_repo' was not resolved through imports.
+[WARNING] Repository symbol 'monitoring_repo' was not resolved through imports.
+[WARNING] Repository symbol 'monitoring_repo' was not resolved through imports.
+[WARNING] Repository symbol 'monitoring_repo' was not resolved through imports.
+[WARNING] Repository symbol 'monitoring_repo' was not resolved through imports.
+[WARNING] Repository symbol 'monitoring_repo' was not resolved through imports.
+[WARNING] Repository symbol 'monitoring_repo' was not resolved through imports.
+[WARNING] Repository symbol 'monitoring_repo' was not resolved through imports.
+[WARNING] Repository symbol 'monitoring_repo' was not resolved through imports.
+[WARNING] E248 — concrete repository symbol remains unresolved.
+
+========================================================================================================================
+10. E249 — CONCRETE REPOSITORY CLASS RESOLUTION
+========================================================================================================================
+[WARNING] E249 — concrete repository class was not resolved.
+
+========================================================================================================================
+11. E250 — ACTUAL save() IMPLEMENTATION
+========================================================================================================================
+[OPEN] E250 — actual save() implementation cannot be resolved until repository class identity is proven.
+
+========================================================================================================================
+12. E251 — NAMESPACE ARGUMENT FLOW
+========================================================================================================================
+[MANAGER SAVE]
+    line=44
+    args=['ns', 'summary']
+[PROVEN] E251 — MonitoringManager passes namespace and summary to repository.save().
+[MANAGER SAVE]
+    line=57
+    args=['"DRIFT_METRICS"', '{"event_type": event_type, "drift": drift}']
+
+========================================================================================================================
+13. E252 — SUMMARY/PAYLOAD FLOW INTO REPOSITORY
+========================================================================================================================
+[PROVEN] E252 — Monitoring summary reaches repository.save() as payload.
+
+========================================================================================================================
+14. E253 — ACTUAL AI_METRICS PERSISTENCE
+========================================================================================================================
+[AI_METRICS CLASSIFICATION]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+    line=80
+    source="AI_METRICS"
+[PROVEN] E253A — MonitoringManager contains AI_METRICS namespace classification.
+[PROVEN] E253B — resolved namespace variable flows into save().
+
+========================================================================================================================
+15. E254/E255 — ACTUAL REPOSITORY MODEL/VERSION PRESERVATION
+========================================================================================================================
+[OPEN] E254/E255 — model/version preservation cannot be audited until actual save() is resolved.
+
+========================================================================================================================
+16. E256 — COMPLETE REPOSITORY PERSISTENCE CLASSIFICATION
+========================================================================================================================
+[SEMANTIC DATAFLOW]
+    MonitoringManager=True
+    repository_parameter=True
+    self._repo_assignment=True
+    constructor_calls=10
+    repository_argument_binding=True
+    repository_symbol_resolution=False
+    concrete_repository_class=False
+    concrete_save=False
+    namespace_flow=True
+    summary_flow=True
+    AI_METRICS_classification=True
+    model_id_preservation=False
+    version_id_preservation=False
+[OPEN] E256 — concrete repository dependency remains unresolved.
+
+========================================================================================================================
+17. STRICT EDGE MATRIX
+========================================================================================================================
+[PROVEN] E243 — MonitoringManager.__init__
+[PROVEN] E244 — repository parameter
+[PROVEN] E245 — self._repo assignment
+[PROVEN] E246 — MonitoringManager constructor call
+[PROVEN] E247 — constructor repository argument binding
+[OPEN] E248 — repository symbol resolution
+[OPEN] E249 — concrete repository class
+[OPEN] E250 — actual save() implementation
+[PROVEN] E251 — namespace argument flow
+[PROVEN] E252 — summary/payload argument flow
+[PROVEN] E253 — AI_METRICS classification
+[OPEN] E254 — model_id preservation
+[OPEN] E255 — version_id preservation
+[OPEN] E256 — complete persistence identity
+
+========================================================================================================================
+18. CANONICAL DATAFLOW INTERPRETATION
+========================================================================================================================
+MODEL_PROMOTED_EVENT
+    payload = {model_id, version_id}
+          ↓
+MonitoringRuntime._on_event(event_type, payload)
+          ↓
+MonitoringManager.handle_event(event_type, payload)
+          ↓
+_namespace_for(event_type)
+          ↓
+AI_METRICS
+          ↓
+self._repo.save(ns, summary)
+          ↓
+CONCRETE_REPOSITORY.save() [UNRESOLVED]
+          ↓
+persisted monitoring record
+          ↓
+model_id / version_id identity
+
+========================================================================================================================
+19. FINAL ARCHITECTURAL CLASSIFICATION
+========================================================================================================================
+[INFO] FINAL STATUS : B9_3_22_MONITORING_REPOSITORY_DEPENDENCY_OPEN
+[WARNING] The concrete repository dependency could not be resolved statically.
+[INFO] NEXT: B9.3.23 should inspect dependency wiring, factory/provider functions, or application composition without executing production code.
+
+========================================================================================================================
+20. EXECUTION SAFETY
+========================================================================================================================
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No LifecycleManager construction.
+[PASS] No FastAPI bootstrap.
+[PASS] No SchedulerRuntime construction.
+[PASS] No scheduler startup.
+[PASS] No WebSocket connection.
+[PASS] No broker connection.
+[PASS] No market-data request.
+[PASS] No order operation.
+[PASS] No source modification.
+
+========================================================================================================================
+21. REPORT
+========================================================================================================================
+FULL REPORT:
+C:\Users\Romala\algo_trading_v2\b9_3_22_monitoring_repository_dependency_resolution_audit_report.txt
