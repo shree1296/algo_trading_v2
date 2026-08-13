@@ -1,0 +1,128 @@
+B9 PHASE 2 ? PHASE 1 PROMOTION CONTRACT AUDIT (PRE-CHANGE)
+Static evidence only. Source authority: b9_phase2_source_promotion_pipeline.txt.
+
+EVENT/PAYLOAD-RELEVANT FUNCTIONS
+--------------------------------
+backend_v2/layer21_research/research_manager.py:26->53 | evaluate_event | events=['RESEARCH_COMPLETED_EVENT'] | literal mapping keys=['benchmark_score', 'candidate_status', 'event_type', 'experiment_id', 'metrics', 'model_name', 'payload']
+backend_v2/layer22_promotion/promotion_runtime.py:18->27 | start | events=['RESEARCH_COMPLETED_EVENT'] | literal mapping keys=none
+backend_v2/layer22_promotion/promotion_manager.py:22->57 | handle_research_completed | events=['MODEL_PROMOTED_EVENT', 'RESEARCH_COMPLETED_EVENT'] | literal mapping keys=['action', 'canary', 'candidate', 'compare', 'decision', 'event', 'model', 'model_id', 'payload', 'result', 'samples', 'summary', 'version_id']
+backend_v2/layer22_promotion/promotion_validator.py:15->20 | validate_metadata | events=none | literal mapping keys=none
+backend_v2/layer22_promotion/promotion_validator.py:22->34 | validate_checksum | events=none | literal mapping keys=none
+backend_v2/layer22_promotion/promotion_validator.py:36->41 | validate_benchmarks | events=none | literal mapping keys=none
+backend_v2/layer22_promotion/promotion_validator.py:43->50 | validate_compatibility | events=none | literal mapping keys=none
+backend_v2/layer22_promotion/promotion_validator.py:52->73 | validate | events=none | literal mapping keys=['checks', 'model_id', 'msg', 'ok', 'version_id']
+backend_v2/layer22_promotion/promotion_engine.py:15->19 | decide | events=none | literal mapping keys=['approved', 'benchmark_score', 'model_id', 'version_id']
+backend_v2/core/lifecycle.py:539->559 | _bootstrap_layer5 | events=none | literal mapping keys=['candidate_ranker', 'scanner_enhancer', 'scanner_registry']
+backend_v2/core/lifecycle.py:1429->1519 | _wire_layer5_pipeline | events=none | literal mapping keys=none
+backend_v2/tests/test_layer21_research.py:59->73 | test_research_runtime_subscribes_offline_events_and_publishes_completed_event | events=['RESEARCH_COMPLETED_EVENT'] | literal mapping keys=['experiment_id', 'historical_data']
+backend_v2/tests/test_layer22_promotion.py:29->54 | test_promotion_flow_approved | events=['RESEARCH_COMPLETED_EVENT'] | literal mapping keys=['benchmarks', 'candidate', 'checksum', 'f1', 'feature_schema', 'historical_dataset', 'model_blob', 'model_id', 'score', 'version_id', 'x']
+backend_v2/tests/test_layer22_promotion.py:57->76 | test_promotion_flow_rejected | events=['RESEARCH_COMPLETED_EVENT'] | literal mapping keys=['benchmarks', 'candidate', 'checksum', 'f1', 'feature_schema', 'historical_dataset', 'model_blob', 'model_id', 'score', 'version_id', 'x']
+
+STATUS
+------
+[OPEN] The listed functions require semantic review of value construction and control flow; literal keys alone do not prove a payload contract.
+[OPEN] No code changed. The next Phase 1 action is to trace the event producer mapping, callback signature, and candidate extraction from the collected current source.
+
+
+SEMANTIC STATIC TRACE
+---------------------
+FILE C:\Users\Romala\algo_trading_v2\backend_v2\layer21_research\research_manager.py
+FILE C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_runtime.py
+SUBSCRIBE runtime.start lines 18-27: self._event_bus.subscribe(RESEARCH_COMPLETED_EVENT, self._on_event)
+FILE C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+CANDIDATE_EXTRACTION manager.handle_research_completed lines 22-57: receiver=event_payload
+FILE C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_validator.py
+FILE C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_engine.py
+FILE C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+
+ASSESSMENT
+----------
+[FAILED CONTRACT] producer or extraction absent
+[PROVEN] Promotion runtime has an explicit research-event subscription in current source.
+[OPEN] Semantic payload compatibility requires matching the producer expression construction to the manager-required candidate fields; no modification is authorized until that comparison is recorded.
+
+ACTUAL FUNCTION-LEVEL STATIC TRACE
+----------------------------------
+
+research_manager.py:evaluate_event:26->53
+ASSIGNMENTS
+research_payload = {'event_type': event_type, 'payload': payload}
+result = self.engine.execute_research(research_payload)
+experiment = result['result']
+completed_event = {'experiment_id': experiment.get('experiment_id'), 'model_name': experiment.get('model_name'), 'metrics': experiment.get('metrics'), 'benchmark_score': experiment.get('benchmark_score'), 'candidate_status': experiment.get('candidate_status')}
+CALLS
+self.repository.save(["'RESEARCH_INPUT_EVENTS'", "{'event_type': event_type, 'payload': payload}"]; [])
+self.engine.execute_research(['research_payload']; [])
+result.get(["'valid'"]; [])
+self.repository.save(["'RESEARCH_EXPERIMENTS'", 'experiment']; [])
+self.repository.save(["'TRAINED_MODELS'", "experiment.get('trained_model', {})"]; [])
+self.repository.save(["'BENCHMARK_RESULTS'", "experiment.get('benchmark', {})"]; [])
+self.repository.save(["'ARCHITECTURE_RESULTS'", "experiment.get('architecture_results', {})"]; [])
+self.repository.save(["'HYPERPARAMETER_RESULTS'", "experiment.get('hyperparameter_results', {})"]; [])
+self.repository.save(["'CANDIDATE_MODELS'", "experiment.get('candidate_model', {})"]; [])
+self.repository.save(["'RESEARCH_SUMMARIES'", "result.get('summary', {})"]; [])
+self.bus.publish_threadsafe(["'RESEARCH_COMPLETED_EVENT'", 'completed_event']; [])
+isinstance(['payload', 'dict']; [])
+experiment.get(["'trained_model'", '{}']; [])
+experiment.get(["'benchmark'", '{}']; [])
+experiment.get(["'architecture_results'", '{}']; [])
+experiment.get(["'hyperparameter_results'", '{}']; [])
+experiment.get(["'candidate_model'", '{}']; [])
+result.get(["'summary'", '{}']; [])
+experiment.get(["'experiment_id'"]; [])
+experiment.get(["'model_name'"]; [])
+experiment.get(["'metrics'"]; [])
+experiment.get(["'benchmark_score'"]; [])
+experiment.get(["'candidate_status'"]; [])
+
+promotion_manager.py:handle_research_completed:22->57
+ASSIGNMENTS
+candidate = event_payload.get('candidate')
+validation = self._validator.validate(candidate, threshold=0.5, required_schema={})
+historical = event_payload.get('historical_dataset', [])
+canary_res = self._canary.run_replay(candidate, historical)
+active = self._repo.get_latest('ACTIVE_MODEL') or {'summary': {'samples': len(historical)}}
+compare = self._canary.compare_to_active(canary_res, active)
+decision = self._engine.decide(candidate, validation, compare)
+activated = self._repo.activate_model(candidate.get('model_id'))
+CALLS
+event_payload.get(["'candidate'"]; [])
+self._repo.save(["'PRODUCTION_EVENTS'", "{'event': RESEARCH_COMPLETED_EVENT, 'payload': event_payload}"]; [])
+self._validator.validate(['candidate']; [('threshold', '0.5'), ('required_schema', '{}')])
+self._repo.save(["'VALIDATION_RESULTS'", "{'model_id': candidate.get('model_id'), 'result': validation}"]; [])
+event_payload.get(["'historical_dataset'", '[]']; [])
+self._canary.run_replay(['candidate', 'historical']; [])
+self._canary.compare_to_active(['canary_res', 'active']; [])
+self._repo.save(["'CANARY_RESULTS'", "{'model_id': candidate.get('model_id'), 'canary': canary_res, 'compare': compare}"]; [])
+self._engine.decide(['candidate', 'validation', 'compare']; [])
+decision.get(["'approved'"]; [])
+validation.get(["'ok'"]; [])
+self._repo.get_latest(["'ACTIVE_MODEL'"]; [])
+self._repo.save(["'PRODUCTION_MODELS'", 'candidate']; [])
+self._repo.activate_model(["candidate.get('model_id')"]; [])
+self._repo.save(["'ACTIVE_MODEL'", "{'model_id': candidate.get('model_id'), 'version_id': candidate.get('version_id'), 'candidate': candidate}"]; [])
+self._repo.save(["'PROMOTION_HISTORY'", "{'action': 'promote', 'model': candidate}"]; [])
+self._repo.save(["'PRODUCTION_EVENTS'", "{'event': MODEL_PROMOTED_EVENT, 'model_id': candidate.get('model_id')}"]; [])
+self._repo.save(["'PROMOTION_HISTORY'", "{'action': 'reject', 'model': candidate, 'decision': decision}"]; [])
+candidate.get(["'model_id'"]; [])
+candidate.get(["'model_id'"]; [])
+candidate.get(["'model_id'"]; [])
+self._event_bus.publish_threadsafe(['MODEL_PROMOTED_EVENT', "{'model_id': candidate.get('model_id'), 'version_id': candidate.get('version_id')}"]; [])
+len(['historical']; [])
+candidate.get(["'model_id'"]; [])
+candidate.get(["'version_id'"]; [])
+candidate.get(["'model_id'"]; [])
+candidate.get(["'model_id'"]; [])
+candidate.get(["'version_id'"]; [])
+
+promotion_runtime.py:_on_event:29->34
+ASSIGNMENTS
+
+CALLS
+self._manager.handle_research_completed(['payload']; [])
+
+FINAL PHASE-1 STATIC CONCLUSION
+-------------------------------
+[PROVEN] The current static flow constructs a candidate before research publication; PromotionRuntime forwards the event payload; PromotionManager extracts candidate.
+[NOT PROVEN] Required candidate-field compatibility, validation outcome, activation success, and event dispatch require executable isolated tests.
+[NO CHANGE] No earliest contract failure was proven; no implementation was authorized.

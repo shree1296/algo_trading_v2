@@ -1,0 +1,39 @@
+B9 PHASE 2 ? CHANGE REPORT: LAYER 21 LIFECYCLE
+================================================
+
+OWNING COMPONENT
+----------------
+backend_v2/core/lifecycle.py :: LifecycleManager._bootstrap_layer21
+
+EARLIEST FAILURE
+----------------
+The active lifecycle constructed ResearchManager without the canonical event bus and omitted the active ResearchRuntime. This left ResearchManager.bus as None and prevented lifecycle-managed registration of research_runtime.
+
+CONTRACT CORRECTED
+------------------
+Lifecycle must compose Layer 21 with the existing service-registry event_bus, pass that same instance to ResearchManager and ResearchRuntime, and register research_runtime with the other Layer 21 services.
+
+ORIGINAL
+--------
+- constructed ResearchManager(repository=repository, engine=engine)
+- did not construct ResearchRuntime
+- services map lacked research_runtime
+
+NEW
+---
+- resolves existing service_registry event_bus
+- injects it into ResearchManager
+- constructs ResearchRuntime(manager, same bus)
+- adds research_runtime to the existing services map
+
+SCOPE
+-----
+One canonical lifecycle composition method. No event-bus replacement, API change, repository change, production configuration, or test-only production workaround.
+
+VALIDATION
+----------
+- AST parse: PASS
+- Layer 21 lifecycle structural checks: PASS
+- Targeted Layer 21 test: PASS (4 passed)
+- Layer 22 promotion test: PASS (2 passed)
+- Layer 21/22/23 focused suite: PASS (9 passed)

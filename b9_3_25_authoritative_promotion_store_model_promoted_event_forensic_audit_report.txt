@@ -1,0 +1,487 @@
+
+========================================================================================================================
+B9.3.25 — AUTHORITATIVE PROMOTION STORE + MODEL_PROMOTED_EVENT FORENSIC AUDIT
+========================================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Backend    : C:\Users\Romala\algo_trading_v2\backend_v2
+Mode       : READ-ONLY AST
+Execution  : NONE
+Application bootstrap : NONE
+Scheduler startup     : NONE
+Broker                : NOT CONTACTED
+WebSocket             : NOT STARTED
+Market data           : NOT REQUESTED
+Orders                : NOT PERMITTED
+
+========================================================================================================================
+1. CANONICAL REPOSITORY VALIDATION
+========================================================================================================================
+[PASS] Repository exists.
+[PASS] backend_v2 exists.
+
+========================================================================================================================
+2. ACTIVE TREE DISCOVERY
+========================================================================================================================
+[INFO] Python files discovered=629
+[INFO] ACTIVE files selected=493
+[INFO] Successfully parsed=493
+[INFO] Parse failures=0
+
+========================================================================================================================
+3. ACTIVE AST PARSE
+========================================================================================================================
+[PASS] Parsed ACTIVE files=493
+
+========================================================================================================================
+E285 — CANONICAL PROMOTION MANAGER
+========================================================================================================================
+[PROVEN] PromotionManager recovered.
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+    class=PromotionManager
+    line=11
+    methods=['__init__', 'handle_research_completed', 'rollback']
+[METHOD] handle_research_completed line=22
+    [CALL] line=27
+        operation=self._repo.save
+        source=self._repo.save("PRODUCTION_EVENTS", {"event": RESEARCH_COMPLETED_EVENT, "payload": event_payload})
+    [CALL] line=30
+        operation=self._validator.validate
+        source=self._validator.validate(candidate, threshold=0.5, required_schema={})
+    [CALL] line=31
+        operation=self._repo.save
+        source=self._repo.save("VALIDATION_RESULTS", {"model_id": candidate.get("model_id"), "result": validation})
+    [CALL] line=40
+        operation=self._repo.save
+        source=self._repo.save("CANARY_RESULTS", {"model_id": candidate.get("model_id"), "canary": canary_res, "compare": compare})
+    [CALL] line=45
+        operation=self._repo.save
+        source=self._repo.save("PRODUCTION_MODELS", candidate)
+    [CALL] line=46
+        operation=self._repo.activate_model
+        source=self._repo.activate_model(candidate.get("model_id"))
+    [CALL] line=47
+        operation=self._repo.save
+        source=self._repo.save("ACTIVE_MODEL", {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "candidate": candidate})
+    [CALL] line=48
+        operation=self._repo.save
+        source=self._repo.save("PROMOTION_HISTORY", {"action": "promote", "model": candidate})
+    [CALL] line=49
+        operation=self._repo.save
+        source=self._repo.save("PRODUCTION_EVENTS", {"event": MODEL_PROMOTED_EVENT, "model_id": candidate.get("model_id")})
+    [CALL] line=57
+        operation=self._repo.save
+        source=self._repo.save("PROMOTION_HISTORY", {"action": "reject", "model": candidate, "decision": decision})
+    [CALL] line=52
+        operation=self._event_bus.publish_threadsafe
+        source=self._event_bus.publish_threadsafe(MODEL_PROMOTED_EVENT, {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id")})
+[METHOD] rollback line=59
+    [CALL] line=61
+        operation=self._repo.rollback
+        source=self._repo.rollback(version_id)
+    [CALL] line=63
+        operation=self._repo.save
+        source=self._repo.save("PRODUCTION_EVENTS", {"event": MODEL_ROLLBACK_EVENT, "version_id": version_id})
+    [CALL] line=65
+        operation=self._event_bus.publish_threadsafe
+        source=self._event_bus.publish_threadsafe(MODEL_ROLLBACK_EVENT, {"version_id": version_id})
+
+========================================================================================================================
+E286/E290 — RESEARCH_COMPLETED_EVENT PRODUCER DISCOVERY
+========================================================================================================================
+[PROVEN] EVENT PUBLISH
+    event=RESEARCH_COMPLETED_EVENT
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer21_research\research_manager.py
+    class=None
+    line=52
+    operation=self.bus.publish_threadsafe
+    source=self.bus.publish_threadsafe("RESEARCH_COMPLETED_EVENT", completed_event)
+    payload=completed_event
+[INFO] ACTIVE publisher operations recovered=1
+
+========================================================================================================================
+E287 — RESEARCH_COMPLETED_EVENT CONSUMERS
+========================================================================================================================
+[PROVEN] SUBSCRIPTION
+    event=RESEARCH_COMPLETED_EVENT
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_runtime.py
+    class=None
+    line=24
+    source=self._event_bus.subscribe(RESEARCH_COMPLETED_EVENT, self._on_event)
+    callback=self._on_event
+
+========================================================================================================================
+E288 — RESEARCH_COMPLETED_EVENT PAYLOAD CONTRACT
+========================================================================================================================
+[INFO] Producer payloads=1
+[PRODUCER PAYLOAD]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer21_research\research_manager.py
+    line=52
+    payload=completed_event
+    keys=[]
+[CONSUMER PAYLOAD ACCESS]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+    function=handle_research_completed
+    line=22
+    consumed_fields=['candidate', 'historical_dataset']
+
+FIELD                 PRODUCER       CONSUMER       STATUS
+------------------------------------------------------------
+candidate             False          True           [NOT PRODUCED]
+experiment_id         False          False          [UNKNOWN]
+model_id              False          False          [UNKNOWN]
+version_id            False          False          [UNKNOWN]
+model_name            False          False          [UNKNOWN]
+metrics               False          False          [UNKNOWN]
+benchmark_score       False          False          [UNKNOWN]
+candidate_status      False          False          [UNKNOWN]
+
+========================================================================================================================
+E286/E290 — MODEL_PROMOTED_EVENT PRODUCER DISCOVERY
+========================================================================================================================
+[PROVEN] EVENT PUBLISH
+    event=MODEL_PROMOTED_EVENT
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+    class=None
+    line=52
+    operation=self._event_bus.publish_threadsafe
+    source=self._event_bus.publish_threadsafe(MODEL_PROMOTED_EVENT, {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id")})
+    payload={"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id")}
+    payload_keys=['model_id', 'version_id']
+        field=model_id source=candidate.get("model_id")
+        field=version_id source=candidate.get("version_id")
+[INFO] ACTIVE publisher operations recovered=1
+
+========================================================================================================================
+E286/E290 — MODEL_ROLLBACK_EVENT PRODUCER DISCOVERY
+========================================================================================================================
+[PROVEN] EVENT PUBLISH
+    event=MODEL_ROLLBACK_EVENT
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer15_governance\governance_manager.py
+    class=None
+    line=65
+    operation=self.event_bus.publish_threadsafe
+    source=self.event_bus.publish_threadsafe("MODEL_ROLLBACK_EVENT", rollback_payload)
+    payload=rollback_payload
+[PROVEN] EVENT PUBLISH
+    event=MODEL_ROLLBACK_EVENT
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+    class=None
+    line=65
+    operation=self._event_bus.publish_threadsafe
+    source=self._event_bus.publish_threadsafe(MODEL_ROLLBACK_EVENT, {"version_id": version_id})
+    payload={"version_id": version_id}
+    payload_keys=['version_id']
+        field=version_id source=version_id
+[INFO] ACTIVE publisher operations recovered=2
+
+========================================================================================================================
+E292 — PRODUCTION REPOSITORY
+========================================================================================================================
+[PROVEN] ProductionRepository recovered.
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+    class=ProductionRepository
+    line=7
+[METHOD] __init__ line=10
+[METHOD] save line=23
+[METHOD] list line=28
+[METHOD] get_latest line=32
+    [STORAGE] line=34
+        items = self._storage.get(namespace, [])
+[METHOD] activate_model line=37
+    [STORAGE] line=39
+        latest = self.get_latest("PRODUCTION_MODELS")
+[METHOD] rollback line=53
+    [STORAGE] line=55
+        history = self._storage.get("MODEL_HISTORY", [])
+[CLASSIFICATION] [NO STATIC DURABILITY SIGNAL]
+
+========================================================================================================================
+E293/E294 — MODEL/VERSION IDENTITY LINEAGE
+========================================================================================================================
+[IDENTITY EVIDENCE]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer16_explainability\explainability_engine.py
+    line=314
+        return (
+            payload.get("prediction_id")
+            or payload.get("model_id")
+            or payload.get("symbol")
+            or payload.get("id")
+            or "unknown"
+        )
+    line=316
+        payload.get("model_id")
+[IDENTITY EVIDENCE]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\canary_evaluator.py
+    line=22
+        summary = {"candidate_id": candidate.get("model_id"), "samples": len(results), "benchmark_score": benchmark_score}
+    line=22
+        candidate.get("model_id")
+[IDENTITY EVIDENCE]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+    line=12
+        self._storage: dict[str, list[dict[str, Any]]] = {
+            "PRODUCTION_MODELS": [],
+            "ACTIVE_MODEL": [],
+            "MODEL_HISTORY": [],
+            "PROMOTION_HISTORY": [],
+            "ROLLBACK_HISTORY": [],
+            "CANARY_RESULTS": [],
+            "VALIDATION_RESULTS": [],
+            "PRODUCTION_EVENTS": [],
+        }
+    line=39
+        latest = self.get_latest("PRODUCTION_MODELS")
+    line=39
+        self.get_latest("PRODUCTION_MODELS")
+    line=40
+        latest.get("model_id")
+    line=42
+        reversed(self._storage.get("PRODUCTION_MODELS", []))
+    line=42
+        self._storage.get("PRODUCTION_MODELS", [])
+    line=43
+        m.get("model_id")
+    line=58
+        m.get("version_id")
+    line=60
+        self._storage.setdefault("ROLLBACK_HISTORY", []).append({"action": "rollback", "version": version_id})
+[IDENTITY EVIDENCE]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_engine.py
+    line=19
+        return {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "approved": ok, "benchmark_score": bench_score}
+    line=19
+        candidate.get("model_id")
+    line=19
+        candidate.get("version_id")
+[IDENTITY EVIDENCE]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+    line=27
+        self._repo.save("PRODUCTION_EVENTS", {"event": RESEARCH_COMPLETED_EVENT, "payload": event_payload})
+    line=31
+        self._repo.save("VALIDATION_RESULTS", {"model_id": candidate.get("model_id"), "result": validation})
+    line=31
+        candidate.get("model_id")
+    line=40
+        self._repo.save("CANARY_RESULTS", {"model_id": candidate.get("model_id"), "canary": canary_res, "compare": compare})
+    line=40
+        candidate.get("model_id")
+    line=45
+        self._repo.save("PRODUCTION_MODELS", candidate)
+    line=46
+        activated = self._repo.activate_model(candidate.get("model_id"))
+    line=46
+        self._repo.activate_model(candidate.get("model_id"))
+    line=46
+        candidate.get("model_id")
+    line=47
+        self._repo.save("ACTIVE_MODEL", {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "candidate": candidate})
+    line=47
+        candidate.get("model_id")
+    line=47
+        candidate.get("version_id")
+    line=49
+        self._repo.save("PRODUCTION_EVENTS", {"event": MODEL_PROMOTED_EVENT, "model_id": candidate.get("model_id")})
+    line=49
+        candidate.get("model_id")
+    line=52
+        self._event_bus.publish_threadsafe(MODEL_PROMOTED_EVENT, {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id")})
+    line=52
+        candidate.get("model_id")
+    line=52
+        candidate.get("version_id")
+    line=61
+        res = self._repo.rollback(version_id)
+    line=61
+        self._repo.rollback(version_id)
+    line=63
+        self._repo.save("PRODUCTION_EVENTS", {"event": MODEL_ROLLBACK_EVENT, "version_id": version_id})
+    line=65
+        self._event_bus.publish_threadsafe(MODEL_ROLLBACK_EVENT, {"version_id": version_id})
+[IDENTITY EVIDENCE]
+    file=C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_validator.py
+    line=16
+        required = ["model_id", "version_id", "checksum", "benchmarks", "feature_schema"]
+    line=54
+        res = {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "checks": {}}
+    line=54
+        candidate.get("model_id")
+    line=54
+        candidate.get("version_id")
+
+========================================================================================================================
+E295 — MODEL_PROMOTED_EVENT PROMOTION CONDITIONS
+========================================================================================================================
+[MODEL_PROMOTED_EVENT CONDITION CONTEXT]
+file=C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+function=handle_research_completed
+line=52
+    [IF] line=43
+    if decision.get("approved"):
+            # persist model
+            self._repo.save("PRODUCTION_MODELS", candidate)
+            activated = self._repo.activate_model(candidate.get("model_id"))
+            self._repo.save("ACTIVE_MODEL", {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "candidate": candidate})
+            self._repo.save("PROMOTION_HISTORY", {"action": "promote", "model": candidate})
+            self._repo.save("PRODUCTION_EVENTS", {"event": MODEL_PROMOTED_EVENT, "model_id": candidate.get("model_id")})
+            # Publish thread-safe event for other local services (readonly)
+            try:
+                self._event_bus.publish_threadsafe(MODEL_PROMOTED_EVENT, {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id")})
+            except Exception:
+                pass
+        else:
+            # Not approved, store decision
+            self._repo.save("PROMOTION_HISTORY", {"action": "reject", "model": candidate, "decision": decision})
+
+========================================================================================================================
+E296/E297 — ACTIVE / TEST / HISTORICAL CLASSIFICATION
+========================================================================================================================
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\api\debug_router.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\api\learning_mapper.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\api\learning_router.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\core\current_decision_service.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\core\dependencies.py
+[HISTORICAL — EXCLUDED] C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[HISTORICAL — EXCLUDED] C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[HISTORICAL — EXCLUDED] C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[HISTORICAL — EXCLUDED] C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[HISTORICAL — EXCLUDED] C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[HISTORICAL — EXCLUDED] C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\core\runtime_mode.py
+[HISTORICAL — EXCLUDED] C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[HISTORICAL — EXCLUDED] C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[HISTORICAL — EXCLUDED] C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[HISTORICAL — EXCLUDED] C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[HISTORICAL — EXCLUDED] C:\Users\Romala\algo_trading_v2\backend_v2\layer0_system\archive_manager.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer0_system\storage_lifecycle_manager.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer10_outcomes\shadow_report_generator.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer13_library\library_manager.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer13_library\pattern_library.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer13_library\pattern_versioning.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer14_learning\adaptive_learning.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer14_learning\model_version_manager.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer15_governance\governance_manager.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer15_governance\governance_registry.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer15_governance\governance_runtime.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer15_governance\model_registry.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer15_governance\rollback_manager.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer15_governance\__init__.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer21_research\research_manager.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_engine.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_registry.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_runtime.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\__init__.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_runtime.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer2_runtime\scheduler_runtime.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\layer9_execution\execution_manager.py
+[CANONICAL ACTIVE] C:\Users\Romala\algo_trading_v2\backend_v2\services\learning_service.py
+[TEST] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_compat_adapter.py
+[TEST] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer15_governance.py
+[TEST] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer21_research.py
+[TEST] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer22_promotion.py
+[TEST] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer23_monitoring.py
+[TEST] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_learning_contract.py
+[TEST] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_scheduler_runtime.py
+[TEST] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_shadow_trading.py
+
+[SUMMARY] active=32
+[SUMMARY] test=8
+[SUMMARY] historical=11
+
+========================================================================================================================
+E298 — END-TO-END PROMOTION DATAFLOW
+========================================================================================================================
+[PROVEN] RESEARCH_COMPLETED producer
+[PROVEN] PromotionManager
+[PROVEN] ProductionRepository
+[PROVEN] MODEL_PROMOTED producer
+
+CANONICAL GRAPH:
+RESEARCH_COMPLETED PRODUCER
+        ↓
+RESEARCH_COMPLETED_EVENT
+        ↓
+EVENT BUS
+        ↓
+PROMOTION MANAGER
+        ↓
+CANDIDATE
+        ↓
+VALIDATION / PROMOTION
+        ↓
+PRODUCTION REPOSITORY
+        ↓
+MODEL_PROMOTED_EVENT
+        ↓
+MODEL_ID / VERSION_ID
+        ↓
+MONITORING RUNTIME
+
+========================================================================================================================
+E299/E300 — ROOT CAUSE / FIX BOUNDARY
+========================================================================================================================
+[INFO] Root cause classification is intentionally evidence-based and must not be inferred.
+[INFO] Inspect the E288 contract matrix and E289 failure point before declaring a FAILED CONTRACT.
+[INFO] If candidate is NOT produced by the active RESEARCH_COMPLETED producer while PromotionManager requires it, classify:
+[FAILED CONTRACT] RESEARCH_COMPLETED_EVENT producer/consumer payload contract.
+[INFO] FIX BOUNDARY RULE:
+Recommend ONE component only: the component that owns the incorrect event contract.
+
+========================================================================================================================
+B9.3.25 FORENSIC RESULT
+========================================================================================================================
+1. CANONICAL PROMOTION MANAGER
+See E285.
+2. RESEARCH_COMPLETED_EVENT PRODUCER
+See E286.
+3. RESEARCH_COMPLETED_EVENT CONSUMER
+See E287.
+4. PAYLOAD CONTRACT MATRIX
+See E288.
+5. PROMOTION FAILURE POINT
+See E289 / E298.
+6. MODEL_PROMOTED_EVENT PRODUCER
+See E290.
+7. MODEL_PROMOTED_EVENT PAYLOAD
+See E291.
+8. MODEL_ID LINEAGE
+See E293.
+9. VERSION_ID LINEAGE
+See E293.
+10. PRODUCTION REPOSITORY
+See E292.
+11. AUTHORITATIVE MODEL/VERSION SOURCE
+See E294.
+12. PROMOTION CONDITIONS
+See E295.
+13. TEST COVERAGE
+See E296.
+14. DUPLICATES
+See E297.
+15. END-TO-END GRAPH
+See E298.
+16. ROOT CAUSE
+See E299.
+17. REQUIRED FIX BOUNDARY
+See E300.
+18. NEXT STEP
+Exactly ONE next action: use this evidence to write the manual implementation/fix script for the earliest proven contract failure.
+
+========================================================================================================================
+EXECUTION SAFETY
+========================================================================================================================
+[PASS] Read-only AST inspection.
+[PASS] No backend_v2 imports.
+[PASS] No production object construction.
+[PASS] No production method execution.
+[PASS] No lifecycle startup.
+[PASS] No scheduler startup.
+[PASS] No FastAPI bootstrap.
+[PASS] No WebSocket connection.
+[PASS] No broker connection.
+[PASS] No market-data request.
+[PASS] No order operation.
+[PASS] No source modification.

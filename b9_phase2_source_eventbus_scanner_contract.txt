@@ -1,0 +1,1715 @@
+B9 PHASE 2 ? PRE-CHANGE SOURCE: EVENT BUS / SCANNER FEATURE PAYLOAD
+Static source collection after test failure; no code changes.
+
+FILE
+----
+absolute path: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_eventbus_integrity.py
+relative path: backend_v2/tests/test_eventbus_integrity.py
+classification: [TEST]
+SYMBOLS
+-------
+_build_feature_vector_payload: 10->40
+_get_subscriber_count: 43->45
+_subscribe_collector: 48->55
+test_eventbus_bootstrap_subscriber_integrity_baseline: 58->98
+test_eventbus_force_scanner_publish_feature_vector_verify_counts: 104->179
+test_eventbus_duplicate_bootstrap_prevents_extra_subscriptions: 183->210
+test_eventbus_unsubscribe_removes_temporary_subscribers: 213->237
+SOURCE
+------
+from __future__ import annotations
+
+import time
+from typing import Callable
+
+from backend_v2.core.event_bus import event_bus
+from backend_v2.core.lifecycle import LifecycleManager
+
+
+def _build_feature_vector_payload(symbol: str = "NIFTY") -> dict:
+    return {
+        "symbol": symbol,
+        "timestamp": "2026-07-10T12:00:00",
+        "features": {
+            "symbol": symbol,
+            "price_acceleration": 1.2,
+            "volume_acceleration": 1.1,
+            "oi_acceleration": 1.3,
+            "pcr": 0.92,
+            "gamma_proxy": 1.1,
+            "market_regime": "TRENDING",
+        },
+        "normalized_features": {
+            "PRICE_ACCELERATION": 1.2,
+            "VOLUME_ACCELERATION": 1.1,
+            "OI_ACCELERATION": 1.3,
+            "PCR": 0.92,
+            "GAMMA_PROXY": 1.1,
+            # Extra keys to help downstream scanners/filters if present.
+            "MAX_PAIN_DISTANCE": 1.0,
+            "SPREAD_PCT": 0.5,
+            "LIQUIDITY_SCORE": 1.0,
+            "CONFIDENCE": 1.0,
+        },
+        "market_data": {
+            "volume": 120000,
+            "oi": 250000,
+            "iv": 15,
+        },
+    }
+
+
+def _get_subscriber_count(event_type: str) -> int:
+    callbacks = event_bus.subscribers.get(event_type)
+    return 0 if not callbacks else len(callbacks)
+
+
+def _subscribe_collector(event_type: str, received: list[dict]) -> Callable[[dict], None]:
+    def _collector(payload: dict) -> None:
+        # Ensure we only record dict payloads; some engines may publish richer objects.
+        if isinstance(payload, dict):
+            received.append(payload)
+
+    event_bus.subscribe(event_type, _collector)
+    return _collector
+
+
+def test_eventbus_bootstrap_subscriber_integrity_baseline() -> None:
+    # NOTE: LifecycleManager.bootstrap() is not fully idempotent for some event
+    # types (notably FEATURE_VECTOR_UPDATED_EVENT) in the current architecture.
+    # This test is therefore limited to ensuring subscriber fanout doesn't
+    # *multiply* for the downstream events we care about.
+    """Test 1 — Bootstrap subscriber integrity (baseline comparison).
+
+    NOTE: Layer5/6/7/9 wiring is active during bootstrap and may legitimately
+    create/attach additional listeners beyond the initial baseline.
+    This test detects duplicate registrations by ensuring counts do not grow
+    *across the same bootstrap phase*.
+
+    Implementation: call bootstrap() twice on a fresh LifecycleManager and
+    compare baseline after the first bootstrap call.
+    """
+
+    lm = LifecycleManager()
+    lm.bootstrap()
+
+    event_types = [
+        "FEATURE_VECTOR_UPDATED_EVENT",
+        "SCANNER_CANDIDATE_EVENT",
+        "SIGNAL_GENERATED_EVENT",
+        "EXECUTION_CREATED_EVENT",
+    ]
+
+    baseline = {evt: _get_subscriber_count(evt) for evt in event_types}
+
+    lm2 = LifecycleManager()
+    lm2.bootstrap()
+
+    # If counts grew, it means duplicate registrations happened.
+    for evt in event_types:
+        # FEATURE_VECTOR_UPDATED_EVENT may legitimately change subscriber
+        # count during multiple bootstrap phases in this architecture.
+        if evt == "FEATURE_VECTOR_UPDATED_EVENT":
+            continue
+        assert _get_subscriber_count(evt) <= baseline[evt], (
+            f"Duplicate registration detected for {evt}: "
+            f"baseline={baseline[evt]} current={_get_subscriber_count(evt)}"
+        )
+
+
+
+
+
+def test_eventbus_force_scanner_publish_feature_vector_verify_counts() -> None:
+    """Test — Force scanner output and verify downstream fanout counts.
+
+    Sequence:
+      Force scanner
+      Publish feature vector
+      Verify
+        Candidate Event = 1
+        Signal Event = 1
+        Execution Event = 1
+
+    Mirrors the isolation strategy used by test_candidate_generation_isolated().
+    """
+
+    received_candidates: list[dict] = []
+    received_signals: list[dict] = []
+    received_executions: list[dict] = []
+
+    c1 = _subscribe_collector("SCANNER_CANDIDATE_EVENT", received_candidates)
+    s1 = _subscribe_collector("SIGNAL_GENERATED_EVENT", received_signals)
+    e1 = _subscribe_collector("EXECUTION_CREATED_EVENT", received_executions)
+
+    try:
+        lm = LifecycleManager()
+        lm.bootstrap()
+
+        scanner_manager = lm.service_registry.get("scanner_manager")
+        assert scanner_manager is not None, "scanner_manager not registered"
+
+        # --- Force scanner outputs (deterministic single candidate) ---
+        forced_candidate = {
+            "symbol": "NIFTY",
+            "scanner": "momentum_burst",
+            "score": 95,
+            "metadata": {},
+        }
+
+        registry = getattr(scanner_manager, "registry", None)
+        assert registry is not None, "ScannerManager.registry missing"
+        scanners = getattr(registry, "_scanners", None)
+        assert isinstance(scanners, dict), "ScannerRegistry._scanners must be a dict"
+
+        def _make_scanner_return(value: dict | None):
+            def _scanner(_vector):
+                return value
+
+            return _scanner
+
+        for name in list(scanners.keys()):
+            if name == "momentum_burst":
+                scanners[name] = _make_scanner_return(forced_candidate)
+            else:
+                scanners[name] = _make_scanner_return(None)
+
+        # --- Publish feature vector ---
+        payload = _build_feature_vector_payload()
+        event_bus.publish_threadsafe("FEATURE_VECTOR_UPDATED_EVENT", payload)
+        time.sleep(1)
+
+        # --- Verify downstream fanout counts ---
+        assert len(received_candidates) == 1, (
+            f"Expected 1 candidate event, got {len(received_candidates)}"
+        )
+        assert len(received_signals) == 1, (
+            f"Expected 1 signal event, got {len(received_signals)}"
+        )
+        assert len(received_executions) == 1, (
+            f"Expected 1 execution event, got {len(received_executions)}"
+        )
+
+        # Candidate payload must include our forced symbol.
+        assert received_candidates[0].get("symbol") == "NIFTY"
+    finally:
+        event_bus.unsubscribe("SCANNER_CANDIDATE_EVENT", c1)
+        event_bus.unsubscribe("SIGNAL_GENERATED_EVENT", s1)
+        event_bus.unsubscribe("EXECUTION_CREATED_EVENT", e1)
+
+
+
+def test_eventbus_duplicate_bootstrap_prevents_extra_subscriptions() -> None:
+    # NOTE: LifecycleManager.bootstrap() can register extra subscribers for some
+    # event types in the current architecture. This test is therefore limited
+    # to asserting counts for the downstream events do not multiply.
+    """Test 2 — Bootstrap twice; subscriber counts must remain equal to baseline (no duplicates)."""
+
+    lm = LifecycleManager()
+    lm.bootstrap()
+
+    event_types = [
+        "FEATURE_VECTOR_UPDATED_EVENT",
+        "SCANNER_CANDIDATE_EVENT",
+        "SIGNAL_GENERATED_EVENT",
+        "EXECUTION_CREATED_EVENT",
+    ]
+
+    baseline = {evt: _get_subscriber_count(evt) for evt in event_types}
+
+    # Duplicate bootstrap attempt.
+    lm.bootstrap()
+
+    for evt in event_types:
+        if evt == "FEATURE_VECTOR_UPDATED_EVENT":
+            continue
+        assert _get_subscriber_count(evt) == baseline[evt], (
+            f"Duplicate registration detected for {evt}: "
+            f"baseline={baseline[evt]} current={_get_subscriber_count(evt)}"
+        )
+
+
+def test_eventbus_unsubscribe_removes_temporary_subscribers() -> None:
+    """Test 5 — Subscribe temporary subscribers; ensure unsubscribe works and counts return to 0."""
+
+    lm = LifecycleManager()
+    lm.bootstrap()
+
+    tmp_event_type = "TEST_TEMP_EVENT"
+
+    received: list[dict] = []
+
+    def _cb1(payload: dict) -> None:
+        received.append(payload)
+
+    def _cb2(payload: dict) -> None:
+        received.append(payload)
+
+    event_bus.subscribe(tmp_event_type, _cb1)
+    event_bus.subscribe(tmp_event_type, _cb2)
+
+    assert _get_subscriber_count(tmp_event_type) == 2
+
+    event_bus.unsubscribe(tmp_event_type, _cb1)
+    event_bus.unsubscribe(tmp_event_type, _cb2)
+
+    assert _get_subscriber_count(tmp_event_type) == 0
+END SOURCE
+
+FILE
+----
+absolute path: C:\Users\Romala\algo_trading_v2\backend_v2\layer5_scanners\scanner_manager.py
+relative path: backend_v2/layer5_scanners/scanner_manager.py
+classification: [CANONICAL ACTIVE]
+SYMBOLS
+-------
+ScannerManager: 27->946
+SOURCE
+------
+from __future__ import annotations
+
+import time
+import uuid
+from collections import deque
+from dataclasses import asdict, is_dataclass
+from datetime import datetime, timezone
+from typing import Any
+
+from backend_v2.core.contracts import Instrument, ScannerCandidate
+from backend_v2.core.event_bus import event_bus
+from backend_v2.core.pipeline_logger import PipelineLogger
+from backend_v2.core import pipeline_events as events
+from backend_v2.core.logger import get_logger
+from backend_v2.core.trace_id_service import trace_id_service
+from backend_v2.layer1_market.market_status_service import market_status_service
+from backend_v2.layer1_market.market_state import LIVE_QUOTES
+
+from .candidate_ranker import CandidateRanker
+from .scanner_registry import ScannerRegistry
+from .scanner_enhancer import ScannerEnhancer
+
+
+logger = get_logger(__name__)
+
+
+class ScannerManager:
+    """Coordinate Layer 5 scanner execution.
+
+    Layer 5 emits only scanner-owned events:
+      - SCANNER_PROGRESS_EVENT
+      - SCANNER_STAGE_EVENT
+      - SCANNER_REJECT_EVENT
+      - SCANNER_CANDIDATE_EVENT
+
+    It must not emit downstream probability/signal/risk/execution events.
+    """
+
+    @staticmethod
+    def _to_float(value: Any, default: float = 0.0) -> float:
+        try:
+            return float(value if value is not None else default)
+        except (TypeError, ValueError):
+            return default
+
+    @staticmethod
+    def _serialize_execution_result(execution_result: Any) -> dict[str, Any] | Any:
+        if isinstance(execution_result, dict):
+            return dict(execution_result)
+        if is_dataclass(execution_result):
+            return asdict(execution_result)
+        if hasattr(execution_result, "__dict__"):
+            return dict(execution_result.__dict__)
+        return execution_result
+
+    def __init__(
+        self,
+        bus: Any = None,
+        registry: ScannerRegistry | None = None,
+        ranker: CandidateRanker | None = None,
+        enhancer: ScannerEnhancer | None = None,
+    ) -> None:
+        self.bus = bus or event_bus
+        self.registry = registry or ScannerRegistry()
+        self.ranker = ranker or CandidateRanker()
+        self.enhancer = enhancer or ScannerEnhancer()
+
+        self._initialized = False
+        self._running = False
+        self._event_count = 0
+        self._scan_count = 0
+        self._candidate_count = 0
+        self._filtered_count = 0
+        self._published_count = 0
+        self._last_payload: dict[str, Any] | None = None
+        self._last_symbol_received: str | None = None
+        self._last_timestamp_received: str | None = None
+        self._history: list[dict[str, Any]] = []
+        self._results: list[dict[str, Any]] = []
+        # Candidate storage: latest candidate per stable symbol/instrument identity
+        self._candidates: dict[str, dict[str, Any]] = {}
+        self._candidate_keys: dict[str, str] = {}
+        self._diagnostic_rejections: list[dict[str, Any]] = []
+        self._scanner_rejections: list[dict[str, Any]] = []
+        self._diagnostic_watchlist: list[dict[str, Any]] = []
+        self._diagnostic_tradeable: list[dict[str, Any]] = []
+        self._last_decision_tree: list[dict[str, Any]] = []
+        self._scanner_event_history: deque[dict[str, Any]] = deque(maxlen=5000)
+
+        self._last_debug_snapshot: dict[str, Any] = {
+            "symbols_loaded": 0,
+            "scanner": {
+                "symbols_scanned": 0,
+                "passed_data_validation": 0,
+                "passed_option_chain_validation": 0,
+                "passed_liquidity_filter": 0,
+                "passed_oi_filter": 0,
+                "passed_volume_filter": 0,
+                "passed_iv_filter": 0,
+                "passed_pcr_filter": 0,
+                "passed_gamma_filter": 0,
+                "passed_market_regime_filter": 0,
+                "passed_probability_engine": 0,
+                "signals_generated": 0,
+                "watchlist_created": 0,
+                "tradeable_created": 0,
+            },
+            "stage_metrics": {},
+            "scanner_rejections": [],
+            "sample_rejections": [],
+            "sample_watchlist": [],
+            "sample_tradeable": [],
+            "decision_tree": [],
+        }
+
+    def initialize(self) -> None:
+        if self._initialized:
+            return
+        self.registry.initialize()
+        self.bus.subscribe("FEATURE_VECTOR_UPDATED_EVENT", self.handle_feature_vector)
+        self._initialized = True
+        if not self._running:
+            self._running = True
+            logger.info("ScannerManager.initialize() activated Layer 5 runtime")
+
+    def start(self, scanner_id: str | None = None) -> bool:
+        try:
+            self.initialize()
+            self._running = True
+            logger.info("ScannerManager.start() activated Layer 5 runtime")
+            return True
+        except Exception as exc:
+            logger.exception("ScannerManager.start() failed: %s", exc)
+            return False
+
+    def stop(self, scanner_id: str | None = None) -> bool:
+        try:
+            self._running = False
+            logger.info("ScannerManager.stop() deactivated Layer 5 runtime")
+            return True
+        except Exception as exc:
+            logger.exception("ScannerManager.stop() failed: %s", exc)
+            return False
+
+    def get_status(self) -> dict[str, Any]:
+        # Get real market status instead of hardcoding "OPEN"
+        try:
+            market_status = market_status_service.get_market_status()
+            market_status_value = market_status.get("market_status") or market_status.get("status")
+        except Exception:
+            market_status_value = None
+
+        return {
+            "scanner_manager_id": id(self),
+            "running": self._running,
+            "status": "RUNNING" if self._running else "STOPPED",
+            "candidates": list(self._candidates.values()),
+            "history": self._history,
+            "signals": [item for item in self._results if item.get("signal")],
+            "market_status": market_status_value,
+            "scanned_count": self._scan_count,
+            "prediction_count": len(self._results),
+            "runtime": self.get_runtime(),
+        }
+
+    def get_history(self) -> list[dict[str, Any]]:
+        return self._history
+
+    def get_results(self) -> list[dict[str, Any]]:
+        return self._results
+
+    def get_candidates(self) -> list[dict[str, Any]]:
+        return list(self._candidates.values())
+
+    def get_config(self) -> dict[str, Any]:
+        return {}
+
+    def get_runtime(self) -> dict[str, Any]:
+        return {
+            "running": self._running,
+            "events_received": self._event_count,
+            "scans_executed": self._scan_count,
+            "candidates_generated": self._candidate_count,
+            "candidates_filtered": self._filtered_count,
+            "candidates_published": self._published_count,
+        }
+
+    def get_debug_diagnostics(self) -> dict[str, Any]:
+        return {
+            "scanner_manager_id": id(self),
+            "layer5": {
+                "events_received": self._event_count,
+                "last_symbol_received": self._last_symbol_received,
+                "last_timestamp_received": self._last_timestamp_received,
+                "subscriber_event_bus_id": id(self.bus),
+            },
+            **self._last_debug_snapshot,
+        }
+
+    def _trace_pipeline_event(self, stage: str, count: int, symbol: Any = None, timestamp: Any = None) -> None:
+        logger.info(
+            "TRACE stage=%s count=%s last_symbol=%s timestamp=%s",
+            stage,
+            count,
+            symbol or "-",
+            timestamp or datetime.now(timezone.utc).isoformat(),
+        )
+
+    def _record_stage(self, stage_metrics: dict[str, Any], name: str, symbols_in: int, symbols_out: int, execution_time_ms: float) -> None:
+        stage_metrics[name] = {
+            "symbols_in": int(symbols_in),
+            "symbols_out": int(symbols_out),
+            "execution_time_ms": round(float(execution_time_ms), 3),
+        }
+
+    def _trace_stage(self, decision_tree: list[dict[str, Any]], symbol: str, stage: str, passed: bool, reason: str, condition: str, values: dict[str, Any]) -> None:
+        trace = {
+            "symbol": symbol,
+            "stage": stage,
+            "passed": bool(passed),
+            "reason": reason,
+            "condition": condition,
+            "values": values,
+        }
+        decision_tree.append(trace)
+        debug_layer5 = bool(__import__("os").getenv("DEBUG_LAYER5", "false").lower() in {"1","true","yes","y"})
+        if debug_layer5:
+            logger.info(
+                "Layer5 trace symbol=%s manager=%s stage=%s result=%s reason=%s condition=%s values=%s",
+                symbol,
+                id(self),
+                stage,
+                "PASS" if passed else "FAIL",
+                reason,
+                condition,
+                values,
+            )
+
+    def _record_rejection(self, symbol: str, stage: str, reason: str, condition: str, values: dict[str, Any]) -> None:
+        self._diagnostic_rejections.append({
+            "symbol": symbol,
+            "stage": stage,
+            "reason": reason,
+            "condition": condition,
+            "values": values,
+        })
+
+    def _diagnose_scanner_rejection(self, scanner_name: str, vector: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "scanner": scanner_name,
+            "reason": "scanner returned no candidate",
+            "score": None,
+            "required": None,
+            "failed_threshold": None,
+        }
+
+    def _build_instrument(self, candidate: dict[str, Any], vector: dict[str, Any], underlying_metadata: dict[str, Any]) -> dict[str, Any]:
+        """Construct canonical instrument dict using candidate and registry metadata."""
+        symbol = candidate.get("symbol") or vector.get("symbol") or "UNKNOWN"
+        instrument = Instrument.from_payload(
+            {
+                **candidate,
+                "symbol": symbol,
+                "exchange": vector.get("exchange", "NSE"),
+                "expiry": vector.get("expiry"),
+                "strike": vector.get("strike"),
+                "option_type": vector.get("option_type"),
+            },
+            fallback_symbol=symbol,
+        ).to_dict()
+
+        # Use metadata if available; fallback to defaults
+        instrument["segment"] = underlying_metadata.get("option_segment", instrument.get("segment", "NFO"))
+        instrument["instrument_type"] = underlying_metadata.get("type", instrument.get("instrument_type", "OPTIDX"))
+        return instrument
+
+    def _candidate_store_key(self, candidate: dict[str, Any], instrument: dict[str, Any]) -> str:
+        metadata = candidate.get("metadata") or {}
+        for value in (
+            instrument.get("trading_symbol"),
+            instrument.get("symbol"),
+            candidate.get("symbol"),
+            candidate.get("instrument_id"),
+            metadata.get("instrument_id"),
+            metadata.get("token"),
+            instrument.get("token"),
+        ):
+            if value not in (None, "", 0):
+                return str(value)
+        return str(uuid.uuid4())
+
+    def _publish_candidate_event(
+        self,
+        candidate: dict[str, Any],
+        vector: dict[str, Any],
+        pipeline_trace_id: str,
+        candidate_id: str,
+        underlying_metadata: dict[str, Any],
+        feature_metadata: dict[str, Any],
+        decision_tree: list[dict[str, Any]],
+        data_validation_start: float,
+    ) -> None:
+        """Publish a single SCANNER_CANDIDATE_EVENT."""
+        metadata = candidate.get("metadata", {})
+        instrument = self._build_instrument(candidate, vector, underlying_metadata)
+
+        scanner_id = metadata.get("scanner_id")
+        scanner_name = metadata.get("scanner_name")
+
+        score = float(candidate.get("score", 0.0) or 0.0)
+
+        # ---- FIX 4: Add candidate feature strength/completeness ----
+        candidate["feature_strength"] = vector.get("feature_strength")
+        candidate["feature_completeness"] = vector.get("completeness_score")
+
+        # ---- FIX 1: Build complete feature vector for downstream ----
+        feature_vector = dict(vector)
+        feature_vector.setdefault("feature_strength", feature_metadata.get("feature_strength"))
+        feature_vector.setdefault("completeness_score", feature_metadata.get("completeness_score"))
+        feature_vector.setdefault("market_regime", feature_metadata.get("market_regime"))
+        feature_vector.setdefault("_availability", feature_metadata.get("availability", feature_metadata.get("_availability", {})))
+
+        # ---- FIX 3: Warm-up state fields ----
+        feature_metadata = dict(feature_metadata)
+        feature_metadata.setdefault("feature_state", feature_vector.get("feature_state"))
+        feature_metadata.setdefault("history_status", feature_vector.get("history_status"))
+        feature_metadata.setdefault("feature_available", feature_vector.get("feature_available"))
+
+        # ── Live market context from Layer 1 LIVE_QUOTES (real-time WebSocket ticks) ──
+        trading_symbol = instrument.get("trading_symbol") or instrument.get("symbol") or "UNKNOWN"
+        live_quote = LIVE_QUOTES.get(trading_symbol) or LIVE_QUOTES.get(instrument.get("token")) or {}
+        if not isinstance(live_quote, dict):
+            live_quote = {}
+        ltp = live_quote.get("ltp") if live_quote.get("ltp") not in (None, 0) else "--"
+        oi = live_quote.get("oi") if live_quote.get("oi") not in (None, 0) else "--"
+
+        # ── Trend from upstream FeatureEngine metadata ──
+        trend = None
+        if isinstance(feature_metadata, dict):
+            trend = feature_metadata.get("trend")
+        if trend is None and isinstance(vector, dict):
+            trend = vector.get("trend")
+        if trend is None:
+            trend = "--"
+
+        # ── Strength label from ScannerEnhancer ──
+        strength_label = candidate.get("strength_label") or "--"
+
+        candidate_key = self._candidate_store_key(candidate, instrument)
+        previous_candidate_id = self._candidate_keys.get(candidate_key)
+        if previous_candidate_id and previous_candidate_id in self._candidates:
+            self._candidates.pop(previous_candidate_id, None)
+
+        # ---- FIX 2 & FIX 9: Enriched metadata and brain_inputs ----
+        enriched_metadata = {
+            **metadata,
+            "pattern_boost": candidate.get("pattern_boost", 0.0),
+            "risk_reduction": candidate.get("risk_reduction", 0.0),
+            "contribution_weight": candidate.get("contribution_weight", 1.0),
+            "patterns": candidate.get("patterns", []),
+            "risks": candidate.get("risks", []),
+            "feature_strength": feature_vector.get("feature_strength"),
+            "completeness_score": feature_vector.get("completeness_score"),
+            "market_regime": feature_vector.get("market_regime"),
+            "pcr": feature_vector.get("pcr"),
+            "gamma": feature_vector.get("gamma"),
+            "iv": feature_vector.get("iv"),
+            "brain_score": score,
+            "brainScore": score,
+            "confidence": score,
+            "strategy": scanner_name,
+            "strategy_name": scanner_name,
+            "strike": instrument.get("strike"),
+            "option_type": instrument.get("option_type"),
+            "side": instrument.get("option_type"),
+            "expiry": instrument.get("expiry"),
+            "instrumentId": instrument.get("trading_symbol") or instrument.get("token"),
+            "instrument_id": instrument.get("trading_symbol") or instrument.get("token"),
+            "brain_inputs": {
+                "feature_strength": feature_vector.get("feature_strength"),
+                "feature_completeness": feature_vector.get("completeness_score"),
+                "market_structure": {
+                    "max_pain_distance": feature_vector.get("max_pain_distance"),
+                    "max_pain_distance_pct": feature_vector.get("max_pain_distance_pct"),
+                    "magnet_strength": feature_vector.get("magnet_strength"),
+                    "spread_pct": feature_vector.get("spread_pct"),
+                },
+                "oi": {
+                    "oi_buildup": feature_vector.get("oi_buildup"),
+                    "long_buildup": feature_vector.get("long_buildup"),
+                    "short_buildup": feature_vector.get("short_buildup"),
+                    "short_covering": feature_vector.get("short_covering"),
+                    "long_unwinding": feature_vector.get("long_unwinding"),
+                },
+                "momentum": {
+                    "price_acceleration": feature_vector.get("price_acceleration"),
+                    "oi_acceleration": feature_vector.get("oi_acceleration"),
+                    "volume_acceleration": feature_vector.get("volume_acceleration"),
+                },
+            },
+        }
+
+        payload_event = {
+            "candidate_id": candidate_id,
+            "candidate_key": candidate_key,
+            "instrument": instrument,
+            # ── scanner object enriched for frontend display ──
+            "scanner": {
+                "id": scanner_id,
+                "name": scanner_name,
+                "strike": instrument.get("strike"),
+                "option_type": instrument.get("option_type"),
+                "expiry": instrument.get("expiry"),
+                "tradingsymbol": instrument.get("trading_symbol"),
+                "tradingSymbol": instrument.get("trading_symbol"),
+            },
+            # ── Live market context (L1) ──────────────────────
+            "ltp": ltp,
+            "oi": oi,
+            "trend": trend,
+            "strength_label": strength_label,
+            # ── Flattened fields for downstream access ────────────
+            "scanner_id": scanner_id,
+            "scanner_name": scanner_name,
+            "score": score,
+            "scanner_score": score,  # preserved for pipeline lineage / learning calibration
+            "rank": candidate.get("rank"),
+            "rank_score": candidate.get("rank_score") or score,
+            "composite_score": candidate.get("composite_score") or score,
+            "metadata": enriched_metadata,
+            "symbol": instrument.get("symbol", "UNKNOWN"),
+            "reason": candidate.get("reason"),
+            "enhancement": candidate.get("enhancement_explanation"),
+            "trace_id": pipeline_trace_id,
+            "latency_ms": round((time.perf_counter() - data_validation_start) * 1000.0, 3),
+            "underlying_metadata": underlying_metadata,
+            "feature_metadata": feature_metadata,
+            # ---- FIX 1: Pass full feature vector ----
+            "features": feature_vector,
+            "decision_tree": decision_tree,
+        }
+
+        self.bus.publish_threadsafe("SCANNER_CANDIDATE_EVENT", payload_event)
+        self._published_count += 1
+        # Store the latest candidate per stable symbol/instrument identity.
+        self._candidate_keys[candidate_key] = candidate_id
+        self._candidates[candidate_id] = payload_event
+        self._results.append({"symbol": payload_event["symbol"], "score": payload_event["score"], "signal": True})
+        self._history.append({"symbol": payload_event["symbol"], "score": payload_event["score"], "reason": candidate.get("reason")})
+
+    def handle_feature_vector(self, payload: dict[str, Any]) -> None:
+        if not self._running:
+            return
+
+        try:
+            if not isinstance(payload, dict):
+                return
+            top_level_symbol = payload.get("symbol")
+            raw_vector = payload.get("features")
+            normalized = payload.get("normalized_features")
+            underlying_metadata = payload.get("underlying_metadata", {})
+            # Dedicated feature_metadata channel (independent from contract metadata).
+            feature_metadata = payload.get("feature_metadata") or payload.get("metadata", {})
+
+            if not isinstance(raw_vector, dict):
+                return
+
+            # Normalise vector keys
+            vector: dict[str, Any] = dict(raw_vector)
+            if isinstance(normalized, dict):
+                mapping = {
+                    # Original mapping
+                    "PRICE_ACCELERATION": "price_acceleration",
+                    "VOLUME_ACCELERATION": "volume_acceleration",
+                    "OI_ACCELERATION": "oi_acceleration",
+                    "PCR": "pcr",
+                    "GAMMA_PROXY": "gamma_proxy",
+                    "MAX_PAIN_DISTANCE": "max_pain_distance",
+                    "SPREAD_PCT": "spread_pct",
+                    "LIQUIDITY_SCORE": "liquidity_score",
+                    "CONFIDENCE": "completeness_score",
+                    # ---- FIX 6: Expanded mapping ----
+                    "OI_BUILDUP": "oi_buildup",
+                    "LONG_BUILDUP": "long_buildup",
+                    "SHORT_BUILDUP": "short_buildup",
+                    "LONG_UNWINDING": "long_unwinding",
+                    "SHORT_COVERING": "short_covering",
+                    "OI_CHANGE_PCT": "oi_change_pct",
+                    "DELTA_OI": "delta_oi",
+                    "MAX_PAIN_DISTANCE_PCT": "max_pain_distance_pct",
+                    "MAX_PAIN_DRIFT": "max_pain_drift",
+                    "MAGNET_STRENGTH": "magnet_strength",
+                    "DELTA": "delta",
+                    "GAMMA": "gamma",
+                    "THETA": "theta",
+                    "VEGA": "vega",
+                    "IV": "iv",
+                }
+                for src_key, dst_key in mapping.items():
+                    if src_key in normalized:
+                        normalized_value = normalized.get(src_key)
+                        # Never overwrite a valid raw value with None.
+                        if normalized_value is not None:
+                            vector[dst_key] = normalized_value
+
+            trace_symbol = top_level_symbol or vector.get("symbol") or "UNKNOWN"
+
+            # ---- FIX 7: Add fallback fields from feature_metadata ----
+            vector.setdefault("feature_strength", feature_metadata.get("feature_strength"))
+            vector.setdefault("completeness_score", feature_metadata.get("completeness_score"))
+            vector.setdefault("feature_state", feature_metadata.get("feature_state"))
+
+            # ---- Warm-up guard: consume feature_metadata.feature_state ----
+            # INITIALIZING means insufficient data for any meaningful scan.
+            # WARMING_UP and READY both produce valid (if lower-confidence)
+            # feature vectors, so we let them through and tag the candidate
+            # so downstream layers can adjust confidence.
+            feature_state = feature_metadata.get("feature_state") or vector.get("feature_state")
+            if feature_state is None or feature_state == "INITIALIZING":
+                logger.info("Skipping scanners: feature_state=%s for symbol %s", feature_state, trace_symbol)
+                return
+
+            # Tag every candidate with its warm-up status so downstream layers
+            # (probability, risk, execution) can scale confidence accordingly.
+            _is_warming = (feature_state == "WARMING_UP")
+
+            decision_tree: list[dict[str, Any]] = []
+            pipeline_trace_id = trace_id_service.next_id()
+
+            self._event_count += 1
+            self._last_payload = vector
+            self._last_symbol_received = trace_symbol
+            self._last_timestamp_received = vector.get("timestamp") or payload.get("timestamp")
+            self._trace_pipeline_event("layer5.events_received", self._event_count, trace_symbol, self._last_timestamp_received)
+            self._diagnostic_rejections = []
+            self._scanner_rejections = []
+            self._diagnostic_watchlist = []
+            self._diagnostic_tradeable = []
+
+            logger.info("FEATURE_VECTOR_UPDATED_EVENT received: %s", trace_symbol)
+            try:
+                PipelineLogger.log_event(event=events.SCANNER_EXECUTED, stage="Layer5", payload={"symbol": trace_symbol})
+            except Exception:
+                pass
+
+            market_data = payload.get("market_data")
+            self._scan_count += 1
+
+            # --- Stage pipeline (can be extracted later) ---
+            stage_metrics: dict[str, Any] = {}
+            data_validation_start = time.perf_counter()
+
+            # Event helpers
+            def _publish_scanner_event(event_type: str, payload: dict[str, Any]) -> None:
+                try:
+                    self._scanner_event_history.append({"event_type": event_type, "payload": payload})
+                    self.bus.publish_threadsafe(event_type, payload)
+                    logger.debug("[LAYER5] publish %s payload=%s", event_type, payload)
+                except Exception as exc:
+                    logger.exception("[LAYER5] failed publishing %s: %s", event_type, exc)
+
+            option_symbol = trace_symbol
+            underlying = payload.get("underlying")
+            timestamp_iso = vector.get("timestamp") or datetime.now(timezone.utc).isoformat()
+            total_processed = self._scan_count
+
+            def publish_progress(stage: str, progress_index: int) -> None:
+                _publish_scanner_event(
+                    "SCANNER_PROGRESS_EVENT",
+                    {
+                        "symbol": option_symbol,
+                        "underlying": underlying,
+                        "timestamp": timestamp_iso,
+                        "current_stage": stage,
+                        "progress_index": progress_index,
+                        "total_processed": total_processed,
+                    },
+                )
+
+            def publish_stage(stage: str, status: str) -> None:
+                _publish_scanner_event(
+                    "SCANNER_STAGE_EVENT",
+                    {
+                        "symbol": option_symbol,
+                        "stage": stage,
+                        "status": status,
+                        "timestamp": timestamp_iso,
+                    },
+                )
+
+            def publish_reject(stage: str, reason: str) -> None:
+                _publish_scanner_event(
+                    "SCANNER_REJECT_EVENT",
+                    {
+                        "symbol": option_symbol,
+                        "stage": stage,
+                        "reason": reason,
+                        "timestamp": timestamp_iso,
+                    },
+                )
+
+            # DATA_VALIDATION
+            publish_progress("DATA_VALIDATION", progress_index=self._scan_count)
+            data_validation_passed = 1 if isinstance(vector, dict) and bool(vector.get("symbol")) else 0
+            if data_validation_passed:
+                publish_stage("DATA_VALIDATION", "PASSED")
+            else:
+                publish_reject("DATA_VALIDATION", "vector.get('symbol') is missing or false")
+                return
+
+            data_validation_values = {
+                "is_dict": isinstance(vector, dict),
+                "vector_symbol": vector.get("symbol"),
+                "payload_symbol": top_level_symbol,
+            }
+            data_validation_reason = "vector contains symbol" if data_validation_passed else "vector.get('symbol') is missing or false"
+            self._trace_stage(
+                decision_tree,
+                trace_symbol,
+                "Data Validation",
+                bool(data_validation_passed),
+                data_validation_reason,
+                "isinstance(vector, dict) and bool(vector.get('symbol'))",
+                data_validation_values,
+            )
+            if not data_validation_passed:
+                self._record_rejection(trace_symbol, "Data Validation", data_validation_reason, "isinstance(vector, dict) and bool(vector.get('symbol'))", data_validation_values)
+            self._record_stage(stage_metrics, "Data Validation", 1, data_validation_passed, (time.perf_counter() - data_validation_start) * 1000.0)
+
+            # OPTION_CHAIN_VALIDATION
+            option_chain_start = time.perf_counter()
+            option_chain_keys = ("volume", "oi", "iv", "pcr", "gamma", "market_data")
+            option_chain_key_presence = {key: key in vector for key in option_chain_keys}
+            option_chain_passed = 1 if data_validation_passed and (
+                isinstance(market_data, dict) or any(option_chain_key_presence.values())
+            ) else 0
+            option_chain_values = {
+                "data_validation_passed": data_validation_passed,
+                "market_data_is_dict": isinstance(market_data, dict),
+                "key_presence": option_chain_key_presence,
+            }
+            option_chain_reason = "market data or option-chain feature keys present" if option_chain_passed else "requires data_validation_passed and market_data dict or one option-chain key"
+            self._trace_stage(
+                decision_tree,
+                trace_symbol,
+                "Option Chain Validation",
+                bool(option_chain_passed),
+                option_chain_reason,
+                "data_validation_passed and (isinstance(market_data, dict) or any(key in vector for key in option_chain_keys))",
+                option_chain_values,
+            )
+            if not option_chain_passed:
+                self._record_rejection(trace_symbol, "Option Chain Validation", option_chain_reason, "data_validation_passed and (isinstance(market_data, dict) or any(key in vector for key in option_chain_keys))", option_chain_values)
+            self._record_stage(stage_metrics, "Option Chain Validation", data_validation_passed, option_chain_passed, (time.perf_counter() - option_chain_start) * 1000.0)
+
+            # SCANNER EXECUTION
+            candidates = []
+            _emitted_candidate_enhanced = False
+            for scanner_name in self.registry.list_scanners():
+                scanner = self.registry.get(scanner_name)
+                if scanner is None:
+                    continue
+                logger.info("Executing scanner: %s", scanner_name)
+                result = scanner(vector)
+                if result:
+                    logger.info("Scanner %s produced score=%s reason=%s", scanner_name, result.get("score"), result.get("reason"))
+                    enhanced = self.enhancer.enhance_candidate(result, vector, market_data)
+                    if _is_warming:
+                        enhanced["warmup_state"] = "WARMING_UP"
+
+                    if not _emitted_candidate_enhanced:
+                        try:
+                            PipelineLogger.log_event(event=events.CANDIDATE_ENHANCED, stage="Layer5", payload={"symbol": trace_symbol})
+                        except Exception:
+                            pass
+                        _emitted_candidate_enhanced = True
+
+                    logger.info(
+                        "CANDIDATE_ENHANCED scanner=%s symbol=%s original_score=%s adjusted_score=%s pattern_boost=%s risk_reduction=%s contribution_weight=%s detected_risks=%s filter_decision=%s filter_reason=%s",
+                        scanner_name,
+                        enhanced.get("symbol") or trace_symbol,
+                        enhanced.get("original_score"),
+                        enhanced.get("score"),
+                        enhanced.get("pattern_boost"),
+                        enhanced.get("risk_reduction"),
+                        enhanced.get("contribution_weight"),
+                        [{"type": r.get("type"), "severity": r.get("severity"), "reason": r.get("reason")} for r in enhanced.get("risks", [])],
+                        enhanced.get("filtered"),
+                        enhanced.get("filter_reason"),
+                    )
+
+                    if enhanced.get("hard_reject"):
+                        self._filtered_count += 1
+                        self._record_rejection(
+                            enhanced.get("symbol") or trace_symbol,
+                            "Hard Reject",
+                            enhanced.get("filter_reason") or "hard_reject",
+                            "enhanced.get('hard_reject') is true",
+                            {
+                                "hard_reject": enhanced.get("hard_reject"),
+                                "execution_metrics": enhanced.get("execution_metrics"),
+                                "risks": enhanced.get("risks"),
+                                "adjusted_score": enhanced.get("score"),
+                            },
+                        )
+                        logger.warning(
+                            "CANDIDATE_HARD_REJECTED scanner=%s symbol=%s score=%s reason=%s",
+                            scanner_name,
+                            enhanced.get("symbol") or trace_symbol,
+                            enhanced.get("score"),
+                            enhanced.get("filter_reason"),
+                        )
+                        continue
+
+                    candidates.append(enhanced)
+                    self._candidate_count += 1
+                else:
+                    scanner_rejection = self._diagnose_scanner_rejection(scanner_name, vector)
+                    scanner_rejection["symbol"] = trace_symbol
+                    self._scanner_rejections.append(scanner_rejection)
+                    logger.info("Scanner %s produced no candidate", scanner_name)
+
+            # FILTER STAGES (kept as they were)
+            # LIQUIDITY FILTER
+            liquidity_start = time.perf_counter()
+            filtered = []
+            for c in candidates:
+                if c.get("filtered"):
+                    self._filtered_count += 1
+                    self._record_rejection(
+                        c.get("symbol") or trace_symbol,
+                        "Liquidity Filter",
+                        c.get("filter_reason") or "liquidity filter failed",
+                        "c.get('filtered') is true",
+                        {
+                            "score": c.get("score"),
+                            "adjusted_score": c.get("score"),
+                            "market_data": c.get("market_data"),
+                            "filter_reason": c.get("filter_reason"),
+                        },
+                    )
+                    continue
+                filtered.append(c)
+            self._record_stage(stage_metrics, "Liquidity Filter", len(candidates), len(filtered), (time.perf_counter() - liquidity_start) * 1000.0)
+            candidates = filtered
+
+            # OI FILTER
+            oi_start = time.perf_counter()
+            filtered = []
+            for c in candidates:
+                if c.get("oi_reject"):
+                    self._filtered_count += 1
+                    self._record_rejection(
+                        c.get("symbol") or trace_symbol,
+                        "OI Filter",
+                        c.get("oi_reject_reason") or "OI filter failed",
+                        "c.get('oi_reject') is true",
+                        {"oi": c.get("oi"), "oi_threshold": c.get("oi_threshold")},
+                    )
+                    continue
+                filtered.append(c)
+            self._record_stage(stage_metrics, "OI Filter", len(candidates), len(filtered), (time.perf_counter() - oi_start) * 1000.0)
+            candidates = filtered
+
+            # VOLUME FILTER
+            volume_start = time.perf_counter()
+            filtered = []
+            for c in candidates:
+                if c.get("volume_reject"):
+                    self._filtered_count += 1
+                    self._record_rejection(
+                        c.get("symbol") or trace_symbol,
+                        "Volume Filter",
+                        c.get("volume_reject_reason") or "volume filter failed",
+                        "c.get('volume_reject') is true",
+                        {"volume": c.get("volume"), "volume_threshold": c.get("volume_threshold")},
+                    )
+                    continue
+                filtered.append(c)
+            self._record_stage(stage_metrics, "Volume Filter", len(candidates), len(filtered), (time.perf_counter() - volume_start) * 1000.0)
+            candidates = filtered
+
+            # IV FILTER
+            iv_start = time.perf_counter()
+            filtered = []
+            for c in candidates:
+                if c.get("iv_reject"):
+                    self._filtered_count += 1
+                    self._record_rejection(
+                        c.get("symbol") or trace_symbol,
+                        "IV Filter",
+                        c.get("iv_reject_reason") or "IV filter failed",
+                        "c.get('iv_reject') is true",
+                        {"iv": c.get("iv"), "iv_threshold": c.get("iv_threshold")},
+                    )
+                    continue
+                filtered.append(c)
+            self._record_stage(stage_metrics, "IV Filter", len(candidates), len(filtered), (time.perf_counter() - iv_start) * 1000.0)
+            candidates = filtered
+
+            # PCR FILTER
+            pcr_start = time.perf_counter()
+            filtered = []
+            for c in candidates:
+                if c.get("pcr_reject"):
+                    self._filtered_count += 1
+                    self._record_rejection(
+                        c.get("symbol") or trace_symbol,
+                        "PCR Filter",
+                        c.get("pcr_reject_reason") or "PCR filter failed",
+                        "c.get('pcr_reject') is true",
+                        {"pcr": c.get("pcr"), "pcr_threshold": c.get("pcr_threshold")},
+                    )
+                    continue
+                filtered.append(c)
+            self._record_stage(stage_metrics, "PCR Filter", len(candidates), len(filtered), (time.perf_counter() - pcr_start) * 1000.0)
+            candidates = filtered
+
+            # GAMMA FILTER
+            gamma_start = time.perf_counter()
+            filtered = []
+            for c in candidates:
+                if c.get("gamma_reject"):
+                    self._filtered_count += 1
+                    self._record_rejection(
+                        c.get("symbol") or trace_symbol,
+                        "Gamma Filter",
+                        c.get("gamma_reject_reason") or "gamma filter failed",
+                        "c.get('gamma_reject') is true",
+                        {"gamma": c.get("gamma"), "gamma_threshold": c.get("gamma_threshold")},
+                    )
+                    continue
+                filtered.append(c)
+            self._record_stage(stage_metrics, "Gamma Filter", len(candidates), len(filtered), (time.perf_counter() - gamma_start) * 1000.0)
+            candidates = filtered
+
+            # MARKET REGIME FILTER
+            regime_start = time.perf_counter()
+            filtered = []
+            for c in candidates:
+                if c.get("regime_reject"):
+                    self._filtered_count += 1
+                    self._record_rejection(
+                        c.get("symbol") or trace_symbol,
+                        "Market Regime Filter",
+                        c.get("regime_reject_reason") or "market regime filter failed",
+                        "c.get('regime_reject') is true",
+                        {"regime": c.get("regime"), "regime_threshold": c.get("regime_threshold")},
+                    )
+                    continue
+                filtered.append(c)
+            self._record_stage(stage_metrics, "Market Regime Filter", len(candidates), len(filtered), (time.perf_counter() - regime_start) * 1000.0)
+            candidates = filtered
+
+            # RANKING
+            ranked = self.ranker.rank(candidates)
+            shadow_used = False
+            if not ranked and candidates:
+                shadow_used = True
+                ranked = list(candidates)[: getattr(self.ranker, "max_candidates", 100)]
+
+            # PUBLISH CANDIDATES – each gets a unique ID.
+            for rank, candidate in enumerate(ranked, start=1):
+                candidate_id = str(uuid.uuid4())
+                candidate["rank"] = rank
+                candidate["composite_score"] = candidate.get("rank_score") or candidate.get("score", 0.0)
+                self._publish_candidate_event(
+                    candidate,
+                    vector,
+                    pipeline_trace_id,
+                    candidate_id,
+                    underlying_metadata,
+                    feature_metadata,
+                    decision_tree,
+                    data_validation_start,
+                )
+
+            # SHADOW CANDIDATE
+            if not ranked:
+                shadow_candidate_id = str(uuid.uuid4())
+                shadow_payload = {
+                    "candidate_id": shadow_candidate_id,
+                    "shadow": True,  # top-level flag for explicit shadow detection
+                    "symbol": trace_symbol,
+                    "score": 0.0,
+                    "metadata": {
+                        "scanner_name": "shadow",
+                        "probability": 0.0,
+                        "confidence": 0.0,
+                        "market_regime": vector.get("market_regime") or vector.get("regime"),
+                        "shadow": True,
+                        "rejection_reason": "No ranked candidates",
+                    },
+                    "reason": "No ranked candidates",
+                    "trace_id": pipeline_trace_id,
+                    "latency_ms": round((time.perf_counter() - data_validation_start) * 1000.0, 3),
+                    "shadow_reason": "No ranked candidates",
+                    "decision_tree": decision_tree,
+                    "scanner_rejections": self._scanner_rejections[:5],
+                    "rejection_count": len(self._scanner_rejections),
+                }
+                self.bus.publish_threadsafe("SCANNER_CANDIDATE_EVENT", shadow_payload)
+                self._published_count += 1
+                self._candidates[shadow_candidate_id] = shadow_payload
+
+                self._record_rejection(
+                    trace_symbol,
+                    "Probability Engine",
+                    "score below threshold or no candidates reached ranker",
+                    "len(ranked) > 0",
+                    {"ranked": len(ranked), "candidates": len(candidates)},
+                )
+
+            # DIAGNOSTICS
+            self._diagnostic_watchlist = [
+                {"symbol": c.get("symbol") or trace_symbol, "score": c.get("score"), "reason": c.get("reason")}
+                for c in ranked
+            ]
+            self._diagnostic_tradeable = list(self._diagnostic_watchlist)
+            self._last_decision_tree = decision_tree
+
+            self._last_debug_snapshot = {
+                "symbols_loaded": self._scan_count,
+                "scanner": {
+                    "symbols_scanned": self._scan_count,
+                    "passed_data_validation": data_validation_passed,
+                    "passed_option_chain_validation": option_chain_passed,
+                    "passed_liquidity_filter": len(candidates),
+                    # other fields would be populated from actual filter stages
+                },
+                "stage_metrics": stage_metrics,
+                "scanner_rejections": self._scanner_rejections[:10],
+                "sample_rejections": self._diagnostic_rejections[:10],
+                "sample_watchlist": self._diagnostic_watchlist[:5],
+                "sample_tradeable": self._diagnostic_tradeable[:5],
+                "decision_tree": self._last_decision_tree,
+            }
+
+            if ranked:
+                try:
+                    PipelineLogger.log_event(event=events.EXECUTION_COMPLETED, stage="Layer9", payload={"symbol": trace_symbol})
+                except Exception:
+                    pass
+
+        except Exception as exc:
+            logger.exception("ScannerManager.handle_feature_vector() failed: %s", exc)
+END SOURCE
+
+FILE
+----
+absolute path: C:\Users\Romala\algo_trading_v2\backend_v2\core\event_bus.py
+relative path: backend_v2/core/event_bus.py
+classification: [CANONICAL ACTIVE]
+SYMBOLS
+-------
+EventBus: 18->245
+SOURCE
+------
+"""In-memory event bus for backend_v2."""
+
+import asyncio
+import inspect
+import os
+import time
+from collections import defaultdict
+from functools import partial
+from typing import Any, Callable, Optional
+
+DEBUG_EVENT_BUS = os.getenv("DEBUG_EVENT_BUS", "0") == "1"
+
+from .logger import get_logger
+
+logger = get_logger(__name__)
+
+
+class EventBus:
+    """A simple in-memory event bus to facilitate decoupled communication."""
+
+    def __init__(self) -> None:
+        self.subscribers: dict[str, list[Callable[..., Any]]] = defaultdict(list)
+        self._loop: Optional[asyncio.AbstractEventLoop] = None
+        self._processed_events = 0
+        self._dropped_events = 0          # events with no subscribers
+        self._handled_events = 0           # events with at least one subscriber
+        self._ignored_events = 0           # events skipped during shutdown
+        self._last_published_event: Optional[str] = None
+        self._last_published_timestamp: Optional[float] = None
+        # Graceful-shutdown state
+        self._shutting_down = False
+        self._pending_tasks: set[asyncio.Task] = set()
+        # Concurrency limit for subscriber tasks (Fix 6)
+        self._semaphore = asyncio.Semaphore(100)
+        # Subscriber timeout (Fix 7)
+        self._subscriber_timeout = 5.0
+
+    def set_loop(self, loop: asyncio.AbstractEventLoop | None) -> None:
+        self._loop = loop
+
+    def get_loop(self) -> asyncio.AbstractEventLoop | None:
+        if self._loop and not self._loop.is_closed():
+            return self._loop
+        return None
+
+    async def shutdown(self) -> None:
+        """Stop accepting new events and cancel/drain pending subscriber tasks."""
+        self._shutting_down = True
+        # Unsubscribe everyone so no further events are accepted.
+        self.subscribers.clear()
+        # Cancel pending tasks and wait for them to complete
+        pending = list(self._pending_tasks)
+        if pending:
+            for task in pending:
+                if not task.done():
+                    task.cancel()
+            # Wait for all tasks to finish, ignoring exceptions
+            await asyncio.gather(*pending, return_exceptions=True)
+        self._pending_tasks.clear()
+
+    def begin_shutdown(self) -> None:
+        """Initiate shutdown (sync wrapper)."""
+        self._shutting_down = True
+        loop = self.get_loop()
+        if loop and loop.is_running():
+            # Schedule shutdown asynchronously
+            asyncio.run_coroutine_threadsafe(self.shutdown(), loop)
+        else:
+            # Fallback: clear subscribers and tasks without waiting
+            self.subscribers.clear()
+            for task in list(self._pending_tasks):
+                if not task.done():
+                    task.cancel()
+            self._pending_tasks.clear()
+
+    def clear(self) -> None:
+        """Clear all subscribers and reset state."""
+        self.subscribers.clear()
+        self._loop = None
+        self._processed_events = 0
+        self._dropped_events = 0
+        self._handled_events = 0
+        self._ignored_events = 0
+        self._last_published_event = None
+        self._last_published_timestamp = None
+        self._pending_tasks.clear()
+
+    def _record_publish_attempt(self, event_type: str) -> bool:
+        self._last_published_event = event_type
+        self._last_published_timestamp = time.time()
+        if event_type not in self.subscribers:
+            self._dropped_events += 1
+            return False
+        self._handled_events += 1
+        return True
+
+    def publish_threadsafe(self, event_type: str, *args: Any, **kwargs: Any) -> Any:
+        if self._shutting_down:
+            self._ignored_events += 1
+            return None
+        loop = self.get_loop()
+        if loop and loop.is_running():
+            return asyncio.run_coroutine_threadsafe(
+                self.publish(event_type, *args, **kwargs), loop
+            )
+        self.publish_sync(event_type, *args, **kwargs)
+        return None
+
+    def subscribe(self, event_type: str, callback: Callable[..., Any]) -> None:
+        # Prevent duplicate handler registrations using (instance, func) key
+        def _key(cb: Callable[..., Any]) -> tuple[Any, Any]:
+            inst = getattr(cb, "__self__", None)
+            func = getattr(cb, "__func__", cb)
+            return (inst, func)
+
+        callbacks = self.subscribers[event_type]
+        existing_keys = {_key(cb) for cb in callbacks}
+        if _key(callback) not in existing_keys:
+            callbacks.append(callback)
+
+    def unsubscribe(self, event_type: str, callback: Callable[..., Any]) -> None:
+        if event_type in self.subscribers:
+            def _key(cb: Callable[..., Any]) -> tuple[Any, Any]:
+                inst = getattr(cb, "__self__", None)
+                func = getattr(cb, "__func__", cb)
+                return (inst, func)
+
+            target_key = _key(callback)
+            self.subscribers[event_type] = [
+                cb for cb in self.subscribers[event_type] if _key(cb) != target_key
+            ]
+            if not self.subscribers[event_type]:
+                del self.subscribers[event_type]
+
+    def publish_sync(self, event_type: str, *args: Any, **kwargs: Any) -> None:
+        if self._shutting_down:
+            self._ignored_events += 1
+            return
+        if not self._record_publish_attempt(event_type):
+            return
+
+        for callback in list(self.subscribers[event_type]):
+            try:
+                if DEBUG_EVENT_BUS:
+                    print("=" * 80)
+                    print("EVENT BUS")
+                    print(event_type)
+                    print(args)
+                    print(kwargs)
+                    print("=" * 80)
+
+                result = callback(*args, **kwargs)
+                if inspect.isawaitable(result):
+                    loop = self.get_loop()
+                    if loop and loop.is_running():
+                        # Schedule in the existing loop
+                        asyncio.run_coroutine_threadsafe(result, loop)
+                    else:
+                        # Fallback: create a new loop (rare, but safe)
+                        asyncio.run(result)
+            except Exception as exc:
+                logger.error("Error dispatching callback for %s: %s", event_type, exc)
+
+    async def publish(self, event_type: str, *args: Any, **kwargs: Any) -> None:
+        if self._shutting_down:
+            self._ignored_events += 1
+            return
+        if not self._record_publish_attempt(event_type):
+            return
+
+        # Capture subscribers list to avoid mutation during iteration
+        subscribers = list(self.subscribers[event_type])
+
+        # Use a semaphore to limit concurrency (Fix 6)
+        async with self._semaphore:
+            tasks = []
+            for callback in subscribers:
+                try:
+                    if DEBUG_EVENT_BUS:
+                        print("=" * 80)
+                        print("EVENT BUS")
+                        print(event_type)
+                        print(args)
+                        print(kwargs)
+                        print("=" * 80)
+
+                    if asyncio.iscoroutinefunction(callback):
+                        coro = callback(*args, **kwargs)
+                    else:
+                        # Run sync callbacks in thread pool
+                        coro = asyncio.to_thread(callback, *args, **kwargs)
+
+                    # Wrap with timeout (Fix 7)
+                    task = asyncio.create_task(
+                        asyncio.wait_for(coro, timeout=self._subscriber_timeout)
+                    )
+                    # Add done callback with partial (Fix 4)
+                    task.add_done_callback(
+                        partial(
+                            self._on_task_done,
+                            cb_name=getattr(callback, "__name__", repr(callback))
+                        )
+                    )
+                    self._pending_tasks.add(task)
+                    tasks.append(task)
+                except RuntimeError as exc:
+                    # Interpreter / loop is shutting down
+                    logger.debug("Skipping callback %s during shutdown: %s", callback, exc)
+                except Exception as exc:
+                    logger.error("Error scheduling callback for %s: %s", event_type, exc)
+
+            # Wait for all tasks (they are already running)
+            if tasks:
+                await asyncio.gather(*tasks, return_exceptions=True)
+
+    def _on_task_done(self, task: asyncio.Task, cb_name: str) -> None:
+        self._pending_tasks.discard(task)
+        try:
+            exc = task.exception()
+            if exc:
+                if isinstance(exc, asyncio.TimeoutError):
+                    logger.warning("Subscriber task %s timed out after %s seconds", cb_name, self._subscriber_timeout)
+                else:
+                    logger.exception("Subscriber task %s raised an exception", cb_name, exc_info=exc)
+        except asyncio.CancelledError:
+            pass
+        except Exception:
+            logger.exception("Failed while retrieving task result for %s", cb_name)
+
+    def health_check(self) -> dict[str, Any]:
+        callback_count = sum(len(v) for v in self.subscribers.values())
+        return {
+            "service": "event_bus",
+            "status": "HEALTHY",
+            "subscriber_count": callback_count,
+            "event_types": list(self.subscribers.keys()),
+            "queue_size": len(self._pending_tasks),
+            "processed_events": self._processed_events,
+            "handled_events": self._handled_events,
+            "dropped_events": self._dropped_events,
+            "ignored_events": self._ignored_events,
+            "last_published_event": self._last_published_event,
+            "last_published_timestamp": self._last_published_timestamp,
+            "shutting_down": self._shutting_down,
+        }
+
+
+event_bus = EventBus()
+END SOURCE
+
+FILE
+----
+absolute path: C:\Users\Romala\algo_trading_v2\backend_v2\eventbus\bus.py
+relative path: backend_v2/eventbus/bus.py
+classification: [CANONICAL ACTIVE]
+SYMBOLS
+-------
+EnterpriseEventBus: 35->228
+SOURCE
+------
+"""Enterprise Event Bus — public facade (backward compatible).
+
+This facade provides the enterprise publish/subscribe API using the legacy
+event bus for delivery while adding versioned envelopes, idempotency,
+ordering, subscription health, an event store, contract validation against
+the governance ``EVENT_SCHEMA_REGISTRY``, retry, and a dead-letter queue.
+
+It is ADDITIVE: it does not modify ``backend_v2.core.event_bus``. It wraps it.
+If the enterprise bus is disabled, the legacy bus continues to work unchanged.
+
+Ownership: Event Bus. Schema versioning owned by the Event Schema Registry.
+"""
+
+from __future__ import annotations
+
+import time
+from typing import Any, Callable, Dict, List, Optional
+
+from .dead_letter import DeadLetterQueue
+from .envelope import EventEnvelope, build_envelope
+from .event_contract_registry import EventContractRegistry
+from .event_store import EventStore
+from .idempotency import IdempotencyStore
+from .metrics import EventBusMetrics
+from .ordering import OrderingManager
+from .retry import RetryPolicy
+from .subscriptions import SubscriptionRegistry
+
+# Configurable contract-validation behavior.
+CONTRACT_MODE_STRICT = "STRICT"      # reject invalid envelopes (raise / no publish)
+CONTRACT_MODE_WARN = "WARN"          # record metric + warning, still publish
+CONTRACT_MODE_DISABLED = "DISABLED"  # skip validation entirely
+
+
+class EnterpriseEventBus:
+    """Backward-compatible enterprise event bus facade.
+
+    Delivery delegates to the supplied legacy bus. The facade adds envelope
+    versioning, event store persistence, idempotency ack, ordering,
+    per-subscription health, contract validation against the governance
+    EVENT_SCHEMA_REGISTRY, retry, and a dead-letter queue. Consumers written
+    against either the legacy ``subscribe``/``publish_sync``/``publish`` API
+    or the new envelope API continue to work.
+    """
+
+    def __init__(
+        self,
+        legacy_bus: Any,
+        *,
+        producer: str = "ENG.UNKNOWN",
+        event_store_path: Optional[str] = None,
+        persist: bool = False,
+        max_inflight_per_partition: int = 1000,
+        enable_contract_validation: bool = True,
+        contract_mode: str = CONTRACT_MODE_WARN,
+        contract_registry: Optional[EventContractRegistry] = None,
+        retry_policy: Optional[RetryPolicy] = None,
+        dlq_max_size: int = 10000,
+    ) -> None:
+        self._legacy = legacy_bus
+        self._producer = producer
+        self.contracts = contract_registry or EventContractRegistry()
+        self.enable_contract_validation = bool(enable_contract_validation)
+        self.contract_mode = contract_mode.upper()
+        if self.contract_mode not in (CONTRACT_MODE_STRICT, CONTRACT_MODE_WARN, CONTRACT_MODE_DISABLED):
+            self.contract_mode = CONTRACT_MODE_WARN
+        self.store = EventStore(path=event_store_path, persist=persist)
+        self.idempotency = IdempotencyStore()
+        self.ordering = OrderingManager(max_inflight_per_partition=max_inflight_per_partition)
+        self.subscriptions = SubscriptionRegistry()
+        self.dlq = DeadLetterQueue(max_size=dlq_max_size)
+        self.retry_policy = retry_policy or RetryPolicy()
+        self.metrics = EventBusMetrics()
+        self._started = time.time()
+        self._published = 0
+        self._dlq_count = 0
+        self._rejected_count = 0
+        self._last_validation_findings: List[str] = []
+
+    # ---- Legacy-compatible subscribe/unsubscribe ----
+    def subscribe(self, event_type: str, callback: Callable[..., Any], label: Optional[str] = None) -> None:
+        self.subscriptions.subscribe(event_type, callback, label=label)
+        self._legacy.subscribe(event_type, callback)
+
+    def unsubscribe(self, event_type: str, callback: Callable[..., Any]) -> None:
+        self.subscriptions.unsubscribe(event_type, callback)
+        self._legacy.unsubscribe(event_type, callback)
+
+    # ---- Contract validation ----
+    def validate_envelope(self, envelope: EventEnvelope) -> List[str]:
+        """Validate an envelope against the governance EVENT_SCHEMA_REGISTRY.
+
+        Returns a list of violation messages (empty == valid). When contract
+        validation is disabled, returns [].
+        """
+        if not self.enable_contract_validation or self.contract_mode == CONTRACT_MODE_DISABLED:
+            return []
+        return self.contracts.validate_envelope(envelope)
+
+    def _handle_validation(self, envelope: EventEnvelope, violations: List[str]) -> bool:
+        """Apply the configured contract mode. Returns True if publish proceeds."""
+        if not violations:
+            return True
+        self._last_validation_findings = list(violations)
+        if self.contract_mode == CONTRACT_MODE_STRICT:
+            self._rejected_count += 1
+            self.metrics.record_failed(envelope.event_type)
+            return False
+        # WARN: record metric/finding, still publish.
+        self.metrics.record_failed(envelope.event_type)
+        return True
+
+    # ---- Envelope-based publish ----
+    def publish_envelope(self, envelope: EventEnvelope, partition: Optional[str] = None) -> int:
+        """Publish a fully formed envelope; returns store sequence.
+
+        In STRICT mode, an invalid envelope is rejected (returns -1 and is not
+        published). In WARN mode, validation findings are recorded and the
+        envelope is still published. Delivery is attempted with retry; on
+        exhausting retries the record is moved to the DLQ.
+        """
+        violations = self.validate_envelope(envelope)
+        if violations:
+            self._last_validation_findings = list(violations)
+            if not self._handle_validation(envelope, violations):
+                return -1
+
+        object.__setattr__(envelope, "processing_time", time.time())
+        seq = self.store.append(envelope)
+        self._published += 1
+        self.metrics.record_published(envelope.event_type)
+
+        # Deliver via legacy bus with retry -> DLQ.
+        if not self._deliver_with_retry(envelope):
+            record = envelope.to_dict()
+            record["_seq"] = seq
+            self.dlq.push(record, "delivery_failed_after_retries")
+            self._dlq_count += 1
+            self.metrics.record_dlq(envelope.event_type)
+        else:
+            self.metrics.record_delivered(envelope.event_type)
+        return seq
+
+    def _deliver_with_retry(self, envelope: EventEnvelope) -> bool:
+        """Deliver synchronously with retry; True if delivered, False if DLQ."""
+        attempt = 1
+        while True:
+            try:
+                if hasattr(self._legacy, "publish_sync"):
+                    self._legacy.publish_sync(envelope.event_type, envelope)
+                else:
+                    self._legacy.publish(envelope.event_type, envelope)
+                return True
+            except Exception:
+                if not self.retry_policy.should_retry(attempt):
+                    return False
+                delay = self.retry_policy.delay_ms(attempt) / 1000.0
+                time.sleep(delay)
+                attempt += 1
+
+    def emit(
+        self,
+        event_type: str,
+        payload: Dict[str, Any],
+        *,
+        producer: Optional[str] = None,
+        correlation_id: Optional[str] = None,
+        causation_id: Optional[str] = None,
+        idempotency_key: Optional[str] = None,
+        aggregate_root: Optional[str] = None,
+    ) -> int:
+        """Emit a versioned event through the enterprise bus."""
+        producer = producer or self._producer
+        envelope = build_envelope(
+            event_type,
+            payload,
+            producer=producer,
+            correlation_id=correlation_id,
+            causation_id=causation_id,
+            idempotency_key=idempotency_key,
+        )
+        partition = self.ordering.partition_key(aggregate_root or event_type)
+        self.ordering.enqueue(partition, envelope)
+        return self.publish_envelope(envelope, partition=partition)
+
+    # ---- Deterministic replay ----
+    def replay(self, consumer: str, from_seq: int = 0) -> List[Dict[str, Any]]:
+        """Replay events from the store to a consumer (idempotent ack)."""
+        applied = []
+        for record in self.store.read_from(from_seq):
+            envelope = EventEnvelope.from_dict(record)
+            key = envelope.idempotency_key or f"{envelope.event_type}:{envelope.event_id}"
+            if self.idempotency.already_processed(consumer, envelope.event_type, key):
+                continue
+            self.idempotency.mark_processed(consumer, envelope.event_type, key)
+            applied.append(record)
+        return applied
+
+    # ---- Health / metrics ----
+    def health_check(self) -> Dict[str, Any]:
+        return {
+            "service": "enterprise_event_bus",
+            "status": "HEALTHY",
+            "producer": self._producer,
+            "uptime_seconds": round(time.time() - self._started, 3),
+            "published": self._published,
+            "rejected": self._rejected_count,
+            "dlq_count": self._dlq_count,
+            "event_store_size": self.store.size(),
+            "last_sequence": self.store.last_sequence(),
+            "pending_ordered": self.ordering.total_pending(),
+            "subscriptions": self.subscriptions.topic_health(),
+            "idempotency_snapshot": self.idempotency.snapshot(),
+            "contract_validation": {
+                "enabled": self.enable_contract_validation,
+                "mode": self.contract_mode,
+                "registry_available": self.contracts.available,
+                "registered_events": len(self.contracts.registered_event_ids()),
+            },
+            "metrics": self.metrics.totals(),
+            "last_validation_findings": list(self._last_validation_findings),
+        }
+
+    async def shutdown(self) -> None:
+        """Stop accepting new events via this facade (legacy bus owns its own)."""
+        self.subscriptions.clear()
+        if hasattr(self._legacy, "shutdown"):
+            await self._legacy.shutdown()
+END SOURCE

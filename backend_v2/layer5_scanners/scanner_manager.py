@@ -456,7 +456,7 @@ class ScannerManager:
             if not isinstance(payload, dict):
                 return
             top_level_symbol = payload.get("symbol")
-            raw_vector = payload.get("features")
+            raw_vector = payload.get("features") or payload
             normalized = payload.get("normalized_features")
             underlying_metadata = payload.get("underlying_metadata", {})
             # Dedicated feature_metadata channel (independent from contract metadata).

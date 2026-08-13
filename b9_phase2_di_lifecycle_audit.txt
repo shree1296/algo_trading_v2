@@ -1,0 +1,509 @@
+B9 PHASE 2 ? PHASE 3 DI / PHASE 9 LIFECYCLE STATIC AUDIT
+No lifecycle was started. This is AST/source inspection only.
+
+CANONICAL WIRING FILES
+----------------------
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\core\dependencies.py
+STATUS: [ACTIVE ? PARSED]
+SYMBOL: _FallbackBrokerAuthService | 25->86
+SYMBOL: _FallbackBrokerSessionRepository | 89->102
+SYMBOL: set_dependency_container | 105->108
+SYMBOL: get_container | 111->115
+SYMBOL: get_event_bus | 120->126
+SYMBOL: get_enterprise_event_bus | 129->148
+SYMBOL: get_engine_registry | 151->169
+SYMBOL: get_execution_coordinator | 172->192
+SYMBOL: get_market_cache | 195->201
+SYMBOL: get_market_feed | 204->210
+SYMBOL: get_client_websocket | 213->219
+SYMBOL: get_option_chain_service | 222->228
+SYMBOL: get_subscription_manager | 231->237
+SYMBOL: get_live_quotes | 240->246
+SYMBOL: get_runtime_manager | 249->255
+SYMBOL: get_scheduler | 258->264
+SYMBOL: get_service_monitor | 267->273
+SYMBOL: get_runtime_state | 276->282
+SYMBOL: get_option_chain_manager | 285->291
+SYMBOL: get_analytics_service | 294->300
+SYMBOL: get_feature_manager | 303->309
+SYMBOL: get_feature_service | 312->318
+SYMBOL: get_scanner_manager | 321->330
+SYMBOL: get_probability_manager | 333->339
+SYMBOL: get_probability_engine | 343->349
+SYMBOL: get_confidence_engine | 352->358
+SYMBOL: get_signal_manager | 361->367
+SYMBOL: get_signal_engine | 371->377
+SYMBOL: get_risk_engine | 380->386
+SYMBOL: get_risk_manager | 389->395
+SYMBOL: get_execution_manager | 399->406
+SYMBOL: get_execution_engine | 408->414
+SYMBOL: get_broker_auth_service | 417->444
+SYMBOL: get_broker_session_repository | 449->461
+SYMBOL: get_broker_account_service | 464->487
+SYMBOL: get_explainability_engine | 492->498
+SYMBOL: get_explanation_manager | 501->507
+SYMBOL: get_prediction_trace | 510->523
+SYMBOL: get_confidence_explainer | 526->538
+SYMBOL: get_feature_attribution | 541->553
+SYMBOL: get_decision_summary | 556->568
+SYMBOL: get_outcome_manager | 571->577
+SYMBOL: get_outcome_runtime | 580->586
+SYMBOL: get_analytics_manager | 589->598
+SYMBOL: get_accuracy_engine | 602->608
+SYMBOL: get_calibration_engine | 611->617
+SYMBOL: get_pattern_manager | 620->626
+SYMBOL: get_pattern_discovery | 629->635
+SYMBOL: get_feature_importance | 638->644
+SYMBOL: get_market_behavior | 647->653
+SYMBOL: get_library_manager | 656->662
+SYMBOL: get_pattern_library | 665->671
+SYMBOL: get_pattern_versioning | 674->680
+SYMBOL: get_learning_manager | 683->689
+SYMBOL: get_weight_optimizer | 692->698
+SYMBOL: get_threshold_optimizer | 701->707
+SYMBOL: get_model_version_manager | 710->716
+SYMBOL: get_learning_repository | 719->725
+SYMBOL: get_adaptive_learning | 728->734
+SYMBOL: get_learning_runtime | 737->743
+SYMBOL: get_governance_manager | 746->752
+SYMBOL: get_approval_engine | 754->760
+SYMBOL: get_rollback_manager | 763->769
+SYMBOL: get_model_registry | 772->778
+SYMBOL: get_audit_tracker | 781->787
+SYMBOL: get_governance_runtime | 790->796
+SYMBOL: get_governance_repository | 799->805
+SYMBOL: get_monitoring_manager | 808->814
+SYMBOL: get_monitoring_runtime | 817->823
+SYMBOL: get_monitoring_repository | 826->838
+SYMBOL: get_monitoring_engine | 841->853
+SYMBOL: get_strategy_engine | 856->879
+SYMBOL: get_strategy_selector | 882->894
+SYMBOL: get_strategy_manager | 897->903
+SYMBOL: get_market_context | 906->918
+SYMBOL: get_strategy_weights | 921->933
+SYMBOL: get_strategy_runtime | 936->942
+SYMBOL: get_portfolio_engine | 945->974
+SYMBOL: get_portfolio_manager | 977->988
+SYMBOL: get_correlation_engine | 991->1002
+SYMBOL: get_exposure_engine | 1005->1016
+SYMBOL: get_sector_risk_engine | 1019->1030
+SYMBOL: get_index_risk_engine | 1033->1044
+SYMBOL: get_hedge_recommender | 1047->1058
+SYMBOL: get_portfolio_probability | 1061->1072
+SYMBOL: get_production_repository | 1075->1087
+SYMBOL: get_promotion_validator | 1090->1102
+SYMBOL: get_promotion_engine | 1105->1120
+SYMBOL: get_promotion_manager | 1123->1141
+SYMBOL: get_promotion_runtime | 1144->1157
+SYMBOL: get_portfolio_runtime | 1160->1171
+SYMBOL: get_capital_repository | 1174->1186
+SYMBOL: get_capital_allocator | 1189->1200
+SYMBOL: get_kelly_optimizer | 1203->1214
+SYMBOL: get_scanner_budget | 1217->1228
+SYMBOL: get_ev_repository | 1231->1248
+SYMBOL: get_ev_engine | 1251->1270
+SYMBOL: get_opportunity_allocator | 1273->1286
+SYMBOL: get_capital_engine | 1289->1315
+SYMBOL: get_capital_manager | 1318->1329
+SYMBOL: get_capital_runtime | 1332->1343
+SYMBOL: get_market_memory_repository | 1346->1358
+SYMBOL: get_market_memory_engine | 1361->1372
+SYMBOL: get_market_memory_manager | 1375->1386
+SYMBOL: get_market_memory_runtime | 1389->1400
+SYMBOL: get_research_repository | 1403->1415
+SYMBOL: get_research_engine | 1418->1429
+SYMBOL: get_research_manager | 1432->1443
+SYMBOL: get_research_runtime | 1446->1457
+SYMBOL: get_opportunities_service | 1460->1474
+SYMBOL: get_portfolio_service | 1477->1492
+CONSTRUCTION/CALL: line 122 | get_container
+CONSTRUCTION/CALL: line 137 | get_container
+CONSTRUCTION/CALL: line 147 | container.register
+CONSTRUCTION/CALL: line 158 | get_container
+CONSTRUCTION/CALL: line 178 | get_container
+CONSTRUCTION/CALL: line 182 | get_engine_registry
+CONSTRUCTION/CALL: line 197 | get_container
+CONSTRUCTION/CALL: line 206 | get_container
+CONSTRUCTION/CALL: line 215 | get_container
+CONSTRUCTION/CALL: line 224 | get_container
+CONSTRUCTION/CALL: line 233 | get_container
+CONSTRUCTION/CALL: line 242 | get_container
+CONSTRUCTION/CALL: line 251 | get_container
+CONSTRUCTION/CALL: line 260 | get_container
+CONSTRUCTION/CALL: line 269 | get_container
+CONSTRUCTION/CALL: line 278 | get_container
+CONSTRUCTION/CALL: line 287 | get_container
+CONSTRUCTION/CALL: line 296 | get_container
+CONSTRUCTION/CALL: line 305 | get_container
+CONSTRUCTION/CALL: line 314 | get_container
+CONSTRUCTION/CALL: line 325 | get_container
+CONSTRUCTION/CALL: line 335 | get_container
+CONSTRUCTION/CALL: line 345 | get_container
+CONSTRUCTION/CALL: line 354 | get_container
+CONSTRUCTION/CALL: line 363 | get_container
+CONSTRUCTION/CALL: line 373 | get_container
+CONSTRUCTION/CALL: line 382 | get_container
+CONSTRUCTION/CALL: line 391 | get_container
+CONSTRUCTION/CALL: line 400 | get_container
+CONSTRUCTION/CALL: line 410 | get_container
+CONSTRUCTION/CALL: line 419 | get_container
+CONSTRUCTION/CALL: line 455 | get_container
+CONSTRUCTION/CALL: line 471 | get_container
+CONSTRUCTION/CALL: line 494 | get_container
+CONSTRUCTION/CALL: line 503 | get_container
+CONSTRUCTION/CALL: line 512 | get_container
+CONSTRUCTION/CALL: line 528 | get_container
+CONSTRUCTION/CALL: line 543 | get_container
+CONSTRUCTION/CALL: line 558 | get_container
+CONSTRUCTION/CALL: line 573 | get_container
+CONSTRUCTION/CALL: line 582 | get_container
+CONSTRUCTION/CALL: line 594 | get_container
+CONSTRUCTION/CALL: line 604 | get_container
+CONSTRUCTION/CALL: line 613 | get_container
+CONSTRUCTION/CALL: line 622 | get_container
+CONSTRUCTION/CALL: line 631 | get_container
+CONSTRUCTION/CALL: line 640 | get_container
+CONSTRUCTION/CALL: line 649 | get_container
+CONSTRUCTION/CALL: line 658 | get_container
+CONSTRUCTION/CALL: line 667 | get_container
+CONSTRUCTION/CALL: line 676 | get_container
+CONSTRUCTION/CALL: line 685 | get_container
+CONSTRUCTION/CALL: line 694 | get_container
+CONSTRUCTION/CALL: line 703 | get_container
+CONSTRUCTION/CALL: line 712 | get_container
+CONSTRUCTION/CALL: line 721 | get_container
+CONSTRUCTION/CALL: line 730 | get_container
+CONSTRUCTION/CALL: line 739 | get_container
+CONSTRUCTION/CALL: line 748 | get_container
+CONSTRUCTION/CALL: line 756 | get_container
+CONSTRUCTION/CALL: line 765 | get_container
+CONSTRUCTION/CALL: line 774 | get_container
+CONSTRUCTION/CALL: line 783 | get_container
+CONSTRUCTION/CALL: line 792 | get_container
+CONSTRUCTION/CALL: line 801 | get_container
+CONSTRUCTION/CALL: line 810 | get_container
+CONSTRUCTION/CALL: line 819 | get_container
+CONSTRUCTION/CALL: line 828 | get_container
+CONSTRUCTION/CALL: line 843 | get_container
+CONSTRUCTION/CALL: line 858 | get_container
+CONSTRUCTION/CALL: line 884 | get_container
+CONSTRUCTION/CALL: line 899 | get_container
+CONSTRUCTION/CALL: line 908 | get_container
+CONSTRUCTION/CALL: line 923 | get_container
+CONSTRUCTION/CALL: line 938 | get_container
+CONSTRUCTION/CALL: line 947 | get_container
+CONSTRUCTION/CALL: line 979 | get_container
+CONSTRUCTION/CALL: line 993 | get_container
+CONSTRUCTION/CALL: line 1007 | get_container
+CONSTRUCTION/CALL: line 1021 | get_container
+CONSTRUCTION/CALL: line 1035 | get_container
+CONSTRUCTION/CALL: line 1049 | get_container
+CONSTRUCTION/CALL: line 1063 | get_container
+CONSTRUCTION/CALL: line 1077 | get_container
+CONSTRUCTION/CALL: line 1091 | get_container
+CONSTRUCTION/CALL: line 1106 | get_container
+CONSTRUCTION/CALL: line 1124 | get_container
+CONSTRUCTION/CALL: line 1145 | get_container
+CONSTRUCTION/CALL: line 1162 | get_container
+CONSTRUCTION/CALL: line 1176 | get_container
+CONSTRUCTION/CALL: line 1191 | get_container
+CONSTRUCTION/CALL: line 1205 | get_container
+CONSTRUCTION/CALL: line 1219 | get_container
+CONSTRUCTION/CALL: line 1238 | get_container
+CONSTRUCTION/CALL: line 1259 | get_container
+CONSTRUCTION/CALL: line 1275 | get_container
+CONSTRUCTION/CALL: line 1291 | get_container
+CONSTRUCTION/CALL: line 1320 | get_container
+CONSTRUCTION/CALL: line 1334 | get_container
+CONSTRUCTION/CALL: line 1348 | get_container
+CONSTRUCTION/CALL: line 1363 | get_container
+CONSTRUCTION/CALL: line 1377 | get_container
+CONSTRUCTION/CALL: line 1391 | get_container
+CONSTRUCTION/CALL: line 1405 | get_container
+CONSTRUCTION/CALL: line 1420 | get_container
+CONSTRUCTION/CALL: line 1434 | get_container
+CONSTRUCTION/CALL: line 1448 | get_container
+CONSTRUCTION/CALL: line 1467 | get_container
+CONSTRUCTION/CALL: line 1485 | get_container
+CONSTRUCTION/CALL: line 166 | container.register
+CONSTRUCTION/CALL: line 189 | container.register
+CONSTRUCTION/CALL: line 442 | container.register
+CONSTRUCTION/CALL: line 460 | container.register
+CONSTRUCTION/CALL: line 482 | container.register
+CONSTRUCTION/CALL: line 1473 | container.register
+CONSTRUCTION/CALL: line 1491 | container.register
+CONSTRUCTION/CALL: line 520 | container.register
+CONSTRUCTION/CALL: line 535 | container.register
+CONSTRUCTION/CALL: line 550 | container.register
+CONSTRUCTION/CALL: line 565 | container.register
+CONSTRUCTION/CALL: line 834 | MonitoringRepository
+CONSTRUCTION/CALL: line 835 | container.register
+CONSTRUCTION/CALL: line 849 | MonitoringEngine
+CONSTRUCTION/CALL: line 850 | container.register
+CONSTRUCTION/CALL: line 876 | container.register
+CONSTRUCTION/CALL: line 891 | container.register
+CONSTRUCTION/CALL: line 915 | container.register
+CONSTRUCTION/CALL: line 930 | container.register
+CONSTRUCTION/CALL: line 971 | container.register
+CONSTRUCTION/CALL: line 985 | container.register
+CONSTRUCTION/CALL: line 999 | container.register
+CONSTRUCTION/CALL: line 1013 | container.register
+CONSTRUCTION/CALL: line 1027 | container.register
+CONSTRUCTION/CALL: line 1041 | container.register
+CONSTRUCTION/CALL: line 1055 | container.register
+CONSTRUCTION/CALL: line 1069 | container.register
+CONSTRUCTION/CALL: line 1083 | ProductionRepository
+CONSTRUCTION/CALL: line 1084 | container.register
+CONSTRUCTION/CALL: line 1097 | get_production_repository
+CONSTRUCTION/CALL: line 1098 | PromotionValidator
+CONSTRUCTION/CALL: line 1099 | container.register
+CONSTRUCTION/CALL: line 1112 | get_promotion_validator
+CONSTRUCTION/CALL: line 1116 | PromotionEngine
+CONSTRUCTION/CALL: line 1117 | container.register
+CONSTRUCTION/CALL: line 1130 | get_production_repository
+CONSTRUCTION/CALL: line 1132 | get_promotion_engine
+CONSTRUCTION/CALL: line 1133 | get_promotion_validator
+CONSTRUCTION/CALL: line 1137 | PromotionManager
+CONSTRUCTION/CALL: line 1138 | container.register
+CONSTRUCTION/CALL: line 1151 | get_promotion_manager
+CONSTRUCTION/CALL: line 1153 | PromotionRuntime
+CONSTRUCTION/CALL: line 1154 | container.register
+CONSTRUCTION/CALL: line 1168 | container.register
+CONSTRUCTION/CALL: line 1183 | container.register
+CONSTRUCTION/CALL: line 1197 | container.register
+CONSTRUCTION/CALL: line 1211 | container.register
+CONSTRUCTION/CALL: line 1225 | container.register
+CONSTRUCTION/CALL: line 1245 | container.register
+CONSTRUCTION/CALL: line 1265 | get_ev_repository
+CONSTRUCTION/CALL: line 1267 | container.register
+CONSTRUCTION/CALL: line 1283 | container.register
+CONSTRUCTION/CALL: line 1312 | container.register
+CONSTRUCTION/CALL: line 1326 | container.register
+CONSTRUCTION/CALL: line 1340 | container.register
+CONSTRUCTION/CALL: line 1355 | container.register
+CONSTRUCTION/CALL: line 1369 | container.register
+CONSTRUCTION/CALL: line 1383 | container.register
+CONSTRUCTION/CALL: line 1397 | container.register
+CONSTRUCTION/CALL: line 1412 | container.register
+CONSTRUCTION/CALL: line 1426 | container.register
+CONSTRUCTION/CALL: line 1440 | container.register
+CONSTRUCTION/CALL: line 1454 | container.register
+CONSTRUCTION/CALL: line 1115 | get_production_repository
+CONSTRUCTION/CALL: line 1282 | get_ev_engine
+CONSTRUCTION/CALL: line 1310 | get_ev_engine
+CONSTRUCTION/CALL: line 1307 | get_ev_engine
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\core\dependency_container.py
+STATUS: [ACTIVE ? PARSED]
+SYMBOL: DependencyContainer | 12->75
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\core\registry.py
+STATUS: [ACTIVE ? PARSED]
+SYMBOL: ServiceRegistry | 8->47
+CONSTRUCTION/CALL: line 26 | get_logger
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\core\lifecycle.py
+STATUS: [ACTIVE ? PARSED]
+SYMBOL: LifecycleManager | 14->1777
+CONSTRUCTION/CALL: line 11 | get_logger
+CONSTRUCTION/CALL: line 305 | self.service_registry.register
+CONSTRUCTION/CALL: line 306 | self.dependency_container.register
+CONSTRUCTION/CALL: line 320 | self.service_registry.register
+CONSTRUCTION/CALL: line 321 | self.dependency_container.register
+CONSTRUCTION/CALL: line 324 | self.service_registry.register
+CONSTRUCTION/CALL: line 325 | self.dependency_container.register
+CONSTRUCTION/CALL: line 326 | self.service_registry.register
+CONSTRUCTION/CALL: line 327 | self.dependency_container.register
+CONSTRUCTION/CALL: line 328 | self.service_registry.register
+CONSTRUCTION/CALL: line 329 | self.dependency_container.register
+CONSTRUCTION/CALL: line 331 | self.service_registry.register
+CONSTRUCTION/CALL: line 332 | self.dependency_container.register
+CONSTRUCTION/CALL: line 335 | self.service_registry.register
+CONSTRUCTION/CALL: line 336 | self.dependency_container.register
+CONSTRUCTION/CALL: line 354 | self.service_registry.register
+CONSTRUCTION/CALL: line 355 | self.dependency_container.register
+CONSTRUCTION/CALL: line 361 | self.service_registry.register
+CONSTRUCTION/CALL: line 362 | self.dependency_container.register
+CONSTRUCTION/CALL: line 367 | self.service_registry.register
+CONSTRUCTION/CALL: line 368 | self.dependency_container.register
+CONSTRUCTION/CALL: line 396 | self.service_registry.register
+CONSTRUCTION/CALL: line 411 | self.service_registry.register
+CONSTRUCTION/CALL: line 412 | self.dependency_container.register
+CONSTRUCTION/CALL: line 415 | self.service_registry.register
+CONSTRUCTION/CALL: line 416 | self.dependency_container.register
+CONSTRUCTION/CALL: line 419 | self.service_registry.register
+CONSTRUCTION/CALL: line 420 | self.dependency_container.register
+CONSTRUCTION/CALL: line 423 | self.service_registry.register
+CONSTRUCTION/CALL: line 424 | self.dependency_container.register
+CONSTRUCTION/CALL: line 428 | self.service_registry.register
+CONSTRUCTION/CALL: line 429 | self.dependency_container.register
+CONSTRUCTION/CALL: line 443 | self.service_registry.register
+CONSTRUCTION/CALL: line 444 | self.dependency_container.register
+CONSTRUCTION/CALL: line 445 | self.service_registry.register
+CONSTRUCTION/CALL: line 446 | self.dependency_container.register
+CONSTRUCTION/CALL: line 447 | self.service_registry.register
+CONSTRUCTION/CALL: line 448 | self.dependency_container.register
+CONSTRUCTION/CALL: line 449 | scheduler_runtime.register_jobs
+CONSTRUCTION/CALL: line 453 | self.service_registry.register
+CONSTRUCTION/CALL: line 506 | self.service_registry.register
+CONSTRUCTION/CALL: line 537 | self.service_registry.register
+CONSTRUCTION/CALL: line 559 | self.service_registry.register
+CONSTRUCTION/CALL: line 599 | self.service_registry.register
+CONSTRUCTION/CALL: line 650 | self.service_registry.register
+CONSTRUCTION/CALL: line 683 | self.service_registry.register
+CONSTRUCTION/CALL: line 685 | self.service_registry.register
+CONSTRUCTION/CALL: line 705 | self.service_registry.register
+CONSTRUCTION/CALL: line 711 | self.service_registry.register
+CONSTRUCTION/CALL: line 717 | self.service_registry.register
+CONSTRUCTION/CALL: line 723 | self.service_registry.register
+CONSTRUCTION/CALL: line 729 | self.service_registry.register
+CONSTRUCTION/CALL: line 735 | self.service_registry.register
+CONSTRUCTION/CALL: line 741 | self.service_registry.register
+CONSTRUCTION/CALL: line 747 | self.service_registry.register
+CONSTRUCTION/CALL: line 753 | self.service_registry.register
+CONSTRUCTION/CALL: line 759 | self.service_registry.register
+CONSTRUCTION/CALL: line 771 | self.service_registry.register
+CONSTRUCTION/CALL: line 782 | self.service_registry.register
+CONSTRUCTION/CALL: line 784 | self.service_registry.register
+CONSTRUCTION/CALL: line 845 | self.service_registry.register
+CONSTRUCTION/CALL: line 882 | self.service_registry.register
+CONSTRUCTION/CALL: line 911 | self.service_registry.register
+CONSTRUCTION/CALL: line 977 | library_registry.register_all
+CONSTRUCTION/CALL: line 996 | self.service_registry.register
+CONSTRUCTION/CALL: line 1042 | self.service_registry.register
+CONSTRUCTION/CALL: line 1088 | self.service_registry.register
+CONSTRUCTION/CALL: line 1128 | self.service_registry.register
+CONSTRUCTION/CALL: line 1169 | self.service_registry.register
+CONSTRUCTION/CALL: line 1225 | self.service_registry.register
+CONSTRUCTION/CALL: line 1319 | self.service_registry.register
+CONSTRUCTION/CALL: line 1349 | self.service_registry.register
+CONSTRUCTION/CALL: line 1373 | self.service_registry.register
+CONSTRUCTION/CALL: line 1384 | ProductionRepository
+CONSTRUCTION/CALL: line 1385 | PromotionValidator
+CONSTRUCTION/CALL: line 1387 | PromotionEngine
+CONSTRUCTION/CALL: line 1389 | PromotionManager
+CONSTRUCTION/CALL: line 1390 | PromotionRuntime
+CONSTRUCTION/CALL: line 1392 | PromotionRegistry
+CONSTRUCTION/CALL: line 1401 | self.service_registry.register
+CONSTRUCTION/CALL: line 1410 | MonitoringRepository
+CONSTRUCTION/CALL: line 1411 | MonitoringEngine
+CONSTRUCTION/CALL: line 1413 | MonitoringManager
+CONSTRUCTION/CALL: line 1414 | MonitoringRuntime
+CONSTRUCTION/CALL: line 1416 | MonitoringRegistry
+CONSTRUCTION/CALL: line 1424 | self.service_registry.register
+CONSTRUCTION/CALL: line 1449 | self.service_registry.register
+CONSTRUCTION/CALL: line 1450 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1455 | self.service_registry.register
+CONSTRUCTION/CALL: line 1456 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1519 | self.service_registry.register
+CONSTRUCTION/CALL: line 1774 | get_runtime_mode
+CONSTRUCTION/CALL: line 83 | self.service_registry.register
+CONSTRUCTION/CALL: line 84 | self.dependency_container.register
+CONSTRUCTION/CALL: line 88 | self.service_registry.register
+CONSTRUCTION/CALL: line 89 | self.dependency_container.register
+CONSTRUCTION/CALL: line 93 | self.service_registry.register
+CONSTRUCTION/CALL: line 94 | self.dependency_container.register
+CONSTRUCTION/CALL: line 120 | self.service_registry.register
+CONSTRUCTION/CALL: line 121 | self.dependency_container.register
+CONSTRUCTION/CALL: line 125 | self.service_registry.register
+CONSTRUCTION/CALL: line 126 | self.dependency_container.register
+CONSTRUCTION/CALL: line 130 | self.service_registry.register
+CONSTRUCTION/CALL: line 131 | self.dependency_container.register
+CONSTRUCTION/CALL: line 135 | self.service_registry.register
+CONSTRUCTION/CALL: line 136 | self.dependency_container.register
+CONSTRUCTION/CALL: line 378 | self.service_registry.register
+CONSTRUCTION/CALL: line 379 | self.dependency_container.register
+CONSTRUCTION/CALL: line 388 | self.service_registry.register
+CONSTRUCTION/CALL: line 389 | self.dependency_container.register
+CONSTRUCTION/CALL: line 501 | self.service_registry.register
+CONSTRUCTION/CALL: line 502 | self.dependency_container.register
+CONSTRUCTION/CALL: line 528 | self.service_registry.register
+CONSTRUCTION/CALL: line 529 | self.dependency_container.register
+CONSTRUCTION/CALL: line 554 | self.service_registry.register
+CONSTRUCTION/CALL: line 555 | self.dependency_container.register
+CONSTRUCTION/CALL: line 570 | self.dependency_container.register
+CONSTRUCTION/CALL: line 571 | self.service_registry.register
+CONSTRUCTION/CALL: line 576 | self.dependency_container.register
+CONSTRUCTION/CALL: line 577 | self.service_registry.register
+CONSTRUCTION/CALL: line 585 | self.dependency_container.register
+CONSTRUCTION/CALL: line 586 | self.service_registry.register
+CONSTRUCTION/CALL: line 595 | self.dependency_container.register
+CONSTRUCTION/CALL: line 596 | self.service_registry.register
+CONSTRUCTION/CALL: line 612 | self.dependency_container.register
+CONSTRUCTION/CALL: line 613 | self.service_registry.register
+CONSTRUCTION/CALL: line 618 | self.dependency_container.register
+CONSTRUCTION/CALL: line 619 | self.service_registry.register
+CONSTRUCTION/CALL: line 624 | self.dependency_container.register
+CONSTRUCTION/CALL: line 625 | self.service_registry.register
+CONSTRUCTION/CALL: line 630 | self.dependency_container.register
+CONSTRUCTION/CALL: line 631 | self.service_registry.register
+CONSTRUCTION/CALL: line 636 | self.dependency_container.register
+CONSTRUCTION/CALL: line 637 | self.service_registry.register
+CONSTRUCTION/CALL: line 647 | self.dependency_container.register
+CONSTRUCTION/CALL: line 648 | self.service_registry.register
+CONSTRUCTION/CALL: line 666 | self.dependency_container.register
+CONSTRUCTION/CALL: line 667 | self.service_registry.register
+CONSTRUCTION/CALL: line 672 | self.dependency_container.register
+CONSTRUCTION/CALL: line 673 | self.service_registry.register
+CONSTRUCTION/CALL: line 678 | self.dependency_container.register
+CONSTRUCTION/CALL: line 679 | self.service_registry.register
+CONSTRUCTION/CALL: line 704 | self.dependency_container.register
+CONSTRUCTION/CALL: line 710 | self.dependency_container.register
+CONSTRUCTION/CALL: line 716 | self.dependency_container.register
+CONSTRUCTION/CALL: line 722 | self.dependency_container.register
+CONSTRUCTION/CALL: line 728 | self.dependency_container.register
+CONSTRUCTION/CALL: line 734 | self.dependency_container.register
+CONSTRUCTION/CALL: line 740 | self.dependency_container.register
+CONSTRUCTION/CALL: line 746 | self.dependency_container.register
+CONSTRUCTION/CALL: line 752 | self.dependency_container.register
+CONSTRUCTION/CALL: line 758 | self.dependency_container.register
+CONSTRUCTION/CALL: line 770 | self.dependency_container.register
+CONSTRUCTION/CALL: line 781 | self.dependency_container.register
+CONSTRUCTION/CALL: line 840 | self.service_registry.register
+CONSTRUCTION/CALL: line 841 | self.dependency_container.register
+CONSTRUCTION/CALL: line 878 | self.service_registry.register
+CONSTRUCTION/CALL: line 879 | self.dependency_container.register
+CONSTRUCTION/CALL: line 908 | self.service_registry.register
+CONSTRUCTION/CALL: line 909 | self.dependency_container.register
+CONSTRUCTION/CALL: line 993 | self.service_registry.register
+CONSTRUCTION/CALL: line 994 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1039 | self.service_registry.register
+CONSTRUCTION/CALL: line 1040 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1085 | self.service_registry.register
+CONSTRUCTION/CALL: line 1086 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1125 | self.service_registry.register
+CONSTRUCTION/CALL: line 1126 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1166 | self.service_registry.register
+CONSTRUCTION/CALL: line 1167 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1222 | self.service_registry.register
+CONSTRUCTION/CALL: line 1223 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1249 | self.service_registry.register
+CONSTRUCTION/CALL: line 1250 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1256 | self.service_registry.register
+CONSTRUCTION/CALL: line 1257 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1314 | self.service_registry.register
+CONSTRUCTION/CALL: line 1315 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1345 | self.service_registry.register
+CONSTRUCTION/CALL: line 1346 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1369 | self.service_registry.register
+CONSTRUCTION/CALL: line 1370 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1465 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1466 | self.service_registry.register
+CONSTRUCTION/CALL: line 1470 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1471 | self.service_registry.register
+CONSTRUCTION/CALL: line 1486 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1487 | self.service_registry.register
+CONSTRUCTION/CALL: line 1495 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1496 | self.service_registry.register
+CONSTRUCTION/CALL: line 1505 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1506 | self.service_registry.register
+CONSTRUCTION/CALL: line 156 | self.service_registry.register
+CONSTRUCTION/CALL: line 157 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1515 | self.dependency_container.register
+CONSTRUCTION/CALL: line 1516 | self.service_registry.register
+
+ASSESSMENT
+----------
+[OPEN] This report records active construction/call sites for Phase 3. Singleton identity requires cross-file instance-flow proof and controlled tests; it is not inferred from provider names.
+[OPEN] Event-bus import divergence from Phase 2 must be reconciled against the exact objects passed by lifecycle/dependency wiring.

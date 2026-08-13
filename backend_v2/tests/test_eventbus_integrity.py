@@ -9,6 +9,8 @@ from backend_v2.core.lifecycle import LifecycleManager
 
 def _build_feature_vector_payload(symbol: str = "NIFTY") -> dict:
     return {
+        "feature_strength": 0.5,
+        "feature_metadata": {"feature_state": "READY"},
         "symbol": symbol,
         "timestamp": "2026-07-10T12:00:00",
         "features": {

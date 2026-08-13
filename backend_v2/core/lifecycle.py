@@ -1352,17 +1352,21 @@ class LifecycleManager:
         from backend_v2.layer21_research.research_engine import ResearchEngine
         from backend_v2.layer21_research.research_manager import ResearchManager
         from backend_v2.layer21_research.research_registry import ResearchRegistry
+        from backend_v2.layer21_research.research_runtime import ResearchRuntime
         from backend_v2.storage.research_repository import ResearchRepository
 
         repository = ResearchRepository()
         engine = ResearchEngine()
-        manager = ResearchManager(repository=repository, engine=engine)
+        event_bus = self.service_registry.get("event_bus")
+        manager = ResearchManager(repository=repository, engine=engine, bus=event_bus)
+        runtime = ResearchRuntime(manager=manager, bus=event_bus)
         registry = ResearchRegistry(registry=self.service_registry)
 
         services = {
             "research_repository": repository,
             "research_engine": engine,
             "research_manager": manager,
+            "research_runtime": runtime,
             "research_registry": registry,
         }
         for name, svc in services.items():

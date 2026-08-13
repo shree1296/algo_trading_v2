@@ -1,0 +1,18 @@
+B9 PHASE 2 ? FEATURE STATE EVENT CONTRACT AUDIT
+================================================
+
+PRODUCER
+--------
+FeatureEngine.build_feature_vector computes feature_state and publishes its vector through FeatureManager. The vector exposes feature_available but lacks a top-level feature_state mapping.
+
+CONSUMER
+--------
+ScannerManager.handle_feature_vector reads payload.get("feature_state") and rejects the payload when it is not READY.
+
+EARLIEST FAILURE
+----------------
+Layer 4 omits a field that Layer 5 actively requires. The event-bus test?s zero candidate count is a downstream symptom, not an event-bus failure.
+
+IMPLEMENTATION BOUNDARY
+-----------------------
+Add the already-computed feature_state to the canonical Layer 4 feature vector. Update only the affected test fixture to supply the same canonical field.

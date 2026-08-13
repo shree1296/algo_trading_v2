@@ -1,0 +1,179 @@
+B9 PHASE 2 ? PHASE 2 EVENT BUS INTEGRITY AUDIT
+Static source audit only. No event dispatch or application code executed.
+
+CANONICAL IMPLEMENTATION SHAPES
+-------------------------------
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\core\event_bus.py
+CLASS EventBus: __init__ (21->36), set_loop (38->39), get_loop (41->44), shutdown (46->59), begin_shutdown (61->74), clear (76->86), _record_publish_attempt (88->95), publish_threadsafe (97->107), subscribe (109->119), unsubscribe (121->133), publish_sync (135->162), publish (164->214), _on_task_done (216->228), health_check (230->245)
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\eventbus\bus.py
+CLASS EnterpriseEventBus: __init__ (46->78), subscribe (81->83), unsubscribe (85->87), validate_envelope (90->98), _handle_validation (100->111), publish_envelope (114->142), _deliver_with_retry (144->159), emit (161->184), replay (187->197), health_check (200->222), shutdown (224->228)
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\eventbus\instance.py
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\eventbus\__init__.py
+
+ACTIVE STATIC CONSUMER INVENTORY
+--------------------------------
+EventBus: 87 files
+subscribe: 97 files
+unsubscribe: 32 files
+publish: 47 files
+publish_sync: 27 files
+publish_threadsafe: 55 files
+
+FINDINGS
+---------
+[PROVEN] Two event-bus implementation locations exist and must not be assumed interchangeable from class names alone: core/event_bus.py and eventbus/bus.py.
+[OPEN] Runtime dispatch, ordering, callback isolation, and thread safety cannot be marked PASS without controlled behavior tests.
+[OPEN] Phase 3 lifecycle/DI wiring must identify which implementation each critical layer receives before any consolidation or fix can be justified.
+
+EVENT BUS IMPORT / INJECTION EVIDENCE
+-------------------------------------
+
+backend_v2.core.event_bus: 132 import sites
+backend_v2/debug_market_pipeline.py:350: event_bus
+backend_v2/debug_market_pipeline.py:487: event_bus
+backend_v2/debug_market_pipeline.py:710: event_bus
+backend_v2/debug_market_pipeline.py:813: event_bus
+backend_v2/debug_market_pipeline.py:1010: event_bus
+backend_v2/launch.py:33: event_bus
+backend_v2/api/bot_log_service.py:23: event_bus
+backend_v2/api/websocket_compat.py:14: event_bus
+backend_v2/core/current_decision_service.py:26: event_bus
+backend_v2/core/engine_trace.py:18: event_bus
+backend_v2/core/lifecycle.py:310: event_bus
+backend_v2/core/lifecycle.py:1703: event_bus
+backend_v2/core/pipeline_logger.py:16: event_bus
+backend_v2/core/runtime_observability.py:14: event_bus
+backend_v2/eventbus/instance.py:24: event_bus
+backend_v2/layer10_outcomes/outcome_evaluator.py:8: EventBus,event_bus
+backend_v2/layer10_outcomes/outcome_manager.py:7: EventBus
+backend_v2/layer10_outcomes/outcome_runtime.py:7: event_bus
+backend_v2/layer10_outcomes/prediction_lifecycle_manager.py:8: EventBus,event_bus
+backend_v2/layer10_outcomes/prediction_lifecycle_manager.py:43: event_bus
+backend_v2/layer10_outcomes/prediction_tracker.py:6: EventBus
+backend_v2/layer11_analytics/analytics_manager.py:6: event_bus
+backend_v2/layer11_analytics/analytics_runtime.py:5: event_bus
+backend_v2/layer12_patterns/pattern_manager.py:6: event_bus
+backend_v2/layer12_patterns/pattern_runtime.py:5: event_bus
+backend_v2/layer13_library/library_runtime.py:5: event_bus
+backend_v2/layer14_learning/learning_runtime.py:5: event_bus
+backend_v2/layer15_governance/governance_runtime.py:5: event_bus
+backend_v2/layer16_explainability/explanation_manager.py:6: event_bus
+backend_v2/layer16_explainability/explanation_runtime.py:5: event_bus
+backend_v2/layer17_strategy/strategy_manager.py:6: event_bus
+backend_v2/layer17_strategy/strategy_runtime.py:5: event_bus
+backend_v2/layer17_strategy/strategy_sandbox_runtime.py:9: event_bus
+backend_v2/layer18_portfolio/portfolio_manager.py:6: event_bus
+backend_v2/layer18_portfolio/portfolio_runtime.py:6: event_bus
+backend_v2/layer19_capital/capital_orchestrator.py:37: event_bus
+backend_v2/layer19_capital/capital_runtime.py:5: event_bus
+backend_v2/layer1_market/market_feed.py:29: event_bus
+backend_v2/layer1_market/subscription_manager.py:13: event_bus
+backend_v2/layer1_market/sub_clean.py:13: event_bus
+backend_v2/layer20_market_memory/market_memory_runtime.py:5: event_bus
+backend_v2/layer21_research/research_manager.py:6: event_bus
+backend_v2/layer2_runtime/heartbeat.py:8: event_bus
+backend_v2/layer3_optionchain/analytics_service.py:5: EventBus,event_bus
+backend_v2/layer3_optionchain/insights_runtime.py:7: EventBus,event_bus
+backend_v2/layer3_optionchain/intraday_runtime.py:7: EventBus,event_bus
+backend_v2/layer3_optionchain/option_chain_manager.py:6: event_bus
+backend_v2/layer4_features/feature_manager.py:7: event_bus
+backend_v2/layer4_features/feature_service.py:9: event_bus
+backend_v2/layer5_scanners/scanner_manager.py:11: event_bus
+backend_v2/layer5_scanners/scanner_runtime.py:5: event_bus
+backend_v2/layer6_probability/probability_engine.py:6: event_bus
+backend_v2/layer6_probability/probability_manager.py:7: event_bus
+backend_v2/layer6_probability/probability_runtime.py:5: event_bus
+backend_v2/layer7_signals/signal_manager.py:10: event_bus
+backend_v2/layer8_risk/liquidity_filter.py:19: event_bus
+backend_v2/layer8_risk/risk_manager.py:10: event_bus
+backend_v2/layer9_execution/broker_router.py:20: event_bus
+backend_v2/layer9_execution/execution_manager.py:38: event_bus
+backend_v2/layer9_execution/order_monitor.py:34: event_bus
+backend_v2/layer9_execution/order_status_poller.py:15: event_bus
+backend_v2/layer9_execution/order_status_tracker.py:20: event_bus
+backend_v2/layer9_execution/position_synchronizer.py:28: event_bus
+backend_v2/market_intelligence/breadth_manager.py:14: event_bus
+backend_v2/market_intelligence/composite_manager.py:13: event_bus
+backend_v2/market_intelligence/heatmap_manager.py:12: event_bus
+backend_v2/market_intelligence/industry_ranking_manager.py:13: event_bus
+backend_v2/market_intelligence/market_commentary_manager.py:12: event_bus
+backend_v2/market_intelligence/market_leaders_manager.py:12: event_bus
+backend_v2/market_intelligence/money_flow_manager.py:13: event_bus
+backend_v2/market_intelligence/regime_manager.py:14: event_bus
+backend_v2/market_intelligence/relative_strength_manager.py:13: event_bus
+backend_v2/market_intelligence/sector_rotation_manager.py:19: event_bus
+backend_v2/services/learning_service.py:50: event_bus
+backend_v2/services/market_intelligence_service.py:28: event_bus
+backend_v2/services/opportunities_service.py:39: event_bus
+backend_v2/services/portfolio_service.py:51: event_bus
+backend_v2/services/replay_runtime.py:6: event_bus
+backend_v2/tests/conftest.py:18: event_bus
+backend_v2/tests/debug_eventbus_subscriptions.py:5: event_bus
+backend_v2/tests/test_backtest_phase2.py:2: event_bus
+backend_v2/tests/test_backtest_phase3.py:4: event_bus
+backend_v2/tests/test_deterministic_replay.py:5: event_bus
+backend_v2/tests/test_eventbus_integrity.py:6: event_bus
+backend_v2/tests/test_execution_metadata_integrity.py:11: event_bus
+backend_v2/tests/test_layer10_outcomes.py:5: EventBus
+backend_v2/tests/test_layer11_analytics.py:5: EventBus
+backend_v2/tests/test_layer12_patterns.py:7: EventBus
+backend_v2/tests/test_layer13_library.py:5: EventBus
+backend_v2/tests/test_layer14_learning.py:5: EventBus
+backend_v2/tests/test_layer15_governance.py:11: EventBus
+backend_v2/tests/test_layer16_explainability.py:7: EventBus
+backend_v2/tests/test_layer17_strategy.py:7: EventBus
+backend_v2/tests/test_layer18_portfolio.py:7: EventBus
+backend_v2/tests/test_layer19_capital.py:7: EventBus
+backend_v2/tests/test_layer1_runtime.py:9: event_bus
+backend_v2/tests/test_layer1_runtime.py:496: event_bus
+backend_v2/tests/test_layer20_market_memory.py:7: EventBus
+backend_v2/tests/test_layer21_research.py:7: EventBus
+backend_v2/tests/test_layer3_optionchain.py:12: event_bus
+backend_v2/tests/test_layer4_features.py:8: EventBus
+backend_v2/tests/test_layer5_scanners.py:5: EventBus
+backend_v2/tests/test_layer6_probability.py:5: EventBus
+backend_v2/tests/test_layer7_signals.py:6: EventBus
+backend_v2/tests/test_layer8_execution.py:6: EventBus
+backend_v2/tests/test_layer8_risk.py:6: EventBus
+backend_v2/tests/test_learning_replay_and_resilience.py:8: EventBus
+backend_v2/tests/test_learning_runtime_e2e.py:7: EventBus
+backend_v2/tests/test_learning_runtime_validation.py:8: EventBus
+backend_v2/tests/test_phase2c_b4_learning_dataset_runtime.py:42: EventBus
+backend_v2/tests/test_phase2c_b5_entry_contract.py:33: EventBus
+backend_v2/tests/test_phase2c_b6_outcome_runtime_wiring.py:26: EventBus
+backend_v2/tests/test_pipeline.py:7: event_bus
+backend_v2/tests/test_pipeline_data_consistency.py:20: event_bus
+backend_v2/tests/test_production_readiness.py:15: EventBus
+backend_v2/tests/test_runtime_object_graph.py:68: event_bus
+backend_v2/tests/test_scanner_compat.py:16: event_bus
+backend_v2/tests/test_shadow_prediction_validation.py:6: EventBus
+backend_v2/tests/test_websocket_compatibility.py:5: event_bus
+backend_v2/validation/api_validator.py:25: event_bus
+backend_v2/validation/event_validator.py:18: event_bus
+backend_v2/validation/ownership_validator.py:18: event_bus
+backend_v2/validation/runtime_validator.py:16: event_bus
+backend_v2/validation/trace_validator.py:24: event_bus
+backend_v2/tests/debug/debug_inject.py:9: event_bus
+backend_v2/tests/priority6_failure/test_risk_failures.py:5: EventBus
+backend_v2/tests/priority8_logging/test_duplicate_logs.py:6: event_bus
+backend_v2/tests/priority8_logging/test_execution_trace.py:6: event_bus
+backend_v2/tests/priority8_logging/test_missing_logs.py:6: event_bus
+backend_v2/tests/priority8_logging/test_pipeline_logging.py:6: event_bus
+backend_v2/tests/priority9_cleanup/test_shutdown_cleanup.py:6: event_bus
+backend_v2/tests/production/production_pipeline_validator.py:35: event_bus
+
+backend_v2.eventbus: 2 import sites
+backend_v2/tests/eventbus/test_bus.py:202: instance
+backend_v2/tests/eventbus/test_bus.py:211: instance
+
+backend_v2.eventbus.bus: 2 import sites
+backend_v2/tests/eventbus/test_bus.py:19: CONTRACT_MODE_DISABLED,CONTRACT_MODE_STRICT,CONTRACT_MODE_WARN,EnterpriseEventBus
+backend_v2/tests/eventbus/test_stress_benchmark.py:28: CONTRACT_MODE_DISABLED,EnterpriseEventBus
+
+ASSESSMENT
+----------
+[OPEN] Multiple active import modules are concrete evidence of split event-bus ownership. Whether that is intended requires lifecycle construction and identity comparison; no replacement is justified.

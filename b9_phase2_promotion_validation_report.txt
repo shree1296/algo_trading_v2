@@ -1,0 +1,22 @@
+B9 PHASE 2 ? PROMOTION VALIDATION REPORT
+==========================================
+
+ENVIRONMENT
+-----------
+Project-local .venv created with Python 3.12.13. pytest 9.1.1.
+
+CONTRACT VALIDATED
+------------------
+Research lifecycle composition now supplies the canonical event bus to ResearchManager and ResearchRuntime. This permits the existing ResearchManager -> RESEARCH_COMPLETED_EVENT -> PromotionRuntime -> PromotionManager path to use a shared injected bus.
+
+TESTS
+-----
+- backend_v2/tests/test_layer21_research.py: 4 passed
+- backend_v2/tests/test_layer22_promotion.py: 2 passed
+- backend_v2/tests/test_layer21_research.py backend_v2/tests/test_layer22_promotion.py backend_v2/tests/test_layer23_monitoring.py: 9 passed
+
+RESULT
+------
+[PASS] Earliest proven Layer 21 DI/lifecycle defect corrected.
+[PASS] Focused research, promotion, and monitoring layer tests pass.
+[OPEN] These tests do not by themselves prove live runtime behavior or every promotion field; broader Phase 2 audits remain required.
