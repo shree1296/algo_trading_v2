@@ -1,0 +1,19 @@
+====================================================================================
+ROMALA AI TRADING — P3-5.3B-R3 FRESH INDSTOCKS TOKEN + EQUITY/F&O AUTHORIZATION VALIDATION
+====================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment  : C:\Users\Romala\algo_trading_v2\.env
+Report file  : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3b_r3_indstocks_token_and_market_authorization\P3_5_3B_R3_INDSTOCKS_TOKEN_AUTH_20260815_121647.txt
+API base URL : https://api.indstocks.com
+====================================================================================
+1. TARGET VALIDATION
+====================================================================================
+[PASS] Project root exists: C:\Users\Romala\algo_trading_v2
+[PASS] .env exists: C:\Users\Romala\algo_trading_v2\.env
+====================================================================================
+2. NEW TOKEN CONFIGURATION
+====================================================================================
+[FAIL] NEW_TOKEN placeholder detected.
+[ACTION] Open this script.
+[ACTION] Replace NEW_TOKEN locally with the fresh token.
+[ACTION] Do NOT paste the token into ChatGPT.

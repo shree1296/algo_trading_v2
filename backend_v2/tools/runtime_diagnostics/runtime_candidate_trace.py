@@ -1,3 +1,4 @@
+import logging
 from __future__ import annotations
 
 import gc
@@ -11,6 +12,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 
+logger = logging.getLogger(__name__)
 REPORT_PATH = "backend_v2/debug_reports/runtime_candidate_trace.jsonl"
 
 TARGET_METHODS_TO_TRACE = {
@@ -200,7 +202,7 @@ def main() -> None:
         if out.exists():
             out.unlink()
     except Exception:
-        pass
+        logger.exception("P3-1: suppressed exception in runtime_candidate_trace.py:204 function=<module>")
 
     state: dict[str, Any] = {
         "report_path": REPORT_PATH,

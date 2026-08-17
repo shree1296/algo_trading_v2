@@ -1,8 +1,10 @@
 from __future__ import annotations
+import logging
 
 from threading import RLock
 from typing import Any
 
+logger = logging.getLogger(__name__)
 RESEARCH_COMPLETED_EVENT = "RESEARCH_COMPLETED_EVENT"
 
 
@@ -24,11 +26,11 @@ class PromotionRuntime:
                 self._event_bus.subscribe(RESEARCH_COMPLETED_EVENT, self._on_event)
                 self._subscribed = True
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in promotion_runtime.py:28 function=<module>")
 
     def _on_event(self, payload: dict[str, Any]) -> None:
         # Forward to manager but do not mutate payload
         try:
             self._manager.handle_research_completed(payload)
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in promotion_runtime.py:35 function=<module>")

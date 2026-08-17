@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 """PortfolioService — authoritative read-model for the Portfolio & Performance page.
 
 ARCHITECTURE
@@ -164,12 +166,12 @@ class PortfolioService:
             try:
                 self._bus.unsubscribe(event_type, self._handle_event)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in portfolio_service.py:168 function=<module>")
         for session_event in _SESSION_EVENTS:
             try:
                 self._bus.unsubscribe(session_event, self._handle_session_event)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in portfolio_service.py:173 function=<module>")
         self._initialized = False
         logger.info("PortfolioService stopped")
 

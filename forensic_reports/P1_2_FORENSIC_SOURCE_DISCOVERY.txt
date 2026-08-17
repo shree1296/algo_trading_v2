@@ -1,0 +1,4033 @@
+==========================================================================================
+ROMALA AI TRADING — P1-2 FORENSIC SOURCE DISCOVERY
+==========================================================================================
+
+Repository : C:\Users\Romala\algo_trading_v2
+Backend    : C:\Users\Romala\algo_trading_v2\backend_v2
+Output     : C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_FORENSIC_SOURCE_DISCOVERY.txt
+Python files scanned: 629
+
+==========================================================================================
+1. TARGET P1-2 TEST FILES
+==========================================================================================
+[FOUND] backend_v2\tests\test_layer5_scanners.py
+
+  Constructor calls:
+    line   49: ScannerRegistry()
+         eatures,     }   def test_scanner_manager_emits_candidates(feature_vector_payload):     bus = EventBus()     registry = ScannerRegistry()     manager = ScannerManager(bus=bus, registry=registry)     manager.initialize()      published = []     bus.subscribe("SCANNER_CANDIDATE_EVENT", lambda payload: published.append(payload))      bus.publish_sync("FEATURE_VECTOR_UPDATED_EV
+    line   50: ScannerManager()
+         r_manager_emits_candidates(feature_vector_payload):     bus = EventBus()     registry = ScannerRegistry()     manager = ScannerManager(bus=bus, registry=registry)     manager.initialize()      published = []     bus.subscribe("SCANNER_CANDIDATE_EVENT", lambda payload: published.append(payload))      bus.publish_sync("FEATURE_VECTOR_UPDATED_EVENT", feature_vector_payload)  
+    line   92: ScannerRegistry()
+         ["symbol"] == "SYM119"   def test_scanner_registry_emits_fair_value_gap_candidate_when_thresholds_met():     registry = ScannerRegistry()     registry.initialize()     scanner = registry.get("fair_value_gap")      assert scanner is not None      payload = {         "symbol": "BANKNIFTY",         "fvg_gap_pct": 1.2,         "fvg_direction": "bullish",         "fvg_timeframe"
+    line  126: ScannerRegistry()
+         ef test_scanner_manager_runtime_lifecycle_updates_counters(feature_vector_payload):     bus = EventBus()     registry = ScannerRegistry()     manager = ScannerManager(bus=bus, registry=registry)      assert manager.start() is True     assert manager.get_status()["running"] is True     assert manager.get_status()["status"] == "RUNNING"      published = []     bus.subscribe("
+    line  127: ScannerManager()
+         lifecycle_updates_counters(feature_vector_payload):     bus = EventBus()     registry = ScannerRegistry()     manager = ScannerManager(bus=bus, registry=registry)      assert manager.start() is True     assert manager.get_status()["running"] is True     assert manager.get_status()["status"] == "RUNNING"      published = []     bus.subscribe("SCANNER_CANDIDATE_EVENT", lambd
+    line  151: ScannerManager()
+         get_status()["status"] == "STOPPED"   def test_scanner_manager_replaces_duplicate_candidates_by_symbol():     manager = ScannerManager(bus=EventBus(), registry=ScannerRegistry())      manager._publish_candidate_event(         {"symbol": "NIFTYCE22000", "score": 10.0, "metadata": {"scanner_name": "first"}},         {"symbol": "NIFTYCE22000"},         "trace-1",         "can
+    line  151: ScannerRegistry()
+         f test_scanner_manager_replaces_duplicate_candidates_by_symbol():     manager = ScannerManager(bus=EventBus(), registry=ScannerRegistry())      manager._publish_candidate_event(         {"symbol": "NIFTYCE22000", "score": 10.0, "metadata": {"scanner_name": "first"}},         {"symbol": "NIFTYCE22000"},         "trace-1",         "candidate-1",         {},         {},       
+    line  181: LifecycleManager()
+            assert candidates[0]["score"] == 95.0   def test_runtime_initialization_registers_layer5_services():     lifecycle = LifecycleManager(         health_manager=HealthManager(),         service_registry=ServiceRegistry(),         dependency_container=DependencyContainer(),     )     result = lifecycle.bootstrap()      assert result["layer5"]["status"] == "READY"     assert l
+    line  182: HealthManager()
+           def test_runtime_initialization_registers_layer5_services():     lifecycle = LifecycleManager(         health_manager=HealthManager(),         service_registry=ServiceRegistry(),         dependency_container=DependencyContainer(),     )     result = lifecycle.bootstrap()      assert result["layer5"]["status"] == "READY"     assert lifecycle.service_registry.has("scanner
+    line  183: ServiceRegistry()
+         s_layer5_services():     lifecycle = LifecycleManager(         health_manager=HealthManager(),         service_registry=ServiceRegistry(),         dependency_container=DependencyContainer(),     )     result = lifecycle.bootstrap()      assert result["layer5"]["status"] == "READY"     assert lifecycle.service_registry.has("scanner_registry")     assert lifecycle.service_reg
+    line  196: ScannerManager()
+          test_dependency_container_providers():     container = DependencyContainer()     container.register("scanner_manager", ScannerManager())     container.register("scanner_runtime", object())     set_dependency_container(container)      from backend_v2.core.dependencies import get_scanner_manager      assert get_scanner_manager() is container.resolve("scanner_manager") 
+
+  Relevant imports:
+    line    6: backend_v2.core.lifecycle.LifecycleManager
+    line    7: backend_v2.core.registry.ServiceRegistry
+    line    8: backend_v2.layer0.health_manager.HealthManager
+    line    9: backend_v2.layer5_scanners.candidate_ranker.CandidateRanker
+    line   10: backend_v2.layer5_scanners.scanner_manager.ScannerManager
+    line   11: backend_v2.layer5_scanners.scanner_registry.ScannerRegistry
+    line  200: backend_v2.core.dependencies.get_scanner_manager
+
+  Test functions:
+    line   47: test_scanner_manager_emits_candidates(feature_vector_payload)
+    line   65: test_candidate_ranker_filters_and_sorts()
+    line   77: test_candidate_ranker_default_max_candidates_is_100()
+    line   91: test_scanner_registry_emits_fair_value_gap_candidate_when_thresholds_met()
+    line  124: test_scanner_manager_runtime_lifecycle_updates_counters(feature_vector_payload)
+    line  150: test_scanner_manager_replaces_duplicate_candidates_by_symbol()
+    line  180: test_runtime_initialization_registers_layer5_services()
+    line  194: test_dependency_container_providers()
+
+  Events:
+    FEATURE_VECTOR_UPDATED_EVENT
+    SCANNER_CANDIDATE_EVENT
+[FOUND] backend_v2\tests\test_layer6_probability.py
+
+  Constructor calls:
+    line   38: ProbabilityEngine()
+         : "MOMENTUM_BULL",         },     }   def test_probability_engine_calculates_probability(scanner_payload):     engine = ProbabilityEngine()     result = engine.score_candidate(scanner_payload)     assert result["win_probability"] >= 0     assert result["loss_probability"] >= 0     assert result["confidence"] >= 0   def test_confidence_engine_calculates_confidence(scanner_payl
+    line   46: ConfidenceEngine()
+              assert result["confidence"] >= 0   def test_confidence_engine_calculates_confidence(scanner_payload):     engine = ConfidenceEngine()     confidence = engine.compute_confidence(scanner_payload, 75.0)     assert confidence >= 0     assert confidence <= 100   def test_probability_manager_publishes_probability_event(scanner_payload):     bus = EventBus()     manager = Prob
+    line   54: ProbabilityManager()
+          <= 100   def test_probability_manager_publishes_probability_event(scanner_payload):     bus = EventBus()     manager = ProbabilityManager(bus=bus)     manager.initialize()      published = []     bus.subscribe("PROBABILITY_UPDATED_EVENT", lambda payload: published.append(payload))      bus.publish_sync("SCANNER_CANDIDATE_EVENT", scanner_payload)      assert published     asse
+    line   67: LifecycleManager()
+         published[0]["symbol"] == "NIFTYCE22000"   def test_runtime_initialization_registers_layer6_services():     lifecycle = LifecycleManager(         health_manager=HealthManager(),         service_registry=ServiceRegistry(),         dependency_container=DependencyContainer(),     )     result = lifecycle.bootstrap()      assert result["layer6"]["status"] == "READY"     assert l
+    line   68: HealthManager()
+           def test_runtime_initialization_registers_layer6_services():     lifecycle = LifecycleManager(         health_manager=HealthManager(),         service_registry=ServiceRegistry(),         dependency_container=DependencyContainer(),     )     result = lifecycle.bootstrap()      assert result["layer6"]["status"] == "READY"     assert lifecycle.service_registry.has("probabi
+    line   69: ServiceRegistry()
+         s_layer6_services():     lifecycle = LifecycleManager(         health_manager=HealthManager(),         service_registry=ServiceRegistry(),         dependency_container=DependencyContainer(),     )     result = lifecycle.bootstrap()      assert result["layer6"]["status"] == "READY"     assert lifecycle.service_registry.has("probability_engine")     assert lifecycle.service_r
+    line   84: ProbabilityManager()
+         t_dependency_container_providers():     container = DependencyContainer()     container.register("probability_manager", ProbabilityManager())     container.register("probability_engine", ProbabilityEngine())     container.register("confidence_engine", ConfidenceEngine())     set_dependency_container(container)      from backend_v2.core.dependencies import get_probability_manag
+    line   85: ProbabilityEngine()
+         iner()     container.register("probability_manager", ProbabilityManager())     container.register("probability_engine", ProbabilityEngine())     container.register("confidence_engine", ConfidenceEngine())     set_dependency_container(container)      from backend_v2.core.dependencies import get_probability_manager, get_probability_engine, get_confidence_engine      assert get_
+    line   86: ConfidenceEngine()
+         anager())     container.register("probability_engine", ProbabilityEngine())     container.register("confidence_engine", ConfidenceEngine())     set_dependency_container(container)      from backend_v2.core.dependencies import get_probability_manager, get_probability_engine, get_confidence_engine      assert get_probability_manager() is container.resolve("probability_manager"
+
+  Relevant imports:
+    line    6: backend_v2.core.lifecycle.LifecycleManager
+    line    7: backend_v2.core.registry.ServiceRegistry
+    line    8: backend_v2.layer0.health_manager.HealthManager
+    line    9: backend_v2.layer6_probability.confidence_engine.ConfidenceEngine
+    line   10: backend_v2.layer6_probability.probability_engine.ProbabilityEngine
+    line   11: backend_v2.layer6_probability.probability_manager.ProbabilityManager
+    line   12: backend_v2.layer6_probability.probability_registry.ProbabilityRegistry
+    line   13: backend_v2.layer6_probability.scoring_engine.ScoringEngine
+    line   89: backend_v2.core.dependencies.get_probability_manager
+    line   89: backend_v2.core.dependencies.get_probability_engine
+    line   89: backend_v2.core.dependencies.get_confidence_engine
+
+  Test functions:
+    line   37: test_probability_engine_calculates_probability(scanner_payload)
+    line   45: test_confidence_engine_calculates_confidence(scanner_payload)
+    line   52: test_probability_manager_publishes_probability_event(scanner_payload)
+    line   66: test_runtime_initialization_registers_layer6_services()
+    line   82: test_dependency_container_providers()
+
+  Events:
+    PROBABILITY_UPDATED_EVENT
+    SCANNER_CANDIDATE_EVENT
+[FOUND] backend_v2\tests\test_layer7_signals.py
+
+  Constructor calls:
+    line  104: ConfirmationEngine()
+         valuate(payload)     assert result["passed"] is False   def test_confirmation_engine_requires_alignment():     engine = ConfirmationEngine()     payload = {         "symbol": "NIFTY",         "win_probability": 78.0,         "confidence": 80.0,         "metadata": {"feature_strength": 0.8, "scanner_strength": 0.78, "pcr": 1.3, "oi_buildup": 0.8},     }     result = engine.eval
+    line  116: SignalEngine()
+         yload)     assert result["passed"] is True   def test_signal_engine_generates_signal(probability_payload):     engine = SignalEngine()     signal = engine.generate_signal(probability_payload)     assert isinstance(signal, Signal)     assert signal.action in {"BUY", "SELL", "NEUTRAL", "EXIT", "HOLD", "ROLL"}   def test_signal_manager_subscribes_and_publishes(probability_p
+    line  124: SignalManager()
+         D", "ROLL"}   def test_signal_manager_subscribes_and_publishes(probability_payload):     bus = EventBus()     manager = SignalManager(bus=bus)     manager.initialize()      published = []     bus.subscribe("SIGNAL_GENERATED_EVENT", lambda payload: published.append(payload))      bus.publish_sync("PROBABILITY_UPDATED_EVENT", probability_payload)      assert published     a
+    line  137: LifecycleManager()
+          assert isinstance(published[0], Signal)   def test_runtime_initialization_registers_layer7_services():     lifecycle = LifecycleManager(         health_manager=HealthManager(),         service_registry=ServiceRegistry(),         dependency_container=DependencyContainer(),     )     result = lifecycle.bootstrap()      assert result["layer7"]["status"] == "READY"     assert l
+    line  138: HealthManager()
+           def test_runtime_initialization_registers_layer7_services():     lifecycle = LifecycleManager(         health_manager=HealthManager(),         service_registry=ServiceRegistry(),         dependency_container=DependencyContainer(),     )     result = lifecycle.bootstrap()      assert result["layer7"]["status"] == "READY"     assert lifecycle.service_registry.has("signal_
+    line  139: ServiceRegistry()
+         s_layer7_services():     lifecycle = LifecycleManager(         health_manager=HealthManager(),         service_registry=ServiceRegistry(),         dependency_container=DependencyContainer(),     )     result = lifecycle.bootstrap()      assert result["layer7"]["status"] == "READY"     assert lifecycle.service_registry.has("signal_manager")     assert lifecycle.service_regis
+    line  155: SignalManager()
+         f test_dependency_container_providers():     container = DependencyContainer()     container.register("signal_manager", SignalManager())     container.register("signal_engine", SignalEngine())     set_dependency_container(container)      from backend_v2.core.dependencies import get_signal_manager, get_signal_engine      assert get_signal_manager() is container.resolve("si
+    line  156: SignalEngine()
+         DependencyContainer()     container.register("signal_manager", SignalManager())     container.register("signal_engine", SignalEngine())     set_dependency_container(container)      from backend_v2.core.dependencies import get_signal_manager, get_signal_engine      assert get_signal_manager() is container.resolve("signal_manager")     assert get_signal_engine() is contain
+
+  Relevant imports:
+    line    3: backend_v2.core.contracts.Signal
+    line    7: backend_v2.core.lifecycle.LifecycleManager
+    line    8: backend_v2.core.registry.ServiceRegistry
+    line    9: backend_v2.layer0.health_manager.HealthManager
+    line   10: backend_v2.layer7_signals.confirmation_engine.ConfirmationEngine
+    line   11: backend_v2.layer7_signals.entry_signal.EntrySignal
+    line   12: backend_v2.layer7_signals.exit_signal.ExitSignal
+    line   13: backend_v2.layer7_signals.risk_filter.RiskFilter
+    line   14: backend_v2.layer7_signals.signal_engine.SignalEngine
+    line   15: backend_v2.layer7_signals.signal_manager.SignalManager
+    line   16: backend_v2.layer7_signals.signal_registry.SignalRegistry
+    line   17: backend_v2.layer7_signals.signal_runtime.SignalRuntime
+    line  159: backend_v2.core.dependencies.get_signal_manager
+    line  159: backend_v2.core.dependencies.get_signal_engine
+
+  Test functions:
+    line   47: test_entry_signal_generates_buy(probability_payload)
+    line   53: test_entry_signal_generates_sell()
+    line   65: test_entry_signal_rejects_low_reward_trade()
+    line   77: test_exit_signal_generates_exit()
+    line   84: test_exit_signal_generates_hold()
+    line   91: test_risk_filter_rejects_low_quality_payload()
+    line  103: test_confirmation_engine_requires_alignment()
+    line  115: test_signal_engine_generates_signal(probability_payload)
+    line  122: test_signal_manager_subscribes_and_publishes(probability_payload)
+    line  136: test_runtime_initialization_registers_layer7_services()
+    line  153: test_dependency_container_providers()
+
+  Events:
+    PROBABILITY_UPDATED_EVENT
+    SIGNAL_GENERATED_EVENT
+
+==========================================================================================
+2. CURRENT LAYER 5/6/7 ARCHITECTURE SOURCE
+==========================================================================================
+
+--- backend_v2\core\lifecycle.py ---
+  Classes:
+    line   14: LifecycleManager
+  Relevant functions:
+    line   31: _start_deferred_runtimes(self)
+    line   56: _stop_deferred_runtimes(self)
+    line   65: initialize_backtest_runtime(self)
+    line   98: initialize_replay_runtime(self)
+    line  140: bootstrap(self)
+    line  302: _bootstrap_layer0(self)
+    line  309: _bootstrap_layer1(self)
+    line  398: _bootstrap_layer2(self)
+    line  455: _bootstrap_layer3(self)
+    line  508: _bootstrap_layer4(self)
+    line  539: _bootstrap_layer5(self)
+    line  561: _bootstrap_layer6(self)
+    line  601: _bootstrap_layer7(self)
+    line  652: _bootstrap_layer8(self)
+    line  687: _bootstrap_layer9(self)
+    line  786: _bootstrap_layer10(self)
+    line  847: _bootstrap_layer11(self)
+    line  884: _bootstrap_layer12(self)
+    line  913: _bootstrap_layer13(self)
+    line  998: _bootstrap_layer14(self)
+    line 1044: _bootstrap_layer15(self)
+    line 1090: _bootstrap_layer16(self)
+    line 1130: _bootstrap_layer17(self)
+    line 1171: _bootstrap_layer18(self)
+    line 1227: _bootstrap_ev(self)
+    line 1259: _bootstrap_layer19(self)
+    line 1321: _bootstrap_layer20(self)
+    line 1351: _bootstrap_layer21(self)
+    line 1379: _bootstrap_layer22(self)
+    line 1407: _bootstrap_layer23(self)
+    line 1433: _wire_layer5_pipeline(self)
+    line 1532: _collect_bootstrap_result(self)
+    line 1719: get_or_initialize_layer1(self)
+    line 1784: get_runtime_mode_name(self)
+    line 1787: runtime_mode_report(self)
+  Constructor calls:
+    line   72: ServiceRegistry()
+    line  108: ServiceRegistry()
+    line  124: DatasetRegistry()
+    line  134: HistoricalReplayRuntime()
+    line  146: ServiceRegistry()
+    line  155: HealthManager()
+    line  304: StorageLifecycleManager()
+    line  366: DynamicSubscriptionManager()
+    line  427: RuntimeManager()
+    line  438: SchedulerRuntime()
+    line  474: OptionChainManager()
+    line  476: ExpiryManager()
+    line  478: PcrEngine()
+    line  479: MaxPainEngine()
+    line  480: OiBuildupEngine()
+    line  481: IvEngine()
+    line  482: GreeksEngine()
+    line  483: IntradayAnalyticsRuntime()
+    line  484: InsightsRuntime()
+    line  517: FeatureEngine()
+    line  544: ScannerRegistry()
+    line  569: ProbabilityRegistry()
+    line  575: ConfidenceEngine()
+    line  581: ScoringEngine()
+    line  590: ProbabilityEngine()
+    line  611: SignalRegistry()
+    line  635: ConfirmationEngine()
+    line  641: SignalEngine()
+    line  665: StopLossEngine()
+    line  677: RiskEngine()
+    line  703: ExecutionRegistry()
+    line  727: SlippageEngine()
+    line  739: OrderManager()
+    line  745: PositionManager()
+    line  757: StopLossEngine()
+    line  763: ExecutionEngine()
+    line  775: ExecutionManager()
+    line  806: OutcomeRegistry()
+    line  807: PredictionLifecycleManager()
+    line  813: OutcomeManager()
+    line  818: OutcomeRuntime()
+    line  857: AnalyticsRegistry()
+    line  858: AccuracyEngine()
+    line  859: CalibrationEngine()
+    line  861: StatisticsEngine()
+    line  863: AnalyticsManager()
+    line  892: PatternRegistry()
+    line  894: PatternManager()
+    line  959: LibraryRegistry()
+    line  961: LibraryManager()
+    line  967: LibraryRuntime()
+    line 1011: ModelVersionManager()
+    line 1018: LearningManager()
+    line 1024: LearningRegistry()
+    line 1025: LearningRuntime()
+    line 1055: ModelRegistry()
+    line 1057: RollbackManager()
+    line 1062: ApprovalEngine()
+    line 1063: GovernanceManager()
+    line 1070: GovernanceRegistry()
+    line 1071: GovernanceRuntime()
+    line 1105: ExplainabilityEngine()
+    line 1111: ExplanationManager()
+    line 1112: ExplanationRegistry()
+    line 1145: StrategyEngine()
+    line 1152: StrategyManager()
+    line 1153: StrategyRegistry()
+    line 1186: CorrelationEngine()
+    line 1187: ExposureEngine()
+    line 1188: SectorRiskEngine()
+    line 1189: IndexRiskEngine()
+    line 1193: PortfolioEngine()
+    line 1203: PortfolioManager()
+    line 1204: PortfolioRegistry()
+    line 1205: PortfolioRuntime()
+    line 1253: EVEngine()
+    line 1288: CapitalEngine()
+    line 1298: CapitalManager()
+    line 1299: CapitalRegistry()
+    line 1331: MarketMemoryEngine()
+    line 1332: MarketMemoryManager()
+    line 1333: MarketMemoryRegistry()
+    line 1334: MarketMemoryRuntime()
+    line 1359: ResearchEngine()
+    line 1361: ResearchManager()
+    line 1362: ResearchRuntime()
+    line 1363: ResearchRegistry()
+    line 1391: PromotionEngine()
+    line 1393: PromotionManager()
+    line 1394: PromotionRuntime()
+    line 1396: PromotionRegistry()
+    line 1415: MonitoringEngine()
+    line 1417: MonitoringManager()
+    line 1418: MonitoringRuntime()
+    line 1420: MonitoringRegistry()
+    line 1448: ScannerManager()
+    line 1458: ScannerRuntime()
+    line 1468: ProbabilityManager()
+    line 1473: ProbabilityRuntime()
+    line 1490: SignalManager()
+    line 1495: SignalRuntime()
+    line 1510: RiskManager()
+    line 1524: ExecutionRuntime()
+  Injection assignments:
+    line   21: manager=None
+    line   23: manager = health_manager
+    line   28: engine = None
+    line  150: manager = self.service_registry.get("health_manager"
+    line  152: manager = existing_health_manager
+    line  155: manager = HealthManager(
+    line  304: manager = StorageLifecycleManager(
+    line  364: manager = self.service_registry.get("subscription_manager"
+    line  366: manager = DynamicSubscriptionManager(market_feed
+    line  427: manager = RuntimeManager(self.dependency_container
+    line  474: manager = OptionChainManager(analytics_service
+    line  476: manager = ExpiryManager(
+    line  478: engine = PcrEngine(
+    line  479: engine = MaxPainEngine(
+    line  480: engine = OiBuildupEngine(
+    line  481: engine = IvEngine(
+    line  482: engine = GreeksEngine(
+    line  517: engine = FeatureEngine(
+    line  518: engine=feature_engine
+    line  573: engine = self.dependency_container.resolve("confidence_engine"
+    line  575: engine = ConfidenceEngine(
+    line  579: engine = self.dependency_container.resolve("scoring_engine"
+    line  581: engine = ScoringEngine(
+    line  583: engine=confidence_engine
+    line  588: probability_engine = self.dependency_container.resolve("probability_engine"
+    line  590: probability_engine = ProbabilityEngine(
+    line  592: engine=scoring_engine
+    line  593: engine=confidence_engine
+    line  633: engine = self.dependency_container.resolve("confirmation_engine"
+    line  635: engine = ConfirmationEngine(
+    line  639: signal_engine = self.dependency_container.resolve("signal_engine"
+    line  641: signal_engine = SignalEngine(
+    line  645: engine=confirmation_engine
+    line  663: engine = self.dependency_container.resolve("stop_loss_engine"
+    line  665: engine = StopLossEngine(
+    line  675: engine = self.dependency_container.resolve("risk_engine"
+    line  677: engine = RiskEngine(
+    line  725: engine = self.dependency_container.resolve("slippage_engine"
+    line  727: engine = SlippageEngine(
+    line  737: manager = self.dependency_container.resolve("order_manager"
+    line  739: manager = OrderManager(
+    line  743: manager = self.dependency_container.resolve("position_manager"
+    line  745: manager = PositionManager(
+    line  755: engine = self.dependency_container.resolve("stop_loss_engine"
+    line  757: engine = StopLossEngine(
+    line  761: engine = self.dependency_container.resolve("execution_engine"
+    line  763: engine = ExecutionEngine(
+    line  767: engine=slippage_engine
+    line  773: manager = self.dependency_container.resolve("execution_manager"
+    line  775: manager = ExecutionManager(
+    line  776: engine=execution_engine
+    line  777: engine=stop_loss_engine
+    line  779: manager=position_manager
+    line  807: manager = PredictionLifecycleManager(
+    line  813: manager = OutcomeManager(
+    line  819: manager=outcome_manager
+    line  821: manager=prediction_lifecycle_manager
+    line  858: engine = AccuracyEngine(
+    line  859: engine = CalibrationEngine(
+    line  861: engine = StatisticsEngine(
+    line  863: manager = AnalyticsManager(
+    line  894: manager = PatternManager(repository=pattern_repository
+    line  961: manager = LibraryManager(
+    line  975: manager = library_manager
+    line 1011: manager = ModelVersionManager(
+    line 1014: manager=model_version_manager
+    line 1018: manager = LearningManager(
+    line 1021: manager=model_version_manager
+    line 1025: manager=learning_manager
+    line 1057: manager = RollbackManager(
+    line 1062: engine = ApprovalEngine(
+    line 1063: manager = GovernanceManager(
+    line 1065: engine=approval_engine
+    line 1066: manager=rollback_manager
+    line 1071: manager=governance_manager
+    line 1105: engine = ExplainabilityEngine(
+    line 1111: manager = ExplanationManager(engine=explainability_engine
+    line 1145: engine = StrategyEngine(
+    line 1152: manager = StrategyManager(repository=strategy_repository
+    line 1152: engine=strategy_engine
+    line 1186: engine = CorrelationEngine(
+    line 1187: engine = ExposureEngine(
+    line 1188: engine = SectorRiskEngine(
+    line 1189: engine = IndexRiskEngine(
+    line 1193: engine = PortfolioEngine(
+    line 1194: engine=correlation_engine
+    line 1195: engine=exposure_engine
+    line 1196: engine=sector_risk_engine
+    line 1197: engine=index_risk_engine
+    line 1203: manager = PortfolioManager(repository=repository
+    line 1203: engine=portfolio_engine
+    line 1205: manager=portfolio_manager
+    line 1253: engine = EVEngine(
+    line 1283: engine=self._canonical_ev_engine
+    line 1287: engine=self._canonical_ev_engine
+    line 1288: engine = CapitalEngine(
+    line 1295: engine=self._canonical_ev_engine
+    line 1298: manager = CapitalManager(repository=repository
+    line 1298: engine=engine
+    line 1331: engine = MarketMemoryEngine(validator=validator
+    line 1332: manager = MarketMemoryManager(repository=repository
+    line 1332: engine=engine
+    line 1334: manager=manager
+    line 1359: engine = ResearchEngine(
+    line 1361: manager = ResearchManager(repository=repository
+    line 1361: engine=engine
+    line 1362: manager=manager
+    line 1391: engine = PromotionEngine(promotion_validator
+    line 1393: manager = PromotionManager(production_repository
+    line 1415: engine = MonitoringEngine(
+    line 1417: manager = MonitoringManager(monitoring_engine
+    line 1440: probability_engine = self.service_registry.get("probability_engine"
+    line 1441: signal_engine = self.service_registry.get("signal_engine"
+    line 1442: engine = self.service_registry.get("execution_engine"
+    line 1448: scanner_manager = ScannerManager(
+    line 1458: manager=scanner_manager
+    line 1466: manager = self.dependency_container.resolve("probability_manager"
+    line 1468: manager = ProbabilityManager(probability_engine=probability_engine
+    line 1473: manager=prob_manager
+    line 1473: probability_engine=probability_engine
+    line 1481: engine = self.service_registry.get("ev_engine"
+    line 1488: signal_manager = self.dependency_container.resolve("signal_manager"
+    line 1490: signal_manager = SignalManager(signal_engine=signal_engine
+    line 1490: engine=ev_engine
+    line 1496: signal_engine=signal_engine
+    line 1497: manager=signal_manager
+    line 1498: engine=ev_engine
+    line 1507: engine = self.service_registry.get("risk_engine"
+    line 1508: manager = self.dependency_container.resolve("risk_manager"
+    line 1510: manager = RiskManager(risk_engine=risk_engine
+    line 1520: manager = self.service_registry.get("execution_manager"
+    line 1524: manager=execution_manager
+
+--- backend_v2\core\application_lifecycle.py ---
+  Classes:
+    line   12: ApplicationLifecycle
+
+--- backend_v2\layer5_scanners\scanner_manager.py ---
+  Classes:
+    line   27: ScannerManager
+  Relevant functions:
+    line  116: initialize(self)
+    line  178: get_runtime(self)
+    line  257: _build_instrument(self, candidate, vector, underlying_metadata)
+  Constructor calls:
+    line   64: ScannerRegistry()
+  Injection assignments:
+    line  229: manager=%s stage=%s result=%s reason=%s condition=%s values=%s"
+
+--- backend_v2\layer5_scanners\scanner_runtime.py ---
+  Classes:
+    line   10: ScannerRuntime
+  Relevant functions:
+    line   19: initialize(self)
+  Injection assignments:
+    line   17: manager = manager
+
+--- backend_v2\layer5_scanners\scanner_registry.py ---
+  Classes:
+    line    6: ScannerRegistry
+  Relevant functions:
+    line   42: initialize(self)
+
+--- backend_v2\layer6_probability\probability_manager.py ---
+  Classes:
+    line   17: ProbabilityManager
+  Relevant functions:
+    line   63: initialize(self)
+    line  145: get_runtime(self)
+  Injection assignments:
+    line   41: probability_engine = probability_engine
+
+--- backend_v2\layer6_probability\probability_runtime.py ---
+  Classes:
+    line   11: ProbabilityRuntime
+  Relevant functions:
+    line   38: initialize(self)
+  Constructor calls:
+    line   29: ProbabilityRuntime()
+    line   33: ProbabilityManager()
+  Injection assignments:
+    line   29: probability_engine=...
+    line   32: probability_engine = probability_engine
+    line   33: manager = manager or ProbabilityManager(
+    line   35: probability_engine=self.probability_engine
+
+--- backend_v2\layer6_probability\probability_registry.py ---
+  Classes:
+    line   13: ProbabilityRegistry
+  Relevant functions:
+    line   53: initialize(self)
+
+--- backend_v2\layer6_probability\probability_engine.py ---
+  Classes:
+    line   21: ProbabilityEngine
+  Relevant functions:
+    line  249: get_runtime(self)
+  Constructor calls:
+    line   54: ProbabilityEngine()
+    line   58: ProbabilityEngine()
+    line   62: ProbabilityEngine()
+    line   68: BrainScoreEngine()
+    line   69: RiskAdjustmentEngine()
+  Injection assignments:
+    line   58: engine=...
+    line   62: engine=...
+    line   66: engine = scoring_engine
+    line   67: engine = confidence_engine
+    line   68: engine = brain_score_engine or BrainScoreEngine(
+    line   69: engine = RiskAdjustmentEngine(
+
+--- backend_v2\layer7_signals\signal_manager.py ---
+  Classes:
+    line   20: SignalManager
+  Relevant functions:
+    line   81: initialize(self)
+    line  325: get_runtime(self)
+  Injection assignments:
+    line   56: signal_engine = signal_engine
+    line   57: engine = ev_engine  # may be None in legacy setups
+    line   87: engine=%s
+
+--- backend_v2\layer7_signals\signal_runtime.py ---
+  Classes:
+    line   10: SignalRuntime
+  Relevant functions:
+    line   38: initialize(self)
+  Constructor calls:
+    line   15: SignalManager()
+    line   28: SignalRuntime()
+    line   33: SignalManager()
+  Injection assignments:
+    line   28: signal_engine=...
+    line   31: signal_engine = signal_engine
+    line   32: engine = ev_engine
+    line   33: manager = manager or SignalManager(
+    line   34: signal_engine=self.signal_engine
+    line   35: engine=self.ev_engine
+
+--- backend_v2\layer7_signals\signal_registry.py ---
+  Classes:
+    line   12: SignalRegistry
+  Relevant functions:
+    line   23: initialize(self)
+  Constructor calls:
+    line   28: ConfirmationEngine()
+    line   38: SignalEngine()
+    line   39: SignalEngine()
+  Injection assignments:
+    line   39: engine = SignalEngine(
+    line   43: engine=confirm
+
+--- backend_v2\layer7_signals\signal_engine.py ---
+  Classes:
+    line   18: SignalEngine
+  Relevant functions:
+    line  209: get_runtime(self)
+  Injection assignments:
+    line   53: engine = confirmation_engine
+
+--- backend_v2\tests\test_application_lifecycle.py ---
+  Classes:
+    line    4: DummyComponent
+  Relevant functions:
+    line   16: test_application_lifecycle_shutdown_is_idempotent()
+
+--- backend_v2\tests\test_runtime_object_graph.py ---
+  Relevant functions:
+    line    4: _runtime_snapshot(lm)
+    line   19: test_runtime_object_graph_stable()
+    line   67: test_pipeline_does_not_create_new_runtime_objects()
+  Constructor calls:
+    line   20: LifecycleManager()
+    line   44: LifecycleManager()
+    line   71: LifecycleManager()
+
+==========================================================================================
+3. EXISTING PYTEST FIXTURES RELATED TO P1-2
+==========================================================================================
+
+--- backend_v2\tests\test_layer6_probability.py ---
+  fixture scanner_payload()
+      line: 17
+      args: []
+      decorators: ['pytest.fixture()']
+
+--- backend_v2\tests\test_layer7_signals.py ---
+  fixture probability_payload()
+      line: 21
+      args: []
+      decorators: ['pytest.fixture()']
+
+--- backend_v2\tests\test_layer8_execution.py ---
+  fixture signal_payload()
+      line: 21
+      args: []
+      decorators: ['pytest.fixture()']
+
+--- backend_v2\tests\test_layer8_risk.py ---
+  fixture signal_payload()
+      line: 15
+      args: []
+      decorators: ['pytest.fixture()']
+
+==========================================================================================
+4. DEPENDENCY-INJECTION GUARDS
+==========================================================================================
+
+--- backend_v2\core\dependencies.py ---
+  line    1: dependency\s+injection
+      """FastAPI dependency injection providers for backend_v2.  This module provides resolver functions for FastAPI dependency injection. All providers resolve services from the global DependencyContainer.  Usage in route handlers:      @app.get("/market/cache")     async def get_cache(cache: MarketCache = Depends(get_market_cache)):         return cache.get_all_quotes()  """  import
+  line    3: dependency\s+injection
+      """FastAPI dependency injection providers for backend_v2.  This module provides resolver functions for FastAPI dependency injection. All providers resolve services from the global DependencyContainer.  Usage in route handlers:      @app.get("/market/cache")     async def get_cache(cache: MarketCache = Depends(get_market_cache)):         return cache.get_all_quotes()  """  import logging from typing import Any  from backend_v2.core.dependency_container import DependencyContaine
+
+--- backend_v2\core\dependency_container.py ---
+  line    1: dependency\s+injection
+      """Minimal dependency injection container for backend_v2."""  import logging import threading from typing import Any, Type, TypeVar  logger = logging.getLogger(__name__)  T = TypeVar("T")   class DependencyContainer:     """Store service instances by name for later resolution.      Thread‑safe.  Logs duplicate registration attempts.     """      _instance: "DependencyContainer |
+
+--- backend_v2\launch.py ---
+  line   66: dependency\s+injection
+      st,         "port": port,         "startup_timeout_seconds": startup_timeout,         "initialization_order": [             "Environment validation",             "Configuration loading",             "Dependency injection initialization",             "Repository initialization",             "Lifecycle initialization",             "Event Bus initialization",             "Scheduler initialization",             "Layer registration",             "Runtime validation",             "FastAPI startup",             "WebSocket startup",             "Frontend launch",         
+
+--- backend_v2\layer3_optionchain\pcr_engine.py ---
+  line    9: dependency\s+injection
+      constants — used to classify market sentiment from # Put/Call ratio.  These are module-level constants so a future # learning engine can tune them dynamically by reassigning them # at runtime (or via dependency injection). # # Current values (standard options-market thresholds): #   >= PCR_BULLISH_THRESHOLD  → Bullish #   <= PCR_BEARISH_THRESHOLD  → Bearish #   in between                → Neutral PCR_BULLISH_THRESHOLD = 1.2 PCR_BEARISH_THRESHOLD = 0.8   class PcrEngine:     """Compute PCR snapshots for option-chain intelligence only."""      def calculate_chain_pc
+
+--- backend_v2\layer6_probability\probability_engine.py ---
+  line   54: must\s+be\s+injected
+      | None = None,         brain_score_engine: BrainScoreEngine | None = None,     ) -> None:         if registry is None:             raise RuntimeError(                 "ProbabilityEngine(registry=...) must be injected by LifecycleManager"             )         if scoring_engine is None:             raise RuntimeError(                 "ProbabilityEngine(scoring_engine=...) must be injected by LifecycleManager"             )         if confidence_engine is None:             raise RuntimeError(                 "ProbabilityEngine(confidence_engine=...) must be inje
+  line   58: must\s+be\s+injected
+      ilityEngine(registry=...) must be injected by LifecycleManager"             )         if scoring_engine is None:             raise RuntimeError(                 "ProbabilityEngine(scoring_engine=...) must be injected by LifecycleManager"             )         if confidence_engine is None:             raise RuntimeError(                 "ProbabilityEngine(confidence_engine=...) must be injected by LifecycleManager"             )          self.registry = registry         self.scoring_engine = scoring_engine         self.confidence_engine = confidence_engine     
+  line   62: must\s+be\s+injected
+      scoring_engine=...) must be injected by LifecycleManager"             )         if confidence_engine is None:             raise RuntimeError(                 "ProbabilityEngine(confidence_engine=...) must be injected by LifecycleManager"             )          self.registry = registry         self.scoring_engine = scoring_engine         self.confidence_engine = confidence_engine         self.brain_score_engine = brain_score_engine or BrainScoreEngine()         self.risk_adjustment_engine = RiskAdjustmentEngine()         self.regime_analyzer = RegimeAnalyzer() 
+
+--- backend_v2\layer6_probability\probability_manager.py ---
+  line   38: requires\s+an?\s+injected
+      ngine: ProbabilityEngine | None = None,     ) -> None:          self.bus = bus or event_bus          if probability_engine is None:             raise RuntimeError(                 "ProbabilityManager requires an injected ProbabilityEngine from LifecycleManager."             )          self.probability_engine = probability_engine         self._initialized = False         self._candidate_received_count = 0         self._candidate_rejected_count = 0         self._candidate_failed_count = 0         self._probability_generated_count = 0         self._probability_publis
+
+--- backend_v2\layer6_probability\probability_runtime.py ---
+  line   15: must\s+be\s+injected
+      ityManager   class ProbabilityRuntime:     """Bootstrap wrapper for the Layer 6 probability runtime.      Wires the ProbabilityEngine into ProbabilityManager — both are required     dependencies that must be injected to satisfy the RuntimeError guard in     ProbabilityManager.__init__.     """      def __init__(         self,         bus: Any = None,         probability_engine: ProbabilityEngine | None = None,         manager: ProbabilityManager | None = None,     ) -> None:         self.bus = bus or event_bus          if probability_engine is None:           
+  line   29: must\s+be\s+injected
+      r | None = None,     ) -> None:         self.bus = bus or event_bus          if probability_engine is None:             raise RuntimeError(                 "ProbabilityRuntime(probability_engine=...) must be injected by LifecycleManager"             )          self.probability_engine = probability_engine         self.manager = manager or ProbabilityManager(             bus=self.bus,             probability_engine=self.probability_engine,         )      def initialize(self) -> None:         self.manager.initialize() 
+
+--- backend_v2\layer7_signals\signal_engine.py ---
+  line   42: requires\s+injected
+      bility: float = 55.0,         minimum_brain_score: float = 50.0,         minimum_confidence: float = 50.0,     ) -> None:         if entry_signal is None:             raise RuntimeError("SignalEngine requires injected EntrySignal.")         if exit_signal is None:             raise RuntimeError("SignalEngine requires injected ExitSignal.")         if risk_filter is None:             raise RuntimeError("SignalEngine requires injected RiskFilter.")         if confirmation_engine is None:             raise RuntimeError("SignalEngine requires injected ConfirmationE
+  line   44: requires\s+injected
+       ) -> None:         if entry_signal is None:             raise RuntimeError("SignalEngine requires injected EntrySignal.")         if exit_signal is None:             raise RuntimeError("SignalEngine requires injected ExitSignal.")         if risk_filter is None:             raise RuntimeError("SignalEngine requires injected RiskFilter.")         if confirmation_engine is None:             raise RuntimeError("SignalEngine requires injected ConfirmationEngine.")          self.entry_signal = entry_signal         self.exit_signal = exit_signal         self.risk_fi
+  line   46: requires\s+injected
+      ntrySignal.")         if exit_signal is None:             raise RuntimeError("SignalEngine requires injected ExitSignal.")         if risk_filter is None:             raise RuntimeError("SignalEngine requires injected RiskFilter.")         if confirmation_engine is None:             raise RuntimeError("SignalEngine requires injected ConfirmationEngine.")          self.entry_signal = entry_signal         self.exit_signal = exit_signal         self.risk_filter = risk_filter         self.confirmation_engine = confirmation_engine         self.minimum_entry_probabil
+  line   48: requires\s+injected
+      al.")         if risk_filter is None:             raise RuntimeError("SignalEngine requires injected RiskFilter.")         if confirmation_engine is None:             raise RuntimeError("SignalEngine requires injected ConfirmationEngine.")          self.entry_signal = entry_signal         self.exit_signal = exit_signal         self.risk_filter = risk_filter         self.confirmation_engine = confirmation_engine         self.minimum_entry_probability = minimum_entry_probability         self.minimum_brain_score = minimum_brain_score         self.minimum_confidenc
+
+--- backend_v2\layer7_signals\signal_manager.py ---
+  line   53: requires\s+injected
+       = None,         ev_engine: EVEngine | None = None,     ) -> None:         self.bus = bus or event_bus         if signal_engine is None:             raise RuntimeError(                 "SignalManager requires injected SignalEngine from LifecycleManager."             )          self.signal_engine = signal_engine         self.ev_engine = ev_engine  # may be None in legacy setups          self._initialized = False         # Cache: use a composite key (symbol + candidate_id) to support multiple candidates         self._cache: dict[str, Signal] = {}         self._si
+
+--- backend_v2\layer7_signals\signal_registry.py ---
+  line   15: dependency\s+injection
+      nal from .exit_signal import ExitSignal from .risk_filter import RiskFilter from .signal_engine import SignalEngine   class SignalRegistry:     """Register signal generation components.      Provides dependency injection for SignalEngine — all four sub-components     (EntrySignal, ExitSignal, RiskFilter, ConfirmationEngine) are constructed     first, then wired into SignalEngine to satisfy its required-injection contract.     """      def __init__(self) -> None:         self._components: dict[str, Any] = {}      def initialize(self) -> None:         # 1. Construct
+
+--- backend_v2\layer7_signals\signal_runtime.py ---
+  line   13: requires\s+an?\s+injected
+      ngine import SignalEngine from .signal_manager import SignalManager from backend_v2.layer19_capital.ev_engine import EVEngine   class SignalRuntime:     """Initialize the Layer 7 signal runtime.      Requires an injected SignalEngine — SignalManager raises RuntimeError     if constructed without one, so this runtime wires it in rather than     calling SignalManager() with no arguments.      B5: Accepts an optional EVEngine and passes it to SignalManager.     """      def __init__(         self,         signal_engine: SignalEngine | None = None,         manager: Si
+  line   28: must\s+be\s+injected
+      nalManager | None = None,         ev_engine: EVEngine | None = None,     ) -> None:         if signal_engine is None:             raise RuntimeError(                 "SignalRuntime(signal_engine=...) must be injected by LifecycleManager"             )          self.signal_engine = signal_engine         self.ev_engine = ev_engine         self.manager = manager or SignalManager(             signal_engine=self.signal_engine,             ev_engine=self.ev_engine,         )      def initialize(self) -> None:         self.manager.initialize()
+
+--- backend_v2\layer8_risk\risk_manager.py ---
+  line   36: requires\s+injected
+      self, bus: Any = None, risk_engine: RiskEngine | None = None) -> None:         self.bus = bus or event_bus         if risk_engine is None:             raise RuntimeError(                 "RiskManager requires injected RiskEngine from LifecycleManager."             )          self.risk_engine = risk_engine         self._initialized = False         self._cache: dict[str, dict[str, Any]] = {}         self._risk_evaluated_count = 0         self._risk_approved_count = 0         self._risk_blocked_count = 0         self._last_symbol = None         self._last_timestam
+
+--- backend_v2\layer9_execution\execution_manager.py ---
+  line   76: must\s+be\s+injected
+               order_status_poller: OrderStatusPoller | None = None,     ) -> None:         self.bus = bus or event_bus          if execution_engine is None:             raise RuntimeError("ExecutionEngine must be injected by LifecycleManager")          self.execution_engine = execution_engine         self.stop_loss_engine = stop_loss_engine or StopLossEngine()         self.trailing_stop = trailing_stop or TrailingStop()         self.position_manager = position_manager or PositionManager()         self.order_status_tracker = order_status_tracker or OrderStatusTracke
+
+--- backend_v2\tests\debug_phase3_pipeline.py ---
+  line  262: dependency\s+injection
+      ns metrics but API still returns zeros -------------------------------------------------------------- AnalyticsManager is not using PerformanceEngine.  Outcome Repo IDs differ ----------------------- Dependency Injection problem.  Multiple dashboard/analytics routes ----------------------------------- Duplicate routing still exists. """)
+
+==========================================================================================
+5. RUNTIME OBJECT-GRAPH / INJECTION CLUES
+==========================================================================================
+
+--- backend_v2\api\broker_status_router.py ---
+  line   36: manager =
+
+--- backend_v2\api\compat_router.py ---
+  line  257: manager=
+  line  267: manager=
+  line  277: manager=
+
+--- backend_v2\api\debug_router.py ---
+  line   21: manager =
+  line  114: manager =
+  line  155: manager =
+  line  368: manager =
+  line  527: manager =
+  line  531: manager =
+  line  547: manager =
+  line  552: manager =
+  line  582: manager =
+
+--- backend_v2\api\monitoring_router.py ---
+  line  145: manager =
+
+--- backend_v2\api\opportunity_mapper.py ---
+  line  113: engine =
+  line  115: engine =
+
+--- backend_v2\core\application.py ---
+  line   97: manager =
+  line  144: manager =
+  line  148: manager =
+  line  348: manager =
+
+--- backend_v2\core\dependencies.py ---
+  line  252: manager =
+  line  288: manager =
+  line  346: engine =
+  line  355: engine =
+  line  374: engine =
+  line  383: engine =
+  line  411: engine =
+  line  495: engine =
+  line  574: manager =
+  line  595: manager =
+  line  605: engine =
+  line  614: engine =
+  line  623: manager =
+  line  659: manager =
+  line  686: manager =
+  line  713: manager =
+  line  749: manager =
+  line  757: engine =
+  line  766: manager =
+  line  811: manager =
+  line  844: engine =
+  line  849: engine =
+  line  859: engine =
+  line  869: engine =
+  line  900: manager =
+  line  948: engine =
+  line  961: engine =
+  line  962: engine=
+  line  963: engine=
+  line  964: engine=
+  line  965: engine=
+  line  980: manager =
+  line  984: manager =
+  line  994: engine =
+  line  998: engine =
+  line 1008: engine =
+  line 1012: engine =
+  line 1022: engine =
+  line 1026: engine =
+  line 1036: engine =
+  line 1040: engine =
+  line 1260: engine =
+  line 1266: engine =
+  line 1282: engine=
+  line 1292: engine =
+  line 1303: engine =
+  line 1307: engine=
+  line 1310: engine=
+  line 1321: manager =
+  line 1325: manager =
+  line 1364: engine =
+  line 1368: engine =
+  line 1378: manager =
+  line 1382: manager =
+  line 1421: engine =
+  line 1425: engine =
+  line 1435: manager =
+  line 1439: manager =
+
+--- backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py ---
+  line   21: manager=
+  line   23: manager =
+  line   28: engine =
+  line  150: manager =
+  line  152: manager =
+  line  155: manager =
+  line  304: manager =
+  line  364: manager =
+  line  366: manager =
+  line  427: manager =
+  line  474: manager =
+  line  476: manager =
+  line  478: engine =
+  line  479: engine =
+  line  480: engine =
+  line  481: engine =
+  line  482: engine =
+  line  517: engine =
+  line  518: engine=
+  line  573: engine =
+  line  575: engine =
+  line  579: engine =
+  line  581: engine =
+  line  583: engine=
+  line  588: engine =
+  line  588: probability_engine =
+  line  590: ProbabilityEngine(
+  line  590: engine =
+  line  590: probability_engine =
+  line  592: engine=
+  line  593: engine=
+  line  633: engine =
+  line  635: engine =
+  line  639: engine =
+  line  639: signal_engine =
+  line  641: SignalEngine(
+  line  641: engine =
+  line  641: signal_engine =
+  line  645: engine=
+  line  663: engine =
+  line  665: engine =
+  line  675: engine =
+  line  677: engine =
+  line  725: engine =
+  line  727: engine =
+  line  737: manager =
+  line  739: manager =
+  line  743: manager =
+  line  745: manager =
+  line  755: engine =
+  line  757: engine =
+  line  761: engine =
+  line  763: engine =
+  line  767: engine=
+  line  773: manager =
+  line  775: manager =
+  line  776: engine=
+  line  777: engine=
+  line  779: manager=
+  line  807: manager =
+  line  813: manager =
+  line  819: manager=
+  line  821: manager=
+  line  858: engine =
+  line  859: engine =
+  line  861: engine =
+  line  863: manager =
+  line  894: manager =
+  line  961: manager =
+  line  975: manager =
+  line 1011: manager =
+  line 1014: manager=
+  line 1018: manager =
+  line 1021: manager=
+  line 1056: manager =
+  line 1061: engine =
+  line 1062: manager =
+  line 1064: engine=
+  line 1065: manager=
+  line 1103: engine =
+  line 1109: engine=
+  line 1109: manager =
+  line 1143: engine =
+  line 1150: engine=
+  line 1150: manager =
+  line 1184: engine =
+  line 1185: engine =
+  line 1186: engine =
+  line 1187: engine =
+  line 1191: engine =
+  line 1192: engine=
+  line 1193: engine=
+  line 1194: engine=
+  line 1195: engine=
+  line 1201: engine=
+  line 1201: manager =
+  line 1203: manager=
+  line 1251: engine =
+  line 1281: engine=
+  line 1285: engine=
+  line 1286: engine =
+  line 1293: engine=
+  line 1296: engine=
+  line 1296: manager =
+  line 1329: engine =
+  line 1330: engine=
+  line 1330: manager =
+  line 1332: manager=
+  line 1356: engine =
+  line 1357: engine=
+  line 1357: manager =
+  line 1385: engine =
+  line 1387: manager =
+  line 1409: engine =
+  line 1411: manager =
+  line 1434: engine =
+  line 1434: probability_engine =
+  line 1435: engine =
+  line 1435: signal_engine =
+  line 1436: engine =
+  line 1442: ScannerManager(
+  line 1442: manager =
+  line 1452: manager=
+  line 1452: scanner_runtime =
+  line 1460: manager =
+  line 1462: ProbabilityManager(
+  line 1462: engine=
+  line 1462: manager =
+  line 1462: probability_engine=
+  line 1467: engine=
+  line 1467: manager=
+  line 1467: probability_engine=
+  line 1474: engine =
+  line 1481: manager =
+  line 1483: SignalManager(
+  line 1483: engine=
+  line 1483: manager =
+  line 1483: signal_engine=
+  line 1486: signal_runtime =
+  line 1488: signal_runtime =
+  line 1489: engine=
+  line 1489: signal_engine=
+  line 1490: manager=
+  line 1491: engine=
+  line 1499: engine =
+  line 1500: manager =
+  line 1502: engine=
+  line 1502: manager =
+  line 1508: manager =
+  line 1512: manager=
+
+--- backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py ---
+  line   21: manager=
+  line   23: manager =
+  line   28: engine =
+  line  150: manager =
+  line  152: manager =
+  line  155: manager =
+  line  304: manager =
+  line  364: manager =
+  line  366: manager =
+  line  427: manager =
+  line  474: manager =
+  line  476: manager =
+  line  478: engine =
+  line  479: engine =
+  line  480: engine =
+  line  481: engine =
+  line  482: engine =
+  line  517: engine =
+  line  518: engine=
+  line  573: engine =
+  line  575: engine =
+  line  579: engine =
+  line  581: engine =
+  line  583: engine=
+  line  588: engine =
+  line  588: probability_engine =
+  line  590: ProbabilityEngine(
+  line  590: engine =
+  line  590: probability_engine =
+  line  592: engine=
+  line  593: engine=
+  line  633: engine =
+  line  635: engine =
+  line  639: engine =
+  line  639: signal_engine =
+  line  641: SignalEngine(
+  line  641: engine =
+  line  641: signal_engine =
+  line  645: engine=
+  line  663: engine =
+  line  665: engine =
+  line  675: engine =
+  line  677: engine =
+  line  725: engine =
+  line  727: engine =
+  line  737: manager =
+  line  739: manager =
+  line  743: manager =
+  line  745: manager =
+  line  755: engine =
+  line  757: engine =
+  line  761: engine =
+  line  763: engine =
+  line  767: engine=
+  line  773: manager =
+  line  775: manager =
+  line  776: engine=
+  line  777: engine=
+  line  779: manager=
+  line  807: manager =
+  line  813: manager =
+  line  819: manager=
+  line  821: manager=
+  line  858: engine =
+  line  859: engine =
+  line  861: engine =
+  line  863: manager =
+  line  894: manager =
+  line  961: manager =
+  line  975: manager =
+  line 1011: manager =
+  line 1014: manager=
+  line 1018: manager =
+  line 1021: manager=
+  line 1056: manager =
+  line 1061: engine =
+  line 1062: manager =
+  line 1064: engine=
+  line 1065: manager=
+  line 1103: engine =
+  line 1109: engine=
+  line 1109: manager =
+  line 1143: engine =
+  line 1150: engine=
+  line 1150: manager =
+  line 1184: engine =
+  line 1185: engine =
+  line 1186: engine =
+  line 1187: engine =
+  line 1191: engine =
+  line 1192: engine=
+  line 1193: engine=
+  line 1194: engine=
+  line 1195: engine=
+  line 1201: engine=
+  line 1201: manager =
+  line 1203: manager=
+  line 1251: engine =
+  line 1281: engine=
+  line 1285: engine=
+  line 1286: engine =
+  line 1293: engine=
+  line 1296: engine=
+  line 1296: manager =
+  line 1329: engine =
+  line 1330: engine=
+  line 1330: manager =
+  line 1332: manager=
+  line 1356: engine =
+  line 1357: engine=
+  line 1357: manager =
+  line 1385: engine =
+  line 1387: manager =
+  line 1409: engine =
+  line 1411: manager =
+  line 1434: engine =
+  line 1434: probability_engine =
+  line 1435: engine =
+  line 1435: signal_engine =
+  line 1436: engine =
+  line 1442: ScannerManager(
+  line 1442: manager =
+  line 1452: manager=
+  line 1452: scanner_runtime =
+  line 1460: manager =
+  line 1462: ProbabilityManager(
+  line 1462: engine=
+  line 1462: manager =
+  line 1462: probability_engine=
+  line 1467: engine=
+  line 1467: manager=
+  line 1467: probability_engine=
+  line 1474: engine =
+  line 1481: manager =
+  line 1483: SignalManager(
+  line 1483: engine=
+  line 1483: manager =
+  line 1483: signal_engine=
+  line 1486: signal_runtime =
+  line 1488: signal_runtime =
+  line 1489: engine=
+  line 1489: signal_engine=
+  line 1490: manager=
+  line 1491: engine=
+  line 1499: engine =
+  line 1500: manager =
+  line 1502: engine=
+  line 1502: manager =
+  line 1508: manager =
+  line 1512: manager=
+
+--- backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py ---
+  line   21: manager=
+  line   23: manager =
+  line   28: engine =
+  line  150: manager =
+  line  152: manager =
+  line  155: manager =
+  line  304: manager =
+  line  364: manager =
+  line  366: manager =
+  line  427: manager =
+  line  474: manager =
+  line  476: manager =
+  line  478: engine =
+  line  479: engine =
+  line  480: engine =
+  line  481: engine =
+  line  482: engine =
+  line  517: engine =
+  line  518: engine=
+  line  573: engine =
+  line  575: engine =
+  line  579: engine =
+  line  581: engine =
+  line  583: engine=
+  line  588: engine =
+  line  588: probability_engine =
+  line  590: ProbabilityEngine(
+  line  590: engine =
+  line  590: probability_engine =
+  line  592: engine=
+  line  593: engine=
+  line  633: engine =
+  line  635: engine =
+  line  639: engine =
+  line  639: signal_engine =
+  line  641: SignalEngine(
+  line  641: engine =
+  line  641: signal_engine =
+  line  645: engine=
+  line  663: engine =
+  line  665: engine =
+  line  675: engine =
+  line  677: engine =
+  line  725: engine =
+  line  727: engine =
+  line  737: manager =
+  line  739: manager =
+  line  743: manager =
+  line  745: manager =
+  line  755: engine =
+  line  757: engine =
+  line  761: engine =
+  line  763: engine =
+  line  767: engine=
+  line  773: manager =
+  line  775: manager =
+  line  776: engine=
+  line  777: engine=
+  line  779: manager=
+  line  807: manager =
+  line  813: manager =
+  line  819: manager=
+  line  821: manager=
+  line  858: engine =
+  line  859: engine =
+  line  861: engine =
+  line  863: manager =
+  line  894: manager =
+  line  961: manager =
+  line  975: manager =
+  line 1011: manager =
+  line 1014: manager=
+  line 1018: manager =
+  line 1021: manager=
+  line 1056: manager =
+  line 1061: engine =
+  line 1062: manager =
+  line 1064: engine=
+  line 1065: manager=
+  line 1103: engine =
+  line 1109: engine=
+  line 1109: manager =
+  line 1143: engine =
+  line 1150: engine=
+  line 1150: manager =
+  line 1184: engine =
+  line 1185: engine =
+  line 1186: engine =
+  line 1187: engine =
+  line 1191: engine =
+  line 1192: engine=
+  line 1193: engine=
+  line 1194: engine=
+  line 1195: engine=
+  line 1201: engine=
+  line 1201: manager =
+  line 1203: manager=
+  line 1251: engine =
+  line 1281: engine=
+  line 1285: engine=
+  line 1286: engine =
+  line 1293: engine=
+  line 1296: engine=
+  line 1296: manager =
+  line 1329: engine =
+  line 1330: engine=
+  line 1330: manager =
+  line 1332: manager=
+  line 1356: engine =
+  line 1357: engine=
+  line 1357: manager =
+  line 1385: engine =
+  line 1387: manager =
+  line 1409: engine =
+  line 1411: manager =
+  line 1434: engine =
+  line 1434: probability_engine =
+  line 1435: engine =
+  line 1435: signal_engine =
+  line 1436: engine =
+  line 1442: ScannerManager(
+  line 1442: manager =
+  line 1452: manager=
+  line 1452: scanner_runtime =
+  line 1460: manager =
+  line 1462: ProbabilityManager(
+  line 1462: engine=
+  line 1462: manager =
+  line 1462: probability_engine=
+  line 1467: engine=
+  line 1467: manager=
+  line 1467: probability_engine=
+  line 1474: engine =
+  line 1481: manager =
+  line 1483: SignalManager(
+  line 1483: engine=
+  line 1483: manager =
+  line 1483: signal_engine=
+  line 1486: signal_runtime =
+  line 1488: signal_runtime =
+  line 1489: engine=
+  line 1489: signal_engine=
+  line 1490: manager=
+  line 1491: engine=
+  line 1499: engine =
+  line 1500: manager =
+  line 1502: engine=
+  line 1502: manager =
+  line 1508: manager =
+  line 1512: manager=
+
+--- backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py ---
+  line   21: manager=
+  line   23: manager =
+  line   28: engine =
+  line  150: manager =
+  line  152: manager =
+  line  155: manager =
+  line  304: manager =
+  line  364: manager =
+  line  366: manager =
+  line  427: manager =
+  line  474: manager =
+  line  476: manager =
+  line  478: engine =
+  line  479: engine =
+  line  480: engine =
+  line  481: engine =
+  line  482: engine =
+  line  517: engine =
+  line  518: engine=
+  line  573: engine =
+  line  575: engine =
+  line  579: engine =
+  line  581: engine =
+  line  583: engine=
+  line  588: engine =
+  line  588: probability_engine =
+  line  590: ProbabilityEngine(
+  line  590: engine =
+  line  590: probability_engine =
+  line  592: engine=
+  line  593: engine=
+  line  633: engine =
+  line  635: engine =
+  line  639: engine =
+  line  639: signal_engine =
+  line  641: SignalEngine(
+  line  641: engine =
+  line  641: signal_engine =
+  line  645: engine=
+  line  663: engine =
+  line  665: engine =
+  line  675: engine =
+  line  677: engine =
+  line  725: engine =
+  line  727: engine =
+  line  737: manager =
+  line  739: manager =
+  line  743: manager =
+  line  745: manager =
+  line  755: engine =
+  line  757: engine =
+  line  761: engine =
+  line  763: engine =
+  line  767: engine=
+  line  773: manager =
+  line  775: manager =
+  line  776: engine=
+  line  777: engine=
+  line  779: manager=
+  line  807: manager =
+  line  813: manager =
+  line  819: manager=
+  line  821: manager=
+  line  858: engine =
+  line  859: engine =
+  line  861: engine =
+  line  863: manager =
+  line  894: manager =
+  line  961: manager =
+  line  975: manager =
+  line 1011: manager =
+  line 1014: manager=
+  line 1018: manager =
+  line 1021: manager=
+  line 1056: manager =
+  line 1061: engine =
+  line 1062: manager =
+  line 1064: engine=
+  line 1065: manager=
+  line 1103: engine =
+  line 1109: engine=
+  line 1109: manager =
+  line 1143: engine =
+  line 1150: engine=
+  line 1150: manager =
+  line 1184: engine =
+  line 1185: engine =
+  line 1186: engine =
+  line 1187: engine =
+  line 1191: engine =
+  line 1192: engine=
+  line 1193: engine=
+  line 1194: engine=
+  line 1195: engine=
+  line 1201: engine=
+  line 1201: manager =
+  line 1203: manager=
+  line 1251: engine =
+  line 1281: engine=
+  line 1285: engine=
+  line 1286: engine =
+  line 1293: engine=
+  line 1296: engine=
+  line 1296: manager =
+  line 1329: engine =
+  line 1330: engine=
+  line 1330: manager =
+  line 1332: manager=
+  line 1356: engine =
+  line 1357: engine=
+  line 1357: manager =
+  line 1385: engine =
+  line 1387: manager =
+  line 1409: engine =
+  line 1411: manager =
+  line 1434: engine =
+  line 1434: probability_engine =
+  line 1435: engine =
+  line 1435: signal_engine =
+  line 1436: engine =
+  line 1442: ScannerManager(
+  line 1442: manager =
+  line 1452: manager=
+  line 1452: scanner_runtime =
+  line 1460: manager =
+  line 1462: ProbabilityManager(
+  line 1462: engine=
+  line 1462: manager =
+  line 1462: probability_engine=
+  line 1467: engine=
+  line 1467: manager=
+  line 1467: probability_engine=
+  line 1474: engine =
+  line 1481: manager =
+  line 1483: SignalManager(
+  line 1483: engine=
+  line 1483: manager =
+  line 1483: signal_engine=
+  line 1486: signal_runtime =
+  line 1488: signal_runtime =
+  line 1489: engine=
+  line 1489: signal_engine=
+  line 1490: manager=
+  line 1491: engine=
+  line 1499: engine =
+  line 1500: manager =
+  line 1502: engine=
+  line 1502: manager =
+  line 1508: manager =
+  line 1512: manager=
+
+--- backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py ---
+  line   21: manager=
+  line   23: manager =
+  line   28: engine =
+  line  150: manager =
+  line  152: manager =
+  line  155: manager =
+  line  304: manager =
+  line  364: manager =
+  line  366: manager =
+  line  427: manager =
+  line  474: manager =
+  line  476: manager =
+  line  478: engine =
+  line  479: engine =
+  line  480: engine =
+  line  481: engine =
+  line  482: engine =
+  line  517: engine =
+  line  518: engine=
+  line  573: engine =
+  line  575: engine =
+  line  579: engine =
+  line  581: engine =
+  line  583: engine=
+  line  588: engine =
+  line  588: probability_engine =
+  line  590: ProbabilityEngine(
+  line  590: engine =
+  line  590: probability_engine =
+  line  592: engine=
+  line  593: engine=
+  line  633: engine =
+  line  635: engine =
+  line  639: engine =
+  line  639: signal_engine =
+  line  641: SignalEngine(
+  line  641: engine =
+  line  641: signal_engine =
+  line  645: engine=
+  line  663: engine =
+  line  665: engine =
+  line  675: engine =
+  line  677: engine =
+  line  725: engine =
+  line  727: engine =
+  line  737: manager =
+  line  739: manager =
+  line  743: manager =
+  line  745: manager =
+  line  755: engine =
+  line  757: engine =
+  line  761: engine =
+  line  763: engine =
+  line  767: engine=
+  line  773: manager =
+  line  775: manager =
+  line  776: engine=
+  line  777: engine=
+  line  779: manager=
+  line  807: manager =
+  line  813: manager =
+  line  819: manager=
+  line  821: manager=
+  line  858: engine =
+  line  859: engine =
+  line  861: engine =
+  line  863: manager =
+  line  894: manager =
+  line  961: manager =
+  line  975: manager =
+  line 1011: manager =
+  line 1014: manager=
+  line 1018: manager =
+  line 1021: manager=
+  line 1056: manager =
+  line 1061: engine =
+  line 1062: manager =
+  line 1064: engine=
+  line 1065: manager=
+  line 1103: engine =
+  line 1109: engine=
+  line 1109: manager =
+  line 1143: engine =
+  line 1150: engine=
+  line 1150: manager =
+  line 1184: engine =
+  line 1185: engine =
+  line 1186: engine =
+  line 1187: engine =
+  line 1191: engine =
+  line 1192: engine=
+  line 1193: engine=
+  line 1194: engine=
+  line 1195: engine=
+  line 1201: engine=
+  line 1201: manager =
+  line 1203: manager=
+  line 1251: engine =
+  line 1281: engine=
+  line 1285: engine=
+  line 1286: engine =
+  line 1293: engine=
+  line 1296: engine=
+  line 1296: manager =
+  line 1329: engine =
+  line 1330: engine=
+  line 1330: manager =
+  line 1332: manager=
+  line 1356: engine =
+  line 1357: engine=
+  line 1357: manager =
+  line 1385: engine =
+  line 1387: manager =
+  line 1409: engine =
+  line 1411: manager =
+  line 1434: engine =
+  line 1434: probability_engine =
+  line 1435: engine =
+  line 1435: signal_engine =
+  line 1436: engine =
+  line 1442: ScannerManager(
+  line 1442: manager =
+  line 1452: manager=
+  line 1452: scanner_runtime =
+  line 1460: manager =
+  line 1462: ProbabilityManager(
+  line 1462: engine=
+  line 1462: manager =
+  line 1462: probability_engine=
+  line 1467: engine=
+  line 1467: manager=
+  line 1467: probability_engine=
+  line 1474: engine =
+  line 1481: manager =
+  line 1483: SignalManager(
+  line 1483: engine=
+  line 1483: manager =
+  line 1483: signal_engine=
+  line 1486: signal_runtime =
+  line 1488: signal_runtime =
+  line 1489: engine=
+  line 1489: signal_engine=
+  line 1490: manager=
+  line 1491: engine=
+  line 1499: engine =
+  line 1500: manager =
+  line 1502: engine=
+  line 1502: manager =
+  line 1508: manager =
+  line 1512: manager=
+
+--- backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py ---
+  line   21: manager=
+  line   23: manager =
+  line   28: engine =
+  line  150: manager =
+  line  152: manager =
+  line  155: manager =
+  line  304: manager =
+  line  364: manager =
+  line  366: manager =
+  line  427: manager =
+  line  474: manager =
+  line  476: manager =
+  line  478: engine =
+  line  479: engine =
+  line  480: engine =
+  line  481: engine =
+  line  482: engine =
+  line  517: engine =
+  line  518: engine=
+  line  573: engine =
+  line  575: engine =
+  line  579: engine =
+  line  581: engine =
+  line  583: engine=
+  line  588: engine =
+  line  588: probability_engine =
+  line  590: ProbabilityEngine(
+  line  590: engine =
+  line  590: probability_engine =
+  line  592: engine=
+  line  593: engine=
+  line  633: engine =
+  line  635: engine =
+  line  639: engine =
+  line  639: signal_engine =
+  line  641: SignalEngine(
+  line  641: engine =
+  line  641: signal_engine =
+  line  645: engine=
+  line  663: engine =
+  line  665: engine =
+  line  675: engine =
+  line  677: engine =
+  line  725: engine =
+  line  727: engine =
+  line  737: manager =
+  line  739: manager =
+  line  743: manager =
+  line  745: manager =
+  line  755: engine =
+  line  757: engine =
+  line  761: engine =
+  line  763: engine =
+  line  767: engine=
+  line  773: manager =
+  line  775: manager =
+  line  776: engine=
+  line  777: engine=
+  line  779: manager=
+  line  807: manager =
+  line  813: manager =
+  line  819: manager=
+  line  821: manager=
+  line  858: engine =
+  line  859: engine =
+  line  861: engine =
+  line  863: manager =
+  line  894: manager =
+  line  961: manager =
+  line  975: manager =
+  line 1011: manager =
+  line 1014: manager=
+  line 1018: manager =
+  line 1021: manager=
+  line 1056: manager =
+  line 1061: engine =
+  line 1062: manager =
+  line 1064: engine=
+  line 1065: manager=
+  line 1103: engine =
+  line 1109: engine=
+  line 1109: manager =
+  line 1143: engine =
+  line 1150: engine=
+  line 1150: manager =
+  line 1184: engine =
+  line 1185: engine =
+  line 1186: engine =
+  line 1187: engine =
+  line 1191: engine =
+  line 1192: engine=
+  line 1193: engine=
+  line 1194: engine=
+  line 1195: engine=
+  line 1201: engine=
+  line 1201: manager =
+  line 1203: manager=
+  line 1251: engine =
+  line 1281: engine=
+  line 1285: engine=
+  line 1286: engine =
+  line 1293: engine=
+  line 1296: engine=
+  line 1296: manager =
+  line 1328: engine =
+  line 1329: engine=
+  line 1329: manager =
+  line 1353: engine =
+  line 1354: engine=
+  line 1354: manager =
+  line 1382: engine =
+  line 1384: manager =
+  line 1406: engine =
+  line 1408: manager =
+  line 1431: engine =
+  line 1431: probability_engine =
+  line 1432: engine =
+  line 1432: signal_engine =
+  line 1433: engine =
+  line 1439: ScannerManager(
+  line 1439: manager =
+  line 1449: manager=
+  line 1449: scanner_runtime =
+  line 1457: manager =
+  line 1459: ProbabilityManager(
+  line 1459: engine=
+  line 1459: manager =
+  line 1459: probability_engine=
+  line 1464: engine=
+  line 1464: manager=
+  line 1464: probability_engine=
+  line 1471: engine =
+  line 1478: manager =
+  line 1480: SignalManager(
+  line 1480: engine=
+  line 1480: manager =
+  line 1480: signal_engine=
+  line 1483: signal_runtime =
+  line 1485: signal_runtime =
+  line 1486: engine=
+  line 1486: signal_engine=
+  line 1487: manager=
+  line 1488: engine=
+  line 1496: engine =
+  line 1497: manager =
+  line 1499: engine=
+  line 1499: manager =
+  line 1505: manager =
+  line 1509: manager=
+
+--- backend_v2\core\lifecycle.py ---
+  line   21: manager=
+  line   23: manager =
+  line   28: engine =
+  line  150: manager =
+  line  152: manager =
+  line  155: manager =
+  line  304: manager =
+  line  364: manager =
+  line  366: manager =
+  line  427: manager =
+  line  474: manager =
+  line  476: manager =
+  line  478: engine =
+  line  479: engine =
+  line  480: engine =
+  line  481: engine =
+  line  482: engine =
+  line  517: engine =
+  line  518: engine=
+  line  573: engine =
+  line  575: engine =
+  line  579: engine =
+  line  581: engine =
+  line  583: engine=
+  line  588: engine =
+  line  588: probability_engine =
+  line  590: ProbabilityEngine(
+  line  590: engine =
+  line  590: probability_engine =
+  line  592: engine=
+  line  593: engine=
+  line  633: engine =
+  line  635: engine =
+  line  639: engine =
+  line  639: signal_engine =
+  line  641: SignalEngine(
+  line  641: engine =
+  line  641: signal_engine =
+  line  645: engine=
+  line  663: engine =
+  line  665: engine =
+  line  675: engine =
+  line  677: engine =
+  line  725: engine =
+  line  727: engine =
+  line  737: manager =
+  line  739: manager =
+  line  743: manager =
+  line  745: manager =
+  line  755: engine =
+  line  757: engine =
+  line  761: engine =
+  line  763: engine =
+  line  767: engine=
+  line  773: manager =
+  line  775: manager =
+  line  776: engine=
+  line  777: engine=
+  line  779: manager=
+  line  807: manager =
+  line  813: manager =
+  line  819: manager=
+  line  821: manager=
+  line  858: engine =
+  line  859: engine =
+  line  861: engine =
+  line  863: manager =
+  line  894: manager =
+  line  961: manager =
+  line  975: manager =
+  line 1011: manager =
+  line 1014: manager=
+  line 1018: manager =
+  line 1021: manager=
+  line 1025: manager=
+  line 1057: manager =
+  line 1062: engine =
+  line 1063: manager =
+  line 1065: engine=
+  line 1066: manager=
+  line 1071: manager=
+  line 1105: engine =
+  line 1111: engine=
+  line 1111: manager =
+  line 1145: engine =
+  line 1152: engine=
+  line 1152: manager =
+  line 1186: engine =
+  line 1187: engine =
+  line 1188: engine =
+  line 1189: engine =
+  line 1193: engine =
+  line 1194: engine=
+  line 1195: engine=
+  line 1196: engine=
+  line 1197: engine=
+  line 1203: engine=
+  line 1203: manager =
+  line 1205: manager=
+  line 1253: engine =
+  line 1283: engine=
+  line 1287: engine=
+  line 1288: engine =
+  line 1295: engine=
+  line 1298: engine=
+  line 1298: manager =
+  line 1331: engine =
+  line 1332: engine=
+  line 1332: manager =
+  line 1334: manager=
+  line 1359: engine =
+  line 1361: engine=
+  line 1361: manager =
+  line 1362: manager=
+  line 1391: engine =
+  line 1393: manager =
+  line 1415: engine =
+  line 1417: manager =
+  line 1440: engine =
+  line 1440: probability_engine =
+  line 1441: engine =
+  line 1441: signal_engine =
+  line 1442: engine =
+  line 1448: ScannerManager(
+  line 1448: manager =
+  line 1458: manager=
+  line 1458: scanner_runtime =
+  line 1466: manager =
+  line 1468: ProbabilityManager(
+  line 1468: engine=
+  line 1468: manager =
+  line 1468: probability_engine=
+  line 1473: engine=
+  line 1473: manager=
+  line 1473: probability_engine=
+  line 1481: engine =
+  line 1488: manager =
+  line 1490: SignalManager(
+  line 1490: engine=
+  line 1490: manager =
+  line 1490: signal_engine=
+  line 1493: signal_runtime =
+  line 1495: signal_runtime =
+  line 1496: engine=
+  line 1496: signal_engine=
+  line 1497: manager=
+  line 1498: engine=
+  line 1507: engine =
+  line 1508: manager =
+  line 1510: engine=
+  line 1510: manager =
+  line 1520: manager =
+  line 1524: manager=
+
+--- backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py ---
+  line   21: manager=
+  line   23: manager =
+  line   28: engine =
+  line  150: manager =
+  line  152: manager =
+  line  155: manager =
+  line  304: manager =
+  line  364: manager =
+  line  366: manager =
+  line  427: manager =
+  line  474: manager =
+  line  476: manager =
+  line  478: engine =
+  line  479: engine =
+  line  480: engine =
+  line  481: engine =
+  line  482: engine =
+  line  517: engine =
+  line  518: engine=
+  line  573: engine =
+  line  575: engine =
+  line  579: engine =
+  line  581: engine =
+  line  583: engine=
+  line  588: engine =
+  line  588: probability_engine =
+  line  590: ProbabilityEngine(
+  line  590: engine =
+  line  590: probability_engine =
+  line  592: engine=
+  line  593: engine=
+  line  633: engine =
+  line  635: engine =
+  line  639: engine =
+  line  639: signal_engine =
+  line  641: SignalEngine(
+  line  641: engine =
+  line  641: signal_engine =
+  line  645: engine=
+  line  663: engine =
+  line  665: engine =
+  line  675: engine =
+  line  677: engine =
+  line  725: engine =
+  line  727: engine =
+  line  737: manager =
+  line  739: manager =
+  line  743: manager =
+  line  745: manager =
+  line  755: engine =
+  line  757: engine =
+  line  761: engine =
+  line  763: engine =
+  line  767: engine=
+  line  773: manager =
+  line  775: manager =
+  line  776: engine=
+  line  777: engine=
+  line  779: manager=
+  line  807: manager =
+  line  813: manager =
+  line  819: manager=
+  line  821: manager=
+  line  858: engine =
+  line  859: engine =
+  line  861: engine =
+  line  863: manager =
+  line  894: manager =
+  line  961: manager =
+  line  975: manager =
+  line 1010: manager =
+  line 1013: manager=
+  line 1017: manager =
+  line 1020: manager=
+  line 1052: manager =
+  line 1057: engine =
+  line 1058: manager =
+  line 1060: engine=
+  line 1061: manager=
+  line 1097: engine =
+  line 1103: engine=
+  line 1103: manager =
+  line 1137: engine =
+  line 1144: engine=
+  line 1144: manager =
+  line 1177: engine =
+  line 1178: engine =
+  line 1179: engine =
+  line 1180: engine =
+  line 1184: engine =
+  line 1185: engine=
+  line 1186: engine=
+  line 1187: engine=
+  line 1188: engine=
+  line 1194: engine=
+  line 1194: manager =
+  line 1242: engine =
+  line 1272: engine=
+  line 1276: engine=
+  line 1277: engine =
+  line 1284: engine=
+  line 1287: engine=
+  line 1287: manager =
+  line 1319: engine =
+  line 1320: engine=
+  line 1320: manager =
+  line 1344: engine =
+  line 1345: engine=
+  line 1345: manager =
+  line 1373: engine =
+  line 1375: manager =
+  line 1397: engine =
+  line 1399: manager =
+  line 1422: engine =
+  line 1422: probability_engine =
+  line 1423: engine =
+  line 1423: signal_engine =
+  line 1424: engine =
+  line 1430: ScannerManager(
+  line 1430: manager =
+  line 1440: manager=
+  line 1440: scanner_runtime =
+  line 1448: manager =
+  line 1450: ProbabilityManager(
+  line 1450: engine=
+  line 1450: manager =
+  line 1450: probability_engine=
+  line 1455: engine=
+  line 1455: manager=
+  line 1455: probability_engine=
+  line 1462: engine =
+  line 1469: manager =
+  line 1471: SignalManager(
+  line 1471: engine=
+  line 1471: manager =
+  line 1471: signal_engine=
+  line 1474: signal_runtime =
+  line 1476: signal_runtime =
+  line 1477: engine=
+  line 1477: signal_engine=
+  line 1478: manager=
+  line 1479: engine=
+  line 1487: engine =
+  line 1488: manager =
+  line 1490: engine=
+  line 1490: manager =
+  line 1496: manager =
+  line 1500: manager=
+
+--- backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py ---
+  line   21: manager=
+  line   23: manager =
+  line   28: engine =
+  line  150: manager =
+  line  152: manager =
+  line  155: manager =
+  line  304: manager =
+  line  364: manager =
+  line  366: manager =
+  line  427: manager =
+  line  474: manager =
+  line  476: manager =
+  line  478: engine =
+  line  479: engine =
+  line  480: engine =
+  line  481: engine =
+  line  482: engine =
+  line  517: engine =
+  line  518: engine=
+  line  573: engine =
+  line  575: engine =
+  line  579: engine =
+  line  581: engine =
+  line  583: engine=
+  line  588: engine =
+  line  588: probability_engine =
+  line  590: ProbabilityEngine(
+  line  590: engine =
+  line  590: probability_engine =
+  line  592: engine=
+  line  593: engine=
+  line  633: engine =
+  line  635: engine =
+  line  639: engine =
+  line  639: signal_engine =
+  line  641: SignalEngine(
+  line  641: engine =
+  line  641: signal_engine =
+  line  645: engine=
+  line  663: engine =
+  line  665: engine =
+  line  675: engine =
+  line  677: engine =
+  line  725: engine =
+  line  727: engine =
+  line  737: manager =
+  line  739: manager =
+  line  743: manager =
+  line  745: manager =
+  line  755: engine =
+  line  757: engine =
+  line  761: engine =
+  line  763: engine =
+  line  767: engine=
+  line  773: manager =
+  line  775: manager =
+  line  776: engine=
+  line  777: engine=
+  line  779: manager=
+  line  807: manager =
+  line  813: manager =
+  line  819: manager=
+  line  821: manager=
+  line  858: engine =
+  line  859: engine =
+  line  861: engine =
+  line  863: manager =
+  line  894: manager =
+  line  961: manager =
+  line  975: manager =
+  line 1010: manager =
+  line 1013: manager=
+  line 1017: manager =
+  line 1020: manager=
+  line 1052: manager =
+  line 1057: engine =
+  line 1058: manager =
+  line 1060: engine=
+  line 1061: manager=
+  line 1097: engine =
+  line 1103: engine=
+  line 1103: manager =
+  line 1137: engine =
+  line 1144: engine=
+  line 1144: manager =
+  line 1177: engine =
+  line 1178: engine =
+  line 1179: engine =
+  line 1180: engine =
+  line 1184: engine =
+  line 1185: engine=
+  line 1186: engine=
+  line 1187: engine=
+  line 1188: engine=
+  line 1194: engine=
+  line 1194: manager =
+  line 1242: engine =
+  line 1272: engine=
+  line 1276: engine=
+  line 1277: engine =
+  line 1284: engine=
+  line 1287: engine=
+  line 1287: manager =
+  line 1319: engine =
+  line 1320: engine=
+  line 1320: manager =
+  line 1344: engine =
+  line 1345: engine=
+  line 1345: manager =
+  line 1373: engine =
+  line 1375: manager =
+  line 1397: engine =
+  line 1399: manager =
+  line 1422: engine =
+  line 1422: probability_engine =
+  line 1423: engine =
+  line 1423: signal_engine =
+  line 1424: engine =
+  line 1430: ScannerManager(
+  line 1430: manager =
+  line 1440: manager=
+  line 1440: scanner_runtime =
+  line 1448: manager =
+  line 1450: ProbabilityManager(
+  line 1450: engine=
+  line 1450: manager =
+  line 1450: probability_engine=
+  line 1455: engine=
+  line 1455: manager=
+  line 1455: probability_engine=
+  line 1462: engine =
+  line 1469: manager =
+  line 1471: SignalManager(
+  line 1471: engine=
+  line 1471: manager =
+  line 1471: signal_engine=
+  line 1474: signal_runtime =
+  line 1476: signal_runtime =
+  line 1477: engine=
+  line 1477: signal_engine=
+  line 1478: manager=
+  line 1479: engine=
+  line 1487: engine =
+  line 1488: manager =
+  line 1490: engine=
+  line 1490: manager =
+  line 1496: manager =
+  line 1500: manager=
+
+--- backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py ---
+  line   21: manager=
+  line   23: manager =
+  line   28: engine =
+  line  150: manager =
+  line  152: manager =
+  line  155: manager =
+  line  304: manager =
+  line  364: manager =
+  line  366: manager =
+  line  427: manager =
+  line  474: manager =
+  line  476: manager =
+  line  478: engine =
+  line  479: engine =
+  line  480: engine =
+  line  481: engine =
+  line  482: engine =
+  line  517: engine =
+  line  518: engine=
+  line  573: engine =
+  line  575: engine =
+  line  579: engine =
+  line  581: engine =
+  line  583: engine=
+  line  588: engine =
+  line  588: probability_engine =
+  line  590: ProbabilityEngine(
+  line  590: engine =
+  line  590: probability_engine =
+  line  592: engine=
+  line  593: engine=
+  line  633: engine =
+  line  635: engine =
+  line  639: engine =
+  line  639: signal_engine =
+  line  641: SignalEngine(
+  line  641: engine =
+  line  641: signal_engine =
+  line  645: engine=
+  line  663: engine =
+  line  665: engine =
+  line  675: engine =
+  line  677: engine =
+  line  725: engine =
+  line  727: engine =
+  line  737: manager =
+  line  739: manager =
+  line  743: manager =
+  line  745: manager =
+  line  755: engine =
+  line  757: engine =
+  line  761: engine =
+  line  763: engine =
+  line  767: engine=
+  line  773: manager =
+  line  775: manager =
+  line  776: engine=
+  line  777: engine=
+  line  779: manager=
+  line  807: manager =
+  line  813: manager =
+  line  819: manager=
+  line  821: manager=
+  line  858: engine =
+  line  859: engine =
+  line  861: engine =
+  line  863: manager =
+  line  894: manager =
+  line  961: manager =
+  line  975: manager =
+  line 1010: manager =
+  line 1013: manager=
+  line 1017: manager =
+  line 1020: manager=
+  line 1052: manager =
+  line 1057: engine =
+  line 1058: manager =
+  line 1060: engine=
+  line 1061: manager=
+  line 1097: engine =
+  line 1103: engine=
+  line 1103: manager =
+  line 1137: engine =
+  line 1144: engine=
+  line 1144: manager =
+  line 1177: engine =
+  line 1178: engine =
+  line 1179: engine =
+  line 1180: engine =
+  line 1184: engine =
+  line 1185: engine=
+  line 1186: engine=
+  line 1187: engine=
+  line 1188: engine=
+  line 1194: engine=
+  line 1194: manager =
+  line 1242: engine =
+  line 1272: engine=
+  line 1276: engine=
+  line 1277: engine =
+  line 1284: engine=
+  line 1287: engine=
+  line 1287: manager =
+  line 1319: engine =
+  line 1320: engine=
+  line 1320: manager =
+  line 1344: engine =
+  line 1345: engine=
+  line 1345: manager =
+  line 1373: engine =
+  line 1375: manager =
+  line 1397: engine =
+  line 1399: manager =
+  line 1422: engine =
+  line 1422: probability_engine =
+  line 1423: engine =
+  line 1423: signal_engine =
+  line 1424: engine =
+  line 1430: ScannerManager(
+  line 1430: manager =
+  line 1440: manager=
+  line 1440: scanner_runtime =
+  line 1448: manager =
+  line 1450: ProbabilityManager(
+  line 1450: engine=
+  line 1450: manager =
+  line 1450: probability_engine=
+  line 1455: engine=
+  line 1455: manager=
+  line 1455: probability_engine=
+  line 1462: engine =
+  line 1469: manager =
+  line 1471: SignalManager(
+  line 1471: engine=
+  line 1471: manager =
+  line 1471: signal_engine=
+  line 1474: signal_runtime =
+  line 1476: signal_runtime =
+  line 1477: engine=
+  line 1477: signal_engine=
+  line 1478: manager=
+  line 1479: engine=
+  line 1487: engine =
+  line 1488: manager =
+  line 1490: engine=
+  line 1490: manager =
+  line 1496: manager =
+  line 1500: manager=
+
+--- backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py ---
+  line   21: manager=
+  line   23: manager =
+  line   28: engine =
+  line  150: manager =
+  line  152: manager =
+  line  155: manager =
+  line  304: manager =
+  line  364: manager =
+  line  366: manager =
+  line  427: manager =
+  line  474: manager =
+  line  476: manager =
+  line  478: engine =
+  line  479: engine =
+  line  480: engine =
+  line  481: engine =
+  line  482: engine =
+  line  517: engine =
+  line  518: engine=
+  line  573: engine =
+  line  575: engine =
+  line  579: engine =
+  line  581: engine =
+  line  583: engine=
+  line  588: engine =
+  line  588: probability_engine =
+  line  590: ProbabilityEngine(
+  line  590: engine =
+  line  590: probability_engine =
+  line  592: engine=
+  line  593: engine=
+  line  633: engine =
+  line  635: engine =
+  line  639: engine =
+  line  639: signal_engine =
+  line  641: SignalEngine(
+  line  641: engine =
+  line  641: signal_engine =
+  line  645: engine=
+  line  663: engine =
+  line  665: engine =
+  line  675: engine =
+  line  677: engine =
+  line  725: engine =
+  line  727: engine =
+  line  737: manager =
+  line  739: manager =
+  line  743: manager =
+  line  745: manager =
+  line  755: engine =
+  line  757: engine =
+  line  761: engine =
+  line  763: engine =
+  line  767: engine=
+  line  773: manager =
+  line  775: manager =
+  line  776: engine=
+  line  777: engine=
+  line  779: manager=
+  line  807: manager =
+  line  813: manager =
+  line  819: manager=
+  line  821: manager=
+  line  858: engine =
+  line  859: engine =
+  line  861: engine =
+  line  863: manager =
+  line  894: manager =
+  line  961: manager =
+  line  975: manager =
+  line 1010: manager =
+  line 1013: manager=
+  line 1017: manager =
+  line 1020: manager=
+  line 1052: manager =
+  line 1057: engine =
+  line 1058: manager =
+  line 1060: engine=
+  line 1061: manager=
+  line 1097: engine =
+  line 1103: engine=
+  line 1103: manager =
+  line 1137: engine =
+  line 1144: engine=
+  line 1144: manager =
+  line 1177: engine =
+  line 1178: engine =
+  line 1179: engine =
+  line 1180: engine =
+  line 1184: engine =
+  line 1185: engine=
+  line 1186: engine=
+  line 1187: engine=
+  line 1188: engine=
+  line 1194: engine=
+  line 1194: manager =
+  line 1242: engine =
+  line 1272: engine=
+  line 1276: engine=
+  line 1277: engine =
+  line 1284: engine=
+  line 1287: engine=
+  line 1287: manager =
+  line 1319: engine =
+  line 1320: engine=
+  line 1320: manager =
+  line 1344: engine =
+  line 1345: engine=
+  line 1345: manager =
+  line 1373: engine =
+  line 1375: manager =
+  line 1397: engine =
+  line 1399: manager =
+  line 1422: engine =
+  line 1422: probability_engine =
+  line 1423: engine =
+  line 1423: signal_engine =
+  line 1424: engine =
+  line 1430: ScannerManager(
+  line 1430: manager =
+  line 1440: manager=
+  line 1440: scanner_runtime =
+  line 1448: manager =
+  line 1450: ProbabilityManager(
+  line 1450: engine=
+  line 1450: manager =
+  line 1450: probability_engine=
+  line 1455: engine=
+  line 1455: manager=
+  line 1455: probability_engine=
+  line 1462: engine =
+  line 1469: manager =
+  line 1471: SignalManager(
+  line 1471: engine=
+  line 1471: manager =
+  line 1471: signal_engine=
+  line 1474: signal_runtime =
+  line 1476: signal_runtime =
+  line 1477: engine=
+  line 1477: signal_engine=
+  line 1478: manager=
+  line 1479: engine=
+  line 1487: engine =
+  line 1488: manager =
+  line 1490: engine=
+  line 1490: manager =
+  line 1496: manager =
+  line 1500: manager=
+
+--- backend_v2\core\performance_timer.py ---
+  line  102: ProbabilityEngine(
+  line  102: engine =
+  line  102: probability_engine =
+  line  104: engine=
+  line  105: engine=
+  line  107: SignalEngine(
+  line  107: engine =
+  line  107: signal_engine =
+  line  108: engine =
+  line  109: engine =
+
+--- backend_v2\launch.py ---
+  line   98: manager =
+  line  205: manager =
+
+--- backend_v2\layer0\infrastructure_validator.py ---
+  line   24: manager =
+
+--- backend_v2\layer0_system\storage_lifecycle_manager.py ---
+  line   46: manager =
+  line   47: manager =
+  line   48: manager =
+  line   49: manager =
+
+--- backend_v2\layer10_outcomes\outcome_runtime.py ---
+  line   49: manager =
+  line   52: manager =
+
+--- backend_v2\layer11_analytics\analytics_manager.py ---
+  line   43: engine =
+  line   44: engine =
+  line   46: engine =
+  line   47: engine =
+
+--- backend_v2\layer11_analytics\analytics_runtime.py ---
+  line   14: manager =
+
+--- backend_v2\layer12_patterns\pattern_runtime.py ---
+  line   18: manager =
+
+--- backend_v2\layer13_library\library_runtime.py ---
+  line   23: manager =
+
+--- backend_v2\layer14_learning\adaptive_learning.py ---
+  line   18: manager =
+
+--- backend_v2\layer14_learning\learning_manager.py ---
+  line   24: manager =
+
+--- backend_v2\layer14_learning\learning_runtime.py ---
+  line   15: manager =
+
+--- backend_v2\layer15_governance\governance_manager.py ---
+  line   19: engine =
+  line   20: manager =
+
+--- backend_v2\layer15_governance\governance_runtime.py ---
+  line   15: manager =
+
+--- backend_v2\layer16_explainability\explainability_engine.py ---
+  line  115: engine =
+  line  190: manager =
+
+--- backend_v2\layer16_explainability\explanation_manager.py ---
+  line   22: engine =
+
+--- backend_v2\layer16_explainability\explanation_runtime.py ---
+  line   15: manager =
+
+--- backend_v2\layer17_strategy\strategy_manager.py ---
+  line   17: engine =
+
+--- backend_v2\layer17_strategy\strategy_runtime.py ---
+  line   13: manager =
+
+--- backend_v2\layer18_portfolio\portfolio_engine.py ---
+  line   33: engine =
+  line   34: engine =
+  line   35: engine =
+  line   36: engine =
+
+--- backend_v2\layer18_portfolio\portfolio_manager.py ---
+  line   17: engine =
+
+--- backend_v2\layer18_portfolio\portfolio_runtime.py ---
+  line   14: manager =
+
+--- backend_v2\layer19_capital\capital_competition.py ---
+  line   48: engine =
+
+--- backend_v2\layer19_capital\capital_engine.py ---
+  line   58: engine =
+  line   59: engine=
+  line   60: engine=
+
+--- backend_v2\layer19_capital\capital_manager.py ---
+  line   31: engine =
+
+--- backend_v2\layer19_capital\capital_orchestrator.py ---
+  line   57: manager =
+  line   69: manager =
+  line   72: manager =
+
+--- backend_v2\layer19_capital\capital_runtime.py ---
+  line   12: manager =
+
+--- backend_v2\layer19_capital\opportunity_allocator.py ---
+  line   41: engine =
+
+--- backend_v2\layer1_market\market_feed.py ---
+  line  639: manager =
+
+--- backend_v2\layer1_market\sub_clean.py ---
+  line   30: manager =
+
+--- backend_v2\layer1_market\subscription_manager.py ---
+  line   34: manager =
+
+--- backend_v2\layer1_market\websocket.py ---
+  line   33: manager =
+
+--- backend_v2\layer20_market_memory\market_memory_manager.py ---
+  line   21: engine =
+
+--- backend_v2\layer20_market_memory\market_memory_runtime.py ---
+  line   12: manager =
+
+--- backend_v2\layer21_research\experiment_runner.py ---
+  line   31: manager =
+  line   32: engine =
+
+--- backend_v2\layer21_research\research_engine.py ---
+  line   33: manager=
+  line   34: engine=
+
+--- backend_v2\layer21_research\research_manager.py ---
+  line   22: engine =
+
+--- backend_v2\layer21_research\research_runtime.py ---
+  line   10: manager =
+
+--- backend_v2\layer22_promotion\promotion_manager.py ---
+  line   18: engine =
+
+--- backend_v2\layer22_promotion\promotion_runtime.py ---
+  line   15: manager =
+
+--- backend_v2\layer23_monitoring\monitoring_manager.py ---
+  line   22: engine =
+
+--- backend_v2\layer23_monitoring\monitoring_runtime.py ---
+  line   25: manager =
+
+--- backend_v2\layer2_runtime\scheduler_runtime.py ---
+  line  103: manager =
+  line  111: manager =
+
+--- backend_v2\layer2_runtime\startup_pipeline.py ---
+  line   25: manager =
+
+--- backend_v2\layer3_optionchain\analytics_service.py ---
+  line   43: manager =
+  line   45: engine =
+  line   46: engine =
+  line   47: engine =
+  line   48: engine =
+  line   49: engine =
+
+--- backend_v2\layer3_optionchain\chain_builder.py ---
+  line   32: engine =
+  line   33: engine =
+  line   34: engine =
+  line   35: manager =
+  line   37: engine =
+  line   38: engine =
+
+--- backend_v2\layer3_optionchain\greeks_engine.py ---
+  line   15: engine =
+
+--- backend_v2\layer4_features\feature_manager.py ---
+  line  257: manager =
+
+--- backend_v2\layer4_features\feature_service.py ---
+  line   74: engine =
+
+--- backend_v2\layer5_scanners\scanner_manager.py ---
+  line  229: manager=
+
+--- backend_v2\layer5_scanners\scanner_runtime.py ---
+  line   17: manager =
+
+--- backend_v2\layer6_probability\probability_engine.py ---
+  line   54: ProbabilityEngine(
+  line   58: ProbabilityEngine(
+  line   58: engine=
+  line   62: ProbabilityEngine(
+  line   62: engine=
+  line   66: engine =
+  line   67: engine =
+  line   68: engine =
+  line   69: engine =
+
+--- backend_v2\layer6_probability\probability_manager.py ---
+  line   41: engine =
+  line   41: probability_engine =
+
+--- backend_v2\layer6_probability\probability_runtime.py ---
+  line   29: engine=
+  line   29: probability_engine=
+  line   32: engine =
+  line   32: probability_engine =
+  line   33: ProbabilityManager(
+  line   33: manager =
+  line   35: engine=
+  line   35: probability_engine=
+
+--- backend_v2\layer6_probability\scoring_engine.py ---
+  line   31: engine =
+
+--- backend_v2\layer7_signals\signal_engine.py ---
+  line   53: engine =
+
+--- backend_v2\layer7_signals\signal_manager.py ---
+  line   56: engine =
+  line   56: signal_engine =
+  line   57: engine =
+  line   87: engine=
+
+--- backend_v2\layer7_signals\signal_registry.py ---
+  line   38: SignalEngine(
+  line   39: SignalEngine(
+  line   39: engine =
+  line   43: engine=
+
+--- backend_v2\layer7_signals\signal_runtime.py ---
+  line   15: SignalManager(
+  line   28: engine=
+  line   28: signal_engine=
+  line   31: engine =
+  line   31: signal_engine =
+  line   32: engine =
+  line   33: SignalManager(
+  line   33: manager =
+  line   34: engine=
+  line   34: signal_engine=
+  line   35: engine=
+
+--- backend_v2\layer8_risk\risk_engine.py ---
+  line   60: engine =
+
+--- backend_v2\layer8_risk\risk_manager.py ---
+  line   39: engine =
+
+--- backend_v2\layer8_risk\risk_runtime.py ---
+  line   53: engine =
+  line   53: manager=
+  line   55: manager =
+  line   57: engine=
+  line   59: manager =
+  line   60: engine =
+
+--- backend_v2\layer9_execution\auto_trading.py ---
+  line   27: manager =
+
+--- backend_v2\layer9_execution\execution_engine.py ---
+  line   48: engine =
+
+--- backend_v2\layer9_execution\execution_manager.py ---
+  line   78: engine =
+  line   79: engine =
+  line   81: manager =
+  line   86: manager=
+
+--- backend_v2\layer9_execution\execution_registry.py ---
+  line   27: engine=
+
+--- backend_v2\layer9_execution\execution_runtime.py ---
+  line   10: manager =
+
+--- backend_v2\layer9_execution\order_monitor.py ---
+  line   46: manager=
+  line   61: manager =
+
+--- backend_v2\layer9_execution\position_synchronizer.py ---
+  line   39: manager=
+  line   52: manager =
+
+--- backend_v2\market_intelligence\breadth_engine.py ---
+  line  253: engine =
+
+--- backend_v2\market_intelligence\breadth_manager.py ---
+  line  166: manager =
+
+--- backend_v2\market_intelligence\composite_engine.py ---
+  line  281: engine =
+
+--- backend_v2\market_intelligence\composite_manager.py ---
+  line  146: manager =
+
+--- backend_v2\market_intelligence\heatmap_engine.py ---
+  line  271: engine =
+
+--- backend_v2\market_intelligence\heatmap_manager.py ---
+  line  159: manager =
+
+--- backend_v2\market_intelligence\industry_ranking_engine.py ---
+  line  260: engine =
+
+--- backend_v2\market_intelligence\industry_ranking_manager.py ---
+  line  167: manager =
+
+--- backend_v2\market_intelligence\market_commentary_engine.py ---
+  line  207: engine =
+
+--- backend_v2\market_intelligence\market_commentary_manager.py ---
+  line  149: manager =
+
+--- backend_v2\market_intelligence\market_leaders_engine.py ---
+  line  267: engine =
+
+--- backend_v2\market_intelligence\market_leaders_manager.py ---
+  line  131: manager =
+
+--- backend_v2\market_intelligence\money_flow_engine.py ---
+  line  257: engine =
+
+--- backend_v2\market_intelligence\money_flow_manager.py ---
+  line  155: manager =
+
+--- backend_v2\market_intelligence\regime_engine.py ---
+  line  418: engine =
+
+--- backend_v2\market_intelligence\regime_manager.py ---
+  line  143: manager =
+
+--- backend_v2\market_intelligence\relative_strength_engine.py ---
+  line  351: engine =
+
+--- backend_v2\market_intelligence\relative_strength_manager.py ---
+  line  158: manager =
+
+--- backend_v2\market_intelligence\sector_rotation_engine.py ---
+  line  389: engine =
+
+--- backend_v2\market_intelligence\sector_rotation_manager.py ---
+  line  234: manager =
+
+--- backend_v2\qa\trading_harness.py ---
+  line   99: manager =
+  line  100: engine =
+  line  101: manager=
+  line  115: manager =
+  line  116: manager=
+  line  182: engine =
+
+--- backend_v2\services\dashboard_header_service.py ---
+  line  213: manager =
+
+--- backend_v2\services\opportunities_service.py ---
+  line   20: ProbabilityEngine (
+  line  382: SignalEngine (
+
+--- backend_v2\services\portfolio_service.py ---
+  line  113: engine =
+  line  114: engine =
+  line  118: engine =
+  line  119: engine =
+  line  120: engine =
+  line  121: engine =
+  line  124: engine =
+  line  295: manager =
+  line  314: manager =
+  line  329: manager =
+
+--- backend_v2\tests\debug_phase3_dataflow.py ---
+  line   92: manager =
+  line  117: engine =
+
+--- backend_v2\tests\debug_phase3_pipeline.py ---
+  line  157: engine =
+  line  189: manager =
+
+--- backend_v2\tests\priority6_failure\test_capital_portfolio_failures.py ---
+  line   38: engine =
+  line   48: manager =
+  line   70: engine =
+  line   80: engine =
+  line   81: engine=
+  line   81: manager =
+
+--- backend_v2\tests\priority6_failure\test_execution_failures.py ---
+  line   24: engine =
+  line   33: engine =
+  line   44: engine =
+
+--- backend_v2\tests\priority6_failure\test_order_validation_failures.py ---
+  line   30: engine =
+
+--- backend_v2\tests\priority6_failure\test_risk_failures.py ---
+  line   11: engine =
+  line   23: engine =
+  line   24: engine=
+  line   24: manager =
+
+--- backend_v2\tests\priority8_logging\test_duplicate_logs.py ---
+  line   18: manager =
+
+--- backend_v2\tests\priority8_logging\test_execution_trace.py ---
+  line   18: manager =
+
+--- backend_v2\tests\priority8_logging\test_missing_logs.py ---
+  line   18: manager =
+
+--- backend_v2\tests\priority8_logging\test_pipeline_logging.py ---
+  line   21: manager =
+
+--- backend_v2\tests\priority9_cleanup\test_shutdown_cleanup.py ---
+  line   30: manager =
+  line   87: manager =
+
+--- backend_v2\tests\production\production_pipeline_validator.py ---
+  line  226: engine=
+  line  234: ScannerManager(
+  line  234: manager =
+  line  244: engine =
+  line  245: engine =
+  line  245: engine=
+  line  246: ProbabilityEngine(
+  line  246: engine =
+  line  246: probability_engine =
+  line  248: engine=
+  line  249: engine=
+  line  250: engine=
+  line  258: SignalEngine(
+  line  258: engine =
+  line  258: signal_engine =
+  line  262: engine=
+  line  266: engine =
+
+--- backend_v2\tests\test_application_streaming_startup.py ---
+  line   43: manager =
+  line   45: manager =
+  line   46: manager =
+
+--- backend_v2\tests\test_compat_adapter.py ---
+  line   61: SignalManager(
+  line   62: ScannerManager(
+  line  117: manager =
+  line  197: SignalManager(
+  line  197: manager =
+  line  198: ScannerManager(
+  line  198: manager =
+  line  199: engine=
+  line  199: manager=
+  line  289: manager =
+
+--- backend_v2\tests\test_dashboard_analytics_route.py ---
+  line   38: manager=
+
+--- backend_v2\tests\test_debug_scanner_router.py ---
+  line    9: ScannerManager(
+  line    9: manager =
+
+--- backend_v2\tests\test_deterministic_replay.py ---
+  line   53: manager =
+
+--- backend_v2\tests\test_eventbus_integrity.py ---
+  line  134: manager =
+
+--- backend_v2\tests\test_execution_metadata_integrity.py ---
+  line   88: engine =
+  line   97: manager =
+
+--- backend_v2\tests\test_layer10_outcomes.py ---
+  line   68: manager=
+  line   96: manager=
+
+--- backend_v2\tests\test_layer11_analytics.py ---
+  line   19: engine =
+  line   35: engine =
+  line   48: engine =
+  line   60: engine =
+  line   70: manager =
+  line   95: manager=
+
+--- backend_v2\tests\test_layer12_patterns.py ---
+  line   34: engine =
+  line   62: manager =
+  line   91: manager =
+  line  112: manager=
+
+--- backend_v2\tests\test_layer13_library.py ---
+  line   46: manager=
+
+--- backend_v2\tests\test_layer14_learning.py ---
+  line   21: manager =
+  line   26: manager=
+  line   30: manager =
+  line   33: manager=
+  line   36: manager=
+  line   53: manager=
+  line   73: manager=
+  line   77: manager=
+  line   80: manager=
+  line   85: manager=
+
+--- backend_v2\tests\test_layer15_governance.py ---
+  line   24: manager=
+  line   43: manager =
+  line   45: engine=
+  line   46: manager=
+  line   50: manager=
+
+--- backend_v2\tests\test_layer16_explainability.py ---
+  line   24: manager=
+  line   40: engine =
+  line   41: engine=
+  line   41: manager =
+  line   42: manager=
+  line   73: engine =
+  line   74: engine=
+  line   74: manager =
+  line  101: engine =
+  line  102: engine=
+  line  102: manager =
+  line  144: engine =
+  line  190: engine =
+
+--- backend_v2\tests\test_layer17_strategy.py ---
+  line   23: manager=
+  line   39: manager =
+  line   40: manager=
+  line   65: engine =
+  line   66: engine=
+  line   66: manager =
+  line   81: manager =
+  line   82: manager=
+  line   99: manager =
+
+--- backend_v2\tests\test_layer18_portfolio.py ---
+  line   18: manager=
+  line   34: manager =
+  line   35: manager=
+  line   69: manager =
+  line   93: manager =
+  line   94: manager=
+  line  108: manager =
+
+--- backend_v2\tests\test_layer19_capital.py ---
+  line   20: manager=
+  line   35: manager =
+  line   36: manager=
+  line   68: engine =
+  line   69: engine=
+  line   69: manager =
+  line   95: manager =
+  line   96: manager=
+  line  110: manager =
+
+--- backend_v2\tests\test_layer1_runtime.py ---
+  line  436: manager =
+
+--- backend_v2\tests\test_layer20_market_memory.py ---
+  line   19: manager=
+  line   35: manager =
+  line   36: manager=
+  line   61: manager =
+  line   62: manager=
+  line   77: manager =
+
+--- backend_v2\tests\test_layer21_research.py ---
+  line   19: manager=
+  line   36: manager =
+  line   37: manager=
+  line   62: manager =
+  line   63: manager=
+  line   78: manager =
+
+--- backend_v2\tests\test_layer22_promotion.py ---
+  line   34: engine =
+  line   35: manager =
+  line   62: engine =
+  line   63: manager =
+
+--- backend_v2\tests\test_layer23_monitoring.py ---
+  line   32: engine =
+  line   42: engine =
+  line   43: manager =
+
+--- backend_v2\tests\test_layer2_runtime.py ---
+  line   49: manager =
+  line   63: manager =
+
+--- backend_v2\tests\test_layer3_optionchain.py ---
+  line   58: manager =
+  line   76: engine =
+  line   77: engine =
+
+--- backend_v2\tests\test_layer4_features.py ---
+  line  110: manager =
+  line  166: manager=
+
+--- backend_v2\tests\test_layer5_scanners.py ---
+  line   50: ScannerManager(
+  line   50: manager =
+  line  127: ScannerManager(
+  line  127: manager =
+  line  151: ScannerManager(
+  line  151: manager =
+  line  182: manager=
+  line  196: ScannerManager(
+
+--- backend_v2\tests\test_layer6_probability.py ---
+  line   38: ProbabilityEngine(
+  line   38: engine =
+  line   46: engine =
+  line   54: ProbabilityManager(
+  line   54: manager =
+  line   68: manager=
+  line   84: ProbabilityManager(
+  line   85: ProbabilityEngine(
+
+--- backend_v2\tests\test_layer7_signals.py ---
+  line   48: engine =
+  line   54: engine =
+  line   66: engine =
+  line   78: engine =
+  line   85: engine =
+  line   92: engine =
+  line  104: engine =
+  line  116: SignalEngine(
+  line  116: engine =
+  line  124: SignalManager(
+  line  124: manager =
+  line  138: manager=
+  line  155: SignalManager(
+  line  156: SignalEngine(
+
+--- backend_v2\tests\test_layer8_execution.py ---
+  line   40: engine =
+  line   52: engine =
+  line   60: manager =
+  line   74: manager=
+
+--- backend_v2\tests\test_layer8_risk.py ---
+  line   38: engine =
+  line   45: engine=
+  line   45: manager =
+  line   59: manager=
+  line   72: engine=
+
+--- backend_v2\tests\test_phase2b_decision_trace.py ---
+  line  186: engine =
+  line  225: engine =
+  line  257: engine =
+
+--- backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py ---
+  line  151: manager=
+  line  153: manager=
+  line  188: manager=
+  line  235: manager=
+  line  280: manager=
+  line  326: manager=
+  line  342: manager=
+  line  379: manager=
+  line  390: manager=
+  line  414: manager=
+
+--- backend_v2\tests\test_phase2c_b5_entry_contract.py ---
+  line  129: manager=
+  line  204: SignalEngine(
+  line  204: engine =
+  line  204: signal_engine =
+  line  208: engine=
+  line  211: engine =
+  line  212: SignalManager(
+  line  212: engine=
+  line  212: manager =
+  line  212: signal_engine=
+  line  359: manager =
+  line  360: engine =
+  line  364: signal_runtime =
+  line  370: engine =
+  line  372: engine =
+  line  387: engine =
+  line  407: manager =
+  line  408: engine =
+
+--- backend_v2\tests\test_phase2c_b6_outcome_runtime_wiring.py ---
+  line   43: manager=
+  line   99: manager =
+
+--- backend_v2\tests\test_phase2c_decisiontrace_live_join.py ---
+  line  123: engine =
+  line  143: engine =
+  line  235: engine =
+
+--- backend_v2\tests\test_pipeline.py ---
+  line   73: manager =
+  line  109: manager =
+
+--- backend_v2\tests\test_pipeline_data_consistency.py ---
+  line  121: manager =
+  line  232: ScannerManager (
+
+--- backend_v2\tests\test_production_readiness.py ---
+  line  105: manager =
+  line  176: manager =
+  line  177: manager=
+
+--- backend_v2\tests\test_scanner_compat.py ---
+  line   77: ScannerManager(
+  line  155: ScannerManager(
+  line  202: manager =
+  line  207: manager =
+  line  226: ScannerManager(
+  line  226: manager =
+
+--- backend_v2\tests\test_shadow_prediction_validation.py ---
+  line   20: manager =
+  line   53: manager =
+
+--- backend_v2\tests\test_shadow_trading.py ---
+  line   20: manager=
+  line   36: engine =
+  line   38: manager =
+  line   67: manager =
+  line   68: manager =
+  line   69: manager =
+  line   82: manager =
+  line   85: manager =
+  line   88: manager =
+  line   92: manager =
+  line   96: manager =
+  line   99: manager =
+  line  102: manager =
+  line  105: manager =
+  line  114: manager =
+  line  117: manager =
+  line  120: manager =
+  line  123: manager =
+
+--- backend_v2\tests\test_shutdown_lifecycle.py ---
+  line   31: manager =
+  line   33: manager =
+  line   48: manager =
+
+--- backend_v2\tools\find_current_decision_dependencies.py ---
+  line    6: ProbabilityManager(
+  line    7: ScannerManager(
+  line    8: SignalManager(
+  line   10: engine=
+  line   10: probability_engine=
+  line   12: engine=
+
+--- backend_v2\tools\runtime_pipeline_diagnostic.py ---
+  line  286: ScannerManager (
+
+--- backend_v2\validation\production_validator.py ---
+  line   71: manager=
+
+==========================================================================================
+6. L4 → L5 → L6 → L7 EVENT CONTRACT REFERENCES
+==========================================================================================
+
+[EVENT] FEATURE_VECTOR_UPDATED_EVENT
+  backend_v2\api\bot_log_service.py
+  backend_v2\core\bot_log_events.py
+  backend_v2\core\engine_trace.py
+  backend_v2\core\event_presentation.py
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+  backend_v2\core\lifecycle.py
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+  backend_v2\core\pipeline_events.py
+  backend_v2\core\pipeline_logger.py
+  backend_v2\layer4_features\feature_manager.py
+  backend_v2\layer4_features\feature_service.py
+  backend_v2\layer5_scanners\scanner_manager.py
+  backend_v2\tests\debug\debug_inject.py
+  backend_v2\tests\debug_eventbus_subscriptions.py
+  backend_v2\tests\priority8_logging\log_assertions.py
+  backend_v2\tests\priority8_logging\test_duplicate_logs.py
+  backend_v2\tests\priority8_logging\test_execution_trace.py
+  backend_v2\tests\priority8_logging\test_missing_logs.py
+  backend_v2\tests\priority8_logging\test_pipeline_logging.py
+  backend_v2\tests\priority9_cleanup\test_shutdown_cleanup.py
+  backend_v2\tests\production\production_pipeline_validator.py
+  backend_v2\tests\test_deterministic_replay.py
+  backend_v2\tests\test_eventbus_integrity.py
+  backend_v2\tests\test_execution_metadata_integrity.py
+  backend_v2\tests\test_layer4_features.py
+  backend_v2\tests\test_layer5_scanners.py
+  backend_v2\tests\test_live_engine_verification.py
+  backend_v2\tests\test_pipeline.py
+  backend_v2\tests\test_pipeline_data_consistency.py
+  backend_v2\tests\test_runtime_object_graph.py
+  backend_v2\tools\live_engine_verification.py
+  backend_v2\tools\runtime_pipeline_diagnostic.py
+  backend_v2\validation\validation_models.py
+
+[EVENT] SCANNER_CANDIDATE_EVENT
+  backend_v2\api\bot_log_service.py
+  backend_v2\api\websocket_compat.py
+  backend_v2\core\bot_log_events.py
+  backend_v2\core\engine_trace.py
+  backend_v2\core\event_presentation.py
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+  backend_v2\core\lifecycle.py
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+  backend_v2\layer5_scanners\scanner_manager.py
+  backend_v2\layer6_probability\probability_manager.py
+  backend_v2\services\opportunities_service.py
+  backend_v2\tests\debug_eventbus_subscriptions.py
+  backend_v2\tests\test_deterministic_replay.py
+  backend_v2\tests\test_engine_trace_observability.py
+  backend_v2\tests\test_engine_trace_report.py
+  backend_v2\tests\test_eventbus_integrity.py
+  backend_v2\tests\test_layer5_scanners.py
+  backend_v2\tests\test_layer6_probability.py
+  backend_v2\tests\test_live_engine_verification.py
+  backend_v2\tests\test_pipeline.py
+  backend_v2\tests\test_pipeline_data_consistency.py
+  backend_v2\tools\engine_trace_report.py
+  backend_v2\tools\find_current_decision_dependencies.py
+  backend_v2\tools\live_engine_verification.py
+  backend_v2\tools\runtime_pipeline_diagnostic.py
+  backend_v2\validation\validation_models.py
+
+[EVENT] PROBABILITY_UPDATED_EVENT
+  backend_v2\api\bot_log_service.py
+  backend_v2\core\bot_log_events.py
+  backend_v2\core\current_decision_service.py
+  backend_v2\core\engine_trace.py
+  backend_v2\core\event_presentation.py
+  backend_v2\layer6_probability\probability_engine.py
+  backend_v2\layer6_probability\probability_manager.py
+  backend_v2\layer7_signals\signal_manager.py
+  backend_v2\services\opportunities_service.py
+  backend_v2\tests\debug_eventbus_subscriptions.py
+  backend_v2\tests\test_deterministic_replay.py
+  backend_v2\tests\test_engine_trace_observability.py
+  backend_v2\tests\test_engine_trace_report.py
+  backend_v2\tests\test_layer10_outcomes.py
+  backend_v2\tests\test_layer6_probability.py
+  backend_v2\tests\test_layer7_signals.py
+  backend_v2\tests\test_live_engine_verification.py
+  backend_v2\tests\test_phase2c_b5_entry_contract.py
+  backend_v2\tests\test_phase2c_b6_outcome_runtime_wiring.py
+  backend_v2\tests\test_pipeline_data_consistency.py
+  backend_v2\tests\test_shadow_trading.py
+  backend_v2\tools\engine_trace_report.py
+  backend_v2\tools\find_current_decision_dependencies.py
+  backend_v2\tools\live_engine_verification.py
+  backend_v2\validation\validation_models.py
+
+[EVENT] SIGNAL_GENERATED_EVENT
+  backend_v2\api\bot_log_service.py
+  backend_v2\api\websocket_compat.py
+  backend_v2\core\bot_log_events.py
+  backend_v2\core\current_decision_service.py
+  backend_v2\core\engine_trace.py
+  backend_v2\core\event_presentation.py
+  backend_v2\core\lifecycle.py
+  backend_v2\layer16_explainability\explanation_runtime.py
+  backend_v2\layer20_market_memory\market_memory_manager.py
+  backend_v2\layer20_market_memory\market_memory_runtime.py
+  backend_v2\layer20_market_memory\market_memory_validator.py
+  backend_v2\layer20_market_memory\memory_summary.py
+  backend_v2\layer7_signals\signal_manager.py
+  backend_v2\layer8_risk\risk_manager.py
+  backend_v2\services\opportunities_service.py
+  backend_v2\tests\debug_eventbus_subscriptions.py
+  backend_v2\tests\test_deterministic_replay.py
+  backend_v2\tests\test_engine_trace_report.py
+  backend_v2\tests\test_eventbus_integrity.py
+  backend_v2\tests\test_layer20_market_memory.py
+  backend_v2\tests\test_layer7_signals.py
+  backend_v2\tests\test_layer8_risk.py
+  backend_v2\tests\test_live_engine_verification.py
+  backend_v2\tests\test_phase2c_b5_entry_contract.py
+  backend_v2\tests\test_pipeline.py
+  backend_v2\tests\test_pipeline_data_consistency.py
+  backend_v2\tests\test_shadow_trading.py
+  backend_v2\tests\test_websocket_compatibility.py
+  backend_v2\tools\debug_event_chain.py
+  backend_v2\tools\engine_trace_report.py
+  backend_v2\tools\find_current_decision_dependencies.py
+  backend_v2\tools\live_engine_verification.py
+  backend_v2\validation\event_validator.py
+  backend_v2\validation\validation_models.py
+
+==========================================================================================
+7. COMPLETE P1-2 RELEVANT FILE INVENTORY
+==========================================================================================
+  [ 93] backend_v2\core\lifecycle.py
+  [ 92] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+  [ 92] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+  [ 92] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+  [ 92] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+  [ 92] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+  [ 92] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+  [ 92] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+  [ 92] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+  [ 92] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+  [ 92] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+  [ 87] backend_v2\validation\validation_models.py
+  [ 86] backend_v2\tests\test_eventbus_integrity.py
+  [ 82] backend_v2\tests\test_pipeline.py
+  [ 81] backend_v2\core\dependencies.py
+  [ 80] backend_v2\tests\test_pipeline_data_consistency.py
+  [ 78] backend_v2\tests\test_runtime_object_graph.py
+  [ 77] backend_v2\tests\test_deterministic_replay.py
+  [ 72] backend_v2\tools\runtime_pipeline_diagnostic.py
+  [ 71] backend_v2\tests\test_layer5_scanners.py
+  [ 69] backend_v2\api\bot_log_service.py
+  [ 67] backend_v2\layer6_probability\probability_manager.py
+  [ 63] backend_v2\layer7_signals\signal_manager.py
+  [ 62] backend_v2\layer6_probability\probability_engine.py
+  [ 62] backend_v2\services\opportunities_service.py
+  [ 62] backend_v2\tests\test_phase2c_b5_entry_contract.py
+  [ 60] backend_v2\tests\debug_eventbus_subscriptions.py
+  [ 60] backend_v2\tests\test_layer6_probability.py
+  [ 60] backend_v2\tests\test_layer7_signals.py
+  [ 59] backend_v2\core\current_decision_service.py
+  [ 58] backend_v2\tests\production\production_pipeline_validator.py
+  [ 57] backend_v2\layer5_scanners\scanner_manager.py
+  [ 55] backend_v2\layer2_runtime\scheduler_runtime.py
+  [ 55] backend_v2\tests\test_execution_metadata_integrity.py
+  [ 55] backend_v2\tests\test_live_engine_verification.py
+  [ 55] backend_v2\tools\live_engine_verification.py
+  [ 54] backend_v2\tests\test_shadow_trading.py
+  [ 52] backend_v2\tests\test_layer10_outcomes.py
+  [ 52] backend_v2\tests\test_phase2c_b6_outcome_runtime_wiring.py
+  [ 51] backend_v2\core\performance_timer.py
+  [ 51] backend_v2\layer7_signals\signal_runtime.py
+  [ 51] backend_v2\tests\test_engine_trace_report.py
+  [ 50] backend_v2\layer6_probability\probability_runtime.py
+  [ 49] backend_v2\core\runtime_observability.py
+  [ 47] backend_v2\tools\engine_trace_report.py
+  [ 46] backend_v2\api\debug_router.py
+  [ 46] backend_v2\core\bot_log_events.py
+  [ 46] backend_v2\layer8_risk\risk_manager.py
+  [ 46] backend_v2\tests\priority9_cleanup\test_shutdown_cleanup.py
+  [ 46] backend_v2\tests\test_scanner_compat.py
+  [ 45] backend_v2\tests\test_layer20_market_memory.py
+  [ 45] backend_v2\tests\test_layer4_features.py
+  [ 44] backend_v2\core\engine_trace.py
+  [ 44] backend_v2\core\event_presentation.py
+  [ 42] backend_v2\layer7_signals\signal_engine.py
+  [ 42] backend_v2\tests\test_compat_adapter.py
+  [ 42] backend_v2\tests\test_layer8_risk.py
+  [ 41] backend_v2\launch.py
+  [ 41] backend_v2\tools\find_current_decision_dependencies.py
+  [ 40] backend_v2\layer7_signals\signal_registry.py
+  [ 39] backend_v2\tests\priority8_logging\test_duplicate_logs.py
+  [ 39] backend_v2\tests\priority8_logging\test_execution_trace.py
+  [ 39] backend_v2\tests\priority8_logging\test_missing_logs.py
+  [ 39] backend_v2\tests\priority8_logging\test_pipeline_logging.py
+  [ 39] backend_v2\tests\test_scheduler_runtime.py
+  [ 38] backend_v2\api\websocket_compat.py
+  [ 37] backend_v2\tests\test_signal_compat.py
+  [ 32] backend_v2\layer9_execution\execution_manager.py
+  [ 31] backend_v2\api\scanner_router.py
+  [ 31] backend_v2\layer5_scanners\scanner_runtime.py
+  [ 31] backend_v2\tests\debug\debug_inject.py
+  [ 31] backend_v2\tools\runtime_module_verification.py
+  [ 31] backend_v2\validation\ownership_validator.py
+  [ 30] backend_v2\core\application.py
+  [ 30] backend_v2\layer10_outcomes\outcome_runtime.py
+  [ 30] backend_v2\tests\conftest.py
+  [ 30] backend_v2\tests\test_backtest_phase1.py
+  [ 30] backend_v2\tests\test_backtest_phase2.py
+  [ 30] backend_v2\tests\test_backtest_phase3.py
+  [ 30] backend_v2\tests\test_broker_compat.py
+  [ 30] backend_v2\tests\test_layer11_analytics.py
+  [ 30] backend_v2\tests\test_layer12_patterns.py
+  [ 30] backend_v2\tests\test_layer13_library.py
+  [ 30] backend_v2\tests\test_layer14_learning.py
+  [ 30] backend_v2\tests\test_layer15_governance.py
+  [ 30] backend_v2\tests\test_layer16_explainability.py
+  [ 30] backend_v2\tests\test_layer17_strategy.py
+  [ 30] backend_v2\tests\test_layer18_portfolio.py
+  [ 30] backend_v2\tests\test_layer19_capital.py
+  [ 30] backend_v2\tests\test_layer1_runtime.py
+  [ 30] backend_v2\tests\test_layer21_research.py
+  [ 30] backend_v2\tests\test_layer2_runtime.py
+  [ 30] backend_v2\tests\test_layer8_execution.py
+  [ 30] backend_v2\tests\test_phase2c_b1_full_chain.py
+  [ 30] backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py
+  [ 30] backend_v2\tests\test_repository_dependency_integrity.py
+  [ 30] backend_v2\tools\runtime_diagnostics\runtime_source_verification.py
+  [ 29] backend_v2\api\compat_router.py
+  [ 29] backend_v2\layer0_system\storage_lifecycle_manager.py
+  [ 29] backend_v2\tools\runtime_diagnostics\runtime_candidate_trace.py
+  [ 28] backend_v2\layer5_scanners\__init__.py
+  [ 28] backend_v2\tests\test_production_readiness.py
+  [ 28] backend_v2\tests\test_shutdown_lifecycle.py
+  [ 28] backend_v2\validation\event_validator.py
+  [ 27] backend_v2\layer6_probability\__init__.py
+  [ 27] backend_v2\layer7_signals\__init__.py
+  [ 27] backend_v2\tests\test_engine_trace_observability.py
+  [ 27] backend_v2\tests\test_layer3_optionchain.py
+  [ 27] backend_v2\tests\test_mock_market_mode.py
+  [ 26] backend_v2\core\dependency_container.py
+  [ 26] backend_v2\market_intelligence\breadth_runtime.py
+  [ 26] backend_v2\tools\runtime_diagnostics\runtime_runtime_search.py
+  [ 25] backend_v2\core\pipeline_logger.py
+  [ 25] backend_v2\layer10_outcomes\prediction_lifecycle_manager.py
+  [ 25] backend_v2\layer4_features\feature_manager.py
+  [ 25] backend_v2\tests\debug_phase3_dataflow.py
+  [ 24] backend_v2\api\monitoring_router.py
+  [ 24] backend_v2\layer15_governance\engine_contract.py
+  [ 24] backend_v2\layer8_risk\risk_runtime.py
+  [ 23] backend_v2\services\portfolio_service.py
+  [ 23] backend_v2\tools\runtime_diagnostics\runtime_environment_snapshot.py
+  [ 23] backend_v2\tools\runtime_diagnostics\runtime_object_graph.py
+  [ 22] backend_v2\api\scanner_mapper.py
+  [ 22] backend_v2\core\pipeline_events.py
+  [ 22] backend_v2\layer20_market_memory\market_memory_runtime.py
+  [ 22] backend_v2\market_intelligence\composite_runtime.py
+  [ 22] backend_v2\market_intelligence\heatmap_runtime.py
+  [ 22] backend_v2\market_intelligence\industry_ranking_runtime.py
+  [ 22] backend_v2\market_intelligence\market_commentary_runtime.py
+  [ 22] backend_v2\market_intelligence\market_leaders_runtime.py
+  [ 22] backend_v2\market_intelligence\money_flow_runtime.py
+  [ 22] backend_v2\market_intelligence\regime_runtime.py
+  [ 22] backend_v2\market_intelligence\relative_strength_runtime.py
+  [ 22] backend_v2\market_intelligence\sector_rotation_runtime.py
+  [ 22] backend_v2\services\learning_service.py
+  [ 22] backend_v2\services\shadow_dashboard_service.py
+  [ 22] backend_v2\tests\priority6_failure\base_failure_test.py
+  [ 22] backend_v2\tests\priority6_failure\test_probability_failures.py
+  [ 22] backend_v2\tests\test_application_streaming_startup.py
+  [ 22] backend_v2\tests\test_phase2c_decisiontrace_live_join.py
+  [ 22] backend_v2\validation\production_validator.py
+  [ 21] backend_v2\core\processing_context.py
+  [ 21] backend_v2\core\runtime_mode.py
+  [ 21] backend_v2\layer1_market\market_status_service.py
+  [ 21] backend_v2\layer2_runtime\runtime_manager.py
+  [ 21] backend_v2\layer3_optionchain\pcr_engine.py
+  [ 21] backend_v2\layer4_features\feature_service.py
+  [ 21] backend_v2\market_intelligence\sector_rotation_manager.py
+  [ 20] backend_v2\layer16_explainability\explanation_runtime.py
+  [ 20] backend_v2\layer20_market_memory\memory_summary.py
+  [ 20] backend_v2\layer8_risk\liquidity_runtime.py
+  [ 19] backend_v2\layer10_outcomes\outcome_manager.py
+  [ 19] backend_v2\layer1_market\sub_clean.py
+  [ 19] backend_v2\layer1_market\subscription_manager.py
+  [ 19] backend_v2\tests\debug_phase3_pipeline.py
+  [ 18] backend_v2\core\application_lifecycle.py
+  [ 17] backend_v2\layer19_capital\capital_orchestrator.py
+  [ 17] backend_v2\qa\trading_harness.py
+  [ 17] backend_v2\storage\prediction_repository.py
+  [ 16] backend_v2\tests\test_debug_scanner_router.py
+  [ 15] backend_v2\api\backtest_router.py
+  [ 15] backend_v2\api\learning_router.py
+  [ 15] backend_v2\api\monitoring_mapper.py
+  [ 15] backend_v2\core\contracts\market_heatmap.py
+  [ 15] backend_v2\core\contracts\market_money_flow.py
+  [ 15] backend_v2\debug_market_pipeline.py
+  [ 15] backend_v2\engines\__init__.py
+  [ 15] backend_v2\layer15_governance\dependency_graph.py
+  [ 15] backend_v2\layer17_strategy\strategy_sandbox_runtime.py
+  [ 15] backend_v2\layer19_capital\capital_engine.py
+  [ 15] backend_v2\layer19_capital\decision_trace.py
+  [ 15] backend_v2\layer19_capital\ev_repository.py
+  [ 15] backend_v2\layer22_promotion\promotion_registry.py
+  [ 15] backend_v2\layer23_monitoring\monitoring_registry.py
+  [ 15] backend_v2\layer2_runtime\__init__.py
+  [ 15] backend_v2\layer2_runtime\heartbeat.py
+  [ 15] backend_v2\layer2_runtime\scheduler.py
+  [ 15] backend_v2\layer2_runtime\shutdown_pipeline.py
+  [ 15] backend_v2\layer2_runtime\startup_pipeline.py
+  [ 15] backend_v2\layer3_optionchain\insights_runtime.py
+  [ 15] backend_v2\layer3_optionchain\intraday_runtime.py
+  [ 15] backend_v2\layer3_optionchain\option_chain_manager.py
+  [ 15] backend_v2\layer6_probability\brain_score_engine.py
+  [ 15] backend_v2\layer8_risk\capital_manager.py
+  [ 15] backend_v2\market_intelligence\breadth_manager.py
+  [ 15] backend_v2\market_intelligence\sector_index_registry.py
+  [ 15] backend_v2\services\market_intelligence_service.py
+  [ 15] backend_v2\tests\engines\test_dependency_graph.py
+  [ 15] backend_v2\tests\priority9_cleanup\cleanup_assertions.py
+  [ 15] backend_v2\tests\test_application_lifecycle.py
+  [ 15] backend_v2\tests\test_layer22_promotion.py
+  [ 15] backend_v2\tests\test_layer23_monitoring.py
+  [ 15] backend_v2\tests\test_learning_replay_and_resilience.py
+  [ 15] backend_v2\tests\test_learning_runtime_e2e.py
+  [ 15] backend_v2\tests\test_learning_runtime_validation.py
+  [ 15] backend_v2\tests\test_monitoring_compat.py
+  [ 15] backend_v2\tests\test_websocket_compatibility.py
+  [ 15] backend_v2\validation\__init__.py
+  [ 15] backend_v2\validation\api_validator.py
+  [ 15] backend_v2\validation\runtime_validator.py
+  [ 15] backend_v2\validation\trace_validator.py
+  [ 14] backend_v2\broker\zerodha\retry_policy.py
+  [ 14] backend_v2\layer9_execution\execution_result.py
+  [ 13] backend_v2\layer0\configuration_validator.py
+  [ 13] backend_v2\layer10_outcomes\learning_dataset_builder.py
+  [ 13] backend_v2\layer19_capital\capital_competition.py
+  [ 13] backend_v2\layer19_capital\opportunity_allocator.py
+  [ 13] backend_v2\layer20_market_memory\market_memory_manager.py
+  [ 13] backend_v2\layer20_market_memory\market_memory_validator.py
+  [ 13] backend_v2\layer8_risk\position_sizer.py
+  [ 13] backend_v2\market_intelligence\composite_manager.py
+  [ 13] backend_v2\market_intelligence\heatmap_engine.py
+  [ 13] backend_v2\market_intelligence\heatmap_manager.py
+  [ 13] backend_v2\market_intelligence\industry_ranking_manager.py
+  [ 13] backend_v2\market_intelligence\market_commentary_manager.py
+  [ 13] backend_v2\market_intelligence\market_leaders_manager.py
+  [ 13] backend_v2\market_intelligence\money_flow_manager.py
+  [ 13] backend_v2\market_intelligence\regime_manager.py
+  [ 13] backend_v2\market_intelligence\relative_strength_manager.py
+  [ 13] backend_v2\services\dashboard_header_service.py
+  [ 13] backend_v2\services\replay_runtime.py
+  [ 13] backend_v2\tests\engines\test_specialized_adapters.py
+  [ 13] backend_v2\tests\priority8_logging\log_assertions.py
+  [ 13] backend_v2\tests\test_layer5_scanner_parity.py
+  [ 13] backend_v2\tests\test_qa_trading_harness.py
+  [ 13] backend_v2\tests\test_shadow_prediction_validation.py
+  [ 13] backend_v2\tools\debug_event_chain.py
+  [ 12] backend_v2\config.py
+  [ 12] backend_v2\layer4_features\feature_contract.py
+  [ 12] backend_v2\layer5_scanners\scanner_enhancer.py
+  [ 12] backend_v2\tests\test_layer0_foundation.py
+  [ 11] backend_v2\core\underlying_registry.py
+  [ 11] backend_v2\engines\adapters\generic_adapter.py
+  [ 11] backend_v2\layer10_outcomes\__init__.py
+  [ 11] backend_v2\layer11_analytics\__init__.py
+  [ 11] backend_v2\layer12_patterns\__init__.py
+  [ 11] backend_v2\layer12_patterns\pattern_registry.py
+  [ 11] backend_v2\layer13_library\__init__.py
+  [ 11] backend_v2\layer13_library\library_registry.py
+  [ 11] backend_v2\layer14_learning\__init__.py
+  [ 11] backend_v2\layer14_learning\learning_registry.py
+  [ 11] backend_v2\layer14_learning\learning_runtime.py
+  [ 11] backend_v2\layer15_governance\__init__.py
+  [ 11] backend_v2\layer15_governance\governance_registry.py
+  [ 11] backend_v2\layer16_explainability\__init__.py
+  [ 11] backend_v2\layer16_explainability\explanation_registry.py
+  [ 11] backend_v2\layer17_strategy\__init__.py
+  [ 11] backend_v2\layer17_strategy\strategy_registry.py
+  [ 11] backend_v2\layer18_portfolio\__init__.py
+  [ 11] backend_v2\layer18_portfolio\portfolio_registry.py
+  [ 11] backend_v2\layer19_capital\__init__.py
+  [ 11] backend_v2\layer20_market_memory\__init__.py
+  [ 11] backend_v2\layer20_market_memory\market_memory_registry.py
+  [ 11] backend_v2\layer21_research\__init__.py
+  [ 11] backend_v2\layer21_research\research_registry.py
+  [ 11] backend_v2\layer22_promotion\__init__.py
+  [ 11] backend_v2\layer23_monitoring\__init__.py
+  [ 11] backend_v2\layer2_runtime\execution_coordinator.py
+  [ 11] backend_v2\layer9_execution\__init__.py
+  [ 11] backend_v2\market_intelligence\money_flow_engine.py
+  [ 11] backend_v2\tests\priority6_failure\failure_injector.py
+  [ 10] backend_v2\layer0_system\__init__.py
+  [ 10] backend_v2\tests\test_phase2b_decision_trace.py
+  [  9] backend_v2\api\broker_router.py
+  [  9] backend_v2\api\market_intelligence_mapper.py
+  [  9] backend_v2\core\contracts\execution.py
+  [  9] backend_v2\core\contracts\market_industry_ranking.py
+  [  9] backend_v2\engines\circuit_breaker.py
+  [  9] backend_v2\engines\engine_context.py
+  [  9] backend_v2\layer0\startup_validator.py
+  [  9] backend_v2\layer0_system\archive_manager.py
+  [  9] backend_v2\layer11_analytics\analytics_manager.py
+  [  9] backend_v2\layer11_analytics\analytics_runtime.py
+  [  9] backend_v2\layer12_patterns\pattern_runtime.py
+  [  9] backend_v2\layer13_library\library_runtime.py
+  [  9] backend_v2\layer18_portfolio\portfolio_runtime.py
+  [  9] backend_v2\layer19_capital\capital_runtime.py
+  [  9] backend_v2\layer19_capital\ev_engine.py
+  [  9] backend_v2\layer23_monitoring\monitoring_runtime.py
+  [  9] backend_v2\layer2_runtime\runtime_state.py
+  [  9] backend_v2\layer6_probability\probability_registry.py
+  [  9] backend_v2\layer6_probability\scoring_engine.py
+  [  9] backend_v2\layer9_execution\execution_registry.py
+  [  9] backend_v2\layer9_execution\execution_runtime.py
+  [  9] backend_v2\market_intelligence\sector_rotation_engine.py
+  [  9] backend_v2\patches\patch_001_startup_market_feed_required.py
+  [  9] backend_v2\tests\engines\test_scheduler.py
+  [  8] backend_v2\api\current_decision_router.py
+  [  8] backend_v2\api\portfolio_router.py
+  [  8] backend_v2\core\contracts\__init__.py
+  [  8] backend_v2\core\exceptions.py
+  [  8] backend_v2\layer6_probability\probability_specialists.py
+  [  8] backend_v2\layer9_execution\execution_engine.py
+  [  8] backend_v2\layer9_execution\order_status_tracker.py
+  [  7] backend_v2\api\broker_status_router.py
+  [  7] backend_v2\api\market_intelligence_router.py
+  [  7] backend_v2\api\opportunities_router.py
+  [  7] backend_v2\api\signal_mapper.py
+  [  7] backend_v2\core\event_bus.py
+  [  7] backend_v2\core\feature_state.py
+  [  7] backend_v2\engines\adapters\execution_adapter.py
+  [  7] backend_v2\engines\adapters\market_adapter.py
+  [  7] backend_v2\engines\adapters\probability_adapter.py
+  [  7] backend_v2\engines\adapters\risk_adapter.py
+  [  7] backend_v2\engines\execution_coordinator.py
+  [  7] backend_v2\engines\health.py
+  [  7] backend_v2\engines\metrics.py
+  [  7] backend_v2\eventbus\event_contract_registry.py
+  [  7] backend_v2\eventbus\instance.py
+  [  7] backend_v2\layer0\broker_validator.py
+  [  7] backend_v2\layer0_system\compression_manager.py
+  [  7] backend_v2\layer15_governance\governance_runtime.py
+  [  7] backend_v2\layer17_strategy\strategy_runtime.py
+  [  7] backend_v2\layer1_market\__init__.py
+  [  7] backend_v2\layer1_market\market_feed.py
+  [  7] backend_v2\layer1_market\market_snapshot_service.py
+  [  7] backend_v2\layer21_research\research_runtime.py
+  [  7] backend_v2\layer22_promotion\promotion_runtime.py
+  [  7] backend_v2\layer2_runtime\service_monitor.py
+  [  7] backend_v2\layer4_features\market_state_store.py
+  [  7] backend_v2\layer5_scanners\scanner_registry.py
+  [  7] backend_v2\market_intelligence\industry_ranking_engine.py
+  [  7] backend_v2\market_intelligence\relative_strength_engine.py
+  [  7] backend_v2\services\backtest_orchestrator.py
+  [  7] backend_v2\tests\engines\test_execution_coordinator.py
+  [  7] backend_v2\tests\engines\test_generic_adapter.py
+  [  7] backend_v2\tests\eventbus\conftest.py
+  [  7] backend_v2\tests\eventbus\test_bus.py
+  [  7] backend_v2\tests\test_instrument_service_migration.py
+  [  7] backend_v2\tests\test_option_chain_compat.py
+  [  7] backend_v2\tools\runtime_diagnostics\runtime_event_bus_inspector.py
+  [  6] backend_v2\__init__.py
+  [  6] backend_v2\api\portfolio_mapper.py
+  [  6] backend_v2\core\contracts\feature_vector.py
+  [  6] backend_v2\core\contracts\option_chain.py
+  [  6] backend_v2\core\latency_utils.py
+  [  6] backend_v2\core\trace_id_service.py
+  [  6] backend_v2\data\feature_store.py
+  [  6] backend_v2\data\instrument_service.py
+  [  6] backend_v2\layer10_outcomes\outcome_tracker.py
+  [  6] backend_v2\layer10_outcomes\prediction_tracker.py
+  [  6] backend_v2\layer14_learning\learning_manager.py
+  [  6] backend_v2\layer15_governance\governance_manager.py
+  [  6] backend_v2\layer1_market\option_chain_service.py
+  [  6] backend_v2\layer4_features\chain_aggregate.py
+  [  6] backend_v2\layer4_features\feature_engine.py
+  [  6] backend_v2\layer8_risk\risk_registry.py
+  [  6] backend_v2\layer9_execution\broker_router.py
+  [  6] backend_v2\layer9_execution\execution_monitor.py
+  [  6] backend_v2\layer9_execution\order_manager.py
+  [  6] backend_v2\layer9_execution\order_monitor.py
+  [  6] backend_v2\layer9_execution\order_status_poller.py
+  [  6] backend_v2\layer9_execution\position_synchronizer.py
+  [  6] backend_v2\market_intelligence\price_history_store.py
+  [  6] backend_v2\tests\priority6_failure\__init__.py
+  [  6] backend_v2\tools\runtime_introspection.py
+
+Total relevant files: 356
+
+==========================================================================================
+8. RECENT GIT-RELATED FILES
+==========================================================================================
+  b2_runtime_identity_propagation_audit.py
+  b4_learning_dataset_runtime_audit.py
+  b5_learning_consumption_runtime_audit.py
+  backend_v2/api/routes/debug_scanner_sse.py
+  backend_v2/api/routes/runtime_debug.py
+  backend_v2/api/scanner_mapper.py
+  backend_v2/api/scanner_router.py
+  backend_v2/api/signal_mapper.py
+  backend_v2/api/signal_router.py
+  backend_v2/core/application.py
+  backend_v2/core/application_lifecycle.py
+  backend_v2/core/contracts/scanner_candidate.py
+  backend_v2/core/contracts/signal.py
+  backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+  backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+  backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+  backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+  backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py
+  backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py
+  backend_v2/core/lifecycle.py
+  backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py
+  backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py
+  backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py
+  backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py
+  backend_v2/core/runtime_mode.py
+  backend_v2/core/runtime_observability.py
+  backend_v2/engines/adapters/probability_adapter.py
+  backend_v2/layer0_system/storage_lifecycle_manager.py
+  backend_v2/layer10_outcomes/outcome_runtime.py
+  backend_v2/layer10_outcomes/prediction_lifecycle_manager.py
+  backend_v2/layer11_analytics/analytics_runtime.py
+  backend_v2/layer11_analytics/scanner_metrics.py
+  backend_v2/layer12_patterns/pattern_runtime.py
+  backend_v2/layer13_library/library_runtime.py
+  backend_v2/layer14_learning/learning_runtime.py
+  backend_v2/layer15_governance/governance_runtime.py
+  backend_v2/layer16_explainability/explanation_runtime.py
+  backend_v2/layer17_strategy/strategy_runtime.py
+  backend_v2/layer17_strategy/strategy_sandbox_runtime.py
+  backend_v2/layer18_portfolio/portfolio_probability.py
+  backend_v2/layer18_portfolio/portfolio_runtime.py
+  backend_v2/layer19_capital/capital_runtime.py
+  backend_v2/layer19_capital/scanner_budget.py
+  backend_v2/layer20_market_memory/market_memory_runtime.py
+  backend_v2/layer21_research/research_runtime.py
+  backend_v2/layer22_promotion/promotion_runtime.py
+  backend_v2/layer23_monitoring/monitoring_runtime.py
+  backend_v2/layer2_runtime/__init__.py
+  backend_v2/layer2_runtime/execution_coordinator.py
+  backend_v2/layer2_runtime/heartbeat.py
+  backend_v2/layer2_runtime/runtime_manager.py
+  backend_v2/layer2_runtime/runtime_state.py
+  backend_v2/layer2_runtime/scheduler.py
+  backend_v2/layer2_runtime/scheduler_runtime.py
+  backend_v2/layer2_runtime/service_monitor.py
+  backend_v2/layer2_runtime/shutdown_pipeline.py
+  backend_v2/layer2_runtime/startup_pipeline.py
+  backend_v2/layer3_optionchain/insights_runtime.py
+  backend_v2/layer3_optionchain/intraday_runtime.py
+  backend_v2/layer5_scanners/__init__.py
+  backend_v2/layer5_scanners/candidate_ranker.py
+  backend_v2/layer5_scanners/scanner_enhancer.py
+  backend_v2/layer5_scanners/scanner_manager.py
+  backend_v2/layer5_scanners/scanner_registry.py
+  backend_v2/layer5_scanners/scanner_runtime.py
+  backend_v2/layer6_probability/__init__.py
+  backend_v2/layer6_probability/brain_score_engine.py
+  backend_v2/layer6_probability/confidence_engine.py
+  backend_v2/layer6_probability/probability_engine.py
+  backend_v2/layer6_probability/probability_enhancers.py
+  backend_v2/layer6_probability/probability_manager.py
+  backend_v2/layer6_probability/probability_registry.py
+  backend_v2/layer6_probability/probability_runtime.py
+  backend_v2/layer6_probability/probability_specialists.py
+  backend_v2/layer6_probability/scoring_engine.py
+  backend_v2/layer7_signals/__init__.py
+  backend_v2/layer7_signals/confirmation_engine.py
+  backend_v2/layer7_signals/entry_signal.py
+  backend_v2/layer7_signals/exit_signal.py
+  backend_v2/layer7_signals/risk_filter.py
+  backend_v2/layer7_signals/signal_engine.py
+  backend_v2/layer7_signals/signal_manager.py
+  backend_v2/layer7_signals/signal_registry.py
+  backend_v2/layer7_signals/signal_runtime.py
+  backend_v2/layer8_risk/liquidity_runtime.py
+  backend_v2/layer8_risk/risk_runtime.py
+  backend_v2/layer9_execution/execution_runtime.py
+  backend_v2/market_intelligence/breadth_runtime.py
+  backend_v2/market_intelligence/composite_runtime.py
+  backend_v2/market_intelligence/heatmap_runtime.py
+  backend_v2/market_intelligence/industry_ranking_runtime.py
+  backend_v2/market_intelligence/market_commentary_runtime.py
+  backend_v2/market_intelligence/market_leaders_runtime.py
+  backend_v2/market_intelligence/money_flow_runtime.py
+  backend_v2/market_intelligence/regime_runtime.py
+  backend_v2/market_intelligence/relative_strength_runtime.py
+  backend_v2/market_intelligence/sector_rotation_runtime.py
+  backend_v2/services/replay_runtime.py
+  backend_v2/tests/priority6_failure/test_probability_failures.py
+  backend_v2/tests/test_application_lifecycle.py
+  backend_v2/tests/test_application_streaming_startup.py
+  backend_v2/tests/test_debug_scanner_router.py
+  backend_v2/tests/test_layer1_runtime.py
+  backend_v2/tests/test_layer2_runtime.py
+  backend_v2/tests/test_layer5_scanner_parity.py
+  backend_v2/tests/test_layer5_scanners.py
+  backend_v2/tests/test_layer6_probability.py
+  backend_v2/tests/test_layer7_signals.py
+  backend_v2/tests/test_learning_runtime_e2e.py
+  backend_v2/tests/test_learning_runtime_validation.py
+  backend_v2/tests/test_opportunities_runtime_debug.py
+  backend_v2/tests/test_phase2c_b4_learning_dataset_runtime.py
+  backend_v2/tests/test_phase2c_b6_outcome_runtime_wiring.py
+  backend_v2/tests/test_portfolio_runtime_debug.py
+  backend_v2/tests/test_runtime_object_graph.py
+  backend_v2/tests/test_scanner_compat.py
+  backend_v2/tests/test_scheduler_runtime.py
+  backend_v2/tests/test_shutdown_lifecycle.py
+  backend_v2/tests/test_signal_compat.py
+  backend_v2/tools/event_validator/scanner.py
+  backend_v2/tools/runtime_diagnostics/runtime_candidate_trace.py
+  backend_v2/tools/runtime_diagnostics/runtime_environment_snapshot.py
+  backend_v2/tools/runtime_diagnostics/runtime_event_bus_inspector.py
+  backend_v2/tools/runtime_diagnostics/runtime_object_graph.py
+  backend_v2/tools/runtime_diagnostics/runtime_runtime_search.py
+  backend_v2/tools/runtime_diagnostics/runtime_source_verification.py
+  backend_v2/tools/runtime_introspection.py
+  backend_v2/tools/runtime_module_verification.py
+  backend_v2/tools/runtime_pipeline_diagnostic.py
+  backend_v2/validation/runtime_validator.py
+  diag_layer6_independence.py
+  diag_scanner_live.py
+  governance/tests/test_phase0_no_runtime_impact.py
+  governance/validators/no_runtime_leak.py
+  inspect_signal_lifecycle.py
+  patch_lifecycle.py
+  scripts/patch_runtime_modes.py
+  test_order_lifecycle.py
+  tools/audit_scanner_singleton.py
+  tools/fix_lifecycle_shutdown.py
+  tools/fix_lifecycle_shutdown_order.py
+  tools/runtime_db_inspect.py
+  tools/runtime_db_probe.py
+  tools/runtime_db_summary.py
+  tools/test_debug_scanner_sse.py
+
+==========================================================================================
+9. RECOMMENDED FORENSIC INSPECTION ORDER
+==========================================================================================
+   1. backend_v2\tests\test_layer5_scanners.py
+   2. backend_v2\tests\test_layer6_probability.py
+   3. backend_v2\tests\test_layer7_signals.py
+   4. backend_v2\core\lifecycle.py
+   5. backend_v2\core\application_lifecycle.py
+   6. backend_v2\layer5_scanners\scanner_manager.py
+   7. backend_v2\layer5_scanners\scanner_runtime.py
+   8. backend_v2\layer5_scanners\scanner_registry.py
+   9. backend_v2\layer6_probability\probability_manager.py
+  10. backend_v2\layer6_probability\probability_runtime.py
+  11. backend_v2\layer6_probability\probability_engine.py
+  12. backend_v2\layer6_probability\probability_registry.py
+  13. backend_v2\layer7_signals\signal_manager.py
+  14. backend_v2\layer7_signals\signal_runtime.py
+  15. backend_v2\layer7_signals\signal_engine.py
+  16. backend_v2\layer7_signals\signal_registry.py
+  17. backend_v2\tests\test_application_lifecycle.py
+  18. backend_v2\tests\test_runtime_object_graph.py
+
+==========================================================================================
+10. P1-2 ARCHITECTURAL QUESTIONS TO ANSWER
+==========================================================================================
+   1. Where is ScannerEngine created?
+   2. Where is ProbabilityEngine created?
+   3. Where is SignalEngine created?
+   4. Where are ScannerEngine dependencies injected?
+   5. Where are ProbabilityEngine dependencies injected?
+   6. Where are SignalEngine dependencies injected?
+   7. Does LifecycleManager require injected engines?
+   8. Does ApplicationLifecycle create the canonical runtime?
+   9. Which object owns Layer 5 runtime composition?
+  10. Which object owns Layer 6 runtime composition?
+  11. Which object owns Layer 7 runtime composition?
+  12. Which pytest fixture represents the canonical runtime?
+  13. Do the stale tests bypass that fixture?
+  14. What arguments are required by current constructors?
+  15. What arguments do stale tests currently provide?
+  16. Which event contracts are asserted by Layer 5 tests?
+  17. Which event contracts are asserted by Layer 6 tests?
+  18. Which event contracts are asserted by Layer 7 tests?
+  19. Can tests reuse the real runtime composition?
+  20. If not, is there an existing sanctioned synthetic composition?
+  21. Can P1-2 be fixed entirely inside tests?
+  22. Are any production changes actually required?
+
+==========================================================================================
+11. INVESTIGATION SAFETY
+==========================================================================================
+SOURCE MODIFICATION: NONE
+TEST MODIFICATION: NONE
+PRODUCTION DI GUARDS: UNCHANGED
+PRODUCTION CONSTRUCTORS: UNCHANGED
+RUNTIME COMPOSITION: NOT MODIFIED
+BROKER ACTIVITY: NONE
+LIVE MARKET ACTIVITY: NONE
+LIVE CREDENTIALS: NOT REQUIRED
+EVENTS EXECUTED: NONE
+
+==========================================================================================
+12. P1-2 EXPECTED DEPENDENCY GRAPH
+==========================================================================================
+
+LAYER 5
+
+test_layer5_scanners.py
+        |
+        v
+ScannerManager
+        |
+        v
+ScannerRuntime / ScannerEngine
+        |
+        v
+Lifecycle / ApplicationLifecycle
+        |
+        v
+Injected runtime dependencies
+        |
+        v
+SCANNER_CANDIDATE_EVENT
+
+
+LAYER 6
+
+test_layer6_probability.py
+        |
+        v
+ProbabilityManager
+        |
+        v
+ProbabilityRuntime / ProbabilityEngine
+        |
+        v
+Lifecycle / ApplicationLifecycle
+        |
+        v
+Injected runtime dependencies
+        |
+        v
+PROBABILITY_UPDATED_EVENT
+
+
+LAYER 7
+
+test_layer7_signals.py
+        |
+        v
+SignalManager
+        |
+        v
+SignalRuntime / SignalEngine
+        |
+        v
+Lifecycle / ApplicationLifecycle
+        |
+        v
+Injected runtime dependencies
+        |
+        v
+SIGNAL_GENERATED_EVENT
+
+
+CANONICAL PIPELINE
+
+FEATURE_VECTOR_UPDATED_EVENT
+        |
+        v
+LAYER 5 — SCANNERS
+        |
+        v
+SCANNER_CANDIDATE_EVENT
+        |
+        v
+LAYER 6 — AI PROBABILITY
+        |
+        v
+PROBABILITY_UPDATED_EVENT
+        |
+        v
+LAYER 7 — SIGNAL GENERATION
+        |
+        v
+SIGNAL_GENERATED_EVENT
+
+
+P1-2 FIX PRINCIPLE
+
+OLD TEST CONSTRUCTION
+        |
+        X
+        |
+        X  DO NOT weaken production DI guards
+        |
+        X
+        |
+        v
+CURRENT RUNTIME COMPOSITION
+        |
+        v
+INJECTED ENGINES
+        |
+        v
+TESTS USE CURRENT ARCHITECTURE

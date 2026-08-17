@@ -1,0 +1,460 @@
+
+====================================================================================================
+BASELINE AFTER BACKUP RESTORE
+====================================================================================================
+================================================================================
+MARKET_FEED IMPORTED
+================================================================================
+WebsocketManager.__init__() CALLED
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.0, pluggy-1.6.0 -- C:\Users\Romala\algo_trading_v2\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Romala\algo_trading_v2
+configfile: pytest.ini
+plugins: anyio-4.13.0
+collecting ... collected 24 items
+
+backend_v2/tests/test_layer5_scanners.py::test_scanner_manager_emits_candidates 2026-08-13 21:49:26,220 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-13 21:49:26,220 INFO [backend_v2.layer5_scanners.scanner_manager] TRACE stage=layer5.events_received count=1 last_symbol=NIFTYCE22000 timestamp=2026-07-01T10:00:00
+2026-08-13 21:49:26,220 INFO [backend_v2.layer5_scanners.scanner_manager] FEATURE_VECTOR_UPDATED_EVENT received: NIFTYCE22000
+2026-08-13 21:49:26,220 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: momentum_burst
+2026-08-13 21:49:26,220 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner momentum_burst produced no candidate
+2026-08-13 21:49:26,220 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: gamma_squeeze
+2026-08-13 21:49:26,220 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner gamma_squeeze produced no candidate
+2026-08-13 21:49:26,220 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: mean_reversion
+2026-08-13 21:49:26,220 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner mean_reversion produced no candidate
+2026-08-13 21:49:26,220 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: expiry_anomaly
+2026-08-13 21:49:26,220 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner expiry_anomaly produced score=75.0 reason=Expiry volatility anomaly
+2026-08-13 21:49:26,221 INFO [backend_v2.layer5_scanners.scanner_manager] CANDIDATE_ENHANCED scanner=expiry_anomaly symbol=NIFTYCE22000 original_score=75.0 adjusted_score=75.0 pattern_boost=0.0 risk_reduction=0.0 contribution_weight=1.0 detected_risks=[] filter_decision=None filter_reason=None
+2026-08-13 21:49:26,221 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: smart_positioning
+2026-08-13 21:49:26,221 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner smart_positioning produced no candidate
+2026-08-13 21:49:26,221 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: fair_value_gap
+2026-08-13 21:49:26,221 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner fair_value_gap produced no candidate
+PASSED
+backend_v2/tests/test_layer5_scanners.py::test_candidate_ranker_filters_and_sorts PASSED
+backend_v2/tests/test_layer5_scanners.py::test_candidate_ranker_default_max_candidates_is_100 PASSED
+backend_v2/tests/test_layer5_scanners.py::test_scanner_registry_emits_fair_value_gap_candidate_when_thresholds_met PASSED
+backend_v2/tests/test_layer5_scanners.py::test_scanner_manager_runtime_lifecycle_updates_counters 2026-08-13 21:49:26,225 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-13 21:49:26,225 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.start() activated Layer 5 runtime
+{"timestamp": "2026-08-13T16:19:27.074754+00:00", "level": "INFO", "logger": "broker.zerodha", "trace_id": "7e793b2bc62c4cd8", "message": "kite_call"}
+2026-08-13 21:49:27,078 INFO [backend_v2.layer5_scanners.scanner_manager] TRACE stage=layer5.events_received count=1 last_symbol=NIFTYCE22000 timestamp=2026-07-01T10:00:00
+2026-08-13 21:49:27,078 INFO [backend_v2.layer5_scanners.scanner_manager] FEATURE_VECTOR_UPDATED_EVENT received: NIFTYCE22000
+2026-08-13 21:49:27,078 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: momentum_burst
+2026-08-13 21:49:27,078 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner momentum_burst produced no candidate
+2026-08-13 21:49:27,078 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: gamma_squeeze
+2026-08-13 21:49:27,078 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner gamma_squeeze produced no candidate
+2026-08-13 21:49:27,078 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: mean_reversion
+2026-08-13 21:49:27,078 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner mean_reversion produced no candidate
+2026-08-13 21:49:27,078 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: expiry_anomaly
+2026-08-13 21:49:27,078 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner expiry_anomaly produced score=75.0 reason=Expiry volatility anomaly
+2026-08-13 21:49:27,078 INFO [backend_v2.layer5_scanners.scanner_manager] CANDIDATE_ENHANCED scanner=expiry_anomaly symbol=NIFTYCE22000 original_score=75.0 adjusted_score=75.0 pattern_boost=0.0 risk_reduction=0.0 contribution_weight=1.0 detected_risks=[] filter_decision=None filter_reason=None
+2026-08-13 21:49:27,079 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: smart_positioning
+2026-08-13 21:49:27,079 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner smart_positioning produced no candidate
+2026-08-13 21:49:27,079 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: fair_value_gap
+2026-08-13 21:49:27,079 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner fair_value_gap produced no candidate
+2026-08-13 21:49:27,079 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.stop() deactivated Layer 5 runtime
+PASSED
+backend_v2/tests/test_layer5_scanners.py::test_scanner_manager_replaces_duplicate_candidates_by_symbol PASSED
+backend_v2/tests/test_layer5_scanners.py::test_runtime_initialization_registers_layer5_services 2026-08-13 21:49:27,088 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped
+2026-08-13 21:49:27,482 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments
+2026-08-13 21:49:35,752 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped
+2026-08-13 21:49:35,758 INFO [backend_v2.core.lifecycle] \u2705 Layer layer2 bootstrapped
+2026-08-13 21:49:35,771 INFO [backend_v2.core.lifecycle] \u2705 Layer layer3 bootstrapped
+2026-08-13 21:49:35,785 INFO [backend_v2.core.lifecycle] \u2705 Layer layer4 bootstrapped
+2026-08-13 21:49:35,785 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5 bootstrapped
+2026-08-13 21:49:35,785 INFO [backend_v2.core.lifecycle] \u2705 Layer layer6 bootstrapped
+2026-08-13 21:49:35,785 INFO [backend_v2.core.lifecycle] \u2705 Layer layer7 bootstrapped
+2026-08-13 21:49:35,804 INFO [backend_v2.core.lifecycle] \u2705 Layer layer8 bootstrapped
+2026-08-13 21:49:35,805 INFO [backend_v2.core.lifecycle] \u2705 Layer layer9 bootstrapped
+2026-08-13 21:49:35,805 INFO [backend_v2.core.lifecycle] \u2705 Layer ev bootstrapped
+2026-08-13 21:49:35,805 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-13 21:49:35,805 INFO [backend_v2.layer6_probability.probability_manager] ProbabilityManager initialized (engine_id=1546744687568, subscriber_count=1)
+2026-08-13 21:49:35,805 INFO [backend_v2.layer7_signals.signal_manager] SignalManager initialized (engine_id=1546744852432, ev_engine=True, subscriber_count=1)
+2026-08-13 21:49:35,805 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5_wire bootstrapped
+2026-08-13 21:49:35,814 INFO [backend_v2.storage.prediction_repository] PredictionRepository loaded 30 predictions.
+2026-08-13 21:49:35,814 INFO [backend_v2.layer10_outcomes.outcome_manager] OutcomeManager initialized (prediction_repo=1546744978704 outcome_repo=1546744978640)
+2026-08-13 21:49:35,814 INFO [backend_v2.layer10_outcomes.outcome_runtime] Initializing OutcomeRuntime.
+2026-08-13 21:49:35,815 INFO [backend_v2.layer10_outcomes.outcome_runtime] OutcomeRuntime ready.
+2026-08-13 21:49:35,815 INFO [backend_v2.core.lifecycle] \u2705 Layer layer10 bootstrapped
+2026-08-13 21:49:35,821 INFO [backend_v2.core.lifecycle] \u2705 Layer layer11 bootstrapped
+2026-08-13 21:49:35,826 INFO [backend_v2.core.lifecycle] \u2705 Layer layer12 bootstrapped
+2026-08-13 21:49:35,830 INFO [backend_v2.core.lifecycle] \u2705 Layer layer13 bootstrapped
+2026-08-13 21:49:35,836 INFO [backend_v2.core.lifecycle] \u2705 Layer layer14 bootstrapped
+2026-08-13 21:49:35,841 INFO [backend_v2.core.lifecycle] \u2705 Layer layer15 bootstrapped
+2026-08-13 21:49:35,847 INFO [backend_v2.core.lifecycle] \u2705 Layer layer16 bootstrapped
+2026-08-13 21:49:35,853 INFO [backend_v2.core.lifecycle] \u2705 Layer layer17 bootstrapped
+2026-08-13 21:49:35,861 INFO [backend_v2.core.lifecycle] \u2705 Layer layer18 bootstrapped
+2026-08-13 21:49:35,862 INFO [backend_v2.core.lifecycle] \u2705 Layer layer19 bootstrapped
+2026-08-13 21:49:35,866 INFO [backend_v2.core.lifecycle] \u2705 Layer layer20 bootstrapped
+2026-08-13 21:49:35,876 INFO [backend_v2.core.lifecycle] \u2705 Layer layer21 bootstrapped
+2026-08-13 21:49:35,880 INFO [backend_v2.core.lifecycle] \u2705 Layer layer22 bootstrapped
+2026-08-13 21:49:35,883 INFO [backend_v2.core.lifecycle] \u2705 Layer layer23 bootstrapped
+2026-08-13 21:49:35,884 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: CapitalManager
+2026-08-13 21:49:35,884 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: MarketMemoryManager
+2026-08-13 21:49:35,884 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: ResearchManager
+PASSED
+backend_v2/tests/test_layer5_scanners.py::test_dependency_container_providers GET_SCANNER_MANAGER id=1546745307664
+PASSED
+backend_v2/tests/test_layer6_probability.py::test_probability_engine_calculates_probability FAILED
+backend_v2/tests/test_layer6_probability.py::test_confidence_engine_calculates_confidence PASSED
+backend_v2/tests/test_layer6_probability.py::test_probability_manager_publishes_probability_event FAILED
+backend_v2/tests/test_layer6_probability.py::test_runtime_initialization_registers_layer6_services 2026-08-13 21:49:36,144 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped
+2026-08-13 21:49:36,541 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments
+2026-08-13 21:49:36,541 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped
+2026-08-13 21:49:36,542 INFO [backend_v2.core.lifecycle] \u2705 Layer layer2 bootstrapped
+2026-08-13 21:49:36,542 INFO [backend_v2.core.lifecycle] \u2705 Layer layer3 bootstrapped
+2026-08-13 21:49:36,544 INFO [backend_v2.core.lifecycle] \u2705 Layer layer4 bootstrapped
+2026-08-13 21:49:36,544 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5 bootstrapped
+2026-08-13 21:49:36,544 INFO [backend_v2.core.lifecycle] \u2705 Layer layer6 bootstrapped
+2026-08-13 21:49:36,544 INFO [backend_v2.core.lifecycle] \u2705 Layer layer7 bootstrapped
+2026-08-13 21:49:36,544 INFO [backend_v2.core.lifecycle] \u2705 Layer layer8 bootstrapped
+2026-08-13 21:49:36,544 INFO [backend_v2.core.lifecycle] \u2705 Layer layer9 bootstrapped
+2026-08-13 21:49:36,544 INFO [backend_v2.core.lifecycle] \u2705 Layer ev bootstrapped
+2026-08-13 21:49:36,544 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-13 21:49:36,544 INFO [backend_v2.layer6_probability.probability_manager] ProbabilityManager initialized (engine_id=1546520878800, subscriber_count=1)
+2026-08-13 21:49:36,545 INFO [backend_v2.layer7_signals.signal_manager] SignalManager initialized (engine_id=1546520880528, ev_engine=True, subscriber_count=1)
+2026-08-13 21:49:36,545 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5_wire bootstrapped
+2026-08-13 21:49:36,546 INFO [backend_v2.storage.prediction_repository] PredictionRepository loaded 30 predictions.
+2026-08-13 21:49:36,546 INFO [backend_v2.layer10_outcomes.outcome_manager] OutcomeManager initialized (prediction_repo=1546520887120 outcome_repo=1546520887056)
+2026-08-13 21:49:36,546 INFO [backend_v2.layer10_outcomes.outcome_runtime] Initializing OutcomeRuntime.
+2026-08-13 21:49:36,546 INFO [backend_v2.layer10_outcomes.outcome_runtime] OutcomeRuntime ready.
+2026-08-13 21:49:36,546 INFO [backend_v2.core.lifecycle] \u2705 Layer layer10 bootstrapped
+2026-08-13 21:49:36,546 INFO [backend_v2.core.lifecycle] \u2705 Layer layer11 bootstrapped
+2026-08-13 21:49:36,546 INFO [backend_v2.core.lifecycle] \u2705 Layer layer12 bootstrapped
+2026-08-13 21:49:36,547 INFO [backend_v2.core.lifecycle] \u2705 Layer layer13 bootstrapped
+2026-08-13 21:49:36,547 INFO [backend_v2.core.lifecycle] \u2705 Layer layer14 bootstrapped
+2026-08-13 21:49:36,547 INFO [backend_v2.core.lifecycle] \u2705 Layer layer15 bootstrapped
+2026-08-13 21:49:36,547 INFO [backend_v2.core.lifecycle] \u2705 Layer layer16 bootstrapped
+2026-08-13 21:49:36,547 INFO [backend_v2.core.lifecycle] \u2705 Layer layer17 bootstrapped
+2026-08-13 21:49:36,547 INFO [backend_v2.core.lifecycle] \u2705 Layer layer18 bootstrapped
+2026-08-13 21:49:36,547 INFO [backend_v2.core.lifecycle] \u2705 Layer layer19 bootstrapped
+2026-08-13 21:49:36,547 INFO [backend_v2.core.lifecycle] \u2705 Layer layer20 bootstrapped
+2026-08-13 21:49:36,547 INFO [backend_v2.core.lifecycle] \u2705 Layer layer21 bootstrapped
+2026-08-13 21:49:36,548 INFO [backend_v2.core.lifecycle] \u2705 Layer layer22 bootstrapped
+2026-08-13 21:49:36,548 INFO [backend_v2.core.lifecycle] \u2705 Layer layer23 bootstrapped
+2026-08-13 21:49:36,548 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: CapitalManager
+2026-08-13 21:49:36,548 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: MarketMemoryManager
+2026-08-13 21:49:36,548 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: ResearchManager
+FAILED
+backend_v2/tests/test_layer6_probability.py::test_dependency_container_providers FAILED
+backend_v2/tests/test_layer7_signals.py::test_entry_signal_generates_buy FAILED
+backend_v2/tests/test_layer7_signals.py::test_entry_signal_generates_sell FAILED
+backend_v2/tests/test_layer7_signals.py::test_entry_signal_rejects_low_reward_trade PASSED
+backend_v2/tests/test_layer7_signals.py::test_exit_signal_generates_exit PASSED
+backend_v2/tests/test_layer7_signals.py::test_exit_signal_generates_hold PASSED
+backend_v2/tests/test_layer7_signals.py::test_risk_filter_rejects_low_quality_payload PASSED
+backend_v2/tests/test_layer7_signals.py::test_confirmation_engine_requires_alignment PASSED
+backend_v2/tests/test_layer7_signals.py::test_signal_engine_generates_signal FAILED
+backend_v2/tests/test_layer7_signals.py::test_signal_manager_subscribes_and_publishes FAILED
+backend_v2/tests/test_layer7_signals.py::test_runtime_initialization_registers_layer7_services 2026-08-13 21:49:36,583 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped
+2026-08-13 21:49:36,975 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments
+2026-08-13 21:49:36,976 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped
+2026-08-13 21:49:36,976 INFO [backend_v2.core.lifecycle] \u2705 Layer layer2 bootstrapped
+2026-08-13 21:49:36,976 INFO [backend_v2.core.lifecycle] \u2705 Layer layer3 bootstrapped
+2026-08-13 21:49:36,978 INFO [backend_v2.core.lifecycle] \u2705 Layer layer4 bootstrapped
+2026-08-13 21:49:36,978 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5 bootstrapped
+2026-08-13 21:49:36,978 INFO [backend_v2.core.lifecycle] \u2705 Layer layer6 bootstrapped
+2026-08-13 21:49:36,978 INFO [backend_v2.core.lifecycle] \u2705 Layer layer7 bootstrapped
+2026-08-13 21:49:36,978 INFO [backend_v2.core.lifecycle] \u2705 Layer layer8 bootstrapped
+2026-08-13 21:49:36,978 INFO [backend_v2.core.lifecycle] \u2705 Layer layer9 bootstrapped
+2026-08-13 21:49:36,978 INFO [backend_v2.core.lifecycle] \u2705 Layer ev bootstrapped
+2026-08-13 21:49:36,979 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-13 21:49:36,979 INFO [backend_v2.layer6_probability.probability_manager] ProbabilityManager initialized (engine_id=1546392273488, subscriber_count=1)
+2026-08-13 21:49:36,979 INFO [backend_v2.layer7_signals.signal_manager] SignalManager initialized (engine_id=1546392276752, ev_engine=True, subscriber_count=1)
+2026-08-13 21:49:36,979 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5_wire bootstrapped
+2026-08-13 21:49:36,980 INFO [backend_v2.storage.prediction_repository] PredictionRepository loaded 30 predictions.
+2026-08-13 21:49:36,980 INFO [backend_v2.layer10_outcomes.outcome_manager] OutcomeManager initialized (prediction_repo=1546392271952 outcome_repo=1546392263888)
+2026-08-13 21:49:36,980 INFO [backend_v2.layer10_outcomes.outcome_runtime] Initializing OutcomeRuntime.
+2026-08-13 21:49:36,980 INFO [backend_v2.layer10_outcomes.outcome_runtime] OutcomeRuntime ready.
+2026-08-13 21:49:36,980 INFO [backend_v2.core.lifecycle] \u2705 Layer layer10 bootstrapped
+2026-08-13 21:49:36,980 INFO [backend_v2.core.lifecycle] \u2705 Layer layer11 bootstrapped
+2026-08-13 21:49:36,981 INFO [backend_v2.core.lifecycle] \u2705 Layer layer12 bootstrapped
+2026-08-13 21:49:36,981 INFO [backend_v2.core.lifecycle] \u2705 Layer layer13 bootstrapped
+2026-08-13 21:49:36,981 INFO [backend_v2.core.lifecycle] \u2705 Layer layer14 bootstrapped
+2026-08-13 21:49:36,981 INFO [backend_v2.core.lifecycle] \u2705 Layer layer15 bootstrapped
+2026-08-13 21:49:36,981 INFO [backend_v2.core.lifecycle] \u2705 Layer layer16 bootstrapped
+2026-08-13 21:49:36,981 INFO [backend_v2.core.lifecycle] \u2705 Layer layer17 bootstrapped
+2026-08-13 21:49:36,981 INFO [backend_v2.core.lifecycle] \u2705 Layer layer18 bootstrapped
+2026-08-13 21:49:36,982 INFO [backend_v2.core.lifecycle] \u2705 Layer layer19 bootstrapped
+2026-08-13 21:49:36,982 INFO [backend_v2.core.lifecycle] \u2705 Layer layer20 bootstrapped
+2026-08-13 21:49:36,982 INFO [backend_v2.core.lifecycle] \u2705 Layer layer21 bootstrapped
+2026-08-13 21:49:36,982 INFO [backend_v2.core.lifecycle] \u2705 Layer layer22 bootstrapped
+2026-08-13 21:49:36,982 INFO [backend_v2.core.lifecycle] \u2705 Layer layer23 bootstrapped
+2026-08-13 21:49:36,982 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: CapitalManager
+2026-08-13 21:49:36,982 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: MarketMemoryManager
+2026-08-13 21:49:36,982 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: ResearchManager
+FAILED
+backend_v2/tests/test_layer7_signals.py::test_dependency_container_providers FAILED
+
+================================== FAILURES ===================================
+_______________ test_probability_engine_calculates_probability ________________
+
+scanner_payload = {'features': {'feature_strength': 0.85, 'completeness_score': 100.0}, 'symbol': 'NIFTYCE22000', 'score': 82.0, 'metadata': {'scanner_name': 'momentum_burst', 'pcr': 1.4, 'gamma_proxy': 700000.0, 'max_pain_distance': 120.0, ...}}
+
+    def test_probability_engine_calculates_probability(scanner_payload):
+>       engine = ProbabilityEngine()
+                 ^^^^^^^^^^^^^^^^^^^
+
+backend_v2\tests\test_layer6_probability.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <backend_v2.layer6_probability.probability_engine.ProbabilityEngine object at 0x00000168212F3FD0>
+registry = None, scoring_engine = None, confidence_engine = None
+brain_score_engine = None
+
+    def __init__(
+        self,
+        registry: ProbabilityRegistry | None = None,
+        scoring_engine: ScoringEngine | None = None,
+        confidence_engine: ConfidenceEngine | None = None,
+        brain_score_engine: BrainScoreEngine | None = None,
+    ) -> None:
+        if registry is None:
+>           raise RuntimeError(
+                "ProbabilityEngine(registry=...) must be injected by LifecycleManager"
+            )
+E           RuntimeError: ProbabilityEngine(registry=...) must be injected by LifecycleManager
+
+backend_v2\layer6_probability\probability_engine.py:53: RuntimeError
+____________ test_probability_manager_publishes_probability_event _____________
+
+scanner_payload = {'features': {'feature_strength': 0.85, 'completeness_score': 100.0}, 'symbol': 'NIFTYCE22000', 'score': 82.0, 'metadata': {'scanner_name': 'momentum_burst', 'pcr': 1.4, 'gamma_proxy': 700000.0, 'max_pain_distance': 120.0, ...}}
+
+    def test_probability_manager_publishes_probability_event(scanner_payload):
+        bus = EventBus()
+>       manager = ProbabilityManager(bus=bus)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend_v2\tests\test_layer6_probability.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <backend_v2.layer6_probability.probability_manager.ProbabilityManager object at 0x0000016821355090>
+bus = <backend_v2.core.event_bus.EventBus object at 0x0000016821354E90>
+probability_engine = None
+
+    def __init__(
+        self,
+        bus: Any = None,
+        probability_engine: ProbabilityEngine | None = None,
+    ) -> None:
+    
+        self.bus = bus or event_bus
+    
+        if probability_engine is None:
+>           raise RuntimeError(
+                "ProbabilityManager requires an injected ProbabilityEngine from LifecycleManager."
+            )
+E           RuntimeError: ProbabilityManager requires an injected ProbabilityEngine from LifecycleManager.
+
+backend_v2\layer6_probability\probability_manager.py:37: RuntimeError
+____________ test_runtime_initialization_registers_layer6_services ____________
+
+    def test_runtime_initialization_registers_layer6_services():
+        lifecycle = LifecycleManager(
+            health_manager=HealthManager(),
+            service_registry=ServiceRegistry(),
+            dependency_container=DependencyContainer(),
+        )
+        result = lifecycle.bootstrap()
+    
+>       assert result["layer6"]["status"] == "READY"
+E       AssertionError: assert 'NOT_STARTED' == 'READY'
+E         
+E         - READY
+E         + NOT_STARTED
+
+backend_v2\tests\test_layer6_probability.py:74: AssertionError
+------------------------------ Captured log call ------------------------------
+INFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer0 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:343 \u2705 Token symbol mapping initialized: 118664 instruments\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer1 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer2 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer3 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer4 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer5 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer6 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer7 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer8 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer9 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer ev bootstrapped\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:124 ScannerManager.initialize() activated Layer 5 runtime\nINFO     backend_v2.layer6_probability.probability_manager:probability_manager.py:68 ProbabilityManager initialized (engine_id=1546520878800, subscriber_count=1)\nINFO     backend_v2.layer7_signals.signal_manager:signal_manager.py:86 SignalManager initialized (engine_id=1546520880528, ev_engine=True, subscriber_count=1)\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer5_wire bootstrapped\nINFO     backend_v2.storage.prediction_repository:prediction_repository.py:45 PredictionRepository loaded 30 predictions.\nINFO     backend_v2.layer10_outcomes.outcome_manager:outcome_manager.py:46 OutcomeManager initialized (prediction_repo=1546520887120 outcome_repo=1546520887056)\nINFO     backend_v2.layer10_outcomes.outcome_runtime:outcome_runtime.py:90 Initializing OutcomeRuntime.\nINFO     backend_v2.layer10_outcomes.outcome_runtime:outcome_runtime.py:121 OutcomeRuntime ready.\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer10 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer11 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer12 bootstrapped\nWARNING  backend_v2.core.dependency_container:dependency_container.py:38 Duplicate registration attempt for service 'pattern_repository' (overwrite=False).\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer13 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer14 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer15 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer16 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer17 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer18 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer19 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer20 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer21 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer22 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer23 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:38 \u2705 Started deferred runtime: CapitalManager\nINFO     backend_v2.core.lifecycle:lifecycle.py:38 \u2705 Started deferred runtime: MarketMemoryManager\nINFO     backend_v2.core.lifecycle:lifecycle.py:38 \u2705 Started deferred runtime: ResearchManager
+_____________________ test_dependency_container_providers _____________________
+
+    def test_dependency_container_providers():
+        container = DependencyContainer()
+>       container.register("probability_manager", ProbabilityManager())
+                                                  ^^^^^^^^^^^^^^^^^^^^
+
+backend_v2\tests\test_layer6_probability.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <backend_v2.layer6_probability.probability_manager.ProbabilityManager object at 0x0000016813D25B50>
+bus = None, probability_engine = None
+
+    def __init__(
+        self,
+        bus: Any = None,
+        probability_engine: ProbabilityEngine | None = None,
+    ) -> None:
+    
+        self.bus = bus or event_bus
+    
+        if probability_engine is None:
+>           raise RuntimeError(
+                "ProbabilityManager requires an injected ProbabilityEngine from LifecycleManager."
+            )
+E           RuntimeError: ProbabilityManager requires an injected ProbabilityEngine from LifecycleManager.
+
+backend_v2\layer6_probability\probability_manager.py:37: RuntimeError
+_______________________ test_entry_signal_generates_buy _______________________
+
+probability_payload = {'symbol': 'NIFTYCE22000', 'win_probability': 78.0, 'confidence': 82.0, 'probability': 78.0, ...}
+
+    def test_entry_signal_generates_buy(probability_payload):
+        engine = EntrySignal()
+        signal = engine.evaluate(probability_payload)
+>       assert signal.action == "BUY"
+E       AssertionError: assert 'NEUTRAL' == 'BUY'
+E         
+E         - BUY
+E         + NEUTRAL
+
+backend_v2\tests\test_layer7_signals.py:50: AssertionError
+______________________ test_entry_signal_generates_sell _______________________
+
+    def test_entry_signal_generates_sell():
+        engine = EntrySignal()
+        payload = {
+            "symbol": "BANKNIFTY",
+            "win_probability": 76.0,
+            "confidence": 80.0,
+            "metadata": {"pcr": 0.7, "regime": "MOMENTUM_BEAR", "feature_strength": 0.78, "scanner_strength": 0.74},
+        }
+        signal = engine.evaluate(payload)
+>       assert signal.action == "SELL"
+E       AssertionError: assert 'NEUTRAL' == 'SELL'
+E         
+E         - SELL
+E         + NEUTRAL
+
+backend_v2\tests\test_layer7_signals.py:62: AssertionError
+_____________________ test_signal_engine_generates_signal _____________________
+
+probability_payload = {'symbol': 'NIFTYCE22000', 'win_probability': 78.0, 'confidence': 82.0, 'probability': 78.0, ...}
+
+    def test_signal_engine_generates_signal(probability_payload):
+>       engine = SignalEngine()
+                 ^^^^^^^^^^^^^^
+
+backend_v2\tests\test_layer7_signals.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <backend_v2.layer7_signals.signal_engine.SignalEngine object at 0x0000016813D3D150>
+entry_signal = None, exit_signal = None, risk_filter = None
+confirmation_engine = None, minimum_entry_probability = 55.0
+minimum_brain_score = 50.0, minimum_confidence = 50.0
+
+    def __init__(
+        self,
+        entry_signal: EntrySignal | None = None,
+        exit_signal: ExitSignal | None = None,
+        risk_filter: RiskFilter | None = None,
+        confirmation_engine: ConfirmationEngine | None = None,
+        minimum_entry_probability: float = 55.0,
+        minimum_brain_score: float = 50.0,
+        minimum_confidence: float = 50.0,
+    ) -> None:
+        if entry_signal is None:
+>           raise RuntimeError("SignalEngine requires injected EntrySignal.")
+E           RuntimeError: SignalEngine requires injected EntrySignal.
+
+backend_v2\layer7_signals\signal_engine.py:42: RuntimeError
+________________ test_signal_manager_subscribes_and_publishes _________________
+
+probability_payload = {'symbol': 'NIFTYCE22000', 'win_probability': 78.0, 'confidence': 82.0, 'probability': 78.0, ...}
+
+    def test_signal_manager_subscribes_and_publishes(probability_payload):
+        bus = EventBus()
+>       manager = SignalManager(bus=bus)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+
+backend_v2\tests\test_layer7_signals.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <backend_v2.layer7_signals.signal_manager.SignalManager object at 0x000001680C30B4D0>
+bus = <backend_v2.core.event_bus.EventBus object at 0x000001680C308A10>
+signal_engine = None, ev_engine = None
+
+    def __init__(
+        self,
+        bus: Any = None,
+        signal_engine: SignalEngine | None = None,
+        ev_engine: EVEngine | None = None,
+    ) -> None:
+        self.bus = bus or event_bus
+        if signal_engine is None:
+>           raise RuntimeError(
+                "SignalManager requires injected SignalEngine from LifecycleManager."
+            )
+E           RuntimeError: SignalManager requires injected SignalEngine from LifecycleManager.
+
+backend_v2\layer7_signals\signal_manager.py:52: RuntimeError
+____________ test_runtime_initialization_registers_layer7_services ____________
+
+    def test_runtime_initialization_registers_layer7_services():
+        lifecycle = LifecycleManager(
+            health_manager=HealthManager(),
+            service_registry=ServiceRegistry(),
+            dependency_container=DependencyContainer(),
+        )
+        result = lifecycle.bootstrap()
+    
+>       assert result["layer7"]["status"] == "READY"
+E       AssertionError: assert 'NOT_STARTED' == 'READY'
+E         
+E         - READY
+E         + NOT_STARTED
+
+backend_v2\tests\test_layer7_signals.py:144: AssertionError
+------------------------------ Captured log call ------------------------------
+INFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer0 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:343 \u2705 Token symbol mapping initialized: 118664 instruments\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer1 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer2 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer3 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer4 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer5 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer6 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer7 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer8 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer9 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer ev bootstrapped\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:124 ScannerManager.initialize() activated Layer 5 runtime\nINFO     backend_v2.layer6_probability.probability_manager:probability_manager.py:68 ProbabilityManager initialized (engine_id=1546392273488, subscriber_count=1)\nINFO     backend_v2.layer7_signals.signal_manager:signal_manager.py:86 SignalManager initialized (engine_id=1546392276752, ev_engine=True, subscriber_count=1)\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer5_wire bootstrapped\nINFO     backend_v2.storage.prediction_repository:prediction_repository.py:45 PredictionRepository loaded 30 predictions.\nINFO     backend_v2.layer10_outcomes.outcome_manager:outcome_manager.py:46 OutcomeManager initialized (prediction_repo=1546392271952 outcome_repo=1546392263888)\nINFO     backend_v2.layer10_outcomes.outcome_runtime:outcome_runtime.py:90 Initializing OutcomeRuntime.\nINFO     backend_v2.layer10_outcomes.outcome_runtime:outcome_runtime.py:121 OutcomeRuntime ready.\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer10 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer11 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer12 bootstrapped\nWARNING  backend_v2.core.dependency_container:dependency_container.py:38 Duplicate registration attempt for service 'pattern_repository' (overwrite=False).\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer13 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer14 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer15 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer16 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer17 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer18 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer19 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer20 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer21 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer22 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer23 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:38 \u2705 Started deferred runtime: CapitalManager\nINFO     backend_v2.core.lifecycle:lifecycle.py:38 \u2705 Started deferred runtime: MarketMemoryManager\nINFO     backend_v2.core.lifecycle:lifecycle.py:38 \u2705 Started deferred runtime: ResearchManager
+_____________________ test_dependency_container_providers _____________________
+
+    def test_dependency_container_providers():
+        container = DependencyContainer()
+>       container.register("signal_manager", SignalManager())
+                                             ^^^^^^^^^^^^^^^
+
+backend_v2\tests\test_layer7_signals.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <backend_v2.layer7_signals.signal_manager.SignalManager object at 0x000001680C2CCED0>
+bus = None, signal_engine = None, ev_engine = None
+
+    def __init__(
+        self,
+        bus: Any = None,
+        signal_engine: SignalEngine | None = None,
+        ev_engine: EVEngine | None = None,
+    ) -> None:
+        self.bus = bus or event_bus
+        if signal_engine is None:
+>           raise RuntimeError(
+                "SignalManager requires injected SignalEngine from LifecycleManager."
+            )
+E           RuntimeError: SignalManager requires injected SignalEngine from LifecycleManager.
+
+backend_v2\layer7_signals\signal_manager.py:52: RuntimeError
+=========================== short test summary info ===========================
+FAILED backend_v2/tests/test_layer6_probability.py::test_probability_engine_calculates_probability - RuntimeError: ProbabilityEngine(registry=...) must be injected by LifecycleManager
+FAILED backend_v2/tests/test_layer6_probability.py::test_probability_manager_publishes_probability_event - RuntimeError: ProbabilityManager requires an injected ProbabilityEngine from LifecycleManager.
+FAILED backend_v2/tests/test_layer6_probability.py::test_runtime_initialization_registers_layer6_services - AssertionError: assert 'NOT_STARTED' == 'READY'
+  
+  - READY
+  + NOT_STARTED
+FAILED backend_v2/tests/test_layer6_probability.py::test_dependency_container_providers - RuntimeError: ProbabilityManager requires an injected ProbabilityEngine from LifecycleManager.
+FAILED backend_v2/tests/test_layer7_signals.py::test_entry_signal_generates_buy - AssertionError: assert 'NEUTRAL' == 'BUY'
+  
+  - BUY
+  + NEUTRAL
+FAILED backend_v2/tests/test_layer7_signals.py::test_entry_signal_generates_sell - AssertionError: assert 'NEUTRAL' == 'SELL'
+  
+  - SELL
+  + NEUTRAL
+FAILED backend_v2/tests/test_layer7_signals.py::test_signal_engine_generates_signal - RuntimeError: SignalEngine requires injected EntrySignal.
+FAILED backend_v2/tests/test_layer7_signals.py::test_signal_manager_subscribes_and_publishes - RuntimeError: SignalManager requires injected SignalEngine from LifecycleManager.
+FAILED backend_v2/tests/test_layer7_signals.py::test_runtime_initialization_registers_layer7_services - AssertionError: assert 'NOT_STARTED' == 'READY'
+  
+  - READY
+  + NOT_STARTED
+FAILED backend_v2/tests/test_layer7_signals.py::test_dependency_container_providers - RuntimeError: SignalManager requires injected SignalEngine from LifecycleManager.
+======================= 10 failed, 14 passed in 11.07s ========================
+

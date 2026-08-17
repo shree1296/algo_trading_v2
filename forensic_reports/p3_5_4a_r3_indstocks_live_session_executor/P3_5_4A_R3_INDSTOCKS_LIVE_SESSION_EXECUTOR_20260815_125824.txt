@@ -1,0 +1,32 @@
+
+====================================================================================
+ROMALA AI TRADING — P3-5.4A-R3 INDSTOCKS LIVE SESSION EXECUTOR
+====================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment : C:\Users\Romala\algo_trading_v2\.env
+Price WS URL : wss://ws-prices.indstocks.com/api/v1/ws/prices
+Started UTC : 2026-08-15T12:58:24.134764+00:00
+
+====================================================================================
+1. TARGET VALIDATION
+====================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+
+====================================================================================
+2. TOKEN CONFIGURATION
+====================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN configured.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = c0b74457f8cb
+
+====================================================================================
+3. LIVE MARKET SESSION GATE
+====================================================================================
+CURRENT_IST = 2026-08-15T18:28:24.134764+05:30
+INITIAL_MARKET_STATE = WEEKEND
+[BLOCKED] Next market session is beyond configured wait limit.
+P3-5.4A-R3 STATUS: WAITING_FOR_LIVE_SESSION
+Completed UTC : 2026-08-15T12:58:24.134764+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_4a_r3_indstocks_live_session_executor\P3_5_4A_R3_INDSTOCKS_LIVE_SESSION_EXECUTOR_20260815_125824.txt

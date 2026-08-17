@@ -90,12 +90,12 @@ class RuntimeValidator:
             try:
                 service = self._registry.get(service_key)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in runtime_validator.py:92 function=<module>")
         if service is None and self._container is not None:
             try:
                 service = self._container.resolve(service_key)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in runtime_validator.py:97 function=<module>")
         return service
 
     def _get_eventbus_subscribers(self) -> dict[str, list[Any]]:
@@ -142,7 +142,7 @@ class RuntimeValidator:
                             except (ValueError, AttributeError):
                                 pass
                 except Exception:
-                    pass
+                    logger.exception("P3-1: suppressed exception in runtime_validator.py:144 function=<module>")
         return subscribed_events
 
     def validate_layer(self, layer_def: dict[str, Any]) -> LayerValidationResult:

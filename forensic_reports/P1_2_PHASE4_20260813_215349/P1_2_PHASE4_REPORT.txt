@@ -1,0 +1,679 @@
+====================================================================================================
+ROMALA AI TRADING — P1-2 PHASE 4
+CANONICAL LAYER 5/6/7 RUNTIME RESOLVER
+====================================================================================================
+Repository : C:\Users\Romala\algo_trading_v2
+Backend    : C:\Users\Romala\algo_trading_v2\backend_v2
+Tests      : C:\Users\Romala\algo_trading_v2\backend_v2\tests
+Run        : C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE4_20260813_215349
+
+CONTROL RULES
+- Production source will NOT be modified.
+- LifecycleManager will NOT be modified.
+- DI guards will NOT be weakened.
+- EntrySignal BUY/SELL behavior will NOT be modified.
+- Test files are modified only after canonical runtime proof.
+- Ambiguous composition causes an immediate ABORT.
+
+====================================================================================================
+STEP 1 — DISCOVERING CANONICAL LIFECYCLE
+====================================================================================================
+[AST ERROR] b1_lineage_gitgrep_audit.py: invalid syntax. Perhaps you forgot a comma? (b1_lineage_gitgrep_audit.py, line 67)
+[AST ERROR] scripts\consolidate.py: unterminated triple-quoted string literal (detected at line 248) (consolidate.py, line 8)
+backend_v2\core\application.py:144 LifecycleManager
+backend_v2\core\application_lifecycle.py:44 ApplicationLifecycle
+backend_v2\tests\debug_eventbus_subscriptions.py:96 LifecycleManager
+backend_v2\tests\debug_eventbus_subscriptions.py:105 LifecycleManager
+backend_v2\tests\debug_phase3_dataflow.py:25 LifecycleManager
+backend_v2\tests\test_backtest_phase1.py:14 LifecycleManager
+backend_v2\tests\test_backtest_phase2.py:16 LifecycleManager
+backend_v2\tests\test_backtest_phase3.py:71 LifecycleManager
+backend_v2\tests\test_broker_compat.py:133 LifecycleManager
+backend_v2\tests\test_deterministic_replay.py:50 LifecycleManager
+backend_v2\tests\test_eventbus_integrity.py:78 LifecycleManager
+backend_v2\tests\test_eventbus_integrity.py:90 LifecycleManager
+backend_v2\tests\test_eventbus_integrity.py:193 LifecycleManager
+backend_v2\tests\test_eventbus_integrity.py:220 LifecycleManager
+backend_v2\tests\test_eventbus_integrity.py:131 LifecycleManager
+backend_v2\tests\test_execution_metadata_integrity.py:84 LifecycleManager
+backend_v2\tests\test_layer10_outcomes.py:95 LifecycleManager
+backend_v2\tests\test_layer11_analytics.py:94 LifecycleManager
+backend_v2\tests\test_layer12_patterns.py:111 LifecycleManager
+backend_v2\tests\test_layer13_library.py:45 LifecycleManager
+backend_v2\tests\test_layer14_learning.py:52 LifecycleManager
+backend_v2\tests\test_layer15_governance.py:23 LifecycleManager
+backend_v2\tests\test_layer16_explainability.py:23 LifecycleManager
+backend_v2\tests\test_layer17_strategy.py:22 LifecycleManager
+backend_v2\tests\test_layer18_portfolio.py:17 LifecycleManager
+backend_v2\tests\test_layer19_capital.py:19 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:33 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:40 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:58 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:71 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:83 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:103 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:123 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:136 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:149 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:163 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:181 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:195 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:207 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:221 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:234 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:246 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:259 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:274 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:288 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:312 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:330 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:351 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:366 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:380 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:409 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:429 LifecycleManager
+backend_v2\tests\test_layer1_runtime.py:444 LifecycleManager
+backend_v2\tests\test_layer20_market_memory.py:18 LifecycleManager
+backend_v2\tests\test_layer21_research.py:18 LifecycleManager
+backend_v2\tests\test_layer2_runtime.py:20 LifecycleManager
+backend_v2\tests\test_layer2_runtime.py:40 LifecycleManager
+backend_v2\tests\test_layer2_runtime.py:57 LifecycleManager
+backend_v2\tests\test_layer2_runtime.py:91 LifecycleManager
+backend_v2\tests\test_layer2_runtime.py:112 LifecycleManager
+backend_v2\tests\test_layer2_runtime.py:125 LifecycleManager
+backend_v2\tests\test_layer3_optionchain.py:25 LifecycleManager
+backend_v2\tests\test_layer3_optionchain.py:85 LifecycleManager
+backend_v2\tests\test_layer4_features.py:165 LifecycleManager
+backend_v2\tests\test_layer5_scanners.py:181 LifecycleManager
+backend_v2\tests\test_layer6_probability.py:67 LifecycleManager
+backend_v2\tests\test_layer7_signals.py:137 LifecycleManager
+backend_v2\tests\test_layer8_execution.py:73 LifecycleManager
+backend_v2\tests\test_layer8_risk.py:58 LifecycleManager
+backend_v2\tests\test_mock_market_mode.py:25 LifecycleManager
+backend_v2\tests\test_phase2c_b5_entry_contract.py:128 LifecycleManager
+backend_v2\tests\test_phase2c_b6_outcome_runtime_wiring.py:42 LifecycleManager
+backend_v2\tests\test_pipeline.py:70 LifecycleManager
+backend_v2\tests\test_pipeline.py:106 LifecycleManager
+backend_v2\tests\test_pipeline_data_consistency.py:117 LifecycleManager
+backend_v2\tests\test_production_readiness.py:177 LifecycleManager
+backend_v2\tests\test_repository_dependency_integrity.py:28 LifecycleManager
+backend_v2\tests\test_runtime_object_graph.py:20 LifecycleManager
+backend_v2\tests\test_runtime_object_graph.py:44 LifecycleManager
+backend_v2\tests\test_runtime_object_graph.py:71 LifecycleManager
+backend_v2\tests\test_scanner_compat.py:167 LifecycleManager
+backend_v2\tests\test_scanner_compat.py:186 LifecycleManager
+backend_v2\tests\test_scanner_compat.py:214 LifecycleManager
+backend_v2\tests\test_shadow_trading.py:19 LifecycleManager
+backend_v2\tests\test_shutdown_lifecycle.py:48 LifecycleManager
+backend_v2\tests\test_signal_compat.py:7 LifecycleManager
+backend_v2\tests\priority8_logging\test_duplicate_logs.py:15 LifecycleManager
+backend_v2\tests\priority8_logging\test_execution_trace.py:15 LifecycleManager
+backend_v2\tests\priority8_logging\test_missing_logs.py:15 LifecycleManager
+backend_v2\tests\priority8_logging\test_pipeline_logging.py:17 LifecycleManager
+backend_v2\tests\priority9_cleanup\test_shutdown_cleanup.py:30 LifecycleManager
+backend_v2\tests\priority9_cleanup\test_shutdown_cleanup.py:58 LifecycleManager
+backend_v2\tests\priority9_cleanup\test_shutdown_cleanup.py:62 LifecycleManager
+forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer5_scanners.py:181 LifecycleManager
+forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer6_probability.py:67 LifecycleManager
+forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer7_signals.py:137 LifecycleManager
+tools\audit_scanner_singleton.py:47 LifecycleManager
+
+====================================================================================================
+STEP 2 — DISCOVERING BOOTSTRAP
+====================================================================================================
+[AST ERROR] b1_lineage_gitgrep_audit.py: invalid syntax. Perhaps you forgot a comma? (b1_lineage_gitgrep_audit.py, line 67)
+[AST ERROR] scripts\consolidate.py: unterminated triple-quoted string literal (detected at line 248) (consolidate.py, line 8)
+debug_full_pipeline.py:56 initialize
+debug_full_pipeline2.py:61 initialize
+debug_full_pipeline2.py:65 initialize
+diag_layer6_independence.py:66 initialize
+diag_layer6_independence.py:129 initialize
+test_auto_execution.py:9 initialize
+test_order_lifecycle.py:49 initialize
+b9_manual_backups\P1_1_PROTECTED_SNAPSHOT_20260813_210656\backend_v2\layer6_probability\probability_engine.py:73 initialize
+b9_manual_backups\P1_1_PROTECTED_SNAPSHOT_20260813_210656\backend_v2\layer6_probability\probability_engine.py:74 initialize
+b9_manual_backups\P1_1_PROTECTED_SNAPSHOT_20260813_210656\backend_v2\layer6_probability\probability_runtime.py:39 initialize
+b9_manual_backups\P1_1_PROTECTED_SNAPSHOT_20260813_210656\backend_v2\layer6_probability\scoring_engine.py:79 initialize
+b9_manual_backups\P1_1_PROTECTED_SNAPSHOT_20260813_210656\backend_v2\layer6_probability\scoring_engine.py:37 initialize
+b9_manual_backups\P1_1_PROTECTED_SNAPSHOT_20260813_210656\backend_v2\layer7_signals\signal_runtime.py:39 initialize
+b9_manual_backups\P1_1_PROTECTED_SNAPSHOT_20260813_210656\backend_v2\layer9_execution\execution_runtime.py:13 initialize
+backend_v2\core\application.py:151 bootstrap
+backend_v2\core\application.py:102 initialize
+backend_v2\core\application.py:235 initialize
+backend_v2\core\application.py:252 initialize
+backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:505 initialize
+backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:844 initialize
+backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1455 initialize
+backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1470 initialize
+backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1495 initialize
+backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:533 initialize
+backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1515 initialize
+backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:384 initialize
+backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:505 initialize
+backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:844 initialize
+backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1455 initialize
+backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1470 initialize
+backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1495 initialize
+backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:533 initialize
+backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1515 initialize
+backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:384 initialize
+backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:505 initialize
+backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:844 initialize
+backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1455 initialize
+backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1470 initialize
+backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1495 initialize
+backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:533 initialize
+backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1515 initialize
+backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:384 initialize
+backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:505 initialize
+backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:844 initialize
+backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1455 initialize
+backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1470 initialize
+backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1495 initialize
+backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:533 initialize
+backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1515 initialize
+backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:384 initialize
+backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:505 initialize
+backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:844 initialize
+backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1455 initialize
+backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1470 initialize
+backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1495 initialize
+backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:533 initialize
+backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1515 initialize
+backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:384 initialize
+backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:505 initialize
+backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:844 initialize
+backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1452 initialize
+backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1467 initialize
+backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1492 initialize
+backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:533 initialize
+backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1512 initialize
+backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:384 initialize
+backend_v2\core\lifecycle.py:505 initialize
+backend_v2\core\lifecycle.py:844 initialize
+backend_v2\core\lifecycle.py:1026 initialize
+backend_v2\core\lifecycle.py:1072 initialize
+backend_v2\core\lifecycle.py:1461 initialize
+backend_v2\core\lifecycle.py:1476 initialize
+backend_v2\core\lifecycle.py:1502 initialize
+backend_v2\core\lifecycle.py:1516 initialize
+backend_v2\core\lifecycle.py:533 initialize
+backend_v2\core\lifecycle.py:1527 initialize
+backend_v2\core\lifecycle.py:384 initialize
+backend_v2\core\performance_timer.py:99 initialize
+backend_v2\core\underlying_registry.py:105 initialize
+backend_v2\core\underlying_registry.py:292 initialize
+backend_v2\core\underlying_registry.py:316 initialize
+backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:505 initialize
+backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:844 initialize
+backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1443 initialize
+backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1458 initialize
+backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1483 initialize
+backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:533 initialize
+backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1503 initialize
+backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:384 initialize
+backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:505 initialize
+backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:844 initialize
+backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1443 initialize
+backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1458 initialize
+backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1483 initialize
+backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:533 initialize
+backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1503 initialize
+backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:384 initialize
+backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:505 initialize
+backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:844 initialize
+backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1443 initialize
+backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1458 initialize
+backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1483 initialize
+backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:533 initialize
+backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1503 initialize
+backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:384 initialize
+backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:505 initialize
+backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:844 initialize
+backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1443 initialize
+backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1458 initialize
+backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1483 initialize
+backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:533 initialize
+backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1503 initialize
+backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:384 initialize
+backend_v2\layer11_analytics\analytics_runtime.py:18 initialize
+backend_v2\layer12_patterns\pattern_runtime.py:21 initialize
+backend_v2\layer1_market\market_feed.py:85 initialize
+backend_v2\layer2_runtime\startup_pipeline.py:27 initialize
+backend_v2\layer3_optionchain\option_chain_manager.py:25 initialize
+backend_v2\layer3_optionchain\option_chain_manager.py:26 initialize
+backend_v2\layer5_scanners\scanner_manager.py:119 initialize
+backend_v2\layer5_scanners\scanner_manager.py:128 initialize
+backend_v2\layer5_scanners\scanner_runtime.py:20 initialize
+backend_v2\layer6_probability\probability_engine.py:73 initialize
+backend_v2\layer6_probability\probability_engine.py:74 initialize
+backend_v2\layer6_probability\probability_runtime.py:39 initialize
+backend_v2\layer6_probability\scoring_engine.py:79 initialize
+backend_v2\layer6_probability\scoring_engine.py:37 initialize
+backend_v2\layer7_signals\signal_runtime.py:39 initialize
+backend_v2\layer8_risk\liquidity_runtime.py:22 initialize
+backend_v2\layer8_risk\risk_runtime.py:63 initialize
+backend_v2\layer9_execution\execution_runtime.py:13 initialize
+backend_v2\market_intelligence\breadth_runtime.py:38 initialize
+backend_v2\market_intelligence\breadth_runtime.py:39 initialize
+backend_v2\market_intelligence\composite_runtime.py:25 initialize
+backend_v2\market_intelligence\heatmap_manager.py:56 initialize
+backend_v2\market_intelligence\heatmap_runtime.py:25 initialize
+backend_v2\market_intelligence\industry_ranking_manager.py:57 initialize
+backend_v2\market_intelligence\industry_ranking_runtime.py:25 initialize
+backend_v2\market_intelligence\market_commentary_runtime.py:25 initialize
+backend_v2\market_intelligence\market_leaders_runtime.py:25 initialize
+backend_v2\market_intelligence\money_flow_manager.py:55 initialize
+backend_v2\market_intelligence\money_flow_runtime.py:25 initialize
+backend_v2\market_intelligence\regime_runtime.py:22 initialize
+backend_v2\market_intelligence\relative_strength_manager.py:56 initialize
+backend_v2\market_intelligence\relative_strength_runtime.py:25 initialize
+backend_v2\market_intelligence\sector_rotation_manager.py:65 initialize
+backend_v2\market_intelligence\sector_rotation_runtime.py:25 initialize
+backend_v2\tests\debug_eventbus_subscriptions.py:97 bootstrap
+backend_v2\tests\debug_eventbus_subscriptions.py:106 bootstrap
+backend_v2\tests\debug_phase3_dataflow.py:26 bootstrap
+backend_v2\tests\test_debug_scanner_router.py:20 initialize
+backend_v2\tests\test_deterministic_replay.py:51 bootstrap
+backend_v2\tests\test_eventbus_integrity.py:79 bootstrap
+backend_v2\tests\test_eventbus_integrity.py:91 bootstrap
+backend_v2\tests\test_eventbus_integrity.py:194 bootstrap
+backend_v2\tests\test_eventbus_integrity.py:206 bootstrap
+backend_v2\tests\test_eventbus_integrity.py:221 bootstrap
+backend_v2\tests\test_eventbus_integrity.py:132 bootstrap
+backend_v2\tests\test_execution_metadata_integrity.py:85 bootstrap
+backend_v2\tests\test_layer10_outcomes.py:69 initialize
+backend_v2\tests\test_layer10_outcomes.py:100 bootstrap
+backend_v2\tests\test_layer11_analytics.py:71 initialize
+backend_v2\tests\test_layer11_analytics.py:99 bootstrap
+backend_v2\tests\test_layer12_patterns.py:63 initialize
+backend_v2\tests\test_layer12_patterns.py:92 initialize
+backend_v2\tests\test_layer12_patterns.py:116 bootstrap
+backend_v2\tests\test_layer13_library.py:19 initialize
+backend_v2\tests\test_layer13_library.py:50 bootstrap
+backend_v2\tests\test_layer14_learning.py:37 initialize
+backend_v2\tests\test_layer14_learning.py:57 bootstrap
+backend_v2\tests\test_layer15_governance.py:28 bootstrap
+backend_v2\tests\test_layer16_explainability.py:28 bootstrap
+backend_v2\tests\test_layer17_strategy.py:27 bootstrap
+backend_v2\tests\test_layer17_strategy.py:83 initialize
+backend_v2\tests\test_layer18_portfolio.py:22 bootstrap
+backend_v2\tests\test_layer18_portfolio.py:95 initialize
+backend_v2\tests\test_layer19_capital.py:24 bootstrap
+backend_v2\tests\test_layer1_runtime.py:44 bootstrap
+backend_v2\tests\test_layer1_runtime.py:62 bootstrap
+backend_v2\tests\test_layer1_runtime.py:75 bootstrap
+backend_v2\tests\test_layer1_runtime.py:87 bootstrap
+backend_v2\tests\test_layer1_runtime.py:107 bootstrap
+backend_v2\tests\test_layer1_runtime.py:127 bootstrap
+backend_v2\tests\test_layer1_runtime.py:140 bootstrap
+backend_v2\tests\test_layer1_runtime.py:153 bootstrap
+backend_v2\tests\test_layer1_runtime.py:167 bootstrap
+backend_v2\tests\test_layer1_runtime.py:185 bootstrap
+backend_v2\tests\test_layer1_runtime.py:199 bootstrap
+backend_v2\tests\test_layer1_runtime.py:211 bootstrap
+backend_v2\tests\test_layer1_runtime.py:225 bootstrap
+backend_v2\tests\test_layer1_runtime.py:238 bootstrap
+backend_v2\tests\test_layer1_runtime.py:250 bootstrap
+backend_v2\tests\test_layer1_runtime.py:263 bootstrap
+backend_v2\tests\test_layer1_runtime.py:278 bootstrap
+backend_v2\tests\test_layer1_runtime.py:292 bootstrap
+backend_v2\tests\test_layer1_runtime.py:316 bootstrap
+backend_v2\tests\test_layer1_runtime.py:334 bootstrap
+backend_v2\tests\test_layer1_runtime.py:355 bootstrap
+backend_v2\tests\test_layer1_runtime.py:370 bootstrap
+backend_v2\tests\test_layer1_runtime.py:384 bootstrap
+backend_v2\tests\test_layer1_runtime.py:413 bootstrap
+backend_v2\tests\test_layer1_runtime.py:433 bootstrap
+backend_v2\tests\test_layer1_runtime.py:448 bootstrap
+backend_v2\tests\test_layer20_market_memory.py:23 bootstrap
+backend_v2\tests\test_layer21_research.py:23 bootstrap
+backend_v2\tests\test_layer2_runtime.py:25 bootstrap
+backend_v2\tests\test_layer2_runtime.py:44 bootstrap
+backend_v2\tests\test_layer2_runtime.py:61 bootstrap
+backend_v2\tests\test_layer2_runtime.py:67 initialize
+backend_v2\tests\test_layer2_runtime.py:95 bootstrap
+backend_v2\tests\test_layer2_runtime.py:116 bootstrap
+backend_v2\tests\test_layer2_runtime.py:129 bootstrap
+backend_v2\tests\test_layer3_optionchain.py:29 bootstrap
+backend_v2\tests\test_layer3_optionchain.py:89 bootstrap
+backend_v2\tests\test_layer4_features.py:111 initialize
+backend_v2\tests\test_layer4_features.py:170 bootstrap
+backend_v2\tests\test_layer5_scanners.py:51 initialize
+backend_v2\tests\test_layer5_scanners.py:93 initialize
+backend_v2\tests\test_layer5_scanners.py:186 bootstrap
+backend_v2\tests\test_layer6_probability.py:55 initialize
+backend_v2\tests\test_layer6_probability.py:72 bootstrap
+backend_v2\tests\test_layer7_signals.py:125 initialize
+backend_v2\tests\test_layer7_signals.py:142 bootstrap
+backend_v2\tests\test_layer8_execution.py:61 initialize
+backend_v2\tests\test_layer8_execution.py:78 bootstrap
+backend_v2\tests\test_layer8_risk.py:46 initialize
+backend_v2\tests\test_layer8_risk.py:63 bootstrap
+backend_v2\tests\test_mock_market_mode.py:26 bootstrap
+backend_v2\tests\test_phase2c_b1_full_chain.py:236 initialize
+backend_v2\tests\test_phase2c_b1_full_chain.py:374 initialize
+backend_v2\tests\test_phase2c_b5_entry_contract.py:133 bootstrap
+backend_v2\tests\test_phase2c_b5_entry_contract.py:213 initialize
+backend_v2\tests\test_pipeline.py:71 bootstrap
+backend_v2\tests\test_pipeline.py:107 bootstrap
+backend_v2\tests\test_pipeline_data_consistency.py:118 bootstrap
+backend_v2\tests\test_production_readiness.py:106 initialize
+backend_v2\tests\test_production_readiness.py:178 bootstrap
+backend_v2\tests\test_repository_dependency_integrity.py:33 bootstrap
+backend_v2\tests\test_runtime_object_graph.py:21 bootstrap
+backend_v2\tests\test_runtime_object_graph.py:45 bootstrap
+backend_v2\tests\test_runtime_object_graph.py:72 bootstrap
+backend_v2\tests\test_shadow_trading.py:24 bootstrap
+backend_v2\tests\engines\test_engine_contract.py:39 initialize
+backend_v2\tests\engines\test_engine_contract.py:45 initialize
+backend_v2\tests\engines\test_engine_contract.py:52 initialize
+backend_v2\tests\engines\test_engine_contract.py:60 initialize
+backend_v2\tests\engines\test_generic_adapter.py:16 initialize
+backend_v2\tests\priority6_failure\test_risk_failures.py:25 initialize
+backend_v2\tests\priority8_logging\test_duplicate_logs.py:16 bootstrap
+backend_v2\tests\priority8_logging\test_execution_trace.py:16 bootstrap
+backend_v2\tests\priority8_logging\test_missing_logs.py:16 bootstrap
+backend_v2\tests\priority8_logging\test_pipeline_logging.py:18 bootstrap
+backend_v2\tests\priority9_cleanup\test_shutdown_cleanup.py:34 bootstrap
+backend_v2\tests\priority9_cleanup\test_shutdown_cleanup.py:59 bootstrap
+backend_v2\tests\priority9_cleanup\test_shutdown_cleanup.py:63 bootstrap
+backend_v2\tests\production\production_pipeline_validator.py:240 initialize
+forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer5_scanners.py:51 initialize
+forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer5_scanners.py:93 initialize
+forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer5_scanners.py:186 bootstrap
+forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer6_probability.py:55 initialize
+forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer6_probability.py:72 bootstrap
+forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer7_signals.py:125 initialize
+forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer7_signals.py:142 bootstrap
+scripts\debug_option_chain_service.py:8 initialize
+scripts\validate_instrument_service.py:51 initialize
+tools\audit_scanner_singleton.py:49 bootstrap
+tools\smoke_engines.py:91 initialize
+
+====================================================================================================
+STEP 3 — SERVICE REGISTRATION
+====================================================================================================
+[AST ERROR] b1_lineage_gitgrep_audit.py: invalid syntax. Perhaps you forgot a comma? (b1_lineage_gitgrep_audit.py, line 67)
+[AST ERROR] scripts\consolidate.py: unterminated triple-quoted string literal (detected at line 248) (consolidate.py, line 8)
+
+probability_engine
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\tests\test_layer6_probability.py:85 container.register("probability_engine", ProbabilityEngine())
+  backend_v2\tests\test_scanner_compat.py:175 lifecycle.service_registry.register("probability_engine", object())
+  backend_v2\tests\test_scanner_compat.py:198 lifecycle.service_registry.register("probability_engine", SimpleNamespace())
+  backend_v2\tests\test_scanner_compat.py:222 lifecycle.service_registry.register("probability_engine", SimpleNamespace())
+  backend_v2\tests\priority6_failure\base_failure_test.py:41 self.service_registry.register("probability_engine", dummy_prob, overwrite=True)
+  backend_v2\tests\priority6_failure\base_failure_test.py:45 self.dependency_container.register("probability_engine", dummy_prob, overwrite=True)
+  forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer6_probability.py:85 container.register("probability_engine", ProbabilityEngine())
+
+signal_manager
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1484 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1485 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1484 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1485 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1484 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1485 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1484 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1485 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1484 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1485 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1481 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1482 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.py:1491 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.py:1492 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1472 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1473 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1472 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1473 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1472 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1473 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1472 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1473 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\tests\test_layer7_signals.py:155 container.register("signal_manager", SignalManager())
+  forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer7_signals.py:155 container.register("signal_manager", SignalManager())
+
+scanner_manager
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1447 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1448 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1447 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1448 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1447 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1448 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1447 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1448 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1447 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1448 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1444 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1445 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.py:1453 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.py:1454 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1435 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1436 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1435 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1436 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1435 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1436 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1435 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1436 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\tests\test_layer5_scanners.py:196 container.register("scanner_manager", ScannerManager())
+  backend_v2\tests\test_scanner_compat.py:203 lifecycle.dependency_container.register("scanner_manager", existing_manager)
+  backend_v2\tests\test_scanner_compat.py:227 lifecycle.service_registry.register("scanner_manager", existing_manager)
+  backend_v2\tests\test_scanner_compat.py:228 lifecycle.dependency_container.register("scanner_manager", existing_manager)
+  forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer5_scanners.py:196 container.register("scanner_manager", ScannerManager())
+
+signal_engine
+  b9_manual_backups\P1_1_PROTECTED_SNAPSHOT_20260813_210656\backend_v2\layer7_signals\signal_registry.py:45 self.register("signal_engine", engine)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\layer7_signals\signal_registry.py:45 self.register("signal_engine", engine)
+  backend_v2\tests\test_layer7_signals.py:156 container.register("signal_engine", SignalEngine())
+  backend_v2\tests\test_scanner_compat.py:176 lifecycle.service_registry.register("signal_engine", object())
+  backend_v2\tests\test_scanner_compat.py:199 lifecycle.service_registry.register("signal_engine", SimpleNamespace())
+  backend_v2\tests\test_scanner_compat.py:223 lifecycle.service_registry.register("signal_engine", SimpleNamespace())
+  forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer7_signals.py:156 container.register("signal_engine", SignalEngine())
+
+probability_manager
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1463 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1464 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1463 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1464 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1463 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1464 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1463 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1464 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1463 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1464 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1460 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1461 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.py:1469 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.py:1470 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1451 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1452 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1451 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1452 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1451 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1452 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1451 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1452 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\tests\test_layer6_probability.py:84 container.register("probability_manager", ProbabilityManager())
+  forensic_reports\P1_2_BACKUPS\20260813_214044\test_layer6_probability.py:84 container.register("probability_manager", ProbabilityManager())
+
+====================================================================================================
+STEP 4 — SERVICE RESOLUTION
+====================================================================================================
+
+probability_engine
+  b5_learning_consumption_runtime_audit.py:792 return container.resolve("probability_engine")
+  b5_learning_consumption_runtime_audit.py:923 r"container\.register\(\s*['\"]probability_engine['\"]\s*,\s*ProbabilityEngine\(\)\s*\)",
+  b5_learning_consumption_runtime_audit.py:924 "container.register(\"probability_engine\", canonical_probability_engine)",
+  backend_v2\core\dependencies.py:346 engine = container.resolve("probability_engine")
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:588 probability_engine = self.dependency_container.resolve("probability_engine")
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1434 probability_engine = self.service_registry.get("probability_engine")
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:588 probability_engine = self.dependency_container.resolve("probability_engine")
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1434 probability_engine = self.service_registry.get("probability_engine")
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:588 probability_engine = self.dependency_container.resolve("probability_engine")
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1434 probability_engine = self.service_registry.get("probability_engine")
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:588 probability_engine = self.dependency_container.resolve("probability_engine")
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:595 self.dependency_container.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:596 self.service_registry.register("probability_engine", probability_engine)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1434 probability_engine = self.service_registry.get("probability_engine")
+
+signal_manager
+  b5_learning_consumption_runtime_audit.py:813 return container.resolve("signal_manager")
+  b5_learning_consumption_runtime_audit.py:986 r"container\.register\(\s*['\"]signal_manager['\"]\s*,\s*SignalManager\(\)\s*\)",
+  b5_learning_consumption_runtime_audit.py:987 "container.register(\"signal_manager\", canonical_signal_manager)",
+  backend_v2\core\dependencies.py:364 service = container.resolve("signal_manager")
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1481 signal_manager = self.dependency_container.resolve("signal_manager")
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1484 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1485 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1578 svc = self.service_registry.get("signal_manager")
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1481 signal_manager = self.dependency_container.resolve("signal_manager")
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1484 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1485 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1578 svc = self.service_registry.get("signal_manager")
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1481 signal_manager = self.dependency_container.resolve("signal_manager")
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1484 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1485 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1578 svc = self.service_registry.get("signal_manager")
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1481 signal_manager = self.dependency_container.resolve("signal_manager")
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1484 self.dependency_container.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1485 self.service_registry.register("signal_manager", signal_manager)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1578 svc = self.service_registry.get("signal_manager")
+
+scanner_manager
+  backend_v2\core\dependencies.py:326 mgr = container.resolve("scanner_manager")
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1447 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1448 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1564 svc = self.service_registry.get("scanner_manager")
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1447 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1448 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1564 svc = self.service_registry.get("scanner_manager")
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1447 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1448 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1564 svc = self.service_registry.get("scanner_manager")
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1447 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1448 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1564 svc = self.service_registry.get("scanner_manager")
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1447 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1448 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1564 svc = self.service_registry.get("scanner_manager")
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1444 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1445 self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1561 svc = self.service_registry.get("scanner_manager")
+  backend_v2\core\lifecycle.py:1453 self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+
+signal_engine
+  b5_learning_consumption_runtime_audit.py:806 return container.resolve("signal_engine")
+  b5_learning_consumption_runtime_audit.py:992 r"container\.register\(\s*['\"]signal_engine['\"]\s*,\s*SignalEngine\(\)\s*\)",
+  b5_learning_consumption_runtime_audit.py:993 "container.register(\"signal_engine\", canonical_signal_engine)",
+  backend_v2\core\dependencies.py:374 engine = container.resolve("signal_engine")
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:639 signal_engine = self.dependency_container.resolve("signal_engine")
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1435 signal_engine = self.service_registry.get("signal_engine")
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:639 signal_engine = self.dependency_container.resolve("signal_engine")
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1435 signal_engine = self.service_registry.get("signal_engine")
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:639 signal_engine = self.dependency_container.resolve("signal_engine")
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1435 signal_engine = self.service_registry.get("signal_engine")
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:639 signal_engine = self.dependency_container.resolve("signal_engine")
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:647 self.dependency_container.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:648 self.service_registry.register("signal_engine", signal_engine)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1435 signal_engine = self.service_registry.get("signal_engine")
+
+probability_manager
+  b5_learning_consumption_runtime_audit.py:799 return container.resolve("probability_manager")
+  b5_learning_consumption_runtime_audit.py:917 r"container\.register\(\s*['\"]probability_manager['\"]\s*,\s*ProbabilityManager\(\)\s*\)",
+  b5_learning_consumption_runtime_audit.py:918 "container.register(\"probability_manager\", canonical_probability_manager)",
+  backend_v2\core\dependencies.py:336 service = container.resolve("probability_manager")
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1460 prob_manager = self.dependency_container.resolve("probability_manager")
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1463 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1464 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1571 svc = self.service_registry.get("probability_manager")
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1460 prob_manager = self.dependency_container.resolve("probability_manager")
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1463 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1464 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1571 svc = self.service_registry.get("probability_manager")
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1460 prob_manager = self.dependency_container.resolve("probability_manager")
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1463 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1464 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1571 svc = self.service_registry.get("probability_manager")
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1460 prob_manager = self.dependency_container.resolve("probability_manager")
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1463 self.dependency_container.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1464 self.service_registry.register("probability_manager", prob_manager)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1571 svc = self.service_registry.get("probability_manager")
+
+====================================================================================================
+STEP 5 — EXISTING RUNTIME FIXTURES
+====================================================================================================
+[NONE]
+
+====================================================================================================
+CANONICAL RUNTIME PROOF
+====================================================================================================
+[PASS] lifecycle constructions: 97
+[PASS] bootstrap/initialize calls: 267
+[PASS] registration evidence exists for all Layer 5/6/7 target services.
+[PASS] runtime resolution evidence exists.
+[INFO] no runtime-aware pytest fixture found.
+Canonical runtime will therefore be obtained through LifecycleManager in a controlled test fixture.
+
+RUNTIME PROOF: FAIL
+REASON: Lifecycle construction is too fragmented to safely infer a canonical runtime fixture.
+
+====================================================================================================
+P1-2 PHASE 4 ABORTED
+====================================================================================================
+No safe canonical runtime composition was proven.
+NO TEST FILES WERE MODIFIED.

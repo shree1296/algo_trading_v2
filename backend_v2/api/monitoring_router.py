@@ -327,7 +327,7 @@ def runtime_health() -> dict[str, Any]:
             import gc as gc_module
             gc_count = gc_module.get_count()[0]
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in monitoring_router.py:329 function=<module>")
     except Exception:
         memory_mb = 0.0
         cpu_percent = 0.0
@@ -438,7 +438,7 @@ def scheduler_status() -> dict[str, Any]:
         from backend_v2.core.dependencies import get_scheduler
         scheduler_svc = get_scheduler()
     except Exception:
-        pass
+        logger.exception("P3-1: suppressed exception in monitoring_router.py:440 function=<module>")
 
     if scheduler_svc is not None:
         status = scheduler_svc.get_status()
@@ -488,7 +488,7 @@ def broker_connectivity() -> dict[str, Any]:
                 margin = float(margins.get("available", margins.get("net", 0)))
                 available_funds = float(margins.get("cash", margins.get("available", 0)))
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in monitoring_router.py:490 function=<module>")
 
     exec_mgr = _get_execution_manager()
     orders_today = 0
@@ -500,7 +500,7 @@ def broker_connectivity() -> dict[str, Any]:
                 orders_today = len(orders)
                 rejected_orders = sum(1 for o in orders if isinstance(o, dict) and o.get("status") == "REJECTED")
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in monitoring_router.py:502 function=<module>")
 
     return {
         "status": "ok",
@@ -621,7 +621,7 @@ def get_logs(
                         "correlationId": cid,
                     })
     except Exception:
-        pass
+        logger.exception("P3-1: suppressed exception in monitoring_router.py:623 function=<module>")
 
     if not logs:
         return {
@@ -689,7 +689,7 @@ def latency_metrics() -> dict[str, Any]:
         from backend_v2.core.dependencies import get_processing_latency
         processing_latency = get_processing_latency()
     except Exception:
-        pass
+        logger.exception("P3-1: suppressed exception in monitoring_router.py:691 function=<module>")
 
     pipeline_total = None
     if feed_latency is not None and processing_latency is not None:
@@ -795,7 +795,7 @@ def system_alerts() -> dict[str, Any]:
                 "resolved": False,
             })
     except Exception:
-        pass
+        logger.exception("P3-1: suppressed exception in monitoring_router.py:797 function=<module>")
 
     sorted_alerts = sorted(alerts, key=lambda a: a.get("severity", ""))
     return {

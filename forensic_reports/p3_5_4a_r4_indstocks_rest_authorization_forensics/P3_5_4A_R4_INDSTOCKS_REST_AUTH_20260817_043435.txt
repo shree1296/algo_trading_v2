@@ -1,0 +1,256 @@
+
+==========================================================================================
+ROMALA AI TRADING — P3-5.4A-R4 INDSTOCKS REST AUTHORIZATION FORENSICS
+==========================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment : C:\Users\Romala\algo_trading_v2\.env
+API base URL : https://api.indstocks.com
+Started UTC : 2026-08-17T04:34:35.710562+00:00
+Current IST : 2026-08-17T10:04:35.710562+05:30
+
+==========================================================================================
+1. TARGET VALIDATION
+==========================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+
+==========================================================================================
+2. TOKEN CONFIGURATION
+==========================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN configured.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = c0b74457f8cb
+
+==========================================================================================
+3. MARKET SESSION
+==========================================================================================
+CURRENT_IST = 2026-08-17T10:04:35.711561+05:30
+[PASS] NSE/BSE live market window.
+
+==========================================================================================
+4. SAFETY BOUNDARY
+==========================================================================================
+[PASS] GET only.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No WebSocket.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] No broker adapter instantiation.
+[PASS] No production source modification.
+[PASS] Zerodha untouched.
+
+==========================================================================================
+5. AUTHENTICATION BASELINE — USER PROFILE
+==========================================================================================
+
+==========================================================================================
+TEST — PROFILE_RAW_AUTH
+==========================================================================================
+METHOD = GET
+PATH = /user/profile
+AUTHORIZATION = raw token
+ADDITIONAL_HEADERS = {}
+HTTP_STATUS = 401
+LATENCY_MS = 502.75
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 90
+CLASSIFICATION = NON_200
+SANITIZED_RESPONSE = {
+  "status_code": 401,
+  "content_type": "application/json; charset=utf-8",
+  "content_length": 90,
+  "json": {
+    "error_type": "TokenException",
+    "message": "Unable to validate user token",
+    "status": "error"
+  }
+}
+
+==========================================================================================
+6. FUNDS AUTHENTICATION BASELINE
+==========================================================================================
+
+==========================================================================================
+TEST — FUNDS_RAW_AUTH
+==========================================================================================
+METHOD = GET
+PATH = /funds
+AUTHORIZATION = raw token
+ADDITIONAL_HEADERS = {}
+HTTP_STATUS = 401
+LATENCY_MS = 421.88
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 90
+CLASSIFICATION = NON_200
+SANITIZED_RESPONSE = {
+  "status_code": 401,
+  "content_type": "application/json; charset=utf-8",
+  "content_length": 90,
+  "json": {
+    "error_type": "TokenException",
+    "message": "Unable to validate user token",
+    "status": "error"
+  }
+}
+
+==========================================================================================
+7. LTP — RAW AUTHORIZATION
+==========================================================================================
+
+==========================================================================================
+TEST — LTP_RAW_AUTH
+==========================================================================================
+METHOD = GET
+PATH = /market/quotes/ltp
+PARAMETERS = {"scrip-codes":"NSE_2885"}
+AUTHORIZATION = raw token
+ADDITIONAL_HEADERS = {}
+HTTP_STATUS = 403
+LATENCY_MS = 397.63
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 141
+CLASSIFICATION = NON_200
+SANITIZED_RESPONSE = {
+  "status_code": 403,
+  "content_type": "application/json; charset=utf-8",
+  "content_length": 141,
+  "json": {
+    "message": "The provided access_token is either incorrect, expired, or has been revoked. The user needs to re-authenticate.",
+    "success": false
+  }
+}
+
+==========================================================================================
+8. LTP — RAW AUTH + API-VERSION
+==========================================================================================
+
+==========================================================================================
+TEST — LTP_RAW_AUTH_API_VERSION
+==========================================================================================
+METHOD = GET
+PATH = /market/quotes/ltp
+PARAMETERS = {"scrip-codes":"NSE_2885"}
+AUTHORIZATION = raw token
+ADDITIONAL_HEADERS = {"API-Version": "v1"}
+HTTP_STATUS = 403
+LATENCY_MS = 448.52
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 141
+CLASSIFICATION = NON_200
+SANITIZED_RESPONSE = {
+  "status_code": 403,
+  "content_type": "application/json; charset=utf-8",
+  "content_length": 141,
+  "json": {
+    "message": "The provided access_token is either incorrect, expired, or has been revoked. The user needs to re-authenticate.",
+    "success": false
+  }
+}
+
+==========================================================================================
+9. FULL QUOTE — RAW AUTHORIZATION
+==========================================================================================
+
+==========================================================================================
+TEST — FULL_QUOTE_RAW_AUTH
+==========================================================================================
+METHOD = GET
+PATH = /market/quotes/full
+PARAMETERS = {"scrip-codes":"NSE_2885"}
+AUTHORIZATION = raw token
+ADDITIONAL_HEADERS = {}
+HTTP_STATUS = 403
+LATENCY_MS = 415.66
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 141
+CLASSIFICATION = NON_200
+SANITIZED_RESPONSE = {
+  "status_code": 403,
+  "content_type": "application/json; charset=utf-8",
+  "content_length": 141,
+  "json": {
+    "message": "The provided access_token is either incorrect, expired, or has been revoked. The user needs to re-authenticate.",
+    "success": false
+  }
+}
+
+==========================================================================================
+10. MARKET DEPTH — RAW AUTHORIZATION
+==========================================================================================
+
+==========================================================================================
+TEST — MARKET_DEPTH_RAW_AUTH
+==========================================================================================
+METHOD = GET
+PATH = /market/quotes/mkt
+PARAMETERS = {"scrip-codes":"NSE_2885"}
+AUTHORIZATION = raw token
+ADDITIONAL_HEADERS = {}
+HTTP_STATUS = 403
+LATENCY_MS = 420.18
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 141
+CLASSIFICATION = NON_200
+SANITIZED_RESPONSE = {
+  "status_code": 403,
+  "content_type": "application/json; charset=utf-8",
+  "content_length": 141,
+  "json": {
+    "message": "The provided access_token is either incorrect, expired, or has been revoked. The user needs to re-authenticate.",
+    "success": false
+  }
+}
+
+==========================================================================================
+11. AUTHORIZATION CROSS-ENDPOINT MATRIX
+==========================================================================================
+[FAIL] profile = HTTP 401
+[FAIL] funds = HTTP 401
+[FAIL] ltp_raw = HTTP 403
+[FAIL] ltp_api_version = HTTP 403
+[FAIL] full_quote = HTTP 403
+[FAIL] market_depth = HTTP 403
+
+==========================================================================================
+12. FORENSIC CLASSIFICATION
+==========================================================================================
+[FAIL] Token does not currently authenticate against /user/profile.
+[WARN] LTP remains unauthorized/non-200 under both tested transports.
+[CRITICAL] Cross-endpoint authentication failure detected.
+[ACTION] Do not continue WebSocket streaming investigation yet.
+
+==========================================================================================
+13. PRODUCTION ISOLATION
+==========================================================================================
+[PASS] No POST.
+[PASS] No order operation.
+[PASS] No order endpoint.
+[PASS] No WebSocket.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No repository.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] No production source modification.
+[PASS] Zerodha untouched.
+
+==========================================================================================
+14. FINAL DECISION
+==========================================================================================
+P3-5.4A-R4 STATUS: AUTHORIZATION_FAILURE
+NEXT: Resolve authentication/authorization before WebSocket scaling.
+DO NOT PROCEED TO P3-5.4B.
+
+==========================================================================================
+15. REPORT
+==========================================================================================
+Completed UTC : 2026-08-17T04:34:38.331953+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_4a_r4_indstocks_rest_authorization_forensics\P3_5_4A_R4_INDSTOCKS_REST_AUTH_20260817_043435.txt

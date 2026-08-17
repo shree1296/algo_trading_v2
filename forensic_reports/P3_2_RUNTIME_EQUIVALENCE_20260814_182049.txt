@@ -1,0 +1,283 @@
+
+====================================================================================================
+ROMALA AI TRADING — P3-2 RUNTIME BEHAVIORAL EQUIVALENCE VALIDATION
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T18:20:49.769933
+MODE: READ-ONLY RUNTIME VALIDATION
+Production modification: NONE
+Test modification: NONE
+Pytest execution: YES
+EventBus modification: NONE
+Layer 5 modification: NONE
+Layer 6 modification: NONE
+Layer 7 modification: NONE
+
+====================================================================================================
+1. FILE VALIDATION
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer12_patterns\feature_pattern_adapter.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py
+
+====================================================================================================
+2. PRODUCTION HASH BASELINE
+====================================================================================================
+feature_engine.py SHA256=d4a115dbc7c02ba57f37cd5e4e9dc978741799da1ee95bed74098a96ff15a286
+feature_pattern_adapter.py SHA256=362be5309d8e6a5cc8fbf80652e28b6a603d312207f0b5400c0be168c6ba8740
+
+====================================================================================================
+3. STATIC DELEGATION VERIFICATION
+====================================================================================================
+FeaturePatternAdapter.detect() calls=1
+LINE 1148: FeaturePatternAdapter.detect(vector, market_data or {})
+Active legacy _detect_patterns() calls=0
+[PASS] Adapter is the only active pattern call.
+
+====================================================================================================
+4. LEGACY IMPLEMENTATION PRESERVATION
+====================================================================================================
+[PASS] Legacy _detect_patterns() retained for equivalence testing.
+
+====================================================================================================
+5. RUNTIME COMPONENT LOAD
+====================================================================================================
+[PASS] FeatureEngine imported.
+[PASS] FeaturePatternAdapter imported.
+
+====================================================================================================
+6. DETERMINISTIC BEHAVIORAL FIXTURES
+====================================================================================================
+
+====================================================================================================
+7. LEGACY VS ADAPTER BEHAVIORAL EQUIVALENCE
+====================================================================================================
+[FAIL] empty: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] strong_momentum: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] moderate_momentum: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] magnet_near_spot: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] max_pain_clustering: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] volatility_expansion: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] bullish_flow: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] bearish_flow: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] volatility_squeeze: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] gamma_wall: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] long_buildup: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] short_buildup: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] long_unwinding: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] short_covering: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] oi_explosion: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] oi_collapse: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+[FAIL] combined: adapter raised NotImplementedError('P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.')
+
+====================================================================================================
+8. BEHAVIORAL SAFETY GATE
+====================================================================================================
+[FAIL] Behavioral equivalence failures=17
+[BLOCKED] P3-2 cannot proceed to legacy-method removal.
+
+====================================================================================================
+9. LAYER 4 PYTEST VALIDATION
+====================================================================================================
+COMMAND:
+C:\Users\Romala\algo_trading_v2\venv\Scripts\python.exe -m pytest backend_v2/tests/test_layer4_features.py -v --tb=short
+
+PYTEST OUTPUT
+----------------------------------------------------------------------------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.0, pluggy-1.6.0 -- C:\Users\Romala\algo_trading_v2\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Romala\algo_trading_v2
+configfile: pytest.ini
+plugins: anyio-4.13.0
+collecting ... collected 8 items
+
+backend_v2/tests/test_layer4_features.py::test_feature_engine_generates_indicator_features FAILED [ 12%]
+backend_v2/tests/test_layer4_features.py::test_feature_engine_exposes_parity_features_and_explanations FAILED [ 25%]
+backend_v2/tests/test_layer4_features.py::test_feature_service_persists_vectors FAILED [ 37%]
+backend_v2/tests/test_layer4_features.py::test_feature_manager_caches_and_publishes FAILED [ 50%]
+backend_v2/tests/test_layer4_features.py::test_feature_service_normalizes_flat_layer3_chain_rows FAILED [ 62%]
+backend_v2/tests/test_layer4_features.py::test_runtime_initialization_registers_layer4_services FAILED [ 75%]
+backend_v2/tests/test_layer4_features.py::test_dependency_container_providers PASSED [ 87%]
+backend_v2/tests/test_layer4_features.py::test_layer4_insufficient_history_preserves_none_and_exposes_readiness FAILED [100%]
+
+================================== FAILURES ===================================
+______________ test_feature_engine_generates_indicator_features _______________
+backend_v2\tests\test_layer4_features.py:72: in test_feature_engine_generates_indicator_features
+    vector = FeatureEngine.build_feature_vector("NIFTY", sample_chain_payload["strikes"], sample_chain_payload, {"market_regime": "MOMENTUM_BULL"})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer4_features\feature_engine.py:199: in build_feature_vector
+    vector["contribution_breakdown"] = FeatureEngine.get_contribution_breakdown(vector, market_data)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer4_features\feature_engine.py:1148: in get_contribution_breakdown
+    patterns = FeaturePatternAdapter.detect(vector, market_data or {})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer12_patterns\feature_pattern_adapter.py:33: in detect
+    raise NotImplementedError(
+E   NotImplementedError: P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.
+________ test_feature_engine_exposes_parity_features_and_explanations _________
+backend_v2\tests\test_layer4_features.py:98: in test_feature_engine_exposes_parity_features_and_explanations
+    vector = FeatureEngine.build_feature_vector("NIFTY", sample_chain_payload["strikes"], sample_chain_payload, {"market_regime": "MOMENTUM_BULL"})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer4_features\feature_engine.py:199: in build_feature_vector
+    vector["contribution_breakdown"] = FeatureEngine.get_contribution_breakdown(vector, market_data)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer4_features\feature_engine.py:1148: in get_contribution_breakdown
+    patterns = FeaturePatternAdapter.detect(vector, market_data or {})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer12_patterns\feature_pattern_adapter.py:33: in detect
+    raise NotImplementedError(
+E   NotImplementedError: P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.
+____________________ test_feature_service_persists_vectors ____________________
+backend_v2\tests\test_layer4_features.py:112: in test_feature_service_persists_vectors
+    vectors = service.process_chain(sample_chain_payload)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer4_features\feature_service.py:170: in process_chain
+    generated = self.build_feature_vectors(chain)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer4_features\feature_service.py:278: in build_feature_vectors
+    vector = self._build_contract_vector(
+backend_v2\layer4_features\feature_service.py:370: in _build_contract_vector
+    feature_vector = self.feature_engine.build_feature_vector(
+backend_v2\layer4_features\feature_engine.py:199: in build_feature_vector
+    vector["contribution_breakdown"] = FeatureEngine.get_contribution_breakdown(vector, market_data)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer4_features\feature_engine.py:1148: in get_contribution_breakdown
+    patterns = FeaturePatternAdapter.detect(vector, market_data or {})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer12_patterns\feature_pattern_adapter.py:33: in detect
+    raise NotImplementedError(
+E   NotImplementedError: P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.
+------------------------------ Captured log call ------------------------------
+ERROR    backend_v2.layer4_features.feature_service:feature_service.py:642 P3-1: exception suppressed in _load_feature_importance
+Traceback (most recent call last):
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_service.py", line 638, in _load_feature_importance
+    rows = conn.execute("SELECT feature_name, weight FROM AI_MODEL_WEIGHTS").fetchall()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: AI_MODEL_WEIGHTS
+__________________ test_feature_manager_caches_and_publishes __________________
+backend_v2\tests\test_layer4_features.py:135: in test_feature_manager_caches_and_publishes
+    assert published
+E   assert []
+------------------------------ Captured log call ------------------------------
+ERROR    backend_v2.layer4_features.feature_service:feature_service.py:642 P3-1: exception suppressed in _load_feature_importance
+Traceback (most recent call last):
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_service.py", line 638, in _load_feature_importance
+    rows = conn.execute("SELECT feature_name, weight FROM AI_MODEL_WEIGHTS").fetchall()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: AI_MODEL_WEIGHTS
+ERROR    backend_v2.layer4_features.feature_manager:feature_manager.py:148 Layer4 feature manager failed while handling OPTION_CHAIN_UPDATED_EVENT for symbol=NIFTY
+Traceback (most recent call last):
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_manager.py", line 116, in _handle_event
+    vectors = self.feature_service.process_event(event_type, payload)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_service.py", line 224, in process_event
+    return self.process_chain(payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_service.py", line 170, in process_chain
+    generated = self.build_feature_vectors(chain)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_service.py", line 278, in build_feature_vectors
+    vector = self._build_contract_vector(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_service.py", line 370, in _build_contract_vector
+    feature_vector = self.feature_engine.build_feature_vector(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py", line 199, in build_feature_vector
+    vector["contribution_breakdown"] = FeatureEngine.get_contribution_breakdown(vector, market_data)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py", line 1148, in get_contribution_breakdown
+    patterns = FeaturePatternAdapter.detect(vector, market_data or {})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer12_patterns\feature_pattern_adapter.py", line 33, in detect
+    raise NotImplementedError(
+NotImplementedError: P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.
+___________ test_feature_service_normalizes_flat_layer3_chain_rows ____________
+backend_v2\tests\test_layer4_features.py:144: in test_feature_service_normalizes_flat_layer3_chain_rows
+    vectors = service.process_chain(
+backend_v2\layer4_features\feature_service.py:170: in process_chain
+    generated = self.build_feature_vectors(chain)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer4_features\feature_service.py:278: in build_feature_vectors
+    vector = self._build_contract_vector(
+backend_v2\layer4_features\feature_service.py:370: in _build_contract_vector
+    feature_vector = self.feature_engine.build_feature_vector(
+backend_v2\layer4_features\feature_engine.py:199: in build_feature_vector
+    vector["contribution_breakdown"] = FeatureEngine.get_contribution_breakdown(vector, market_data)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer4_features\feature_engine.py:1148: in get_contribution_breakdown
+    patterns = FeaturePatternAdapter.detect(vector, market_data or {})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer12_patterns\feature_pattern_adapter.py:33: in detect
+    raise NotImplementedError(
+E   NotImplementedError: P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.
+------------------------------ Captured log call ------------------------------
+ERROR    backend_v2.layer4_features.feature_service:feature_service.py:642 P3-1: exception suppressed in _load_feature_importance
+Traceback (most recent call last):
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_service.py", line 638, in _load_feature_importance
+    rows = conn.execute("SELECT feature_name, weight FROM AI_MODEL_WEIGHTS").fetchall()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: AI_MODEL_WEIGHTS
+____________ test_runtime_initialization_registers_layer4_services ____________
+backend_v2\tests\test_layer4_features.py:186: in test_runtime_initialization_registers_layer4_services
+    result = lifecycle.bootstrap()
+             ^^^^^^^^^^^^^^^^^^^^^
+backend_v2\core\lifecycle.py:210: in bootstrap
+    init_func()
+backend_v2\core\lifecycle.py:402: in _bootstrap_layer2
+    from backend_v2.layer2_runtime.heartbeat import Heartbeat
+backend_v2\layer2_runtime\__init__.py:8: in <module>
+    from .shutdown_pipeline import ShutdownPipeline
+E     File "C:\Users\Romala\algo_trading_v2\backend_v2\layer2_runtime\shutdown_pipeline.py", line 2
+E       from __future__ import annotations
+E       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   SyntaxError: from __future__ imports must occur at the beginning of the file
+---------------------------- Captured stderr call -----------------------------
+2026-08-14 18:20:53,330 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped\n2026-08-14 18:20:53,780 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments\n2026-08-14 18:21:02,120 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped\n2026-08-14 18:21:02,128 ERROR [backend_v2.core.lifecycle] \u274c Layer layer2 bootstrap failed: from __future__ imports must occur at the beginning of the file (shutdown_pipeline.py, line 2)\nTraceback (most recent call last):\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\core\\lifecycle.py", line 210, in bootstrap\n    init_func()\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\core\\lifecycle.py", line 402, in _bootstrap_layer2\n    from backend_v2.layer2_runtime.heartbeat import Heartbeat\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer2_runtime\\__init__.py", line 8, in <module>\n    from .shutdown_pipeline import ShutdownPipeline\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer2_runtime\\shutdown_pipeline.py", line 2\n    from __future__ import annotations\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: from __future__ imports must occur at the beginning of the file\n2026-08-14 18:21:02,129 INFO [backend_v2.core.lifecycle] Rolled back layer1\n2026-08-14 18:21:02,129 INFO [backend_v2.core.lifecycle] Rolled back layer0\n2026-08-14 18:21:02,129 ERROR [backend_v2.core.lifecycle] Bootstrap failed; rolling back initialized layers\nTraceback (most recent call last):\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\core\\lifecycle.py", line 210, in bootstrap\n    init_func()\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\core\\lifecycle.py", line 402, in _bootstrap_layer2\n    from backend_v2.layer2_runtime.heartbeat import Heartbeat\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer2_runtime\\__init__.py", line 8, in <module>\n    from .shutdown_pipeline import ShutdownPipeline\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer2_runtime\\shutdown_pipeline.py", line 2\n    from __future__ import annotations\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: from __future__ imports must occur at the beginning of the file
+------------------------------ Captured log call ------------------------------
+ERROR    backend_v2.layer0_system.storage_lifecycle_manager:storage_lifecycle_manager.py:62 P3-1: suppressed exception in storage_lifecycle_manager.py:61 function=<module>\nTraceback (most recent call last):\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer0_system\\storage_lifecycle_manager.py", line 57, in _load_config\n    import yaml  # type: ignore\n    ^^^^^^^^^^^\nModuleNotFoundError: No module named 'yaml'\nINFO     backend_v2.core.lifecycle:lifecycle.py:212 \u2705 Layer layer0 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:345 \u2705 Token symbol mapping initialized: 118664 instruments\nWARNING  backend_v2.core.underlying_registry:underlying_registry.py:222 No spot (EQ/INDICES/INDEX) token found for AMBUJACEM; using option token as fallback.\nWARNING  backend_v2.core.underlying_registry:underlying_registry.py:222 No spot (EQ/INDICES/INDEX) token found for BAJFINANCE; using option token as fallback.\nWARNING  backend_v2.core.underlying_registry:underlying_registry.py:222 No spot (EQ/INDICES/INDEX) token found for COPPER; using option token as fallback.\nWARNING  backend_v2.core.underlying_registry:underlying_registry.py:222 No spot (EQ/INDICES/INDEX) token found for FORCEMOT; using option token as fallback.\nWARNING  backend_v2.core.underlying_registry:underlying_registry.py:222 No spot (EQ/INDICES/INDEX) token found for HINDPETRO; using option token as fallback.\nWARNING  backend_v2.core.underlying_registry:underlying_registry.py:222 No spot (EQ/INDICES/INDEX) token found for PERSISTENT; using option token as fallback.\nWARNING  backend_v2.core.underlying_registry:underlying_registry.py:222 No spot (EQ/INDICES/INDEX) token found for PETRONET; using option token as fallback.\nWARNING  backend_v2.core.underlying_registry:underlying_registry.py:222 No spot (EQ/INDICES/INDEX) token found for RELIANCE; using option token as fallback.\nWARNING  backend_v2.core.underlying_registry:underlying_registry.py:222 No spot (EQ/INDICES/INDEX) token found for SHREECEM; using option token as fallback.\nWARNING  backend_v2.core.underlying_registry:underlying_registry.py:222 No spot (EQ/INDICES/INDEX) token found for ULTRACEMCO; using option token as fallback.\nINFO     backend_v2.core.lifecycle:lifecycle.py:212 \u2705 Layer layer1 bootstrapped\nERROR    backend_v2.core.lifecycle:lifecycle.py:214 \u274c Layer layer2 bootstrap failed: from __future__ imports must occur at the beginning of the file (shutdown_pipeline.py, line 2)\nTraceback (most recent call last):\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\core\\lifecycle.py", line 210, in bootstrap\n    init_func()\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\core\\lifecycle.py", line 402, in _bootstrap_layer2\n    from backend_v2.layer2_runtime.heartbeat import Heartbeat\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer2_runtime\\__init__.py", line 8, in <module>\n    from .shutdown_pipeline import ShutdownPipeline\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer2_runtime\\shutdown_pipeline.py", line 2\n    from __future__ import annotations\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: from __future__ imports must occur at the beginning of the file\nWARNING  backend_v2.layer1_market.subscription_manager:subscription_manager.py:283 Subscription manager not running\nINFO     backend_v2.core.lifecycle:lifecycle.py:297 Rolled back layer1\nINFO     backend_v2.core.lifecycle:lifecycle.py:297 Rolled back layer0\nERROR    backend_v2.core.lifecycle:lifecycle.py:219 Bootstrap failed; rolling back initialized layers\nTraceback (most recent call last):\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\core\\lifecycle.py", line 210, in bootstrap\n    init_func()\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\core\\lifecycle.py", line 402, in _bootstrap_layer2\n    from backend_v2.layer2_runtime.heartbeat import Heartbeat\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer2_runtime\\__init__.py", line 8, in <module>\n    from .shutdown_pipeline import ShutdownPipeline\n  File "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer2_runtime\\shutdown_pipeline.py", line 2\n    from __future__ import annotations\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: from __future__ imports must occur at the beginning of the file
+____ test_layer4_insufficient_history_preserves_none_and_exposes_readiness ____
+backend_v2\tests\test_layer4_features.py:229: in test_layer4_insufficient_history_preserves_none_and_exposes_readiness
+    vector = FeatureEngine.build_feature_vector(
+backend_v2\layer4_features\feature_engine.py:199: in build_feature_vector
+    vector["contribution_breakdown"] = FeatureEngine.get_contribution_breakdown(vector, market_data)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer4_features\feature_engine.py:1148: in get_contribution_breakdown
+    patterns = FeaturePatternAdapter.detect(vector, market_data or {})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend_v2\layer12_patterns\feature_pattern_adapter.py:33: in detect
+    raise NotImplementedError(
+E   NotImplementedError: P3-2 adapter migration requires controlled implementation of the validated FeatureEngine pattern contract.
+=========================== short test summary info ===========================
+FAILED backend_v2/tests/test_layer4_features.py::test_feature_engine_generates_indicator_features
+FAILED backend_v2/tests/test_layer4_features.py::test_feature_engine_exposes_parity_features_and_explanations
+FAILED backend_v2/tests/test_layer4_features.py::test_feature_service_persists_vectors
+FAILED backend_v2/tests/test_layer4_features.py::test_feature_manager_caches_and_publishes
+FAILED backend_v2/tests/test_layer4_features.py::test_feature_service_normalizes_flat_layer3_chain_rows
+FAILED backend_v2/tests/test_layer4_features.py::test_runtime_initialization_registers_layer4_services
+FAILED backend_v2/tests/test_layer4_features.py::test_layer4_insufficient_history_preserves_none_and_exposes_readiness
+========================= 7 failed, 1 passed in 9.62s =========================
+----------------------------------------------------------------------------------------------------
+PYTEST RETURN CODE=1
+
+====================================================================================================
+10. POST-PYTEST PRODUCTION INTEGRITY
+====================================================================================================
+feature_engine.py BEFORE=d4a115dbc7c02ba57f37cd5e4e9dc978741799da1ee95bed74098a96ff15a286
+feature_engine.py AFTER =d4a115dbc7c02ba57f37cd5e4e9dc978741799da1ee95bed74098a96ff15a286
+feature_pattern_adapter.py BEFORE=362be5309d8e6a5cc8fbf80652e28b6a603d312207f0b5400c0be168c6ba8740
+feature_pattern_adapter.py AFTER =362be5309d8e6a5cc8fbf80652e28b6a603d312207f0b5400c0be168c6ba8740
+[PASS] FeatureEngine unchanged during validation.
+[PASS] Adapter unchanged during validation.
+
+====================================================================================================
+11. P3-2 FINAL DECISION
+====================================================================================================
+[BLOCKED] P3-2 remains OPEN.
+[REASON] Behavioral equivalence failed.
+[REASON] Layer 4 pytest failed.
+
+====================================================================================================
+12. REPORT
+====================================================================================================
+Final status: OPEN

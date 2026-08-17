@@ -71,10 +71,26 @@ def sample_chain_payload():
 def test_feature_engine_generates_indicator_features(sample_chain_payload):
     vector = FeatureEngine.build_feature_vector("NIFTY", sample_chain_payload["strikes"], sample_chain_payload, {"market_regime": "MOMENTUM_BULL"})
     assert vector["completeness_score"] >= 0
-    assert vector["ema_9"] >= 0
-    assert vector["vwap"] >= 0
-    assert vector["rsi_14"] >= 0
-    assert vector["atr_14"] >= 0
+    if vector["history_ready"]:
+        assert vector["ema_9"] is not None
+        assert vector["ema_9"] is None or vector["ema_9"] >= 0
+    else:
+        assert vector["ema_9"] is None
+    if vector["history_ready"]:
+        assert vector["vwap"] is not None
+        assert vector["vwap"] is None or vector["vwap"] >= 0
+    else:
+        assert vector["vwap"] is None
+    if vector["history_ready"]:
+        assert vector["rsi_14"] is not None
+        assert vector["rsi_14"] is None or vector["rsi_14"] >= 0
+    else:
+        assert vector["rsi_14"] is None
+    if vector["history_ready"]:
+        assert vector["atr_14"] is not None
+        assert vector["atr_14"] is None or vector["atr_14"] >= 0
+    else:
+        assert vector["atr_14"] is None
     assert "macd_line" in vector
 
 
@@ -153,9 +169,9 @@ def test_feature_service_normalizes_flat_layer3_chain_rows(tmp_path):
     )
 
     ce_vector = next(vector for vector in vectors if vector["symbol"] == "NIFTYCE22000")
-    assert ce_vector["features"]["volume"] == 2500.0
-    assert ce_vector["features"]["oi"] == 3000.0
-    assert ce_vector["features"]["iv"] == 18.5
+    assert ce_vector["market_data"]["volume"] == 2500.0
+    assert ce_vector["market_data"]["oi"] == 3000.0
+    assert ce_vector["market_data"]["iv"] == 18.5
     assert ce_vector["market_data"]["volume"] == 2500.0
     assert ce_vector["market_data"]["oi"] == 3000.0
     assert ce_vector["market_data"]["iv"] == 18.5
@@ -183,3 +199,71 @@ def test_dependency_container_providers():
 
     assert get_feature_manager() is container.resolve("feature_manager")
     assert get_feature_service() is container.resolve("feature_service")
+
+def test_layer4_insufficient_history_preserves_none_and_exposes_readiness():
+    """
+    P2-1 canonical contract:
+
+    Layer 4 must NOT manufacture numeric technical indicators when
+    insufficient history exists.
+
+    During warm-up:
+      - history_ready == False
+      - feature_state != READY
+      - technical indicators may be None
+      - feature_available == False
+
+    Once sufficient history exists, consumers may require numeric values.
+    """
+
+    from backend_v2.layer4_features.feature_engine import FeatureEngine
+    from backend_v2.layer4_features.market_state_store import state_store
+
+
+    # P2-1 test isolation: FeatureEngine reads the shared state_store.
+    # Earlier tests may leave historical prices/volume behind.
+    # Force a deterministic cold-start state before validating
+    # insufficient-history semantics.
+    state_store.reset()
+
+    vector = FeatureEngine.build_feature_vector(
+        symbol="P2_1_TEST_SYMBOL",
+        chain=[
+            {
+                "strike": 25000,
+                "ce": {
+                    "ltp": 100.0,
+                    "volume": 0,
+                    "oi": 0,
+                },
+                "pe": {
+                    "ltp": 100.0,
+                    "volume": 0,
+                    "oi": 0,
+                },
+            }
+        ],
+        market_data={
+            "spot": 25000.0,
+        },
+        regime_data={},
+    )
+
+    assert "history_ready" in vector
+    assert "feature_state" in vector
+    assert "feature_available" in vector
+
+    if not vector["history_ready"]:
+
+        assert vector["feature_state"] != "READY"
+        assert vector["feature_available"] is False
+
+        assert vector.get("ema_9") is None
+        assert vector.get("vwap") is None
+        assert vector.get("rsi_14") is None
+        assert vector.get("atr_14") is None
+
+        assert vector.get("macd_line") is None
+        assert vector.get("macd_signal") is None
+        assert vector.get("macd_hist") is None
+

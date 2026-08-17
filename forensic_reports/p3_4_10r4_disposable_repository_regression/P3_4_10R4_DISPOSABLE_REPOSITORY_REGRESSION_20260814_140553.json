@@ -1,0 +1,19 @@
+{
+  "phase": "P3-4.10R4",
+  "status": "FAILED",
+  "timestamp": "2026-08-14T14:05:53.089862+00:00",
+  "hashes_before": {
+    "production_repository": "2251b1116fee71641791e2bd04be39a7e23addf9e2a3c8eb8072c2e1a9ff6620",
+    "monitoring_repository": "35cb7972277ff8334d2b6df6458da8730feb09554c5c584d5e8fb55b4778556f",
+    "promotion_manager": "8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2",
+    "monitoring_manager": "6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896",
+    "monitoring_runtime": "3268ea1e8d546d2f1a78603ee96b02d4c13fb63dbbe1f8b848d4b1c35a287d8b",
+    "monitoring_init": "d48ea09770d87d688cee59471f977a236f500feb98ace680abfdc22335da5213",
+    "database": "79a64364aee142e3c9f8dc07b7b87845b70807d532e2c4d6f0bf36e445c2c40c"
+  },
+  "error": {
+    "type": "RuntimeError",
+    "message": "rollback returned None."
+  },
+  "completed_at": "2026-08-14T14:05:53.331860+00:00"
+}

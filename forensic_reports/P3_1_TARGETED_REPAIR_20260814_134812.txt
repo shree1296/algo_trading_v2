@@ -1,0 +1,177 @@
+
+====================================================================================================
+ROMALA AI TRADING — P3-1 TARGETED PRODUCTION REPAIR
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T13:48:12.222747
+MODE: EVIDENCE-GATED TARGETED PRODUCTION REPAIR
+Production modification: TARGETED ONLY
+Test modification: NONE
+Pytest execution: NONE
+EventBus modification: NONE
+Layer 5 modification: NONE
+Layer 6 modification: NONE
+Layer 7 modification: NONE
+
+====================================================================================================
+2. REPOSITORY VALIDATION
+====================================================================================================
+[PASS] Repository exists.
+
+====================================================================================================
+3. TARGET FILE VALIDATION
+====================================================================================================
+[FOUND] backend_v2\layer19_capital\capital_engine.py
+[FOUND] backend_v2\layer4_features\feature_service.py
+[FOUND] backend_v2\layer3_optionchain\option_chain_snapshot_service.py
+[FOUND] backend_v2\layer10_outcomes\prediction_tracker.py
+
+====================================================================================================
+4. PRE-FIX PRODUCTION HASHES
+====================================================================================================
+backend_v2\layer19_capital\capital_engine.py
+SHA256=e434e3660ed7e11cc63b1d9708f7e2fadb600f9da25e8d83953ed26aa7056b65
+backend_v2\layer4_features\feature_service.py
+SHA256=6e20d78dbc77bdb2e8b0f69edd91432e4ef78169285903dc8dff05a79e72eed8
+backend_v2\layer3_optionchain\option_chain_snapshot_service.py
+SHA256=ca7c415e8be6edd323d8e608bd153e9ffde3a1ec2dc6f0ecce796bfe25dfc0e2
+backend_v2\layer10_outcomes\prediction_tracker.py
+SHA256=99263cc73200c51137ec4fa04cf9f19f5581cbf199da024ab5d2546982ad6147
+
+====================================================================================================
+5. PRODUCTION BACKUPS
+====================================================================================================
+[BACKUP] C:\Users\Romala\algo_trading_v2\backend_v2\layer19_capital\capital_engine.py.p3_1_backup_20260814_134812
+BACKUP SHA256=e434e3660ed7e11cc63b1d9708f7e2fadb600f9da25e8d83953ed26aa7056b65
+[PASS] Backup matches pre-fix production.
+[BACKUP] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_service.py.p3_1_backup_20260814_134812
+BACKUP SHA256=6e20d78dbc77bdb2e8b0f69edd91432e4ef78169285903dc8dff05a79e72eed8
+[PASS] Backup matches pre-fix production.
+[BACKUP] C:\Users\Romala\algo_trading_v2\backend_v2\layer3_optionchain\option_chain_snapshot_service.py.p3_1_backup_20260814_134812
+BACKUP SHA256=ca7c415e8be6edd323d8e608bd153e9ffde3a1ec2dc6f0ecce796bfe25dfc0e2
+[PASS] Backup matches pre-fix production.
+[BACKUP] C:\Users\Romala\algo_trading_v2\backend_v2\layer10_outcomes\prediction_tracker.py.p3_1_backup_20260814_134812
+BACKUP SHA256=99263cc73200c51137ec4fa04cf9f19f5581cbf199da024ab5d2546982ad6147
+[PASS] Backup matches pre-fix production.
+
+====================================================================================================
+6. EVIDENCE-GATED HANDLER DISCOVERY
+====================================================================================================
+[EXCLUDED] backend_v2\layer19_capital\capital_engine.py:155 function=allocate exception=(TypeError, ValueError)
+[ELIGIBLE] backend_v2\layer4_features\feature_service.py:482 function=_build_contract_vector pattern=except Exception: pass
+[ELIGIBLE] backend_v2\layer4_features\feature_service.py:641 function=_load_feature_importance pattern=except Exception: pass
+[EXCLUDED] backend_v2\layer3_optionchain\option_chain_snapshot_service.py:42 function=_has_non_zero_ltp exception=(TypeError, ValueError)
+[ELIGIBLE] backend_v2\layer10_outcomes\prediction_tracker.py:31 function=track pattern=except Exception: pass
+
+Eligible exact Exception/pass handlers: 3
+Specific exception/pass handlers excluded: 2
+
+====================================================================================================
+7. REPAIR SAFETY GATE
+====================================================================================================
+[PASS] Evidence supports targeted repair.
+[PASS] Only exact Exception/pass handlers will be modified.
+[PASS] Specific exception contracts will remain untouched.
+
+====================================================================================================
+8. LOGGER CONTRACT PREPARATION
+====================================================================================================
+[PASS] logging import already exists: backend_v2\layer10_outcomes\prediction_tracker.py
+[PASS] logger already exists: backend_v2\layer10_outcomes\prediction_tracker.py
+[PASS] logging import already exists: backend_v2\layer4_features\feature_service.py
+[PASS] logger already exists: backend_v2\layer4_features\feature_service.py
+
+====================================================================================================
+9. APPLY MINIMAL PRODUCTION PATCH
+====================================================================================================
+[REPLACED] backend_v2\layer10_outcomes\prediction_tracker.py:32 function=track
+[REPLACED] backend_v2\layer4_features\feature_service.py:642 function=_load_feature_importance
+[REPLACED] backend_v2\layer4_features\feature_service.py:483 function=_build_contract_vector
+
+====================================================================================================
+10. POST-FIX SYNTAX VALIDATION
+====================================================================================================
+[PASS] backend_v2\layer10_outcomes\prediction_tracker.py parses successfully.
+[PASS] backend_v2\layer4_features\feature_service.py parses successfully.
+
+====================================================================================================
+11. EXACT SILENT HANDLER VERIFICATION
+====================================================================================================
+[PASS] No exact 'except Exception: pass' handlers remain in approved targets.
+
+====================================================================================================
+12. SPECIFIC EXCEPTION SAFETY VERIFICATION
+====================================================================================================
+[PASS] backend_v2\layer19_capital\capital_engine.py contains 1 specific exception handlers preserved.
+[PASS] backend_v2\layer4_features\feature_service.py contains 1 specific exception handlers preserved.
+[PASS] backend_v2\layer3_optionchain\option_chain_snapshot_service.py contains 3 specific exception handlers preserved.
+[PASS] backend_v2\layer10_outcomes\prediction_tracker.py contains 0 specific exception handlers preserved.
+
+====================================================================================================
+13. POST-FIX PRODUCTION HASHES
+====================================================================================================
+backend_v2\layer19_capital\capital_engine.py
+PRE SHA256 : e434e3660ed7e11cc63b1d9708f7e2fadb600f9da25e8d83953ed26aa7056b65
+POST SHA256: e434e3660ed7e11cc63b1d9708f7e2fadb600f9da25e8d83953ed26aa7056b65
+[INFO] File unchanged.
+backend_v2\layer4_features\feature_service.py
+PRE SHA256 : 6e20d78dbc77bdb2e8b0f69edd91432e4ef78169285903dc8dff05a79e72eed8
+POST SHA256: 857e232c65931050c09e8a0111e184b524fce50f654a1be7ae356447f90aed3a
+[PASS] File changed as intended.
+backend_v2\layer3_optionchain\option_chain_snapshot_service.py
+PRE SHA256 : ca7c415e8be6edd323d8e608bd153e9ffde3a1ec2dc6f0ecce796bfe25dfc0e2
+POST SHA256: ca7c415e8be6edd323d8e608bd153e9ffde3a1ec2dc6f0ecce796bfe25dfc0e2
+[INFO] File unchanged.
+backend_v2\layer10_outcomes\prediction_tracker.py
+PRE SHA256 : 99263cc73200c51137ec4fa04cf9f19f5581cbf199da024ab5d2546982ad6147
+POST SHA256: 27e10eb63f3efe141f81ac0bf347b79d0712b506671f3d717f8d69fb14ca14d3
+[PASS] File changed as intended.
+
+====================================================================================================
+14. BACKUP VERIFICATION
+====================================================================================================
+[PASS] capital_engine.py.p3_1_backup_20260814_134812 matches pre-fix production.
+[PASS] feature_service.py.p3_1_backup_20260814_134812 matches pre-fix production.
+[PASS] option_chain_snapshot_service.py.p3_1_backup_20260814_134812 matches pre-fix production.
+[PASS] prediction_tracker.py.p3_1_backup_20260814_134812 matches pre-fix production.
+
+====================================================================================================
+15. TEST INTEGRITY
+====================================================================================================
+[PASS] Test directory exists.
+No test files were intentionally modified.
+
+====================================================================================================
+16. P3-1 TARGETED REPAIR DETERMINATION
+====================================================================================================
+[CONFIRMED] P3-1 silent exception evidence supports targeted hardening.
+[PASS] Exact Exception/pass handlers repaired: 3
+[PASS] Existing exception context is preserved through logger.exception().
+[PASS] Specific exception handlers were not automatically modified.
+[PASS] No test assertions were changed.
+[PASS] No EventBus changes.
+[PASS] No Layer 5 changes.
+[PASS] No Layer 6 changes.
+[PASS] No Layer 7 changes.
+[PASS] Production backups verified.
+[PASS] Modified production files parse.
+[PASS] Exact targeted silent handlers removed.
+
+[IMPORTANT] P3-1 GLOBAL STATUS: OPEN
+This targeted repair does not claim that every silent exception handler in the repository has been semantically reviewed.
+The remaining repository-wide findings require separate semantic classification.
+
+====================================================================================================
+17. FINAL SAFETY SUMMARY
+====================================================================================================
+[PASS] Production modification was restricted to approved P3-1 targets.
+[PASS] No bulk repository replacement.
+[PASS] No test modification.
+[PASS] No pytest execution.
+[PASS] No EventBus modification.
+[PASS] No Layer 5 modification.
+[PASS] No Layer 6 modification.
+[PASS] No Layer 7 modification.
+[PASS] Backup created before modification.
+[PASS] Syntax validation completed.
+[PASS] Exact silent handlers verified removed.

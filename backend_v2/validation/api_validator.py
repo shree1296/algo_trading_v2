@@ -69,12 +69,12 @@ class ApiValidator:
             try:
                 self._registry = ServiceRegistry()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in api_validator.py:71 function=<module>")
         if self._container is None:
             try:
                 self._container = DependencyContainer()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in api_validator.py:76 function=<module>")
 
     def _get_service(self, service_key: str) -> Any | None:
         """Get a service by key from registry or container."""
@@ -84,12 +84,12 @@ class ApiValidator:
             try:
                 service = self._registry.get(service_key)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in api_validator.py:86 function=<module>")
         if service is None and self._container is not None:
             try:
                 service = self._container.resolve(service_key)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in api_validator.py:91 function=<module>")
         return service
 
     def _check_service_exists(self, service_key: str) -> bool:
@@ -218,7 +218,7 @@ class ApiValidator:
                             if field not in data:
                                 missing.append(field)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in api_validator.py:220 function=<module>")
 
         return missing
 

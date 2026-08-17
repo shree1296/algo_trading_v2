@@ -1,0 +1,5 @@
+
+Traceback (most recent call last):
+  File "C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE13_CONTRACT_ALIGNMENT_20260814_025327\probability_api_probe.py", line 2, in <module>
+    from backend_v2.core.lifecycle import LifecycleManager
+ModuleNotFoundError: No module named 'backend_v2'

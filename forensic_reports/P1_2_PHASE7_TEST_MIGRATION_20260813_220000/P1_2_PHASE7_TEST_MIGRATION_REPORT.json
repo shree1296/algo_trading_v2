@@ -1,0 +1,24 @@
+{
+  "phase": "P1-2",
+  "step": "PHASE_7_CONTROLLED_TEST_MIGRATION",
+  "status": "OPEN",
+  "production_modified": false,
+  "tests_modified": false,
+  "rollback_performed": true,
+  "backups": {
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\tests\\test_layer6_probability.py": "C:\\Users\\Romala\\algo_trading_v2\\forensic_reports\\P1_2_PHASE7_TEST_MIGRATION_20260813_220000\\BACKUPS\\test_layer6_probability.py",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\tests\\test_layer7_signals.py": "C:\\Users\\Romala\\algo_trading_v2\\forensic_reports\\P1_2_PHASE7_TEST_MIGRATION_20260813_220000\\BACKUPS\\test_layer7_signals.py"
+  },
+  "preflight": {
+    "syntax": true
+  },
+  "migration": {
+    "layer6_probability_engine_replacements": 1,
+    "layer6_probability_manager_replacements": 1,
+    "status": "FAIL"
+  },
+  "pytest": {},
+  "blocking_reasons": [
+    "Migration generated invalid Python in C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\tests\\test_layer6_probability.py: unexpected indent (test_layer6_probability.py, line 74)"
+  ]
+}

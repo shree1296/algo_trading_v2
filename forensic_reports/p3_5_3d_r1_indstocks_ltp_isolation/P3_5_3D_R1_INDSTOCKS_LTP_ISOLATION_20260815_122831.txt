@@ -1,0 +1,369 @@
+====================================================================================
+ROMALA AI TRADING — P3-5.3D-R1 INDSTOCKS LTP SINGLE-INSTRUMENT FORENSICS
+====================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment  : C:\Users\Romala\algo_trading_v2\.env
+Report file  : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3d_r1_indstocks_ltp_isolation\P3_5_3D_R1_INDSTOCKS_LTP_ISOLATION_20260815_122831.txt
+API base URL : https://api.indstocks.com
+Started UTC  : 2026-08-15T06:58:31.719097+00:00
+====================================================================================
+1. TARGET VALIDATION
+====================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+====================================================================================
+2. TOKEN CONFIGURATION
+====================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN configured.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = c0b74457f8cb
+====================================================================================
+3. READ-ONLY SAFETY BOUNDARY
+====================================================================================
+[PASS] GET requests only.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No WebSocket.
+[PASS] No database.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] Zerodha untouched.
+====================================================================================
+4. FRESH INSTRUMENT MASTER
+====================================================================================
+[INFO] Downloading equity master.
+EQUITY HTTP_STATUS = 200
+EQUITY LATENCY_MS = 2989.64
+[PASS] equity master loaded.
+EQUITY ROW_COUNT = 22687
+[INFO] Downloading fno master.
+FNO HTTP_STATUS = 200
+FNO LATENCY_MS = 6021.22
+[PASS] fno master loaded.
+FNO ROW_COUNT = 81614
+[INFO] Downloading index master.
+INDEX HTTP_STATUS = 200
+INDEX LATENCY_MS = 367.41
+[PASS] index master loaded.
+INDEX ROW_COUNT = 129
+====================================================================================
+5. CONTROLLED TARGET RESOLUTION
+====================================================================================
+
+TARGET = NSE_RELIANCE
+SOURCE = equity
+EXCH = NSE
+SEGMENT = E
+SECURITY_ID = 2885
+TRADING_SYMBOL = RELIANCE
+INSTRUMENT_NAME = EQUITY
+OPTION_TYPE = 
+STRIKE_PRICE = 0.00000
+EXPIRY_DATE = 
+LOT_UNITS = 1
+SCRIP_CODE = NSE_2885
+
+TARGET = BSE_RELIANCE
+SOURCE = equity
+EXCH = BSE
+SEGMENT = E
+SECURITY_ID = 500325
+TRADING_SYMBOL = RELIANCE
+INSTRUMENT_NAME = EQUITY
+OPTION_TYPE = 
+STRIKE_PRICE = 0.00000
+EXPIRY_DATE = 
+LOT_UNITS = 1
+SCRIP_CODE = BSE_500325
+
+TARGET = STOCK_OPTION_CE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 146023
+TRADING_SYMBOL = SONACOMS-Aug2026-670-CE
+INSTRUMENT_NAME = OPTSTK
+OPTION_TYPE = CE
+STRIKE_PRICE = 670.00000
+EXPIRY_DATE = 08/25/2026 14:00
+LOT_UNITS = 1225
+SCRIP_CODE = NFO_146023
+
+TARGET = STOCK_OPTION_PE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 44640
+TRADING_SYMBOL = KALYANKJIL-Sep2026-630-PE
+INSTRUMENT_NAME = OPTSTK
+OPTION_TYPE = PE
+STRIKE_PRICE = 630.00000
+EXPIRY_DATE = 09/29/2026 14:00
+LOT_UNITS = 1350
+SCRIP_CODE = NFO_44640
+
+TARGET = NIFTY50_OPTION_CE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 61047
+TRADING_SYMBOL = NIFTY-Aug2026-20500-CE
+INSTRUMENT_NAME = OPTIDX
+OPTION_TYPE = CE
+STRIKE_PRICE = 20500.00000
+EXPIRY_DATE = 08/25/2026 14:00
+LOT_UNITS = 65
+SCRIP_CODE = NFO_61047
+
+TARGET = NIFTY50_OPTION_PE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 46890
+TRADING_SYMBOL = NIFTY-Sep2026-21600-PE
+INSTRUMENT_NAME = OPTIDX
+OPTION_TYPE = PE
+STRIKE_PRICE = 21600.00000
+EXPIRY_DATE = 09/01/2026 14:00
+LOT_UNITS = 65
+SCRIP_CODE = NFO_46890
+
+TARGET = BANKNIFTY_OPTION_CE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 59298
+TRADING_SYMBOL = BANKNIFTY-Aug2026-63400-CE
+INSTRUMENT_NAME = OPTIDX
+OPTION_TYPE = CE
+STRIKE_PRICE = 63400.00000
+EXPIRY_DATE = 08/25/2026 14:00
+LOT_UNITS = 30
+SCRIP_CODE = NFO_59298
+
+TARGET = BANKNIFTY_OPTION_PE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 70540
+TRADING_SYMBOL = BANKNIFTY-Sep2026-71600-PE
+INSTRUMENT_NAME = OPTIDX
+OPTION_TYPE = PE
+STRIKE_PRICE = 71600.00000
+EXPIRY_DATE = 09/29/2026 14:00
+LOT_UNITS = 30
+SCRIP_CODE = NFO_70540
+
+TARGET = NIFTY50_INDEX
+SOURCE = index
+EXCH = NSE
+SEGMENT = NIFTY 50
+SECURITY_ID = 40000001
+TRADING_SYMBOL = 
+INSTRUMENT_NAME = 
+OPTION_TYPE = 
+STRIKE_PRICE = 
+EXPIRY_DATE = 
+LOT_UNITS = 
+SCRIP_CODE = NIDX_40000001
+
+TARGET = BANKNIFTY_INDEX
+SOURCE = index
+EXCH = NSE
+SEGMENT = BANK NIFTY
+SECURITY_ID = 40000003
+TRADING_SYMBOL = 
+INSTRUMENT_NAME = 
+OPTION_TYPE = 
+STRIKE_PRICE = 
+EXPIRY_DATE = 
+LOT_UNITS = 
+SCRIP_CODE = NIDX_40000003
+====================================================================================
+6. SINGLE-INSTRUMENT LTP FORENSICS
+====================================================================================
+
+------------------------------------------------------------------------------------
+TEST TARGET: NSE_RELIANCE
+SCRIP_CODE: NSE_2885
+------------------------------------------------------------------------------------
+HTTP_STATUS = 200
+LATENCY_MS = 660.27
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 60
+API_STATUS = success
+RESPONSE_KEY_PRESENT = True
+LTP = 1310.0
+[PASS] Individual LTP verified.
+
+------------------------------------------------------------------------------------
+TEST TARGET: BSE_RELIANCE
+SCRIP_CODE: BSE_500325
+------------------------------------------------------------------------------------
+HTTP_STATUS = 200
+LATENCY_MS = 427.64
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 62
+API_STATUS = success
+RESPONSE_KEY_PRESENT = True
+LTP = 1310.0
+[PASS] Individual LTP verified.
+
+------------------------------------------------------------------------------------
+TEST TARGET: STOCK_OPTION_CE
+SCRIP_CODE: NFO_146023
+------------------------------------------------------------------------------------
+HTTP_STATUS = 200
+LATENCY_MS = 441.21
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 61
+API_STATUS = success
+RESPONSE_KEY_PRESENT = True
+LTP = 129.0
+[PASS] Individual LTP verified.
+
+------------------------------------------------------------------------------------
+TEST TARGET: STOCK_OPTION_PE
+SCRIP_CODE: NFO_44640
+------------------------------------------------------------------------------------
+HTTP_STATUS = 200
+LATENCY_MS = 465.54
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 61
+API_STATUS = success
+RESPONSE_KEY_PRESENT = True
+LTP = 43.7
+[PASS] Individual LTP verified.
+
+------------------------------------------------------------------------------------
+TEST TARGET: NIFTY50_OPTION_CE
+SCRIP_CODE: NFO_61047
+------------------------------------------------------------------------------------
+HTTP_STATUS = 400
+LATENCY_MS = 464.15
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 68
+API_STATUS = None
+RESPONSE_KEY_PRESENT = False
+[FAIL] Individual LTP request returned non-200.
+
+------------------------------------------------------------------------------------
+TEST TARGET: NIFTY50_OPTION_PE
+SCRIP_CODE: NFO_46890
+------------------------------------------------------------------------------------
+HTTP_STATUS = 400
+LATENCY_MS = 412.38
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 68
+API_STATUS = None
+RESPONSE_KEY_PRESENT = False
+[FAIL] Individual LTP request returned non-200.
+
+------------------------------------------------------------------------------------
+TEST TARGET: BANKNIFTY_OPTION_CE
+SCRIP_CODE: NFO_59298
+------------------------------------------------------------------------------------
+HTTP_STATUS = 200
+LATENCY_MS = 494.86
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 60
+API_STATUS = success
+RESPONSE_KEY_PRESENT = True
+LTP = 3.3
+[PASS] Individual LTP verified.
+
+------------------------------------------------------------------------------------
+TEST TARGET: BANKNIFTY_OPTION_PE
+SCRIP_CODE: NFO_70540
+------------------------------------------------------------------------------------
+HTTP_STATUS = 400
+LATENCY_MS = 416.09
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 68
+API_STATUS = None
+RESPONSE_KEY_PRESENT = False
+[FAIL] Individual LTP request returned non-200.
+
+------------------------------------------------------------------------------------
+TEST TARGET: NIFTY50_INDEX
+SCRIP_CODE: NIDX_40000001
+------------------------------------------------------------------------------------
+HTTP_STATUS = 200
+LATENCY_MS = 457.11
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 66
+API_STATUS = success
+RESPONSE_KEY_PRESENT = True
+LTP = 24366.0
+[PASS] Individual LTP verified.
+
+------------------------------------------------------------------------------------
+TEST TARGET: BANKNIFTY_INDEX
+SCRIP_CODE: NIDX_40000003
+------------------------------------------------------------------------------------
+HTTP_STATUS = 200
+LATENCY_MS = 445.62
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 68
+API_STATUS = success
+RESPONSE_KEY_PRESENT = True
+LTP = 57491.1
+[PASS] Individual LTP verified.
+====================================================================================
+7. INDIVIDUAL LTP SUMMARY
+====================================================================================
+NSE_RELIANCE: PASS | NSE_2885
+BSE_RELIANCE: PASS | BSE_500325
+STOCK_OPTION_CE: PASS | NFO_146023
+STOCK_OPTION_PE: PASS | NFO_44640
+NIFTY50_OPTION_CE: HTTP_FAIL | NFO_61047
+NIFTY50_OPTION_PE: HTTP_FAIL | NFO_46890
+BANKNIFTY_OPTION_CE: PASS | NFO_59298
+BANKNIFTY_OPTION_PE: HTTP_FAIL | NFO_70540
+NIFTY50_INDEX: PASS | NIDX_40000001
+BANKNIFTY_INDEX: PASS | NIDX_40000003
+
+PASS_COUNT = 7
+MISSING_COUNT = 0
+FAIL_COUNT = 3
+====================================================================================
+8. CRITICAL TARGET VALIDATION
+====================================================================================
+[PASS] NSE_RELIANCE
+[PASS] BSE_RELIANCE
+[PASS] STOCK_OPTION_CE
+[PASS] STOCK_OPTION_PE
+[WARN] NIFTY50_OPTION_CE
+[WARN] NIFTY50_OPTION_PE
+[PASS] BANKNIFTY_OPTION_CE
+[WARN] BANKNIFTY_OPTION_PE
+[PASS] NIFTY50_INDEX
+[PASS] BANKNIFTY_INDEX
+====================================================================================
+9. PRODUCTION ISOLATION
+====================================================================================
+[PASS] predictions.db not accessed.
+[PASS] No repository instantiated.
+[PASS] No repository methods executed.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] No order operation.
+[PASS] No WebSocket.
+[PASS] Zerodha untouched.
+====================================================================================
+10. FINAL FORENSIC CLASSIFICATION
+====================================================================================
+This test does NOT modify production code.
+This test does NOT modify Layer 9.
+[PASS] Core LTP transport is operational.
+[WARN] Remaining missing targets must be classified before P3-5.3D closes.
+P3-5.3D-R1 STATUS: FORENSICALLY_USEFUL
+NEXT: REVIEW INDIVIDUAL TARGET RESULTS
+====================================================================================
+Completed UTC : 2026-08-15T06:58:46.162911+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3d_r1_indstocks_ltp_isolation\P3_5_3D_R1_INDSTOCKS_LTP_ISOLATION_20260815_122831.txt

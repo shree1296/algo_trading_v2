@@ -1,0 +1,20 @@
+{
+  "script": "P3-4.7R2",
+  "status": "FAILED_AND_RESTORED",
+  "root_cause_fixed": "Missing datetime/timezone imports in ProductionRepository implementation.",
+  "production_database_write": false,
+  "production_repository_runtime": false,
+  "monitoring_repository_runtime": false,
+  "pytest": false,
+  "broker": false,
+  "eventbus": false,
+  "error": {
+    "type": "RuntimeError",
+    "message": "Expected 10 disposable repository records, found 8."
+  },
+  "restoration": {
+    "production_repository_sha256": "6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa",
+    "monitoring_repository_sha256": "c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b",
+    "database_sha256": "79a64364aee142e3c9f8dc07b7b87845b70807d532e2c4d6f0bf36e445c2c40c"
+  }
+}

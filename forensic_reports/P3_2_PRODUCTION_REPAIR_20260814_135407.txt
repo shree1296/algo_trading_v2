@@ -1,0 +1,261 @@
+
+====================================================================================================
+ROMALA AI TRADING — P3-2 PRODUCTION REPAIR
+====================================================================================================
+
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T13:54:07.317826
+MODE: EVIDENCE-GATED TARGETED PRODUCTION REPAIR
+Production modification: CONDITIONAL
+Test modification: NONE
+Pytest execution: NONE
+EventBus modification: NONE
+Layer 5 modification: NONE
+Layer 6 modification: NONE
+Layer 7 modification: NONE
+
+====================================================================================================
+1. REPOSITORY VALIDATION
+====================================================================================================
+
+[PASS] Repository exists.
+[PASS] backend_v2 exists.
+
+====================================================================================================
+2. TARGET FILE VALIDATION
+====================================================================================================
+
+[FOUND] backend_v2\layer4_features\feature_engine.py
+[FOUND] backend_v2\layer12_patterns\pattern_discovery.py
+[FOUND] backend_v2\layer12_patterns\pattern_manager.py
+[FOUND] backend_v2\layer12_patterns\pattern_runtime.py
+[FOUND] backend_v2\layer13_library\pattern_library.py
+[FOUND] backend_v2\layer13_library\library_manager.py
+[FOUND] backend_v2\layer13_library\library_runtime.py
+
+====================================================================================================
+3. PRE-FIX PRODUCTION HASHES
+====================================================================================================
+
+backend_v2\layer4_features\feature_engine.py
+SHA256=515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+backend_v2\layer12_patterns\pattern_discovery.py
+SHA256=9d47339f41bf51a9c6e929d4136f6b9fff060687cc3b5b60810d32812b392c09
+backend_v2\layer12_patterns\pattern_manager.py
+SHA256=badd398188140085ae8839a86e09906633f4ab8a525254c5359de4034b7df986
+backend_v2\layer12_patterns\pattern_runtime.py
+SHA256=3cb44e7e1c35219e73171fb374067e209ccbe4ba1422204cd7b734778f52f4cc
+backend_v2\layer13_library\pattern_library.py
+SHA256=cc04fff58b132ad954e6f29d4e2f00541fa83e1230ef0a5bd8f55d34a7b1e3c6
+backend_v2\layer13_library\library_manager.py
+SHA256=e8584d99b45e08f9e371e2c6cea93d9beb3d8cada0a4aeb48c4c7922a4796093
+backend_v2\layer13_library\library_runtime.py
+SHA256=ec7a1368f0993214485482ae72fae73fee4364acc7f7e4d80b4ce36ec3c6c0e2
+
+====================================================================================================
+4. PRODUCTION SOURCE PARSE
+====================================================================================================
+
+[PASS] backend_v2\layer4_features\feature_engine.py parses successfully.
+[PASS] backend_v2\layer12_patterns\pattern_discovery.py parses successfully.
+[PASS] backend_v2\layer12_patterns\pattern_manager.py parses successfully.
+[PASS] backend_v2\layer12_patterns\pattern_runtime.py parses successfully.
+[PASS] backend_v2\layer13_library\pattern_library.py parses successfully.
+[PASS] backend_v2\layer13_library\library_manager.py parses successfully.
+[PASS] backend_v2\layer13_library\library_runtime.py parses successfully.
+
+====================================================================================================
+5. FEATURE ENGINE PATTERN IMPLEMENTATION
+====================================================================================================
+
+[FOUND] FeatureEngine._detect_patterns()
+Occurrences: 1
+
+====================================================================================================
+6. FEATURE ENGINE PATTERN CALL-SITE
+====================================================================================================
+
+Production invocation count: 1
+LINE: 1147
+
+====================================================================================================
+7. FEATURE ENGINE PATTERN OUTPUT CONTRACT
+====================================================================================================
+
+matched_patterns referenced: True
+pattern_score referenced: True
+[CONFIRMED] FeatureEngine exposes matched_patterns.
+[CONFIRMED] FeatureEngine uses pattern_score.
+
+====================================================================================================
+8. LAYER 12 PATTERN DISCOVERY API
+====================================================================================================
+
+PatternDiscovery methods:
+  - discover
+
+[FOUND] Potential PatternDiscovery delegation API:
+  - discover
+
+====================================================================================================
+9. PATTERN DISCOVERY INPUT SEMANTICS
+====================================================================================================
+
+Outcome/evaluation dependencies:
+  - evaluation_result
+  - outcome
+  - expected_direction
+  - predicted_probability
+  - prediction_id
+  - holding_time
+  - pnl
+
+[IMPORTANT] Existing PatternDiscovery is outcome/evaluation driven.
+
+====================================================================================================
+10. PATTERN MANAGER API
+====================================================================================================
+
+  - __init__
+  - initialize
+  - handle_outcome
+  - handle_analytics
+  - _publish_discovered_patterns
+  - get_cache
+
+PatternManager events:
+  - PATTERN_DISCOVERED_EVENT
+  - PATTERN_LIBRARY_UPDATED_EVENT
+
+====================================================================================================
+11. LAYER 13 PATTERN LIBRARY CONTRACT
+====================================================================================================
+
+PatternLibrary methods:
+  - __init__
+  - add_candidate
+  - promote
+  - retire
+  - archive
+  - get
+  - list_active
+  - list_promoted
+  - list_retired
+  - list_archived
+  - list_versions
+
+Potential library mutation methods:
+  - add_candidate
+
+====================================================================================================
+12. LAYER 13 EVENT CONTRACT
+====================================================================================================
+
+PATTERN_DISCOVERED_EVENT supported: True
+discovered_patterns payload supported: True
+[PASS] Layer 13 has an explicit discovery-event contract.
+
+====================================================================================================
+13. SEMANTIC COMPATIBILITY GATE
+====================================================================================================
+
+[SUPPORTING] FeatureEngine currently exposes matched_patterns.
+[SUPPORTING] FeatureEngine currently derives pattern_score.
+[BLOCKING] Canonical PatternDiscovery depends on evaluated prediction/outcome data, which is not equivalent to FeatureEngine's instantaneous feature-vector heuristics.
+
+====================================================================================================
+14. EVIDENCE-GATED REPAIR DECISION
+====================================================================================================
+
+[BLOCKED] P3-2 production migration is NOT behavior-safe.
+
+The existing Layer 12 PatternDiscovery architecture is not a drop-in replacement for FeatureEngine._detect_patterns().
+
+NO production changes will be made.
+
+====================================================================================================
+15. TARGETED PRODUCTION REPAIR
+====================================================================================================
+
+[SKIPPED] No production modification performed.
+[REASON] Canonical Layer 12/13 implementation is semantically different from the Layer 4 heuristic.
+
+====================================================================================================
+16. POST-REPAIR PRODUCTION INTEGRITY
+====================================================================================================
+
+backend_v2\layer4_features\feature_engine.py
+PRE : 515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+POST: 515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+[PASS] File unchanged.
+backend_v2\layer12_patterns\pattern_discovery.py
+PRE : 9d47339f41bf51a9c6e929d4136f6b9fff060687cc3b5b60810d32812b392c09
+POST: 9d47339f41bf51a9c6e929d4136f6b9fff060687cc3b5b60810d32812b392c09
+[PASS] File unchanged.
+backend_v2\layer12_patterns\pattern_manager.py
+PRE : badd398188140085ae8839a86e09906633f4ab8a525254c5359de4034b7df986
+POST: badd398188140085ae8839a86e09906633f4ab8a525254c5359de4034b7df986
+[PASS] File unchanged.
+backend_v2\layer12_patterns\pattern_runtime.py
+PRE : 3cb44e7e1c35219e73171fb374067e209ccbe4ba1422204cd7b734778f52f4cc
+POST: 3cb44e7e1c35219e73171fb374067e209ccbe4ba1422204cd7b734778f52f4cc
+[PASS] File unchanged.
+backend_v2\layer13_library\pattern_library.py
+PRE : cc04fff58b132ad954e6f29d4e2f00541fa83e1230ef0a5bd8f55d34a7b1e3c6
+POST: cc04fff58b132ad954e6f29d4e2f00541fa83e1230ef0a5bd8f55d34a7b1e3c6
+[PASS] File unchanged.
+backend_v2\layer13_library\library_manager.py
+PRE : e8584d99b45e08f9e371e2c6cea93d9beb3d8cada0a4aeb48c4c7922a4796093
+POST: e8584d99b45e08f9e371e2c6cea93d9beb3d8cada0a4aeb48c4c7922a4796093
+[PASS] File unchanged.
+backend_v2\layer13_library\library_runtime.py
+PRE : ec7a1368f0993214485482ae72fae73fee4364acc7f7e4d80b4ce36ec3c6c0e2
+POST: ec7a1368f0993214485482ae72fae73fee4364acc7f7e4d80b4ce36ec3c6c0e2
+[PASS] File unchanged.
+
+====================================================================================================
+17. PRODUCTION BACKUP VERIFICATION
+====================================================================================================
+
+[INFO] No production modification occurred.
+[INFO] No backup required.
+
+====================================================================================================
+18. P3-2 FINAL DETERMINATION
+====================================================================================================
+
+[OPEN] P3-2 — ARCHITECTURAL MIGRATION BLOCKED
+
+The issue is TRUE.
+The current FeatureEngine pattern logic is architectural debt.
+However, the existing PatternDiscovery implementation is not behavior-equivalent to _detect_patterns().
+
+Therefore automatically moving the method would risk changing runtime feature semantics.
+
+Correct next engineering step:
+Create a dedicated compatibility adapter/contract between Layer 4 feature-pattern scoring and the canonical Layer 12/13 pattern architecture.
+
+====================================================================================================
+19. FINAL SAFETY SUMMARY
+====================================================================================================
+
+[PASS] No test files modified.
+[PASS] No pytest execution.
+[PASS] No Layer 5 modification.
+[PASS] No Layer 6 modification.
+[PASS] No Layer 7 modification.
+[PASS] No EventBus modification.
+[PASS] No production files modified.
+
+====================================================================================================
+20. FINAL STATUS
+====================================================================================================
+
+P3-2 STATUS: OPEN — GENUINE DEBT, SAFE MIGRATION NOT YET ESTABLISHED
+
+FeatureEngine PRE SHA256:
+515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+FeatureEngine POST SHA256:
+515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+
+Report: C:\Users\Romala\algo_trading_v2\forensic_reports\P3_2_PRODUCTION_REPAIR_20260814_135407.txt

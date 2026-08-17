@@ -1,0 +1,112 @@
+
+====================================================================================================
+ROMALA AI TRADING — P3-4 IMPORT BARRIER FORENSIC SCANNER
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Backend root: C:\Users\Romala\algo_trading_v2\backend_v2
+Timestamp: 2026-08-14T13:23:20.701370+00:00
+Mode: READ-ONLY
+Production changes: NONE
+Test changes: NONE
+Pytest: NOT EXECUTED
+Application import: NOT ATTEMPTED
+Broker: NOT CONNECTED
+Database writes: NONE
+
+====================================================================================================
+1. PYTHON FILE INVENTORY
+====================================================================================================
+Python files discovered: 630
+
+====================================================================================================
+2. SYNTAX HEALTH SUMMARY
+====================================================================================================
+Files scanned: 630
+Files with syntax errors: 0
+Files with future-import placement problems: 0
+
+====================================================================================================
+3. ALL SYNTAX FAILURES
+====================================================================================================
+[PASS] No syntax failures detected.
+
+====================================================================================================
+4. FUTURE IMPORT PLACEMENT FAILURES
+====================================================================================================
+[PASS] No invalid future-import placement detected.
+
+====================================================================================================
+5. LAYER 22 FOCUSED ANALYSIS
+====================================================================================================
+Layer 22 Python files: 8
+[PASS] Layer 22 has no detected syntax/future-import placement barrier.
+
+====================================================================================================
+6. PROMOTION_MANAGER FORENSIC CHECK
+====================================================================================================
+File: C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+Future import occurrences: 1
+  line 2: from __future__ import annotations
+
+First 25 physical source lines:
+001: import logging
+002: from __future__ import annotations
+003: 
+004: from threading import RLock
+005: from typing import Any
+006: 
+007: logger = logging.getLogger(__name__)
+008: MODEL_PROMOTED_EVENT = "MODEL_PROMOTED_EVENT"
+009: MODEL_ROLLBACK_EVENT = "MODEL_ROLLBACK_EVENT"
+010: RESEARCH_COMPLETED_EVENT = "RESEARCH_COMPLETED_EVENT"
+011: 
+012: 
+013: class PromotionManager:
+014:     """Orchestrates validation, canary, activation and publishing of promotion events."""
+015: 
+016:     def __init__(self, repository, event_bus, engine, validator, canary) -> None:
+017:         self._lock = RLock()
+018:         self._repo = repository
+019:         self._event_bus = event_bus
+020:         self._engine = engine
+021:         self._validator = validator
+022:         self._canary = canary
+023: 
+024:     def handle_research_completed(self, event_payload: dict[str, Any]) -> None:
+025:         candidate = event_payload.get("candidate")
+
+====================================================================================================
+7. KNOWN P3-4 IMPORT CHAIN
+====================================================================================================
+Observed import failure:
+backend_v2.layer22_promotion
+    -> __init__.py
+    -> promotion_manager.py
+    -> SyntaxError
+        from __future__ import annotations
+
+Because the package import fails, the previous runtime survivability probe never instantiated ProductionRepository.
+
+====================================================================================================
+8. BACKUP / GENERATED FILE CHECK
+====================================================================================================
+Backup/patch-like Python files discovered: 10
+  backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py
+  backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+  backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+  backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+  backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+  backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py
+  backend_v2/patches/patch_001_startup_market_feed_required.py
+  backend_v2/patches/patch_002_subscription_manager_wait_for_spot.py
+  backend_v2/patches/patch_004_market_feed_tick_normalizer_check.py
+  backend_v2/patches/patch_005_market_feed_update_live_quote_verify.py
+
+====================================================================================================
+9. P3-4 IMPORT BARRIER VERDICT
+====================================================================================================
+[PASS] No Python syntax barrier detected.
+[NEXT] Rerun the P3-4 runtime survivability probe.
+
+FINAL STATUS: NO STATIC SYNTAX BARRIER DETECTED
+REPORT: C:\Users\Romala\algo_trading_v2\forensic_reports\P3_4_IMPORT_BARRIER_FORENSIC_20260814_185320.txt

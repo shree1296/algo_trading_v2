@@ -1,0 +1,429 @@
+
+====================================================================================
+ROMALA AI TRADING — P3-5.3D-R3 INDSTOCKS MARKET UNIVERSE + WEBSOCKET SUBSCRIPTION PLANNING
+====================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment  : C:\Users\Romala\algo_trading_v2\.env
+Report file  : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3d_r3_indstocks_market_universe\P3_5_3D_R3_INDSTOCKS_MARKET_UNIVERSE_20260815_070453.txt
+API base URL : https://api.indstocks.com
+Started UTC  : 2026-08-15T07:04:53.232120+00:00
+
+====================================================================================
+1. TARGET VALIDATION
+====================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+
+====================================================================================
+2. TOKEN CONFIGURATION
+====================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN configured.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = c0b74457f8cb
+
+====================================================================================
+3. READ-ONLY SAFETY BOUNDARY
+====================================================================================
+[PASS] Only GET /market/instruments requests.
+[PASS] No POST endpoint.
+[PASS] No order endpoint.
+[PASS] No WebSocket connection.
+[PASS] No database access.
+[PASS] No predictions.db access.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] No broker adapter instantiation.
+[PASS] Zerodha untouched.
+[PASS] No production source modification.
+
+====================================================================================
+4. DOCUMENTED WEBSOCKET PLANNING CONTRACT
+====================================================================================
+Price WebSocket = wss://ws-prices.indstocks.com/api/v1/ws/prices
+Supported modes = ltp, quote
+Instrument format = SEGMENT:TOKEN
+Maximum documented symbols/connection = 100
+[PASS] WebSocket contract recorded.
+[PASS] No WebSocket connection opened in this phase.
+
+====================================================================================
+5. LIVE INSTRUMENT MASTER DOWNLOAD
+====================================================================================
+[INFO] Downloading equity instrument master.
+EQUITY HTTP_STATUS = 200
+EQUITY LATENCY_MS = 1549.78
+EQUITY CONTENT_TYPE = text/csv
+[PASS] equity master loaded.
+EQUITY ROW_COUNT = 22687
+EQUITY BYTES = 2194551
+EQUITY SHA256 = 8a6620362f29c9d96cca0e378b1c5c297d5aff4ac8745cdb7b2053ea8d5e493d
+[INFO] Downloading fno instrument master.
+FNO HTTP_STATUS = 200
+FNO LATENCY_MS = 5221.52
+FNO CONTENT_TYPE = text/csv
+[PASS] fno master loaded.
+FNO ROW_COUNT = 81614
+FNO BYTES = 10359128
+FNO SHA256 = c6d955eac75e4404934df23d0e7f021bc48f946cc7f311a67c2110550f1a1e02
+[INFO] Downloading index instrument master.
+INDEX HTTP_STATUS = 200
+INDEX LATENCY_MS = 454.09
+INDEX CONTENT_TYPE = text/csv
+[PASS] index master loaded.
+INDEX ROW_COUNT = 129
+INDEX BYTES = 3766
+INDEX SHA256 = c7e188af6a946b2d3f24f2a696bfa186e1b335e8ab8af2f9c7f741a4dbb01821
+
+====================================================================================
+6. MARKET UNIVERSE CLASSIFICATION
+====================================================================================
+EQUITY TOTAL ROWS = 22687
+ASSET CLASS COUNTS:
+  EQUITY = 22687
+EXCHANGE COUNTS:
+  BSE = 12825
+  NSE = 9862
+FNO TOTAL ROWS = 81614
+ASSET CLASS COUNTS:
+  INDEX_OPTION = 14846
+  OTHER = 646
+  STOCK_OPTION = 66122
+EXCHANGE COUNTS:
+  BSE = 4675
+  NSE = 76939
+INDEX TOTAL ROWS = 129
+ASSET CLASS COUNTS:
+  OTHER = 129
+EXCHANGE COUNTS:
+  BSE = 58
+  NSE = 71
+
+====================================================================================
+7. OPTIONS UNIVERSE FORENSICS
+====================================================================================
+FNO TOTAL = 81614
+STOCK OPTION ROWS = 66122
+INDEX OPTION ROWS = 14846
+CE ROWS = 40471
+PE ROWS = 40497
+[PASS] Stock-option universe identified.
+[PASS] Index-option universe identified.
+[PASS] CE contracts identified.
+[PASS] PE contracts identified.
+
+====================================================================================
+8. INDEX OPTION FAMILY DISCOVERY
+====================================================================================
+FAMILY = BANKEX
+  ROWS = 1024
+  CE = 512
+  PE = 512
+  UNIQUE_SECURITY_IDS = 1024
+  UNIQUE_EXPIRIES = 3
+FAMILY = BANKNIFTY
+  ROWS = 2166
+  CE = 1083
+  PE = 1083
+  UNIQUE_SECURITY_IDS = 2166
+  UNIQUE_EXPIRIES = 3
+FAMILY = FINNIFTY
+  ROWS = 1084
+  CE = 542
+  PE = 542
+  UNIQUE_SECURITY_IDS = 1084
+  UNIQUE_EXPIRIES = 3
+FAMILY = FOCIT
+  ROWS = 984
+  CE = 492
+  PE = 492
+  UNIQUE_SECURITY_IDS = 984
+  UNIQUE_EXPIRIES = 3
+FAMILY = MIDCPNIFTY
+  ROWS = 1552
+  CE = 776
+  PE = 776
+  UNIQUE_SECURITY_IDS = 1552
+  UNIQUE_EXPIRIES = 3
+FAMILY = NIFTY
+  ROWS = 3232
+  CE = 1616
+  PE = 1616
+  UNIQUE_SECURITY_IDS = 3232
+  UNIQUE_EXPIRIES = 7
+FAMILY = NIFTYNXT50
+  ROWS = 2146
+  CE = 1073
+  PE = 1073
+  UNIQUE_SECURITY_IDS = 2146
+  UNIQUE_EXPIRIES = 3
+FAMILY = SENSEX
+  ROWS = 2658
+  CE = 1329
+  PE = 1329
+  UNIQUE_SECURITY_IDS = 2658
+  UNIQUE_EXPIRIES = 8
+
+====================================================================================
+9. WEBSOCKET IDENTIFIER FORENSICS
+====================================================================================
+EQUITY WS IDENTIFIERS = 22682
+  BSE:500002
+  BSE:500003
+  BSE:500008
+  BSE:500009
+  BSE:500012
+  BSE:500013
+  BSE:500014
+  BSE:500016
+  BSE:500020
+  BSE:500023
+  ...
+INDEX_OPTION WS IDENTIFIERS = 14846
+  BFO:1100470
+  BFO:1102726
+  BFO:1103081
+  BFO:1105343
+  BFO:1105670
+  BFO:1105745
+  BFO:1105799
+  BFO:1110946
+  BFO:1111190
+  BFO:1111241
+  ...
+OTHER WS IDENTIFIERS = 775
+  BFO:825622
+  BFO:826625
+  BFO:830589
+  BFO:844615
+  BFO:845529
+  BFO:848728
+  BFO:864571
+  BFO:865646
+  BFO:876157
+  BIDX:40000006
+  ...
+STOCK_OPTION WS IDENTIFIERS = 66122
+  NFO:100000
+  NFO:100001
+  NFO:100002
+  NFO:100004
+  NFO:100005
+  NFO:100007
+  NFO:100008
+  NFO:100009
+  NFO:100011
+  NFO:100015
+  ...
+
+====================================================================================
+10. POTENTIAL REAL-TIME SUBSCRIPTION UNIVERSE
+====================================================================================
+TOTAL UNIQUE WEBSOCKET IDENTIFIERS = 104425
+EQUITY = 22682
+STOCK_OPTION = 66122
+INDEX_OPTION = 14846
+OTHER = 775
+
+====================================================================================
+11. WEBSOCKET SHARDING PLAN
+====================================================================================
+UNIQUE_IDENTIFIERS = 104425
+MAX_SYMBOLS_PER_CONNECTION = 100
+THEORETICAL_CONNECTION_COUNT = 1045
+[PASS] Subscription sharding calculated.
+SHARD_1_SIZE = 100
+SHARD_1_SAMPLE = BFO:1100470, BFO:1102726, BFO:1103081, BFO:1105343, BFO:1105670
+SHARD_2_SIZE = 100
+SHARD_2_SAMPLE = BFO:824288, BFO:824306, BFO:824310, BFO:824315, BFO:824330
+SHARD_3_SIZE = 100
+SHARD_3_SAMPLE = BFO:825532, BFO:825535, BFO:825541, BFO:825547, BFO:825576
+SHARD_4_SIZE = 100
+SHARD_4_SAMPLE = BFO:826639, BFO:826660, BFO:826715, BFO:826720, BFO:826733
+SHARD_5_SIZE = 100
+SHARD_5_SAMPLE = BFO:827946, BFO:827979, BFO:828012, BFO:828021, BFO:828023
+... 1040 additional shards not printed.
+
+====================================================================================
+12. CONTROLLED WEBSOCKET SUBSCRIPTION SAMPLE
+====================================================================================
+EQUITY SAMPLE COUNT = 10
+  BSE:517214
+  BSE:526905
+  BSE:539119
+  BSE:540519
+  BSE:940957
+  BSE:960438
+  NSE:10585
+  NSE:22612
+  NSE:760073
+  NSE:761075
+STOCK_OPTION SAMPLE COUNT = 10
+  NFO:105012
+  NFO:114564
+  NFO:146023
+  NFO:146783
+  NFO:150652
+  NFO:44640
+  NFO:56718
+  NFO:78194
+  NFO:92189
+  NFO:92450
+INDEX_OPTION SAMPLE COUNT = 10
+  BFO:828777
+  BFO:839220
+  BFO:865324
+  BFO:866998
+  BFO:882185
+  NFO:41237
+  NFO:59298
+  NFO:61047
+  NFO:70540
+  NFO:73088
+OTHER SAMPLE COUNT = 20
+  BIDX:40000006
+  BIDX:40000007
+  BIDX:40000010
+  BIDX:40000011
+  BIDX:40000129
+  NFO:48751
+  NFO:48798
+  NFO:48895
+  NFO:48973
+  NFO:58329
+  NFO:58332
+  NFO:58335
+  NFO:68472
+  NFO:68612
+  NFO:68795
+  NIDX:40000004
+  NIDX:40000005
+  NIDX:40000008
+  NIDX:40000009
+  NIDX:40000059
+CONTROLLED_TOTAL = 50
+[PASS] Controlled subscription plan generated.
+
+====================================================================================
+13. PREVIOUS LTP HTTP-400 CONTRACT INVESTIGATION
+====================================================================================
+TARGET = NIFTY_OPTION_CE
+IDENTIFIER = NFO:61047
+  TRADING_SYMBOL = NIFTY-Aug2026-20500-CE
+  INSTRUMENT_NAME = OPTIDX
+  OPTION_TYPE = CE
+  EXPIRY_CODE = 25 Aug 2026
+  EXPIRY_DATE = 08/25/2026 14:00
+  STRIKE = 20500.00000
+  LOT_UNITS = 65
+TARGET = NIFTY_OPTION_PE
+IDENTIFIER = NFO:46890
+  TRADING_SYMBOL = NIFTY-Sep2026-21600-PE
+  INSTRUMENT_NAME = OPTIDX
+  OPTION_TYPE = PE
+  EXPIRY_CODE = 01 Sep 2026
+  EXPIRY_DATE = 09/01/2026 14:00
+  STRIKE = 21600.00000
+  LOT_UNITS = 65
+TARGET = BANKNIFTY_OPTION_PE
+IDENTIFIER = NFO:70540
+  TRADING_SYMBOL = BANKNIFTY-Sep2026-71600-PE
+  INSTRUMENT_NAME = OPTIDX
+  OPTION_TYPE = PE
+  EXPIRY_CODE = 29 Sep 2026
+  EXPIRY_DATE = 09/29/2026 14:00
+  STRIKE = 71600.00000
+  LOT_UNITS = 30
+[INFO] HTTP-400 instruments are NOT classified as permanently invalid by this script.
+[INFO] WebSocket eligibility requires a separate controlled connection test.
+
+====================================================================================
+14. INDEX OPTION COVERAGE FOR AI TRADING
+====================================================================================
+INDEX_OPTION_FAMILY_COUNT = 8
+BANKEX: rows=1024 CE=512 PE=512 expiries=3
+BANKNIFTY: rows=2166 CE=1083 PE=1083 expiries=3
+FINNIFTY: rows=1084 CE=542 PE=542 expiries=3
+FOCIT: rows=984 CE=492 PE=492 expiries=3
+MIDCPNIFTY: rows=1552 CE=776 PE=776 expiries=3
+NIFTY: rows=3232 CE=1616 PE=1616 expiries=7
+NIFTYNXT50: rows=2146 CE=1073 PE=1073 expiries=3
+SENSEX: rows=2658 CE=1329 PE=1329 expiries=8
+[INFO] The universe builder does not hard-code six index families.
+[INFO] It discovers currently available index option families from the live F&O master.
+
+====================================================================================
+15. AI MARKET-DATA CONSUMPTION ARCHITECTURE
+====================================================================================
+INDstocks Instrument Master
+        |
+        v
+Universe Classification
+        |
+        +--> Cash Equity
+        +--> Stock Options
+        +--> Index Options
+        +--> Index
+        |
+        v
+SECURITY_ID / WS Identifier
+        |
+        v
+Subscription Manager
+        |
+        +--> WebSocket Shard 1
+        +--> WebSocket Shard 2
+        +--> ...
+        +--> WebSocket Shard N
+        |
+        v
+Tick Normalizer
+        |
+        v
+Market Data State
+        |
+        v
+Existing AI / Scanner Pipeline
+        |
+        +--> Layer 5
+        +--> Layer 6
+        +--> Layer 7
+[PASS] Scalable market-data architecture documented without modifying production layers.
+
+====================================================================================
+16. PRODUCTION ISOLATION
+====================================================================================
+[PASS] predictions.db not accessed.
+[PASS] No repository instantiated.
+[PASS] No repository methods executed.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] No order operation.
+[PASS] No order payload.
+[PASS] No WebSocket connection.
+[PASS] Zerodha untouched.
+[PASS] No production source modified.
+
+====================================================================================
+17. FINAL P3-5.3D-R3 GATE
+====================================================================================
+[PASS] Equity universe discovered: 22682
+[PASS] Stock-option universe discovered: 66122
+[PASS] Index-option universe discovered: 14846
+[PASS] Index universe discovered: 775
+[PASS] Total unique WebSocket identifiers: 104425
+[PASS] WebSocket shard count calculated: 1045
+[PASS] Previous HTTP-400 contracts retained for controlled WebSocket investigation.
+[PASS] No WebSocket connection opened.
+[PASS] No trading operation performed.
+[PASS] Production code untouched.
+
+P3-5.3D-R3 STATUS: COMPLETE
+NEXT: P3-5.4A CONTROLLED PRICE WEBSOCKET CONTRACT
+
+Completed UTC : 2026-08-15T07:05:01.295710+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3d_r3_indstocks_market_universe\P3_5_3D_R3_INDSTOCKS_MARKET_UNIVERSE_20260815_070453.txt

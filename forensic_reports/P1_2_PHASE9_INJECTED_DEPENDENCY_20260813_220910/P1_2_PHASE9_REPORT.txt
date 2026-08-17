@@ -1,0 +1,86 @@
+====================================================================================================
+ROMALA AI TRADING — P1-2 PHASE 9
+INJECTED-DEPENDENCY TEST MIGRATION
+====================================================================================================
+
+Repository: C:\Users\Romala\algo_trading_v2
+P1-2 ONLY
+P1-3 excluded: test_eventbus_integrity.py
+Production source modification: NONE
+[FOUND] backend_v2\tests\test_layer5_scanners.py
+[FOUND] backend_v2\tests\test_layer6_probability.py
+[FOUND] backend_v2\tests\test_layer7_signals.py
+[PROTECTED] backend_v2\tests\test_eventbus_integrity.py
+[BACKUP] backend_v2\tests\test_layer5_scanners.py
+[BACKUP] backend_v2\tests\test_layer6_probability.py
+[BACKUP] backend_v2\tests\test_layer7_signals.py
+
+====================================================================================================
+BASELINE STALE CONSTRUCTOR DISCOVERY
+====================================================================================================
+backend_v2\tests\test_layer5_scanners.py L50: ScannerManager: manager = ScannerManager(bus=bus, registry=registry)
+backend_v2\tests\test_layer5_scanners.py L127: ScannerManager: manager = ScannerManager(bus=bus, registry=registry)
+backend_v2\tests\test_layer5_scanners.py L151: ScannerManager: manager = ScannerManager(bus=EventBus(), registry=ScannerRegistry())
+backend_v2\tests\test_layer5_scanners.py L196: ScannerManager: container.register("scanner_manager", ScannerManager())
+
+====================================================================================================
+LAYER 5 — NO BLIND MIGRATION
+====================================================================================================
+[REVIEW] L50: manager = ScannerManager(bus=bus, registry=registry)
+[REVIEW] L127: manager = ScannerManager(bus=bus, registry=registry)
+[REVIEW] L151: manager = ScannerManager(bus=EventBus(), registry=ScannerRegistry())
+[REVIEW] L196: container.register("scanner_manager", ScannerManager())
+[INFO] Layer 5 constructor is not rewritten blindly.
+[INFO] ScannerManager requires injected registry/ranker/enhancer.
+[INFO] Existing Layer 5 tests already passed in the previous targeted run.
+
+====================================================================================================
+LAYER 6 — INJECTED DEPENDENCY MIGRATION
+====================================================================================================
+[AST PASS] backend_v2\tests\test_layer6_probability.py
+
+====================================================================================================
+LAYER 7 — INJECTED DEPENDENCY MIGRATION
+====================================================================================================
+[AST PASS] backend_v2\tests\test_layer7_signals.py
+
+====================================================================================================
+FINAL AST VALIDATION
+====================================================================================================
+[AST PASS] backend_v2\tests\test_layer5_scanners.py
+[AST PASS] backend_v2\tests\test_layer6_probability.py
+[AST PASS] backend_v2\tests\test_layer7_signals.py
+
+backend_v2\tests\test_layer5_scanners.py
+  REMAINING L50: ScannerManager: manager = ScannerManager(bus=bus, registry=registry)
+  REMAINING L127: ScannerManager: manager = ScannerManager(bus=bus, registry=registry)
+  REMAINING L151: ScannerManager: manager = ScannerManager(bus=EventBus(), registry=ScannerRegistry())
+  REMAINING L196: ScannerManager: container.register("scanner_manager", ScannerManager())
+
+backend_v2\tests\test_layer6_probability.py
+  No direct Layer 5/6/7 constructor calls.
+
+backend_v2\tests\test_layer7_signals.py
+  No direct Layer 5/6/7 constructor calls.
+[PASS] Production source hashes unchanged.
+
+====================================================================================================
+TARGETED P1-2 PYTEST
+====================================================================================================
+COMMAND:
+C:\Users\Romala\algo_trading_v2\venv\Scripts\python.exe -m pytest -vv -s C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer5_scanners.py C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+pytest exit code: 1
+
+====================================================================================================
+P1-2 RESULT: OPEN
+====================================================================================================
+RuntimeError: Targeted P1-2 pytest failed.
+
+====================================================================================================
+AUTOMATIC ROLLBACK
+====================================================================================================
+[RESTORED] backend_v2\tests\test_layer5_scanners.py
+[RESTORED] backend_v2\tests\test_layer6_probability.py
+[RESTORED] backend_v2\tests\test_layer7_signals.py
+[PASS] Production source hashes unchanged.
+P1-2 remains OPEN.

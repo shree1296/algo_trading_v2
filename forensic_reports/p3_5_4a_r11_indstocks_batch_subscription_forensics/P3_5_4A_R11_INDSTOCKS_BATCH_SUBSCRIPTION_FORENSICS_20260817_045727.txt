@@ -1,0 +1,687 @@
+
+==========================================================================================
+ROMALA AI TRADING — P3-5.4A-R11 INDSTOCKS BATCH SUBSCRIPTION FORENSICS
+==========================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment : C:\Users\Romala\algo_trading_v2\.env
+Price WS URL : wss://ws-prices.indstocks.com/api/v1/ws/prices
+Started UTC : 2026-08-17T04:57:27.825296+00:00
+
+==========================================================================================
+1. TARGET VALIDATION
+==========================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+
+==========================================================================================
+2. TOKEN CONFIGURATION
+==========================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN loaded.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = 9cec5c2ccf58
+
+==========================================================================================
+3. MARKET SESSION
+==========================================================================================
+CURRENT_IST = 2026-08-17T10:27:27.827297+05:30
+MARKET_SESSION = OPEN
+[PASS] Live market session confirmed.
+
+==========================================================================================
+4. SAFETY BOUNDARY
+==========================================================================================
+[PASS] Price WebSocket only.
+[PASS] No order WebSocket.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No order payload.
+[PASS] No order submission.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No repository.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] No production broker adapter.
+[PASS] Zerodha untouched.
+[PASS] Production source untouched.
+
+==========================================================================================
+5. KNOWN-GOOD CONTROL UNIVERSE
+==========================================================================================
+CONTROL = NSE:2885
+CONTROL = NFO:146023
+CONTROL = NFO:44640
+CONTROL = NFO:59298
+CONTROL = NFO:61047
+CONTROL = NFO:46890
+CONTROL = NFO:70540
+
+==========================================================================================
+6. LIVE INSTRUMENT MASTER
+==========================================================================================
+EQUITY_ROW_COUNT = 22687
+FNO_ROW_COUNT = 81832
+[PASS] Live masters loaded.
+
+==========================================================================================
+7. CONTROL — KNOWN GOOD SINGLE EQUITY
+==========================================================================================
+
+==========================================================================================
+TEST — KNOWN_GOOD_NSE_RELIANCE
+==========================================================================================
+INSTRUMENT_COUNT = 1
+INSTRUMENTS = NSE:2885
+HANDSHAKE_LATENCY_MS = 319.03
+[PASS] WebSocket connection established.
+SUBSCRIBE_REQUEST = {"action":"subscribe","mode":"ltp","instruments":["NSE:2885"]}
+[PASS] Subscription message sent.
+
+SERVER RESPONSE FORENSICS
+FIRST_SERVER_MESSAGE_LATENCY_MS = 744.90
+TOTAL_RAW_MESSAGES = 11
+CLASSIFICATIONS = {"LTP_MARKET_DATA": 11}
+LTP_INSTRUMENT_COUNT = 1
+SERVER_CONTROL_MESSAGES = 0
+OTHER_MESSAGES = 0
+
+RAW SERVER MESSAGE SAMPLES
+SAMPLE_1_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_1_RAW_TYPE = str
+SAMPLE_1_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942813771,\"data\":{\"ltp\":1303.7}}"\n
+SAMPLE_1_DECODED = {"data": {"ltp": 1303.7}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942813771}
+----------------------------------------------------------------------
+SAMPLE_2_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_2_RAW_TYPE = str
+SAMPLE_2_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942813886,\"data\":{\"ltp\":1303.7}}"\n
+SAMPLE_2_DECODED = {"data": {"ltp": 1303.7}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942813886}
+----------------------------------------------------------------------
+SAMPLE_3_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_3_RAW_TYPE = str
+SAMPLE_3_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942814770,\"data\":{\"ltp\":1303.1}}"\n
+SAMPLE_3_DECODED = {"data": {"ltp": 1303.1}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942814770}
+----------------------------------------------------------------------
+SAMPLE_4_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_4_RAW_TYPE = str
+SAMPLE_4_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942814787,\"data\":{\"ltp\":1303.1}}"\n
+SAMPLE_4_DECODED = {"data": {"ltp": 1303.1}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942814787}
+----------------------------------------------------------------------
+SAMPLE_5_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_5_RAW_TYPE = str
+SAMPLE_5_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942815686,\"data\":{\"ltp\":1303.2}}"\n
+SAMPLE_5_DECODED = {"data": {"ltp": 1303.2}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942815686}
+----------------------------------------------------------------------
+SAMPLE_6_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_6_RAW_TYPE = str
+SAMPLE_6_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942815771,\"data\":{\"ltp\":1303}}"\n
+SAMPLE_6_DECODED = {"data": {"ltp": 1303}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942815771}
+----------------------------------------------------------------------
+SAMPLE_7_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_7_RAW_TYPE = str
+SAMPLE_7_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942816589,\"data\":{\"ltp\":1303.6}}"\n
+SAMPLE_7_DECODED = {"data": {"ltp": 1303.6}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942816589}
+----------------------------------------------------------------------
+SAMPLE_8_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_8_RAW_TYPE = str
+SAMPLE_8_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942816772,\"data\":{\"ltp\":1303.6}}"\n
+SAMPLE_8_DECODED = {"data": {"ltp": 1303.6}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942816772}
+----------------------------------------------------------------------
+SAMPLE_9_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_9_RAW_TYPE = str
+SAMPLE_9_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942817491,\"data\":{\"ltp\":1302.9}}"\n
+SAMPLE_9_DECODED = {"data": {"ltp": 1302.9}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942817491}
+----------------------------------------------------------------------
+SAMPLE_10_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_10_RAW_TYPE = str
+SAMPLE_10_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942817771,\"data\":{\"ltp\":1302.9}}"\n
+SAMPLE_10_DECODED = {"data": {"ltp": 1302.9}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942817771}
+----------------------------------------------------------------------
+SAMPLE_11_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_11_RAW_TYPE = str
+SAMPLE_11_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942818389,\"data\":{\"ltp\":1303.6}}"\n
+SAMPLE_11_DECODED = {"data": {"ltp": 1303.6}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942818389}
+----------------------------------------------------------------------
+
+INSTRUMENT COVERAGE
+REQUESTED = 1
+OBSERVED_LTP = 1
+COVERAGE_PERCENT = 100.00
+MISSING = 1
+MISSING_SAMPLE = NSE:2885
+[PASS] Unsubscribe message sent.
+[PASS] WebSocket closed.
+
+==========================================================================================
+8. CONTROL — KNOWN GOOD STOCK OPTION
+==========================================================================================
+
+==========================================================================================
+TEST — KNOWN_GOOD_NFO_146023
+==========================================================================================
+INSTRUMENT_COUNT = 1
+INSTRUMENTS = NFO:146023
+HANDSHAKE_LATENCY_MS = 213.08
+[PASS] WebSocket connection established.
+SUBSCRIBE_REQUEST = {"action":"subscribe","mode":"ltp","instruments":["NFO:146023"]}
+[PASS] Subscription message sent.
+
+SERVER RESPONSE FORENSICS
+FIRST_SERVER_MESSAGE_LATENCY_MS = NONE
+TOTAL_RAW_MESSAGES = 0
+CLASSIFICATIONS = {}
+LTP_INSTRUMENT_COUNT = 0
+SERVER_CONTROL_MESSAGES = 0
+OTHER_MESSAGES = 0
+
+INSTRUMENT COVERAGE
+REQUESTED = 1
+OBSERVED_LTP = 0
+COVERAGE_PERCENT = 0.00
+MISSING = 1
+MISSING_SAMPLE = NFO:146023
+[PASS] Unsubscribe message sent.
+[PASS] WebSocket closed.
+
+==========================================================================================
+9. SMALL BATCH — 5 SYMBOLS
+==========================================================================================
+
+==========================================================================================
+TEST — SMALL_5_MIXED
+==========================================================================================
+INSTRUMENT_COUNT = 5
+INSTRUMENTS = NSE:2885, NFO:146023, NFO:44640, NFO:59298, NFO:61047
+HANDSHAKE_LATENCY_MS = 245.36
+[PASS] WebSocket connection established.
+SUBSCRIBE_REQUEST = {"action":"subscribe","mode":"ltp","instruments":["NSE:2885","NFO:146023","NFO:44640","NFO:59298","NFO:61047"]}
+[PASS] Subscription message sent.
+
+SERVER RESPONSE FORENSICS
+FIRST_SERVER_MESSAGE_LATENCY_MS = 805.05
+TOTAL_RAW_MESSAGES = 11
+CLASSIFICATIONS = {"LTP_MARKET_DATA": 11}
+LTP_INSTRUMENT_COUNT = 1
+SERVER_CONTROL_MESSAGES = 0
+OTHER_MESSAGES = 0
+
+RAW SERVER MESSAGE SAMPLES
+SAMPLE_1_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_1_RAW_TYPE = str
+SAMPLE_1_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942825595,\"data\":{\"ltp\":1303.7}}"\n
+SAMPLE_1_DECODED = {"data": {"ltp": 1303.7}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942825595}
+----------------------------------------------------------------------
+SAMPLE_2_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_2_RAW_TYPE = str
+SAMPLE_2_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942825773,\"data\":{\"ltp\":1303.7}}"\n
+SAMPLE_2_DECODED = {"data": {"ltp": 1303.7}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942825773}
+----------------------------------------------------------------------
+SAMPLE_3_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_3_RAW_TYPE = str
+SAMPLE_3_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942826499,\"data\":{\"ltp\":1303.2}}"\n
+SAMPLE_3_DECODED = {"data": {"ltp": 1303.2}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942826499}
+----------------------------------------------------------------------
+SAMPLE_4_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_4_RAW_TYPE = str
+SAMPLE_4_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942826772,\"data\":{\"ltp\":1303.6}}"\n
+SAMPLE_4_DECODED = {"data": {"ltp": 1303.6}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942826772}
+----------------------------------------------------------------------
+SAMPLE_5_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_5_RAW_TYPE = str
+SAMPLE_5_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942827399,\"data\":{\"ltp\":1303.6}}"\n
+SAMPLE_5_DECODED = {"data": {"ltp": 1303.6}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942827399}
+----------------------------------------------------------------------
+SAMPLE_6_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_6_RAW_TYPE = str
+SAMPLE_6_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942827772,\"data\":{\"ltp\":1303.6}}"\n
+SAMPLE_6_DECODED = {"data": {"ltp": 1303.6}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942827772}
+----------------------------------------------------------------------
+SAMPLE_7_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_7_RAW_TYPE = str
+SAMPLE_7_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942828300,\"data\":{\"ltp\":1303.6}}"\n
+SAMPLE_7_DECODED = {"data": {"ltp": 1303.6}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942828300}
+----------------------------------------------------------------------
+SAMPLE_8_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_8_RAW_TYPE = str
+SAMPLE_8_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942828773,\"data\":{\"ltp\":1303.2}}"\n
+SAMPLE_8_DECODED = {"data": {"ltp": 1303.2}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942828773}
+----------------------------------------------------------------------
+SAMPLE_9_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_9_RAW_TYPE = str
+SAMPLE_9_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942829201,\"data\":{\"ltp\":1303.2}}"\n
+SAMPLE_9_DECODED = {"data": {"ltp": 1303.2}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942829201}
+----------------------------------------------------------------------
+SAMPLE_10_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_10_RAW_TYPE = str
+SAMPLE_10_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942829772,\"data\":{\"ltp\":1303.6}}"\n
+SAMPLE_10_DECODED = {"data": {"ltp": 1303.6}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942829772}
+----------------------------------------------------------------------
+SAMPLE_11_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_11_RAW_TYPE = str
+SAMPLE_11_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942830103,\"data\":{\"ltp\":1303.6}}"\n
+SAMPLE_11_DECODED = {"data": {"ltp": 1303.6}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942830103}
+----------------------------------------------------------------------
+
+INSTRUMENT COVERAGE
+REQUESTED = 5
+OBSERVED_LTP = 1
+COVERAGE_PERCENT = 20.00
+MISSING = 5
+MISSING_SAMPLE = NFO:146023, NFO:44640, NFO:59298, NFO:61047, NSE:2885
+[PASS] Unsubscribe message sent.
+[PASS] WebSocket closed.
+
+==========================================================================================
+10. MEDIUM BATCH — 10 SYMBOLS
+==========================================================================================
+
+==========================================================================================
+TEST — MEDIUM_10_MIXED
+==========================================================================================
+INSTRUMENT_COUNT = 10
+INSTRUMENTS = NSE:2885, NFO:146023, NFO:44640, NFO:59298, NFO:61047, NFO:46890, NFO:70540, NSE:500325, NIDX:40000001, NIDX:40000003
+HANDSHAKE_LATENCY_MS = 257.00
+[PASS] WebSocket connection established.
+SUBSCRIBE_REQUEST = {"action":"subscribe","mode":"ltp","instruments":["NSE:2885","NFO:146023","NFO:44640","NFO:59298","NFO:61047","NFO:46890","NFO:70540","NSE:500325","NIDX:40000001","NIDX:40000003"]}
+[PASS] Subscription message sent.
+
+SERVER RESPONSE FORENSICS
+FIRST_SERVER_MESSAGE_LATENCY_MS = 121.62
+TOTAL_RAW_MESSAGES = 57
+CLASSIFICATIONS = {"LTP_MARKET_DATA": 57}
+LTP_INSTRUMENT_COUNT = 4
+SERVER_CONTROL_MESSAGES = 0
+OTHER_MESSAGES = 0
+
+RAW SERVER MESSAGE SAMPLES
+SAMPLE_1_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_1_RAW_TYPE = str
+SAMPLE_1_RAW = "{\"mode\":\"ltp\",\"instrument\":\"40000003\",\"timestamp\":1786942830540,\"data\":{\"ltp\":57152.1}}"\n
+SAMPLE_1_DECODED = {"data": {"ltp": 57152.1}, "instrument": "40000003", "mode": "ltp", "timestamp": 1786942830540}
+----------------------------------------------------------------------
+SAMPLE_2_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_2_RAW_TYPE = str
+SAMPLE_2_RAW = "{\"mode\":\"ltp\",\"instrument\":\"40000001\",\"timestamp\":1786942830690,\"data\":{\"ltp\":24259.5}}"\n
+SAMPLE_2_DECODED = {"data": {"ltp": 24259.5}, "instrument": "40000001", "mode": "ltp", "timestamp": 1786942830690}
+----------------------------------------------------------------------
+SAMPLE_3_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_3_RAW_TYPE = str
+SAMPLE_3_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942830774,\"data\":{\"ltp\":1303.6}}"\n
+SAMPLE_3_DECODED = {"data": {"ltp": 1303.6}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942830774}
+----------------------------------------------------------------------
+SAMPLE_4_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_4_RAW_TYPE = str
+SAMPLE_4_RAW = "{\"mode\":\"ltp\",\"instrument\":\"40000003\",\"timestamp\":1786942830793,\"data\":{\"ltp\":57152.85}}"\n
+SAMPLE_4_DECODED = {"data": {"ltp": 57152.85}, "instrument": "40000003", "mode": "ltp", "timestamp": 1786942830793}
+----------------------------------------------------------------------
+SAMPLE_5_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_5_RAW_TYPE = str
+SAMPLE_5_RAW = "{\"mode\":\"ltp\",\"instrument\":\"500325\",\"timestamp\":1786942830906,\"data\":{\"ltp\":1303.65}}"\n
+SAMPLE_5_DECODED = {"data": {"ltp": 1303.65}, "instrument": "500325", "mode": "ltp", "timestamp": 1786942830906}
+----------------------------------------------------------------------
+SAMPLE_6_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_6_RAW_TYPE = str
+SAMPLE_6_RAW = "{\"mode\":\"ltp\",\"instrument\":\"40000001\",\"timestamp\":1786942830940,\"data\":{\"ltp\":24259.7}}"\n
+SAMPLE_6_DECODED = {"data": {"ltp": 24259.7}, "instrument": "40000001", "mode": "ltp", "timestamp": 1786942830940}
+----------------------------------------------------------------------
+SAMPLE_7_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_7_RAW_TYPE = str
+SAMPLE_7_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942831004,\"data\":{\"ltp\":1303.6}}"\n
+SAMPLE_7_DECODED = {"data": {"ltp": 1303.6}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942831004}
+----------------------------------------------------------------------
+SAMPLE_8_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_8_RAW_TYPE = str
+SAMPLE_8_RAW = "{\"mode\":\"ltp\",\"instrument\":\"40000003\",\"timestamp\":1786942831040,\"data\":{\"ltp\":57151}}"\n
+SAMPLE_8_DECODED = {"data": {"ltp": 57151}, "instrument": "40000003", "mode": "ltp", "timestamp": 1786942831040}
+----------------------------------------------------------------------
+SAMPLE_9_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_9_RAW_TYPE = str
+SAMPLE_9_RAW = "{\"mode\":\"ltp\",\"instrument\":\"40000001\",\"timestamp\":1786942831189,\"data\":{\"ltp\":24259.8}}"\n
+SAMPLE_9_DECODED = {"data": {"ltp": 24259.8}, "instrument": "40000001", "mode": "ltp", "timestamp": 1786942831189}
+----------------------------------------------------------------------
+SAMPLE_10_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_10_RAW_TYPE = str
+SAMPLE_10_RAW = "{\"mode\":\"ltp\",\"instrument\":\"500325\",\"timestamp\":1786942831288,\"data\":{\"ltp\":1303.65}}"\n
+SAMPLE_10_DECODED = {"data": {"ltp": 1303.65}, "instrument": "500325", "mode": "ltp", "timestamp": 1786942831288}
+----------------------------------------------------------------------
+SAMPLE_11_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_11_RAW_TYPE = str
+SAMPLE_11_RAW = "{\"mode\":\"ltp\",\"instrument\":\"40000003\",\"timestamp\":1786942831290,\"data\":{\"ltp\":57152.4}}"\n
+SAMPLE_11_DECODED = {"data": {"ltp": 57152.4}, "instrument": "40000003", "mode": "ltp", "timestamp": 1786942831290}
+----------------------------------------------------------------------
+SAMPLE_12_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_12_RAW_TYPE = str
+SAMPLE_12_RAW = "{\"mode\":\"ltp\",\"instrument\":\"40000001\",\"timestamp\":1786942831439,\"data\":{\"ltp\":24259.35}}"\n
+SAMPLE_12_DECODED = {"data": {"ltp": 24259.35}, "instrument": "40000001", "mode": "ltp", "timestamp": 1786942831439}
+----------------------------------------------------------------------
+SAMPLE_13_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_13_RAW_TYPE = str
+SAMPLE_13_RAW = "{\"mode\":\"ltp\",\"instrument\":\"40000003\",\"timestamp\":1786942831540,\"data\":{\"ltp\":57150}}"\n
+SAMPLE_13_DECODED = {"data": {"ltp": 57150}, "instrument": "40000003", "mode": "ltp", "timestamp": 1786942831540}
+----------------------------------------------------------------------
+SAMPLE_14_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_14_RAW_TYPE = str
+SAMPLE_14_RAW = "{\"mode\":\"ltp\",\"instrument\":\"40000001\",\"timestamp\":1786942831690,\"data\":{\"ltp\":24259.55}}"\n
+SAMPLE_14_DECODED = {"data": {"ltp": 24259.55}, "instrument": "40000001", "mode": "ltp", "timestamp": 1786942831690}
+----------------------------------------------------------------------
+SAMPLE_15_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_15_RAW_TYPE = str
+SAMPLE_15_RAW = "{\"mode\":\"ltp\",\"instrument\":\"40000003\",\"timestamp\":1786942831795,\"data\":{\"ltp\":57151.6}}"\n
+SAMPLE_15_DECODED = {"data": {"ltp": 57151.6}, "instrument": "40000003", "mode": "ltp", "timestamp": 1786942831795}
+----------------------------------------------------------------------
+SAMPLE_16_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_16_RAW_TYPE = str
+SAMPLE_16_RAW = "{\"mode\":\"ltp\",\"instrument\":\"2885\",\"timestamp\":1786942831911,\"data\":{\"ltp\":1303.6}}"\n
+SAMPLE_16_DECODED = {"data": {"ltp": 1303.6}, "instrument": "2885", "mode": "ltp", "timestamp": 1786942831911}
+----------------------------------------------------------------------
+SAMPLE_17_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_17_RAW_TYPE = str
+SAMPLE_17_RAW = "{\"mode\":\"ltp\",\"instrument\":\"40000001\",\"timestamp\":1786942831939,\"data\":{\"ltp\":24259.5}}"\n
+SAMPLE_17_DECODED = {"data": {"ltp": 24259.5}, "instrument": "40000001", "mode": "ltp", "timestamp": 1786942831939}
+----------------------------------------------------------------------
+SAMPLE_18_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_18_RAW_TYPE = str
+SAMPLE_18_RAW = "{\"mode\":\"ltp\",\"instrument\":\"40000003\",\"timestamp\":1786942832040,\"data\":{\"ltp\":57149.95}}"\n
+SAMPLE_18_DECODED = {"data": {"ltp": 57149.95}, "instrument": "40000003", "mode": "ltp", "timestamp": 1786942832040}
+----------------------------------------------------------------------
+SAMPLE_19_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_19_RAW_TYPE = str
+SAMPLE_19_RAW = "{\"mode\":\"ltp\",\"instrument\":\"500325\",\"timestamp\":1786942832142,\"data\":{\"ltp\":1303.65}}"\n
+SAMPLE_19_DECODED = {"data": {"ltp": 1303.65}, "instrument": "500325", "mode": "ltp", "timestamp": 1786942832142}
+----------------------------------------------------------------------
+SAMPLE_20_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_20_RAW_TYPE = str
+SAMPLE_20_RAW = "{\"mode\":\"ltp\",\"instrument\":\"40000001\",\"timestamp\":1786942832193,\"data\":{\"ltp\":24259.35}}"\n
+SAMPLE_20_DECODED = {"data": {"ltp": 24259.35}, "instrument": "40000001", "mode": "ltp", "timestamp": 1786942832193}
+----------------------------------------------------------------------
+
+INSTRUMENT COVERAGE
+REQUESTED = 10
+OBSERVED_LTP = 4
+COVERAGE_PERCENT = 40.00
+MISSING = 10
+MISSING_SAMPLE = NFO:146023, NFO:44640, NFO:46890, NFO:59298, NFO:61047, NFO:70540, NIDX:40000001, NIDX:40000003, NSE:2885, NSE:500325
+[PASS] Unsubscribe message sent.
+[PASS] WebSocket closed.
+
+==========================================================================================
+11. LIVE MASTER — 100 NSE EQUITIES
+==========================================================================================
+NSE_EQUITY_MASTER_BATCH = 100
+
+==========================================================================================
+TEST — MASTER_NSE_EQUITY_100
+==========================================================================================
+INSTRUMENT_COUNT = 100
+INSTRUMENTS = NSE:25982, NSE:20479, NSE:21550, NSE:19277, NSE:15256, NSE:10923, NSE:29004, NSE:10588, NSE:20065, NSE:30183, NSE:30430, NSE:758496, NSE:759307, NSE:17747, NSE:8287, NSE:9428, NSE:19776, NSE:21259, NSE:762551, NSE:16395, NSE:20817, NSE:10733, NSE:760768, NSE:10889, NSE:22205, NSE:759745, NSE:21163, NSE:30101, NSE:765135, NSE:14900, NSE:18741, NSE:22614, NSE:29723, NSE:2671, NSE:2721, NSE:761120, NSE:17438, NSE:23197, NSE:14097, NSE:756865, NSE:3857, NSE:762583, NSE:20230, NSE:14642, NSE:757741, NSE:10331, NSE:757898, NSE:756163, NSE:18279, NSE:4883, NSE:28813, NSE:18993, NSE:14276, NSE:756884, NSE:9516, NSE:14652, NSE:3755, NSE:1289, NSE:760911, NSE:758689, NSE:761379, NSE:13101, NSE:9381, NSE:16928, NSE:1095, NSE:7202, NSE:756063, NSE:756331, NSE:15098, NSE:13950, NSE:30560, NSE:24507, NSE:759872, NSE:758716, NSE:22604, NSE:8501, NSE:3048, NSE:761112, NSE:5113, NSE:14058, NSE:2979, NSE:24948, NSE:4986, NSE:25699, NSE:7886, NSE:14255, NSE:14369, NSE:13257, NSE:760407, NSE:23348, NSE:25468, NSE:1827, NSE:28927, NSE:763078, NSE:19913, NSE:25047, NSE:761576, NSE:14806, NSE:24837, NSE:7929
+HANDSHAKE_LATENCY_MS = 299.75
+[PASS] WebSocket connection established.
+SUBSCRIBE_REQUEST = {"action":"subscribe","mode":"ltp","instruments":["NSE:25982","NSE:20479","NSE:21550","NSE:19277","NSE:15256","NSE:10923","NSE:29004","NSE:10588","NSE:20065","NSE:30183","NSE:30430","NSE:758496","NSE:759307","NSE:17747","NSE:8287","NSE:9428","NSE:19776","NSE:21259","NSE:762551","NSE:16395","NSE:20817","NSE:10733","NSE:760768","NSE:10889","NSE:22205","NSE:759745","NSE:21163","NSE:30101","NSE:765135","NSE:14900","NSE:18741","NSE:22614","NSE:29723","NSE:2671","NSE:2721","NSE:761120","NSE:17438","NSE:23197","NSE:14097","NSE:756865","NSE:3857","NSE:762583","NSE:20230","NSE:14642","NSE:757741","NSE:10331","NSE:757898","NSE:756163","NSE:18279","NSE:4883","NSE:28813","NSE:18993","NSE:14276","NSE:756884","NSE:9516","NSE:14652","NSE:3755","NSE:1289","NSE:760911","NSE:758689","NSE:761379","NSE:13101","NSE:9381","NSE:16928","NSE:1095","NSE:7202","NSE:756063","NSE:756331","NSE:15098","NSE:13950","NSE:30560","NSE:24507","NSE:759872","NSE:758716","NSE:22604","NSE:8501","NSE:3048","NSE:761112","NSE:5113","NSE:14058","NSE:2979","NSE:24948","NSE:4986","NSE:25699","NSE:7886","NSE:14255","NSE:14369","NSE:13257","NSE:760407","NSE:23348","NSE:25468","NSE:1827","NSE:28927","NSE:763078","NSE:19913","NSE:25047","NSE:761576","NSE:14806","NSE:24837","NSE:7929"]}
+[PASS] Subscription message sent.
+
+SERVER RESPONSE FORENSICS
+FIRST_SERVER_MESSAGE_LATENCY_MS = NONE
+TOTAL_RAW_MESSAGES = 0
+CLASSIFICATIONS = {}
+LTP_INSTRUMENT_COUNT = 0
+SERVER_CONTROL_MESSAGES = 0
+OTHER_MESSAGES = 0
+
+INSTRUMENT COVERAGE
+REQUESTED = 100
+OBSERVED_LTP = 0
+COVERAGE_PERCENT = 0.00
+MISSING = 100
+MISSING_SAMPLE = NSE:10331, NSE:10588, NSE:10733, NSE:10889, NSE:10923, NSE:1095, NSE:1289, NSE:13101, NSE:13257, NSE:13950, NSE:14058, NSE:14097, NSE:14255, NSE:14276, NSE:14369, NSE:14642, NSE:14652, NSE:14806, NSE:14900, NSE:15098
+[PASS] Unsubscribe message sent.
+[PASS] WebSocket closed.
+
+==========================================================================================
+12. LIVE MASTER — 100 NSE STOCK OPTIONS
+==========================================================================================
+NSE_STOCK_OPTION_MASTER_BATCH = 100
+
+==========================================================================================
+TEST — MASTER_NSE_STOCK_OPTIONS_100
+==========================================================================================
+INSTRUMENT_COUNT = 100
+INSTRUMENTS = NFO:87731, NFO:87736, NFO:82321, NFO:55717, NFO:101725, NFO:109855, NFO:125129, NFO:116279, NFO:89896, NFO:80706, NFO:88334, NFO:62622, NFO:39918, NFO:121584, NFO:56962, NFO:47724, NFO:52666, NFO:147550, NFO:110100, NFO:86186, NFO:75886, NFO:104584, NFO:122316, NFO:117971, NFO:44559, NFO:133836, NFO:150061, NFO:67514, NFO:54671, NFO:65790, NFO:114343, NFO:55881, NFO:96255, NFO:105012, NFO:57484, NFO:91720, NFO:92730, NFO:97465, NFO:48243, NFO:39192, NFO:88568, NFO:90246, NFO:37233, NFO:155618, NFO:47776, NFO:114050, NFO:121449, NFO:140832, NFO:55850, NFO:104215, NFO:38756, NFO:102498, NFO:38210, NFO:39848, NFO:85691, NFO:117886, NFO:69147, NFO:88931, NFO:111092, NFO:82301, NFO:109956, NFO:37750, NFO:38486, NFO:75425, NFO:71202, NFO:128936, NFO:103812, NFO:68020, NFO:89662, NFO:117451, NFO:97653, NFO:115124, NFO:139604, NFO:53528, NFO:121653, NFO:89114, NFO:105289, NFO:38306, NFO:103495, NFO:77966, NFO:84089, NFO:110442, NFO:134762, NFO:96770, NFO:44253, NFO:38076, NFO:130693, NFO:35936, NFO:151913, NFO:67266, NFO:58020, NFO:38884, NFO:85282, NFO:124245, NFO:83518, NFO:97706, NFO:104798, NFO:131782, NFO:78136, NFO:60215
+HANDSHAKE_LATENCY_MS = 299.83
+[PASS] WebSocket connection established.
+SUBSCRIBE_REQUEST = {"action":"subscribe","mode":"ltp","instruments":["NFO:87731","NFO:87736","NFO:82321","NFO:55717","NFO:101725","NFO:109855","NFO:125129","NFO:116279","NFO:89896","NFO:80706","NFO:88334","NFO:62622","NFO:39918","NFO:121584","NFO:56962","NFO:47724","NFO:52666","NFO:147550","NFO:110100","NFO:86186","NFO:75886","NFO:104584","NFO:122316","NFO:117971","NFO:44559","NFO:133836","NFO:150061","NFO:67514","NFO:54671","NFO:65790","NFO:114343","NFO:55881","NFO:96255","NFO:105012","NFO:57484","NFO:91720","NFO:92730","NFO:97465","NFO:48243","NFO:39192","NFO:88568","NFO:90246","NFO:37233","NFO:155618","NFO:47776","NFO:114050","NFO:121449","NFO:140832","NFO:55850","NFO:104215","NFO:38756","NFO:102498","NFO:38210","NFO:39848","NFO:85691","NFO:117886","NFO:69147","NFO:88931","NFO:111092","NFO:82301","NFO:109956","NFO:37750","NFO:38486","NFO:75425","NFO:71202","NFO:128936","NFO:103812","NFO:68020","NFO:89662","NFO:117451","NFO:97653","NFO:115124","NFO:139604","NFO:53528","NFO:121653","NFO:89114","NFO:105289","NFO:38306","NFO:103495","NFO:77966","NFO:84089","NFO:110442","NFO:134762","NFO:96770","NFO:44253","NFO:38076","NFO:130693","NFO:35936","NFO:151913","NFO:67266","NFO:58020","NFO:38884","NFO:85282","NFO:124245","NFO:83518","NFO:97706","NFO:104798","NFO:131782","NFO:78136","NFO:60215"]}
+[PASS] Subscription message sent.
+
+SERVER RESPONSE FORENSICS
+FIRST_SERVER_MESSAGE_LATENCY_MS = 399.99
+TOTAL_RAW_MESSAGES = 37
+CLASSIFICATIONS = {"LTP_MARKET_DATA": 37}
+LTP_INSTRUMENT_COUNT = 8
+SERVER_CONTROL_MESSAGES = 0
+OTHER_MESSAGES = 0
+
+RAW SERVER MESSAGE SAMPLES
+SAMPLE_1_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_1_RAW_TYPE = str
+SAMPLE_1_RAW = "{\"mode\":\"ltp\",\"instrument\":\"114050\",\"timestamp\":1786942845333,\"data\":{\"ltp\":3}}"\n
+SAMPLE_1_DECODED = {"data": {"ltp": 3}, "instrument": "114050", "mode": "ltp", "timestamp": 1786942845333}
+----------------------------------------------------------------------
+SAMPLE_2_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_2_RAW_TYPE = str
+SAMPLE_2_RAW = "{\"mode\":\"ltp\",\"instrument\":\"37750\",\"timestamp\":1786942845851,\"data\":{\"ltp\":30.3}}"\n
+SAMPLE_2_DECODED = {"data": {"ltp": 30.3}, "instrument": "37750", "mode": "ltp", "timestamp": 1786942845851}
+----------------------------------------------------------------------
+SAMPLE_3_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_3_RAW_TYPE = str
+SAMPLE_3_RAW = "{\"mode\":\"ltp\",\"instrument\":\"133836\",\"timestamp\":1786942846018,\"data\":{\"ltp\":216}}"\n
+SAMPLE_3_DECODED = {"data": {"ltp": 216}, "instrument": "133836", "mode": "ltp", "timestamp": 1786942846018}
+----------------------------------------------------------------------
+SAMPLE_4_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_4_RAW_TYPE = str
+SAMPLE_4_RAW = "{\"mode\":\"ltp\",\"instrument\":\"87731\",\"timestamp\":1786942846063,\"data\":{\"ltp\":697.4}}"\n
+SAMPLE_4_DECODED = {"data": {"ltp": 697.4}, "instrument": "87731", "mode": "ltp", "timestamp": 1786942846063}
+----------------------------------------------------------------------
+SAMPLE_5_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_5_RAW_TYPE = str
+SAMPLE_5_RAW = "{\"mode\":\"ltp\",\"instrument\":\"109855\",\"timestamp\":1786942846289,\"data\":{\"ltp\":2.73}}"\n
+SAMPLE_5_DECODED = {"data": {"ltp": 2.73}, "instrument": "109855", "mode": "ltp", "timestamp": 1786942846289}
+----------------------------------------------------------------------
+SAMPLE_6_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_6_RAW_TYPE = str
+SAMPLE_6_RAW = "{\"mode\":\"ltp\",\"instrument\":\"97465\",\"timestamp\":1786942846601,\"data\":{\"ltp\":749}}"\n
+SAMPLE_6_DECODED = {"data": {"ltp": 749}, "instrument": "97465", "mode": "ltp", "timestamp": 1786942846601}
+----------------------------------------------------------------------
+SAMPLE_7_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_7_RAW_TYPE = str
+SAMPLE_7_RAW = "{\"mode\":\"ltp\",\"instrument\":\"37750\",\"timestamp\":1786942846881,\"data\":{\"ltp\":30.3}}"\n
+SAMPLE_7_DECODED = {"data": {"ltp": 30.3}, "instrument": "37750", "mode": "ltp", "timestamp": 1786942846881}
+----------------------------------------------------------------------
+SAMPLE_8_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_8_RAW_TYPE = str
+SAMPLE_8_RAW = "{\"mode\":\"ltp\",\"instrument\":\"97465\",\"timestamp\":1786942847561,\"data\":{\"ltp\":749}}"\n
+SAMPLE_8_DECODED = {"data": {"ltp": 749}, "instrument": "97465", "mode": "ltp", "timestamp": 1786942847561}
+----------------------------------------------------------------------
+SAMPLE_9_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_9_RAW_TYPE = str
+SAMPLE_9_RAW = "{\"mode\":\"ltp\",\"instrument\":\"96255\",\"timestamp\":1786942847636,\"data\":{\"ltp\":71}}"\n
+SAMPLE_9_DECODED = {"data": {"ltp": 71}, "instrument": "96255", "mode": "ltp", "timestamp": 1786942847636}
+----------------------------------------------------------------------
+SAMPLE_10_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_10_RAW_TYPE = str
+SAMPLE_10_RAW = "{\"mode\":\"ltp\",\"instrument\":\"37750\",\"timestamp\":1786942847729,\"data\":{\"ltp\":30.3}}"\n
+SAMPLE_10_DECODED = {"data": {"ltp": 30.3}, "instrument": "37750", "mode": "ltp", "timestamp": 1786942847729}
+----------------------------------------------------------------------
+SAMPLE_11_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_11_RAW_TYPE = str
+SAMPLE_11_RAW = "{\"mode\":\"ltp\",\"instrument\":\"133836\",\"timestamp\":1786942847869,\"data\":{\"ltp\":216}}"\n
+SAMPLE_11_DECODED = {"data": {"ltp": 216}, "instrument": "133836", "mode": "ltp", "timestamp": 1786942847869}
+----------------------------------------------------------------------
+SAMPLE_12_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_12_RAW_TYPE = str
+SAMPLE_12_RAW = "{\"mode\":\"ltp\",\"instrument\":\"87731\",\"timestamp\":1786942848069,\"data\":{\"ltp\":697.4}}"\n
+SAMPLE_12_DECODED = {"data": {"ltp": 697.4}, "instrument": "87731", "mode": "ltp", "timestamp": 1786942848069}
+----------------------------------------------------------------------
+SAMPLE_13_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_13_RAW_TYPE = str
+SAMPLE_13_RAW = "{\"mode\":\"ltp\",\"instrument\":\"109855\",\"timestamp\":1786942848373,\"data\":{\"ltp\":2.73}}"\n
+SAMPLE_13_DECODED = {"data": {"ltp": 2.73}, "instrument": "109855", "mode": "ltp", "timestamp": 1786942848373}
+----------------------------------------------------------------------
+SAMPLE_14_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_14_RAW_TYPE = str
+SAMPLE_14_RAW = "{\"mode\":\"ltp\",\"instrument\":\"133836\",\"timestamp\":1786942848449,\"data\":{\"ltp\":216}}"\n
+SAMPLE_14_DECODED = {"data": {"ltp": 216}, "instrument": "133836", "mode": "ltp", "timestamp": 1786942848449}
+----------------------------------------------------------------------
+SAMPLE_15_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_15_RAW_TYPE = str
+SAMPLE_15_RAW = "{\"mode\":\"ltp\",\"instrument\":\"96255\",\"timestamp\":1786942848591,\"data\":{\"ltp\":71}}"\n
+SAMPLE_15_DECODED = {"data": {"ltp": 71}, "instrument": "96255", "mode": "ltp", "timestamp": 1786942848591}
+----------------------------------------------------------------------
+SAMPLE_16_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_16_RAW_TYPE = str
+SAMPLE_16_RAW = "{\"mode\":\"ltp\",\"instrument\":\"37750\",\"timestamp\":1786942848654,\"data\":{\"ltp\":30.3}}"\n
+SAMPLE_16_DECODED = {"data": {"ltp": 30.3}, "instrument": "37750", "mode": "ltp", "timestamp": 1786942848654}
+----------------------------------------------------------------------
+SAMPLE_17_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_17_RAW_TYPE = str
+SAMPLE_17_RAW = "{\"mode\":\"ltp\",\"instrument\":\"87731\",\"timestamp\":1786942849035,\"data\":{\"ltp\":697.4}}"\n
+SAMPLE_17_DECODED = {"data": {"ltp": 697.4}, "instrument": "87731", "mode": "ltp", "timestamp": 1786942849035}
+----------------------------------------------------------------------
+SAMPLE_18_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_18_RAW_TYPE = str
+SAMPLE_18_RAW = "{\"mode\":\"ltp\",\"instrument\":\"97465\",\"timestamp\":1786942849040,\"data\":{\"ltp\":749}}"\n
+SAMPLE_18_DECODED = {"data": {"ltp": 749}, "instrument": "97465", "mode": "ltp", "timestamp": 1786942849040}
+----------------------------------------------------------------------
+SAMPLE_19_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_19_RAW_TYPE = str
+SAMPLE_19_RAW = "{\"mode\":\"ltp\",\"instrument\":\"105012\",\"timestamp\":1786942849221,\"data\":{\"ltp\":0.01}}"\n
+SAMPLE_19_DECODED = {"data": {"ltp": 0.01}, "instrument": "105012", "mode": "ltp", "timestamp": 1786942849221}
+----------------------------------------------------------------------
+SAMPLE_20_CLASSIFICATION = LTP_MARKET_DATA
+SAMPLE_20_RAW_TYPE = str
+SAMPLE_20_RAW = "{\"mode\":\"ltp\",\"instrument\":\"96255\",\"timestamp\":1786942849364,\"data\":{\"ltp\":71}}"\n
+SAMPLE_20_DECODED = {"data": {"ltp": 71}, "instrument": "96255", "mode": "ltp", "timestamp": 1786942849364}
+----------------------------------------------------------------------
+
+INSTRUMENT COVERAGE
+REQUESTED = 100
+OBSERVED_LTP = 8
+COVERAGE_PERCENT = 8.00
+MISSING = 100
+MISSING_SAMPLE = NFO:101725, NFO:102498, NFO:103495, NFO:103812, NFO:104215, NFO:104584, NFO:104798, NFO:105012, NFO:105289, NFO:109855, NFO:109956, NFO:110100, NFO:110442, NFO:111092, NFO:114050, NFO:114343, NFO:115124, NFO:116279, NFO:117451, NFO:117886
+[PASS] Unsubscribe message sent.
+[PASS] WebSocket closed.
+
+==========================================================================================
+13. CROSS-TEST COMPARISON
+==========================================================================================
+
+KNOWN_GOOD_EQUITY
+  RAW_MESSAGES = 11
+  LTP_INSTRUMENTS = 1
+  CONTROL_MESSAGES = 0
+  OTHER_MESSAGES = 0
+  CLASSIFICATIONS = {"LTP_MARKET_DATA": 11}
+
+KNOWN_GOOD_STOCK_OPTION
+  RAW_MESSAGES = 0
+  LTP_INSTRUMENTS = 0
+  CONTROL_MESSAGES = 0
+  OTHER_MESSAGES = 0
+  CLASSIFICATIONS = {}
+
+SMALL_5
+  RAW_MESSAGES = 11
+  LTP_INSTRUMENTS = 1
+  CONTROL_MESSAGES = 0
+  OTHER_MESSAGES = 0
+  CLASSIFICATIONS = {"LTP_MARKET_DATA": 11}
+
+MEDIUM_10
+  RAW_MESSAGES = 57
+  LTP_INSTRUMENTS = 4
+  CONTROL_MESSAGES = 0
+  OTHER_MESSAGES = 0
+  CLASSIFICATIONS = {"LTP_MARKET_DATA": 57}
+
+MASTER_EQUITY_100
+  RAW_MESSAGES = 0
+  LTP_INSTRUMENTS = 0
+  CONTROL_MESSAGES = 0
+  OTHER_MESSAGES = 0
+  CLASSIFICATIONS = {}
+
+MASTER_STOCK_OPTIONS_100
+  RAW_MESSAGES = 37
+  LTP_INSTRUMENTS = 8
+  CONTROL_MESSAGES = 0
+  OTHER_MESSAGES = 0
+  CLASSIFICATIONS = {"LTP_MARKET_DATA": 37}
+
+==========================================================================================
+14. DIAGNOSTIC CLASSIFICATION
+==========================================================================================
+[IMPORTANT] Known-good equity works but master-selected 100 equity batch does not.
+[LIKELY_AREA] Instrument eligibility / subscription acceptance / batch behavior.
+
+==========================================================================================
+15. AI SCANNER ARCHITECTURE GATE
+==========================================================================================
+TARGET:
+ALL ELIGIBLE NSE CASH EQUITIES
++
+ALL ELIGIBLE NSE STOCK OPTIONS
++
+REQUIRED INDEX OPTIONS
+        |
+        v
+MULTI-CONNECTION REALTIME INGESTION
+        |
+        v
+TICK NORMALIZATION
+        |
+        v
+MARKET STATE
+        |
+        v
+FAST SCANNER
+        |
+        v
+AI PROBABILITY ENGINE
+        |
+        v
+SIGNAL DECISION
+
+[INFO] The 100-symbol limit is a connection-level transport constraint, not the final scanner universe.
+[INFO] We will shard the eligible universe only after the subscription contract is fully understood.
+
+==========================================================================================
+16. FINAL P3-5.4A-R11 GATE
+==========================================================================================
+[FAIL] Individual known-good controls did not produce LTP.
+P3-5.4A-R11 STATUS: INDIVIDUAL_CONTROL_FAILURE
+NEXT: Remain in controlled single-instrument forensics.
+
+==========================================================================================
+17. PRODUCTION ISOLATION
+==========================================================================================
+[PASS] No POST.
+[PASS] No order operation.
+[PASS] No order endpoint.
+[PASS] No order WebSocket.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No repository.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] No broker adapter modification.
+[PASS] No production source modification.
+[PASS] Zerodha untouched.
+
+==========================================================================================
+18. REPORT
+==========================================================================================
+Completed UTC : 2026-08-17T04:58:15.104567+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_4a_r11_indstocks_batch_subscription_forensics\P3_5_4A_R11_INDSTOCKS_BATCH_SUBSCRIPTION_FORENSICS_20260817_045727.txt

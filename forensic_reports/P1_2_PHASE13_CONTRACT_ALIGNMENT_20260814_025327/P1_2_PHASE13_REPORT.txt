@@ -1,0 +1,316 @@
+====================================================================================================
+ROMALA AI TRADING — P1-2 PHASE 13
+CURRENT API / FIXTURE CONTRACT ALIGNMENT
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+P1-2 ONLY
+P1-3 excluded.
+Production modification: NONE
+[FOUND] backend_v2\tests\test_layer5_scanners.py
+[FOUND] backend_v2\tests\test_layer6_probability.py
+[FOUND] backend_v2\tests\test_layer7_signals.py
+[FOUND] backend_v2\tests\test_eventbus_integrity.py
+[FOUND] backend_v2\layer6_probability\probability_engine.py
+[FOUND] backend_v2\layer6_probability\probability_manager.py
+[FOUND] backend_v2\layer7_signals\signal_engine.py
+[FOUND] backend_v2\layer7_signals\entry_signal.py
+
+====================================================================================================
+PRODUCTION API CONTRACTS
+====================================================================================================
+
+[CONTRACT] backend_v2\layer6_probability\probability_engine.py::ProbabilityEngine
+  45: __init__(self, registry, scoring_engine, confidence_engine, brain_score_engine)
+  78: _apply_risk_adjustment(self, payload, base_prob)
+  83: _apply_regime_adjustment(self, payload, pattern_type, prob)
+  90: _apply_pattern_boost(self, payload, prob)
+  97: _apply_edge_cases(self, payload, prob)
+  106: score_candidate(self, payload)
+  249: get_runtime(self)
+
+[CONTRACT] backend_v2\layer6_probability\probability_manager.py::ProbabilityManager
+  28: __init__(self, bus, probability_engine)
+  54: _trace_pipeline_event(self, stage, count, symbol, timestamp)
+  63: initialize(self)
+  73: handle_candidate(self, payload)
+  145: get_runtime(self)
+
+[CONTRACT] backend_v2\layer7_signals\signal_engine.py::SignalEngine
+  31: __init__(self, entry_signal, exit_signal, risk_filter, confirmation_engine, minimum_entry_probability, minimum_brain_score, minimum_confidence)
+  60: _run_risk_filter(self, payload)
+  67: _run_confirmation(self, payload)
+  74: _generate_trade_signal(self, payload)
+  103: _extract_context(self, payload)
+  111: _attach_observability_metadata(self, signal, payload, confirm_result)
+  149: generate_signal(self, payload)
+  209: get_runtime(self)
+
+[CONTRACT] backend_v2\layer7_signals\entry_signal.py::EntrySignal
+  25: __init__(self)
+  35: _build_success_metadata(self, payload, action, reason)
+  67: _reject(self, symbol, rule, reason, strength)
+  82: evaluate(self, payload)
+
+====================================================================================================
+CURRENT TEST CONTRACTS
+====================================================================================================
+
+FILE: backend_v2\tests\test_layer6_probability.py
+
+--- test_probability_engine_calculates_probability ---
+def test_probability_engine_calculates_probability(
+    scanner_payload,
+    canonical_services,
+):
+    engine = canonical_services.get("probability_engine")
+
+    assert engine is not None
+
+    result = engine.calculate_probability(
+        scanner_payload
+    )
+
+    assert result is not None
+
+--- test_probability_manager_publishes_probability_event ---
+def test_probability_manager_publishes_probability_event(
+    scanner_payload,
+    canonical_services,
+):
+    manager = canonical_services.get("probability_manager")
+
+    assert manager is not None
+
+    bus = manager.bus
+
+    received = []
+
+    def listener(event):
+        received.append(event)
+
+    # Discover the manager's canonical subscription/publication behavior
+    # through its own runtime initialization.
+    manager.initialize()
+
+    # Do not construct another ProbabilityEngine.
+    # The canonical manager already owns the injected engine.
+
+    if hasattr(manager, "process"):
+        manager.process(scanner_payload)
+
+    elif hasattr(manager, "handle_event"):
+        manager.handle_event(scanner_payload)
+
+    elif hasattr(manager, "on_scanner_candidate"):
+        manager.on_scanner_candidate(scanner_payload)
+
+    else:
+        # The constructor/DI contract itself is the P1-2 concern.
+        # Preserve a useful structural assertion without inventing
+        # production APIs.
+        assert getattr(manager, "probability_engine", None) is not None
+
+--- test_runtime_initialization_registers_layer6_services ---
+def test_runtime_initialization_registers_layer6_services(
+    canonical_services,
+):
+    probability_engine = canonical_services.get(
+        "probability_engine"
+    )
+
+    probability_manager = canonical_services.get(
+        "probability_manager"
+    )
+
+    assert probability_engine is not None
+    assert probability_manager is not None
+
+--- test_dependency_container_providers ---
+def test_dependency_container_providers(
+    canonical_services,
+):
+    probability_manager = canonical_services.get(
+        "probability_manager"
+    )
+
+    probability_engine = canonical_services.get(
+        "probability_engine"
+    )
+
+    assert probability_manager is not None
+    assert probability_engine is not None
+
+    assert (
+        getattr(
+            probability_manager,
+            "probability_engine",
+            None,
+        )
+        is probability_engine
+    )
+
+FILE: backend_v2\tests\test_layer7_signals.py
+
+--- test_entry_signal_generates_buy ---
+def test_entry_signal_generates_buy(probability_payload):
+    engine = EntrySignal()
+    signal = engine.evaluate(probability_payload)
+    assert signal.action == 'BUY'
+
+--- test_entry_signal_generates_sell ---
+def test_entry_signal_generates_sell():
+    engine = EntrySignal()
+    payload = {'symbol': 'BANKNIFTY', 'win_probability': 76.0, 'confidence': 80.0, 'metadata': {'pcr': 0.7, 'regime': 'MOMENTUM_BEAR', 'feature_strength': 0.78, 'scanner_strength': 0.74}}
+    signal = engine.evaluate(payload)
+    assert signal.action == 'SELL'
+
+--- test_signal_engine_generates_signal ---
+def test_signal_engine_generates_signal(
+    probability_payload,
+    canonical_services,
+):
+    engine = canonical_services.get(
+        "signal_engine"
+    )
+
+    assert engine is not None
+
+    assert getattr(
+        engine,
+        "entry_signal",
+        None,
+    ) is not None
+
+    assert getattr(
+        engine,
+        "exit_signal",
+        None,
+    ) is not None
+
+--- test_signal_manager_subscribes_and_publishes ---
+def test_signal_manager_subscribes_and_publishes(
+    probability_payload,
+    canonical_services,
+):
+    manager = canonical_services.get(
+        "signal_manager"
+    )
+
+    signal_engine = canonical_services.get(
+        "signal_engine"
+    )
+
+    assert manager is not None
+    assert signal_engine is not None
+
+    assert (
+        getattr(
+            manager,
+            "signal_engine",
+            None,
+        )
+        is signal_engine
+    )
+
+--- test_runtime_initialization_registers_layer7_services ---
+def test_runtime_initialization_registers_layer7_services(
+    canonical_services,
+):
+    signal_engine = canonical_services.get(
+        "signal_engine"
+    )
+
+    signal_manager = canonical_services.get(
+        "signal_manager"
+    )
+
+    assert signal_engine is not None
+    assert signal_manager is not None
+
+--- test_dependency_container_providers ---
+def test_dependency_container_providers(
+    canonical_services,
+):
+    signal_manager = canonical_services.get(
+        "signal_manager"
+    )
+
+    signal_engine = canonical_services.get(
+        "signal_engine"
+    )
+
+    assert signal_manager is not None
+    assert signal_engine is not None
+
+    assert (
+        getattr(
+            signal_manager,
+            "signal_engine",
+            None,
+        )
+        is signal_engine
+    )
+
+====================================================================================================
+TEST FIXTURE DISCOVERY
+====================================================================================================
+
+[FIXTURE] backend_v2\tests\test_layer6_probability.py::scanner_payload
+def scanner_payload():
+    return {'features': {'feature_strength': 0.85, 'completeness_score': 100.0}, 'symbol': 'NIFTYCE22000', 'score': 82.0, 'metadata': {'scanner_name': 'momentum_burst', 'pcr': 1.4, 'gamma_proxy': 700000.0, 'max_pain_distance': 120.0, 'spread_pct': 0.9, 'volatility_regime': 'HIGH', 'regime': 'MOMENTUM_BULL'}}
+
+[FIXTURE] backend_v2\tests\test_layer7_signals.py::probability_payload
+def probability_payload():
+    return {'symbol': 'NIFTYCE22000', 'win_probability': 78.0, 'confidence': 82.0, 'probability': 78.0, 'metadata': {'scanner_name': 'momentum_burst', 'pcr': 1.4, 'gamma_proxy': 700000.0, 'max_pain_distance': 120.0, 'spread_pct': 0.9, 'volume': 2500.0, 'oi': 1200.0, 'slippage': 0.3, 'iv': 26.0, 'iv_change': 0.8, 'oi_buildup': 1.2, 'feature_strength': 0.82, 'scanner_strength': 0.79, 'regime': 'MOMENTUM_BULL', 'option_chain_complete': True}}
+
+====================================================================================================
+PROBABILITY ENGINE API PROBE
+====================================================================================================
+
+Traceback (most recent call last):
+  File "C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE13_CONTRACT_ALIGNMENT_20260814_025327\probability_api_probe.py", line 2, in <module>
+    from backend_v2.core.lifecycle import LifecycleManager
+ModuleNotFoundError: No module named 'backend_v2'
+
+====================================================================================================
+ENTRY SIGNAL PROBE
+====================================================================================================
+
+Traceback (most recent call last):
+  File "C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE13_CONTRACT_ALIGNMENT_20260814_025327\entry_signal_probe.py", line 2, in <module>
+    from backend_v2.layer7_signals.entry_signal import EntrySignal
+ModuleNotFoundError: No module named 'backend_v2'
+
+[PYTEST] backend_v2\tests\test_layer6_probability.py
+exit code: 1
+
+[PYTEST] backend_v2\tests\test_layer7_signals.py
+exit code: 1
+[PASS] Production source unchanged.
+[PASS] No direct Layer 6/7 constructors.
+
+====================================================================================================
+AUTOMATIC FIX SAFETY DECISION
+====================================================================================================
+ProbabilityEngine.calculate_probability present: False
+ProbabilityEngine public methods: score_candidate, get_runtime
+EntrySignal.evaluate present: True
+
+[BLOCKED] The stale test calls a method that does not exist.
+The correct replacement method has NOT been inferred.
+Therefore no automatic Layer 6 test rewrite is performed.
+
+[BLOCKED] EntrySignal.evaluate() is a real current API.
+However, current BUY/SELL fixtures produce NEUTRAL.
+The current EntrySignal production contract must be inspected before changing fixture expectations.
+Therefore no automatic BUY/SELL expectation rewrite is performed.
+
+====================================================================================================
+P1-2 PHASE 13 FINAL DECISION
+====================================================================================================
+P1-2 RESULT: OPEN
+DI migration remains complete.
+Remaining failures are current API / fixture contract failures.
+No production changes performed.
+No blind test modifications performed.
+[PASS] Production source unchanged.

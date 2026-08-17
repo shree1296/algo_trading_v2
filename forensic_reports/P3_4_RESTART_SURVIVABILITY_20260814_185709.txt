@@ -1,0 +1,275 @@
+====================================================================================================
+ROMALA AI TRADING — P3-4 RUNTIME RESTART SURVIVABILITY PROBE
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T13:27:09.755281+00:00
+MODE: READ-ONLY ARCHITECTURAL RUNTIME PROBE
+Production source modification: NONE
+Test modification: NONE
+Pytest: NOT EXECUTED
+Broker: NOT CONNECTED
+EventBus: NOT USED
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+SHA256=6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\storage\monitoring_repository.py
+SHA256=c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b
+
+====================================================================================================
+2. INSTANCE A — CREATE PERSISTENCE STATE
+====================================================================================================
+INSTANCE A RETURN CODE: 0
+INSTANCE A STDOUT:
+{
+  "status": "COMPLETED",
+  "repository_classes": {
+    "ProductionRepository": {
+      "module": "backend_v2.layer22_promotion.production_repository",
+      "qualname": "ProductionRepository",
+      "constructor": "() -> 'None'",
+      "methods": [
+        "activate_model",
+        "get_latest",
+        "list",
+        "rollback",
+        "save"
+      ]
+    },
+    "MonitoringRepository": {
+      "module": "backend_v2.storage.monitoring_repository",
+      "qualname": "MonitoringRepository",
+      "constructor": "() -> 'None'",
+      "methods": [
+        "get_latest",
+        "list",
+        "save"
+      ]
+    }
+  },
+  "constructors": {},
+  "methods": {
+    "ProductionRepository": [
+      "activate_model",
+      "get_latest",
+      "list",
+      "rollback",
+      "save"
+    ],
+    "MonitoringRepository": [
+      "get_latest",
+      "list",
+      "save"
+    ]
+  },
+  "state_written": [],
+  "errors": [
+    {
+      "operation": "ProductionRepository.save",
+      "table": "MODELS",
+      "error": "NameError: name 'safe_json' is not defined"
+    },
+    {
+      "operation": "ProductionRepository.save",
+      "table": "MODEL_VERSIONS",
+      "error": "NameError: name 'safe_json' is not defined"
+    },
+    {
+      "operation": "ProductionRepository.save",
+      "table": "ACTIVE_MODEL",
+      "error": "NameError: name 'safe_json' is not defined"
+    },
+    {
+      "operation": "ProductionRepository.save",
+      "table": "PROMOTION_HISTORY",
+      "error": "NameError: name 'safe_json' is not defined"
+    },
+    {
+      "operation": "ProductionRepository.save",
+      "table": "ROLLBACK_HISTORY",
+      "error": "NameError: name 'safe_json' is not defined"
+    },
+    {
+      "operation": "MonitoringRepository.save",
+      "error": "TypeError: MonitoringRepository.save() missing 1 required positional argument: 'payload'"
+    }
+  ],
+  "production_candidates": {
+    "save": [
+      "save"
+    ],
+    "get": [
+      "get_latest"
+    ],
+    "list": [
+      "list"
+    ],
+    "latest": [
+      "get_latest"
+    ],
+    "model": [
+      "activate_model"
+    ],
+    "version": [],
+    "active": [],
+    "promotion": [],
+    "rollback": [
+      "rollback"
+    ]
+  },
+  "monitoring_candidates": {
+    "save": [
+      "save"
+    ],
+    "record": [],
+    "add": [],
+    "log": [],
+    "get": [
+      "get_latest"
+    ],
+    "list": [
+      "list"
+    ],
+    "metric": [],
+    "event": []
+  },
+  "method_signatures": {
+    "production": {
+      "activate_model": "(model_id: 'str') -> 'dict[str, Any] | None'",
+      "get_latest": "(namespace: 'str') -> 'dict[str, Any] | None'",
+      "list": "(namespace: 'str') -> 'list[dict[str, Any]]'",
+      "rollback": "(version_id: 'str') -> 'dict[str, Any] | None'",
+      "save": "(namespace: 'str', payload: 'dict[str, Any]') -> 'dict[str, Any]'"
+    },
+    "monitoring": {
+      "get_latest": "(namespace: 'str') -> 'dict[str, Any] | None'",
+      "list": "(namespace: 'str') -> 'list[dict[str, Any]]'",
+      "save": "(namespace: 'str', payload: 'dict[str, Any]') -> 'dict[str, Any]'"
+    }
+  },
+  "production_save_signature": "(namespace: 'str', payload: 'dict[str, Any]') -> 'dict[str, Any]'",
+  "selected_monitoring_method": "save",
+  "selected_monitoring_signature": "(namespace: 'str', payload: 'dict[str, Any]') -> 'dict[str, Any]'"
+}
+
+====================================================================================================
+3. INSTANCE B — FRESH PROCESS RESTART
+====================================================================================================
+INSTANCE B RETURN CODE: 0
+INSTANCE B STDOUT:
+{
+  "status": "COMPLETED",
+  "state_read": [
+    {
+      "repository": "ProductionRepository",
+      "operation": "get_latest",
+      "table": "MODELS",
+      "value": null
+    },
+    {
+      "repository": "ProductionRepository",
+      "operation": "get_latest",
+      "table": "MODEL_VERSIONS",
+      "value": null
+    },
+    {
+      "repository": "ProductionRepository",
+      "operation": "get_latest",
+      "table": "ACTIVE_MODEL",
+      "value": null
+    },
+    {
+      "repository": "ProductionRepository",
+      "operation": "get_latest",
+      "table": "PROMOTION_HISTORY",
+      "value": null
+    },
+    {
+      "repository": "ProductionRepository",
+      "operation": "get_latest",
+      "table": "ROLLBACK_HISTORY",
+      "value": null
+    }
+  ],
+  "errors": [],
+  "constructors": {
+    "ProductionRepository": "() -> 'None'",
+    "MonitoringRepository": "() -> 'None'"
+  },
+  "methods": {
+    "ProductionRepository": [
+      "activate_model",
+      "get_latest",
+      "list",
+      "rollback",
+      "save"
+    ],
+    "MonitoringRepository": [
+      "get_latest",
+      "list",
+      "save"
+    ]
+  },
+  "production_read_candidates": [
+    "get_latest",
+    "list"
+  ],
+  "monitoring_read_candidates": [
+    "get_latest",
+    "list"
+  ]
+}
+
+====================================================================================================
+4. RESTART SURVIVABILITY ANALYSIS
+====================================================================================================
+Instance A persistence operations=0
+Instance B read operations=5
+[FAIL] ACTIVE_MODEL was not recovered after restart.
+[FAIL] MODELS state not demonstrated after restart.
+[FAIL] MODEL_VERSIONS state not demonstrated after restart.
+[FAIL] ACTIVE_MODEL state not demonstrated after restart.
+[FAIL] PROMOTION_HISTORY state not demonstrated after restart.
+[FAIL] ROLLBACK_HISTORY state not demonstrated after restart.
+[FAIL] Monitoring state survival was not demonstrated.
+
+====================================================================================================
+5. REPOSITORY OPERATION ERRORS
+====================================================================================================
+[INSTANCE A ERROR] {"operation": "ProductionRepository.save", "table": "MODELS", "error": "NameError: name 'safe_json' is not defined"}
+[INSTANCE A ERROR] {"operation": "ProductionRepository.save", "table": "MODEL_VERSIONS", "error": "NameError: name 'safe_json' is not defined"}
+[INSTANCE A ERROR] {"operation": "ProductionRepository.save", "table": "ACTIVE_MODEL", "error": "NameError: name 'safe_json' is not defined"}
+[INSTANCE A ERROR] {"operation": "ProductionRepository.save", "table": "PROMOTION_HISTORY", "error": "NameError: name 'safe_json' is not defined"}
+[INSTANCE A ERROR] {"operation": "ProductionRepository.save", "table": "ROLLBACK_HISTORY", "error": "NameError: name 'safe_json' is not defined"}
+[INSTANCE A ERROR] {"operation": "MonitoringRepository.save", "error": "TypeError: MonitoringRepository.save() missing 1 required positional argument: 'payload'"}
+
+====================================================================================================
+6. P3-4 EVIDENCE CLASSIFICATION
+====================================================================================================
+[FAIL] One or more required state categories did not survive restart.
+
+P3-4 PERSISTENCE ISSUE: REAL ISSUE CONFIRMED.
+
+Evidence indicates process-local or non-durable state for one or more
+required production state categories.
+
+NEXT: forensic review of ProductionRepository and MonitoringRepository
+storage implementation is required before designing the persistence fix.
+
+====================================================================================================
+7. SAFETY SUMMARY
+====================================================================================================
+[PASS] No production source files modified.
+[PASS] No test files modified.
+[PASS] No pytest execution.
+[PASS] No broker connection.
+[PASS] No EventBus execution.
+[PASS] No Layer 4 modification.
+[PASS] No Layer 5 modification.
+[PASS] No Layer 6 modification.
+[PASS] No Layer 7 modification.
+[PASS] No persistence implementation modified.
+
+REPORT: C:\Users\Romala\algo_trading_v2\forensic_reports\P3_4_RESTART_SURVIVABILITY_20260814_185709.txt

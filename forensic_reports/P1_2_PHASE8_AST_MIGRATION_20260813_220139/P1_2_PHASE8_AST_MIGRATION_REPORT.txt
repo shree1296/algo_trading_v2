@@ -1,0 +1,29 @@
+====================================================================================================
+ROMALA AI TRADING — P1-2 PHASE 8
+AST-SAFE CANONICAL TEST MIGRATION
+====================================================================================================
+
+Repository: C:\Users\Romala\algo_trading_v2
+Run directory: C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE8_AST_MIGRATION_20260813_220139
+
+Production modification: NONE
+[BACKUP] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py
+         -> C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE8_AST_MIGRATION_20260813_220139\BACKUPS\test_layer6_probability.py
+[BACKUP] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+         -> C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE8_AST_MIGRATION_20260813_220139\BACKUPS\test_layer7_signals.py
+
+====================================================================================================
+LAYER 6 MIGRATION
+====================================================================================================
+
+====================================================================================================
+P1-2 PHASE 8 ABORTED
+====================================================================================================
+IndentationError: unexpected indent (<unknown>, line 69)
+[PASS] Production source hashes unchanged.
+
+====================================================================================================
+ROLLBACK
+====================================================================================================
+[RESTORED] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py
+[RESTORED] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py

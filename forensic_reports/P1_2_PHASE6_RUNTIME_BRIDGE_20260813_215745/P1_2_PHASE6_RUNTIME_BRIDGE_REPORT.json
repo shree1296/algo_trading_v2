@@ -1,0 +1,181 @@
+{
+  "phase": "P1-2",
+  "step": "PHASE_6_RUNTIME_BRIDGE",
+  "status": "READY_FOR_TEST_MIGRATION",
+  "runtime": {
+    "constructor": "LifecycleManager(service_registry=ServiceRegistry(), dependency_container=DependencyContainer())",
+    "construction": "PASS",
+    "lifecycle_class": "LifecycleManager",
+    "service_registry_class": "ServiceRegistry",
+    "dependency_container_class": "DependencyContainer"
+  },
+  "services": {
+    "scanner_manager": {
+      "registry_resolved": true,
+      "container_resolved": true,
+      "registry_type": "ScannerManager",
+      "container_type": "ScannerManager"
+    },
+    "probability_engine": {
+      "registry_resolved": true,
+      "container_resolved": true,
+      "registry_type": "ProbabilityEngine",
+      "container_type": "ProbabilityEngine"
+    },
+    "probability_manager": {
+      "registry_resolved": true,
+      "container_resolved": true,
+      "registry_type": "ProbabilityManager",
+      "container_type": "ProbabilityManager"
+    },
+    "signal_engine": {
+      "registry_resolved": true,
+      "container_resolved": true,
+      "registry_type": "SignalEngine",
+      "container_type": "SignalEngine"
+    },
+    "signal_manager": {
+      "registry_resolved": true,
+      "container_resolved": true,
+      "registry_type": "SignalManager",
+      "container_type": "SignalManager"
+    }
+  },
+  "identity_checks": {
+    "scanner_manager": true,
+    "probability_engine": true,
+    "probability_manager": true,
+    "signal_engine": true,
+    "signal_manager": true
+  },
+  "dependency_checks": {
+    "scanner_manager": {
+      "accessor_resolved": true,
+      "same_identity": true,
+      "accessor_type": "ScannerManager"
+    },
+    "probability_engine": {
+      "accessor_resolved": true,
+      "same_identity": true,
+      "accessor_type": "ProbabilityEngine"
+    },
+    "probability_manager": {
+      "accessor_resolved": true,
+      "same_identity": true,
+      "accessor_type": "ProbabilityManager"
+    },
+    "signal_engine": {
+      "accessor_resolved": true,
+      "same_identity": true,
+      "accessor_type": "SignalEngine"
+    },
+    "signal_manager": {
+      "accessor_resolved": true,
+      "same_identity": true,
+      "accessor_type": "SignalManager"
+    }
+  },
+  "bootstrap": {
+    "status": "PASS",
+    "result_type": "dict",
+    "result": {
+      "layer0": {
+        "status": "NOT_STARTED",
+        "initialized": false
+      },
+      "layer1": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer2": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer3": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer4": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer5": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer6": {
+        "status": "NOT_STARTED",
+        "initialized": false
+      },
+      "layer7": {
+        "status": "NOT_STARTED",
+        "initialized": false
+      },
+      "layer8": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer9": {
+        "status": "NOT_STARTED",
+        "initialized": false
+      },
+      "layer10": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer11": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer12": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer13": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer14": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer15": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer16": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer17": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer18": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer19": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer20": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer21": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer22": {
+        "status": "READY",
+        "initialized": true
+      },
+      "layer23": {
+        "status": "READY",
+        "initialized": true
+      }
+    }
+  },
+  "blocking_reasons": []
+}

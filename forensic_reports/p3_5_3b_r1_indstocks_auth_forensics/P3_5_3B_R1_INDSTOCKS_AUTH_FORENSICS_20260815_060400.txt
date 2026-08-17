@@ -1,0 +1,110 @@
+====================================================================================================
+ROMALA AI TRADING — P3-5.3B-R1 INDSTOCKS CREDENTIAL / AUTHORIZATION FORENSICS
+====================================================================================================
+
+Project root : C:\Users\Romala\algo_trading_v2
+Environment  : C:\Users\Romala\algo_trading_v2\.env
+Report file  : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3b_r1_indstocks_auth_forensics\P3_5_3B_R1_INDSTOCKS_AUTH_FORENSICS_20260815_060400.txt
+API base URL : https://api.indstocks.com
+Started UTC  : 2026-08-15T06:04:00.624094+00:00
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[PASS] Project root exists: C:\Users\Romala\algo_trading_v2
+[PASS] .env exists: C:\Users\Romala\algo_trading_v2\.env
+
+====================================================================================================
+2. TOKEN CONFIGURATION
+====================================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN configured.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = 6d95327c0029
+
+====================================================================================================
+3. JWT EXPIRY FORENSICS
+====================================================================================================
+iss = indmoney
+iat = 1786718274
+exp = 1786757400
+clientID = 64JDB
+partnerID = 18362
+tokenID = PRESENT
+CURRENT_EPOCH = 1786773840
+SECONDS_UNTIL_EXPIRY = -16440
+TOKEN_EXPIRY_UTC = 2026-08-15T01:30:00+00:00
+[FAIL] JWT is EXPIRED according to exp.
+
+====================================================================================================
+4. READ-ONLY SAFETY BOUNDARY
+====================================================================================================
+[PASS] GET /user/profile only.
+[PASS] GET /funds only.
+[PASS] GET /market/instruments?source=fno only.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No WebSocket.
+[PASS] No database.
+[PASS] No Layer 5/6/7/9.
+
+====================================================================================================
+5. GET /user/profile
+====================================================================================================
+HTTP_STATUS = 401
+LATENCY_MS = 342.47
+CONTENT_TYPE = application/json; charset=utf-8
+[WARN] Unexpected /user/profile status.
+
+====================================================================================================
+6. GET /funds
+====================================================================================================
+HTTP_STATUS = 401
+LATENCY_MS = 218.87
+CONTENT_TYPE = application/json; charset=utf-8
+[WARN] Unexpected /funds status.
+
+====================================================================================================
+7. GET /market/instruments?source=fno
+====================================================================================================
+HTTP_STATUS = 403
+LATENCY_MS = 229.52
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 141
+[FAIL] F&O instrument endpoint returned HTTP 403.
+
+====================================================================================================
+8. CROSS-ENDPOINT AUTHORIZATION CLASSIFICATION
+====================================================================================================
+[WARN] Mixed authorization result.
+
+====================================================================================================
+9. PRODUCTION ISOLATION
+====================================================================================================
+[PASS] predictions.db not accessed.
+[PASS] No repository instantiated.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] No order operation.
+[PASS] No WebSocket.
+[PASS] Zerodha untouched.
+
+====================================================================================================
+10. FINAL CLASSIFICATION
+====================================================================================================
+[FAIL] TOKEN_EXPIRED
+ACTION: Generate a fresh INDstocks access token.
+Do NOT modify broker adapter source.
+Do NOT proceed to quote testing.
+
+====================================================================================================
+11. REPORT
+====================================================================================================
+Completed UTC : 2026-08-15T06:04:01.574086+00:00
+Report : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3b_r1_indstocks_auth_forensics\P3_5_3B_R1_INDSTOCKS_AUTH_FORENSICS_20260815_060400.txt
+
+====================================================================================================
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3b_r1_indstocks_auth_forensics\P3_5_3B_R1_INDSTOCKS_AUTH_FORENSICS_20260815_060400.txt
+====================================================================================================

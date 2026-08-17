@@ -1,0 +1,372 @@
+====================================================================================
+ROMALA AI TRADING — P3-5.3C INDSTOCKS SECURITY_ID RESOLVER
+====================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment  : C:\Users\Romala\algo_trading_v2\.env
+Report file  : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3c_indstocks_security_id_resolver\P3_5_3C_INDSTOCKS_SECURITY_ID_RESOLVER_20260815_122349.txt
+API base URL : https://api.indstocks.com
+Started UTC  : 2026-08-15T06:53:49.098859+00:00
+====================================================================================
+1. TARGET VALIDATION
+====================================================================================
+[PASS] Project root exists: C:\Users\Romala\algo_trading_v2
+[PASS] .env exists: C:\Users\Romala\algo_trading_v2\.env
+====================================================================================
+2. TOKEN CONFIGURATION
+====================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN configured.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = c0b74457f8cb
+====================================================================================
+3. READ-ONLY SAFETY BOUNDARY
+====================================================================================
+[PASS] GET /market/instruments only.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No WebSocket.
+[PASS] No database.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] Zerodha untouched.
+====================================================================================
+GET /market/instruments?source=equity
+[INFO] Downloading equity instrument master.
+HTTP_STATUS = 200
+LATENCY_MS = 1243.35
+CONTENT_TYPE = text/csv
+RESPONSE_BYTES = 2194551
+[PASS] equity instrument master downloaded.
+====================================================================================
+GET /market/instruments?source=fno
+[INFO] Downloading fno instrument master.
+HTTP_STATUS = 200
+LATENCY_MS = 3345.06
+CONTENT_TYPE = text/csv
+RESPONSE_BYTES = 10359128
+[PASS] fno instrument master downloaded.
+====================================================================================
+GET /market/instruments?source=index
+[INFO] Downloading index instrument master.
+HTTP_STATUS = 200
+LATENCY_MS = 439.44
+CONTENT_TYPE = text/csv
+RESPONSE_BYTES = 3766
+[PASS] index instrument master downloaded.
+====================================================================================
+5. MASTER PARSING
+====================================================================================
+[PASS] equity CSV parsed.
+EQUITY ROW_COUNT = 22687
+[PASS] fno CSV parsed.
+FNO ROW_COUNT = 81614
+[PASS] index CSV parsed.
+INDEX ROW_COUNT = 129
+====================================================================================
+6. MASTER FORENSICS
+====================================================================================
+
+EQUITY MASTER FORENSICS
+ROW_COUNT = 22687
+COLUMNS:
+  - EXCH
+  - SEGMENT
+  - SECURITY_ID
+  - INSTRUMENT_NAME
+  - EXPIRY_CODE
+  - TRADING_SYMBOL
+  - LOT_UNITS
+  - CUSTOM_SYMBOL
+  - EXPIRY_DATE
+  - STRIKE_PRICE
+  - OPTION_TYPE
+  - TICK_SIZE
+  - EXPIRY_FLAG
+  - SEM_EXCH_INSTRUMENT_TYPE
+  - SERIES
+  - SYMBOL_NAME
+[PASS] Required columns detected.
+SECURITY_ID_NON_NULL = 22687
+SECURITY_ID_UNIQUE = 22682
+[PASS] SECURITY_ID values detected.
+SECURITY_ID_DUPLICATE_COUNT = 5
+
+FNO MASTER FORENSICS
+ROW_COUNT = 81614
+COLUMNS:
+  - EXCH
+  - SEGMENT
+  - SECURITY_ID
+  - INSTRUMENT_NAME
+  - EXPIRY_CODE
+  - TRADING_SYMBOL
+  - LOT_UNITS
+  - CUSTOM_SYMBOL
+  - EXPIRY_DATE
+  - STRIKE_PRICE
+  - OPTION_TYPE
+  - TICK_SIZE
+  - EXPIRY_FLAG
+  - SEM_EXCH_INSTRUMENT_TYPE
+  - SERIES
+  - SYMBOL_NAME
+[PASS] Required columns detected.
+SECURITY_ID_NON_NULL = 81614
+SECURITY_ID_UNIQUE = 81614
+[PASS] SECURITY_ID values detected.
+SECURITY_ID_DUPLICATE_COUNT = 0
+OPTION_ROWS = 80968
+CE_ROWS = 40471
+PE_ROWS = 40497
+[PASS] Both CE and PE contracts detected.
+
+INDEX MASTER FORENSICS
+ROW_COUNT = 129
+COLUMNS:
+  - EXCH
+  - SEGMENT
+  - SECURITY_ID
+[PASS] Required columns detected.
+SECURITY_ID_NON_NULL = 129
+SECURITY_ID_UNIQUE = 129
+[PASS] SECURITY_ID values detected.
+SECURITY_ID_DUPLICATE_COUNT = 0
+====================================================================================
+GLOBAL SECURITY_ID FORENSICS
+EQUITY ROWS=22687 IDS=22687 UNIQUE=22682 DUPLICATES=5
+FNO ROWS=81614 IDS=81614 UNIQUE=81614 DUPLICATES=0
+INDEX ROWS=129 IDS=129 UNIQUE=129 DUPLICATES=0
+====================================================================================
+MARKET-DATA IDENTIFIER FORMAT VALIDATION
+EQUITY PREFIXES = ['BSE', 'NSE']
+FNO PREFIXES = ['BFO', 'NFO']
+INDEX PREFIXES = ['BIDX', 'NIDX']
+[PASS] equity market-data identifier format detected.
+[PASS] fno market-data identifier format detected.
+[PASS] index market-data identifier format detected.
+====================================================================================
+9. CONTROLLED SECURITY_ID RESOLUTION
+====================================================================================
+====================================================================================
+RESOLUTION — NSE CASH EQUITY — RELIANCE
+SOURCE = equity
+EXCH = NSE
+SEGMENT = E
+SECURITY_ID = 2885
+TRADING_SYMBOL = RELIANCE
+CUSTOM_SYMBOL = RELIANCE INDUSTRIES LTD
+SYMBOL_NAME = Reliance Industries Ltd
+INSTRUMENT_NAME = EQUITY
+OPTION_TYPE = 
+STRIKE_PRICE = 0.00000
+EXPIRY_CODE = 
+EXPIRY_DATE = 
+LOT_UNITS = 1
+TICK_SIZE = 10
+MARKET_DATA_IDENTIFIER = NSE_2885
+[PASS] SECURITY_ID resolved.
+[PASS] Market-data identifier resolved.
+====================================================================================
+RESOLUTION — BSE CASH EQUITY — RELIANCE
+SOURCE = equity
+EXCH = BSE
+SEGMENT = E
+SECURITY_ID = 500325
+TRADING_SYMBOL = RELIANCE
+CUSTOM_SYMBOL = RELIANCE INDUSTRIES LTD.
+SYMBOL_NAME = Reliance Industries Ltd
+INSTRUMENT_NAME = EQUITY
+OPTION_TYPE = 
+STRIKE_PRICE = 0.00000
+EXPIRY_CODE = 
+EXPIRY_DATE = 
+LOT_UNITS = 1
+TICK_SIZE = 5
+MARKET_DATA_IDENTIFIER = BSE_500325
+[PASS] SECURITY_ID resolved.
+[PASS] Market-data identifier resolved.
+====================================================================================
+RESOLUTION — NIFTY INDEX OPTION — CE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 59298
+TRADING_SYMBOL = BANKNIFTY-Aug2026-63400-CE
+CUSTOM_SYMBOL = BANKNIFTY 25 AUG 63400 CE
+SYMBOL_NAME = 
+INSTRUMENT_NAME = OPTIDX
+OPTION_TYPE = CE
+STRIKE_PRICE = 63400.00000
+EXPIRY_CODE = 25 Aug 2026
+EXPIRY_DATE = 08/25/2026 14:00
+LOT_UNITS = 30
+TICK_SIZE = 5
+MARKET_DATA_IDENTIFIER = NFO_59298
+[PASS] SECURITY_ID resolved.
+[PASS] Market-data identifier resolved.
+====================================================================================
+RESOLUTION — NIFTY INDEX OPTION — PE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 70540
+TRADING_SYMBOL = BANKNIFTY-Sep2026-71600-PE
+CUSTOM_SYMBOL = BANKNIFTY 29 SEP 71600 PE
+SYMBOL_NAME = 
+INSTRUMENT_NAME = OPTIDX
+OPTION_TYPE = PE
+STRIKE_PRICE = 71600.00000
+EXPIRY_CODE = 29 Sep 2026
+EXPIRY_DATE = 09/29/2026 14:00
+LOT_UNITS = 30
+TICK_SIZE = 5
+MARKET_DATA_IDENTIFIER = NFO_70540
+[PASS] SECURITY_ID resolved.
+[PASS] Market-data identifier resolved.
+====================================================================================
+RESOLUTION — BANKNIFTY INDEX OPTION — CE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 59298
+TRADING_SYMBOL = BANKNIFTY-Aug2026-63400-CE
+CUSTOM_SYMBOL = BANKNIFTY 25 AUG 63400 CE
+SYMBOL_NAME = 
+INSTRUMENT_NAME = OPTIDX
+OPTION_TYPE = CE
+STRIKE_PRICE = 63400.00000
+EXPIRY_CODE = 25 Aug 2026
+EXPIRY_DATE = 08/25/2026 14:00
+LOT_UNITS = 30
+TICK_SIZE = 5
+MARKET_DATA_IDENTIFIER = NFO_59298
+[PASS] SECURITY_ID resolved.
+[PASS] Market-data identifier resolved.
+====================================================================================
+RESOLUTION — BANKNIFTY INDEX OPTION — PE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 70540
+TRADING_SYMBOL = BANKNIFTY-Sep2026-71600-PE
+CUSTOM_SYMBOL = BANKNIFTY 29 SEP 71600 PE
+SYMBOL_NAME = 
+INSTRUMENT_NAME = OPTIDX
+OPTION_TYPE = PE
+STRIKE_PRICE = 71600.00000
+EXPIRY_CODE = 29 Sep 2026
+EXPIRY_DATE = 09/29/2026 14:00
+LOT_UNITS = 30
+TICK_SIZE = 5
+MARKET_DATA_IDENTIFIER = NFO_70540
+[PASS] SECURITY_ID resolved.
+[PASS] Market-data identifier resolved.
+====================================================================================
+RESOLUTION — STOCK OPTION — SAMPLE OPTSTK
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 146023
+TRADING_SYMBOL = SONACOMS-Aug2026-670-CE
+CUSTOM_SYMBOL = SONACOMS 25 AUG 670 CE
+SYMBOL_NAME = 
+INSTRUMENT_NAME = OPTSTK
+OPTION_TYPE = CE
+STRIKE_PRICE = 670.00000
+EXPIRY_CODE = 25 Aug 2026
+EXPIRY_DATE = 08/25/2026 14:00
+LOT_UNITS = 1225
+TICK_SIZE = 5
+MARKET_DATA_IDENTIFIER = NFO_146023
+[PASS] SECURITY_ID resolved.
+[PASS] Market-data identifier resolved.
+====================================================================================
+RESOLUTION — NIFTY 50 INDEX
+SOURCE = index
+EXCH = NSE
+SEGMENT = NIFTY 50
+SECURITY_ID = 40000001
+TRADING_SYMBOL = 
+CUSTOM_SYMBOL = 
+SYMBOL_NAME = 
+INSTRUMENT_NAME = 
+OPTION_TYPE = 
+STRIKE_PRICE = 
+EXPIRY_CODE = 
+EXPIRY_DATE = 
+LOT_UNITS = 
+TICK_SIZE = 
+MARKET_DATA_IDENTIFIER = NIDX_40000001
+[PASS] SECURITY_ID resolved.
+[PASS] Market-data identifier resolved.
+====================================================================================
+RESOLUTION — BANK NIFTY INDEX
+SOURCE = index
+EXCH = NSE
+SEGMENT = BANK NIFTY
+SECURITY_ID = 40000003
+TRADING_SYMBOL = 
+CUSTOM_SYMBOL = 
+SYMBOL_NAME = 
+INSTRUMENT_NAME = 
+OPTION_TYPE = 
+STRIKE_PRICE = 
+EXPIRY_CODE = 
+EXPIRY_DATE = 
+LOT_UNITS = 
+TICK_SIZE = 
+MARKET_DATA_IDENTIFIER = NIDX_40000003
+[PASS] SECURITY_ID resolved.
+[PASS] Market-data identifier resolved.
+====================================================================================
+10. RESOLUTION SUMMARY
+====================================================================================
+[PASS] nse_equity
+[PASS] bse_equity
+[PASS] nifty_ce
+[PASS] nifty_pe
+[PASS] banknifty_ce
+[PASS] banknifty_pe
+[PASS] stock_option
+[PASS] nifty_index
+[PASS] banknifty_index
+
+RESOLUTION_PASS_COUNT = 9
+RESOLUTION_TOTAL = 9
+====================================================================================
+11. OPTIONS CONTRACT VALIDATION
+====================================================================================
+TOTAL_OPTION_ROWS = 80968
+VALID_OPTION_ROWS = 80968
+[PASS] Option rows contain SECURITY_ID/CE-PE/strike/expiry/lot data.
+====================================================================================
+12. PRODUCTION ISOLATION
+====================================================================================
+[PASS] predictions.db not accessed.
+[PASS] No repository instantiated.
+[PASS] No repository methods executed.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] No order operation.
+[PASS] No WebSocket.
+[PASS] Zerodha untouched.
+====================================================================================
+13. FINAL P3-5.3C GATE
+====================================================================================
+[PASS] Cash-equity SECURITY_ID resolution path verified.
+[PASS] F&O SECURITY_ID resolution path verified.
+[PASS] Option contract metadata verified.
+[PASS] Market-data identifier derivation verified.
+[PASS] Stock-option data available for resolver.
+[PASS] Index-option data available for resolver.
+[PASS] No production source modification.
+[PASS] No production database modification.
+P3-5.3C STATUS: COMPLETE
+NEXT: P3-5.3D LTP LIVE VALIDATION
+====================================================================================
+Completed UTC : 2026-08-15T06:53:55.230300+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3c_indstocks_security_id_resolver\P3_5_3C_INDSTOCKS_SECURITY_ID_RESOLVER_20260815_122349.txt

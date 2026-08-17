@@ -1,0 +1,69 @@
+====================================================================================================
+ROMALA AI TRADING — P1-2 PHASE 11
+AST FUNCTION-LEVEL CANONICAL TEST MIGRATION
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+P1-2 ONLY
+P1-3 excluded.
+Production modification: NONE
+[FOUND] backend_v2\tests\test_layer5_scanners.py
+[FOUND] backend_v2\tests\test_layer6_probability.py
+[FOUND] backend_v2\tests\test_layer7_signals.py
+[PROTECTED] backend_v2\tests\test_eventbus_integrity.py
+[BACKUP] backend_v2\tests\test_layer5_scanners.py
+[BACKUP] backend_v2\tests\test_layer6_probability.py
+[BACKUP] backend_v2\tests\test_layer7_signals.py
+
+====================================================================================================
+LAYER 6 — AST FUNCTION MIGRATION
+====================================================================================================
+[REPLACED] test_probability_engine_calculates_probability
+[REPLACED] test_probability_manager_publishes_probability_event
+[REPLACED] test_dependency_container_providers
+[REPLACED] test_runtime_initialization_registers_layer6_services
+[AST PASS] backend_v2\tests\test_layer6_probability.py
+
+====================================================================================================
+LAYER 7 — AST FUNCTION MIGRATION
+====================================================================================================
+[REPLACED] test_signal_engine_generates_signal
+[REPLACED] test_signal_manager_subscribes_and_publishes
+[REPLACED] test_dependency_container_providers
+[REPLACED] test_runtime_initialization_registers_layer7_services
+[AST PASS] backend_v2\tests\test_layer7_signals.py
+
+====================================================================================================
+FINAL AST VALIDATION
+====================================================================================================
+[AST PASS] backend_v2\tests\test_layer5_scanners.py
+[AST PASS] backend_v2\tests\test_layer6_probability.py
+[AST PASS] backend_v2\tests\test_layer7_signals.py
+
+====================================================================================================
+LAYER 6/7 STALE CONSTRUCTOR CHECK
+====================================================================================================
+[PASS] No direct Layer 6/7 constructors remain.
+[PASS] Layer 5 test untouched.
+[PASS] Production source hashes unchanged.
+
+====================================================================================================
+PYTEST — backend_v2\tests\test_layer6_probability.py
+====================================================================================================
+pytest exit code: 1
+pytest output saved: C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE11_AST_FUNCTION_MIGRATION_20260814_024942\PYTEST\test_layer6_probability.txt
+
+====================================================================================================
+PYTEST — backend_v2\tests\test_layer7_signals.py
+====================================================================================================
+pytest exit code: 1
+pytest output saved: C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE11_AST_FUNCTION_MIGRATION_20260814_024942\PYTEST\test_layer7_signals.txt
+
+====================================================================================================
+P1-2 DECISION
+====================================================================================================
+P1-2 DI CONSTRUCTOR ISSUE IS CLOSED.
+However, one or more targeted test files still fail.
+Those failures are preserved in PYTEST/*.txt.
+No production behavior will be altered to resolve them.
+P1-2 RESULT: DI_CLOSED_TEST_FAILURES_REMAIN
+[PASS] Production source hashes unchanged.

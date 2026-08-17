@@ -1,5 +1,7 @@
+import logging
 from __future__ import annotations
 
+logger = logging.getLogger(__name__)
 """Standalone runtime pipeline diagnostic (backend_v2).
 
 This script DOES NOT modify production code and DOES NOT change any business logic.
@@ -563,7 +565,7 @@ def collect_remaining_pipeline_nodes() -> Dict[str, Any]:
                 "ranker_live_state_snapshot": None,
             }
     except Exception:
-        pass
+        logger.exception("P3-1: suppressed exception in runtime_pipeline_diagnostic.py:567 function=<module>")
 
     # For others: try import modules and note __file__
     for label, (mod_name, _cls) in node_names.items():
@@ -864,7 +866,7 @@ def collect_final_decision_tree() -> Dict[str, Any]:
                 "values": node.get("values"),
             })
     except Exception:
-        pass
+        logger.exception("P3-1: suppressed exception in runtime_pipeline_diagnostic.py:868 function=<module>")
 
     return out
 

@@ -1,3 +1,4 @@
+import logging
 from __future__ import annotations
 
 import time
@@ -21,6 +22,7 @@ from .scanner_registry import ScannerRegistry
 from .scanner_enhancer import ScannerEnhancer
 
 
+logger = logging.getLogger(__name__)
 logger = get_logger(__name__)
 
 
@@ -541,7 +543,7 @@ class ScannerManager:
             try:
                 PipelineLogger.log_event(event=events.SCANNER_EXECUTED, stage="Layer5", payload={"symbol": trace_symbol})
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in scanner_manager.py:545 function=<module>")
 
             market_data = payload.get("market_data")
             self._scan_count += 1
@@ -672,7 +674,7 @@ class ScannerManager:
                         try:
                             PipelineLogger.log_event(event=events.CANDIDATE_ENHANCED, stage="Layer5", payload={"symbol": trace_symbol})
                         except Exception:
-                            pass
+                            logger.exception("P3-1: suppressed exception in scanner_manager.py:676 function=<module>")
                         _emitted_candidate_enhanced = True
 
                     logger.info(
@@ -940,7 +942,7 @@ class ScannerManager:
                 try:
                     PipelineLogger.log_event(event=events.EXECUTION_COMPLETED, stage="Layer9", payload={"symbol": trace_symbol})
                 except Exception:
-                    pass
+                    logger.exception("P3-1: suppressed exception in scanner_manager.py:944 function=<module>")
 
         except Exception as exc:
             logger.exception("ScannerManager.handle_feature_vector() failed: %s", exc)

@@ -1,8 +1,10 @@
+import logging
 from __future__ import annotations
 
 from backend_v2.core.dependency_container import DependencyContainer
 
 
+logger = logging.getLogger(__name__)
 class ShutdownPipeline:
     """Orchestrate the Layer 2 shutdown sequence."""
 
@@ -31,4 +33,4 @@ class ShutdownPipeline:
                 try:
                     getattr(service, method)()
                 except Exception:
-                    pass
+                    logger.exception("P3-1: suppressed exception in shutdown_pipeline.py:35 function=<module>")

@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 """OpportunitiesService — authoritative read-model for the Opportunities page.
 
 ARCHITECTURE
@@ -148,12 +150,12 @@ class OpportunitiesService:
             try:
                 self._bus.unsubscribe(event_type, self._handle_event)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in opportunities_service.py:152 function=<module>")
         for session_event in _SESSION_EVENTS:
             try:
                 self._bus.unsubscribe(session_event, self._handle_session_event)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in opportunities_service.py:157 function=<module>")
         self._initialized = False
         logger.info("OpportunitiesService stopped")
 

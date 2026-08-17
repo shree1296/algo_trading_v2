@@ -1,0 +1,408 @@
+================================================================================
+MARKET_FEED IMPORTED
+================================================================================
+WebsocketManager.__init__() CALLED
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.0, pluggy-1.6.0 -- C:\Users\Romala\algo_trading_v2\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Romala\algo_trading_v2
+configfile: pytest.ini
+plugins: anyio-4.13.0
+collecting ... collected 24 items
+
+backend_v2/tests/test_layer5_scanners.py::test_scanner_manager_emits_candidates PASSED
+backend_v2/tests/test_layer5_scanners.py::test_candidate_ranker_filters_and_sorts PASSED
+backend_v2/tests/test_layer5_scanners.py::test_candidate_ranker_default_max_candidates_is_100 PASSED
+backend_v2/tests/test_layer5_scanners.py::test_scanner_registry_emits_fair_value_gap_candidate_when_thresholds_met PASSED
+backend_v2/tests/test_layer5_scanners.py::test_scanner_manager_runtime_lifecycle_updates_counters {"timestamp": "2026-08-13T21:27:25.501880+00:00", "level": "INFO", "logger": "broker.zerodha", "trace_id": "811acc7028de4472", "message": "kite_call"}
+PASSED
+backend_v2/tests/test_layer5_scanners.py::test_scanner_manager_replaces_duplicate_candidates_by_symbol PASSED
+backend_v2/tests/test_layer5_scanners.py::test_runtime_initialization_registers_layer5_services PASSED
+backend_v2/tests/test_layer5_scanners.py::test_dependency_container_providers GET_SCANNER_MANAGER id=1520059873616
+PASSED
+backend_v2/tests/test_layer6_probability.py::test_probability_engine_calculates_probability PASSED
+backend_v2/tests/test_layer6_probability.py::test_confidence_engine_calculates_confidence PASSED
+backend_v2/tests/test_layer6_probability.py::test_probability_manager_publishes_probability_event PASSED
+backend_v2/tests/test_layer6_probability.py::test_runtime_initialization_registers_layer6_services PASSED
+backend_v2/tests/test_layer6_probability.py::test_dependency_container_providers PASSED
+backend_v2/tests/test_layer7_signals.py::test_entry_signal_generates_buy PASSED
+backend_v2/tests/test_layer7_signals.py::test_entry_signal_generates_sell PASSED
+backend_v2/tests/test_layer7_signals.py::test_entry_signal_rejects_low_reward_trade PASSED
+backend_v2/tests/test_layer7_signals.py::test_exit_signal_generates_exit PASSED
+backend_v2/tests/test_layer7_signals.py::test_exit_signal_generates_hold PASSED
+backend_v2/tests/test_layer7_signals.py::test_risk_filter_rejects_low_quality_payload PASSED
+backend_v2/tests/test_layer7_signals.py::test_confirmation_engine_requires_alignment PASSED
+backend_v2/tests/test_layer7_signals.py::test_signal_engine_generates_signal PASSED
+backend_v2/tests/test_layer7_signals.py::test_signal_manager_subscribes_and_publishes PASSED
+backend_v2/tests/test_layer7_signals.py::test_runtime_initialization_registers_layer7_services PASSED
+backend_v2/tests/test_layer7_signals.py::test_dependency_container_providers PASSED
+
+============================= 24 passed in 13.04s =============================
+
+2026-08-14 02:57:25,043 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-14 02:57:25,043 INFO [backend_v2.layer5_scanners.scanner_manager] TRACE stage=layer5.events_received count=1 last_symbol=NIFTYCE22000 timestamp=2026-07-01T10:00:00
+2026-08-14 02:57:25,043 INFO [backend_v2.layer5_scanners.scanner_manager] FEATURE_VECTOR_UPDATED_EVENT received: NIFTYCE22000
+2026-08-14 02:57:25,043 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: momentum_burst
+2026-08-14 02:57:25,043 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner momentum_burst produced no candidate
+2026-08-14 02:57:25,044 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: gamma_squeeze
+2026-08-14 02:57:25,044 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner gamma_squeeze produced no candidate
+2026-08-14 02:57:25,044 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: mean_reversion
+2026-08-14 02:57:25,044 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner mean_reversion produced no candidate
+2026-08-14 02:57:25,044 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: expiry_anomaly
+2026-08-14 02:57:25,044 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner expiry_anomaly produced score=75.0 reason=Expiry volatility anomaly
+2026-08-14 02:57:25,044 INFO [backend_v2.layer5_scanners.scanner_manager] CANDIDATE_ENHANCED scanner=expiry_anomaly symbol=NIFTYCE22000 original_score=75.0 adjusted_score=75.0 pattern_boost=0.0 risk_reduction=0.0 contribution_weight=1.0 detected_risks=[] filter_decision=None filter_reason=None
+2026-08-14 02:57:25,044 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: smart_positioning
+2026-08-14 02:57:25,044 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner smart_positioning produced no candidate
+2026-08-14 02:57:25,044 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: fair_value_gap
+2026-08-14 02:57:25,044 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner fair_value_gap produced no candidate
+2026-08-14 02:57:25,048 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-14 02:57:25,048 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.start() activated Layer 5 runtime
+2026-08-14 02:57:25,504 INFO [backend_v2.layer5_scanners.scanner_manager] TRACE stage=layer5.events_received count=1 last_symbol=NIFTYCE22000 timestamp=2026-07-01T10:00:00
+2026-08-14 02:57:25,505 INFO [backend_v2.layer5_scanners.scanner_manager] FEATURE_VECTOR_UPDATED_EVENT received: NIFTYCE22000
+2026-08-14 02:57:25,505 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: momentum_burst
+2026-08-14 02:57:25,505 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner momentum_burst produced no candidate
+2026-08-14 02:57:25,505 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: gamma_squeeze
+2026-08-14 02:57:25,505 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner gamma_squeeze produced no candidate
+2026-08-14 02:57:25,505 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: mean_reversion
+2026-08-14 02:57:25,505 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner mean_reversion produced no candidate
+2026-08-14 02:57:25,505 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: expiry_anomaly
+2026-08-14 02:57:25,505 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner expiry_anomaly produced score=75.0 reason=Expiry volatility anomaly
+2026-08-14 02:57:25,505 INFO [backend_v2.layer5_scanners.scanner_manager] CANDIDATE_ENHANCED scanner=expiry_anomaly symbol=NIFTYCE22000 original_score=75.0 adjusted_score=75.0 pattern_boost=0.0 risk_reduction=0.0 contribution_weight=1.0 detected_risks=[] filter_decision=None filter_reason=None
+2026-08-14 02:57:25,505 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: smart_positioning
+2026-08-14 02:57:25,505 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner smart_positioning produced no candidate
+2026-08-14 02:57:25,505 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: fair_value_gap
+2026-08-14 02:57:25,506 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner fair_value_gap produced no candidate
+2026-08-14 02:57:25,506 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.stop() deactivated Layer 5 runtime
+2026-08-14 02:57:25,515 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped
+2026-08-14 02:57:25,989 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments
+2026-08-14 02:57:34,406 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped
+2026-08-14 02:57:34,413 INFO [backend_v2.core.lifecycle] \u2705 Layer layer2 bootstrapped
+2026-08-14 02:57:34,425 INFO [backend_v2.core.lifecycle] \u2705 Layer layer3 bootstrapped
+2026-08-14 02:57:34,438 INFO [backend_v2.core.lifecycle] \u2705 Layer layer4 bootstrapped
+2026-08-14 02:57:34,438 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5 bootstrapped
+2026-08-14 02:57:34,438 INFO [backend_v2.core.lifecycle] \u2705 Layer layer6 bootstrapped
+2026-08-14 02:57:34,438 INFO [backend_v2.core.lifecycle] \u2705 Layer layer7 bootstrapped
+2026-08-14 02:57:34,453 INFO [backend_v2.core.lifecycle] \u2705 Layer layer8 bootstrapped
+2026-08-14 02:57:34,453 INFO [backend_v2.core.lifecycle] \u2705 Layer layer9 bootstrapped
+2026-08-14 02:57:34,454 INFO [backend_v2.core.lifecycle] \u2705 Layer ev bootstrapped
+2026-08-14 02:57:34,454 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-14 02:57:34,454 INFO [backend_v2.layer6_probability.probability_manager] ProbabilityManager initialized (engine_id=1519763545232, subscriber_count=1)
+2026-08-14 02:57:34,454 INFO [backend_v2.layer7_signals.signal_manager] SignalManager initialized (engine_id=1520059619088, ev_engine=True, subscriber_count=1)
+2026-08-14 02:57:34,454 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5_wire bootstrapped
+2026-08-14 02:57:34,462 INFO [backend_v2.storage.prediction_repository] PredictionRepository loaded 30 predictions.
+2026-08-14 02:57:34,463 INFO [backend_v2.layer10_outcomes.outcome_manager] OutcomeManager initialized (prediction_repo=1520060025424 outcome_repo=1520059701584)
+2026-08-14 02:57:34,463 INFO [backend_v2.layer10_outcomes.outcome_runtime] Initializing OutcomeRuntime.
+2026-08-14 02:57:34,463 INFO [backend_v2.layer10_outcomes.outcome_runtime] OutcomeRuntime ready.
+2026-08-14 02:57:34,463 INFO [backend_v2.core.lifecycle] \u2705 Layer layer10 bootstrapped
+2026-08-14 02:57:34,468 INFO [backend_v2.core.lifecycle] \u2705 Layer layer11 bootstrapped
+2026-08-14 02:57:34,473 INFO [backend_v2.core.lifecycle] \u2705 Layer layer12 bootstrapped
+2026-08-14 02:57:34,477 INFO [backend_v2.core.lifecycle] \u2705 Layer layer13 bootstrapped
+2026-08-14 02:57:34,482 INFO [backend_v2.core.lifecycle] \u2705 Layer layer14 bootstrapped
+2026-08-14 02:57:34,487 INFO [backend_v2.core.lifecycle] \u2705 Layer layer15 bootstrapped
+2026-08-14 02:57:34,492 INFO [backend_v2.core.lifecycle] \u2705 Layer layer16 bootstrapped
+2026-08-14 02:57:34,497 INFO [backend_v2.core.lifecycle] \u2705 Layer layer17 bootstrapped
+2026-08-14 02:57:34,504 INFO [backend_v2.core.lifecycle] \u2705 Layer layer18 bootstrapped
+2026-08-14 02:57:34,505 INFO [backend_v2.core.lifecycle] \u2705 Layer layer19 bootstrapped
+2026-08-14 02:57:34,509 INFO [backend_v2.core.lifecycle] \u2705 Layer layer20 bootstrapped
+2026-08-14 02:57:34,517 INFO [backend_v2.core.lifecycle] \u2705 Layer layer21 bootstrapped
+2026-08-14 02:57:34,521 INFO [backend_v2.core.lifecycle] \u2705 Layer layer22 bootstrapped
+2026-08-14 02:57:34,524 INFO [backend_v2.core.lifecycle] \u2705 Layer layer23 bootstrapped
+2026-08-14 02:57:34,524 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: CapitalManager
+2026-08-14 02:57:34,524 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: MarketMemoryManager
+2026-08-14 02:57:34,524 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: ResearchManager
+2026-08-14 02:57:34,528 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped
+2026-08-14 02:57:34,929 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments
+2026-08-14 02:57:34,930 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped
+2026-08-14 02:57:34,930 INFO [backend_v2.core.lifecycle] \u2705 Layer layer2 bootstrapped
+2026-08-14 02:57:34,930 INFO [backend_v2.core.lifecycle] \u2705 Layer layer3 bootstrapped
+2026-08-14 02:57:34,932 INFO [backend_v2.core.lifecycle] \u2705 Layer layer4 bootstrapped
+2026-08-14 02:57:34,932 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5 bootstrapped
+2026-08-14 02:57:34,932 INFO [backend_v2.core.lifecycle] \u2705 Layer layer6 bootstrapped
+2026-08-14 02:57:34,932 INFO [backend_v2.core.lifecycle] \u2705 Layer layer7 bootstrapped
+2026-08-14 02:57:34,932 INFO [backend_v2.core.lifecycle] \u2705 Layer layer8 bootstrapped
+2026-08-14 02:57:34,933 INFO [backend_v2.core.lifecycle] \u2705 Layer layer9 bootstrapped
+2026-08-14 02:57:34,933 INFO [backend_v2.core.lifecycle] \u2705 Layer ev bootstrapped
+2026-08-14 02:57:34,933 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-14 02:57:34,933 INFO [backend_v2.layer6_probability.probability_manager] ProbabilityManager initialized (engine_id=1519836210064, subscriber_count=1)
+2026-08-14 02:57:34,933 INFO [backend_v2.layer7_signals.signal_manager] SignalManager initialized (engine_id=1519836211600, ev_engine=True, subscriber_count=1)
+2026-08-14 02:57:34,933 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5_wire bootstrapped
+2026-08-14 02:57:34,934 INFO [backend_v2.storage.prediction_repository] PredictionRepository loaded 30 predictions.
+2026-08-14 02:57:34,934 INFO [backend_v2.layer10_outcomes.outcome_manager] OutcomeManager initialized (prediction_repo=1519836169680 outcome_repo=1519836216848)
+2026-08-14 02:57:34,934 INFO [backend_v2.layer10_outcomes.outcome_runtime] Initializing OutcomeRuntime.
+2026-08-14 02:57:34,934 INFO [backend_v2.layer10_outcomes.outcome_runtime] OutcomeRuntime ready.
+2026-08-14 02:57:34,935 INFO [backend_v2.core.lifecycle] \u2705 Layer layer10 bootstrapped
+2026-08-14 02:57:34,935 INFO [backend_v2.core.lifecycle] \u2705 Layer layer11 bootstrapped
+2026-08-14 02:57:34,935 INFO [backend_v2.core.lifecycle] \u2705 Layer layer12 bootstrapped
+2026-08-14 02:57:34,935 INFO [backend_v2.core.lifecycle] \u2705 Layer layer13 bootstrapped
+2026-08-14 02:57:34,935 INFO [backend_v2.core.lifecycle] \u2705 Layer layer14 bootstrapped
+2026-08-14 02:57:34,935 INFO [backend_v2.core.lifecycle] \u2705 Layer layer15 bootstrapped
+2026-08-14 02:57:34,935 INFO [backend_v2.core.lifecycle] \u2705 Layer layer16 bootstrapped
+2026-08-14 02:57:34,935 INFO [backend_v2.core.lifecycle] \u2705 Layer layer17 bootstrapped
+2026-08-14 02:57:34,935 INFO [backend_v2.core.lifecycle] \u2705 Layer layer18 bootstrapped
+2026-08-14 02:57:34,935 INFO [backend_v2.core.lifecycle] \u2705 Layer layer19 bootstrapped
+2026-08-14 02:57:34,936 INFO [backend_v2.core.lifecycle] \u2705 Layer layer20 bootstrapped
+2026-08-14 02:57:34,936 INFO [backend_v2.core.lifecycle] \u2705 Layer layer21 bootstrapped
+2026-08-14 02:57:34,936 INFO [backend_v2.core.lifecycle] \u2705 Layer layer22 bootstrapped
+2026-08-14 02:57:34,936 INFO [backend_v2.core.lifecycle] \u2705 Layer layer23 bootstrapped
+2026-08-14 02:57:34,936 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: CapitalManager
+2026-08-14 02:57:34,936 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: MarketMemoryManager
+2026-08-14 02:57:34,936 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: ResearchManager
+2026-08-14 02:57:34,940 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped
+2026-08-14 02:57:35,339 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments
+2026-08-14 02:57:35,340 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped
+2026-08-14 02:57:35,340 INFO [backend_v2.core.lifecycle] \u2705 Layer layer2 bootstrapped
+2026-08-14 02:57:35,340 INFO [backend_v2.core.lifecycle] \u2705 Layer layer3 bootstrapped
+2026-08-14 02:57:35,342 INFO [backend_v2.core.lifecycle] \u2705 Layer layer4 bootstrapped
+2026-08-14 02:57:35,342 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5 bootstrapped
+2026-08-14 02:57:35,342 INFO [backend_v2.core.lifecycle] \u2705 Layer layer6 bootstrapped
+2026-08-14 02:57:35,342 INFO [backend_v2.core.lifecycle] \u2705 Layer layer7 bootstrapped
+2026-08-14 02:57:35,342 INFO [backend_v2.core.lifecycle] \u2705 Layer layer8 bootstrapped
+2026-08-14 02:57:35,342 INFO [backend_v2.core.lifecycle] \u2705 Layer layer9 bootstrapped
+2026-08-14 02:57:35,342 INFO [backend_v2.core.lifecycle] \u2705 Layer ev bootstrapped
+2026-08-14 02:57:35,342 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-14 02:57:35,343 INFO [backend_v2.layer6_probability.probability_manager] ProbabilityManager initialized (engine_id=1519708180688, subscriber_count=1)
+2026-08-14 02:57:35,343 INFO [backend_v2.layer7_signals.signal_manager] SignalManager initialized (engine_id=1519708187024, ev_engine=True, subscriber_count=1)
+2026-08-14 02:57:35,343 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5_wire bootstrapped
+2026-08-14 02:57:35,344 INFO [backend_v2.storage.prediction_repository] PredictionRepository loaded 30 predictions.
+2026-08-14 02:57:35,344 INFO [backend_v2.layer10_outcomes.outcome_manager] OutcomeManager initialized (prediction_repo=1519708190672 outcome_repo=1519708178960)
+2026-08-14 02:57:35,344 INFO [backend_v2.layer10_outcomes.outcome_runtime] Initializing OutcomeRuntime.
+2026-08-14 02:57:35,344 INFO [backend_v2.layer10_outcomes.outcome_runtime] OutcomeRuntime ready.
+2026-08-14 02:57:35,344 INFO [backend_v2.core.lifecycle] \u2705 Layer layer10 bootstrapped
+2026-08-14 02:57:35,344 INFO [backend_v2.core.lifecycle] \u2705 Layer layer11 bootstrapped
+2026-08-14 02:57:35,344 INFO [backend_v2.core.lifecycle] \u2705 Layer layer12 bootstrapped
+2026-08-14 02:57:35,345 INFO [backend_v2.core.lifecycle] \u2705 Layer layer13 bootstrapped
+2026-08-14 02:57:35,345 INFO [backend_v2.core.lifecycle] \u2705 Layer layer14 bootstrapped
+2026-08-14 02:57:35,345 INFO [backend_v2.core.lifecycle] \u2705 Layer layer15 bootstrapped
+2026-08-14 02:57:35,345 INFO [backend_v2.core.lifecycle] \u2705 Layer layer16 bootstrapped
+2026-08-14 02:57:35,345 INFO [backend_v2.core.lifecycle] \u2705 Layer layer17 bootstrapped
+2026-08-14 02:57:35,345 INFO [backend_v2.core.lifecycle] \u2705 Layer layer18 bootstrapped
+2026-08-14 02:57:35,345 INFO [backend_v2.core.lifecycle] \u2705 Layer layer19 bootstrapped
+2026-08-14 02:57:35,345 INFO [backend_v2.core.lifecycle] \u2705 Layer layer20 bootstrapped
+2026-08-14 02:57:35,345 INFO [backend_v2.core.lifecycle] \u2705 Layer layer21 bootstrapped
+2026-08-14 02:57:35,346 INFO [backend_v2.core.lifecycle] \u2705 Layer layer22 bootstrapped
+2026-08-14 02:57:35,346 INFO [backend_v2.core.lifecycle] \u2705 Layer layer23 bootstrapped
+2026-08-14 02:57:35,346 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: CapitalManager
+2026-08-14 02:57:35,346 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: MarketMemoryManager
+2026-08-14 02:57:35,346 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: ResearchManager
+2026-08-14 02:57:35,348 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped
+2026-08-14 02:57:35,752 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments
+2026-08-14 02:57:35,752 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped
+2026-08-14 02:57:35,752 INFO [backend_v2.core.lifecycle] \u2705 Layer layer2 bootstrapped
+2026-08-14 02:57:35,752 INFO [backend_v2.core.lifecycle] \u2705 Layer layer3 bootstrapped
+2026-08-14 02:57:35,754 INFO [backend_v2.core.lifecycle] \u2705 Layer layer4 bootstrapped
+2026-08-14 02:57:35,755 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5 bootstrapped
+2026-08-14 02:57:35,755 INFO [backend_v2.core.lifecycle] \u2705 Layer layer6 bootstrapped
+2026-08-14 02:57:35,755 INFO [backend_v2.core.lifecycle] \u2705 Layer layer7 bootstrapped
+2026-08-14 02:57:35,755 INFO [backend_v2.core.lifecycle] \u2705 Layer layer8 bootstrapped
+2026-08-14 02:57:35,755 INFO [backend_v2.core.lifecycle] \u2705 Layer layer9 bootstrapped
+2026-08-14 02:57:35,755 INFO [backend_v2.core.lifecycle] \u2705 Layer ev bootstrapped
+2026-08-14 02:57:35,755 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-14 02:57:35,755 INFO [backend_v2.layer6_probability.probability_manager] ProbabilityManager initialized (engine_id=1519708018768, subscriber_count=1)
+2026-08-14 02:57:35,755 INFO [backend_v2.layer7_signals.signal_manager] SignalManager initialized (engine_id=1519708020624, ev_engine=True, subscriber_count=1)
+2026-08-14 02:57:35,756 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5_wire bootstrapped
+2026-08-14 02:57:35,756 INFO [backend_v2.storage.prediction_repository] PredictionRepository loaded 30 predictions.
+2026-08-14 02:57:35,756 INFO [backend_v2.layer10_outcomes.outcome_manager] OutcomeManager initialized (prediction_repo=1519707986576 outcome_repo=1519707993680)
+2026-08-14 02:57:35,756 INFO [backend_v2.layer10_outcomes.outcome_runtime] Initializing OutcomeRuntime.
+2026-08-14 02:57:35,757 INFO [backend_v2.layer10_outcomes.outcome_runtime] OutcomeRuntime ready.
+2026-08-14 02:57:35,757 INFO [backend_v2.core.lifecycle] \u2705 Layer layer10 bootstrapped
+2026-08-14 02:57:35,757 INFO [backend_v2.core.lifecycle] \u2705 Layer layer11 bootstrapped
+2026-08-14 02:57:35,757 INFO [backend_v2.core.lifecycle] \u2705 Layer layer12 bootstrapped
+2026-08-14 02:57:35,757 INFO [backend_v2.core.lifecycle] \u2705 Layer layer13 bootstrapped
+2026-08-14 02:57:35,757 INFO [backend_v2.core.lifecycle] \u2705 Layer layer14 bootstrapped
+2026-08-14 02:57:35,757 INFO [backend_v2.core.lifecycle] \u2705 Layer layer15 bootstrapped
+2026-08-14 02:57:35,758 INFO [backend_v2.core.lifecycle] \u2705 Layer layer16 bootstrapped
+2026-08-14 02:57:35,758 INFO [backend_v2.core.lifecycle] \u2705 Layer layer17 bootstrapped
+2026-08-14 02:57:35,758 INFO [backend_v2.core.lifecycle] \u2705 Layer layer18 bootstrapped
+2026-08-14 02:57:35,758 INFO [backend_v2.core.lifecycle] \u2705 Layer layer19 bootstrapped
+2026-08-14 02:57:35,758 INFO [backend_v2.core.lifecycle] \u2705 Layer layer20 bootstrapped
+2026-08-14 02:57:35,758 INFO [backend_v2.core.lifecycle] \u2705 Layer layer21 bootstrapped
+2026-08-14 02:57:35,758 INFO [backend_v2.core.lifecycle] \u2705 Layer layer22 bootstrapped
+2026-08-14 02:57:35,758 INFO [backend_v2.core.lifecycle] \u2705 Layer layer23 bootstrapped
+2026-08-14 02:57:35,758 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: CapitalManager
+2026-08-14 02:57:35,759 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: MarketMemoryManager
+2026-08-14 02:57:35,759 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: ResearchManager
+2026-08-14 02:57:35,761 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped
+2026-08-14 02:57:36,161 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments
+2026-08-14 02:57:36,162 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped
+2026-08-14 02:57:36,162 INFO [backend_v2.core.lifecycle] \u2705 Layer layer2 bootstrapped
+2026-08-14 02:57:36,162 INFO [backend_v2.core.lifecycle] \u2705 Layer layer3 bootstrapped
+2026-08-14 02:57:36,164 INFO [backend_v2.core.lifecycle] \u2705 Layer layer4 bootstrapped
+2026-08-14 02:57:36,164 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5 bootstrapped
+2026-08-14 02:57:36,164 INFO [backend_v2.core.lifecycle] \u2705 Layer layer6 bootstrapped
+2026-08-14 02:57:36,164 INFO [backend_v2.core.lifecycle] \u2705 Layer layer7 bootstrapped
+2026-08-14 02:57:36,164 INFO [backend_v2.core.lifecycle] \u2705 Layer layer8 bootstrapped
+2026-08-14 02:57:36,164 INFO [backend_v2.core.lifecycle] \u2705 Layer layer9 bootstrapped
+2026-08-14 02:57:36,164 INFO [backend_v2.core.lifecycle] \u2705 Layer ev bootstrapped
+2026-08-14 02:57:36,165 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-14 02:57:36,165 INFO [backend_v2.layer6_probability.probability_manager] ProbabilityManager initialized (engine_id=1519708018768, subscriber_count=1)
+2026-08-14 02:57:36,165 INFO [backend_v2.layer7_signals.signal_manager] SignalManager initialized (engine_id=1519708021072, ev_engine=True, subscriber_count=1)
+2026-08-14 02:57:36,165 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5_wire bootstrapped
+2026-08-14 02:57:36,166 INFO [backend_v2.storage.prediction_repository] PredictionRepository loaded 30 predictions.
+2026-08-14 02:57:36,166 INFO [backend_v2.layer10_outcomes.outcome_manager] OutcomeManager initialized (prediction_repo=1519708071184 outcome_repo=1519708075728)
+2026-08-14 02:57:36,166 INFO [backend_v2.layer10_outcomes.outcome_runtime] Initializing OutcomeRuntime.
+2026-08-14 02:57:36,167 INFO [backend_v2.layer10_outcomes.outcome_runtime] OutcomeRuntime ready.
+2026-08-14 02:57:36,167 INFO [backend_v2.core.lifecycle] \u2705 Layer layer10 bootstrapped
+2026-08-14 02:57:36,167 INFO [backend_v2.core.lifecycle] \u2705 Layer layer11 bootstrapped
+2026-08-14 02:57:36,167 INFO [backend_v2.core.lifecycle] \u2705 Layer layer12 bootstrapped
+2026-08-14 02:57:36,167 INFO [backend_v2.core.lifecycle] \u2705 Layer layer13 bootstrapped
+2026-08-14 02:57:36,167 INFO [backend_v2.core.lifecycle] \u2705 Layer layer14 bootstrapped
+2026-08-14 02:57:36,167 INFO [backend_v2.core.lifecycle] \u2705 Layer layer15 bootstrapped
+2026-08-14 02:57:36,167 INFO [backend_v2.core.lifecycle] \u2705 Layer layer16 bootstrapped
+2026-08-14 02:57:36,167 INFO [backend_v2.core.lifecycle] \u2705 Layer layer17 bootstrapped
+2026-08-14 02:57:36,168 INFO [backend_v2.core.lifecycle] \u2705 Layer layer18 bootstrapped
+2026-08-14 02:57:36,168 INFO [backend_v2.core.lifecycle] \u2705 Layer layer19 bootstrapped
+2026-08-14 02:57:36,168 INFO [backend_v2.core.lifecycle] \u2705 Layer layer20 bootstrapped
+2026-08-14 02:57:36,168 INFO [backend_v2.core.lifecycle] \u2705 Layer layer21 bootstrapped
+2026-08-14 02:57:36,168 INFO [backend_v2.core.lifecycle] \u2705 Layer layer22 bootstrapped
+2026-08-14 02:57:36,168 INFO [backend_v2.core.lifecycle] \u2705 Layer layer23 bootstrapped
+2026-08-14 02:57:36,168 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: CapitalManager
+2026-08-14 02:57:36,168 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: MarketMemoryManager
+2026-08-14 02:57:36,168 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: ResearchManager
+2026-08-14 02:57:36,176 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped
+2026-08-14 02:57:36,580 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments
+2026-08-14 02:57:36,580 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped
+2026-08-14 02:57:36,580 INFO [backend_v2.core.lifecycle] \u2705 Layer layer2 bootstrapped
+2026-08-14 02:57:36,580 INFO [backend_v2.core.lifecycle] \u2705 Layer layer3 bootstrapped
+2026-08-14 02:57:36,582 INFO [backend_v2.core.lifecycle] \u2705 Layer layer4 bootstrapped
+2026-08-14 02:57:36,582 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5 bootstrapped
+2026-08-14 02:57:36,582 INFO [backend_v2.core.lifecycle] \u2705 Layer layer6 bootstrapped
+2026-08-14 02:57:36,583 INFO [backend_v2.core.lifecycle] \u2705 Layer layer7 bootstrapped
+2026-08-14 02:57:36,583 INFO [backend_v2.core.lifecycle] \u2705 Layer layer8 bootstrapped
+2026-08-14 02:57:36,583 INFO [backend_v2.core.lifecycle] \u2705 Layer layer9 bootstrapped
+2026-08-14 02:57:36,583 INFO [backend_v2.core.lifecycle] \u2705 Layer ev bootstrapped
+2026-08-14 02:57:36,583 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-14 02:57:36,583 INFO [backend_v2.layer6_probability.probability_manager] ProbabilityManager initialized (engine_id=1519707726032, subscriber_count=1)
+2026-08-14 02:57:36,583 INFO [backend_v2.layer7_signals.signal_manager] SignalManager initialized (engine_id=1519707721872, ev_engine=True, subscriber_count=1)
+2026-08-14 02:57:36,583 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5_wire bootstrapped
+2026-08-14 02:57:36,584 INFO [backend_v2.storage.prediction_repository] PredictionRepository loaded 30 predictions.
+2026-08-14 02:57:36,584 INFO [backend_v2.layer10_outcomes.outcome_manager] OutcomeManager initialized (prediction_repo=1519707723408 outcome_repo=1519707730256)
+2026-08-14 02:57:36,584 INFO [backend_v2.layer10_outcomes.outcome_runtime] Initializing OutcomeRuntime.
+2026-08-14 02:57:36,585 INFO [backend_v2.layer10_outcomes.outcome_runtime] OutcomeRuntime ready.
+2026-08-14 02:57:36,585 INFO [backend_v2.core.lifecycle] \u2705 Layer layer10 bootstrapped
+2026-08-14 02:57:36,585 INFO [backend_v2.core.lifecycle] \u2705 Layer layer11 bootstrapped
+2026-08-14 02:57:36,585 INFO [backend_v2.core.lifecycle] \u2705 Layer layer12 bootstrapped
+2026-08-14 02:57:36,585 INFO [backend_v2.core.lifecycle] \u2705 Layer layer13 bootstrapped
+2026-08-14 02:57:36,585 INFO [backend_v2.core.lifecycle] \u2705 Layer layer14 bootstrapped
+2026-08-14 02:57:36,585 INFO [backend_v2.core.lifecycle] \u2705 Layer layer15 bootstrapped
+2026-08-14 02:57:36,585 INFO [backend_v2.core.lifecycle] \u2705 Layer layer16 bootstrapped
+2026-08-14 02:57:36,585 INFO [backend_v2.core.lifecycle] \u2705 Layer layer17 bootstrapped
+2026-08-14 02:57:36,585 INFO [backend_v2.core.lifecycle] \u2705 Layer layer18 bootstrapped
+2026-08-14 02:57:36,586 INFO [backend_v2.core.lifecycle] \u2705 Layer layer19 bootstrapped
+2026-08-14 02:57:36,586 INFO [backend_v2.core.lifecycle] \u2705 Layer layer20 bootstrapped
+2026-08-14 02:57:36,586 INFO [backend_v2.core.lifecycle] \u2705 Layer layer21 bootstrapped
+2026-08-14 02:57:36,586 INFO [backend_v2.core.lifecycle] \u2705 Layer layer22 bootstrapped
+2026-08-14 02:57:36,586 INFO [backend_v2.core.lifecycle] \u2705 Layer layer23 bootstrapped
+2026-08-14 02:57:36,586 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: CapitalManager
+2026-08-14 02:57:36,587 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: MarketMemoryManager
+2026-08-14 02:57:36,587 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: ResearchManager
+2026-08-14 02:57:36,589 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped
+2026-08-14 02:57:36,995 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments
+2026-08-14 02:57:36,995 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped
+2026-08-14 02:57:36,995 INFO [backend_v2.core.lifecycle] \u2705 Layer layer2 bootstrapped
+2026-08-14 02:57:36,995 INFO [backend_v2.core.lifecycle] \u2705 Layer layer3 bootstrapped
+2026-08-14 02:57:36,997 INFO [backend_v2.core.lifecycle] \u2705 Layer layer4 bootstrapped
+2026-08-14 02:57:36,997 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5 bootstrapped
+2026-08-14 02:57:36,997 INFO [backend_v2.core.lifecycle] \u2705 Layer layer6 bootstrapped
+2026-08-14 02:57:36,998 INFO [backend_v2.core.lifecycle] \u2705 Layer layer7 bootstrapped
+2026-08-14 02:57:36,998 INFO [backend_v2.core.lifecycle] \u2705 Layer layer8 bootstrapped
+2026-08-14 02:57:36,998 INFO [backend_v2.core.lifecycle] \u2705 Layer layer9 bootstrapped
+2026-08-14 02:57:36,998 INFO [backend_v2.core.lifecycle] \u2705 Layer ev bootstrapped
+2026-08-14 02:57:36,998 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-14 02:57:36,998 INFO [backend_v2.layer6_probability.probability_manager] ProbabilityManager initialized (engine_id=1519707222032, subscriber_count=1)
+2026-08-14 02:57:36,998 INFO [backend_v2.layer7_signals.signal_manager] SignalManager initialized (engine_id=1519707222736, ev_engine=True, subscriber_count=1)
+2026-08-14 02:57:36,998 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5_wire bootstrapped
+2026-08-14 02:57:36,999 INFO [backend_v2.storage.prediction_repository] PredictionRepository loaded 30 predictions.
+2026-08-14 02:57:36,999 INFO [backend_v2.layer10_outcomes.outcome_manager] OutcomeManager initialized (prediction_repo=1519707179600 outcome_repo=1519707212816)
+2026-08-14 02:57:36,999 INFO [backend_v2.layer10_outcomes.outcome_runtime] Initializing OutcomeRuntime.
+2026-08-14 02:57:37,000 INFO [backend_v2.layer10_outcomes.outcome_runtime] OutcomeRuntime ready.
+2026-08-14 02:57:37,000 INFO [backend_v2.core.lifecycle] \u2705 Layer layer10 bootstrapped
+2026-08-14 02:57:37,000 INFO [backend_v2.core.lifecycle] \u2705 Layer layer11 bootstrapped
+2026-08-14 02:57:37,000 INFO [backend_v2.core.lifecycle] \u2705 Layer layer12 bootstrapped
+2026-08-14 02:57:37,000 INFO [backend_v2.core.lifecycle] \u2705 Layer layer13 bootstrapped
+2026-08-14 02:57:37,000 INFO [backend_v2.core.lifecycle] \u2705 Layer layer14 bootstrapped
+2026-08-14 02:57:37,000 INFO [backend_v2.core.lifecycle] \u2705 Layer layer15 bootstrapped
+2026-08-14 02:57:37,001 INFO [backend_v2.core.lifecycle] \u2705 Layer layer16 bootstrapped
+2026-08-14 02:57:37,001 INFO [backend_v2.core.lifecycle] \u2705 Layer layer17 bootstrapped
+2026-08-14 02:57:37,001 INFO [backend_v2.core.lifecycle] \u2705 Layer layer18 bootstrapped
+2026-08-14 02:57:37,001 INFO [backend_v2.core.lifecycle] \u2705 Layer layer19 bootstrapped
+2026-08-14 02:57:37,001 INFO [backend_v2.core.lifecycle] \u2705 Layer layer20 bootstrapped
+2026-08-14 02:57:37,001 INFO [backend_v2.core.lifecycle] \u2705 Layer layer21 bootstrapped
+2026-08-14 02:57:37,001 INFO [backend_v2.core.lifecycle] \u2705 Layer layer22 bootstrapped
+2026-08-14 02:57:37,002 INFO [backend_v2.core.lifecycle] \u2705 Layer layer23 bootstrapped
+2026-08-14 02:57:37,002 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: CapitalManager
+2026-08-14 02:57:37,002 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: MarketMemoryManager
+2026-08-14 02:57:37,002 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: ResearchManager
+2026-08-14 02:57:37,004 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped
+2026-08-14 02:57:37,409 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments
+2026-08-14 02:57:37,409 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped
+2026-08-14 02:57:37,409 INFO [backend_v2.core.lifecycle] \u2705 Layer layer2 bootstrapped
+2026-08-14 02:57:37,410 INFO [backend_v2.core.lifecycle] \u2705 Layer layer3 bootstrapped
+2026-08-14 02:57:37,411 INFO [backend_v2.core.lifecycle] \u2705 Layer layer4 bootstrapped
+2026-08-14 02:57:37,412 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5 bootstrapped
+2026-08-14 02:57:37,412 INFO [backend_v2.core.lifecycle] \u2705 Layer layer6 bootstrapped
+2026-08-14 02:57:37,412 INFO [backend_v2.core.lifecycle] \u2705 Layer layer7 bootstrapped
+2026-08-14 02:57:37,412 INFO [backend_v2.core.lifecycle] \u2705 Layer layer8 bootstrapped
+2026-08-14 02:57:37,412 INFO [backend_v2.core.lifecycle] \u2705 Layer layer9 bootstrapped
+2026-08-14 02:57:37,412 INFO [backend_v2.core.lifecycle] \u2705 Layer ev bootstrapped
+2026-08-14 02:57:37,412 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-14 02:57:37,412 INFO [backend_v2.layer6_probability.probability_manager] ProbabilityManager initialized (engine_id=1519707070096, subscriber_count=1)
+2026-08-14 02:57:37,412 INFO [backend_v2.layer7_signals.signal_manager] SignalManager initialized (engine_id=1519707068368, ev_engine=True, subscriber_count=1)
+2026-08-14 02:57:37,413 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5_wire bootstrapped
+2026-08-14 02:57:37,413 INFO [backend_v2.storage.prediction_repository] PredictionRepository loaded 30 predictions.
+2026-08-14 02:57:37,413 INFO [backend_v2.layer10_outcomes.outcome_manager] OutcomeManager initialized (prediction_repo=1519706795536 outcome_repo=1519707140816)
+2026-08-14 02:57:37,414 INFO [backend_v2.layer10_outcomes.outcome_runtime] Initializing OutcomeRuntime.
+2026-08-14 02:57:37,414 INFO [backend_v2.layer10_outcomes.outcome_runtime] OutcomeRuntime ready.
+2026-08-14 02:57:37,414 INFO [backend_v2.core.lifecycle] \u2705 Layer layer10 bootstrapped
+2026-08-14 02:57:37,414 INFO [backend_v2.core.lifecycle] \u2705 Layer layer11 bootstrapped
+2026-08-14 02:57:37,414 INFO [backend_v2.core.lifecycle] \u2705 Layer layer12 bootstrapped
+2026-08-14 02:57:37,414 INFO [backend_v2.core.lifecycle] \u2705 Layer layer13 bootstrapped
+2026-08-14 02:57:37,415 INFO [backend_v2.core.lifecycle] \u2705 Layer layer14 bootstrapped
+2026-08-14 02:57:37,415 INFO [backend_v2.core.lifecycle] \u2705 Layer layer15 bootstrapped
+2026-08-14 02:57:37,415 INFO [backend_v2.core.lifecycle] \u2705 Layer layer16 bootstrapped
+2026-08-14 02:57:37,415 INFO [backend_v2.core.lifecycle] \u2705 Layer layer17 bootstrapped
+2026-08-14 02:57:37,415 INFO [backend_v2.core.lifecycle] \u2705 Layer layer18 bootstrapped
+2026-08-14 02:57:37,415 INFO [backend_v2.core.lifecycle] \u2705 Layer layer19 bootstrapped
+2026-08-14 02:57:37,415 INFO [backend_v2.core.lifecycle] \u2705 Layer layer20 bootstrapped
+2026-08-14 02:57:37,416 INFO [backend_v2.core.lifecycle] \u2705 Layer layer21 bootstrapped
+2026-08-14 02:57:37,416 INFO [backend_v2.core.lifecycle] \u2705 Layer layer22 bootstrapped
+2026-08-14 02:57:37,416 INFO [backend_v2.core.lifecycle] \u2705 Layer layer23 bootstrapped
+2026-08-14 02:57:37,416 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: CapitalManager
+2026-08-14 02:57:37,416 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: MarketMemoryManager
+2026-08-14 02:57:37,416 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: ResearchManager
+2026-08-14 02:57:37,419 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped
+2026-08-14 02:57:37,826 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments
+2026-08-14 02:57:37,826 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped
+2026-08-14 02:57:37,826 INFO [backend_v2.core.lifecycle] \u2705 Layer layer2 bootstrapped
+2026-08-14 02:57:37,827 INFO [backend_v2.core.lifecycle] \u2705 Layer layer3 bootstrapped
+2026-08-14 02:57:37,828 INFO [backend_v2.core.lifecycle] \u2705 Layer layer4 bootstrapped
+2026-08-14 02:57:37,828 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5 bootstrapped
+2026-08-14 02:57:37,829 INFO [backend_v2.core.lifecycle] \u2705 Layer layer6 bootstrapped
+2026-08-14 02:57:37,829 INFO [backend_v2.core.lifecycle] \u2705 Layer layer7 bootstrapped
+2026-08-14 02:57:37,829 INFO [backend_v2.core.lifecycle] \u2705 Layer layer8 bootstrapped
+2026-08-14 02:57:37,829 INFO [backend_v2.core.lifecycle] \u2705 Layer layer9 bootstrapped
+2026-08-14 02:57:37,829 INFO [backend_v2.core.lifecycle] \u2705 Layer ev bootstrapped
+2026-08-14 02:57:37,829 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime
+2026-08-14 02:57:37,829 INFO [backend_v2.layer6_probability.probability_manager] ProbabilityManager initialized (engine_id=1519706116560, subscriber_count=1)
+2026-08-14 02:57:37,829 INFO [backend_v2.layer7_signals.signal_manager] SignalManager initialized (engine_id=1519706138448, ev_engine=True, subscriber_count=1)
+2026-08-14 02:57:37,830 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5_wire bootstrapped
+2026-08-14 02:57:37,830 INFO [backend_v2.storage.prediction_repository] PredictionRepository loaded 30 predictions.
+2026-08-14 02:57:37,830 INFO [backend_v2.layer10_outcomes.outcome_manager] OutcomeManager initialized (prediction_repo=1519707138704 outcome_repo=1519707144144)
+2026-08-14 02:57:37,830 INFO [backend_v2.layer10_outcomes.outcome_runtime] Initializing OutcomeRuntime.
+2026-08-14 02:57:37,831 INFO [backend_v2.layer10_outcomes.outcome_runtime] OutcomeRuntime ready.
+2026-08-14 02:57:37,831 INFO [backend_v2.core.lifecycle] \u2705 Layer layer10 bootstrapped
+2026-08-14 02:57:37,831 INFO [backend_v2.core.lifecycle] \u2705 Layer layer11 bootstrapped
+2026-08-14 02:57:37,831 INFO [backend_v2.core.lifecycle] \u2705 Layer layer12 bootstrapped
+2026-08-14 02:57:37,831 INFO [backend_v2.core.lifecycle] \u2705 Layer layer13 bootstrapped
+2026-08-14 02:57:37,831 INFO [backend_v2.core.lifecycle] \u2705 Layer layer14 bootstrapped
+2026-08-14 02:57:37,831 INFO [backend_v2.core.lifecycle] \u2705 Layer layer15 bootstrapped
+2026-08-14 02:57:37,831 INFO [backend_v2.core.lifecycle] \u2705 Layer layer16 bootstrapped
+2026-08-14 02:57:37,831 INFO [backend_v2.core.lifecycle] \u2705 Layer layer17 bootstrapped
+2026-08-14 02:57:37,832 INFO [backend_v2.core.lifecycle] \u2705 Layer layer18 bootstrapped
+2026-08-14 02:57:37,832 INFO [backend_v2.core.lifecycle] \u2705 Layer layer19 bootstrapped
+2026-08-14 02:57:37,832 INFO [backend_v2.core.lifecycle] \u2705 Layer layer20 bootstrapped
+2026-08-14 02:57:37,832 INFO [backend_v2.core.lifecycle] \u2705 Layer layer21 bootstrapped
+2026-08-14 02:57:37,832 INFO [backend_v2.core.lifecycle] \u2705 Layer layer22 bootstrapped
+2026-08-14 02:57:37,832 INFO [backend_v2.core.lifecycle] \u2705 Layer layer23 bootstrapped
+2026-08-14 02:57:37,832 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: CapitalManager
+2026-08-14 02:57:37,832 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: MarketMemoryManager
+2026-08-14 02:57:37,832 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: ResearchManager

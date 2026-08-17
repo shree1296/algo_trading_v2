@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 """Broker connection status endpoint for the dashboard.
 
 Aggregates:
@@ -141,7 +143,7 @@ def broker_connection_status(
                 "total": margins.get("total", None),
             }
     except Exception:
-        pass
+        logger.exception("P3-1: suppressed exception in broker_status_router.py:145 function=<module>")
 
     # --- Open Positions ---
     open_positions: list[dict[str, Any]] = []

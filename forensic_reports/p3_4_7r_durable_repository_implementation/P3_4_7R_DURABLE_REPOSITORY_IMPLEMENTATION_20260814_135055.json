@@ -1,0 +1,22 @@
+{
+  "script": "P3-4.7R",
+  "mode": "TARGETED PRODUCTION SOURCE IMPLEMENTATION + DISPOSABLE RUNTIME VERIFICATION",
+  "repository": "C:\\Users\\Romala\\algo_trading_v2",
+  "backend": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2",
+  "database": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\storage\\predictions.db",
+  "production_modified_database": false,
+  "production_runtime_calls": false,
+  "pytest": false,
+  "broker": false,
+  "eventbus": false,
+  "status": "FAILED_AND_RESTORED",
+  "error": {
+    "type": "RuntimeError",
+    "message": "Disposable repository runtime test failed.\nSTDOUT:\n\nSTDERR:\nTraceback (most recent call last):\n  File \"<string>\", line 29, in <module>\n  File \"C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer22_promotion\\production_repository.py\", line 114, in save\n    datetime.now(timezone.utc).isoformat(),\n    ^^^^^^^^\nNameError: name 'datetime' is not defined\n"
+  },
+  "restoration": {
+    "production_repository_sha256": "6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa",
+    "monitoring_repository_sha256": "c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b",
+    "production_database_sha256": "79a64364aee142e3c9f8dc07b7b87845b70807d532e2c4d6f0bf36e445c2c40c"
+  }
+}

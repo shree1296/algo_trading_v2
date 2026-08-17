@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 """Enterprise startup launcher for backend_v2.
 
 This module is the single supported entrypoint for backend_v2. It preserves the
@@ -180,13 +182,13 @@ def main() -> None:
             server.should_exit = True
             server.force_exit = True
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in launch.py:184 function=<module>")
         if frontend_process is not None and hasattr(frontend_process, "poll") and frontend_process.poll() is None:
             try:
                 frontend_process.terminate()
                 frontend_process.wait(timeout=5)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in launch.py:190 function=<module>")
 
 
 def _start_server(app: Any, host: str, port: int) -> uvicorn.Server:
@@ -348,7 +350,7 @@ def _validate_broker_readiness(lifecycle_manager: Any) -> tuple[list[str], list[
                 if isinstance(broker_info, dict):
                     broker_status = broker_info.get("status", "DISCONNECTED")
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in launch.py:352 function=<module>")
             if broker_status != "CONNECTED":
                 emit.append(f"[{label}] MarketFeed not connected (status={broker_status})")
         else:
@@ -466,7 +468,7 @@ def _launch_frontend(frontend_dir: Path, host: str, startup_timeout: float) -> d
             process.terminate()
             process.wait(timeout=5)
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in launch.py:470 function=<module>")
     return {"status": "FAILED", "reason": f"Frontend did not become reachable at {url}", "url": url, "process": None}
 
 

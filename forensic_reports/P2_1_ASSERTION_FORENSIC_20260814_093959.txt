@@ -1,0 +1,152 @@
+====================================================================================================
+ROMALA AI TRADING — P2-1 ASSERTION FORENSIC
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Test: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py
+Timestamp: 20260814_093959
+
+MODE: READ-ONLY
+Production modification: NONE
+Test modification: NONE
+Pytest execution: NONE
+
+====================================================================================================
+1. TEST FILE
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py
+SHA256: 6a198d0d0ac94061982c77716b522f4a40eb01d58b2e42e13db9b6b00b2ead9c
+LINES : 243
+
+====================================================================================================
+2. ALL RELEVANT INDICATOR ASSERTION LINES
+====================================================================================================
+0075:         assert vector["ema_9"] is not None
+0076:         assert vector["ema_9"] >= 0
+0078:         assert vector["ema_9"] is None
+0080:         assert vector["vwap"] is not None
+0081:         assert vector["vwap"] >= 0
+0083:         assert vector["vwap"] is None
+0085:         assert vector["rsi_14"] is not None
+0086:         assert vector["rsi_14"] >= 0
+0088:         assert vector["rsi_14"] is None
+0090:         assert vector["atr_14"] is not None
+0091:         assert vector["atr_14"] >= 0
+0093:         assert vector["atr_14"] is None
+
+====================================================================================================
+3. AST EXECUTABLE ASSERTION ANALYSIS
+====================================================================================================
+0073: assert vector["completeness_score"] >= 0
+0075: assert vector["ema_9"] is not None
+0076: assert vector["ema_9"] >= 0
+0078: assert vector["ema_9"] is None
+0080: assert vector["vwap"] is not None
+0081: assert vector["vwap"] >= 0
+0083: assert vector["vwap"] is None
+0085: assert vector["rsi_14"] is not None
+0086: assert vector["rsi_14"] >= 0
+0088: assert vector["rsi_14"] is None
+0090: assert vector["atr_14"] is not None
+0091: assert vector["atr_14"] >= 0
+0093: assert vector["atr_14"] is None
+0094: assert "macd_line" in vector
+0100: assert vector["feature_strength"] >= 0.0
+0101: assert vector["feature_strength"] <= 1.0
+0102: assert vector["max_pain_distance_pct"] >= 0.0
+0103: assert vector["sentiment_score"] >= 0.0
+0104: assert vector["regime_adjusted_score"] >= 0.0
+0105: assert vector["feature_explanation"]["summary"]
+0106: assert vector["feature_explanation"]["drivers"]
+0113: assert vectors
+0114: assert vectors[0]["feature_quality"]["valid"]
+0118: assert row_count >= 1
+0120: assert snapshot_count >= 1
+0134: assert manager.get_latest("NIFTY") is not None
+0135: assert published
+0136: assert published[0]["symbol"] == "NIFTYCE22000"
+0137: assert published[0]["features"]["symbol"] == "NIFTYCE22000"
+0138: assert published[0]["market_data"]["volume"] == 2500.0
+0139: assert published[0]["market_data"]["oi"] == 3000.0
+0172: assert ce_vector["features"]["volume"] == 2500.0
+0173: assert ce_vector["features"]["oi"] == 3000.0
+0174: assert ce_vector["features"]["iv"] == 18.5
+0175: assert ce_vector["market_data"]["volume"] == 2500.0
+0176: assert ce_vector["market_data"]["oi"] == 3000.0
+0177: assert ce_vector["market_data"]["iv"] == 18.5
+0188: assert result["layer4"]["status"] == "READY"
+0189: assert lifecycle.service_registry.has("feature_engine")
+0190: assert lifecycle.service_registry.has("feature_service")
+0191: assert lifecycle.service_registry.has("feature_manager")
+0200: assert get_feature_manager() is container.resolve("feature_manager")
+0201: assert get_feature_service() is container.resolve("feature_service")
+0226: assert "history_ready" in vector
+0227: assert "feature_state" in vector
+0228: assert "feature_available" in vector
+0232: assert vector["feature_state"] != "READY"
+0233: assert vector["feature_available"] is False
+0235: assert vector.get("ema_9") is None
+0236: assert vector.get("vwap") is None
+0237: assert vector.get("rsi_14") is None
+0238: assert vector.get("atr_14") is None
+0240: assert vector.get("macd_line") is None
+0241: assert vector.get("macd_signal") is None
+0242: assert vector.get("macd_hist") is None
+
+====================================================================================================
+4. EXACT EXECUTABLE OLD ASSERTION CHECK
+====================================================================================================
+[FAIL] EXECUTABLE OLD ASSERTION AT LINE 76: assert vector["ema_9"] >= 0
+[FAIL] EXECUTABLE OLD ASSERTION AT LINE 81: assert vector["vwap"] >= 0
+[FAIL] EXECUTABLE OLD ASSERTION AT LINE 86: assert vector["rsi_14"] >= 0
+[FAIL] EXECUTABLE OLD ASSERTION AT LINE 91: assert vector["atr_14"] >= 0
+
+====================================================================================================
+5. READINESS-AWARE ASSERTION CHECK
+====================================================================================================
+[PASS] history_ready referenced by executable assertion at line 226: assert "history_ready" in vector
+[PASS] feature_state referenced by executable assertion at line 227: assert "feature_state" in vector
+[PASS] feature_state referenced by executable assertion at line 232: assert vector["feature_state"] != "READY"
+[PASS] feature_available referenced by executable assertion at line 228: assert "feature_available" in vector
+[PASS] feature_available referenced by executable assertion at line 233: assert vector["feature_available"] is False
+
+====================================================================================================
+6. NONE / WARM-UP SEMANTICS
+====================================================================================================
+
+ema_9:
+  line 75: assert vector["ema_9"] is not None
+  line 76: assert vector["ema_9"] >= 0
+  line 78: assert vector["ema_9"] is None
+  line 235: assert vector.get("ema_9") is None
+
+vwap:
+  line 80: assert vector["vwap"] is not None
+  line 81: assert vector["vwap"] >= 0
+  line 83: assert vector["vwap"] is None
+  line 236: assert vector.get("vwap") is None
+
+rsi_14:
+  line 85: assert vector["rsi_14"] is not None
+  line 86: assert vector["rsi_14"] >= 0
+  line 88: assert vector["rsi_14"] is None
+  line 237: assert vector.get("rsi_14") is None
+
+atr_14:
+  line 90: assert vector["atr_14"] is not None
+  line 91: assert vector["atr_14"] >= 0
+  line 93: assert vector["atr_14"] is None
+  line 238: assert vector.get("atr_14") is None
+
+====================================================================================================
+7. P2-1 CONTRACT TEST DISCOVERY
+====================================================================================================
+[FOUND] function test_layer4_insufficient_history_preserves_none_and_exposes_readiness (line 203)
+
+====================================================================================================
+8. P2-1 FORENSIC CLASSIFICATION
+====================================================================================================
+[FAIL] Genuine old executable assertions remain.
+P2-1 requires another targeted test-only repair.
+
+IMPORTANT:
+This script does NOT run pytest and does NOT modify any file.

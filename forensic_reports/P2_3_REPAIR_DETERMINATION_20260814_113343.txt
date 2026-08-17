@@ -1,0 +1,118 @@
+
+====================================================================================================
+ROMALA AI TRADING — P2-3 FEATURE EXPLANATION DRIVER REPAIR
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T11:33:43.498293
+
+MODE: EVIDENCE-GATED TARGETED REPAIR
+Production modification: NONE
+Layer 4 modification: NONE
+Layer 5 modification: NONE
+Layer 6 modification: NONE
+Layer 7 modification: NONE
+EventBus modification: NONE
+Pytest execution: NONE
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+
+====================================================================================================
+2. PRODUCTION HASH INTEGRITY
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+EXPECTED SHA256=d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+ACTUAL SHA256  =d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+[PASS] Production baseline matches expected hash.
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+EXPECTED SHA256=e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+ACTUAL SHA256  =e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+[PASS] Production baseline matches expected hash.
+C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+EXPECTED SHA256=dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+ACTUAL SHA256  =dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+[PASS] Production baseline matches expected hash.
+
+====================================================================================================
+3. TEST BACKUP
+====================================================================================================
+TEST SHA256=d0ede21d0ceacc15426b82a52c41248ea74efc9bd533abcb71f32ab06c130fa4
+BACKUP=C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py.p2_3_repair_backup_20260814_113343
+BACKUP SHA256=d0ede21d0ceacc15426b82a52c41248ea74efc9bd533abcb71f32ab06c130fa4
+[PASS] Test backup created and verified.
+
+====================================================================================================
+4. P2-3 ASSERTION VERIFICATION
+====================================================================================================
+[FOUND] assert vector["feature_explanation"]["drivers"]
+
+====================================================================================================
+5. PRODUCTION EXPLANATION METHOD
+====================================================================================================
+[FOUND] _build_feature_explanation() lines 1048-1067
+[PASS] _build_feature_explanation() contains driver logic.
+[PASS] Production explanation method contains a non-empty fallback driver.
+
+====================================================================================================
+6. ACTUAL INVOCATION ANALYSIS
+====================================================================================================
+AST invocation count for _build_feature_explanation(): 0
+[CRITICAL EVIDENCE] No invocation of _build_feature_explanation() found in feature_engine.py.
+
+====================================================================================================
+7. GET_EXPLANATION_WITH_BREAKDOWN ANALYSIS
+====================================================================================================
+[CONFIRMED] get_explanation_with_breakdown() returns base_explanation.get("drivers", []).
+[CONFIRMED] get_explanation_with_breakdown() depends on the existing base explanation.
+
+====================================================================================================
+8. BUILD FEATURE VECTOR WIRING
+====================================================================================================
+[CONFIRMED] build_feature_vector() uses get_explanation_with_breakdown().
+[CONFIRMED] build_feature_vector() does NOT directly invoke _build_feature_explanation().
+
+====================================================================================================
+9. EVIDENCE-GATED DECISION
+====================================================================================================
+Decision rules:
+A. If production explanation generation is properly wired and the fixture is insufficient, repair the TEST fixture.
+B. If production contains driver-generation logic but the active build path bypasses it, do NOT alter the test to hide the failure.
+C. Production changes are forbidden in this repair script.
+
+[DETERMINATION] P2-3 IS NOT SAFE TO CLOSE AS A TEST-FIXTURE ISSUE.
+[DETERMINATION] Evidence indicates a production explanation wiring gap.
+[PRODUCTION SAFETY] NO production modification performed.
+[PRODUCTION SAFETY] NO test assertion weakened.
+[PRODUCTION SAFETY] NO artificial driver inserted.
+
+RECOMMENDED NEXT STEP:
+Create a separate P2-3 production investigation/repair script that verifies the intended contract and wires the existing _build_feature_explanation() logic only if the broader architecture confirms that this is the canonical path.
+
+====================================================================================================
+10. PRODUCTION INTEGRITY AFTER ANALYSIS
+====================================================================================================
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py unchanged.
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py unchanged.
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py unchanged.
+
+====================================================================================================
+11. TEST INTEGRITY
+====================================================================================================
+TEST ORIGINAL SHA256=d0ede21d0ceacc15426b82a52c41248ea74efc9bd533abcb71f32ab06c130fa4
+TEST FINAL SHA256   =d0ede21d0ceacc15426b82a52c41248ea74efc9bd533abcb71f32ab06c130fa4
+[PASS] Test file unchanged.
+
+====================================================================================================
+12. FINAL STATUS
+====================================================================================================
+[OPEN] P2-3 — PRODUCTION EXPLANATION WIRING REQUIRES SEPARATE INVESTIGATION
+This script intentionally did not close P2-3.
+
+Pytest: NOT EXECUTED
+Production modification: NONE
+Test modification: NONE

@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 """SectorRotationEngine — single owner of sector rotation calculations.
 
 This is a PURE COMPUTATION engine. It has NO awareness of:
@@ -292,7 +294,7 @@ class SectorRotationEngine:
                 if store_close is not None:
                     return float(store_close)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in sector_rotation_engine.py:296 function=<module>")
         return None
 
     # ---- Composite metrics ----

@@ -1,0 +1,1016 @@
+
+====================================================================================================
+ROMALA AI TRADING — P2-4 RUNTIME BEHAVIOR FORENSICS
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T12:57:01.270761
+MODE: READ-ONLY RUNTIME + CONTRACT FORENSICS
+Production modification: NONE
+Test modification: NONE
+Pytest execution: ENABLED FOR TARGET TESTS
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[FOUND DIRECTORY] C:\Users\Romala\algo_trading_v2
+SHA256=NOT_APPLICABLE_DIRECTORY
+[FOUND FILE] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+SHA256=70bf73f8a7b985697ea61607bab33608466c95921321b17339bfe6fc0b2403d3
+[FOUND FILE] C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py
+SHA256=82d8350df14140521e2dec0b8ca2ae0c6640a29ff6bf8ba6bc8ce06c79916d76
+[FOUND FILE] C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\entry_signal.py
+SHA256=569482d2dc4c82c2b5849cf9f721b99169fb8ec18608af9c8e4bf5fa03917472
+[FOUND FILE] C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\exit_signal.py
+SHA256=e62eb715c74aa7d5125bba49eb7573d5e3b4bdcd73d1df47f8f817562ce78784
+[FOUND FILE] C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\risk_filter.py
+SHA256=73fd5bfd47e4ac3ce00f148e7174aaeb753ced2cc2bdb9a87615d165eab80fbb
+[FOUND FILE] C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\confirmation_engine.py
+SHA256=803a7ad6d76af2da428562c123f1d8702b077b436ffab68f35a502c0297cff92
+
+====================================================================================================
+2. EXACT LAYER 7 BEHAVIORAL TEST EXECUTION
+====================================================================================================
+Python executable: C:\Users\Romala\algo_trading_v2\venv\Scripts\python.exe
+
+COMMAND:
+C:\Users\Romala\algo_trading_v2\venv\Scripts\python.exe -m pytest -q -vv --tb=long backend_v2/tests/test_layer7_signals.py::test_entry_signal_generates_buy backend_v2/tests/test_layer7_signals.py::test_entry_signal_generates_sell backend_v2/tests/test_layer7_signals.py::test_entry_signal_rejects_low_reward_trade backend_v2/tests/test_layer7_signals.py::test_exit_signal_generates_exit backend_v2/tests/test_layer7_signals.py::test_exit_signal_generates_hold backend_v2/tests/test_layer7_signals.py::test_risk_filter_rejects_low_quality_payload backend_v2/tests/test_layer7_signals.py::test_confirmation_engine_requires_alignment backend_v2/tests/test_layer7_signals.py::test_signal_engine_generates_signal
+
+PYTEST OUTPUT:
+----------------------------------------------------------------------------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.0, pluggy-1.6.0 -- C:\Users\Romala\algo_trading_v2\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Romala\algo_trading_v2
+configfile: pytest.ini
+plugins: anyio-4.13.0
+collecting ... collected 8 items
+
+backend_v2/tests/test_layer7_signals.py::test_entry_signal_generates_buy PASSED [ 12%]
+backend_v2/tests/test_layer7_signals.py::test_entry_signal_generates_sell PASSED [ 25%]
+backend_v2/tests/test_layer7_signals.py::test_entry_signal_rejects_low_reward_trade PASSED [ 37%]
+backend_v2/tests/test_layer7_signals.py::test_exit_signal_generates_exit PASSED [ 50%]
+backend_v2/tests/test_layer7_signals.py::test_exit_signal_generates_hold PASSED [ 62%]
+backend_v2/tests/test_layer7_signals.py::test_risk_filter_rejects_low_quality_payload PASSED [ 75%]
+backend_v2/tests/test_layer7_signals.py::test_confirmation_engine_requires_alignment PASSED [ 87%]
+backend_v2/tests/test_layer7_signals.py::test_signal_engine_generates_signal PASSED [100%]
+
+============================== 8 passed in 9.35s ==============================
+
+
+PYTEST RETURN CODE: 0
+
+====================================================================================================
+3. DIRECT ENTRYSIGNAL RUNTIME INSPECTION
+====================================================================================================
+[PASS] EntrySignal imported.
+EntrySignal class: <class 'backend_v2.layer7_signals.entry_signal.EntrySignal'>
+EntrySignal instance: <backend_v2.layer7_signals.entry_signal.EntrySignal object at 0x0000019418B65210>
+
+Constructor signature:
+() -> 'None'
+
+evaluate signature:
+(payload: 'dict[str, Any]') -> 'Signal'
+
+====================================================================================================
+4. EXACT BUY FIXTURE REPRODUCTION
+====================================================================================================
+{
+  "brain_score": 80.0,
+  "confidence": 82.0,
+  "metadata": {
+    "brain_score": 80.0,
+    "feature_strength": 0.82,
+    "gamma_proxy": 700000.0,
+    "iv": 26.0,
+    "iv_change": 0.8,
+    "max_pain_distance": 120.0,
+    "oi": 1200.0,
+    "oi_buildup": 1.2,
+    "option_chain_complete": true,
+    "pcr": 1.4,
+    "regime": "MOMENTUM_BULL",
+    "scanner_name": "momentum_burst",
+    "scanner_strength": 0.79,
+    "slippage": 0.3,
+    "spread_pct": 0.9,
+    "volume": 2500.0
+  },
+  "probability": 78.0,
+  "symbol": "NIFTYCE22000",
+  "win_probability": 78.0
+}
+
+RUNTIME RESULT:
+Signal(symbol='NIFTYCE22000', action='BUY', strength=0.8025, metadata={'probability_reason': 'Probability 78.0% >= 72.0% threshold', 'confidence_reason': 'Confidence 82.0% >= 75.0% threshold', 'brain_reason': 'Brain score 80.0 >= 45.0 minimum', 'directional_reason': 'Bullish alignment — regime=MOMENTUM_BULL, PCR=1.40 >= 0.7, features=0.82, scanner=0.79', 'action': 'BUY', 'regime': 'MOMENTUM_BULL', 'pcr': 1.4, 'feature_strength': 0.82, 'scanner_strength': 0.79, 'brain_score': 80.0, 'probability': 78.0, 'confidence': 82.0}, instrument=None, confirmed=False, trace_id=None, signal_version='1.0')
+
+RESULT TYPE:
+<class 'backend_v2.core.contracts.signal.Signal'>
+
+action=BUY
+symbol=NIFTYCE22000
+strength=0.8025
+confidence=None
+metadata={'probability_reason': 'Probability 78.0% >= 72.0% threshold', 'confidence_reason': 'Confidence 82.0% >= 75.0% threshold', 'brain_reason': 'Brain score 80.0 >= 45.0 minimum', 'directional_reason': 'Bullish alignment — regime=MOMENTUM_BULL, PCR=1.40 >= 0.7, features=0.82, scanner=0.79', 'action': 'BUY', 'regime': 'MOMENTUM_BULL', 'pcr': 1.4, 'feature_strength': 0.82, 'scanner_strength': 0.79, 'brain_score': 80.0, 'probability': 78.0, 'confidence': 82.0}
+
+====================================================================================================
+5. EXACT SELL FIXTURE REPRODUCTION
+====================================================================================================
+{
+  "brain_score": 80.0,
+  "confidence": 80.0,
+  "metadata": {
+    "brain_score": 80.0,
+    "feature_strength": 0.78,
+    "option_chain_complete": true,
+    "pcr": 0.7,
+    "regime": "MOMENTUM_BEAR",
+    "scanner_strength": 0.74
+  },
+  "probability": 76.0,
+  "symbol": "BANKNIFTY",
+  "win_probability": 76.0
+}
+
+RUNTIME RESULT:
+Signal(symbol='BANKNIFTY', action='SELL', strength=0.77, metadata={'probability_reason': 'Probability 76.0% >= 72.0% threshold', 'confidence_reason': 'Confidence 80.0% >= 75.0% threshold', 'brain_reason': 'Brain score 80.0 >= 45.0 minimum', 'directional_reason': 'Bearish alignment — regime=MOMENTUM_BEAR, PCR=0.70 < 0.3', 'action': 'SELL', 'regime': 'MOMENTUM_BEAR', 'pcr': 0.7, 'feature_strength': 0.78, 'scanner_strength': 0.74, 'brain_score': 80.0, 'probability': 76.0, 'confidence': 80.0}, instrument=None, confirmed=False, trace_id=None, signal_version='1.0')
+
+action=SELL
+symbol=BANKNIFTY
+strength=0.77
+
+====================================================================================================
+6. LOW-REWARD FIXTURE REPRODUCTION
+====================================================================================================
+{
+  "confidence": 75.0,
+  "metadata": {
+    "expected_rr": 1.0,
+    "feature_strength": 0.8,
+    "regime": "MOMENTUM_BULL",
+    "scanner_strength": 0.78
+  },
+  "symbol": "NIFTY",
+  "win_probability": 72.0
+}
+
+RUNTIME RESULT: Signal(symbol='NIFTY', action='NEUTRAL', strength=0.0, metadata={'rejection': {'stage': 'Probability Engine', 'rule': 'BRAIN_SCORE_TOO_LOW', 'reason': 'Brain score 0.0 below 45.0 minimum — market intelligence insufficient'}}, instrument=None, confirmed=False, trace_id=None, signal_version='1.0')
+action=NEUTRAL
+
+====================================================================================================
+7. ENTRYSIGNAL SOURCE
+====================================================================================================
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\entry_signal.py
+SHA256: 569482d2dc4c82c2b5849cf9f721b99169fb8ec18608af9c8e4bf5fa03917472
+LINES: 179
+
+00001: """Entry signal generation — probability >= 72%, confidence >= 75% thresholds with SIDEWAYS regime guard."""
+00002: 
+00003: from __future__ import annotations
+00004: 
+00005: from typing import Any
+00006: 
+00007: from backend_v2.core.contracts import Signal
+00008: from backend_v2.core.rejection_rules import SignalRule
+00009: 
+00010: 
+00011: class EntrySignal:
+00012:     """Generate entry-side signal actions from probability and context.
+00013: 
+00014:     Thresholds: probability >= 72%, confidence >= 75% for institutional-grade trade quality.
+00015:     Returns NEUTRAL during SIDEWAYS regime regardless of other factors.
+00016: 
+00017:     Successful signals (BUY / SELL) carry structured reason metadata
+00018:     so the dashboard can display *why* the trade was generated:
+00019:         ``probability_reason`` — probability vs threshold
+00020:         ``confidence_reason``  — confidence vs threshold
+00021:         ``brain_reason``      — brain score vs threshold
+00022:         ``directional_reason`` — regime / PCR / feature alignment
+00023:     """
+00024: 
+00025:     def __init__(self) -> None:
+00026:         self.entry_probability_threshold = 72.0
+00027:         self.entry_confidence_threshold = 75.0
+00028:         self.entry_brain_score_threshold = 45.0
+00029:         self.bull_threshold = 0.7
+00030:         self.bear_threshold = 0.3
+00031:         self.min_rr_threshold = 1.5
+00032:         self.min_rr_for_medium_probability = 2.0
+00033:         self.min_rr_for_low_probability = 2.5
+00034: 
+00035:     def _build_success_metadata(self, payload: dict[str, Any], action: str, reason: str) -> dict[str, Any]:
+00036:         """Build explanation-rich metadata for a successful signal."""
+00037:         metadata = payload.get("metadata") or {}
+00038:         probability = float(payload.get("win_probability") or payload.get("probability") or 0.0)
+00039:         confidence = float(payload.get("confidence") or 0.0)
+00040:         brain_score = float(payload.get("brain_score") or metadata.get("brain_score") or 0.0)
+00041:         regime = str(metadata.get("regime") or "NORMAL").upper()
+00042:         pcr = float(metadata.get("pcr") or 0.0)
+00043:         feature_strength = float(metadata.get("feature_strength") or 0.0)
+00044:         scanner_strength = float(metadata.get("scanner_strength") or 0.0)
+00045: 
+00046:         return {
+00047:             "probability_reason": (
+00048:                 f"Probability {probability:.1f}% >= {self.entry_probability_threshold}% threshold"
+00049:             ),
+00050:             "confidence_reason": (
+00051:                 f"Confidence {confidence:.1f}% >= {self.entry_confidence_threshold}% threshold"
+00052:             ),
+00053:             "brain_reason": (
+00054:                 f"Brain score {brain_score:.1f} >= {self.entry_brain_score_threshold} minimum"
+00055:             ),
+00056:             "directional_reason": reason,
+00057:             "action": action,
+00058:             "regime": regime,
+00059:             "pcr": round(pcr, 2),
+00060:             "feature_strength": round(feature_strength, 2),
+00061:             "scanner_strength": round(scanner_strength, 2),
+00062:             "brain_score": round(brain_score, 1),
+00063:             "probability": round(probability, 1),
+00064:             "confidence": round(confidence, 1),
+00065:         }
+00066: 
+00067:     def _reject(self, symbol: str, rule: str, reason: str, strength: float = 0.0) -> Signal:
+00068:         """Build a NEUTRAL signal with structured rejection metadata."""
+00069:         return Signal(
+00070:             symbol=symbol,
+00071:             action="NEUTRAL",
+00072:             strength=strength,
+00073:             metadata={
+00074:                 "rejection": {
+00075:                     "stage": "Probability Engine",
+00076:                     "rule": rule,
+00077:                     "reason": reason,
+00078:                 }
+00079:             },
+00080:         )
+00081: 
+00082:     def evaluate(self, payload: dict[str, Any]) -> Signal:
+00083:         metadata = payload.get("metadata") or {}
+00084:         probability = float(payload.get("win_probability") or payload.get("probability") or 0.0)
+00085:         confidence = float(payload.get("confidence") or 0.0)
+00086:         brain_score = float(payload.get("brain_score") or metadata.get("brain_score") or 0.0)
+00087:         pcr = float(metadata.get("pcr") or 0.0)
+00088:         feature_strength = float(metadata.get("feature_strength") or 0.0)
+00089:         scanner_strength = float(metadata.get("scanner_strength") or 0.0)
+00090:         regime = str(metadata.get("regime") or "NORMAL").upper()
+00091:         expected_rr = float(metadata.get("expected_rr") or metadata.get("rr") or 0.0)
+00092:         symbol = payload.get("symbol") or "UNKNOWN"
+00093: 
+00094:         # --- SIDEWAYS regime: no trade ---
+00095:         if regime == "SIDEWAYS":
+00096:             return self._reject(
+00097:                 symbol,
+00098:                 SignalRule.SIDEWAYS_REGIME,
+00099:                 "Market regime is SIDEWAYS — no directional bias",
+00100:             )
+00101: 
+00102:         # --- Probability >= 72%, confidence >= 75% gates ---
+00103:         if probability < self.entry_probability_threshold:
+00104:             return self._reject(
+00105:                 symbol,
+00106:                 SignalRule.PROBABILITY_THRESHOLD,
+00107:                 f"Probability {probability:.1f}% below {self.entry_probability_threshold}% threshold",
+00108:             )
+00109: 
+00110:         if confidence < self.entry_confidence_threshold:
+00111:             return self._reject(
+00112:                 symbol,
+00113:                 SignalRule.CONFIDENCE_THRESHOLD,
+00114:                 f"Confidence {confidence:.1f}% below {self.entry_confidence_threshold}% threshold",
+00115:             )
+00116: 
+00117:         # --- Brain Score gate (market intelligence check) ---
+00118:         if brain_score < self.entry_brain_score_threshold:
+00119:             return self._reject(
+00120:                 symbol,
+00121:                 SignalRule.BRAIN_SCORE_TOO_LOW,
+00122:                 f"Brain score {brain_score:.1f} below {self.entry_brain_score_threshold} minimum — market intelligence insufficient",
+00123:             )
+00124: 
+00125:         # --- Risk-reward gate ---
+00126:         min_rr = self.min_rr_threshold
+00127:         if probability < 70.0:
+00128:             min_rr = self.min_rr_for_low_probability
+00129:         elif probability < 80.0:
+00130:             min_rr = self.min_rr_for_medium_probability
+00131: 
+00132:         if expected_rr > 0.0 and expected_rr < min_rr:
+00133:             return self._reject(
+00134:                 symbol,
+00135:                 SignalRule.RISK_REWARD_RATIO,
+00136:                 f"Expected RR {expected_rr:.1f} below {min_rr:.1f} minimum for probability {probability:.1f}%",
+00137:                 strength=max(0.0, min(1.0, (probability + confidence) / 200.0)),
+00138:             )
+00139: 
+00140:         # --- Directional decisions ---
+00141:         if regime.startswith("MOMENTUM_BEAR") or pcr < self.bear_threshold:
+00142:             return Signal(
+00143:                 symbol=symbol,
+00144:                 action="SELL",
+00145:                 strength=max(0.0, min(1.0, ((confidence + scanner_strength * 100.0) / 200.0))),
+00146:                 metadata=self._build_success_metadata(
+00147:                     payload,
+00148:                     "SELL",
+00149:                     f"Bearish alignment — regime={regime}, PCR={pcr:.2f} < {self.bear_threshold}",
+00150:                 ),
+00151:             )
+00152: 
+00153:         if regime.startswith("MOMENTUM_BULL") or pcr >= self.bull_threshold or (
+00154:             feature_strength >= 0.75 and scanner_strength >= 0.75
+00155:         ):
+00156:             return Signal(
+00157:                 symbol=symbol,
+00158:                 action="BUY",
+00159:                 strength=max(
+00160:                     0.0,
+00161:                     min(
+00162:                         1.0,
+00163:                         ((probability + confidence + feature_strength * 100.0 + scanner_strength * 100.0) / 400.0),
+00164:                     ),
+00165:                 ),
+00166:                 metadata=self._build_success_metadata(
+00167:                     payload,
+00168:                     "BUY",
+00169:                     f"Bullish alignment — regime={regime}, PCR={pcr:.2f} >= {self.bull_threshold}, "
+00170:                     f"features={feature_strength:.2f}, scanner={scanner_strength:.2f}",
+00171:                 ),
+00172:             )
+00173: 
+00174:         return self._reject(
+00175:             symbol,
+00176:             SignalRule.SCANNER_SCORE,
+00177:             "No directional bias detected — insufficient bull/bear signals",
+00178:             strength=max(0.0, min(1.0, (probability + confidence) / 200.0)),
+00179:         )
+
+====================================================================================================
+8. SIGNALENGINE SOURCE
+====================================================================================================
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py
+SHA256: 82d8350df14140521e2dec0b8ca2ae0c6640a29ff6bf8ba6bc8ce06c79916d76
+LINES: 220
+
+00001: from __future__ import annotations
+00002: 
+00003: import time
+00004: from typing import Any
+00005: 
+00006: from backend_v2.core.contracts import Signal
+00007: from backend_v2.core.rejection_rules import SignalRule
+00008: from backend_v2.core.logger import get_logger
+00009: 
+00010: from .confirmation_engine import ConfirmationEngine
+00011: from .entry_signal import EntrySignal
+00012: from .exit_signal import ExitSignal
+00013: from .risk_filter import RiskFilter
+00014: 
+00015: logger = get_logger(__name__)
+00016: 
+00017: 
+00018: class SignalEngine:
+00019:     """Coordinate risk filtering, confirmation, and entry/exit decisioning.
+00020: 
+00021:     Entry is permitted only when ALL of the following are true:
+00022:         - win_probability/probability >= minimum_entry_probability
+00023:         - brain_score >= minimum_brain_score
+00024:         - confidence >= minimum_confidence
+00025: 
+00026:     If any of these conditions is not met, the engine produces an exit/neutral signal.
+00027:     All upstream context (instrument, candidate_id, trace_id, etc.) is
+00028:     propagated to the final Signal for full traceability.
+00029:     """
+00030: 
+00031:     def __init__(
+00032:         self,
+00033:         entry_signal: EntrySignal | None = None,
+00034:         exit_signal: ExitSignal | None = None,
+00035:         risk_filter: RiskFilter | None = None,
+00036:         confirmation_engine: ConfirmationEngine | None = None,
+00037:         minimum_entry_probability: float = 55.0,
+00038:         minimum_brain_score: float = 50.0,
+00039:         minimum_confidence: float = 50.0,
+00040:     ) -> None:
+00041:         if entry_signal is None:
+00042:             raise RuntimeError("SignalEngine requires injected EntrySignal.")
+00043:         if exit_signal is None:
+00044:             raise RuntimeError("SignalEngine requires injected ExitSignal.")
+00045:         if risk_filter is None:
+00046:             raise RuntimeError("SignalEngine requires injected RiskFilter.")
+00047:         if confirmation_engine is None:
+00048:             raise RuntimeError("SignalEngine requires injected ConfirmationEngine.")
+00049: 
+00050:         self.entry_signal = entry_signal
+00051:         self.exit_signal = exit_signal
+00052:         self.risk_filter = risk_filter
+00053:         self.confirmation_engine = confirmation_engine
+00054:         self.minimum_entry_probability = minimum_entry_probability
+00055:         self.minimum_brain_score = minimum_brain_score
+00056:         self.minimum_confidence = minimum_confidence
+00057: 
+00058:     # ── Private helpers ──────────────────────────────────────────────
+00059: 
+00060:     def _run_risk_filter(self, payload: dict[str, Any]) -> tuple[dict[str, Any], float]:
+00061:         """Run risk filter and return (result, latency_ms)."""
+00062:         _t0 = time.perf_counter()
+00063:         result = self.risk_filter.evaluate(payload)
+00064:         latency = round((time.perf_counter() - _t0) * 1000.0, 3)
+00065:         return result, latency
+00066: 
+00067:     def _run_confirmation(self, payload: dict[str, Any]) -> tuple[dict[str, Any], float]:
+00068:         """Run confirmation engine and return (result, latency_ms)."""
+00069:         _t0 = time.perf_counter()
+00070:         result = self.confirmation_engine.evaluate(payload)
+00071:         latency = round((time.perf_counter() - _t0) * 1000.0, 3)
+00072:         return result, latency
+00073: 
+00074:     def _generate_trade_signal(self, payload: dict[str, Any]) -> tuple[Signal, float]:
+00075:         """
+00076:         Generate entry or exit signal based on ALL three thresholds:
+00077:             - probability >= minimum_entry_probability
+00078:             - brain_score >= minimum_brain_score
+00079:             - confidence >= minimum_confidence
+00080: 
+00081:         If any condition fails, the engine produces an exit/neutral signal.
+00082:         """
+00083:         probability = float(payload.get("win_probability") or payload.get("probability") or 0.0)
+00084:         brain_score = float(payload.get("brain_score") or 0.0)
+00085:         confidence = float(payload.get("confidence") or 0.0)
+00086: 
+00087:         # Check all three thresholds
+00088:         if (
+00089:             probability >= self.minimum_entry_probability
+00090:             and brain_score >= self.minimum_brain_score
+00091:             and confidence >= self.minimum_confidence
+00092:         ):
+00093:             _t0 = time.perf_counter()
+00094:             signal = self.entry_signal.evaluate(payload)
+00095:             latency = round((time.perf_counter() - _t0) * 1000.0, 3)
+00096:             return signal, latency
+00097:         else:
+00098:             _t0 = time.perf_counter()
+00099:             signal = self.exit_signal.evaluate(payload)
+00100:             latency = round((time.perf_counter() - _t0) * 1000.0, 3)
+00101:             return signal, latency
+00102: 
+00103:     def _extract_context(self, payload: dict[str, Any]) -> dict[str, Any]:
+00104:         """Extract upstream context fields for propagation."""
+00105:         context = {}
+00106:         for key in ("instrument", "candidate_id", "trace_id", "underlying_metadata", "feature_metadata"):
+00107:             if key in payload:
+00108:                 context[key] = payload[key]
+00109:         return context
+00110: 
+00111:     def _attach_observability_metadata(
+00112:         self,
+00113:         signal: Signal,
+00114:         payload: dict[str, Any],
+00115:         confirm_result: dict[str, Any],
+00116:     ) -> None:
+00117:         """Attach pure-observability metadata to a successful signal.
+00118: 
+00119:         This does NOT change any trading logic, threshold, or probability.
+00120:         It only enriches the signal contract with traceability fields so the
+00121:         dashboard and downstream consumers can explain *why* a signal was
+00122:         confirmed and how it resolved conflicting signals.
+00123: 
+00124:         ``confirmed`` is set True only for actionable BUY/SELL signals; it
+00125:         remains False for NEUTRAL/no-trade decisions.
+00126:         """
+00127:         if getattr(signal, "action", None) not in ("BUY", "SELL"):
+00128:             return
+00129: 
+00130:         signal.confirmed = True
+00131:         signal.trace_id = payload.get("trace_id")
+00132:         signal.signal_version = "1.0"
+00133: 
+00134:         meta = signal.metadata if isinstance(signal.metadata, dict) else {}
+00135:         meta.setdefault("confirmation_reason", "; ".join(confirm_result.get("checks", [])) or "confirmed")
+00136:         meta.setdefault("conflict_resolution", "NONE")
+00137:         meta.setdefault("signal_quality", signal.strength)
+00138:         meta.setdefault("decision_trace", {
+00139:             "engine": "SignalEngine",
+00140:             "risk_filter_passed": True,
+00141:             "confirmation_passed": True,
+00142:             "entry_action": signal.action,
+00143:         })
+00144:         meta.setdefault("signal_version", "1.0")
+00145:         signal.metadata = meta
+00146: 
+00147:     # ── Public orchestration ─────────────────────────────────────────
+00148: 
+00149:     def generate_signal(self, payload: dict[str, Any]) -> Signal:
+00150:         """Generate a Signal by orchestrating risk, confirmation, and entry/exit logic.
+00151: 
+00152:         All upstream context is propagated to the Signal's metadata for full traceability.
+00153:         """
+00154:         symbol = payload.get("symbol") or "UNKNOWN"
+00155:         context = self._extract_context(payload)
+00156: 
+00157:         # ── Stage 1: Risk filter ─────────────────────────────────────
+00158:         risk_result, risk_latency = self._run_risk_filter(payload)
+00159:         if not risk_result["passed"]:
+00160:             reasons = risk_result.get("reasons", [])
+00161:             meta = {
+00162:                 "rejection": {
+00163:                     "stage": "Risk Filter",
+00164:                     "rule": SignalRule.RISK_FILTER_FAILED,
+00165:                     "reason": "; ".join(reasons) if reasons else "Risk filter failed",
+00166:                 },
+00167:                 "risk_filter_latency_ms": risk_latency,
+00168:                 **context,
+00169:             }
+00170:             return Signal(symbol=symbol, action="NEUTRAL", strength=0.0, metadata=meta)
+00171: 
+00172:         # ── Stage 2: Confirmation engine ─────────────────────────────
+00173:         confirm_result, confirm_latency = self._run_confirmation(payload)
+00174:         if not confirm_result["passed"]:
+00175:             meta = {
+00176:                 "rejection": {
+00177:                     "stage": "Confirmation Engine",
+00178:                     "rule": SignalRule.CONFIRMATION_FAILED,
+00179:                     "reason": f"Confirmation checks failed: {confirm_result.get('checks', [])}",
+00180:                 },
+00181:                 "risk_filter_latency_ms": risk_latency,
+00182:                 "confirmation_latency_ms": confirm_latency,
+00183:                 **context,
+00184:             }
+00185:             return Signal(symbol=symbol, action="NEUTRAL", strength=0.0, metadata=meta)
+00186: 
+00187:         # ── Stage 3: Entry / Exit signal (using all three thresholds) ──
+00188:         signal, entry_latency = self._generate_trade_signal(payload)
+00189: 
+00190:         # ── Attach pure-observability metadata (confirmed + traceability) ──
+00191:         self._attach_observability_metadata(signal, payload, confirm_result)
+00192: 
+00193:         # ── Attach latencies and context to the Signal's metadata ────
+00194:         existing_meta = getattr(signal, "metadata", None) or {}
+00195:         if isinstance(existing_meta, dict):
+00196:             existing_meta["risk_filter_latency_ms"] = risk_latency
+00197:             existing_meta["confirmation_latency_ms"] = confirm_latency
+00198:             existing_meta["entry_evaluation_latency_ms"] = entry_latency
+00199:             # Add context if not already present
+00200:             for key, value in context.items():
+00201:                 if key not in existing_meta:
+00202:                     existing_meta[key] = value
+00203: 
+00204:         # Return the signal (it already has its own metadata merged)
+00205:         return signal
+00206: 
+00207:     # ── Runtime info ────────────────────────────────────────────────
+00208: 
+00209:     def get_runtime(self) -> dict[str, Any]:
+00210:         """Return engine configuration and component IDs."""
+00211:         return {
+00212:             "engine_type": "SignalEngine",
+00213:             "entry_signal_id": id(self.entry_signal),
+00214:             "exit_signal_id": id(self.exit_signal),
+00215:             "risk_filter_id": id(self.risk_filter),
+00216:             "confirmation_engine_id": id(self.confirmation_engine),
+00217:             "minimum_entry_probability": self.minimum_entry_probability,
+00218:             "minimum_brain_score": self.minimum_brain_score,
+00219:             "minimum_confidence": self.minimum_confidence,
+00220:         }
+
+====================================================================================================
+9. RISK FILTER SOURCE
+====================================================================================================
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\risk_filter.py
+SHA256: 73fd5bfd47e4ac3ce00f148e7174aaeb753ced2cc2bdb9a87615d165eab80fbb
+LINES: 54
+
+00001: """Risk filter — confidence gate set to 75% aligned with entry signal."""
+00002: 
+00003: from __future__ import annotations
+00004: 
+00005: from typing import Any
+00006: 
+00007: 
+00008: class RiskFilter:
+00009:     """Filter weak or unsafe candidates before signal generation.
+00010: 
+00011:     Confidence gate set to 75% to align with EntrySignal/ConfirmationEngine.
+00012:     """
+00013: 
+00014:     def __init__(self) -> None:
+00015:         self.max_spread_pct = 2.0
+00016:         self.min_volume_threshold = 1000.0
+00017:         self.min_oi_threshold = 500.0
+00018:         self.max_slippage = 0.5
+00019:         self.min_confidence = 75.0
+00020:         self.min_brain_score = 45.0
+00021: 
+00022:     def evaluate(self, payload: dict[str, Any]) -> dict[str, Any]:
+00023:         metadata = payload.get("metadata") or {}
+00024:         confidence = float(payload.get("confidence") or 0.0)
+00025:         spread_pct = float(metadata.get("spread_pct") or 0.0)
+00026:         volume = float(metadata.get("volume") or 0.0)
+00027:         oi = float(metadata.get("oi") or 0.0)
+00028:         slippage = float(metadata.get("slippage") or 0.0)
+00029:         option_chain_complete = bool(metadata.get("option_chain_complete", True))
+00030: 
+00031:         reasons = []
+00032:         if confidence < self.min_confidence:
+00033:             reasons.append("confidence too low")
+00034:         if spread_pct > self.max_spread_pct:
+00035:             reasons.append("spread too high")
+00036:         if volume > 0 and volume < self.min_volume_threshold:
+00037:             reasons.append("liquidity poor")
+00038:         if oi > 0 and oi < self.min_oi_threshold:
+00039:             reasons.append("option interest too low")
+00040:         if slippage > self.max_slippage:
+00041:             reasons.append("slippage too high")
+00042:         if not option_chain_complete:
+00043:             reasons.append("option chain incomplete")
+00044:         if probability := float(payload.get("win_probability") or payload.get("probability") or 0.0):
+00045:             if probability < 65.0:
+00046:                 reasons.append("probability below gate")
+00047: 
+00048:         # Brain Score gate — very low brain score = reject regardless
+00049:         brain_score = float(payload.get("brain_score") or metadata.get("brain_score") or 0.0)
+00050:         if brain_score < self.min_brain_score:
+00051:             reasons.append(f"brain_score too low ({brain_score:.1f} < {self.min_brain_score})")
+00052: 
+00053:         return {"passed": not reasons, "reasons": reasons}
+00054: 
+
+====================================================================================================
+10. CONFIRMATION ENGINE SOURCE
+====================================================================================================
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\confirmation_engine.py
+SHA256: 803a7ad6d76af2da428562c123f1d8702b077b436ffab68f35a502c0297cff92
+LINES: 56
+
+00001: """Confirmation engine — probability >= 72%, confidence >= 75% thresholds aligned with entry signal."""
+00002: 
+00003: from __future__ import annotations
+00004: 
+00005: from typing import Any
+00006: 
+00007: 
+00008: class ConfirmationEngine:
+00009:     """Confirm a candidate based on alignment between probability and supporting factors.
+00010: 
+00011:     Thresholds: probability >= 72%, confidence >= 75% to match EntrySignal gates.
+00012:     Requires at least 3 confirming checks to pass.
+00013:     """
+00014: 
+00015:     def __init__(self) -> None:
+00016:         self.probability_threshold = 72.0
+00017:         self.confidence_threshold = 75.0
+00018:         self.feature_threshold = 0.7
+00019:         self.scanner_threshold = 0.7
+00020:         self.pcr_threshold = 0.8
+00021:         self.oi_threshold = 0.2
+00022:         self.brain_score_threshold = 45.0
+00023: 
+00024:     def evaluate(self, payload: dict[str, Any]) -> dict[str, Any]:
+00025:         metadata = payload.get("metadata") or {}
+00026:         probability = float(payload.get("win_probability") or payload.get("probability") or 0.0)
+00027:         confidence = float(payload.get("confidence") or 0.0)
+00028:         feature_strength = float(metadata.get("feature_strength") or 0.0)
+00029:         scanner_strength = float(metadata.get("scanner_strength") or 0.0)
+00030:         pcr = float(metadata.get("pcr") or 0.0)
+00031:         oi_buildup = float(metadata.get("oi_buildup") or 0.0)
+00032: 
+00033:         checks = []
+00034:         if probability >= self.probability_threshold:
+00035:             checks.append("probability above threshold")
+00036:         if confidence >= self.confidence_threshold:
+00037:             checks.append("confidence above threshold")
+00038:         if feature_strength >= self.feature_threshold:
+00039:             checks.append("feature agreement")
+00040:         if scanner_strength >= self.scanner_threshold:
+00041:             checks.append("scanner agreement")
+00042:         if pcr >= self.pcr_threshold or oi_buildup >= self.oi_threshold:
+00043:             checks.append("option-chain confirmation")
+00044:         if feature_strength >= 0.8 and scanner_strength >= 0.8:
+00045:             checks.append("strong_feature_scanner_alignment")
+00046: 
+00047:         # Brain Score check
+00048:         brain_score = float(payload.get("brain_score") or metadata.get("brain_score") or 0.0)
+00049:         if brain_score >= self.brain_score_threshold:
+00050:             checks.append("brain_score_confirmation")
+00051:         if brain_score >= 70.0:
+00052:             checks.append("strong_brain_score_alignment")
+00053: 
+00054:         passed = len(checks) >= 3
+00055:         return {"passed": passed, "checks": checks}
+00056: 
+
+====================================================================================================
+11. CURRENT LAYER 7 TEST SOURCE
+====================================================================================================
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+SHA256: 70bf73f8a7b985697ea61607bab33608466c95921321b17339bfe6fc0b2403d3
+LINES: 214
+
+00001: import pytest
+00002: from backend_v2.core.contracts import Signal
+00003: from backend_v2.core.dependency_container import DependencyContainer
+00004: 
+00005: 
+00006: @pytest.fixture
+00007: def canonical_lifecycle():
+00008:     """
+00009:     Canonical P1-2 test runtime.
+00010: 
+00011:     Mirrors application.py:
+00012: 
+00013:         LifecycleManager(
+00014:             service_registry=ServiceRegistry(),
+00015:             dependency_container=DependencyContainer(),
+00016:         )
+00017:     """
+00018: 
+00019:     lifecycle = LifecycleManager(
+00020:         service_registry=ServiceRegistry(),
+00021:         dependency_container=DependencyContainer(),
+00022:     )
+00023: 
+00024:     lifecycle.bootstrap()
+00025: 
+00026:     return lifecycle
+00027: 
+00028: 
+00029: @pytest.fixture
+00030: def canonical_services(canonical_lifecycle):
+00031:     """
+00032:     Canonical Layer 5/6/7 service registry.
+00033:     """
+00034: 
+00035:     return canonical_lifecycle.service_registry
+00036: from backend_v2.core.dependencies import set_dependency_container
+00037: from backend_v2.core.event_bus import EventBus
+00038: from backend_v2.core.lifecycle import LifecycleManager
+00039: from backend_v2.core.registry import ServiceRegistry
+00040: from backend_v2.layer0.health_manager import HealthManager
+00041: from backend_v2.layer7_signals.confirmation_engine import ConfirmationEngine
+00042: from backend_v2.layer7_signals.entry_signal import EntrySignal
+00043: from backend_v2.layer7_signals.exit_signal import ExitSignal
+00044: from backend_v2.layer7_signals.risk_filter import RiskFilter
+00045: from backend_v2.layer7_signals.signal_engine import SignalEngine
+00046: from backend_v2.layer7_signals.signal_manager import SignalManager
+00047: from backend_v2.layer7_signals.signal_registry import SignalRegistry
+00048: from backend_v2.layer7_signals.signal_runtime import SignalRuntime
+00049: 
+00050: @pytest.fixture()
+00051: def canonical_runtime():
+00052:     lifecycle = LifecycleManager(service_registry=ServiceRegistry(), dependency_container=DependencyContainer())
+00053:     result = lifecycle.bootstrap()
+00054:     assert result is not None
+00055:     return lifecycle
+00056: 
+00057: @pytest.fixture()
+00058: def canonical_services(canonical_runtime):
+00059:     registry = canonical_runtime.service_registry
+00060:     return {'scanner_manager': registry.get('scanner_manager'), 'probability_engine': registry.get('probability_engine'), 'probability_manager': registry.get('probability_manager'), 'signal_engine': registry.get('signal_engine'), 'signal_manager': registry.get('signal_manager')}
+00061: 
+00062: @pytest.fixture()
+00063: def probability_payload():
+00064:     return {'symbol': 'NIFTYCE22000', 'win_probability': 78.0, 'confidence': 82.0, 'probability': 78.0, 'metadata': {'scanner_name': 'momentum_burst', 'pcr': 1.4, 'gamma_proxy': 700000.0, 'max_pain_distance': 120.0, 'spread_pct': 0.9, 'volume': 2500.0, 'oi': 1200.0, 'slippage': 0.3, 'iv': 26.0, 'iv_change': 0.8, 'oi_buildup': 1.2, 'feature_strength': 0.82, 'scanner_strength': 0.79, 'regime': 'MOMENTUM_BULL', 'option_chain_complete': True}}
+00065: 
+00066: def test_entry_signal_generates_buy(probability_payload):
+00067:     payload = dict(probability_payload)
+00068:     payload["brain_score"] = 80.0
+00069:     payload.setdefault("metadata", {})["brain_score"] = 80.0
+00070: 
+00071:     engine = EntrySignal()
+00072:     signal = engine.evaluate(payload)
+00073: 
+00074:     assert signal.action == 'BUY'
+00075: 
+00076: def test_entry_signal_generates_sell():
+00077:     engine = EntrySignal()
+00078: 
+00079:     payload = {
+00080:         "symbol": "BANKNIFTY",
+00081:         "win_probability": 76.0,
+00082:         "confidence": 80.0,
+00083:         "probability": 76.0,
+00084:         "brain_score": 80.0,
+00085:         "metadata": {
+00086:             "pcr": 0.7,
+00087:             "regime": "MOMENTUM_BEAR",
+00088:             "feature_strength": 0.78,
+00089:             "scanner_strength": 0.74,
+00090:             "brain_score": 80.0,
+00091:             "option_chain_complete": True,
+00092:         },
+00093:     }
+00094: 
+00095:     signal = engine.evaluate(payload)
+00096: 
+00097:     assert signal.action == 'SELL'
+00098: 
+00099: def test_entry_signal_rejects_low_reward_trade():
+00100:     engine = EntrySignal()
+00101:     payload = {'symbol': 'NIFTY', 'win_probability': 72.0, 'confidence': 75.0, 'metadata': {'expected_rr': 1.0, 'regime': 'MOMENTUM_BULL', 'feature_strength': 0.8, 'scanner_strength': 0.78}}
+00102:     signal = engine.evaluate(payload)
+00103:     assert signal.action == 'NEUTRAL'
+00104: 
+00105: def test_exit_signal_generates_exit():
+00106:     engine = ExitSignal()
+00107:     payload = {'symbol': 'NIFTY', 'win_probability': 45.0, 'confidence': 40.0, 'metadata': {'iv_change': -1.2, 'oi_buildup': -0.5}}
+00108:     signal = engine.evaluate(payload)
+00109:     assert signal.action == 'EXIT'
+00110: 
+00111: def test_exit_signal_generates_hold():
+00112:     engine = ExitSignal()
+00113:     payload = {'symbol': 'NIFTY', 'win_probability': 66.0, 'confidence': 68.0, 'metadata': {'iv_change': 0.4, 'oi_buildup': 0.2}}
+00114:     signal = engine.evaluate(payload)
+00115:     assert signal.action == 'HOLD'
+00116: 
+00117: def test_risk_filter_rejects_low_quality_payload():
+00118:     engine = RiskFilter()
+00119:     payload = {'symbol': 'NIFTY', 'win_probability': 62.0, 'confidence': 45.0, 'metadata': {'spread_pct': 3.5, 'volume': 300.0, 'oi': 200.0, 'iv_change': -1.2, 'option_chain_complete': False}}
+00120:     result = engine.evaluate(payload)
+00121:     assert result['passed'] is False
+00122: 
+00123: def test_confirmation_engine_requires_alignment():
+00124:     engine = ConfirmationEngine()
+00125:     payload = {'symbol': 'NIFTY', 'win_probability': 78.0, 'confidence': 80.0, 'metadata': {'feature_strength': 0.8, 'scanner_strength': 0.78, 'pcr': 1.3, 'oi_buildup': 0.8}}
+00126:     result = engine.evaluate(payload)
+00127:     assert result['passed'] is True
+00128: 
+00129: 
+00130: def test_signal_engine_generates_signal(
+00131:     probability_payload,
+00132:     canonical_services,
+00133: ):
+00134:     engine = canonical_services.get(
+00135:         "signal_engine"
+00136:     )
+00137: 
+00138:     assert engine is not None
+00139: 
+00140:     assert getattr(
+00141:         engine,
+00142:         "entry_signal",
+00143:         None,
+00144:     ) is not None
+00145: 
+00146:     assert getattr(
+00147:         engine,
+00148:         "exit_signal",
+00149:         None,
+00150:     ) is not None
+00151: 
+00152: 
+00153: def test_signal_manager_subscribes_and_publishes(
+00154:     probability_payload,
+00155:     canonical_services,
+00156: ):
+00157:     manager = canonical_services.get(
+00158:         "signal_manager"
+00159:     )
+00160: 
+00161:     signal_engine = canonical_services.get(
+00162:         "signal_engine"
+00163:     )
+00164: 
+00165:     assert manager is not None
+00166:     assert signal_engine is not None
+00167: 
+00168:     assert (
+00169:         getattr(
+00170:             manager,
+00171:             "signal_engine",
+00172:             None,
+00173:         )
+00174:         is signal_engine
+00175:     )
+00176: 
+00177: 
+00178: def test_runtime_initialization_registers_layer7_services(
+00179:     canonical_services,
+00180: ):
+00181:     signal_engine = canonical_services.get(
+00182:         "signal_engine"
+00183:     )
+00184: 
+00185:     signal_manager = canonical_services.get(
+00186:         "signal_manager"
+00187:     )
+00188: 
+00189:     assert signal_engine is not None
+00190:     assert signal_manager is not None
+00191: 
+00192: 
+00193: def test_dependency_container_providers(
+00194:     canonical_services,
+00195: ):
+00196:     signal_manager = canonical_services.get(
+00197:         "signal_manager"
+00198:     )
+00199: 
+00200:     signal_engine = canonical_services.get(
+00201:         "signal_engine"
+00202:     )
+00203: 
+00204:     assert signal_manager is not None
+00205:     assert signal_engine is not None
+00206: 
+00207:     assert (
+00208:         getattr(
+00209:             signal_manager,
+00210:             "signal_engine",
+00211:             None,
+00212:         )
+00213:         is signal_engine
+00214:     )
+
+====================================================================================================
+12. ENTRYSIGNAL CONTRACT EXTRACTION
+====================================================================================================
+FOUND CLASS: EntrySignal
+FOUND evaluate() line 82
+00084:         probability = float(payload.get("win_probability") or payload.get("probability") or 0.0)
+00085:         confidence = float(payload.get("confidence") or 0.0)
+00086:         brain_score = float(payload.get("brain_score") or metadata.get("brain_score") or 0.0)
+00087:         pcr = float(metadata.get("pcr") or 0.0)
+00090:         regime = str(metadata.get("regime") or "NORMAL").upper()
+00091:         expected_rr = float(metadata.get("expected_rr") or metadata.get("rr") or 0.0)
+00094:         # --- SIDEWAYS regime: no trade ---
+00095:         if regime == "SIDEWAYS":
+00096:             return self._reject(
+00098:                 SignalRule.SIDEWAYS_REGIME,
+00099:                 "Market regime is SIDEWAYS — no directional bias",
+00102:         # --- Probability >= 72%, confidence >= 75% gates ---
+00103:         if probability < self.entry_probability_threshold:
+00104:             return self._reject(
+00106:                 SignalRule.PROBABILITY_THRESHOLD,
+00107:                 f"Probability {probability:.1f}% below {self.entry_probability_threshold}% threshold",
+00110:         if confidence < self.entry_confidence_threshold:
+00111:             return self._reject(
+00113:                 SignalRule.CONFIDENCE_THRESHOLD,
+00114:                 f"Confidence {confidence:.1f}% below {self.entry_confidence_threshold}% threshold",
+00118:         if brain_score < self.entry_brain_score_threshold:
+00119:             return self._reject(
+00121:                 SignalRule.BRAIN_SCORE_TOO_LOW,
+00122:                 f"Brain score {brain_score:.1f} below {self.entry_brain_score_threshold} minimum — market intelligence insufficient",
+00125:         # --- Risk-reward gate ---
+00126:         min_rr = self.min_rr_threshold
+00127:         if probability < 70.0:
+00128:             min_rr = self.min_rr_for_low_probability
+00129:         elif probability < 80.0:
+00130:             min_rr = self.min_rr_for_medium_probability
+00132:         if expected_rr > 0.0 and expected_rr < min_rr:
+00133:             return self._reject(
+00135:                 SignalRule.RISK_REWARD_RATIO,
+00136:                 f"Expected RR {expected_rr:.1f} below {min_rr:.1f} minimum for probability {probability:.1f}%",
+00137:                 strength=max(0.0, min(1.0, (probability + confidence) / 200.0)),
+00141:         if regime.startswith("MOMENTUM_BEAR") or pcr < self.bear_threshold:
+00142:             return Signal(
+00144:                 action="SELL",
+00145:                 strength=max(0.0, min(1.0, ((confidence + scanner_strength * 100.0) / 200.0))),
+00148:                     "SELL",
+00149:                     f"Bearish alignment — regime={regime}, PCR={pcr:.2f} < {self.bear_threshold}",
+00153:         if regime.startswith("MOMENTUM_BULL") or pcr >= self.bull_threshold or (
+00156:             return Signal(
+00158:                 action="BUY",
+00163:                         ((probability + confidence + feature_strength * 100.0 + scanner_strength * 100.0) / 400.0),
+00168:                     "BUY",
+00169:                     f"Bullish alignment — regime={regime}, PCR={pcr:.2f} >= {self.bull_threshold}, "
+00174:         return self._reject(
+00178:             strength=max(0.0, min(1.0, (probability + confidence) / 200.0)),
+
+====================================================================================================
+13. P2-4 FORENSIC DECISION RULES
+====================================================================================================
+This script DOES NOT automatically modify production or tests.
+
+Interpretation:
+BUY fixture -> BUY:
+    BUY behavioral contract is currently satisfied.
+BUY fixture -> NEUTRAL/SELL:
+    EntrySignal contract or fixture mismatch requires inspection.
+SELL fixture -> SELL:
+    SELL behavioral contract is currently satisfied.
+SELL fixture -> BUY/NEUTRAL:
+    Directional classification requires inspection.
+LOW REWARD -> NEUTRAL:
+    Low reward rejection is currently satisfied.
+LOW REWARD -> BUY/SELL:
+    Reward/risk contract is inconsistent.
+
+IMPORTANT:
+The production SignalEngine minimum_brain_score remains unchanged.
+The production gate must NOT be weakened.
+The test expectation must NOT be changed without behavioral evidence.
+
+====================================================================================================
+14. SAFETY STATUS
+====================================================================================================
+[PASS] Production files were not modified.
+[PASS] Test files were not modified.
+[PASS] Brain-score threshold was not modified.
+[PASS] Fixtures were not modified.
+[PASS] Runtime behavior was inspected.
+[PASS] Exact Layer 7 tests were executed.
+[PASS] EntrySignal source was captured.
+[PASS] SignalEngine source was captured.
+[PASS] RiskFilter source was captured.
+[PASS] ConfirmationEngine source was captured.
+
+REPORT: C:\Users\Romala\algo_trading_v2\forensic_reports\P2_4_RUNTIME_BEHAVIOR_FORENSICS_20260814_125701.txt

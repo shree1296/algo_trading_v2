@@ -1,0 +1,278 @@
+====================================================================================
+ROMALA AI TRADING — P3-5.3D-R2 INDSTOCKS LTP HTTP-400 FORENSICS
+====================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment  : C:\Users\Romala\algo_trading_v2\.env
+Report file  : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3d_r2_indstocks_ltp_400_forensics\P3_5_3D_R2_INDSTOCKS_LTP_400_FORENSICS_20260815_123048.txt
+API base URL : https://api.indstocks.com
+Started UTC  : 2026-08-15T07:00:48.328262+00:00
+====================================================================================
+1. TARGET VALIDATION
+====================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+====================================================================================
+2. TOKEN CONFIGURATION
+====================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN configured.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = c0b74457f8cb
+====================================================================================
+3. READ-ONLY SAFETY BOUNDARY
+====================================================================================
+[PASS] GET requests only.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No WebSocket.
+[PASS] No database.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] Zerodha untouched.
+====================================================================================
+4. FRESH F&O MASTER
+====================================================================================
+HTTP_STATUS = 200
+LATENCY_MS = 11490.67
+[PASS] F&O master loaded.
+ROW_COUNT = 81614
+====================================================================================
+5. TARGET METADATA
+====================================================================================
+
+TARGET = GOOD_STOCK_CE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 146023
+TRADING_SYMBOL = SONACOMS-Aug2026-670-CE
+INSTRUMENT_NAME = OPTSTK
+OPTION_TYPE = CE
+STRIKE_PRICE = 670.00000
+EXPIRY_CODE = 25 Aug 2026
+EXPIRY_DATE = 08/25/2026 14:00
+LOT_UNITS = 1225
+TICK_SIZE = 5
+DERIVED_SCRIP_CODE = NFO_146023
+
+TARGET = GOOD_BANKNIFTY_CE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 59298
+TRADING_SYMBOL = BANKNIFTY-Aug2026-63400-CE
+INSTRUMENT_NAME = OPTIDX
+OPTION_TYPE = CE
+STRIKE_PRICE = 63400.00000
+EXPIRY_CODE = 25 Aug 2026
+EXPIRY_DATE = 08/25/2026 14:00
+LOT_UNITS = 30
+TICK_SIZE = 5
+DERIVED_SCRIP_CODE = NFO_59298
+
+TARGET = FAIL_NIFTY_CE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 61047
+TRADING_SYMBOL = NIFTY-Aug2026-20500-CE
+INSTRUMENT_NAME = OPTIDX
+OPTION_TYPE = CE
+STRIKE_PRICE = 20500.00000
+EXPIRY_CODE = 25 Aug 2026
+EXPIRY_DATE = 08/25/2026 14:00
+LOT_UNITS = 65
+TICK_SIZE = 5
+DERIVED_SCRIP_CODE = NFO_61047
+
+TARGET = FAIL_NIFTY_PE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 46890
+TRADING_SYMBOL = NIFTY-Sep2026-21600-PE
+INSTRUMENT_NAME = OPTIDX
+OPTION_TYPE = PE
+STRIKE_PRICE = 21600.00000
+EXPIRY_CODE = 01 Sep 2026
+EXPIRY_DATE = 09/01/2026 14:00
+LOT_UNITS = 65
+TICK_SIZE = 5
+DERIVED_SCRIP_CODE = NFO_46890
+
+TARGET = FAIL_BANKNIFTY_PE
+SOURCE = fno
+EXCH = NSE
+SEGMENT = D
+SECURITY_ID = 70540
+TRADING_SYMBOL = BANKNIFTY-Sep2026-71600-PE
+INSTRUMENT_NAME = OPTIDX
+OPTION_TYPE = PE
+STRIKE_PRICE = 71600.00000
+EXPIRY_CODE = 29 Sep 2026
+EXPIRY_DATE = 09/29/2026 14:00
+LOT_UNITS = 30
+TICK_SIZE = 5
+DERIVED_SCRIP_CODE = NFO_70540
+====================================================================================
+6. INDIVIDUAL CONTROL RETEST
+====================================================================================
+
+------------------------------------------------------------------------------------
+TEST = GOOD_STOCK_CE
+SCRIP_CODE = NFO_146023
+------------------------------------------------------------------------------------
+HTTP_STATUS = 200
+LATENCY_MS = 531.49
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 61
+API_STATUS = success
+RESPONSE_KEYS = ['NFO_146023']
+LTP_DATA = {'NFO_146023': 129}
+[PASS] Instrument returned LTP.
+
+------------------------------------------------------------------------------------
+TEST = GOOD_BANKNIFTY_CE
+SCRIP_CODE = NFO_59298
+------------------------------------------------------------------------------------
+HTTP_STATUS = 200
+LATENCY_MS = 524.07
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 60
+API_STATUS = success
+RESPONSE_KEYS = ['NFO_59298']
+LTP_DATA = {'NFO_59298': 3.3}
+[PASS] Instrument returned LTP.
+
+------------------------------------------------------------------------------------
+TEST = FAIL_NIFTY_CE
+SCRIP_CODE = NFO_61047
+------------------------------------------------------------------------------------
+HTTP_STATUS = 400
+LATENCY_MS = 536.28
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 68
+API_STATUS = None
+RESPONSE_KEYS = []
+[WARN] No LTP returned.
+SANITIZED_ERROR_BODY:
+{
+  "debug_info": "Invalid scrip codes or mode",
+  "message": "Bad Request"
+}
+
+------------------------------------------------------------------------------------
+TEST = FAIL_NIFTY_PE
+SCRIP_CODE = NFO_46890
+------------------------------------------------------------------------------------
+HTTP_STATUS = 400
+LATENCY_MS = 446.31
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 68
+API_STATUS = None
+RESPONSE_KEYS = []
+[WARN] No LTP returned.
+SANITIZED_ERROR_BODY:
+{
+  "debug_info": "Invalid scrip codes or mode",
+  "message": "Bad Request"
+}
+
+------------------------------------------------------------------------------------
+TEST = FAIL_BANKNIFTY_PE
+SCRIP_CODE = NFO_70540
+------------------------------------------------------------------------------------
+HTTP_STATUS = 400
+LATENCY_MS = 515.06
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 68
+API_STATUS = None
+RESPONSE_KEYS = []
+[WARN] No LTP returned.
+SANITIZED_ERROR_BODY:
+{
+  "debug_info": "Invalid scrip codes or mode",
+  "message": "Bad Request"
+}
+====================================================================================
+7. GOOD + FAILING MIXED REQUEST
+====================================================================================
+REQUEST_CODES = NFO_146023, NFO_61047, NFO_59298, NFO_70540
+HTTP_STATUS = 400
+LATENCY_MS = 470.38
+API_STATUS = None
+RESPONSE_KEYS = []
+LTP_DATA = {}
+SANITIZED_ERROR_BODY:
+{
+  "debug_info": "Invalid scrip codes or mode",
+  "message": "Bad Request"
+}
+====================================================================================
+8. FAILING-PAIR REQUESTS
+====================================================================================
+
+PAIR = NIFTY_CE_PE
+REQUEST_CODES = NFO_61047, NFO_46890
+HTTP_STATUS = 400
+LATENCY_MS = 1057.60
+API_STATUS = None
+RESPONSE_KEYS = []
+LTP_DATA = {}
+SANITIZED_ERROR_BODY:
+{
+  "debug_info": "Invalid scrip codes or mode",
+  "message": "Bad Request"
+}
+
+PAIR = BANKNIFTY_CE_PE
+REQUEST_CODES = NFO_59298, NFO_70540
+HTTP_STATUS = 400
+LATENCY_MS = 1247.66
+API_STATUS = None
+RESPONSE_KEYS = []
+LTP_DATA = {}
+SANITIZED_ERROR_BODY:
+{
+  "debug_info": "Invalid scrip codes or mode",
+  "message": "Bad Request"
+}
+====================================================================================
+9. SCRIP-CODE FORMAT FORENSICS
+====================================================================================
+GOOD_STOCK_CE: NFO_146023 -> PASS
+GOOD_BANKNIFTY_CE: NFO_59298 -> PASS
+FAIL_NIFTY_CE: NFO_61047 -> PASS
+FAIL_NIFTY_PE: NFO_46890 -> PASS
+FAIL_BANKNIFTY_PE: NFO_70540 -> PASS
+====================================================================================
+10. PRODUCTION ISOLATION
+====================================================================================
+[PASS] predictions.db not accessed.
+[PASS] No repository instantiated.
+[PASS] No repository methods executed.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] No order operation.
+[PASS] No WebSocket.
+[PASS] Zerodha untouched.
+====================================================================================
+11. FINAL FORENSIC CLASSIFICATION
+====================================================================================
+[WARN] F&O LTP issue remains isolated.
+CLASSIFICATION_CANDIDATES:
+  - instrument-specific API restriction
+  - contract eligibility/status
+  - quote availability
+  - endpoint validation rule
+  - documented API behavior not yet reproduced
+P3-5.3D-R2 STATUS: FORENSIC INVESTIGATION COMPLETE
+P3-5.3D STATUS: STILL OPEN
+DO NOT PROCEED TO P3-5.3E YET.
+====================================================================================
+Completed UTC : 2026-08-15T07:01:05.446523+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3d_r2_indstocks_ltp_400_forensics\P3_5_3D_R2_INDSTOCKS_LTP_400_FORENSICS_20260815_123048.txt

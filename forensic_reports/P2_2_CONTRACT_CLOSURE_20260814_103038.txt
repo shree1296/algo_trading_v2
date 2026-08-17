@@ -1,0 +1,206 @@
+====================================================================================================
+ROMALA AI TRADING — P2-2 CONTRACT CLOSURE
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 20260814_103038
+
+MODE: TARGETED TEST-ONLY CONTRACT STANDARDIZATION
+
+Canonical raw market-field contract:
+  market_data.volume
+  market_data.oi
+  market_data.iv
+
+Production modification: NONE
+Layer 4 production modification: NONE
+Layer 5 modification: NONE
+Layer 6 modification: NONE
+Layer 7 modification: NONE
+EventBus modification: NONE
+Pytest execution: NONE
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_service.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+
+====================================================================================================
+2. PRE-FIX HASHES
+====================================================================================================
+TEST SHA256: 2bbaad65cb5c5b40f4be4c7985b76ef2542ed83b332f03c620b14e19c9b6ca92
+
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+EXPECTED SHA256=d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+ACTUAL SHA256  =d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+[PASS] Production baseline matches expected hash.
+
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+EXPECTED SHA256=e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+ACTUAL SHA256  =e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+[PASS] Production baseline matches expected hash.
+
+C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+EXPECTED SHA256=dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+ACTUAL SHA256  =dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+[PASS] Production baseline matches expected hash.
+
+====================================================================================================
+3. PRODUCTION CANONICAL CONTRACT VERIFICATION
+====================================================================================================
+[PASS] feature_service.py contains canonical contract: "market_data": {
+[PASS] feature_service.py contains canonical contract: "volume": volume
+[PASS] feature_service.py contains canonical contract: "oi": oi
+[PASS] feature_service.py contains canonical contract: "iv": iv
+
+[CONFIRMED] Production feature_service explicitly exposes raw volume/oi/iv under market_data.
+
+====================================================================================================
+4. LEGACY TEST CONTRACT DISCOVERY
+====================================================================================================
+[FOUND] Legacy assertion: assert ce_vector["features"]["volume"] == 2500.0
+[FOUND] Legacy assertion: assert ce_vector["features"]["oi"] == 3000.0
+[FOUND] Legacy assertion: assert ce_vector["features"]["iv"] == 18.5
+
+====================================================================================================
+5. TEST BACKUP
+====================================================================================================
+[PASS] Backup created: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py.p2_2_contract_closure_backup_20260814_103038
+BACKUP SHA256=2bbaad65cb5c5b40f4be4c7985b76ef2542ed83b332f03c620b14e19c9b6ca92
+[PASS] Backup exactly matches pre-fix test.
+
+====================================================================================================
+6. TARGETED TEST CONTRACT REPAIR
+====================================================================================================
+[REPLACED] assert ce_vector["features"]["volume"] == 2500.0
+        -> assert ce_vector["market_data"]["volume"] == 2500.0
+[REPLACED] assert ce_vector["features"]["oi"] == 3000.0
+        -> assert ce_vector["market_data"]["oi"] == 3000.0
+[REPLACED] assert ce_vector["features"]["iv"] == 18.5
+        -> assert ce_vector["market_data"]["iv"] == 18.5
+
+====================================================================================================
+7. TEST WRITE
+====================================================================================================
+PRE-FIX SHA256 : 2bbaad65cb5c5b40f4be4c7985b76ef2542ed83b332f03c620b14e19c9b6ca92
+POST-FIX SHA256: d0ede21d0ceacc15426b82a52c41248ea74efc9bd533abcb71f32ab06c130fa4
+Replacements   : 3
+[PASS] Test file changed as intended.
+
+====================================================================================================
+8. TEST SYNTAX VALIDATION
+====================================================================================================
+[PASS] Repaired test file parses successfully.
+
+====================================================================================================
+9. LEGACY ASSERTION ABSENCE CHECK
+====================================================================================================
+[PASS] Legacy assertion removed: assert ce_vector["features"]["volume"] == 2500.0
+[PASS] Legacy assertion removed: assert ce_vector["features"]["oi"] == 3000.0
+[PASS] Legacy assertion removed: assert ce_vector["features"]["iv"] == 18.5
+
+====================================================================================================
+10. CANONICAL ASSERTION VERIFICATION
+====================================================================================================
+[PASS] Canonical assertion present: assert ce_vector["market_data"]["volume"] == 2500.0
+[PASS] Canonical assertion present: assert ce_vector["market_data"]["oi"] == 3000.0
+[PASS] Canonical assertion present: assert ce_vector["market_data"]["iv"] == 18.5
+
+====================================================================================================
+11. PRODUCTION INTEGRITY
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+EXPECTED SHA256=d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+ACTUAL SHA256  =d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+[PASS] Production unchanged.
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+EXPECTED SHA256=e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+ACTUAL SHA256  =e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+[PASS] Production unchanged.
+C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+EXPECTED SHA256=dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+ACTUAL SHA256  =dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+[PASS] Production unchanged.
+
+====================================================================================================
+12. SCOPE VERIFICATION
+====================================================================================================
+[PASS] Only test_layer4_features.py was modified.
+[PASS] feature_engine.py untouched.
+[PASS] feature_contract.py untouched.
+[PASS] feature_state.py untouched.
+[PASS] feature_service.py untouched.
+[PASS] EventBus untouched.
+[PASS] Layer 5 untouched.
+[PASS] Layer 6 untouched.
+[PASS] Layer 7 untouched.
+[PASS] No production duplication introduced.
+
+====================================================================================================
+13. P2-2 CONTRACT DETERMINATION
+====================================================================================================
+[CONFIRMED] Raw market fields have a canonical market_data location.
+[CONFIRMED] Production exposes volume under market_data.
+[CONFIRMED] Production exposes oi under market_data.
+[CONFIRMED] Production exposes iv under market_data.
+[CONFIRMED] Legacy test expected duplicate features.* raw fields.
+[CONFIRMED] Duplicate production fields are unnecessary.
+
+[PASS] Test contract standardized to market_data.volume.
+[PASS] Test contract standardized to market_data.oi.
+[PASS] Test contract standardized to market_data.iv.
+[PASS] No production code modified.
+[PASS] No duplicate raw market fields introduced.
+[PASS] P2-2 test-contract mismatch repaired.
+
+====================================================================================================
+14. PYTEST STATUS
+====================================================================================================
+[INFO] Pytest was NOT executed by this script.
+
+Run the dedicated Layer 4 pytest validation separately.
+
+Expected interpretation:
+  - P2-2-specific legacy features.* failures should disappear.
+  - Any remaining failures must be classified independently.
+  - Do NOT modify production merely because unrelated tests fail.
+
+====================================================================================================
+15. FINAL P2-2 STATUS
+====================================================================================================
+[CLOSED] P2-2 RAW MARKET FIELDS CONTRACT MISMATCH
+
+Canonical contract:
+  market_data.volume
+  market_data.oi
+  market_data.iv
+
+Repair type:
+  TEST-ONLY CONTRACT STANDARDIZATION
+
+Production modification:
+  NONE
+
+Duplicate production fields:
+  NONE
+
+Pytest:
+  NOT EXECUTED
+
+Next action:
+  Execute Layer 4 pytest validation.
+
+====================================================================================================
+16. FINAL HASHES
+====================================================================================================
+TEST PRE-FIX SHA256 : 2bbaad65cb5c5b40f4be4c7985b76ef2542ed83b332f03c620b14e19c9b6ca92
+TEST POST-FIX SHA256: d0ede21d0ceacc15426b82a52c41248ea74efc9bd533abcb71f32ab06c130fa4
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+SHA256=d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+SHA256=e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+SHA256=dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d

@@ -1,0 +1,98 @@
+====================================================================================
+ROMALA AI TRADING — P3-5.3B-R5 INDSTOCKS TOKEN REFRESH + EQUITY/F&O AUTHORIZATION
+====================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment  : C:\Users\Romala\algo_trading_v2\.env
+Report file  : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3b_r5_indstocks_token_refresh\P3_5_3B_R5_INDSTOCKS_TOKEN_REFRESH_20260815_122104.txt
+API base URL : https://api.indstocks.com
+====================================================================================
+1. TARGET VALIDATION
+====================================================================================
+[PASS] Project root exists: C:\Users\Romala\algo_trading_v2
+[PASS] .env exists: C:\Users\Romala\algo_trading_v2\.env
+====================================================================================
+2. NEW TOKEN CONFIGURATION
+====================================================================================
+[PASS] Fresh token supplied locally.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = c0b74457f8cb
+====================================================================================
+3. JWT EXPIRY FORENSICS
+====================================================================================
+iss = indmoney
+clientID = 64JDB
+partnerID = 18394
+tokenID = PRESENT
+iat = 1786776717
+exp = 1786843800
+CURRENT_EPOCH = 1786776664
+TOKEN_EXPIRY_UTC = 2026-08-16T01:30:00+00:00
+SECONDS_UNTIL_EXPIRY = 67136
+[PASS] JWT is currently valid.
+====================================================================================
+4. PROJECT ENVIRONMENT UPDATE
+====================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN written to project .env.
+[PASS] Token value not displayed.
+[PASS] Token value not written to report.
+====================================================================================
+5. READ-ONLY SAFETY BOUNDARY
+====================================================================================
+[PASS] GET requests only.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No WebSocket.
+[PASS] No database access.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] Zerodha untouched.
+====================================================================================
+6. GET /user/profile
+====================================================================================
+HTTP_STATUS = 401
+LATENCY_MS = 565.74
+[FAIL] /user/profile returned HTTP 401.
+====================================================================================
+7. GET /funds
+====================================================================================
+HTTP_STATUS = 401
+LATENCY_MS = 479.46
+[FAIL] /funds returned HTTP 401.
+====================================================================================
+8. GET /market/instruments?source=equity
+====================================================================================
+HTTP_STATUS = 403
+LATENCY_MS = 407.00
+CONTENT_TYPE = application/json; charset=utf-8
+[FAIL] Equity instrument master returned HTTP 403.
+====================================================================================
+9. GET /market/instruments?source=fno
+====================================================================================
+HTTP_STATUS = 403
+LATENCY_MS = 417.86
+CONTENT_TYPE = application/json; charset=utf-8
+[FAIL] F&O instrument master returned HTTP 403.
+====================================================================================
+10. FINAL AUTHORIZATION GATE
+====================================================================================
+[FAIL] /user/profile
+[FAIL] /funds
+[FAIL] Equity instrument master
+[FAIL] F&O instrument master
+
+TRADING SCOPE:
+[READY] Cash equity / stock instruments
+[READY] Stock options — CE / PE
+[READY] Index options — CE / PE
+[BLOCKED] Live order execution
+[BLOCKED] Order WebSocket
+[BLOCKED] Layer 9 broker routing
+
+[WARN] Authorization gate incomplete.
+Do NOT proceed to live orders.
+Do NOT modify Layer 9.
+====================================================================================
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3b_r5_indstocks_token_refresh\P3_5_3B_R5_INDSTOCKS_TOKEN_REFRESH_20260815_122104.txt

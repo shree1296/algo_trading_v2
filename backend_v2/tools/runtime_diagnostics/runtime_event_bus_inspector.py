@@ -1,3 +1,4 @@
+import logging
 from __future__ import annotations
 
 import gc
@@ -11,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 
+logger = logging.getLogger(__name__)
 REPORT_PATH = "backend_v2/debug_reports/runtime_event_bus_inspector.json"
 
 
@@ -94,7 +96,7 @@ def _extract_registrations(bus: Any) -> dict[str, Any]:
                 "repr": _safe_repr(d[k], 5000),
             }
     except Exception:
-        pass
+        logger.exception("P3-1: suppressed exception in runtime_event_bus_inspector.py:98 function=<module>")
 
     # common patterns for event buses: subscribers dict mapping event->callbacks
     for attr_name in ("_subscribers", "subscribers", "_callbacks", "callbacks", "_registry", "registry"):

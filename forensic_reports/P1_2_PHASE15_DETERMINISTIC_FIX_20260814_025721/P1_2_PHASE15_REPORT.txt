@@ -1,0 +1,91 @@
+====================================================================================================
+ROMALA AI TRADING — P1-2 PHASE 15
+DETERMINISTIC CURRENT-CONTRACT TEST ALIGNMENT
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Scope: P1-2 ONLY
+P1-3 excluded.
+Production modification: NONE
+[FOUND] backend_v2\tests\test_layer5_scanners.py
+[FOUND] backend_v2\tests\test_layer6_probability.py
+[FOUND] backend_v2\tests\test_layer7_signals.py
+[FOUND] backend_v2\tests\test_eventbus_integrity.py
+[FOUND] backend_v2\layer6_probability\probability_engine.py
+[FOUND] backend_v2\layer7_signals\entry_signal.py
+[BACKUP] backend_v2\tests\test_layer6_probability.py
+[BACKUP] backend_v2\tests\test_layer7_signals.py
+
+====================================================================================================
+IMPORT PATH VALIDATION
+====================================================================================================
+ENTRY_SIGNAL_IMPORT=PASS
+[REPLACED] Layer 6 calculate_probability() -> score_candidate()
+[AST PASS] backend_v2\tests\test_layer6_probability.py
+
+====================================================================================================
+ENTRY SIGNAL CONTRACT PROBE
+====================================================================================================
+PYTHONPATH=C:\Users\Romala\algo_trading_v2
+Probe exit code: 0
+BUY ACTION= BUY STRENGTH= 0.8025
+BUY RESULT= Signal(symbol='NIFTYCE22000', action='BUY', strength=0.8025, metadata={'probability_reason': 'Probability 78.0% >= 72.0% threshold', 'confidence_reason': 'Confidence 82.0% >= 75.0% threshold', 'brain_reason': 'Brain score 80.0 >= 45.0 minimum', 'directional_reason': 'Bullish alignment � regime=MOMENTUM_BULL, PCR=1.40 >= 0.7, features=0.82, scanner=0.79', 'action': 'BUY', 'regime': 'MOMENTUM_BULL', 'pcr': 1.4, 'feature_strength': 0.82, 'scanner_strength': 0.79, 'brain_score': 80.0, 'probability': 78.0, 'confidence': 82.0}, instrument=None, confirmed=False, trace_id=None, signal_version='1.0')
+SELL ACTION= SELL STRENGTH= 0.77
+SELL RESULT= Signal(symbol='BANKNIFTY', action='SELL', strength=0.77, metadata={'probability_reason': 'Probability 76.0% >= 72.0% threshold', 'confidence_reason': 'Confidence 80.0% >= 75.0% threshold', 'brain_reason': 'Brain score 80.0 >= 45.0 minimum', 'directional_reason': 'Bearish alignment � regime=MOMENTUM_BEAR, PCR=0.70 < 0.3', 'action': 'SELL', 'regime': 'MOMENTUM_BEAR', 'pcr': 0.7, 'feature_strength': 0.78, 'scanner_strength': 0.74, 'brain_score': 80.0, 'probability': 76.0, 'confidence': 80.0}, instrument=None, confirmed=False, trace_id=None, signal_version='1.0')
+ENTRY_SIGNAL_PROBE=PASS
+[REPLACED] Layer 7 BUY fixture with canonical brain_score.
+[REPLACED] Layer 7 SELL fixture with canonical brain_score.
+[AST PASS] backend_v2\tests\test_layer7_signals.py
+
+====================================================================================================
+FINAL STRUCTURAL VALIDATION
+====================================================================================================
+[AST PASS] backend_v2\tests\test_layer5_scanners.py
+[AST PASS] backend_v2\tests\test_layer6_probability.py
+[AST PASS] backend_v2\tests\test_layer7_signals.py
+[PASS] No direct Layer 6/7 constructors.
+[PASS] P1-3 unchanged.
+[PASS] Production source hashes unchanged.
+
+====================================================================================================
+TARGETED P1-2 PYTEST
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\venv\Scripts\python.exe -m pytest -vv -s C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer5_scanners.py C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+pytest exit code: 0
+backend_v2/tests/test_layer5_scanners.py::test_scanner_manager_emits_candidates PASSED
+backend_v2/tests/test_layer5_scanners.py::test_candidate_ranker_filters_and_sorts PASSED
+backend_v2/tests/test_layer5_scanners.py::test_candidate_ranker_default_max_candidates_is_100 PASSED
+backend_v2/tests/test_layer5_scanners.py::test_scanner_registry_emits_fair_value_gap_candidate_when_thresholds_met PASSED
+PASSED
+backend_v2/tests/test_layer5_scanners.py::test_scanner_manager_replaces_duplicate_candidates_by_symbol PASSED
+backend_v2/tests/test_layer5_scanners.py::test_runtime_initialization_registers_layer5_services PASSED
+PASSED
+backend_v2/tests/test_layer6_probability.py::test_probability_engine_calculates_probability PASSED
+backend_v2/tests/test_layer6_probability.py::test_confidence_engine_calculates_confidence PASSED
+backend_v2/tests/test_layer6_probability.py::test_probability_manager_publishes_probability_event PASSED
+backend_v2/tests/test_layer6_probability.py::test_runtime_initialization_registers_layer6_services PASSED
+backend_v2/tests/test_layer6_probability.py::test_dependency_container_providers PASSED
+backend_v2/tests/test_layer7_signals.py::test_entry_signal_generates_buy PASSED
+backend_v2/tests/test_layer7_signals.py::test_entry_signal_generates_sell PASSED
+backend_v2/tests/test_layer7_signals.py::test_entry_signal_rejects_low_reward_trade PASSED
+backend_v2/tests/test_layer7_signals.py::test_exit_signal_generates_exit PASSED
+backend_v2/tests/test_layer7_signals.py::test_exit_signal_generates_hold PASSED
+backend_v2/tests/test_layer7_signals.py::test_risk_filter_rejects_low_quality_payload PASSED
+backend_v2/tests/test_layer7_signals.py::test_confirmation_engine_requires_alignment PASSED
+backend_v2/tests/test_layer7_signals.py::test_signal_engine_generates_signal PASSED
+backend_v2/tests/test_layer7_signals.py::test_signal_manager_subscribes_and_publishes PASSED
+backend_v2/tests/test_layer7_signals.py::test_runtime_initialization_registers_layer7_services PASSED
+backend_v2/tests/test_layer7_signals.py::test_dependency_container_providers PASSED
+============================= 24 passed in 13.04s =============================
+[PASS] P1-3 unchanged after pytest.
+[PASS] Production source hashes unchanged.
+
+====================================================================================================
+P1-2 PHASE 15 FINAL DECISION
+====================================================================================================
+P1-2 RESULT: CLOSED
+DI migration: CLOSED
+Layer 6 current API alignment: PASS
+Layer 7 EntrySignal fixture alignment: PASS
+Layer 5 unchanged.
+P1-3 unchanged.
+Production unchanged.

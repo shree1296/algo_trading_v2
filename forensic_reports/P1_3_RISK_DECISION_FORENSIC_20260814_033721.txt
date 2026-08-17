@@ -1,0 +1,79 @@
+====================================================================================================
+ROMALA AI TRADING — P1-3 RISK DECISION FORENSIC
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 20260814_033721
+
+MODE: READ-ONLY RUNTIME FORENSICS
+
+Production modification: NONE
+Test modification: NONE
+EventBus modification: NONE
+RiskManager modification: NONE
+RiskEngine modification: NONE
+ExecutionManager modification: NONE
+Pytest execution: NONE
+
+[PASS] LifecycleManager bootstrap completed.
+
+FEATURE VECTOR PAYLOAD:
+{
+  "feature_metadata": {
+    "completeness_score": 100.0,
+    "feature_available": true,
+    "feature_state": "READY",
+    "feature_strength": 0.85,
+    "history_status": "READY"
+  },
+  "feature_state": "READY",
+  "features": {
+    "completeness_score": 100.0,
+    "feature_state": "READY",
+    "feature_strength": 0.85
+  },
+  "market_data": {},
+  "metadata": {
+    "completeness_score": 100.0,
+    "feature_available": true,
+    "feature_state": "READY",
+    "feature_strength": 0.85
+  },
+  "symbol": "P1_3_TEST_SYMBOL",
+  "timestamp": "2026-07-10T12:00:00",
+  "underlying": "NIFTY"
+}
+
+====================================================================================================
+EVENT COUNTS
+====================================================================================================
+SCANNER_CANDIDATE_EVENT: 0
+PROBABILITY_UPDATED_EVENT: 0
+SIGNAL_GENERATED_EVENT: 0
+RISK_APPROVED_EVENT: 0
+RISK_BLOCKED_EVENT: 0
+EXECUTION_CREATED_EVENT: 0
+AUTO_TRADING_BLOCKED_EVENT: 0
+
+====================================================================================================
+LAYER 8 RISK DECISION
+====================================================================================================
+
+RISK STATUS: NO RISK DECISION EVENT CAPTURED
+
+This is itself a P1-3 wiring/runtime failure.
+
+====================================================================================================
+DOWNSTREAM DETERMINATION
+====================================================================================================
+
+[EXPECTED] No RISK_APPROVED_EVENT because Layer 8 blocked the signal.
+
+EXECUTION_CREATED_EVENT count = 0
+
+====================================================================================================
+P1-3 FORENSIC CLASSIFICATION
+====================================================================================================
+
+CLASSIFICATION: NO RISK DECISION EVENT
+
+Layer 8 runtime/wiring investigation required.

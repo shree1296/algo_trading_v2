@@ -1,0 +1,78 @@
+====================================================================================================
+ROMALA AI TRADING — P3-5.2B INDSTOCKS ADAPTER FOUNDATION
+====================================================================================================
+
+Project root : C:\Users\Romala\algo_trading_v2
+Adapter root : C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks
+
+SAFETY
+------
+No API request.
+No token read.
+No order.
+No WebSocket.
+No database access.
+No Layer 5/6/7 modification.
+No Layer 9 modification.
+Zerodha untouched.
+
+CREATED FILES
+-------------
+backend_v2\broker\indstocks\__init__.py
+backend_v2\broker\indstocks\client.py
+backend_v2\broker\indstocks\auth.py
+backend_v2\broker\indstocks\market_data.py
+backend_v2\broker\indstocks\portfolio.py
+backend_v2\broker\indstocks\instruments.py
+backend_v2\broker\indstocks\orders.py
+backend_v2\broker\indstocks\error_mapper.py
+backend_v2\broker\indstocks\rate_limiter.py
+backend_v2\broker\indstocks\retry_policy.py
+backend_v2\broker\indstocks\session_manager.py
+backend_v2\broker\indstocks\websocket.py
+
+STATIC VALIDATION
+-----------------
+[PASS] backend_v2\broker\indstocks\__init__.py SHA256=938b1228ba5952cc5f911525cf8918c3fd0cec2ed414cf8884531f751b5752d4
+[PASS] backend_v2\broker\indstocks\auth.py SHA256=85334b727a7407ca72003af61e4b661cdb6a872cb5a4f998f879a7b2a8dcdd97
+[PASS] backend_v2\broker\indstocks\client.py SHA256=ca74abc04a5b31f452896e3a390534b418933b56a66adb2c9244b03c1e1ff50c
+[PASS] backend_v2\broker\indstocks\error_mapper.py SHA256=6cad61a7af08e8b747b2f81bd41c6eb5766a71f043947020dd125ac3bdd93a28
+[PASS] backend_v2\broker\indstocks\instruments.py SHA256=36ecc48beba44536d6778b4d6651f245f234c365eadfcecf65ef0e8c5c81db08
+[PASS] backend_v2\broker\indstocks\market_data.py SHA256=e24c3a376a8ee888abdf52b4302d527d54ee6954fd7799ad3b3b26a7f50f0d89
+[PASS] backend_v2\broker\indstocks\orders.py SHA256=b7cb3c60fa61de34093af8c36abb77985faa777e67c0b4735e7d7d00732d683f
+[PASS] backend_v2\broker\indstocks\portfolio.py SHA256=dd26ed28e21abc86eaf711519a46933eb328605507457685fbbd3cf9f85cca0d
+[PASS] backend_v2\broker\indstocks\rate_limiter.py SHA256=86f64fe33571529082c5a0ca433ebdb13fd23014415e85fd30b1ccfbf07fd80e
+[PASS] backend_v2\broker\indstocks\retry_policy.py SHA256=b65794fd0a1244d58b56ac8a8111508ef2bb143801b3536d64deb9e35c3d8618
+[PASS] backend_v2\broker\indstocks\session_manager.py SHA256=1da92534e6448cb2a96aefa791e533eee040f88a079d689efc5eb0c11a3ff239
+[PASS] backend_v2\broker\indstocks\websocket.py SHA256=762272d873edb3005895268b07b1b4d5669a069c9607ffea9ea722303c5fa416
+
+INDSTOCKS CAPABILITY STATUS
+----------------------------
+[PASS] /user/profile — verified in P3-5.1
+[PASS] /funds — verified in P3-5.1
+[READY] /market/quotes/full — adapter foundation
+[READY] /market/quotes/ltp — adapter foundation
+[READY] /market/quotes/mkt — adapter foundation
+[READY] /market/instruments — adapter foundation
+[READY] /portfolio/holdings — adapter foundation
+[READY] /portfolio/positions — adapter foundation
+[BLOCKED] POST /order — P3-5.5
+[BLOCKED] POST /order/modify — P3-5.5
+[BLOCKED] POST /order/cancel — P3-5.5
+[BLOCKED] Price WebSocket — P3-5.4
+[BLOCKED] Order WebSocket — P3-5.6
+[BLOCKED] Option-chain dependency — INDstocks docs mark it Coming Soon
+
+ARCHITECTURE
+------------
+[PASS] INDstocks isolated under broker/indstocks.
+[PASS] Zerodha retained.
+[PASS] Layer 9 untouched.
+[PASS] Broker-specific translation isolated.
+
+P3-5.2B STATUS: COMPLETE
+INDSTOCKS ADAPTER FOUNDATION CREATED
+NEXT: P3-5.2C STATIC ADAPTER CONTRACT VALIDATION
+
+Generated UTC: 2026-08-14T15:03:04.062502+00:00
+Report: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_2b_indstocks_adapter_foundation\P3_5_2B_INDSTOCKS_ADAPTER_FOUNDATION_20260814_203304.txt

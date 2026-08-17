@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "phase": "P3-4.7R3",
+  "previous_failure": "Incorrect expectation of 10 disposable records; runtime fixture creates 8.",
+  "production_database_write": false,
+  "pytest": false,
+  "broker": false,
+  "eventbus": false,
+  "pre_change_hashes": {
+    "production_repository": "6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa",
+    "monitoring_repository": "c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b",
+    "promotion_manager": "8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2",
+    "monitoring_manager": "6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896",
+    "database": "79a64364aee142e3c9f8dc07b7b87845b70807d532e2c4d6f0bf36e445c2c40c"
+  },
+  "post_change_hashes": {
+    "production_repository": "2251b1116fee71641791e2bd04be39a7e23addf9e2a3c8eb8072c2e1a9ff6620",
+    "monitoring_repository": "35cb7972277ff8334d2b6df6458da8730feb09554c5c584d5e8fb55b4778556f",
+    "promotion_manager": "8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2",
+    "monitoring_manager": "6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896",
+    "database": "79a64364aee142e3c9f8dc07b7b87845b70807d532e2c4d6f0bf36e445c2c40c"
+  },
+  "corrected_assertion": {
+    "previous_expected_total": 10,
+    "correct_expected_total": 8,
+    "reason": "2 PRODUCTION_MODELS + 2 ACTIVE_MODEL + 1 MODEL_HISTORY + 1 ROLLBACK_HISTORY + 2 MONITORING_SNAPSHOT = 8"
+  },
+  "namespace_counts": {
+    "ACTIVE_MODEL": 2,
+    "MODEL_HISTORY": 1,
+    "MONITORING_SNAPSHOT": 2,
+    "PRODUCTION_MODELS": 2,
+    "ROLLBACK_HISTORY": 1
+  },
+  "production_database_unchanged": true,
+  "safety": {
+    "production_database_modified": false,
+    "production_data_inserted": false,
+    "production_data_updated": false,
+    "production_data_deleted": false,
+    "pytest": false,
+    "broker": false,
+    "eventbus": false,
+    "layer5": false,
+    "layer6": false,
+    "layer7": false
+  }
+}

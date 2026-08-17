@@ -1,0 +1,117 @@
+
+====================================================================================================
+ROMALA AI TRADING — P2-4 EVIDENCE-GATED REPAIR
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T12:55:10.164563
+MODE: GUARDED TEST-CONTRACT REPAIR
+Production modification: NONE
+Pytest execution: NONE
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+SHA256=70bf73f8a7b985697ea61607bab33608466c95921321b17339bfe6fc0b2403d3
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py
+SHA256=82d8350df14140521e2dec0b8ca2ae0c6640a29ff6bf8ba6bc8ce06c79916d76
+
+====================================================================================================
+2. PRODUCTION SIGNAL CONTRACT
+====================================================================================================
+minimum_entry_probability = 55.0
+minimum_brain_score = 50.0
+minimum_confidence = 50.0
+[PASS] Production brain-score threshold discovered from SignalEngine.
+
+====================================================================================================
+3. ACTIVE PRODUCTION GATE
+====================================================================================================
+[PASS] Production entry gate requires probability AND brain_score AND confidence.
+[PRODUCTION SAFETY] No production changes permitted by this script.
+
+====================================================================================================
+4. TEST DISCOVERY
+====================================================================================================
+FOUND TEST: canonical_services() line 58
+  60:     return {'scanner_manager': registry.get('scanner_manager'), 'probability_engine': registry.get('probability_engine'), 'probability_manager': registry.get('probability_manager'), 'signal_engine': registry.get('signal_engine'), 'signal_manager': registry.get('signal_manager')}
+FOUND TEST: test_entry_signal_generates_buy() line 66
+  66: def test_entry_signal_generates_buy(probability_payload):
+  67:     payload = dict(probability_payload)
+  68:     payload["brain_score"] = 80.0
+  69:     payload.setdefault("metadata", {})["brain_score"] = 80.0
+  74:     assert signal.action == 'BUY'
+FOUND TEST: test_entry_signal_generates_sell() line 76
+  81:         "win_probability": 76.0,
+  82:         "confidence": 80.0,
+  83:         "probability": 76.0,
+  84:         "brain_score": 80.0,
+  90:             "brain_score": 80.0,
+  97:     assert signal.action == 'SELL'
+FOUND TEST: test_entry_signal_rejects_low_reward_trade() line 99
+  101:     payload = {'symbol': 'NIFTY', 'win_probability': 72.0, 'confidence': 75.0, 'metadata': {'expected_rr': 1.0, 'regime': 'MOMENTUM_BULL', 'feature_strength': 0.8, 'scanner_strength': 0.78}}
+  103:     assert signal.action == 'NEUTRAL'
+FOUND TEST: test_signal_engine_generates_signal() line 130
+  131:     probability_payload,
+  138:     assert engine is not None
+  140:     assert getattr(
+  146:     assert getattr(
+FOUND TEST: test_signal_manager_subscribes_and_publishes() line 153
+  154:     probability_payload,
+  165:     assert manager is not None
+  166:     assert signal_engine is not None
+  168:     assert (
+FOUND TEST: test_runtime_initialization_registers_layer7_services() line 178
+  189:     assert signal_engine is not None
+  190:     assert signal_manager is not None
+FOUND TEST: test_dependency_container_providers() line 193
+  204:     assert signal_manager is not None
+  205:     assert signal_engine is not None
+  207:     assert (
+
+====================================================================================================
+5. FIXTURE VALUE ANALYSIS
+====================================================================================================
+brain_score assignments:
+  payload[brain_score] = 80.0 at line 68
+probability assignments:
+  [NONE]
+win_probability assignments:
+  [NONE]
+confidence assignments:
+  [NONE]
+
+====================================================================================================
+6. BUY ASSERTION ANALYSIS
+====================================================================================================
+BUY ASSERTION line 74: assert signal.action == 'BUY'
+
+====================================================================================================
+7. EVIDENCE-GATED DETERMINATION
+====================================================================================================
+BUY test brain-score values discovered:
+  test_entry_signal_generates_buy: brain_score=80.0
+[PASS] BUY fixture brain_score satisfies the current production threshold.
+[DETERMINATION] P2-4 CANNOT BE CLOSED AS A LOW-BRAIN-SCORE FIXTURE ISSUE.
+[SAFE ACTION] No test modification performed.
+
+====================================================================================================
+8. GUARDED REPAIR
+====================================================================================================
+[PASS] Test file unchanged.
+TEST SHA256=70bf73f8a7b985697ea61607bab33608466c95921321b17339bfe6fc0b2403d3
+
+====================================================================================================
+9. PRODUCTION INTEGRITY
+====================================================================================================
+signal_engine.py SHA256=82d8350df14140521e2dec0b8ca2ae0c6640a29ff6bf8ba6bc8ce06c79916d76
+[PASS] Production SignalEngine was not modified.
+
+====================================================================================================
+10. FINAL STATUS
+====================================================================================================
+[OPEN] P2-4 — INSUFFICIENT EVIDENCE FOR A SAFE FIX.
+Current evidence does not justify changing the production gate or weakening the test.
+
+Pytest: NOT EXECUTED
+Report: C:\Users\Romala\algo_trading_v2\forensic_reports\P2_4_EVIDENCE_GATED_REPAIR_20260814_125510.txt

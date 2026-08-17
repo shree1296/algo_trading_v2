@@ -1,3 +1,4 @@
+import logging
 from __future__ import annotations
 
 import gc
@@ -10,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 
+logger = logging.getLogger(__name__)
 REPORT_PATH = "backend_v2/debug_reports/runtime_object_graph.json"
 
 TARGET_CLASS_QUALIFIERS = {
@@ -144,7 +146,7 @@ def main() -> None:
             limit = int(env_limit)
             instances = instances[: max(1, limit)]
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in runtime_object_graph.py:148 function=<module>")
 
     payload: dict[str, Any] = {
         "generated_at_epoch": time.time(),

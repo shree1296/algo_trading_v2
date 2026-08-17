@@ -1,0 +1,89 @@
+{
+  "audit": "P3-4.6",
+  "status": "PASS",
+  "timestamp_utc": "2026-08-14T13:47:54.693558+00:00",
+  "repository_root": "C:\\Users\\Romala\\algo_trading_v2",
+  "backend_root": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2",
+  "canonical_database": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\storage\\predictions.db",
+  "backup_database": "C:\\Users\\Romala\\algo_trading_v2\\forensic_reports\\p3_4_6_production_schema_migration\\backups\\predictions_pre_p3_4_6_20260814_134754.db",
+  "backup_sha256": "f2b4fd8100e180948fc97af4fa489b37ad0eacaf4f91701a7e40dd5dfb91efdf",
+  "database_before": {
+    "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\storage\\predictions.db",
+    "sha256": "f2b4fd8100e180948fc97af4fa489b37ad0eacaf4f91701a7e40dd5dfb91efdf",
+    "tables": [
+      "AI_FEATURE_HISTORY",
+      "AI_FEATURE_SNAPSHOTS",
+      "sqlite_sequence"
+    ],
+    "table_counts": {
+      "AI_FEATURE_HISTORY": 2128,
+      "AI_FEATURE_SNAPSHOTS": 392
+    },
+    "journal_mode": "delete",
+    "user_version": 0
+  },
+  "database_after": {
+    "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\storage\\predictions.db",
+    "sha256": "79a64364aee142e3c9f8dc07b7b87845b70807d532e2c4d6f0bf36e445c2c40c",
+    "tables": [
+      "AI_FEATURE_HISTORY",
+      "AI_FEATURE_SNAPSHOTS",
+      "repository_records",
+      "sqlite_sequence"
+    ],
+    "table_counts": {
+      "AI_FEATURE_HISTORY": 2128,
+      "AI_FEATURE_SNAPSHOTS": 392,
+      "repository_records": 0
+    },
+    "journal_mode": "delete",
+    "user_version": 0
+  },
+  "production_source_hashes_before": {
+    "production_repository_sha256": "6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa",
+    "monitoring_repository_sha256": "c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b",
+    "promotion_manager_sha256": "8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2",
+    "monitoring_manager_sha256": "6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896"
+  },
+  "production_source_hashes_after": {
+    "production_repository_sha256": "6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa",
+    "monitoring_repository_sha256": "c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b",
+    "promotion_manager_sha256": "8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2",
+    "monitoring_manager_sha256": "6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896"
+  },
+  "authorized_schema": {
+    "table": "repository_records",
+    "columns": [
+      "id",
+      "namespace",
+      "sequence_no",
+      "created_at",
+      "model_id",
+      "version_id",
+      "record_type",
+      "payload_json"
+    ],
+    "indexes": [
+      "idx_repository_records_model_id",
+      "idx_repository_records_namespace_created",
+      "idx_repository_records_namespace_sequence",
+      "idx_repository_records_version_id"
+    ]
+  },
+  "repository_records_row_count": 0,
+  "existing_tables_preserved": true,
+  "existing_row_counts_preserved": true,
+  "sqlite_integrity_check": "ok",
+  "repository_methods_executed": false,
+  "repository_instantiated": false,
+  "production_data_inserted": false,
+  "production_data_updated": false,
+  "production_data_deleted": false,
+  "pytest_executed": false,
+  "broker_connected": false,
+  "eventbus_used": false,
+  "layer5_modified": false,
+  "layer6_modified": false,
+  "layer7_modified": false,
+  "next_gate": "P3-4.7 \u2014 ProductionRepository durable implementation"
+}

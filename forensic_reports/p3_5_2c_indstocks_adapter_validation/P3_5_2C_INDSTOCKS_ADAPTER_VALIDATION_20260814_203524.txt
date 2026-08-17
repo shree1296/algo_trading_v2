@@ -1,0 +1,62 @@
+====================================================================================================
+ROMALA AI TRADING — P3-5.2C INDSTOCKS ADAPTER STATIC CONTRACT VALIDATION
+====================================================================================================
+
+Project root : C:\Users\Romala\algo_trading_v2
+Adapter root : C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks
+Generated UTC: 2026-08-14T15:05:24.084799+00:00
+
+RESULT
+------
+PASS COUNT    : 131
+WARNING COUNT : 6
+FAIL COUNT    : 0
+STATUS        : PASS
+
+DOCUMENTED ENDPOINT CONTRACT
+-----------------------------
+auth_profile: GET /user/profile
+funds: GET /funds
+full_quotes: GET /market/quotes/full
+ltp: GET /market/quotes/ltp
+market_depth: GET /market/quotes/mkt
+instruments: GET /market/instruments
+holdings: GET /portfolio/holdings
+positions: GET /portfolio/positions
+place_order: POST /order
+modify_order: POST /order/modify
+cancel_order: POST /order/cancel
+order_book: GET /order-book
+trade_book: GET /trade-book
+
+WEBSOCKET CONTRACT
+------------------
+price: wss://ws-prices.indstocks.com/api/v1/ws/prices
+orders: wss://ws-order-updates.indstocks.com/api/v1/ws/trades
+
+FAILURES
+--------
+[NONE]
+
+WARNINGS
+--------
+[WARN] No explicit example of SEGMENT_INSTRUMENTTOKEN found.
+[WARN] security_id not explicitly referenced in instruments.py; resolver belongs to P3-5.3.
+[WARN] Order endpoint reference present: /order; execution remains blocked.
+[WARN] Order endpoint reference present: /order/modify; execution remains blocked.
+[WARN] Order endpoint reference present: /order/cancel; execution remains blocked.
+[WARN] Generic POST capability exists in client.py; this is acceptable only as an unused future boundary.
+
+ARCHITECTURE DECISION
+---------------------
+[PASS] INDstocks remains isolated.
+[PASS] Zerodha remains separate.
+[PASS] Layer 9 remains broker-agnostic.
+[PASS] No live order execution.
+[PASS] No live WebSocket connection.
+[PASS] No database access.
+
+P3-5.2C STATUS: COMPLETE
+
+NEXT:
+P3-5.3A — CONTROLLED INDSTOCKS INSTRUMENT MASTER READ

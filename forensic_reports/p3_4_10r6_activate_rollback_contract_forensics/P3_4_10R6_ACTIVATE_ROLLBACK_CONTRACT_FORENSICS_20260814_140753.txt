@@ -1,0 +1,397 @@
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[PASS] C:\Users\Romala\algo_trading_v2
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\storage\predictions.db
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\storage\monitoring_repository.py
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+
+====================================================================================================
+2. SOURCE / DATABASE IMMUTABILITY SNAPSHOT
+====================================================================================================
+PRE-TEST SHA256:
+{
+  "production_repository": "2251b1116fee71641791e2bd04be39a7e23addf9e2a3c8eb8072c2e1a9ff6620",
+  "monitoring_repository": "35cb7972277ff8334d2b6df6458da8730feb09554c5c584d5e8fb55b4778556f",
+  "promotion_manager": "8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2",
+  "monitoring_manager": "6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896",
+  "database": "79a64364aee142e3c9f8dc07b7b87845b70807d532e2c4d6f0bf36e445c2c40c"
+}
+
+====================================================================================================
+3. SOURCE STATIC VALIDATION
+====================================================================================================
+[PASS] production_repository.py compiles.
+[PASS] monitoring_repository.py compiles.
+[PASS] promotion_manager.py compiles.
+[PASS] monitoring_manager.py compiles.
+
+====================================================================================================
+4. PRODUCTIONREPOSITORY ACTIVATE_MODEL SOURCE FORENSICS
+====================================================================================================
+    def activate_model(
+        self,
+        model_id: str,
+    ) -> dict[str, Any] | None:
+
+        with self._lock:
+
+            models = self.list(
+                "PRODUCTION_MODELS"
+            )
+
+            latest = (
+                models[-1]
+                if models
+                else None
+            )
+
+            if (
+                not latest
+                or latest.get("model_id") != model_id
+            ):
+                model = None
+
+                for candidate in reversed(models):
+
+                    if (
+                        candidate.get("model_id")
+                        == model_id
+                    ):
+                        model = candidate
+                        break
+
+                if model is None:
+                    return None
+
+            else:
+                model = latest
+
+            self.save(
+                "ACTIVE_MODEL",
+                model,
+            )
+
+            self.save(
+                "MODEL_HISTORY",
+                {
+                    "action": "activate",
+                    "model": model,
+                },
+            )
+
+            return model
+
+ROLLBACK IMPLEMENTATION:
+    def rollback(
+        self,
+        version_id: str,
+    ) -> dict[str, Any] | None:
+
+        with self._lock:
+
+            history = self.list(
+                "MODEL_HISTORY"
+            )
+
+            for entry in reversed(history):
+
+                model = entry.get("model")
+
+                if (
+                    model
+                    and model.get("version_id")
+                    == version_id
+                ):
+                    self.save(
+                        "ACTIVE_MODEL",
+                        model,
+                    )
+
+                    self.save(
+                        "ROLLBACK_HISTORY",
+                        {
+                            "action": "rollback",
+                            "version": version_id,
+                        },
+                    )
+
+                    return model
+
+            return None
+
+====================================================================================================
+5. ACTIVATE_MODEL CONTRACT CLASSIFICATION
+====================================================================================================
+ACTIVATE_MODEL CLASSIFICATIONS:
+[
+  "PRODUCTION_MODELS_REFERENCED",
+  "MODEL_HISTORY_REFERENCED",
+  "ACTIVE_MODEL_REFERENCED",
+  "MODEL_ID_REFERENCED",
+  "SAVE_OPERATION_PRESENT",
+  "LIST_OPERATION_PRESENT"
+]
+
+====================================================================================================
+6. CANONICAL DATABASE SAFETY GATE
+====================================================================================================
+[PASS] Canonical repository_records = 0.
+[PASS] Canonical SQLite integrity_check = ok.
+
+====================================================================================================
+7. DISPOSABLE DATABASE PREPARATION
+====================================================================================================
+[PASS] Disposable DB created: C:\Users\Romala\AppData\Local\Temp\romala_p3_4_10r6_3xhz_1iy\predictions_runtime.db
+
+====================================================================================================
+8. ENVIRONMENT DATABASE-PATH ISOLATION
+====================================================================================================
+[PASS] ROMALA_REPOSITORY_DB_PATH set.
+[INFO] Runtime DB = C:\Users\Romala\AppData\Local\Temp\romala_p3_4_10r6_3xhz_1iy\predictions_runtime.db
+
+====================================================================================================
+9. ACTUAL PRODUCTIONREPOSITORY INSTANTIATION
+====================================================================================================
+[PASS] Actual ProductionRepository instantiated.
+
+====================================================================================================
+10. CONTROLLED MODEL CANDIDATE SAVE
+====================================================================================================
+SAVE RESULT:
+{
+  "model_id": "P3_4_10R6_MODEL_A",
+  "version_id": "P3_4_10R6_VERSION_A",
+  "record_type": "MODEL",
+  "model": {
+    "model_id": "P3_4_10R6_MODEL_A",
+    "version_id": "P3_4_10R6_VERSION_A"
+  }
+}
+[PASS] PRODUCTION_MODELS candidate saved.
+
+====================================================================================================
+11. ACTUAL activate_model() RUNTIME
+====================================================================================================
+ACTIVATE_MODEL RESULT:
+{
+  "model_id": "P3_4_10R6_MODEL_A",
+  "version_id": "P3_4_10R6_VERSION_A",
+  "record_type": "MODEL",
+  "model": {
+    "model_id": "P3_4_10R6_MODEL_A",
+    "version_id": "P3_4_10R6_VERSION_A"
+  }
+}
+[PASS] activate_model(model_id) returned a model.
+
+====================================================================================================
+12. NAMESPACE FORENSICS AFTER ACTIVATE_MODEL
+====================================================================================================
+NAMESPACE COUNTS:
+{
+  "PRODUCTION_MODELS": 1,
+  "ACTIVE_MODEL": 1,
+  "MODEL_HISTORY": 1
+}
+ALL REPOSITORY RECORDS:
+[
+  {
+    "id": 1,
+    "namespace": "PRODUCTION_MODELS",
+    "sequence_no": 1,
+    "created_at": "2026-08-14T14:07:53.512921+00:00",
+    "model_id": "P3_4_10R6_MODEL_A",
+    "version_id": "P3_4_10R6_VERSION_A",
+    "record_type": "MODEL",
+    "payload": {
+      "model_id": "P3_4_10R6_MODEL_A",
+      "version_id": "P3_4_10R6_VERSION_A",
+      "record_type": "MODEL",
+      "model": {
+        "model_id": "P3_4_10R6_MODEL_A",
+        "version_id": "P3_4_10R6_VERSION_A"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "namespace": "ACTIVE_MODEL",
+    "sequence_no": 1,
+    "created_at": "2026-08-14T14:07:53.538920+00:00",
+    "model_id": "P3_4_10R6_MODEL_A",
+    "version_id": "P3_4_10R6_VERSION_A",
+    "record_type": "MODEL",
+    "payload": {
+      "model_id": "P3_4_10R6_MODEL_A",
+      "version_id": "P3_4_10R6_VERSION_A",
+      "record_type": "MODEL",
+      "model": {
+        "model_id": "P3_4_10R6_MODEL_A",
+        "version_id": "P3_4_10R6_VERSION_A"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "namespace": "MODEL_HISTORY",
+    "sequence_no": 1,
+    "created_at": "2026-08-14T14:07:53.541921+00:00",
+    "model_id": null,
+    "version_id": null,
+    "record_type": null,
+    "payload": {
+      "action": "activate",
+      "model": {
+        "model_id": "P3_4_10R6_MODEL_A",
+        "version_id": "P3_4_10R6_VERSION_A",
+        "record_type": "MODEL",
+        "model": {
+          "model_id": "P3_4_10R6_MODEL_A",
+          "version_id": "P3_4_10R6_VERSION_A"
+        }
+      }
+    }
+  }
+]
+
+====================================================================================================
+13. MODEL_HISTORY STRUCTURE FORENSICS
+====================================================================================================
+MODEL_HISTORY READBACK:
+[
+  {
+    "action": "activate",
+    "model": {
+      "model_id": "P3_4_10R6_MODEL_A",
+      "version_id": "P3_4_10R6_VERSION_A",
+      "record_type": "MODEL",
+      "model": {
+        "model_id": "P3_4_10R6_MODEL_A",
+        "version_id": "P3_4_10R6_VERSION_A"
+      }
+    }
+  }
+]
+[PASS] MODEL_HISTORY contains records.
+MATCHING MODEL_HISTORY ENTRIES:
+[
+  {
+    "action": "activate",
+    "model": {
+      "model_id": "P3_4_10R6_MODEL_A",
+      "version_id": "P3_4_10R6_VERSION_A",
+      "record_type": "MODEL",
+      "model": {
+        "model_id": "P3_4_10R6_MODEL_A",
+        "version_id": "P3_4_10R6_VERSION_A"
+      }
+    }
+  }
+]
+[PASS] MODEL_HISTORY contains the exact rollback-compatible model structure.
+
+====================================================================================================
+14. ACTIVE_MODEL FORENSICS
+====================================================================================================
+ACTIVE_MODEL RECORDS:
+[
+  {
+    "model_id": "P3_4_10R6_MODEL_A",
+    "version_id": "P3_4_10R6_VERSION_A",
+    "record_type": "MODEL",
+    "model": {
+      "model_id": "P3_4_10R6_MODEL_A",
+      "version_id": "P3_4_10R6_VERSION_A"
+    }
+  }
+]
+[PASS] ACTIVE_MODEL persisted.
+
+====================================================================================================
+15. ACTUAL ROLLBACK RUNTIME
+====================================================================================================
+ROLLBACK RESULT:
+{
+  "model_id": "P3_4_10R6_MODEL_A",
+  "version_id": "P3_4_10R6_VERSION_A",
+  "record_type": "MODEL",
+  "model": {
+    "model_id": "P3_4_10R6_MODEL_A",
+    "version_id": "P3_4_10R6_VERSION_A"
+  }
+}
+[PASS] rollback() resolved the activated version.
+
+====================================================================================================
+16. ROLLBACK_HISTORY FORENSICS
+====================================================================================================
+ROLLBACK_HISTORY:
+[
+  {
+    "action": "rollback",
+    "version": "P3_4_10R6_VERSION_A"
+  }
+]
+[PASS] ROLLBACK_HISTORY persisted.
+
+====================================================================================================
+17. POST-ROLLBACK ACTIVE_MODEL VERIFICATION
+====================================================================================================
+LATEST ACTIVE_MODEL:
+{
+  "model_id": "P3_4_10R6_MODEL_A",
+  "version_id": "P3_4_10R6_VERSION_A",
+  "record_type": "MODEL",
+  "model": {
+    "model_id": "P3_4_10R6_MODEL_A",
+    "version_id": "P3_4_10R6_VERSION_A"
+  }
+}
+[PASS] ACTIVE_MODEL reflects rollback state.
+
+====================================================================================================
+18. FRESH-PROCESS RESTART VERIFICATION
+====================================================================================================
+FRESH PROCESS STDOUT:
+"{\"ACTIVE_MODEL\": 2, \"MODEL_HISTORY\": 1, \"PRODUCTION_MODELS\": 1, \"ROLLBACK_HISTORY\": 1}"
+[PASS] Fresh-process repository instantiation succeeded.
+
+====================================================================================================
+19. DISPOSABLE SQLITE INTEGRITY
+====================================================================================================
+[PASS] Disposable SQLite integrity_check = ok.
+
+====================================================================================================
+20. PRODUCTION IMMUTABILITY VERIFICATION
+====================================================================================================
+[PASS] production_repository SHA256 unchanged.
+[PASS] monitoring_repository SHA256 unchanged.
+[PASS] promotion_manager SHA256 unchanged.
+[PASS] monitoring_manager SHA256 unchanged.
+[PASS] database SHA256 unchanged.
+
+====================================================================================================
+P3-4.10R6 FINAL FORENSIC CLASSIFICATION
+====================================================================================================
+[PASS] activate_model() creates rollback-compatible MODEL_HISTORY.
+[PASS] rollback(version_id) resolves activated model.
+[PASS] ROLLBACK_HISTORY persistence verified.
+[PASS] Fresh-process persistence verified.
+P3-4.10R6 STATUS: ROLLBACK_CONTRACT_VERIFIED
+NO CANONICAL DATABASE WRITE
+NO PRODUCTION SOURCE MODIFICATION
+
+====================================================================================================
+22. FINAL IMMUTABILITY HASH CHECK
+====================================================================================================
+[PASS] production_repository unchanged.
+[PASS] monitoring_repository unchanged.
+[PASS] promotion_manager unchanged.
+[PASS] monitoring_manager unchanged.
+[PASS] database unchanged.
+[PASS] Disposable database cleaned up.

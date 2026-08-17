@@ -1,0 +1,51 @@
+{
+  "phase": "P3-4.8",
+  "status": "COMPLETE",
+  "timestamp_utc": "2026-08-14T13:54:43.541015+00:00",
+  "repository": "C:\\Users\\Romala\\algo_trading_v2",
+  "backend": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2",
+  "database": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\storage\\predictions.db",
+  "production_database_write": true,
+  "write_scope": "synthetic P3-4.8 test records only",
+  "pytest": false,
+  "broker": false,
+  "eventbus": false,
+  "pre_test": {
+    "database_sha256": "79a64364aee142e3c9f8dc07b7b87845b70807d532e2c4d6f0bf36e445c2c40c",
+    "production_repository_sha256": "2251b1116fee71641791e2bd04be39a7e23addf9e2a3c8eb8072c2e1a9ff6620",
+    "monitoring_repository_sha256": "35cb7972277ff8334d2b6df6458da8730feb09554c5c584d5e8fb55b4778556f",
+    "promotion_manager_sha256": "8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2",
+    "monitoring_manager_sha256": "6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896",
+    "repository_records": 0
+  },
+  "controlled_runtime": {
+    "synthetic_records": 8,
+    "namespace_counts": {
+      "PRODUCTION_MODELS": 2,
+      "ACTIVE_MODEL": 2,
+      "MODEL_HISTORY": 1,
+      "ROLLBACK_HISTORY": 1,
+      "MONITORING_SNAPSHOT": 2
+    },
+    "fresh_process": true,
+    "restart_survivability": true
+  },
+  "post_restore": {
+    "database_sha256": "79a64364aee142e3c9f8dc07b7b87845b70807d532e2c4d6f0bf36e445c2c40c",
+    "repository_records": 0,
+    "integrity_check": "ok"
+  },
+  "safety": {
+    "production_database_finally_restored": true,
+    "production_database_final_sha256_matches": true,
+    "production_source_modified": false,
+    "promotion_manager_modified": false,
+    "monitoring_manager_modified": false,
+    "layer5_modified": false,
+    "layer6_modified": false,
+    "layer7_modified": false,
+    "broker_connected": false,
+    "eventbus_used": false,
+    "pytest_executed": false
+  }
+}

@@ -1,0 +1,2253 @@
+====================================================================================================
+ROMALA AI TRADING — P2-1 POST-FAILURE FORENSIC
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 20260814_094228
+
+MODE: READ-ONLY FORENSICS
+
+Production modification: NONE
+Test modification: NONE
+Pytest execution: NONE
+Repair execution: NONE
+
+====================================================================================================
+1. FILE EXISTENCE AND HASHES
+====================================================================================================
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+SHA256: d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+SHA256: e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+SHA256: dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py
+SHA256: 12770ab184bc1c3f56832826e12db6521806b068cb131e0cfe7c87b10d2fc6bc
+
+====================================================================================================
+2. TEST FAILURE AREAS
+====================================================================================================
+0040:                     "volume": 2500,
+0041:                     "previous_volume": 1800,
+0042:                     "volume_change": 700,
+0055:                     "volume": 2000,
+0056:                     "previous_volume": 1600,
+0057:                     "volume_change": 400,
+0072:     vector = FeatureEngine.build_feature_vector("NIFTY", sample_chain_payload["strikes"], sample_chain_payload, {"market_regime": "MOMENTUM_BULL"})
+0074:     if vector["history_ready"]:
+0079:     if vector["history_ready"]:
+0084:     if vector["history_ready"]:
+0089:     if vector["history_ready"]:
+0098:     vector = FeatureEngine.build_feature_vector("NIFTY", sample_chain_payload["strikes"], sample_chain_payload, {"market_regime": "MOMENTUM_BULL"})
+0105:     assert vector["feature_explanation"]["summary"]
+0106:     assert vector["feature_explanation"]["drivers"]
+0138:     assert published[0]["market_data"]["volume"] == 2500.0
+0156:                     "ce_volume": 2500,
+0162:                     "pe_volume": 2000,
+0171:     ce_vector = next(vector for vector in vectors if vector["symbol"] == "NIFTYCE22000")
+0172:     assert ce_vector["features"]["volume"] == 2500.0
+0173:     assert ce_vector["features"]["oi"] == 3000.0
+0174:     assert ce_vector["features"]["iv"] == 18.5
+0175:     assert ce_vector["market_data"]["volume"] == 2500.0
+0176:     assert ce_vector["market_data"]["oi"] == 3000.0
+0177:     assert ce_vector["market_data"]["iv"] == 18.5
+0203: def test_layer4_insufficient_history_preserves_none_and_exposes_readiness():
+0211:       - history_ready == False
+0221:     vector = FeatureEngine.build_feature_vector(
+0223:         underlying="NIFTY",
+0226:     assert "history_ready" in vector
+0230:     if not vector["history_ready"]:
+
+====================================================================================================
+3. P2-1 TEST FUNCTION
+====================================================================================================
+[FOUND] test_layer4_insufficient_history_preserves_none_and_exposes_readiness lines 203-242
+0203: def test_layer4_insufficient_history_preserves_none_and_exposes_readiness():
+0204:     """
+0205:     P2-1 canonical contract:
+0206: 
+0207:     Layer 4 must NOT manufacture numeric technical indicators when
+0208:     insufficient history exists.
+0209: 
+0210:     During warm-up:
+0211:       - history_ready == False
+0212:       - feature_state != READY
+0213:       - technical indicators may be None
+0214:       - feature_available == False
+0215: 
+0216:     Once sufficient history exists, consumers may require numeric values.
+0217:     """
+0218: 
+0219:     from backend_v2.layer4_features.feature_engine import FeatureEngine
+0220: 
+0221:     vector = FeatureEngine.build_feature_vector(
+0222:         symbol="P2_1_TEST_SYMBOL",
+0223:         underlying="NIFTY",
+0224:     )
+0225: 
+0226:     assert "history_ready" in vector
+0227:     assert "feature_state" in vector
+0228:     assert "feature_available" in vector
+0229: 
+0230:     if not vector["history_ready"]:
+0231: 
+0232:         assert vector["feature_state"] != "READY"
+0233:         assert vector["feature_available"] is False
+0234: 
+0235:         assert vector.get("ema_9") is None
+0236:         assert vector.get("vwap") is None
+0237:         assert vector.get("rsi_14") is None
+0238:         assert vector.get("atr_14") is None
+0239: 
+0240:         assert vector.get("macd_line") is None
+0241:         assert vector.get("macd_signal") is None
+0242:         assert vector.get("macd_hist") is None
+
+====================================================================================================
+4. FEATURE ENGINE BUILD_FEATURE_VECTOR SIGNATURE
+====================================================================================================
+[FOUND] build_feature_vector at line 65
+SIGNATURE:
+build_feature_vector(symbol=<required>, chain=<required>, market_data=<required>, regime_data=<required>, chain_aggregate=None)
+
+SOURCE:
+0065:     def build_feature_vector(
+0066:         symbol: str,
+0067:         chain: list[dict[str, Any]],
+0068:         market_data: dict[str, Any] | None,
+0069:         regime_data: dict[str, Any] | None,
+0070:         chain_aggregate: dict[str, Any] | None = None,
+0071:     ) -> dict[str, Any]:
+0072:         market_data = FeatureEngine._safe_dict(market_data)
+0073:         regime_data = FeatureEngine._safe_dict(regime_data)
+0074:         chain = chain or []
+0075: 
+0076:         spot = market_data.get("spot") or state_store.get_prev_spot() or FeatureEngine._derive_spot_from_chain(chain)
+0077:         if spot is None or float(spot) <= 0:
+0078:             raise ValueError(f"FeatureEngine: Critical data 'spot' is missing or invalid for {symbol}")
+0079: 
+0080:         spot_value = float(spot)
+0081:         max_pain = market_data.get("max_pain") or state_store.get_prev_max_pain() or spot_value
+0082: 
+0083:         # ---- Chain-level aggregate ----
+0084:         if chain_aggregate is None:
+0085:             chain_aggregate = ChainAggregator.compute(chain, market_data, spot_value).get("chain_aggregate")
+0086:         else:
+0087:             chain_aggregate = chain_aggregate.get("chain_aggregate") if isinstance(chain_aggregate, dict) and "chain_aggregate" in chain_aggregate else chain_aggregate
+0088:         chain_aggregate = FeatureEngine._safe_dict(chain_aggregate)
+0089:         feature_state, history_depth, history_ready, warmup_progress = FeatureEngine._determine_feature_state()
+0090: 
+0091:         # ---- Core features ----
+0092:         momentum = FeatureEngine._compute_momentum_features(spot_value)
+0093:         technicals = FeatureEngine._compute_technicals(spot_value)
+0094:         market = FeatureEngine._compute_market_features(market_data, regime_data)
+0095:         pcr_features = FeatureEngine._compute_pcr_features(market_data)
+0096: 
+0097:         if chain_aggregate:
+0098:             oi_features = FeatureEngine._subdict(chain_aggregate, (
+0099:                 "total_oi", "delta_oi", "oi_change_pct", "long_oi_pct",
+0100:                 "short_oi_pct", "oi_imbalance", "oi_strength",
+0101:             ))
+0102:             atm = FeatureEngine._subdict(chain_aggregate, (
+0103:                 "atm_concentration", "atm_concentration_raw",
+0104:                 "atm_concentration_normalized", "atm_concentration_available",
+0105:             ))
+0106:             greek_features = FeatureEngine._subdict(chain_aggregate, (
+0107:                 "delta", "gamma", "theta", "vega", "gamma_k",
+0108:                 "gamma_proxy", "gamma_exposure_pct", "delta_bias", "gamma_bias",
+0109:             ))
+0110:             volatility_features = FeatureEngine._subdict(chain_aggregate, (
+0111:                 "iv_proxy", "iv_rank", "volatility_pct", "iv_state",
+0112:                 "avg_ce_iv", "avg_pe_iv", "avg_atm_iv", "avg_otm_iv",
+0113:             ))
+0114:             flow = FeatureEngine._subdict(chain_aggregate, (
+0115:                 "oi_buildup", "long_buildup", "short_buildup",
+0116:                 "long_unwinding", "short_covering", "flow_oi_total",
+0117:                 "oi_buildup_entry", "long_buildup_entry", "short_buildup_entry",
+0118:                 "long_unwinding_entry", "short_covering_entry",
+0119:             ))
+0120:             spread_pct = chain_aggregate.get("spread_pct", 0.0)
+0121:             volatility_features["spread_pct"] = spread_pct
+0122:             volatility_features["volume_shock"] = 1.0 if market_data.get("volatility_regime") == "HIGH" else 0.0
+0123:             state_features = FeatureEngine._compute_state_features(
+0124:                 spot_value, max_pain, market_data, atm.get("atm_concentration_raw", 0.0)
+0125:             )
+0126:         else:
+0127:             flow = FeatureEngine._compute_flow_features(chain, spot_value)
+0128:             oi_features = FeatureEngine._compute_oi_features(chain, market_data)
+0129:             atm = FeatureEngine._compute_atm_concentration(chain, spot_value)
+0130:             greek_features = FeatureEngine._compute_greek_features(chain, spot_value)
+0131:             volatility_features = FeatureEngine._compute_volatility_features(market_data, technicals, chain)
+0132:             state_features = FeatureEngine._compute_state_features(
+0133:                 spot_value, max_pain, market_data, atm.get("atm_concentration_raw", 0.0)
+0134:             )
+0135: 
+0136:         vector = {
+0137:             **flow,
+0138:             **momentum,
+0139:             **technicals,
+0140:             **market,
+0141:             **oi_features,
+0142:             **atm,
+0143:             **pcr_features,
+0144:             **greek_features,
+0145:             **volatility_features,
+0146:             **state_features,
+0147:         }
+0148: 
+0149:         # ---- Normalization metadata ----
+0150:         vector["_normalization"] = FeatureEngine._normalization_metadata()
+0151: 
+0152:         # LTP
+0153:         try:
+0154:             vector["ltp"] = float(market_data.get("ltp") or 0.0)
+0155:         except (TypeError, ValueError):
+0156:             vector["ltp"] = 0.0
+0157: 
+0158:         # ---- Availability map ----
+0159:         close_len = len(state_store.close_history)
+0160:         high_len = len(state_store.high_history)
+0161:         low_len = len(state_store.low_history)
+0162:         volume_len = len(state_store.volume_history)
+0163:         oi_len = len(state_store.oi_history)
+0164: 
+0165:         vector["_availability"] = {
+0166:             "flow": len(chain) > 0,
+0167:             "momentum": close_len >= 5,
+0168:             "ema9": close_len >= 9,
+0169:             "ema21": close_len >= 21,
+0170:             "ema50": close_len >= 50,
+0171:             "rsi14": close_len >= 15,
+0172:             "atr14": close_len >= 15,
+0173:             "bollinger": close_len >= 20,
+0174:             "macd": close_len >= 26,
+0175:             "vwap": close_len >= 2,
+0176:             "market": bool(market_data.get("pcr") is not None or market_data.get("flow_bias")),
+0177:             "oi": oi_len >= 5,
+0178:             "pcr": market_data.get("pcr") is not None,
+0179:             "feature_available": feature_state == "READY",
+0180:             "greeks": any(FeatureEngine._get_contract(r, s).get("delta") is not None for r in chain for s in ("ce", "pe")),
+0181:             "iv": (market_data.get("iv_proxy") or market_data.get("vix")) is not None,
+0182:             "state": True,
+0183:             "ltp": market_data.get("ltp") is not None,
+0184:             "market_structure": True,
+0185:         }
+0186: 
+0187:         # ---- Derived scores ----
+0188:         vector["max_pain_distance_pct"] = FeatureEngine._compute_max_pain_distance_pct(spot_value, max_pain)
+0189:         vector["sentiment_score"] = FeatureEngine._compute_sentiment_score(vector, market_data, regime_data)
+0190:         vector["feature_strength"] = FeatureEngine._compute_feature_strength(vector, market_data, regime_data)
+0191:         vector["regime_adjusted_score"] = FeatureEngine._compute_regime_adjusted_score(
+0192:             vector["feature_strength"], vector["sentiment_score"], regime_data
+0193:         )
+0194: 
+0195:         vector["derived_scores"] = FeatureEngine.compute_derived_scores(vector, market_data, regime_data)
+0196: 
+0197: 
+0198:         vector["contribution_breakdown"] = FeatureEngine.get_contribution_breakdown(vector, market_data)
+0199:         vector["feature_explanation"] = FeatureEngine.get_explanation_with_breakdown(vector, market_data)
+0200: 
+0201:         # ---- Completeness & Utilization ----
+0202:         completeness, available_count, total_availability = FeatureEngine.calculate_completeness(vector)
+0203:         vector["completeness_score"] = completeness
+0204:         utilization = FeatureEngine.calculate_utilization(vector, available_count, total_availability)
+0205:         vector["utilization_score"] = utilization
+0206: 
+0207:         # ---- Metadata ----
+0208:         vector["feature_version"] = "2.0"
+0209:         vector["engine"] = "FeatureEngine"
+0210:         vector["generated_at"] = datetime.utcnow().isoformat()
+0211:         vector["symbol"] = symbol
+0212:         vector["feature_state"] = feature_state
+0213:         vector["history_depth"] = history_depth
+0214:         vector["history_ready"] = history_ready
+0215:         vector["warmup_progress"] = warmup_progress
+0216:         vector["feature_available"] = (feature_state == "READY")
+0217: 
+0218:         return vector
+
+====================================================================================================
+5. FEATURE EXPLANATION IMPLEMENTATION
+====================================================================================================
+0199:         vector["feature_explanation"] = FeatureEngine.get_explanation_with_breakdown(vector, market_data)
+1048:     def _build_feature_explanation(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> dict[str, Any]:
+1051:         drivers: list[str] = []
+1053:             drivers.append("PCR and flow bias are aligned")
+1055:             drivers.append("Momentum acceleration is expanding")
+1057:             drivers.append("Max pain is tightly clustered around spot")
+1059:             drivers.append("Liquidity is healthy for the contract")
+1060:         if not drivers:
+1061:             drivers = ["Baseline market context remains neutral"]
+1062:         summary = (
+1063:             f"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}"
+1064:             if drivers
+1067:         return {"summary": summary, "drivers": drivers}
+1153:             "top_positive_drivers": [{"component": c, "contribution": round(w, 4)} for c, w in top_positive[:3]],
+1154:             "top_negative_drivers": [{"component": c, "contribution": round(w, 4)} for c, w in top_negative[:3]],
+1318:         base_explanation = vector.get("feature_explanation", {"summary": "", "drivers": []})
+1320:         positive_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1321:                            for d in breakdown["top_positive_drivers"]]
+1322:         negative_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1323:                            for d in breakdown["top_negative_drivers"]]
+1328:         detailed_summary = (
+1330:             f"Top drivers: {', '.join(positive_drivers) if positive_drivers else 'balanced'}. "
+1335:             "summary": detailed_summary,
+1336:             "drivers": base_explanation.get("drivers", []),
+
+====================================================================================================
+6. FEATURE EXPLANATION SOURCE CONTEXT
+====================================================================================================
+
+--- feature_engine.py lines 187-219 ---
+0187:         # ---- Derived scores ----
+0188:         vector["max_pain_distance_pct"] = FeatureEngine._compute_max_pain_distance_pct(spot_value, max_pain)
+0189:         vector["sentiment_score"] = FeatureEngine._compute_sentiment_score(vector, market_data, regime_data)
+0190:         vector["feature_strength"] = FeatureEngine._compute_feature_strength(vector, market_data, regime_data)
+0191:         vector["regime_adjusted_score"] = FeatureEngine._compute_regime_adjusted_score(
+0192:             vector["feature_strength"], vector["sentiment_score"], regime_data
+0193:         )
+0194: 
+0195:         vector["derived_scores"] = FeatureEngine.compute_derived_scores(vector, market_data, regime_data)
+0196: 
+0197: 
+0198:         vector["contribution_breakdown"] = FeatureEngine.get_contribution_breakdown(vector, market_data)
+0199:         vector["feature_explanation"] = FeatureEngine.get_explanation_with_breakdown(vector, market_data)
+0200: 
+0201:         # ---- Completeness & Utilization ----
+0202:         completeness, available_count, total_availability = FeatureEngine.calculate_completeness(vector)
+0203:         vector["completeness_score"] = completeness
+0204:         utilization = FeatureEngine.calculate_utilization(vector, available_count, total_availability)
+0205:         vector["utilization_score"] = utilization
+0206: 
+0207:         # ---- Metadata ----
+0208:         vector["feature_version"] = "2.0"
+0209:         vector["engine"] = "FeatureEngine"
+0210:         vector["generated_at"] = datetime.utcnow().isoformat()
+0211:         vector["symbol"] = symbol
+0212:         vector["feature_state"] = feature_state
+0213:         vector["history_depth"] = history_depth
+0214:         vector["history_ready"] = history_ready
+0215:         vector["warmup_progress"] = warmup_progress
+0216:         vector["feature_available"] = (feature_state == "READY")
+0217: 
+0218:         return vector
+0219: 
+
+--- feature_engine.py lines 1036-1068 ---
+1036:         return round(min(1.0, max(0.0, score)), 4)
+1037: 
+1038:     @staticmethod
+1039:     def _compute_regime_adjusted_score(feature_strength: float, sentiment_score: float, regime_data: dict[str, Any] | None) -> float:
+1040:         regime_data = FeatureEngine._safe_dict(regime_data)
+1041:         regime = str(regime_data.get("market_regime") or regime_data.get("regime") or "UNKNOWN")
+1042:         regime_bonus = 0.08 if "MOMENTUM_BULL" in regime else -0.08 if "MOMENTUM_BEAR" in regime else 0.0
+1043:         volatility_penalty = 0.05 if str(regime_data.get("volatility_regime") or "NORMAL").upper() == "HIGH" else 0.0
+1044:         score = feature_strength + regime_bonus - volatility_penalty
+1045:         return round(min(1.0, max(0.0, score + (0.05 * sentiment_score))), 4)
+1046: 
+1047:     @staticmethod
+1048:     def _build_feature_explanation(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> dict[str, Any]:
+1049:         market_data = FeatureEngine._safe_dict(market_data)
+1050:         regime_data = FeatureEngine._safe_dict(regime_data)
+1051:         drivers: list[str] = []
+1052:         if FeatureEngine._safe_float(vector.get("sentiment_score"), 0.0) >= 0.65:
+1053:             drivers.append("PCR and flow bias are aligned")
+1054:         if abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0)) >= 50.0:
+1055:             drivers.append("Momentum acceleration is expanding")
+1056:         if FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0) <= 0.02:
+1057:             drivers.append("Max pain is tightly clustered around spot")
+1058:         if FeatureEngine._safe_float(vector.get("spread_pct"), 0.0) <= 1.5:
+1059:             drivers.append("Liquidity is healthy for the contract")
+1060:         if not drivers:
+1061:             drivers = ["Baseline market context remains neutral"]
+1062:         summary = (
+1063:             f"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}"
+1064:             if drivers
+1065:             else "Feature strength is neutral"
+1066:         )
+1067:         return {"summary": summary, "drivers": drivers}
+1068: 
+
+--- feature_engine.py lines 1039-1071 ---
+1039:     def _compute_regime_adjusted_score(feature_strength: float, sentiment_score: float, regime_data: dict[str, Any] | None) -> float:
+1040:         regime_data = FeatureEngine._safe_dict(regime_data)
+1041:         regime = str(regime_data.get("market_regime") or regime_data.get("regime") or "UNKNOWN")
+1042:         regime_bonus = 0.08 if "MOMENTUM_BULL" in regime else -0.08 if "MOMENTUM_BEAR" in regime else 0.0
+1043:         volatility_penalty = 0.05 if str(regime_data.get("volatility_regime") or "NORMAL").upper() == "HIGH" else 0.0
+1044:         score = feature_strength + regime_bonus - volatility_penalty
+1045:         return round(min(1.0, max(0.0, score + (0.05 * sentiment_score))), 4)
+1046: 
+1047:     @staticmethod
+1048:     def _build_feature_explanation(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> dict[str, Any]:
+1049:         market_data = FeatureEngine._safe_dict(market_data)
+1050:         regime_data = FeatureEngine._safe_dict(regime_data)
+1051:         drivers: list[str] = []
+1052:         if FeatureEngine._safe_float(vector.get("sentiment_score"), 0.0) >= 0.65:
+1053:             drivers.append("PCR and flow bias are aligned")
+1054:         if abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0)) >= 50.0:
+1055:             drivers.append("Momentum acceleration is expanding")
+1056:         if FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0) <= 0.02:
+1057:             drivers.append("Max pain is tightly clustered around spot")
+1058:         if FeatureEngine._safe_float(vector.get("spread_pct"), 0.0) <= 1.5:
+1059:             drivers.append("Liquidity is healthy for the contract")
+1060:         if not drivers:
+1061:             drivers = ["Baseline market context remains neutral"]
+1062:         summary = (
+1063:             f"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}"
+1064:             if drivers
+1065:             else "Feature strength is neutral"
+1066:         )
+1067:         return {"summary": summary, "drivers": drivers}
+1068: 
+1069:     # ------------------------------------------------------------------
+1070:     # Completeness & Utilization
+1071:     # ------------------------------------------------------------------
+
+--- feature_engine.py lines 1041-1073 ---
+1041:         regime = str(regime_data.get("market_regime") or regime_data.get("regime") or "UNKNOWN")
+1042:         regime_bonus = 0.08 if "MOMENTUM_BULL" in regime else -0.08 if "MOMENTUM_BEAR" in regime else 0.0
+1043:         volatility_penalty = 0.05 if str(regime_data.get("volatility_regime") or "NORMAL").upper() == "HIGH" else 0.0
+1044:         score = feature_strength + regime_bonus - volatility_penalty
+1045:         return round(min(1.0, max(0.0, score + (0.05 * sentiment_score))), 4)
+1046: 
+1047:     @staticmethod
+1048:     def _build_feature_explanation(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> dict[str, Any]:
+1049:         market_data = FeatureEngine._safe_dict(market_data)
+1050:         regime_data = FeatureEngine._safe_dict(regime_data)
+1051:         drivers: list[str] = []
+1052:         if FeatureEngine._safe_float(vector.get("sentiment_score"), 0.0) >= 0.65:
+1053:             drivers.append("PCR and flow bias are aligned")
+1054:         if abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0)) >= 50.0:
+1055:             drivers.append("Momentum acceleration is expanding")
+1056:         if FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0) <= 0.02:
+1057:             drivers.append("Max pain is tightly clustered around spot")
+1058:         if FeatureEngine._safe_float(vector.get("spread_pct"), 0.0) <= 1.5:
+1059:             drivers.append("Liquidity is healthy for the contract")
+1060:         if not drivers:
+1061:             drivers = ["Baseline market context remains neutral"]
+1062:         summary = (
+1063:             f"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}"
+1064:             if drivers
+1065:             else "Feature strength is neutral"
+1066:         )
+1067:         return {"summary": summary, "drivers": drivers}
+1068: 
+1069:     # ------------------------------------------------------------------
+1070:     # Completeness & Utilization
+1071:     # ------------------------------------------------------------------
+1072:     @staticmethod
+1073:     def calculate_completeness(vector: dict[str, Any]) -> tuple[float, int, int]:
+
+--- feature_engine.py lines 1043-1075 ---
+1043:         volatility_penalty = 0.05 if str(regime_data.get("volatility_regime") or "NORMAL").upper() == "HIGH" else 0.0
+1044:         score = feature_strength + regime_bonus - volatility_penalty
+1045:         return round(min(1.0, max(0.0, score + (0.05 * sentiment_score))), 4)
+1046: 
+1047:     @staticmethod
+1048:     def _build_feature_explanation(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> dict[str, Any]:
+1049:         market_data = FeatureEngine._safe_dict(market_data)
+1050:         regime_data = FeatureEngine._safe_dict(regime_data)
+1051:         drivers: list[str] = []
+1052:         if FeatureEngine._safe_float(vector.get("sentiment_score"), 0.0) >= 0.65:
+1053:             drivers.append("PCR and flow bias are aligned")
+1054:         if abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0)) >= 50.0:
+1055:             drivers.append("Momentum acceleration is expanding")
+1056:         if FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0) <= 0.02:
+1057:             drivers.append("Max pain is tightly clustered around spot")
+1058:         if FeatureEngine._safe_float(vector.get("spread_pct"), 0.0) <= 1.5:
+1059:             drivers.append("Liquidity is healthy for the contract")
+1060:         if not drivers:
+1061:             drivers = ["Baseline market context remains neutral"]
+1062:         summary = (
+1063:             f"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}"
+1064:             if drivers
+1065:             else "Feature strength is neutral"
+1066:         )
+1067:         return {"summary": summary, "drivers": drivers}
+1068: 
+1069:     # ------------------------------------------------------------------
+1070:     # Completeness & Utilization
+1071:     # ------------------------------------------------------------------
+1072:     @staticmethod
+1073:     def calculate_completeness(vector: dict[str, Any]) -> tuple[float, int, int]:
+1074:         availability = vector.get("_availability")
+1075:         if not isinstance(availability, dict):
+
+--- feature_engine.py lines 1045-1077 ---
+1045:         return round(min(1.0, max(0.0, score + (0.05 * sentiment_score))), 4)
+1046: 
+1047:     @staticmethod
+1048:     def _build_feature_explanation(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> dict[str, Any]:
+1049:         market_data = FeatureEngine._safe_dict(market_data)
+1050:         regime_data = FeatureEngine._safe_dict(regime_data)
+1051:         drivers: list[str] = []
+1052:         if FeatureEngine._safe_float(vector.get("sentiment_score"), 0.0) >= 0.65:
+1053:             drivers.append("PCR and flow bias are aligned")
+1054:         if abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0)) >= 50.0:
+1055:             drivers.append("Momentum acceleration is expanding")
+1056:         if FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0) <= 0.02:
+1057:             drivers.append("Max pain is tightly clustered around spot")
+1058:         if FeatureEngine._safe_float(vector.get("spread_pct"), 0.0) <= 1.5:
+1059:             drivers.append("Liquidity is healthy for the contract")
+1060:         if not drivers:
+1061:             drivers = ["Baseline market context remains neutral"]
+1062:         summary = (
+1063:             f"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}"
+1064:             if drivers
+1065:             else "Feature strength is neutral"
+1066:         )
+1067:         return {"summary": summary, "drivers": drivers}
+1068: 
+1069:     # ------------------------------------------------------------------
+1070:     # Completeness & Utilization
+1071:     # ------------------------------------------------------------------
+1072:     @staticmethod
+1073:     def calculate_completeness(vector: dict[str, Any]) -> tuple[float, int, int]:
+1074:         availability = vector.get("_availability")
+1075:         if not isinstance(availability, dict):
+1076:             return 0.0, 0, 0
+1077:         available = sum(1 for v in availability.values() if v)
+
+--- feature_engine.py lines 1047-1079 ---
+1047:     @staticmethod
+1048:     def _build_feature_explanation(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> dict[str, Any]:
+1049:         market_data = FeatureEngine._safe_dict(market_data)
+1050:         regime_data = FeatureEngine._safe_dict(regime_data)
+1051:         drivers: list[str] = []
+1052:         if FeatureEngine._safe_float(vector.get("sentiment_score"), 0.0) >= 0.65:
+1053:             drivers.append("PCR and flow bias are aligned")
+1054:         if abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0)) >= 50.0:
+1055:             drivers.append("Momentum acceleration is expanding")
+1056:         if FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0) <= 0.02:
+1057:             drivers.append("Max pain is tightly clustered around spot")
+1058:         if FeatureEngine._safe_float(vector.get("spread_pct"), 0.0) <= 1.5:
+1059:             drivers.append("Liquidity is healthy for the contract")
+1060:         if not drivers:
+1061:             drivers = ["Baseline market context remains neutral"]
+1062:         summary = (
+1063:             f"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}"
+1064:             if drivers
+1065:             else "Feature strength is neutral"
+1066:         )
+1067:         return {"summary": summary, "drivers": drivers}
+1068: 
+1069:     # ------------------------------------------------------------------
+1070:     # Completeness & Utilization
+1071:     # ------------------------------------------------------------------
+1072:     @staticmethod
+1073:     def calculate_completeness(vector: dict[str, Any]) -> tuple[float, int, int]:
+1074:         availability = vector.get("_availability")
+1075:         if not isinstance(availability, dict):
+1076:             return 0.0, 0, 0
+1077:         available = sum(1 for v in availability.values() if v)
+1078:         total = len(availability)
+1079:         score = round((available / total) * 100, 2) if total else 0.0
+
+--- feature_engine.py lines 1048-1080 ---
+1048:     def _build_feature_explanation(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> dict[str, Any]:
+1049:         market_data = FeatureEngine._safe_dict(market_data)
+1050:         regime_data = FeatureEngine._safe_dict(regime_data)
+1051:         drivers: list[str] = []
+1052:         if FeatureEngine._safe_float(vector.get("sentiment_score"), 0.0) >= 0.65:
+1053:             drivers.append("PCR and flow bias are aligned")
+1054:         if abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0)) >= 50.0:
+1055:             drivers.append("Momentum acceleration is expanding")
+1056:         if FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0) <= 0.02:
+1057:             drivers.append("Max pain is tightly clustered around spot")
+1058:         if FeatureEngine._safe_float(vector.get("spread_pct"), 0.0) <= 1.5:
+1059:             drivers.append("Liquidity is healthy for the contract")
+1060:         if not drivers:
+1061:             drivers = ["Baseline market context remains neutral"]
+1062:         summary = (
+1063:             f"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}"
+1064:             if drivers
+1065:             else "Feature strength is neutral"
+1066:         )
+1067:         return {"summary": summary, "drivers": drivers}
+1068: 
+1069:     # ------------------------------------------------------------------
+1070:     # Completeness & Utilization
+1071:     # ------------------------------------------------------------------
+1072:     @staticmethod
+1073:     def calculate_completeness(vector: dict[str, Any]) -> tuple[float, int, int]:
+1074:         availability = vector.get("_availability")
+1075:         if not isinstance(availability, dict):
+1076:             return 0.0, 0, 0
+1077:         available = sum(1 for v in availability.values() if v)
+1078:         total = len(availability)
+1079:         score = round((available / total) * 100, 2) if total else 0.0
+1080:         return score, available, total
+
+--- feature_engine.py lines 1049-1081 ---
+1049:         market_data = FeatureEngine._safe_dict(market_data)
+1050:         regime_data = FeatureEngine._safe_dict(regime_data)
+1051:         drivers: list[str] = []
+1052:         if FeatureEngine._safe_float(vector.get("sentiment_score"), 0.0) >= 0.65:
+1053:             drivers.append("PCR and flow bias are aligned")
+1054:         if abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0)) >= 50.0:
+1055:             drivers.append("Momentum acceleration is expanding")
+1056:         if FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0) <= 0.02:
+1057:             drivers.append("Max pain is tightly clustered around spot")
+1058:         if FeatureEngine._safe_float(vector.get("spread_pct"), 0.0) <= 1.5:
+1059:             drivers.append("Liquidity is healthy for the contract")
+1060:         if not drivers:
+1061:             drivers = ["Baseline market context remains neutral"]
+1062:         summary = (
+1063:             f"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}"
+1064:             if drivers
+1065:             else "Feature strength is neutral"
+1066:         )
+1067:         return {"summary": summary, "drivers": drivers}
+1068: 
+1069:     # ------------------------------------------------------------------
+1070:     # Completeness & Utilization
+1071:     # ------------------------------------------------------------------
+1072:     @staticmethod
+1073:     def calculate_completeness(vector: dict[str, Any]) -> tuple[float, int, int]:
+1074:         availability = vector.get("_availability")
+1075:         if not isinstance(availability, dict):
+1076:             return 0.0, 0, 0
+1077:         available = sum(1 for v in availability.values() if v)
+1078:         total = len(availability)
+1079:         score = round((available / total) * 100, 2) if total else 0.0
+1080:         return score, available, total
+1081: 
+
+--- feature_engine.py lines 1051-1083 ---
+1051:         drivers: list[str] = []
+1052:         if FeatureEngine._safe_float(vector.get("sentiment_score"), 0.0) >= 0.65:
+1053:             drivers.append("PCR and flow bias are aligned")
+1054:         if abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0)) >= 50.0:
+1055:             drivers.append("Momentum acceleration is expanding")
+1056:         if FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0) <= 0.02:
+1057:             drivers.append("Max pain is tightly clustered around spot")
+1058:         if FeatureEngine._safe_float(vector.get("spread_pct"), 0.0) <= 1.5:
+1059:             drivers.append("Liquidity is healthy for the contract")
+1060:         if not drivers:
+1061:             drivers = ["Baseline market context remains neutral"]
+1062:         summary = (
+1063:             f"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}"
+1064:             if drivers
+1065:             else "Feature strength is neutral"
+1066:         )
+1067:         return {"summary": summary, "drivers": drivers}
+1068: 
+1069:     # ------------------------------------------------------------------
+1070:     # Completeness & Utilization
+1071:     # ------------------------------------------------------------------
+1072:     @staticmethod
+1073:     def calculate_completeness(vector: dict[str, Any]) -> tuple[float, int, int]:
+1074:         availability = vector.get("_availability")
+1075:         if not isinstance(availability, dict):
+1076:             return 0.0, 0, 0
+1077:         available = sum(1 for v in availability.values() if v)
+1078:         total = len(availability)
+1079:         score = round((available / total) * 100, 2) if total else 0.0
+1080:         return score, available, total
+1081: 
+1082:     @staticmethod
+1083:     def calculate_utilization(vector: dict[str, Any], available_count: int, total_availability: int) -> float:
+
+--- feature_engine.py lines 1052-1084 ---
+1052:         if FeatureEngine._safe_float(vector.get("sentiment_score"), 0.0) >= 0.65:
+1053:             drivers.append("PCR and flow bias are aligned")
+1054:         if abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0)) >= 50.0:
+1055:             drivers.append("Momentum acceleration is expanding")
+1056:         if FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0) <= 0.02:
+1057:             drivers.append("Max pain is tightly clustered around spot")
+1058:         if FeatureEngine._safe_float(vector.get("spread_pct"), 0.0) <= 1.5:
+1059:             drivers.append("Liquidity is healthy for the contract")
+1060:         if not drivers:
+1061:             drivers = ["Baseline market context remains neutral"]
+1062:         summary = (
+1063:             f"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}"
+1064:             if drivers
+1065:             else "Feature strength is neutral"
+1066:         )
+1067:         return {"summary": summary, "drivers": drivers}
+1068: 
+1069:     # ------------------------------------------------------------------
+1070:     # Completeness & Utilization
+1071:     # ------------------------------------------------------------------
+1072:     @staticmethod
+1073:     def calculate_completeness(vector: dict[str, Any]) -> tuple[float, int, int]:
+1074:         availability = vector.get("_availability")
+1075:         if not isinstance(availability, dict):
+1076:             return 0.0, 0, 0
+1077:         available = sum(1 for v in availability.values() if v)
+1078:         total = len(availability)
+1079:         score = round((available / total) * 100, 2) if total else 0.0
+1080:         return score, available, total
+1081: 
+1082:     @staticmethod
+1083:     def calculate_utilization(vector: dict[str, Any], available_count: int, total_availability: int) -> float:
+1084:         availability = vector.get("_availability")
+
+--- feature_engine.py lines 1055-1087 ---
+1055:             drivers.append("Momentum acceleration is expanding")
+1056:         if FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0) <= 0.02:
+1057:             drivers.append("Max pain is tightly clustered around spot")
+1058:         if FeatureEngine._safe_float(vector.get("spread_pct"), 0.0) <= 1.5:
+1059:             drivers.append("Liquidity is healthy for the contract")
+1060:         if not drivers:
+1061:             drivers = ["Baseline market context remains neutral"]
+1062:         summary = (
+1063:             f"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}"
+1064:             if drivers
+1065:             else "Feature strength is neutral"
+1066:         )
+1067:         return {"summary": summary, "drivers": drivers}
+1068: 
+1069:     # ------------------------------------------------------------------
+1070:     # Completeness & Utilization
+1071:     # ------------------------------------------------------------------
+1072:     @staticmethod
+1073:     def calculate_completeness(vector: dict[str, Any]) -> tuple[float, int, int]:
+1074:         availability = vector.get("_availability")
+1075:         if not isinstance(availability, dict):
+1076:             return 0.0, 0, 0
+1077:         available = sum(1 for v in availability.values() if v)
+1078:         total = len(availability)
+1079:         score = round((available / total) * 100, 2) if total else 0.0
+1080:         return score, available, total
+1081: 
+1082:     @staticmethod
+1083:     def calculate_utilization(vector: dict[str, Any], available_count: int, total_availability: int) -> float:
+1084:         availability = vector.get("_availability")
+1085:         if not isinstance(availability, dict) or total_availability == 0:
+1086:             return 0.0
+1087: 
+
+--- feature_engine.py lines 1141-1173 ---
+1141: 
+1142:         top_positive.sort(key=lambda x: x[1], reverse=True)
+1143:         top_negative.sort(key=lambda x: x[1], reverse=True)
+1144: 
+1145:         # TODO: Move pattern detection to Layer 13 PatternLibrary
+1146:         patterns = FeatureEngine._detect_patterns(vector, market_data or {})
+1147:         risks = FeatureEngine._detect_risks(vector, market_data or {})
+1148: 
+1149:         total_weighted = sum(c["weighted"] for c in contributions.values())
+1150: 
+1151:         return {
+1152:             "contributions": {k: v for k, v in contributions.items()},
+1153:             "top_positive_drivers": [{"component": c, "contribution": round(w, 4)} for c, w in top_positive[:3]],
+1154:             "top_negative_drivers": [{"component": c, "contribution": round(w, 4)} for c, w in top_negative[:3]],
+1155:             "matched_patterns": patterns,
+1156:             "identified_risks": risks,
+1157:             "overall_contribution": round(total_weighted, 4),
+1158:             "feature_strength": FeatureEngine._safe_float(vector.get("feature_strength"), 0.0),
+1159:             "regime_adjusted_score": FeatureEngine._safe_float(vector.get("regime_adjusted_score"), 0.0)
+1160:         }
+1161: 
+1162:     @staticmethod
+1163:     def _detect_patterns(vector: dict[str, Any], market_data: dict[str, Any]) -> list[dict[str, Any]]:
+1164:         patterns = []
+1165: 
+1166:         momentum = abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0))
+1167:         if momentum > 80.0:
+1168:             patterns.append({
+1169:                 "pattern": "Strong Momentum",
+1170:                 "confidence": min(1.0, momentum / 200.0),
+1171:                 "behavior": "breakout_tendency"
+1172:             })
+1173:         elif momentum > 40.0:
+
+--- feature_engine.py lines 1142-1174 ---
+1142:         top_positive.sort(key=lambda x: x[1], reverse=True)
+1143:         top_negative.sort(key=lambda x: x[1], reverse=True)
+1144: 
+1145:         # TODO: Move pattern detection to Layer 13 PatternLibrary
+1146:         patterns = FeatureEngine._detect_patterns(vector, market_data or {})
+1147:         risks = FeatureEngine._detect_risks(vector, market_data or {})
+1148: 
+1149:         total_weighted = sum(c["weighted"] for c in contributions.values())
+1150: 
+1151:         return {
+1152:             "contributions": {k: v for k, v in contributions.items()},
+1153:             "top_positive_drivers": [{"component": c, "contribution": round(w, 4)} for c, w in top_positive[:3]],
+1154:             "top_negative_drivers": [{"component": c, "contribution": round(w, 4)} for c, w in top_negative[:3]],
+1155:             "matched_patterns": patterns,
+1156:             "identified_risks": risks,
+1157:             "overall_contribution": round(total_weighted, 4),
+1158:             "feature_strength": FeatureEngine._safe_float(vector.get("feature_strength"), 0.0),
+1159:             "regime_adjusted_score": FeatureEngine._safe_float(vector.get("regime_adjusted_score"), 0.0)
+1160:         }
+1161: 
+1162:     @staticmethod
+1163:     def _detect_patterns(vector: dict[str, Any], market_data: dict[str, Any]) -> list[dict[str, Any]]:
+1164:         patterns = []
+1165: 
+1166:         momentum = abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0))
+1167:         if momentum > 80.0:
+1168:             patterns.append({
+1169:                 "pattern": "Strong Momentum",
+1170:                 "confidence": min(1.0, momentum / 200.0),
+1171:                 "behavior": "breakout_tendency"
+1172:             })
+1173:         elif momentum > 40.0:
+1174:             patterns.append({
+
+--- feature_engine.py lines 1306-1338 ---
+1306:         if completeness < 70.0:
+1307:             risks.append({"type": "DATA_QUALITY_RISK", "severity": "MEDIUM", "reason": f"Low feature completeness: {completeness:.1f}%"})
+1308: 
+1309:         gamma_exposure = FeatureEngine._safe_float(vector.get("gamma_exposure_pct"), 0.0)
+1310:         if gamma_exposure > 0.8:
+1311:             risks.append({"type": "GAMMA_RISK", "severity": "HIGH", "reason": "High dealer gamma exposure"})
+1312: 
+1313:         return risks
+1314: 
+1315:     @staticmethod
+1316:     def get_explanation_with_breakdown(vector: dict[str, Any], market_data: dict[str, Any] = None, evolved_weights: dict[str, float] = None) -> dict[str, Any]:
+1317:         breakdown = FeatureEngine.get_contribution_breakdown(vector, market_data, evolved_weights)
+1318:         base_explanation = vector.get("feature_explanation", {"summary": "", "drivers": []})
+1319: 
+1320:         positive_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1321:                            for d in breakdown["top_positive_drivers"]]
+1322:         negative_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1323:                            for d in breakdown["top_negative_drivers"]]
+1324: 
+1325:         patterns_text = ", ".join([p["pattern"] for p in breakdown["matched_patterns"]]) if breakdown["matched_patterns"] else "No patterns detected"
+1326:         risks_text = "; ".join([f"{r['type']}: {r['reason']}" for r in breakdown["identified_risks"][:2]]) if breakdown["identified_risks"] else "No risks detected"
+1327: 
+1328:         detailed_summary = (
+1329:             f"Strength {breakdown['feature_strength']:.0%} ({breakdown['regime_adjusted_score']:.0%} regime-adjusted). "
+1330:             f"Top drivers: {', '.join(positive_drivers) if positive_drivers else 'balanced'}. "
+1331:             f"Patterns: {patterns_text}. Risks: {risks_text}."
+1332:         )
+1333: 
+1334:         return {
+1335:             "summary": detailed_summary,
+1336:             "drivers": base_explanation.get("drivers", []),
+1337:             "breakdown": breakdown,
+1338:             "complexity": "detailed" if len(breakdown["matched_patterns"]) > 2 else "moderate"
+
+--- feature_engine.py lines 1308-1339 ---
+1308: 
+1309:         gamma_exposure = FeatureEngine._safe_float(vector.get("gamma_exposure_pct"), 0.0)
+1310:         if gamma_exposure > 0.8:
+1311:             risks.append({"type": "GAMMA_RISK", "severity": "HIGH", "reason": "High dealer gamma exposure"})
+1312: 
+1313:         return risks
+1314: 
+1315:     @staticmethod
+1316:     def get_explanation_with_breakdown(vector: dict[str, Any], market_data: dict[str, Any] = None, evolved_weights: dict[str, float] = None) -> dict[str, Any]:
+1317:         breakdown = FeatureEngine.get_contribution_breakdown(vector, market_data, evolved_weights)
+1318:         base_explanation = vector.get("feature_explanation", {"summary": "", "drivers": []})
+1319: 
+1320:         positive_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1321:                            for d in breakdown["top_positive_drivers"]]
+1322:         negative_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1323:                            for d in breakdown["top_negative_drivers"]]
+1324: 
+1325:         patterns_text = ", ".join([p["pattern"] for p in breakdown["matched_patterns"]]) if breakdown["matched_patterns"] else "No patterns detected"
+1326:         risks_text = "; ".join([f"{r['type']}: {r['reason']}" for r in breakdown["identified_risks"][:2]]) if breakdown["identified_risks"] else "No risks detected"
+1327: 
+1328:         detailed_summary = (
+1329:             f"Strength {breakdown['feature_strength']:.0%} ({breakdown['regime_adjusted_score']:.0%} regime-adjusted). "
+1330:             f"Top drivers: {', '.join(positive_drivers) if positive_drivers else 'balanced'}. "
+1331:             f"Patterns: {patterns_text}. Risks: {risks_text}."
+1332:         )
+1333: 
+1334:         return {
+1335:             "summary": detailed_summary,
+1336:             "drivers": base_explanation.get("drivers", []),
+1337:             "breakdown": breakdown,
+1338:             "complexity": "detailed" if len(breakdown["matched_patterns"]) > 2 else "moderate"
+1339:         }
+
+--- feature_engine.py lines 1309-1339 ---
+1309:         gamma_exposure = FeatureEngine._safe_float(vector.get("gamma_exposure_pct"), 0.0)
+1310:         if gamma_exposure > 0.8:
+1311:             risks.append({"type": "GAMMA_RISK", "severity": "HIGH", "reason": "High dealer gamma exposure"})
+1312: 
+1313:         return risks
+1314: 
+1315:     @staticmethod
+1316:     def get_explanation_with_breakdown(vector: dict[str, Any], market_data: dict[str, Any] = None, evolved_weights: dict[str, float] = None) -> dict[str, Any]:
+1317:         breakdown = FeatureEngine.get_contribution_breakdown(vector, market_data, evolved_weights)
+1318:         base_explanation = vector.get("feature_explanation", {"summary": "", "drivers": []})
+1319: 
+1320:         positive_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1321:                            for d in breakdown["top_positive_drivers"]]
+1322:         negative_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1323:                            for d in breakdown["top_negative_drivers"]]
+1324: 
+1325:         patterns_text = ", ".join([p["pattern"] for p in breakdown["matched_patterns"]]) if breakdown["matched_patterns"] else "No patterns detected"
+1326:         risks_text = "; ".join([f"{r['type']}: {r['reason']}" for r in breakdown["identified_risks"][:2]]) if breakdown["identified_risks"] else "No risks detected"
+1327: 
+1328:         detailed_summary = (
+1329:             f"Strength {breakdown['feature_strength']:.0%} ({breakdown['regime_adjusted_score']:.0%} regime-adjusted). "
+1330:             f"Top drivers: {', '.join(positive_drivers) if positive_drivers else 'balanced'}. "
+1331:             f"Patterns: {patterns_text}. Risks: {risks_text}."
+1332:         )
+1333: 
+1334:         return {
+1335:             "summary": detailed_summary,
+1336:             "drivers": base_explanation.get("drivers", []),
+1337:             "breakdown": breakdown,
+1338:             "complexity": "detailed" if len(breakdown["matched_patterns"]) > 2 else "moderate"
+1339:         }
+
+--- feature_engine.py lines 1310-1339 ---
+1310:         if gamma_exposure > 0.8:
+1311:             risks.append({"type": "GAMMA_RISK", "severity": "HIGH", "reason": "High dealer gamma exposure"})
+1312: 
+1313:         return risks
+1314: 
+1315:     @staticmethod
+1316:     def get_explanation_with_breakdown(vector: dict[str, Any], market_data: dict[str, Any] = None, evolved_weights: dict[str, float] = None) -> dict[str, Any]:
+1317:         breakdown = FeatureEngine.get_contribution_breakdown(vector, market_data, evolved_weights)
+1318:         base_explanation = vector.get("feature_explanation", {"summary": "", "drivers": []})
+1319: 
+1320:         positive_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1321:                            for d in breakdown["top_positive_drivers"]]
+1322:         negative_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1323:                            for d in breakdown["top_negative_drivers"]]
+1324: 
+1325:         patterns_text = ", ".join([p["pattern"] for p in breakdown["matched_patterns"]]) if breakdown["matched_patterns"] else "No patterns detected"
+1326:         risks_text = "; ".join([f"{r['type']}: {r['reason']}" for r in breakdown["identified_risks"][:2]]) if breakdown["identified_risks"] else "No risks detected"
+1327: 
+1328:         detailed_summary = (
+1329:             f"Strength {breakdown['feature_strength']:.0%} ({breakdown['regime_adjusted_score']:.0%} regime-adjusted). "
+1330:             f"Top drivers: {', '.join(positive_drivers) if positive_drivers else 'balanced'}. "
+1331:             f"Patterns: {patterns_text}. Risks: {risks_text}."
+1332:         )
+1333: 
+1334:         return {
+1335:             "summary": detailed_summary,
+1336:             "drivers": base_explanation.get("drivers", []),
+1337:             "breakdown": breakdown,
+1338:             "complexity": "detailed" if len(breakdown["matched_patterns"]) > 2 else "moderate"
+1339:         }
+
+--- feature_engine.py lines 1311-1339 ---
+1311:             risks.append({"type": "GAMMA_RISK", "severity": "HIGH", "reason": "High dealer gamma exposure"})
+1312: 
+1313:         return risks
+1314: 
+1315:     @staticmethod
+1316:     def get_explanation_with_breakdown(vector: dict[str, Any], market_data: dict[str, Any] = None, evolved_weights: dict[str, float] = None) -> dict[str, Any]:
+1317:         breakdown = FeatureEngine.get_contribution_breakdown(vector, market_data, evolved_weights)
+1318:         base_explanation = vector.get("feature_explanation", {"summary": "", "drivers": []})
+1319: 
+1320:         positive_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1321:                            for d in breakdown["top_positive_drivers"]]
+1322:         negative_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1323:                            for d in breakdown["top_negative_drivers"]]
+1324: 
+1325:         patterns_text = ", ".join([p["pattern"] for p in breakdown["matched_patterns"]]) if breakdown["matched_patterns"] else "No patterns detected"
+1326:         risks_text = "; ".join([f"{r['type']}: {r['reason']}" for r in breakdown["identified_risks"][:2]]) if breakdown["identified_risks"] else "No risks detected"
+1327: 
+1328:         detailed_summary = (
+1329:             f"Strength {breakdown['feature_strength']:.0%} ({breakdown['regime_adjusted_score']:.0%} regime-adjusted). "
+1330:             f"Top drivers: {', '.join(positive_drivers) if positive_drivers else 'balanced'}. "
+1331:             f"Patterns: {patterns_text}. Risks: {risks_text}."
+1332:         )
+1333: 
+1334:         return {
+1335:             "summary": detailed_summary,
+1336:             "drivers": base_explanation.get("drivers", []),
+1337:             "breakdown": breakdown,
+1338:             "complexity": "detailed" if len(breakdown["matched_patterns"]) > 2 else "moderate"
+1339:         }
+
+--- feature_engine.py lines 1318-1339 ---
+1318:         base_explanation = vector.get("feature_explanation", {"summary": "", "drivers": []})
+1319: 
+1320:         positive_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1321:                            for d in breakdown["top_positive_drivers"]]
+1322:         negative_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1323:                            for d in breakdown["top_negative_drivers"]]
+1324: 
+1325:         patterns_text = ", ".join([p["pattern"] for p in breakdown["matched_patterns"]]) if breakdown["matched_patterns"] else "No patterns detected"
+1326:         risks_text = "; ".join([f"{r['type']}: {r['reason']}" for r in breakdown["identified_risks"][:2]]) if breakdown["identified_risks"] else "No risks detected"
+1327: 
+1328:         detailed_summary = (
+1329:             f"Strength {breakdown['feature_strength']:.0%} ({breakdown['regime_adjusted_score']:.0%} regime-adjusted). "
+1330:             f"Top drivers: {', '.join(positive_drivers) if positive_drivers else 'balanced'}. "
+1331:             f"Patterns: {patterns_text}. Risks: {risks_text}."
+1332:         )
+1333: 
+1334:         return {
+1335:             "summary": detailed_summary,
+1336:             "drivers": base_explanation.get("drivers", []),
+1337:             "breakdown": breakdown,
+1338:             "complexity": "detailed" if len(breakdown["matched_patterns"]) > 2 else "moderate"
+1339:         }
+
+--- feature_engine.py lines 1324-1339 ---
+1324: 
+1325:         patterns_text = ", ".join([p["pattern"] for p in breakdown["matched_patterns"]]) if breakdown["matched_patterns"] else "No patterns detected"
+1326:         risks_text = "; ".join([f"{r['type']}: {r['reason']}" for r in breakdown["identified_risks"][:2]]) if breakdown["identified_risks"] else "No risks detected"
+1327: 
+1328:         detailed_summary = (
+1329:             f"Strength {breakdown['feature_strength']:.0%} ({breakdown['regime_adjusted_score']:.0%} regime-adjusted). "
+1330:             f"Top drivers: {', '.join(positive_drivers) if positive_drivers else 'balanced'}. "
+1331:             f"Patterns: {patterns_text}. Risks: {risks_text}."
+1332:         )
+1333: 
+1334:         return {
+1335:             "summary": detailed_summary,
+1336:             "drivers": base_explanation.get("drivers", []),
+1337:             "breakdown": breakdown,
+1338:             "complexity": "detailed" if len(breakdown["matched_patterns"]) > 2 else "moderate"
+1339:         }
+
+====================================================================================================
+7. LAYER 3 -> LAYER 4 NORMALIZATION FORENSIC
+====================================================================================================
+0007: from .chain_aggregate import ChainAggregator
+0029:         "oi": 0.10,
+0031:         "iv": 0.05,
+0046:         "oi_acceleration": {"range": [None, None], "units": "contracts", "norm": "abs/20 capped 0-1"},
+0047:         "volume_acceleration": {"range": [None, None], "units": "contracts", "norm": "abs/5 capped 0-1"},
+0056:         "iv_rank": {"range": [0.0, 1.0], "units": "ratio", "norm": "0-1"},
+0067:         chain: list[dict[str, Any]],
+0068:         market_data: dict[str, Any] | None,
+0070:         chain_aggregate: dict[str, Any] | None = None,
+0072:         market_data = FeatureEngine._safe_dict(market_data)
+0074:         chain = chain or []
+0076:         spot = market_data.get("spot") or state_store.get_prev_spot() or FeatureEngine._derive_spot_from_chain(chain)
+0081:         max_pain = market_data.get("max_pain") or state_store.get_prev_max_pain() or spot_value
+0083:         # ---- Chain-level aggregate ----
+0084:         if chain_aggregate is None:
+0085:             chain_aggregate = ChainAggregator.compute(chain, market_data, spot_value).get("chain_aggregate")
+0087:             chain_aggregate = chain_aggregate.get("chain_aggregate") if isinstance(chain_aggregate, dict) and "chain_aggregate" in chain_aggregate else chain_aggregate
+0088:         chain_aggregate = FeatureEngine._safe_dict(chain_aggregate)
+0094:         market = FeatureEngine._compute_market_features(market_data, regime_data)
+0095:         pcr_features = FeatureEngine._compute_pcr_features(market_data)
+0097:         if chain_aggregate:
+0098:             oi_features = FeatureEngine._subdict(chain_aggregate, (
+0099:                 "total_oi", "delta_oi", "oi_change_pct", "long_oi_pct",
+0100:                 "short_oi_pct", "oi_imbalance", "oi_strength",
+0102:             atm = FeatureEngine._subdict(chain_aggregate, (
+0104:                 "atm_concentration_normalized", "atm_concentration_available",
+0106:             greek_features = FeatureEngine._subdict(chain_aggregate, (
+0110:             volatility_features = FeatureEngine._subdict(chain_aggregate, (
+0111:                 "iv_proxy", "iv_rank", "volatility_pct", "iv_state",
+0112:                 "avg_ce_iv", "avg_pe_iv", "avg_atm_iv", "avg_otm_iv",
+0114:             flow = FeatureEngine._subdict(chain_aggregate, (
+0115:                 "oi_buildup", "long_buildup", "short_buildup",
+0116:                 "long_unwinding", "short_covering", "flow_oi_total",
+0117:                 "oi_buildup_entry", "long_buildup_entry", "short_buildup_entry",
+0120:             spread_pct = chain_aggregate.get("spread_pct", 0.0)
+0122:             volatility_features["volume_shock"] = 1.0 if market_data.get("volatility_regime") == "HIGH" else 0.0
+0124:                 spot_value, max_pain, market_data, atm.get("atm_concentration_raw", 0.0)
+0127:             flow = FeatureEngine._compute_flow_features(chain, spot_value)
+0128:             oi_features = FeatureEngine._compute_oi_features(chain, market_data)
+0129:             atm = FeatureEngine._compute_atm_concentration(chain, spot_value)
+0130:             greek_features = FeatureEngine._compute_greek_features(chain, spot_value)
+0131:             volatility_features = FeatureEngine._compute_volatility_features(market_data, technicals, chain)
+0133:                 spot_value, max_pain, market_data, atm.get("atm_concentration_raw", 0.0)
+0141:             **oi_features,
+0154:             vector["ltp"] = float(market_data.get("ltp") or 0.0)
+0162:         volume_len = len(state_store.volume_history)
+0163:         oi_len = len(state_store.oi_history)
+0166:             "flow": len(chain) > 0,
+0176:             "market": bool(market_data.get("pcr") is not None or market_data.get("flow_bias")),
+0177:             "oi": oi_len >= 5,
+0178:             "pcr": market_data.get("pcr") is not None,
+0180:             "greeks": any(FeatureEngine._get_contract(r, s).get("delta") is not None for r in chain for s in ("ce", "pe")),
+0181:             "iv": (market_data.get("iv_proxy") or market_data.get("vix")) is not None,
+0183:             "ltp": market_data.get("ltp") is not None,
+0187:         # ---- Derived scores ----
+0189:         vector["sentiment_score"] = FeatureEngine._compute_sentiment_score(vector, market_data, regime_data)
+0190:         vector["feature_strength"] = FeatureEngine._compute_feature_strength(vector, market_data, regime_data)
+0195:         vector["derived_scores"] = FeatureEngine.compute_derived_scores(vector, market_data, regime_data)
+0198:         vector["contribution_breakdown"] = FeatureEngine.get_contribution_breakdown(vector, market_data)
+0199:         vector["feature_explanation"] = FeatureEngine.get_explanation_with_breakdown(vector, market_data)
+0267:         volume_len = len(state_store.volume_history)
+0268:         oi_len = len(state_store.oi_history)
+0274:             "volume": volume_len,
+0275:             "oi": oi_len,
+0278:         min_len = min(close_len, high_len, low_len, volume_len, oi_len)
+0300:     def _derive_spot_from_chain(chain: list[dict[str, Any]]) -> float | None:
+0302:         for row in chain or []:
+0314:     # Flow features (with fallback to delta_oi)
+0331:                 "normalized": 0.0,
+0336:         normalized = round(min(1.0, raw / max(total, 1e-9)), 4)
+0339:             "normalized": normalized,
+0340:             "confidence": round(normalized, 4),
+0341:             "classification": FeatureEngine._classify_magnitude(normalized),
+0346:     def _compute_flow_features(chain: list[dict[str, Any]], spot: float) -> dict[str, Any]:
+0359:         for strike_data in chain:
+0367:             coi = (
+0368:                 FeatureEngine._safe_float(strike_data.get("ce_change_oi"))
+0369:                 + FeatureEngine._safe_float(strike_data.get("pe_change_oi"))
+0371:             if coi == 0:
+0372:                 coi = (
+0373:                     FeatureEngine._safe_float(strike_data.get("ce_delta_oi"))
+0374:                     + FeatureEngine._safe_float(strike_data.get("pe_delta_oi"))
+0376:             mag = abs(coi)
+0380:             if coi > 0:
+0391:         oi_buildup = long_bu_mag + short_bu_mag
+0393:             "oi_buildup": round(oi_buildup, 4),
+0394:             "oi_buildup_entry": FeatureEngine._flow_entry(oi_buildup, total_abs),
+0403:             "flow_oi_total": round(total_abs, 4),
+0412:         oi_history = list(state_store.oi_history)
+0413:         volume_history = list(state_store.volume_history)
+0416:         oi_avail = len(oi_history) >= 5
+0417:         vol_avail = len(volume_history) >= 5
+0426:         oi_accel = None
+0427:         if oi_avail:
+0428:             oi_v1 = oi_history[-1] - oi_history[-3]
+0429:             oi_v2 = oi_history[-3] - oi_history[-5]
+0430:             oi_accel = oi_v1 - oi_v2
+0434:             vol_v1 = volume_history[-1] - volume_history[-3]
+0435:             vol_v2 = volume_history[-3] - volume_history[-5]
+0440:             "oi_acceleration": round(oi_accel, 4) if oi_accel is not None else None,
+0441:             "volume_acceleration": round(vol_accel, 4) if vol_accel is not None else None,
+0444:                 "oi": oi_avail,
+0445:                 "volume": vol_avail,
+0497:         vwap = round(FeatureEngine._vwap(prices, list(state_store.volume_history)), 4) if len(prices) >= 2 else None
+0515:     # Market features – **flow_bias normalisation is here**
+0518:     def _compute_market_features(market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> dict[str, Any]:
+0519:         market_data = FeatureEngine._safe_dict(market_data)
+0522:         # ---- Normalise flow_bias to a canonical string ----
+0523:         raw_flow_bias = market_data.get("flow_bias", "NEUTRAL")
+0550:             "volatility_regime": regime_data.get("volatility_regime", market_data.get("volatility_regime", "NORMAL")),
+0567:         for key in ("ltp", "oi", "delta_oi", "change_oi", "iv", "imag", "volume", "delta", "gamma", "theta", "vega",
+0576:     # OI and ATM concentration
+0579:     def _compute_atm_concentration(chain: list[dict[str, Any]], spot: float) -> dict[str, Any]:
+0580:         total_oi = 0.0
+0581:         atm_oi = 0.0
+0583:         for strike_data in chain:
+0590:                 oi = FeatureEngine._safe_float(contract.get("oi"))
+0591:                 if oi <= 0:
+0593:                 total_oi += oi
+0595:                     atm_oi += oi
+0596:         raw = round(atm_oi / total_oi, 4) if total_oi > 0 else 0.0
+0597:         normalized = round(min(1.0, raw / 0.5), 4)
+0601:             "atm_concentration_normalized": normalized,
+0602:             "atm_concentration_available": total_oi > 0,
+0606:     def _compute_oi_features(chain: list[dict[str, Any]], market_data: dict[str, Any] | None) -> dict[str, Any]:
+0607:         market_data = FeatureEngine._safe_dict(market_data)
+0608:         total_oi = 0.0
+0609:         delta_oi = 0.0
+0610:         long_oi = 0.0
+0611:         short_oi = 0.0
+0612:         for strike_data in chain:
+0615:                 total_oi += float(contract.get("oi", 0) or 0)
+0616:                 change_oi = float(contract.get("delta_oi") or contract.get("change_oi") or 0)
+0617:                 delta_oi += change_oi
+0618:                 if change_oi > 0:
+0619:                     long_oi += float(contract.get("oi", 0) or 0)
+0621:                     short_oi += float(contract.get("oi", 0) or 0)
+0622:         long_oi_pct = round(long_oi / total_oi, 4) if total_oi else 0.0
+0623:         short_oi_pct = round(short_oi / total_oi, 4) if total_oi else 0.0
+0624:         oi_imbalance = long_oi_pct - short_oi_pct
+0625:         oi_strength = abs(oi_imbalance)
+0627:             "total_oi": round(total_oi, 4),
+0628:             "delta_oi": round(delta_oi, 4),
+0629:             "oi_change_pct": round((delta_oi / total_oi) * 100.0, 4) if total_oi else 0.0,
+0630:             "long_oi_pct": long_oi_pct,
+0631:             "short_oi_pct": short_oi_pct,
+0632:             "oi_imbalance": round(oi_imbalance, 4),
+0633:             "oi_strength": round(oi_strength, 4),
+0637:     def _compute_pcr_features(market_data: dict[str, Any] | None) -> dict[str, Any]:
+0638:         market_data = FeatureEngine._safe_dict(market_data)
+0639:         pcr = float(market_data.get("pcr", 1.0) or 1.0)
+0640:         change_pcr = FeatureEngine._safe_dict(market_data.get("change_pcr"))
+0648:     def _compute_greek_features(chain: list[dict[str, Any]], spot: float = 0.0) -> dict[str, Any]:
+0653:         total_oi = 0.0
+0655:         for strike_data in chain:
+0658:                 oi = float(contract.get("oi", 0) or 0)
+0659:                 if oi == 0:
+0661:                 delta_weighted += float(contract.get("delta", 0) or 0) * oi
+0662:                 gamma_weighted += float(contract.get("gamma", 0) or 0) * oi
+0663:                 theta_weighted += float(contract.get("theta", 0) or 0) * oi
+0664:                 vega_weighted += float(contract.get("vega", 0) or 0) * oi
+0665:                 gamma_k += float(contract.get("gamma", 0) or 0) * oi * spot * 0.01
+0666:                 total_oi += oi
+0667:         if total_oi > 0:
+0668:             delta_weighted /= total_oi
+0669:             gamma_weighted /= total_oi
+0670:             theta_weighted /= total_oi
+0671:             vega_weighted /= total_oi
+0676:         gamma_exposure_pct = round(min(1.0, abs(float(gamma_k) / max(abs(float(net_delta)) * total_oi * 0.01 + 1e-9, 1e-9))), 4) if total_oi else 0.0
+0692:     def _compute_volatility_features(market_data: dict[str, Any] | None, technicals: dict[str, Any],
+0693:                                      chain: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+0694:         market_data = FeatureEngine._safe_dict(market_data)
+0695:         chain = chain or []
+0696:         spot = market_data.get("spot", 0.0)
+0700:             for strike_data in chain:
+0705:         ce_ivs, pe_ivs, atm_ivs, otm_ivs, all_ivs = [], [], [], [], []
+0706:         for strike_data in chain:
+0710:                 iv = float(contract.get("iv", 0) or 0)
+0711:                 if iv <= 0:
+0713:                 all_ivs.append(iv)
+0715:                     ce_ivs.append(iv)
+0717:                     pe_ivs.append(iv)
+0719:                     atm_ivs.append(iv)
+0721:                     otm_ivs.append(iv)
+0722:         avg_ce_iv = mean(ce_ivs) if ce_ivs else 0.0
+0723:         avg_pe_iv = mean(pe_ivs) if pe_ivs else 0.0
+0724:         avg_atm_iv = mean(atm_ivs) if atm_ivs else 0.0
+0725:         avg_otm_iv = mean(otm_ivs) if otm_ivs else 0.0
+0726:         avg_all_iv = mean(all_ivs) if all_ivs else 0.0
+0727:         iv_proxy = avg_atm_iv if avg_atm_iv > 0 else avg_all_iv if avg_all_iv > 0 else float(market_data.get("iv_proxy", 0.0) or 0.0)
+0730:         for strike_data in chain:
+0739:         spread_pct = mean(spreads) if spreads else float(market_data.get("spread", 0.0) or 0.0)
+0741:         iv_rank = min(1.0, max(0.0, iv_proxy / 100.0))
+0742:         volatility_pct = iv_proxy
+0743:         iv_state = "HIGH" if iv_proxy > 30 else "LOW" if iv_proxy < 15 else "NORMAL"
+0746:             "iv_proxy": round(iv_proxy, 4),
+0747:             "iv_rank": round(iv_rank, 4),
+0749:             "iv_state": iv_state,
+0751:             "volume_shock": 1.0 if market_data.get("volatility_regime") == "HIGH" else 0.0,
+0752:             "avg_ce_iv": round(avg_ce_iv, 4),
+0753:             "avg_pe_iv": round(avg_pe_iv, 4),
+0754:             "avg_atm_iv": round(avg_atm_iv, 4),
+0755:             "avg_otm_iv": round(avg_otm_iv, 4),
+0790:     # Derived scores
+0793:     def compute_derived_scores(
+0795:         market_data: dict[str, Any] | None = None,
+0798:         market_data = FeatureEngine._safe_dict(market_data)
+0802:         oi_acc = FeatureEngine._safe_float(vector.get("oi_acceleration"))
+0803:         vol_acc = FeatureEngine._safe_float(vector.get("volume_acceleration"))
+0804:         momentum_score = min(1.0, (abs(price_acc) / 100.0 + abs(oi_acc) / 20.0 + abs(vol_acc) / 5.0) / 3.0)
+0806:         oi_signal = (
+0812:         oi_score = min(1.0, max(0.0, (FeatureEngine._safe_float(vector.get("long_oi_pct"))
+0813:                                       - FeatureEngine._safe_float(vector.get("short_oi_pct"))
+0814:                                       + oi_signal + 1.0) / 2.0))
+0839:         volatility_score = min(1.0, FeatureEngine._safe_float(vector.get("iv_rank")))
+0850:         risks = FeatureEngine._detect_risks(vector, market_data)
+0860:             "oi_score": round(oi_score, 4),
+0873:     def _compute_state_features(spot: float, max_pain: float | None, market_data: dict[str, Any] | None,
+0875:         market_data = FeatureEngine._safe_dict(market_data)
+0889:             "timestamp": market_data.get("timestamp") or datetime.utcnow().isoformat(),
+0959:     def _vwap(prices: list[float], volumes: list[float]) -> float:
+0960:         if not prices or not volumes:
+0962:         total_vol = sum(max(float(volume), 0.0) for volume in volumes[-20:])
+0965:         weighted = sum(float(price) * max(float(volume), 0.0) for price, volume in zip(prices[-20:], volumes[-20:]))
+0988:     def _compute_sentiment_score(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> float:
+0989:         market_data = FeatureEngine._safe_dict(market_data)
+0991:         pcr = FeatureEngine._safe_float(market_data.get("pcr"), 1.0)
+0992:         change_pcr_data = FeatureEngine._safe_dict(market_data.get("change_pcr"))
+0994:         flow_bias = str(market_data.get("flow_bias", "NEUTRAL")).upper()
+1001:         oi_component = min(1.0, abs(FeatureEngine._safe_float(vector.get("oi_imbalance"), 0.0)))
+1010:             0.15 * oi_component +
+1016:     def _compute_feature_strength(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> float:
+1017:         market_data = FeatureEngine._safe_dict(market_data)
+1023:         oi_strength = min(1.0, FeatureEngine._safe_float(vector.get("oi_strength"), 0.0))
+1025:         iv_rank = FeatureEngine._safe_float(vector.get("iv_rank"), 0.0)
+1032:             FeatureEngine.SCORING_WEIGHTS["oi"] * oi_strength +
+1034:             FeatureEngine.SCORING_WEIGHTS["iv"] * iv_rank
+1048:     def _build_feature_explanation(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> dict[str, Any]:
+1049:         market_data = FeatureEngine._safe_dict(market_data)
+1051:         drivers: list[str] = []
+1053:             drivers.append("PCR and flow bias are aligned")
+1055:             drivers.append("Momentum acceleration is expanding")
+1057:             drivers.append("Max pain is tightly clustered around spot")
+1059:             drivers.append("Liquidity is healthy for the contract")
+1060:         if not drivers:
+1061:             drivers = ["Baseline market context remains neutral"]
+1063:             f"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}"
+1064:             if drivers
+1067:         return {"summary": summary, "drivers": drivers}
+1102:     def get_contribution_breakdown(vector: dict[str, Any], market_data: dict[str, Any] = None, evolved_weights: dict[str, float] = None) -> dict[str, Any]:
+1113:                 "value": FeatureEngine._safe_float(vector.get("long_oi_pct"), 0.0) - FeatureEngine._safe_float(vector.get("short_oi_pct"), 0.0),
+1115:                 "weighted": (FeatureEngine._safe_float(vector.get("long_oi_pct"), 0.0) - FeatureEngine._safe_float(vector.get("short_oi_pct"), 0.0)) * evolved_weights.get("flow", 0.17)
+1134:         top_positive = []
+1135:         top_negative = []
+1138:                 top_positive.append((component, data["weighted"]))
+1140:                 top_negative.append((component, data["weighted"]))
+1142:         top_positive.sort(key=lambda x: x[1], reverse=True)
+1143:         top_negative.sort(key=lambda x: x[1], reverse=True)
+1146:         patterns = FeatureEngine._detect_patterns(vector, market_data or {})
+1147:         risks = FeatureEngine._detect_risks(vector, market_data or {})
+1153:             "top_positive_drivers": [{"component": c, "contribution": round(w, 4)} for c, w in top_positive[:3]],
+1154:             "top_negative_drivers": [{"component": c, "contribution": round(w, 4)} for c, w in top_negative[:3]],
+1163:     def _detect_patterns(vector: dict[str, Any], market_data: dict[str, Any]) -> list[dict[str, Any]]:
+1202:         long_oi = FeatureEngine._safe_float(vector.get("long_oi_pct"), 0.0)
+1203:         short_oi = FeatureEngine._safe_float(vector.get("short_oi_pct"), 0.0)
+1204:         flow_imbalance = abs(long_oi - short_oi)
+1206:             direction = "Bullish" if long_oi > short_oi else "Bearish"
+1229:             return FeatureEngine._safe_float((entry or {}).get("normalized"))
+1265:         oi_change_pct = FeatureEngine._safe_float(vector.get("oi_change_pct"), 0.0)
+1266:         if oi_change_pct > 20.0:
+1268:                 "pattern": "OI Explosion",
+1269:                 "confidence": min(1.0, oi_change_pct / 50.0),
+1272:         elif oi_change_pct < -20.0:
+1274:                 "pattern": "OI Collapse",
+1275:                 "confidence": min(1.0, abs(oi_change_pct) / 50.0),
+1282:     def _detect_risks(vector: dict[str, Any], market_data: dict[str, Any]) -> list[dict[str, str]]:
+1301:         atm_concentration = FeatureEngine._safe_float(vector.get("atm_concentration_normalized", vector.get("atm_concentration", 0.0)), 0.0)
+1316:     def get_explanation_with_breakdown(vector: dict[str, Any], market_data: dict[str, Any] = None, evolved_weights: dict[str, float] = None) -> dict[str, Any]:
+1317:         breakdown = FeatureEngine.get_contribution_breakdown(vector, market_data, evolved_weights)
+1318:         base_explanation = vector.get("feature_explanation", {"summary": "", "drivers": []})
+1320:         positive_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1321:                            for d in breakdown["top_positive_drivers"]]
+1322:         negative_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1323:                            for d in breakdown["top_negative_drivers"]]
+1325:         patterns_text = ", ".join([p["pattern"] for p in breakdown["matched_patterns"]]) if breakdown["matched_patterns"] else "No patterns detected"
+1326:         risks_text = "; ".join([f"{r['type']}: {r['reason']}" for r in breakdown["identified_risks"][:2]]) if breakdown["identified_risks"] else "No risks detected"
+1330:             f"Top drivers: {', '.join(positive_drivers) if positive_drivers else 'balanced'}. "
+1336:             "drivers": base_explanation.get("drivers", []),
+
+====================================================================================================
+8. NORMALIZATION SOURCE CONTEXT
+====================================================================================================
+
+--- feature_engine.py lines 88-118 ---
+0088:         chain_aggregate = FeatureEngine._safe_dict(chain_aggregate)
+0089:         feature_state, history_depth, history_ready, warmup_progress = FeatureEngine._determine_feature_state()
+0090: 
+0091:         # ---- Core features ----
+0092:         momentum = FeatureEngine._compute_momentum_features(spot_value)
+0093:         technicals = FeatureEngine._compute_technicals(spot_value)
+0094:         market = FeatureEngine._compute_market_features(market_data, regime_data)
+0095:         pcr_features = FeatureEngine._compute_pcr_features(market_data)
+0096: 
+0097:         if chain_aggregate:
+0098:             oi_features = FeatureEngine._subdict(chain_aggregate, (
+0099:                 "total_oi", "delta_oi", "oi_change_pct", "long_oi_pct",
+0100:                 "short_oi_pct", "oi_imbalance", "oi_strength",
+0101:             ))
+0102:             atm = FeatureEngine._subdict(chain_aggregate, (
+0103:                 "atm_concentration", "atm_concentration_raw",
+0104:                 "atm_concentration_normalized", "atm_concentration_available",
+0105:             ))
+0106:             greek_features = FeatureEngine._subdict(chain_aggregate, (
+0107:                 "delta", "gamma", "theta", "vega", "gamma_k",
+0108:                 "gamma_proxy", "gamma_exposure_pct", "delta_bias", "gamma_bias",
+0109:             ))
+0110:             volatility_features = FeatureEngine._subdict(chain_aggregate, (
+0111:                 "iv_proxy", "iv_rank", "volatility_pct", "iv_state",
+0112:                 "avg_ce_iv", "avg_pe_iv", "avg_atm_iv", "avg_otm_iv",
+0113:             ))
+0114:             flow = FeatureEngine._subdict(chain_aggregate, (
+0115:                 "oi_buildup", "long_buildup", "short_buildup",
+0116:                 "long_unwinding", "short_covering", "flow_oi_total",
+0117:                 "oi_buildup_entry", "long_buildup_entry", "short_buildup_entry",
+0118:                 "long_unwinding_entry", "short_covering_entry",
+
+--- feature_engine.py lines 94-124 ---
+0094:         market = FeatureEngine._compute_market_features(market_data, regime_data)
+0095:         pcr_features = FeatureEngine._compute_pcr_features(market_data)
+0096: 
+0097:         if chain_aggregate:
+0098:             oi_features = FeatureEngine._subdict(chain_aggregate, (
+0099:                 "total_oi", "delta_oi", "oi_change_pct", "long_oi_pct",
+0100:                 "short_oi_pct", "oi_imbalance", "oi_strength",
+0101:             ))
+0102:             atm = FeatureEngine._subdict(chain_aggregate, (
+0103:                 "atm_concentration", "atm_concentration_raw",
+0104:                 "atm_concentration_normalized", "atm_concentration_available",
+0105:             ))
+0106:             greek_features = FeatureEngine._subdict(chain_aggregate, (
+0107:                 "delta", "gamma", "theta", "vega", "gamma_k",
+0108:                 "gamma_proxy", "gamma_exposure_pct", "delta_bias", "gamma_bias",
+0109:             ))
+0110:             volatility_features = FeatureEngine._subdict(chain_aggregate, (
+0111:                 "iv_proxy", "iv_rank", "volatility_pct", "iv_state",
+0112:                 "avg_ce_iv", "avg_pe_iv", "avg_atm_iv", "avg_otm_iv",
+0113:             ))
+0114:             flow = FeatureEngine._subdict(chain_aggregate, (
+0115:                 "oi_buildup", "long_buildup", "short_buildup",
+0116:                 "long_unwinding", "short_covering", "flow_oi_total",
+0117:                 "oi_buildup_entry", "long_buildup_entry", "short_buildup_entry",
+0118:                 "long_unwinding_entry", "short_covering_entry",
+0119:             ))
+0120:             spread_pct = chain_aggregate.get("spread_pct", 0.0)
+0121:             volatility_features["spread_pct"] = spread_pct
+0122:             volatility_features["volume_shock"] = 1.0 if market_data.get("volatility_regime") == "HIGH" else 0.0
+0123:             state_features = FeatureEngine._compute_state_features(
+0124:                 spot_value, max_pain, market_data, atm.get("atm_concentration_raw", 0.0)
+
+--- feature_engine.py lines 112-142 ---
+0112:                 "avg_ce_iv", "avg_pe_iv", "avg_atm_iv", "avg_otm_iv",
+0113:             ))
+0114:             flow = FeatureEngine._subdict(chain_aggregate, (
+0115:                 "oi_buildup", "long_buildup", "short_buildup",
+0116:                 "long_unwinding", "short_covering", "flow_oi_total",
+0117:                 "oi_buildup_entry", "long_buildup_entry", "short_buildup_entry",
+0118:                 "long_unwinding_entry", "short_covering_entry",
+0119:             ))
+0120:             spread_pct = chain_aggregate.get("spread_pct", 0.0)
+0121:             volatility_features["spread_pct"] = spread_pct
+0122:             volatility_features["volume_shock"] = 1.0 if market_data.get("volatility_regime") == "HIGH" else 0.0
+0123:             state_features = FeatureEngine._compute_state_features(
+0124:                 spot_value, max_pain, market_data, atm.get("atm_concentration_raw", 0.0)
+0125:             )
+0126:         else:
+0127:             flow = FeatureEngine._compute_flow_features(chain, spot_value)
+0128:             oi_features = FeatureEngine._compute_oi_features(chain, market_data)
+0129:             atm = FeatureEngine._compute_atm_concentration(chain, spot_value)
+0130:             greek_features = FeatureEngine._compute_greek_features(chain, spot_value)
+0131:             volatility_features = FeatureEngine._compute_volatility_features(market_data, technicals, chain)
+0132:             state_features = FeatureEngine._compute_state_features(
+0133:                 spot_value, max_pain, market_data, atm.get("atm_concentration_raw", 0.0)
+0134:             )
+0135: 
+0136:         vector = {
+0137:             **flow,
+0138:             **momentum,
+0139:             **technicals,
+0140:             **market,
+0141:             **oi_features,
+0142:             **atm,
+
+--- feature_engine.py lines 118-148 ---
+0118:                 "long_unwinding_entry", "short_covering_entry",
+0119:             ))
+0120:             spread_pct = chain_aggregate.get("spread_pct", 0.0)
+0121:             volatility_features["spread_pct"] = spread_pct
+0122:             volatility_features["volume_shock"] = 1.0 if market_data.get("volatility_regime") == "HIGH" else 0.0
+0123:             state_features = FeatureEngine._compute_state_features(
+0124:                 spot_value, max_pain, market_data, atm.get("atm_concentration_raw", 0.0)
+0125:             )
+0126:         else:
+0127:             flow = FeatureEngine._compute_flow_features(chain, spot_value)
+0128:             oi_features = FeatureEngine._compute_oi_features(chain, market_data)
+0129:             atm = FeatureEngine._compute_atm_concentration(chain, spot_value)
+0130:             greek_features = FeatureEngine._compute_greek_features(chain, spot_value)
+0131:             volatility_features = FeatureEngine._compute_volatility_features(market_data, technicals, chain)
+0132:             state_features = FeatureEngine._compute_state_features(
+0133:                 spot_value, max_pain, market_data, atm.get("atm_concentration_raw", 0.0)
+0134:             )
+0135: 
+0136:         vector = {
+0137:             **flow,
+0138:             **momentum,
+0139:             **technicals,
+0140:             **market,
+0141:             **oi_features,
+0142:             **atm,
+0143:             **pcr_features,
+0144:             **greek_features,
+0145:             **volatility_features,
+0146:             **state_features,
+0147:         }
+0148: 
+
+--- feature_engine.py lines 131-161 ---
+0131:             volatility_features = FeatureEngine._compute_volatility_features(market_data, technicals, chain)
+0132:             state_features = FeatureEngine._compute_state_features(
+0133:                 spot_value, max_pain, market_data, atm.get("atm_concentration_raw", 0.0)
+0134:             )
+0135: 
+0136:         vector = {
+0137:             **flow,
+0138:             **momentum,
+0139:             **technicals,
+0140:             **market,
+0141:             **oi_features,
+0142:             **atm,
+0143:             **pcr_features,
+0144:             **greek_features,
+0145:             **volatility_features,
+0146:             **state_features,
+0147:         }
+0148: 
+0149:         # ---- Normalization metadata ----
+0150:         vector["_normalization"] = FeatureEngine._normalization_metadata()
+0151: 
+0152:         # LTP
+0153:         try:
+0154:             vector["ltp"] = float(market_data.get("ltp") or 0.0)
+0155:         except (TypeError, ValueError):
+0156:             vector["ltp"] = 0.0
+0157: 
+0158:         # ---- Availability map ----
+0159:         close_len = len(state_store.close_history)
+0160:         high_len = len(state_store.high_history)
+0161:         low_len = len(state_store.low_history)
+
+--- feature_engine.py lines 304-334 ---
+0304:                 strike = float(row.get("strike", 0) or 0)
+0305:             except (TypeError, ValueError):
+0306:                 strike = 0.0
+0307:             if strike > 0:
+0308:                 strikes.append(strike)
+0309:         if not strikes:
+0310:             return None
+0311:         return strikes[len(strikes) // 2]
+0312: 
+0313:     # ------------------------------------------------------------------
+0314:     # Flow features (with fallback to delta_oi)
+0315:     # ------------------------------------------------------------------
+0316:     @staticmethod
+0317:     def _classify_magnitude(value: float) -> str:
+0318:         if value >= 0.75:
+0319:             return "EXTREME"
+0320:         if value >= 0.50:
+0321:             return "STRONG"
+0322:         if value >= 0.25:
+0323:             return "MODERATE"
+0324:         return "WEAK"
+0325: 
+0326:     @staticmethod
+0327:     def _flow_entry(raw: float, total: float) -> dict[str, Any]:
+0328:         if raw <= 0:
+0329:             return {
+0330:                 "raw": 0.0,
+0331:                 "normalized": 0.0,
+0332:                 "confidence": 0.0,
+0333:                 "classification": "NONE",
+0334:                 "magnitude": 0.0,
+
+--- feature_engine.py lines 321-351 ---
+0321:             return "STRONG"
+0322:         if value >= 0.25:
+0323:             return "MODERATE"
+0324:         return "WEAK"
+0325: 
+0326:     @staticmethod
+0327:     def _flow_entry(raw: float, total: float) -> dict[str, Any]:
+0328:         if raw <= 0:
+0329:             return {
+0330:                 "raw": 0.0,
+0331:                 "normalized": 0.0,
+0332:                 "confidence": 0.0,
+0333:                 "classification": "NONE",
+0334:                 "magnitude": 0.0,
+0335:             }
+0336:         normalized = round(min(1.0, raw / max(total, 1e-9)), 4)
+0337:         return {
+0338:             "raw": round(raw, 4),
+0339:             "normalized": normalized,
+0340:             "confidence": round(normalized, 4),
+0341:             "classification": FeatureEngine._classify_magnitude(normalized),
+0342:             "magnitude": round(raw, 4),
+0343:         }
+0344: 
+0345:     @staticmethod
+0346:     def _compute_flow_features(chain: list[dict[str, Any]], spot: float) -> dict[str, Any]:
+0347:         prev_spot = state_store.get_prev_spot() or spot
+0348:         price_change = spot - prev_spot
+0349:         price_up = price_change > 0
+0350: 
+0351:         long_bu_mag = 0.0
+
+--- feature_engine.py lines 326-356 ---
+0326:     @staticmethod
+0327:     def _flow_entry(raw: float, total: float) -> dict[str, Any]:
+0328:         if raw <= 0:
+0329:             return {
+0330:                 "raw": 0.0,
+0331:                 "normalized": 0.0,
+0332:                 "confidence": 0.0,
+0333:                 "classification": "NONE",
+0334:                 "magnitude": 0.0,
+0335:             }
+0336:         normalized = round(min(1.0, raw / max(total, 1e-9)), 4)
+0337:         return {
+0338:             "raw": round(raw, 4),
+0339:             "normalized": normalized,
+0340:             "confidence": round(normalized, 4),
+0341:             "classification": FeatureEngine._classify_magnitude(normalized),
+0342:             "magnitude": round(raw, 4),
+0343:         }
+0344: 
+0345:     @staticmethod
+0346:     def _compute_flow_features(chain: list[dict[str, Any]], spot: float) -> dict[str, Any]:
+0347:         prev_spot = state_store.get_prev_spot() or spot
+0348:         price_change = spot - prev_spot
+0349:         price_up = price_change > 0
+0350: 
+0351:         long_bu_mag = 0.0
+0352:         short_bu_mag = 0.0
+0353:         long_unw_mag = 0.0
+0354:         short_cov_mag = 0.0
+0355:         total_abs = 0.0
+0356: 
+
+--- feature_engine.py lines 329-359 ---
+0329:             return {
+0330:                 "raw": 0.0,
+0331:                 "normalized": 0.0,
+0332:                 "confidence": 0.0,
+0333:                 "classification": "NONE",
+0334:                 "magnitude": 0.0,
+0335:             }
+0336:         normalized = round(min(1.0, raw / max(total, 1e-9)), 4)
+0337:         return {
+0338:             "raw": round(raw, 4),
+0339:             "normalized": normalized,
+0340:             "confidence": round(normalized, 4),
+0341:             "classification": FeatureEngine._classify_magnitude(normalized),
+0342:             "magnitude": round(raw, 4),
+0343:         }
+0344: 
+0345:     @staticmethod
+0346:     def _compute_flow_features(chain: list[dict[str, Any]], spot: float) -> dict[str, Any]:
+0347:         prev_spot = state_store.get_prev_spot() or spot
+0348:         price_change = spot - prev_spot
+0349:         price_up = price_change > 0
+0350: 
+0351:         long_bu_mag = 0.0
+0352:         short_bu_mag = 0.0
+0353:         long_unw_mag = 0.0
+0354:         short_cov_mag = 0.0
+0355:         total_abs = 0.0
+0356: 
+0357:         atm_band = max(1.0, spot * FeatureEngine.ATM_BAND_PCT)
+0358: 
+0359:         for strike_data in chain:
+
+--- feature_engine.py lines 330-360 ---
+0330:                 "raw": 0.0,
+0331:                 "normalized": 0.0,
+0332:                 "confidence": 0.0,
+0333:                 "classification": "NONE",
+0334:                 "magnitude": 0.0,
+0335:             }
+0336:         normalized = round(min(1.0, raw / max(total, 1e-9)), 4)
+0337:         return {
+0338:             "raw": round(raw, 4),
+0339:             "normalized": normalized,
+0340:             "confidence": round(normalized, 4),
+0341:             "classification": FeatureEngine._classify_magnitude(normalized),
+0342:             "magnitude": round(raw, 4),
+0343:         }
+0344: 
+0345:     @staticmethod
+0346:     def _compute_flow_features(chain: list[dict[str, Any]], spot: float) -> dict[str, Any]:
+0347:         prev_spot = state_store.get_prev_spot() or spot
+0348:         price_change = spot - prev_spot
+0349:         price_up = price_change > 0
+0350: 
+0351:         long_bu_mag = 0.0
+0352:         short_bu_mag = 0.0
+0353:         long_unw_mag = 0.0
+0354:         short_cov_mag = 0.0
+0355:         total_abs = 0.0
+0356: 
+0357:         atm_band = max(1.0, spot * FeatureEngine.ATM_BAND_PCT)
+0358: 
+0359:         for strike_data in chain:
+0360:             try:
+
+--- feature_engine.py lines 331-361 ---
+0331:                 "normalized": 0.0,
+0332:                 "confidence": 0.0,
+0333:                 "classification": "NONE",
+0334:                 "magnitude": 0.0,
+0335:             }
+0336:         normalized = round(min(1.0, raw / max(total, 1e-9)), 4)
+0337:         return {
+0338:             "raw": round(raw, 4),
+0339:             "normalized": normalized,
+0340:             "confidence": round(normalized, 4),
+0341:             "classification": FeatureEngine._classify_magnitude(normalized),
+0342:             "magnitude": round(raw, 4),
+0343:         }
+0344: 
+0345:     @staticmethod
+0346:     def _compute_flow_features(chain: list[dict[str, Any]], spot: float) -> dict[str, Any]:
+0347:         prev_spot = state_store.get_prev_spot() or spot
+0348:         price_change = spot - prev_spot
+0349:         price_up = price_change > 0
+0350: 
+0351:         long_bu_mag = 0.0
+0352:         short_bu_mag = 0.0
+0353:         long_unw_mag = 0.0
+0354:         short_cov_mag = 0.0
+0355:         total_abs = 0.0
+0356: 
+0357:         atm_band = max(1.0, spot * FeatureEngine.ATM_BAND_PCT)
+0358: 
+0359:         for strike_data in chain:
+0360:             try:
+0361:                 strike = float(strike_data.get("strike", 0) or 0)
+
+--- feature_engine.py lines 512-542 ---
+0512:         }
+0513: 
+0514:     # ------------------------------------------------------------------
+0515:     # Market features – **flow_bias normalisation is here**
+0516:     # ------------------------------------------------------------------
+0517:     @staticmethod
+0518:     def _compute_market_features(market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> dict[str, Any]:
+0519:         market_data = FeatureEngine._safe_dict(market_data)
+0520:         regime_data = FeatureEngine._safe_dict(regime_data)
+0521: 
+0522:         # ---- Normalise flow_bias to a canonical string ----
+0523:         raw_flow_bias = market_data.get("flow_bias", "NEUTRAL")
+0524:         if isinstance(raw_flow_bias, int):
+0525:             # Map integer codes to strings
+0526:             if raw_flow_bias == 1:
+0527:                 flow_bias = "BULLISH"
+0528:             elif raw_flow_bias == -1:
+0529:                 flow_bias = "BEARISH"
+0530:             elif raw_flow_bias == 0:
+0531:                 flow_bias = "NEUTRAL"
+0532:             else:
+0533:                 flow_bias = "NEUTRAL"
+0534:         elif isinstance(raw_flow_bias, str):
+0535:             flow_bias = raw_flow_bias.upper()
+0536:             if flow_bias not in ("BULLISH", "BEARISH", "NEUTRAL"):
+0537:                 flow_bias = "NEUTRAL"
+0538:         else:
+0539:             flow_bias = "NEUTRAL"
+0540: 
+0541:         # ---- Other market features ----
+0542:         regime = regime_data.get("market_regime")
+
+--- feature_engine.py lines 587-617 ---
+0587:                 strike = 0.0
+0588:             for side in ("ce", "pe"):
+0589:                 contract = FeatureEngine._get_contract(strike_data, side)
+0590:                 oi = FeatureEngine._safe_float(contract.get("oi"))
+0591:                 if oi <= 0:
+0592:                     continue
+0593:                 total_oi += oi
+0594:                 if spot > 0 and abs(strike - spot) <= atm_band:
+0595:                     atm_oi += oi
+0596:         raw = round(atm_oi / total_oi, 4) if total_oi > 0 else 0.0
+0597:         normalized = round(min(1.0, raw / 0.5), 4)
+0598:         return {
+0599:             "atm_concentration": raw,
+0600:             "atm_concentration_raw": raw,
+0601:             "atm_concentration_normalized": normalized,
+0602:             "atm_concentration_available": total_oi > 0,
+0603:         }
+0604: 
+0605:     @staticmethod
+0606:     def _compute_oi_features(chain: list[dict[str, Any]], market_data: dict[str, Any] | None) -> dict[str, Any]:
+0607:         market_data = FeatureEngine._safe_dict(market_data)
+0608:         total_oi = 0.0
+0609:         delta_oi = 0.0
+0610:         long_oi = 0.0
+0611:         short_oi = 0.0
+0612:         for strike_data in chain:
+0613:             for side in ("ce", "pe"):
+0614:                 contract = FeatureEngine._get_contract(strike_data, side)
+0615:                 total_oi += float(contract.get("oi", 0) or 0)
+0616:                 change_oi = float(contract.get("delta_oi") or contract.get("change_oi") or 0)
+0617:                 delta_oi += change_oi
+
+--- feature_engine.py lines 591-621 ---
+0591:                 if oi <= 0:
+0592:                     continue
+0593:                 total_oi += oi
+0594:                 if spot > 0 and abs(strike - spot) <= atm_band:
+0595:                     atm_oi += oi
+0596:         raw = round(atm_oi / total_oi, 4) if total_oi > 0 else 0.0
+0597:         normalized = round(min(1.0, raw / 0.5), 4)
+0598:         return {
+0599:             "atm_concentration": raw,
+0600:             "atm_concentration_raw": raw,
+0601:             "atm_concentration_normalized": normalized,
+0602:             "atm_concentration_available": total_oi > 0,
+0603:         }
+0604: 
+0605:     @staticmethod
+0606:     def _compute_oi_features(chain: list[dict[str, Any]], market_data: dict[str, Any] | None) -> dict[str, Any]:
+0607:         market_data = FeatureEngine._safe_dict(market_data)
+0608:         total_oi = 0.0
+0609:         delta_oi = 0.0
+0610:         long_oi = 0.0
+0611:         short_oi = 0.0
+0612:         for strike_data in chain:
+0613:             for side in ("ce", "pe"):
+0614:                 contract = FeatureEngine._get_contract(strike_data, side)
+0615:                 total_oi += float(contract.get("oi", 0) or 0)
+0616:                 change_oi = float(contract.get("delta_oi") or contract.get("change_oi") or 0)
+0617:                 delta_oi += change_oi
+0618:                 if change_oi > 0:
+0619:                     long_oi += float(contract.get("oi", 0) or 0)
+0620:                 else:
+0621:                     short_oi += float(contract.get("oi", 0) or 0)
+
+--- feature_engine.py lines 596-626 ---
+0596:         raw = round(atm_oi / total_oi, 4) if total_oi > 0 else 0.0
+0597:         normalized = round(min(1.0, raw / 0.5), 4)
+0598:         return {
+0599:             "atm_concentration": raw,
+0600:             "atm_concentration_raw": raw,
+0601:             "atm_concentration_normalized": normalized,
+0602:             "atm_concentration_available": total_oi > 0,
+0603:         }
+0604: 
+0605:     @staticmethod
+0606:     def _compute_oi_features(chain: list[dict[str, Any]], market_data: dict[str, Any] | None) -> dict[str, Any]:
+0607:         market_data = FeatureEngine._safe_dict(market_data)
+0608:         total_oi = 0.0
+0609:         delta_oi = 0.0
+0610:         long_oi = 0.0
+0611:         short_oi = 0.0
+0612:         for strike_data in chain:
+0613:             for side in ("ce", "pe"):
+0614:                 contract = FeatureEngine._get_contract(strike_data, side)
+0615:                 total_oi += float(contract.get("oi", 0) or 0)
+0616:                 change_oi = float(contract.get("delta_oi") or contract.get("change_oi") or 0)
+0617:                 delta_oi += change_oi
+0618:                 if change_oi > 0:
+0619:                     long_oi += float(contract.get("oi", 0) or 0)
+0620:                 else:
+0621:                     short_oi += float(contract.get("oi", 0) or 0)
+0622:         long_oi_pct = round(long_oi / total_oi, 4) if total_oi else 0.0
+0623:         short_oi_pct = round(short_oi / total_oi, 4) if total_oi else 0.0
+0624:         oi_imbalance = long_oi_pct - short_oi_pct
+0625:         oi_strength = abs(oi_imbalance)
+0626:         return {
+
+--- feature_engine.py lines 1219-1249 ---
+1219: 
+1220:         gamma_exposure = FeatureEngine._safe_float(vector.get("gamma_exposure_pct"), 0.0)
+1221:         if gamma_exposure > 0.6:
+1222:             patterns.append({
+1223:                 "pattern": "Gamma Wall",
+1224:                 "confidence": 0.9,
+1225:                 "behavior": "pinning"
+1226:             })
+1227: 
+1228:         def _flow_norm(entry):
+1229:             return FeatureEngine._safe_float((entry or {}).get("normalized"))
+1230: 
+1231:         long_bu = _flow_norm(vector.get("long_buildup_entry"))
+1232:         short_bu = _flow_norm(vector.get("short_buildup_entry"))
+1233:         long_unw = _flow_norm(vector.get("long_unwinding_entry"))
+1234:         short_cov = _flow_norm(vector.get("short_covering_entry"))
+1235: 
+1236:         if long_bu > 0.25:
+1237:             klass = (vector.get("long_buildup_entry") or {}).get("classification", "WEAK")
+1238:             patterns.append({
+1239:                 "pattern": f"{klass.title()} Long Buildup",
+1240:                 "confidence": long_bu,
+1241:                 "behavior": "bullish_conviction"
+1242:             })
+1243:         if short_bu > 0.25:
+1244:             klass = (vector.get("short_buildup_entry") or {}).get("classification", "WEAK")
+1245:             patterns.append({
+1246:                 "pattern": f"{klass.title()} Short Buildup",
+1247:                 "confidence": short_bu,
+1248:                 "behavior": "bearish_conviction"
+1249:             })
+
+--- feature_engine.py lines 1291-1321 ---
+1291:         max_pain_distance = FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0)
+1292:         if max_pain_distance > 0.5:
+1293:             risks.append({"type": "GAP_RISK", "severity": "HIGH", "reason": "Large gap to max pain"})
+1294: 
+1295:         volatility_pct = FeatureEngine._safe_float(vector.get("volatility_pct"), 0.0)
+1296:         if volatility_pct > 60.0:
+1297:             risks.append({"type": "VOLATILITY_RISK", "severity": "HIGH", "reason": "Extreme volatility"})
+1298:         elif volatility_pct < 10.0:
+1299:             risks.append({"type": "VOLATILITY_RISK", "severity": "MEDIUM", "reason": "Low volatility may limit premiums"})
+1300: 
+1301:         atm_concentration = FeatureEngine._safe_float(vector.get("atm_concentration_normalized", vector.get("atm_concentration", 0.0)), 0.0)
+1302:         if atm_concentration > 0.8:
+1303:             risks.append({"type": "CONCENTRATION_RISK", "severity": "MEDIUM", "reason": "Open interest heavily concentrated at ATM"})
+1304: 
+1305:         completeness = FeatureEngine._safe_float(vector.get("completeness_score"), 100.0)
+1306:         if completeness < 70.0:
+1307:             risks.append({"type": "DATA_QUALITY_RISK", "severity": "MEDIUM", "reason": f"Low feature completeness: {completeness:.1f}%"})
+1308: 
+1309:         gamma_exposure = FeatureEngine._safe_float(vector.get("gamma_exposure_pct"), 0.0)
+1310:         if gamma_exposure > 0.8:
+1311:             risks.append({"type": "GAMMA_RISK", "severity": "HIGH", "reason": "High dealer gamma exposure"})
+1312: 
+1313:         return risks
+1314: 
+1315:     @staticmethod
+1316:     def get_explanation_with_breakdown(vector: dict[str, Any], market_data: dict[str, Any] = None, evolved_weights: dict[str, float] = None) -> dict[str, Any]:
+1317:         breakdown = FeatureEngine.get_contribution_breakdown(vector, market_data, evolved_weights)
+1318:         base_explanation = vector.get("feature_explanation", {"summary": "", "drivers": []})
+1319: 
+1320:         positive_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+1321:                            for d in breakdown["top_positive_drivers"]]
+
+====================================================================================================
+9. FEATURE CONTRACT REFERENCES
+====================================================================================================
+0004: Single Source of Truth (Authoritative)
+0011: - Derived scores (computed by FeatureEngine.compute_derived_scores)
+0067:     ACTIVE = "ACTIVE"
+0075:     OI = "OI"
+0085:     DERIVED = "Derived"
+0094:     "VOLUME_ACCELERATION": 5.0,
+0095:     "OI_ACCELERATION": 20.0,
+0111:     """Identifies the producer of a feature or derived score."""
+0148:     inclusive: bool = True
+0156:     status: FeatureStatus = FeatureStatus.ACTIVE
+0163:             lower = "[" if self.inclusive else "("
+0164:             upper = "]" if self.inclusive else ")"
+0174: class DerivedScoreDefinition:
+0175:     """Definition of a derived score (computed from features)."""
+0179:     inclusive: bool = True
+0187:             lower = "[" if self.inclusive else "("
+0188:             upper = "]" if self.inclusive else ")"
+0222: PRODUCER_FEATURE_ENGINE_OI = Producer(layer=Layer.LAYER4, module="feature_engine", method="_compute_oi_features")
+0233: PRODUCER_FEATURE_ENGINE_DERIVED = Producer(layer=Layer.LAYER4, module="feature_engine", method="compute_derived_scores")
+0265: # ---- OI Flow (magnitudes → float) ----
+0267:     name="oi_buildup",
+0268:     group=FeatureGroup.OI,
+0277:     status=FeatureStatus.ACTIVE,
+0280:     description="Magnitude of OI buildup (volume-confirmed positive OI change)."
+0284:     group=FeatureGroup.OI,
+0293:     status=FeatureStatus.ACTIVE,
+0296:     description="Magnitude of long buildup (price ↑ and OI ↑)."
+0300:     group=FeatureGroup.OI,
+0309:     status=FeatureStatus.ACTIVE,
+0312:     description="Magnitude of short buildup (price ↓ and OI ↑)."
+0316:     group=FeatureGroup.OI,
+0325:     status=FeatureStatus.ACTIVE,
+0328:     description="Magnitude of long unwinding (price ↓ and OI ↓)."
+0332:     group=FeatureGroup.OI,
+0341:     status=FeatureStatus.ACTIVE,
+0344:     description="Magnitude of short covering (price ↑ and OI ↓)."
+0351:     units="points",
+0358:     status=FeatureStatus.ACTIVE,
+0361:     description="Second derivative of price (close) over 5 bars."
+0364:     name="oi_acceleration",
+0373:     status=FeatureStatus.ACTIVE,
+0376:     description="Second derivative of OI over 5 bars."
+0379:     name="volume_acceleration",
+0388:     status=FeatureStatus.ACTIVE,
+0391:     description="Second derivative of volume over 5 bars."
+0396:     name="ema_9",
+0406:     status=FeatureStatus.ACTIVE,
+0422:     status=FeatureStatus.ACTIVE,
+0438:     status=FeatureStatus.ACTIVE,
+0444:     name="vwap",
+0454:     status=FeatureStatus.ACTIVE,
+0457:     description="Volume‑weighted average price (20‑bar)."
+0460:     name="rsi_14",
+0465:     inclusive=True,
+0472:     status=FeatureStatus.ACTIVE,
+0475:     description="14‑period Relative Strength Index."
+0478:     name="atr_14",
+0488:     status=FeatureStatus.ACTIVE,
+0504:     status=FeatureStatus.ACTIVE,
+0520:     status=FeatureStatus.ACTIVE,
+0536:     status=FeatureStatus.ACTIVE,
+0551:     status=FeatureStatus.ACTIVE,
+0566:     status=FeatureStatus.ACTIVE,
+0581:     status=FeatureStatus.ACTIVE,
+0598:     status=FeatureStatus.ACTIVE,
+0613:     status=FeatureStatus.ACTIVE,
+0628:     status=FeatureStatus.ACTIVE,
+0639:     inclusive=True,
+0647:     status=FeatureStatus.ACTIVE,
+0662:     status=FeatureStatus.ACTIVE,
+0665:     description="Derived sentiment from breadth."
+0677:     status=FeatureStatus.ACTIVE,
+0683: # ---- OI Aggregates ----
+0685:     name="total_oi",
+0686:     group=FeatureGroup.OI,
+0695:     status=FeatureStatus.ACTIVE,
+0696:     producer=PRODUCER_FEATURE_ENGINE_OI,
+0701:     name="delta_oi",
+0702:     group=FeatureGroup.OI,
+0710:     status=FeatureStatus.ACTIVE,
+0711:     producer=PRODUCER_FEATURE_ENGINE_OI,
+0713:     description="Change in total OI."
+0716:     name="oi_change_pct",
+0717:     group=FeatureGroup.OI,
+0725:     status=FeatureStatus.ACTIVE,
+0726:     producer=PRODUCER_FEATURE_ENGINE_OI,
+0728:     description="Percentage change in total OI."
+0731:     name="long_oi_pct",
+0732:     group=FeatureGroup.OI,
+0736:     inclusive=True,
+0744:     status=FeatureStatus.ACTIVE,
+0745:     producer=PRODUCER_FEATURE_ENGINE_OI,
+0747:     description="Proportion of OI attributed to long buildup."
+0750:     name="short_oi_pct",
+0751:     group=FeatureGroup.OI,
+0755:     inclusive=True,
+0763:     status=FeatureStatus.ACTIVE,
+0764:     producer=PRODUCER_FEATURE_ENGINE_OI,
+0766:     description="Proportion of OI attributed to short buildup."
+0769:     name="oi_imbalance",
+0770:     group=FeatureGroup.OI,
+0774:     inclusive=True,
+0782:     status=FeatureStatus.ACTIVE,
+0783:     producer=PRODUCER_FEATURE_ENGINE_OI,
+0785:     description="Long OI % - Short OI %."
+0788:     name="oi_strength",
+0789:     group=FeatureGroup.OI,
+0793:     inclusive=True,
+0801:     status=FeatureStatus.ACTIVE,
+0802:     producer=PRODUCER_FEATURE_ENGINE_OI,
+0804:     description="Absolute value of oi_imbalance."
+0819:     status=FeatureStatus.ACTIVE,
+0822:     description="Put‑Call Ratio (volume or OI)."
+0827:     units="points",
+0834:     status=FeatureStatus.ACTIVE,
+0849:     status=FeatureStatus.ACTIVE,
+0866:     status=FeatureStatus.ACTIVE,
+0869:     description="Weighted average delta (OI‑weighted)."
+0881:     status=FeatureStatus.ACTIVE,
+0884:     description="Weighted average gamma (OI‑weighted)."
+0896:     status=FeatureStatus.ACTIVE,
+0899:     description="Weighted average theta (OI‑weighted)."
+0911:     status=FeatureStatus.ACTIVE,
+0914:     description="Weighted average vega (OI‑weighted)."
+0922:     inclusive=True,
+0930:     status=FeatureStatus.ACTIVE,
+0945:     status=FeatureStatus.ACTIVE,
+0960:     status=FeatureStatus.ACTIVE,
+0983:     name="iv_proxy",
+0993:     status=FeatureStatus.ACTIVE,
+0996:     description="Implied volatility proxy (ATM IV or average)."
+0999:     name="iv_rank",
+1004:     inclusive=True,
+1012:     status=FeatureStatus.ACTIVE,
+1015:     description="IV rank (clamped 0‑1, proxy/100)."
+1028:     status=FeatureStatus.ACTIVE,
+1031:     description="Volatility percentage (equals iv_proxy)."
+1034:     name="iv_state",
+1043:     status=FeatureStatus.ACTIVE,
+1046:     description="Volatility state (based on iv_proxy thresholds)."
+1049:     name="avg_ce_iv",
+1059:     status=FeatureStatus.ACTIVE,
+1062:     description="Average IV of CE options."
+1065:     name="avg_pe_iv",
+1075:     status=FeatureStatus.ACTIVE,
+1078:     description="Average IV of PE options."
+1081:     name="avg_atm_iv",
+1091:     status=FeatureStatus.ACTIVE,
+1094:     description="Average IV of ATM strikes."
+1097:     name="avg_otm_iv",
+1107:     status=FeatureStatus.ACTIVE,
+1110:     description="Average IV of OTM strikes."
+1125:     status=FeatureStatus.ACTIVE,
+1131:     name="volume_shock",
+1136:     inclusive=True,
+1143:     status=FeatureStatus.ACTIVE,
+1153:     units="points",
+1161:     status=FeatureStatus.ACTIVE,
+1172:     inclusive=True,
+1180:     status=FeatureStatus.ACTIVE,
+1188:     units="points",
+1192:     nullable=True,              # None if less than 2 history points
+1195:     status=FeatureStatus.ACTIVE,
+1206:     inclusive=True,
+1214:     status=FeatureStatus.ACTIVE,
+1225:     inclusive=True,
+1236:     description="Concentration of OI at ATM strikes."
+1252:     description="Raw ATM concentration (raw OI at ATM)."
+1282:     status=FeatureStatus.ACTIVE,
+1298:     status=FeatureStatus.ACTIVE,
+1313:     status=FeatureStatus.ACTIVE,
+1329:     status=FeatureStatus.ACTIVE,
+1335: # ---- Derived (computed by FeatureEngine) ----
+1338:     group=FeatureGroup.DERIVED,
+1342:     inclusive=True,
+1350:     status=FeatureStatus.ACTIVE,
+1357:     group=FeatureGroup.DERIVED,
+1361:     inclusive=True,
+1369:     status=FeatureStatus.ACTIVE,
+1376:     group=FeatureGroup.DERIVED,
+1380:     inclusive=True,
+1388:     status=FeatureStatus.ACTIVE,
+1395:     group=FeatureGroup.DERIVED,
+1399:     inclusive=True,
+1407:     status=FeatureStatus.ACTIVE,
+1414:     group=FeatureGroup.DERIVED,
+1423:     status=FeatureStatus.ACTIVE,
+1431: # Derived Scores (all produced by FeatureEngine.compute_derived_scores)
+1434: DERIVED_SCORES: Dict[str, DerivedScoreDefinition] = {
+1435:     "momentum_score": DerivedScoreDefinition(
+1439:         inclusive=True,
+1441:         producer=PRODUCER_FEATURE_ENGINE_DERIVED,
+1443:         description="Aggregate momentum from price/oi/volume accelerations."
+1445:     "oi_score": DerivedScoreDefinition(
+1446:         name="oi_score",
+1449:         inclusive=True,
+1451:         producer=PRODUCER_FEATURE_ENGINE_DERIVED,
+1453:         description="Aggregate OI strength from buildup and imbalances."
+1455:     "greeks_score": DerivedScoreDefinition(
+1459:         inclusive=True,
+1461:         producer=PRODUCER_FEATURE_ENGINE_DERIVED,
+1463:         description="Aggregate Greeks exposure (delta, gamma, vega, theta, IV)."
+1465:     "market_structure_score": DerivedScoreDefinition(
+1469:         inclusive=True,
+1471:         producer=PRODUCER_FEATURE_ENGINE_DERIVED,
+1475:     "liquidity_score": DerivedScoreDefinition(
+1479:         inclusive=True,
+1481:         producer=PRODUCER_FEATURE_ENGINE_DERIVED,
+1483:         description="Aggregate liquidity (spread, volume, depth)."
+1485:     "pcr_score": DerivedScoreDefinition(
+1489:         inclusive=True,
+1491:         producer=PRODUCER_FEATURE_ENGINE_DERIVED,
+1495:     "volatility_score": DerivedScoreDefinition(
+1499:         inclusive=True,
+1501:         producer=PRODUCER_FEATURE_ENGINE_DERIVED,
+1503:         description="Aggregate volatility (IV rank, state)."
+1505:     "regime_score": DerivedScoreDefinition(
+1509:         inclusive=True,
+1511:         producer=PRODUCER_FEATURE_ENGINE_DERIVED,
+1515:     "pattern_score": DerivedScoreDefinition(
+1519:         inclusive=True,
+1521:         producer=PRODUCER_FEATURE_ENGINE_DERIVED,
+1525:     "risk_score": DerivedScoreDefinition(
+1529:         inclusive=True,
+1531:         producer=PRODUCER_FEATURE_ENGINE_DERIVED,
+1535:     "feature_quality_score": DerivedScoreDefinition(
+1539:         inclusive=True,
+1541:         producer=PRODUCER_FEATURE_ENGINE_DERIVED,
+1553:     "feature_state": MetadataDefinition(
+1554:         name="feature_state",
+1572:         description="Detailed history lengths (close, high, low, volume, oi)."
+1574:     "history_ready": MetadataDefinition(
+1575:         name="history_ready",
+1588:     "feature_available": MetadataDefinition(
+1589:         name="feature_available",
+1665:     "feature_explanation": MetadataDefinition(
+1666:         name="feature_explanation",
+1670:         description="Human‑readable explanation of feature drivers."
+1703:     "derived_scores": MetadataDefinition(
+1704:         name="derived_scores",
+1708:         description="Derived scores computed by FeatureEngine.compute_derived_scores."
+1717:     "feature_explanation": MetadataDefinition(
+1718:         name="feature_explanation",
+1722:         description="Human-readable explanation of feature drivers."
+1731:     "flow_oi_total": MetadataDefinition(
+1732:         name="flow_oi_total",
+1736:         description="Total magnitude of OI flow used for normalization."
+1738:     "oi_buildup_entry": MetadataDefinition(
+1739:         name="oi_buildup_entry",
+1743:         description="Normalized entry for OI buildup."
+1778:         description="Availability of price/oi/volume momentum series."
+1822: def get_derived_score(name: str) -> Optional[DerivedScoreDefinition]:
+1823:     return DERIVED_SCORES.get(name)
+1839: # Serialization Helper (to avoid duplication)
+1846:         "authoritative_layer": AUTHORITATIVE_LAYER,
+1854:                 "inclusive": f.inclusive,
+1874:         "derived_scores": {
+1878:                 "inclusive": ds.inclusive,
+1884:             for name, ds in sorted(DERIVED_SCORES.items(), key=lambda x: x[0])
+1913:     for name in DERIVED_SCORES:
+1915:             errors.append(f"Duplicate derived score name: {name}")
+1916:         all_names[name] = "derived_score"
+1933:     for ds in DERIVED_SCORES.values():
+1935:             errors.append(f"Derived score '{ds.name}' producer must be Producer or None")
+1941:     for ds in DERIVED_SCORES.values():
+1943:             errors.append(f"Derived score '{ds.name}' consumers must be list of Layer")
+1952: def _check_range_impl(value: Any, defn: Union[FeatureDefinition, DerivedScoreDefinition]) -> Optional[str]:
+1953:     """Check if value respects min/max with inclusive flag."""
+1957:         if defn.inclusive:
+1964:         if defn.inclusive:
+2023:             # Range check with inclusive flag
+2037: def _validate_derived_scores_impl(scores: Dict[str, Any]) -> Dict[str, Any]:
+2042:     required = set(DERIVED_SCORES.keys())
+2048:         if name in DERIVED_SCORES:
+2049:             defn = DERIVED_SCORES[name]
+2068:     active = sum(1 for f in FEATURES.values() if f.status == FeatureStatus.ACTIVE)
+2101:         "active": active,
+2125: AUTHORITATIVE_LAYER = 4
+2141:     "authoritative_layer": AUTHORITATIVE_LAYER,
+2147:     "derived_scores": DERIVED_SCORES,
+2168:         derived_scores: Optional[Dict[str, DerivedScoreDefinition]] = None,
+2173:         self._derived_scores = derived_scores if derived_scores is not None else DERIVED_SCORES
+2180:     def get_derived_score(self, name: str) -> Optional[DerivedScoreDefinition]:
+2181:         return self._derived_scores.get(name)
+2189:     def list_derived_scores(self) -> List[str]:
+2190:         return sorted(self._derived_scores.keys())
+2205:     def validate_derived_scores(self, scores: Dict[str, Any]) -> Dict[str, Any]:
+2206:         return _validate_derived_scores_impl(scores)
+2233: def validate_derived_scores(scores: Dict[str, Any]) -> Dict[str, Any]:
+2234:     return default_registry.validate_derived_scores(scores)
+2260:     "DerivedScoreDefinition",
+2263:     "DERIVED_SCORES",
+2271:     "AUTHORITATIVE_LAYER",
+2275:     "get_derived_score",
+2281:     "validate_derived_scores",
+
+====================================================================================================
+10. FEATURE STATE REFERENCES
+====================================================================================================
+0010:     INITIALIZING  -> service just started; no ticks / no chain yet
+0011:     WARMING_UP    -> collecting sufficient history for indicators (EMA/MACD/ATR)
+0012:     READY         -> all configured warm-up prerequisites satisfied
+0013:     STALE         -> data was previously READY but the feed has gone stale
+0031:     INITIALIZING = "INITIALIZING"
+0032:     WARMING_UP = "WARMING_UP"
+0033:     READY = "READY"
+0037:     def is_ready(self) -> bool:
+0039:         return self is FeatureState.READY
+0072:         min_ticks: Minimum ticks required before declaring READY.
+0082:         return FeatureState.INITIALIZING
+0084:         return FeatureState.WARMING_UP
+0085:     return FeatureState.READY
+
+====================================================================================================
+11. WARM-UP / HISTORY LOGIC
+====================================================================================================
+0089:         feature_state, history_depth, history_ready, warmup_progress = FeatureEngine._determine_feature_state()
+0179:             "feature_available": feature_state == "READY",
+0212:         vector["feature_state"] = feature_state
+0213:         vector["history_depth"] = history_depth
+0214:         vector["history_ready"] = history_ready
+0216:         vector["feature_available"] = (feature_state == "READY")
+0229:         state = str(vector.get("feature_state", "INITIALIZING"))
+0246:             "feature_state": vector.get("feature_state", "INITIALIZING"),
+0248:             "history_depth": vector.get("history_depth"),
+0249:             "history_ready": vector.get("history_ready"),
+0251:             "feature_available": vector.get("feature_available", False),
+0263:     def _determine_feature_state() -> tuple[str, dict[str, int], bool, float]:
+0270:         history_depth = {
+0282:             state = "WARMING_UP"
+0289:         return state, history_depth, ready, round(progress, 2)
+
+====================================================================================================
+12. INDICATOR NULLABILITY REFERENCES
+====================================================================================================
+
+[ema_9]
+0490:         ema_9 = ema_if_enough(9)
+0500:             "ema_9": ema_9,
+
+[vwap]
+0175:             "vwap": close_len >= 2,
+0497:         vwap = round(FeatureEngine._vwap(prices, list(state_store.volume_history)), 4) if len(prices) >= 2 else None
+0503:             "vwap": vwap,
+0959:     def _vwap(prices: list[float], volumes: list[float]) -> float:
+
+[rsi_14]
+0493:         rsi_14 = rsi_if_enough(14)
+0504:             "rsi_14": rsi_14,
+
+[atr_14]
+0494:         atr_14 = atr_if_enough(14)
+0505:             "atr_14": atr_14,
+
+[macd_line]
+0509:             "macd_line": macd["line"] if macd else None,
+
+[macd_signal]
+0510:             "macd_signal": macd["signal"] if macd else None,
+
+[macd_hist]
+0511:             "macd_hist": macd["hist"] if macd else None,
+
+====================================================================================================
+13. P2-1 BACKUP FILES
+====================================================================================================
+test_layer4_features.py.p2_1_backup_20260814_093836 | SHA256=76c8af7e539442a9e0a5d1c3f932c018c5875d726143790000a03c1be26cba37
+test_layer4_features.py.p2_1_repair_backup_20260814_094036 | SHA256=6a198d0d0ac94061982c77716b522f4a40eb01d58b2e42e13db9b6b00b2ead9c
+
+====================================================================================================
+14. PRODUCTION FILE INTEGRITY
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py: SHA256=d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py: SHA256=e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py: SHA256=dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+
+====================================================================================================
+15. P2-1 FORENSIC CLASSIFICATION
+====================================================================================================
+[CONFIRMED] The original P2-1 nullable-indicator contract exists.
+[CONFIRMED] The four original numeric assertions were incompatible with insufficient-history None values.
+[CONFIRMED] Those assertions were repaired.
+
+[NEW] The post-repair test run exposed three failures.
+Failure A: feature_explanation.drivers is empty.
+Failure B: normalized Layer 3 chain vector lacks features.volume.
+Failure C: the newly added P2-1 test calls build_feature_vector(underlying=...), but the production method signature does not accept that keyword.
+
+[IMPORTANT] This script intentionally does NOT classify A or B as production defects yet.
+[IMPORTANT] Failure C requires test-contract correction based on the actual production method signature.
+
+NO PRODUCTION MODIFICATION PERFORMED.
+NO TEST MODIFICATION PERFORMED.
+NO PYTEST EXECUTED.

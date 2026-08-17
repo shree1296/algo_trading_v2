@@ -1,0 +1,314 @@
+====================================================================================================
+ROMALA AI TRADING — P3-4.10R7 FINAL DURABLE REPOSITORY REGRESSION
+====================================================================================================
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[PASS] C:\Users\Romala\algo_trading_v2
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\storage\predictions.db
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\storage\monitoring_repository.py
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_runtime.py
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\__init__.py
+
+====================================================================================================
+2. SOURCE / DATABASE IMMUTABILITY SNAPSHOT
+====================================================================================================
+{
+  "production_repository": "2251b1116fee71641791e2bd04be39a7e23addf9e2a3c8eb8072c2e1a9ff6620",
+  "monitoring_repository": "35cb7972277ff8334d2b6df6458da8730feb09554c5c584d5e8fb55b4778556f",
+  "promotion_manager": "8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2",
+  "monitoring_manager": "6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896",
+  "database": "79a64364aee142e3c9f8dc07b7b87845b70807d532e2c4d6f0bf36e445c2c40c"
+}
+
+====================================================================================================
+3. SOURCE STATIC VALIDATION
+====================================================================================================
+[PASS] production_repository.py parses.
+[PASS] monitoring_repository.py parses.
+[PASS] promotion_manager.py parses.
+[PASS] monitoring_manager.py parses.
+[PASS] monitoring_runtime.py parses.
+[PASS] __init__.py parses.
+
+====================================================================================================
+4. PUBLIC REPOSITORY CONTRACT REGRESSION
+====================================================================================================
+[PASS] ProductionRepository public contract matches.
+[PASS] MonitoringRepository public contract matches.
+
+====================================================================================================
+5. CANONICAL DATABASE SAFETY GATE
+====================================================================================================
+[PASS] repository_records = 0.
+[INFO] AI_FEATURE_HISTORY=2128
+[INFO] AI_FEATURE_SNAPSHOTS=392
+[PASS] Canonical SQLite integrity_check = ok.
+
+====================================================================================================
+6. DISPOSABLE DATABASE PREPARATION
+====================================================================================================
+[PASS] Disposable database: C:\Users\Romala\AppData\Local\Temp\romala_p3_4_10r7_1zqspn9r\predictions_runtime.db
+[PASS] Disposable repository_records starts empty.
+
+====================================================================================================
+7. ENVIRONMENT DATABASE-PATH ISOLATION
+====================================================================================================
+[PASS] ROMALA_REPOSITORY_DB_PATH configured.
+[INFO] Runtime database = C:\Users\Romala\AppData\Local\Temp\romala_p3_4_10r7_1zqspn9r\predictions_runtime.db
+
+====================================================================================================
+8. ACTUAL DURABLE REPOSITORY RUNTIME
+====================================================================================================
+[PASS] Actual ProductionRepository instantiated.
+[PASS] Actual MonitoringRepository instantiated.
+
+====================================================================================================
+9. PRODUCTION REPOSITORY CORE SEMANTICS
+====================================================================================================
+[PASS] save semantics.
+[PASS] list semantics.
+[PASS] get_latest semantics.
+
+====================================================================================================
+10. ACTIVATE_MODEL SEMANTICS
+====================================================================================================
+[PASS] activate_model semantics.
+[PASS] ACTIVE_MODEL persistence.
+[PASS] MODEL_HISTORY persistence.
+[PASS] MODEL_HISTORY rollback-compatible structure.
+
+====================================================================================================
+11. ROLLBACK SEMANTICS
+====================================================================================================
+[PASS] rollback(version_id) semantics.
+[PASS] ROLLBACK_HISTORY persistence.
+[PASS] ACTIVE_MODEL rollback state.
+
+====================================================================================================
+12. MONITORING REPOSITORY SEMANTICS
+====================================================================================================
+[PASS] MonitoringRepository save semantics.
+[PASS] MonitoringRepository list semantics.
+[PASS] MonitoringRepository get_latest semantics.
+
+====================================================================================================
+13. NAMESPACE COUNT VERIFICATION
+====================================================================================================
+{
+  "ACTIVE_MODEL": 2,
+  "MODEL_HISTORY": 1,
+  "MONITORING_SNAPSHOT": 2,
+  "PRODUCTION_MODELS": 2,
+  "ROLLBACK_HISTORY": 1
+}
+[PASS] Exact namespace counts verified.
+[PASS] Total disposable repository records = 8.
+
+====================================================================================================
+14. EXACT PERSISTED ROW FORENSICS
+====================================================================================================
+[
+  {
+    "id": 1,
+    "namespace": "PRODUCTION_MODELS",
+    "sequence_no": 1,
+    "created_at": "2026-08-14T14:09:21.085286+00:00",
+    "model_id": "P3_4_10R7_MODEL_A",
+    "version_id": "P3_4_10R7_VERSION_A",
+    "record_type": "MODEL",
+    "payload": {
+      "model_id": "P3_4_10R7_MODEL_A",
+      "version_id": "P3_4_10R7_VERSION_A",
+      "record_type": "MODEL",
+      "model": {
+        "model_id": "P3_4_10R7_MODEL_A",
+        "version_id": "P3_4_10R7_VERSION_A"
+      }
+    }
+  },
+  {
+    "id": 2,
+    "namespace": "PRODUCTION_MODELS",
+    "sequence_no": 2,
+    "created_at": "2026-08-14T14:09:21.111286+00:00",
+    "model_id": "P3_4_10R7_MODEL_B",
+    "version_id": "P3_4_10R7_VERSION_B",
+    "record_type": "MODEL",
+    "payload": {
+      "model_id": "P3_4_10R7_MODEL_B",
+      "version_id": "P3_4_10R7_VERSION_B",
+      "record_type": "MODEL",
+      "model": {
+        "model_id": "P3_4_10R7_MODEL_B",
+        "version_id": "P3_4_10R7_VERSION_B"
+      }
+    }
+  },
+  {
+    "id": 3,
+    "namespace": "ACTIVE_MODEL",
+    "sequence_no": 1,
+    "created_at": "2026-08-14T14:09:21.117286+00:00",
+    "model_id": "P3_4_10R7_MODEL_B",
+    "version_id": "P3_4_10R7_VERSION_B",
+    "record_type": "MODEL",
+    "payload": {
+      "model_id": "P3_4_10R7_MODEL_B",
+      "version_id": "P3_4_10R7_VERSION_B",
+      "record_type": "MODEL",
+      "model": {
+        "model_id": "P3_4_10R7_MODEL_B",
+        "version_id": "P3_4_10R7_VERSION_B"
+      }
+    }
+  },
+  {
+    "id": 4,
+    "namespace": "MODEL_HISTORY",
+    "sequence_no": 1,
+    "created_at": "2026-08-14T14:09:21.121287+00:00",
+    "model_id": null,
+    "version_id": null,
+    "record_type": null,
+    "payload": {
+      "action": "activate",
+      "model": {
+        "model_id": "P3_4_10R7_MODEL_B",
+        "version_id": "P3_4_10R7_VERSION_B",
+        "record_type": "MODEL",
+        "model": {
+          "model_id": "P3_4_10R7_MODEL_B",
+          "version_id": "P3_4_10R7_VERSION_B"
+        }
+      }
+    }
+  },
+  {
+    "id": 5,
+    "namespace": "ACTIVE_MODEL",
+    "sequence_no": 2,
+    "created_at": "2026-08-14T14:09:21.127288+00:00",
+    "model_id": "P3_4_10R7_MODEL_B",
+    "version_id": "P3_4_10R7_VERSION_B",
+    "record_type": "MODEL",
+    "payload": {
+      "model_id": "P3_4_10R7_MODEL_B",
+      "version_id": "P3_4_10R7_VERSION_B",
+      "record_type": "MODEL",
+      "model": {
+        "model_id": "P3_4_10R7_MODEL_B",
+        "version_id": "P3_4_10R7_VERSION_B"
+      }
+    }
+  },
+  {
+    "id": 6,
+    "namespace": "ROLLBACK_HISTORY",
+    "sequence_no": 1,
+    "created_at": "2026-08-14T14:09:21.131286+00:00",
+    "model_id": null,
+    "version_id": null,
+    "record_type": null,
+    "payload": {
+      "action": "rollback",
+      "version": "P3_4_10R7_VERSION_B"
+    }
+  },
+  {
+    "id": 7,
+    "namespace": "MONITORING_SNAPSHOT",
+    "sequence_no": 1,
+    "created_at": "2026-08-14T14:09:21.137288+00:00",
+    "model_id": null,
+    "version_id": null,
+    "record_type": null,
+    "payload": {
+      "event_type": "P3_4_10R7_SYSTEM_TEST",
+      "metric": "system_health",
+      "value": 99
+    }
+  },
+  {
+    "id": 8,
+    "namespace": "MONITORING_SNAPSHOT",
+    "sequence_no": 2,
+    "created_at": "2026-08-14T14:09:21.141635+00:00",
+    "model_id": null,
+    "version_id": null,
+    "record_type": null,
+    "payload": {
+      "event_type": "P3_4_10R7_AI_TEST",
+      "metric": "model_health",
+      "value": 98
+    }
+  }
+]
+[PASS] Exact persisted namespace ordering verified.
+
+====================================================================================================
+15. SEQUENCE NUMBER VERIFICATION
+====================================================================================================
+[PASS] Per-namespace sequence ordering verified.
+
+====================================================================================================
+16. FRESH-PROCESS RESTART VERIFICATION
+====================================================================================================
+FRESH_COUNTS={"ACTIVE_MODEL": 2, "MODEL_HISTORY": 1, "MONITORING_SNAPSHOT": 2, "PRODUCTION_MODELS": 2, "ROLLBACK_HISTORY": 1}
+[PASS] Fresh-process repository instantiation succeeded.
+[PASS] Durable persistence survived process restart.
+
+====================================================================================================
+17. DISPOSABLE SQLITE INTEGRITY
+====================================================================================================
+[PASS] Disposable SQLite integrity_check = ok.
+
+====================================================================================================
+18. PRODUCTION IMMUTABILITY VERIFICATION
+====================================================================================================
+[PASS] production_repository unchanged.
+[PASS] monitoring_repository unchanged.
+[PASS] promotion_manager unchanged.
+[PASS] monitoring_manager unchanged.
+[PASS] Canonical production database unchanged.
+
+====================================================================================================
+19. FINAL SAFETY SUMMARY
+====================================================================================================
+[PASS] Actual ProductionRepository instantiated against disposable DB only.
+[PASS] Actual MonitoringRepository instantiated against disposable DB only.
+[PASS] Durable save semantics verified.
+[PASS] Durable list semantics verified.
+[PASS] Durable get_latest semantics verified.
+[PASS] activate_model semantics verified.
+[PASS] MODEL_HISTORY persistence verified.
+[PASS] rollback(version_id) semantics verified.
+[PASS] ROLLBACK_HISTORY persistence verified.
+[PASS] MonitoringRepository persistence verified.
+[PASS] Fresh-process persistence verified.
+[PASS] SQLite integrity verified.
+[PASS] Canonical production DB remained untouched.
+[PASS] Production source remained untouched.
+[PASS] Layer 5 untouched.
+[PASS] Layer 6 untouched.
+[PASS] Layer 7 untouched.
+[PASS] EventBus not used.
+[PASS] Broker not connected.
+[PASS] Pytest not executed.
+[PASS] Report format = TXT.
+
+====================================================================================================
+P3-4.10R7 STATUS: COMPLETE
+FINAL DURABLE REPOSITORY REGRESSION VERIFIED
+ROLLBACK CONTRACT VERIFIED
+MONITORING PERSISTENCE VERIFIED
+FRESH-PROCESS PERSISTENCE VERIFIED
+PRODUCTION DATABASE REMAINED UNMODIFIED
+PRODUCTION SOURCE REMAINED UNMODIFIED
+NEXT: P3-4 DURABLE STORAGE FORENSIC CLOSURE / EXIT GATE
+====================================================================================================

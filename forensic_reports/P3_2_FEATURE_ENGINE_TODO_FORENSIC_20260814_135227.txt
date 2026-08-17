@@ -1,0 +1,2534 @@
+
+====================================================================================================
+P3-2 — FEATURE ENGINE TODO FORENSIC AUDIT
+====================================================================================================
+
+Repository:
+C:\Users\Romala\algo_trading_v2
+Generated:
+2026-08-14T13:52:27.036671
+
+MODE: READ-ONLY
+Production modifications: NONE
+Test modifications: NONE
+Pytest execution: NONE
+
+====================================================================================================
+1. REPOSITORY VALIDATION
+====================================================================================================
+
+[PASS] Repository exists.
+[PASS] backend_v2 exists.
+
+====================================================================================================
+2. FEATURE ENGINE VALIDATION
+====================================================================================================
+
+[FOUND] backend_v2/layer4_features/feature_engine.py
+SHA256:
+515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+[PASS] feature_engine.py parses successfully.
+
+====================================================================================================
+3. COMPLETE SOURCE DUMP — feature_engine.py
+====================================================================================================
+
+FILE:
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+
+00001 | import logging
+00002 | from datetime import datetime
+00003 | from statistics import mean
+00004 | from typing import Any
+00005 | 
+00006 | from .market_state_store import state_store
+00007 | from .chain_aggregate import ChainAggregator
+00008 | 
+00009 | logger = logging.getLogger(__name__)
+00010 | 
+00011 | 
+00012 | class FeatureEngine:
+00013 |     """
+00014 |     Layer 4 feature engineering engine with production-grade indicators.
+00015 | 
+00016 |     Configuration is centralised in class-level dictionaries for easy tuning
+00017 |     and future migration to a WeightRegistry / PatternLibrary.
+00018 |     """
+00019 | 
+00020 |     # ---- Dynamic thresholds ----
+00021 |     ATM_BAND_PCT = 0.02          # strikes within ±2% of spot == ATM band
+00022 | 
+00023 |     # ---- Scoring weights (eventually from WeightRegistry) ----
+00024 |     SCORING_WEIGHTS = {
+00025 |         "sentiment": 0.30,
+00026 |         "momentum": 0.15,
+00027 |         "liquidity": 0.15,
+00028 |         "max_pain": 0.15,
+00029 |         "oi": 0.10,
+00030 |         "gamma": 0.10,
+00031 |         "iv": 0.05,
+00032 |     }
+00033 | 
+00034 |     # ---- Contribution weights (used in get_contribution_breakdown) ----
+00035 |     CONTRIBUTION_WEIGHTS = {
+00036 |         "pcr": 0.21,
+00037 |         "flow": 0.17,
+00038 |         "gamma": 0.25,
+00039 |         "momentum": 0.14,
+00040 |         "max_pain": 0.23,
+00041 |     }
+00042 | 
+00043 |     # ---- Normalisation defaults (used by downstream) ----
+00044 |     NORMALIZATION_DEFAULTS = {
+00045 |         "price_acceleration": {"range": [None, None], "units": "index_pts", "norm": "abs/100 capped 0-1"},
+00046 |         "oi_acceleration": {"range": [None, None], "units": "contracts", "norm": "abs/20 capped 0-1"},
+00047 |         "volume_acceleration": {"range": [None, None], "units": "contracts", "norm": "abs/5 capped 0-1"},
+00048 |         "pcr": {"range": [0.0, 5.0], "units": "ratio", "norm": "min(1, pcr/2.5)"},
+00049 |         "gamma_exposure_pct": {"range": [0.0, 1.0], "units": "ratio", "norm": "0-1"},
+00050 |         "gamma_k": {"range": [None, None], "units": "currency", "norm": "raw"},
+00051 |         "max_pain_distance_pct": {"range": [0.0, 1.0], "units": "ratio", "norm": "0-1"},
+00052 |         "spread_pct": {"range": [0.0, None], "units": "pct", "norm": "min(1, spread/10)"},
+00053 |         "atm_concentration": {"range": [0.0, 1.0], "units": "ratio", "norm": "min(1, raw/0.5)"},
+00054 |         "magnet_strength": {"range": [0.0, 1.0], "units": "ratio", "norm": "0-1"},
+00055 |         "max_pain_drift_pct": {"range": [None, None], "units": "ratio", "norm": "raw"},
+00056 |         "iv_rank": {"range": [0.0, 1.0], "units": "ratio", "norm": "0-1"},
+00057 |         "sentiment_score": {"range": [0.0, 1.0], "units": "score", "norm": "0-1"},
+00058 |         "feature_strength": {"range": [0.0, 1.0], "units": "score", "norm": "0-1"},
+00059 |         "regime_adjusted_score": {"range": [0.0, 1.0], "units": "score", "norm": "0-1"},
+00060 |         "completeness_score": {"range": [0.0, 100.0], "units": "pct", "norm": "0-100"},
+00061 |         "utilization_score": {"range": [0.0, 100.0], "units": "pct", "norm": "0-100"},
+00062 |     }
+00063 | 
+00064 |     @staticmethod
+00065 |     def build_feature_vector(
+00066 |         symbol: str,
+00067 |         chain: list[dict[str, Any]],
+00068 |         market_data: dict[str, Any] | None,
+00069 |         regime_data: dict[str, Any] | None,
+00070 |         chain_aggregate: dict[str, Any] | None = None,
+00071 |     ) -> dict[str, Any]:
+00072 |         market_data = FeatureEngine._safe_dict(market_data)
+00073 |         regime_data = FeatureEngine._safe_dict(regime_data)
+00074 |         chain = chain or []
+00075 | 
+00076 |         spot = market_data.get("spot") or state_store.get_prev_spot() or FeatureEngine._derive_spot_from_chain(chain)
+00077 |         if spot is None or float(spot) <= 0:
+00078 |             raise ValueError(f"FeatureEngine: Critical data 'spot' is missing or invalid for {symbol}")
+00079 | 
+00080 |         spot_value = float(spot)
+00081 |         max_pain = market_data.get("max_pain") or state_store.get_prev_max_pain() or spot_value
+00082 | 
+00083 |         # ---- Chain-level aggregate ----
+00084 |         if chain_aggregate is None:
+00085 |             chain_aggregate = ChainAggregator.compute(chain, market_data, spot_value).get("chain_aggregate")
+00086 |         else:
+00087 |             chain_aggregate = chain_aggregate.get("chain_aggregate") if isinstance(chain_aggregate, dict) and "chain_aggregate" in chain_aggregate else chain_aggregate
+00088 |         chain_aggregate = FeatureEngine._safe_dict(chain_aggregate)
+00089 |         feature_state, history_depth, history_ready, warmup_progress = FeatureEngine._determine_feature_state()
+00090 | 
+00091 |         # ---- Core features ----
+00092 |         momentum = FeatureEngine._compute_momentum_features(spot_value)
+00093 |         technicals = FeatureEngine._compute_technicals(spot_value)
+00094 |         market = FeatureEngine._compute_market_features(market_data, regime_data)
+00095 |         pcr_features = FeatureEngine._compute_pcr_features(market_data)
+00096 | 
+00097 |         if chain_aggregate:
+00098 |             oi_features = FeatureEngine._subdict(chain_aggregate, (
+00099 |                 "total_oi", "delta_oi", "oi_change_pct", "long_oi_pct",
+00100 |                 "short_oi_pct", "oi_imbalance", "oi_strength",
+00101 |             ))
+00102 |             atm = FeatureEngine._subdict(chain_aggregate, (
+00103 |                 "atm_concentration", "atm_concentration_raw",
+00104 |                 "atm_concentration_normalized", "atm_concentration_available",
+00105 |             ))
+00106 |             greek_features = FeatureEngine._subdict(chain_aggregate, (
+00107 |                 "delta", "gamma", "theta", "vega", "gamma_k",
+00108 |                 "gamma_proxy", "gamma_exposure_pct", "delta_bias", "gamma_bias",
+00109 |             ))
+00110 |             volatility_features = FeatureEngine._subdict(chain_aggregate, (
+00111 |                 "iv_proxy", "iv_rank", "volatility_pct", "iv_state",
+00112 |                 "avg_ce_iv", "avg_pe_iv", "avg_atm_iv", "avg_otm_iv",
+00113 |             ))
+00114 |             flow = FeatureEngine._subdict(chain_aggregate, (
+00115 |                 "oi_buildup", "long_buildup", "short_buildup",
+00116 |                 "long_unwinding", "short_covering", "flow_oi_total",
+00117 |                 "oi_buildup_entry", "long_buildup_entry", "short_buildup_entry",
+00118 |                 "long_unwinding_entry", "short_covering_entry",
+00119 |             ))
+00120 |             spread_pct = chain_aggregate.get("spread_pct", 0.0)
+00121 |             volatility_features["spread_pct"] = spread_pct
+00122 |             volatility_features["volume_shock"] = 1.0 if market_data.get("volatility_regime") == "HIGH" else 0.0
+00123 |             state_features = FeatureEngine._compute_state_features(
+00124 |                 spot_value, max_pain, market_data, atm.get("atm_concentration_raw", 0.0)
+00125 |             )
+00126 |         else:
+00127 |             flow = FeatureEngine._compute_flow_features(chain, spot_value)
+00128 |             oi_features = FeatureEngine._compute_oi_features(chain, market_data)
+00129 |             atm = FeatureEngine._compute_atm_concentration(chain, spot_value)
+00130 |             greek_features = FeatureEngine._compute_greek_features(chain, spot_value)
+00131 |             volatility_features = FeatureEngine._compute_volatility_features(market_data, technicals, chain)
+00132 |             state_features = FeatureEngine._compute_state_features(
+00133 |                 spot_value, max_pain, market_data, atm.get("atm_concentration_raw", 0.0)
+00134 |             )
+00135 | 
+00136 |         vector = {
+00137 |             **flow,
+00138 |             **momentum,
+00139 |             **technicals,
+00140 |             **market,
+00141 |             **oi_features,
+00142 |             **atm,
+00143 |             **pcr_features,
+00144 |             **greek_features,
+00145 |             **volatility_features,
+00146 |             **state_features,
+00147 |         }
+00148 | 
+00149 |         # ---- Normalization metadata ----
+00150 |         vector["_normalization"] = FeatureEngine._normalization_metadata()
+00151 | 
+00152 |         # LTP
+00153 |         try:
+00154 |             vector["ltp"] = float(market_data.get("ltp") or 0.0)
+00155 |         except (TypeError, ValueError):
+00156 |             vector["ltp"] = 0.0
+00157 | 
+00158 |         # ---- Availability map ----
+00159 |         close_len = len(state_store.close_history)
+00160 |         high_len = len(state_store.high_history)
+00161 |         low_len = len(state_store.low_history)
+00162 |         volume_len = len(state_store.volume_history)
+00163 |         oi_len = len(state_store.oi_history)
+00164 | 
+00165 |         vector["_availability"] = {
+00166 |             "flow": len(chain) > 0,
+00167 |             "momentum": close_len >= 5,
+00168 |             "ema9": close_len >= 9,
+00169 |             "ema21": close_len >= 21,
+00170 |             "ema50": close_len >= 50,
+00171 |             "rsi14": close_len >= 15,
+00172 |             "atr14": close_len >= 15,
+00173 |             "bollinger": close_len >= 20,
+00174 |             "macd": close_len >= 26,
+00175 |             "vwap": close_len >= 2,
+00176 |             "market": bool(market_data.get("pcr") is not None or market_data.get("flow_bias")),
+00177 |             "oi": oi_len >= 5,
+00178 |             "pcr": market_data.get("pcr") is not None,
+00179 |             "feature_available": feature_state == "READY",
+00180 |             "greeks": any(FeatureEngine._get_contract(r, s).get("delta") is not None for r in chain for s in ("ce", "pe")),
+00181 |             "iv": (market_data.get("iv_proxy") or market_data.get("vix")) is not None,
+00182 |             "state": True,
+00183 |             "ltp": market_data.get("ltp") is not None,
+00184 |             "market_structure": True,
+00185 |         }
+00186 | 
+00187 |         # ---- Derived scores ----
+00188 |         vector["max_pain_distance_pct"] = FeatureEngine._compute_max_pain_distance_pct(spot_value, max_pain)
+00189 |         vector["sentiment_score"] = FeatureEngine._compute_sentiment_score(vector, market_data, regime_data)
+00190 |         vector["feature_strength"] = FeatureEngine._compute_feature_strength(vector, market_data, regime_data)
+00191 |         vector["regime_adjusted_score"] = FeatureEngine._compute_regime_adjusted_score(
+00192 |             vector["feature_strength"], vector["sentiment_score"], regime_data
+00193 |         )
+00194 | 
+00195 |         vector["derived_scores"] = FeatureEngine.compute_derived_scores(vector, market_data, regime_data)
+00196 | 
+00197 | 
+00198 |         vector["contribution_breakdown"] = FeatureEngine.get_contribution_breakdown(vector, market_data)
+00199 |         vector["feature_explanation"] = FeatureEngine._build_feature_explanation(vector, market_data, regime_data)
+00200 |         vector["feature_explanation"] = FeatureEngine.get_explanation_with_breakdown(vector, market_data)
+00201 | 
+00202 |         # ---- Completeness & Utilization ----
+00203 |         completeness, available_count, total_availability = FeatureEngine.calculate_completeness(vector)
+00204 |         vector["completeness_score"] = completeness
+00205 |         utilization = FeatureEngine.calculate_utilization(vector, available_count, total_availability)
+00206 |         vector["utilization_score"] = utilization
+00207 | 
+00208 |         # ---- Metadata ----
+00209 |         vector["feature_version"] = "2.0"
+00210 |         vector["engine"] = "FeatureEngine"
+00211 |         vector["generated_at"] = datetime.utcnow().isoformat()
+00212 |         vector["symbol"] = symbol
+00213 |         vector["feature_state"] = feature_state
+00214 |         vector["history_depth"] = history_depth
+00215 |         vector["history_ready"] = history_ready
+00216 |         vector["warmup_progress"] = warmup_progress
+00217 |         vector["feature_available"] = (feature_state == "READY")
+00218 | 
+00219 |         return vector
+00220 | 
+00221 |     # ------------------------------------------------------------------
+00222 |     # Normalization metadata
+00223 |     # ------------------------------------------------------------------
+00224 |     @staticmethod
+00225 |     def _normalization_metadata() -> dict[str, dict[str, Any]]:
+00226 |         return dict(FeatureEngine.NORMALIZATION_DEFAULTS)
+00227 | 
+00228 |     @staticmethod
+00229 |     def _feature_availability_meta(vector: dict[str, Any]) -> dict[str, str]:
+00230 |         state = str(vector.get("feature_state", "INITIALIZING"))
+00231 |         avail = vector.get("_availability") or {}
+00232 |         out: dict[str, str] = {}
+00233 |         for key, ok in avail.items():
+00234 |             if ok:
+00235 |                 out[key] = "AVAILABLE" if state == "READY" else state
+00236 |             else:
+00237 |                 out[key] = "UNAVAILABLE"
+00238 |         return out
+00239 | 
+00240 |     # ------------------------------------------------------------------
+00241 |     # Feature metadata contract
+00242 |     # ------------------------------------------------------------------
+00243 |     @staticmethod
+00244 |     def build_feature_metadata(vector: dict[str, Any]) -> dict[str, Any]:
+00245 |         availability = vector.get("_availability") or {}
+00246 |         return {
+00247 |             "feature_state": vector.get("feature_state", "INITIALIZING"),
+00248 |             "history_status": vector.get("history_status"),
+00249 |             "history_depth": vector.get("history_depth"),
+00250 |             "history_ready": vector.get("history_ready"),
+00251 |             "warmup_progress": vector.get("warmup_progress"),
+00252 |             "feature_available": vector.get("feature_available", False),
+00253 |             "completeness_score": vector.get("completeness_score", 0.0),
+00254 |             "utilization_score": vector.get("utilization_score", 0.0),
+00255 |             "availability": dict(availability),
+00256 |             "feature_availability": FeatureEngine._feature_availability_meta(vector),
+00257 |             "normalization": FeatureEngine._normalization_metadata(),
+00258 |         }
+00259 | 
+00260 |     # ------------------------------------------------------------------
+00261 |     # Warm‑up state
+00262 |     # ------------------------------------------------------------------
+00263 |     @staticmethod
+00264 |     def _determine_feature_state() -> tuple[str, dict[str, int], bool, float]:
+00265 |         close_len = len(state_store.close_history)
+00266 |         high_len = len(state_store.high_history)
+00267 |         low_len = len(state_store.low_history)
+00268 |         volume_len = len(state_store.volume_history)
+00269 |         oi_len = len(state_store.oi_history)
+00270 | 
+00271 |         history_depth = {
+00272 |             "close": close_len,
+00273 |             "high": high_len,
+00274 |             "low": low_len,
+00275 |             "volume": volume_len,
+00276 |             "oi": oi_len,
+00277 |         }
+00278 | 
+00279 |         min_len = min(close_len, high_len, low_len, volume_len, oi_len)
+00280 |         if min_len < 5:
+00281 |             state = "INITIALIZING"
+00282 |         elif min_len < 50:
+00283 |             state = "WARMING_UP"
+00284 |         else:
+00285 |             state = "READY"
+00286 | 
+00287 |         ready = state == "READY"
+00288 |         progress = min(100.0, (min_len / 50.0) * 100.0) if min_len < 50 else 100.0
+00289 | 
+00290 |         return state, history_depth, ready, round(progress, 2)
+00291 | 
+00292 |     @staticmethod
+00293 |     def _safe_dict(value: dict[str, Any] | None) -> dict[str, Any]:
+00294 |         return value if isinstance(value, dict) else {}
+00295 | 
+00296 |     @staticmethod
+00297 |     def _subdict(source: dict[str, Any], keys: tuple[str, ...]) -> dict[str, Any]:
+00298 |         return {k: source.get(k) for k in keys}
+00299 | 
+00300 |     @staticmethod
+00301 |     def _derive_spot_from_chain(chain: list[dict[str, Any]]) -> float | None:
+00302 |         strikes = []
+00303 |         for row in chain or []:
+00304 |             try:
+00305 |                 strike = float(row.get("strike", 0) or 0)
+00306 |             except (TypeError, ValueError):
+00307 |                 strike = 0.0
+00308 |             if strike > 0:
+00309 |                 strikes.append(strike)
+00310 |         if not strikes:
+00311 |             return None
+00312 |         return strikes[len(strikes) // 2]
+00313 | 
+00314 |     # ------------------------------------------------------------------
+00315 |     # Flow features (with fallback to delta_oi)
+00316 |     # ------------------------------------------------------------------
+00317 |     @staticmethod
+00318 |     def _classify_magnitude(value: float) -> str:
+00319 |         if value >= 0.75:
+00320 |             return "EXTREME"
+00321 |         if value >= 0.50:
+00322 |             return "STRONG"
+00323 |         if value >= 0.25:
+00324 |             return "MODERATE"
+00325 |         return "WEAK"
+00326 | 
+00327 |     @staticmethod
+00328 |     def _flow_entry(raw: float, total: float) -> dict[str, Any]:
+00329 |         if raw <= 0:
+00330 |             return {
+00331 |                 "raw": 0.0,
+00332 |                 "normalized": 0.0,
+00333 |                 "confidence": 0.0,
+00334 |                 "classification": "NONE",
+00335 |                 "magnitude": 0.0,
+00336 |             }
+00337 |         normalized = round(min(1.0, raw / max(total, 1e-9)), 4)
+00338 |         return {
+00339 |             "raw": round(raw, 4),
+00340 |             "normalized": normalized,
+00341 |             "confidence": round(normalized, 4),
+00342 |             "classification": FeatureEngine._classify_magnitude(normalized),
+00343 |             "magnitude": round(raw, 4),
+00344 |         }
+00345 | 
+00346 |     @staticmethod
+00347 |     def _compute_flow_features(chain: list[dict[str, Any]], spot: float) -> dict[str, Any]:
+00348 |         prev_spot = state_store.get_prev_spot() or spot
+00349 |         price_change = spot - prev_spot
+00350 |         price_up = price_change > 0
+00351 | 
+00352 |         long_bu_mag = 0.0
+00353 |         short_bu_mag = 0.0
+00354 |         long_unw_mag = 0.0
+00355 |         short_cov_mag = 0.0
+00356 |         total_abs = 0.0
+00357 | 
+00358 |         atm_band = max(1.0, spot * FeatureEngine.ATM_BAND_PCT)
+00359 | 
+00360 |         for strike_data in chain:
+00361 |             try:
+00362 |                 strike = float(strike_data.get("strike", 0) or 0)
+00363 |             except (TypeError, ValueError):
+00364 |                 strike = 0.0
+00365 |             if abs(strike - spot) > atm_band:
+00366 |                 continue
+00367 | 
+00368 |             coi = (
+00369 |                 FeatureEngine._safe_float(strike_data.get("ce_change_oi"))
+00370 |                 + FeatureEngine._safe_float(strike_data.get("pe_change_oi"))
+00371 |             )
+00372 |             if coi == 0:
+00373 |                 coi = (
+00374 |                     FeatureEngine._safe_float(strike_data.get("ce_delta_oi"))
+00375 |                     + FeatureEngine._safe_float(strike_data.get("pe_delta_oi"))
+00376 |                 )
+00377 |             mag = abs(coi)
+00378 |             if mag <= 0:
+00379 |                 continue
+00380 |             total_abs += mag
+00381 |             if coi > 0:
+00382 |                 if price_up:
+00383 |                     long_bu_mag += mag
+00384 |                 else:
+00385 |                     short_bu_mag += mag
+00386 |             else:
+00387 |                 if price_up:
+00388 |                     short_cov_mag += mag
+00389 |                 else:
+00390 |                     long_unw_mag += mag
+00391 | 
+00392 |         oi_buildup = long_bu_mag + short_bu_mag
+00393 |         return {
+00394 |             "oi_buildup": round(oi_buildup, 4),
+00395 |             "oi_buildup_entry": FeatureEngine._flow_entry(oi_buildup, total_abs),
+00396 |             "long_buildup": round(long_bu_mag, 4),
+00397 |             "long_buildup_entry": FeatureEngine._flow_entry(long_bu_mag, total_abs),
+00398 |             "short_buildup": round(short_bu_mag, 4),
+00399 |             "short_buildup_entry": FeatureEngine._flow_entry(short_bu_mag, total_abs),
+00400 |             "long_unwinding": round(long_unw_mag, 4),
+00401 |             "long_unwinding_entry": FeatureEngine._flow_entry(long_unw_mag, total_abs),
+00402 |             "short_covering": round(short_cov_mag, 4),
+00403 |             "short_covering_entry": FeatureEngine._flow_entry(short_cov_mag, total_abs),
+00404 |             "flow_oi_total": round(total_abs, 4),
+00405 |         }
+00406 | 
+00407 |     # ------------------------------------------------------------------
+00408 |     # Momentum (None when insufficient data)
+00409 |     # ------------------------------------------------------------------
+00410 |     @staticmethod
+00411 |     def _compute_momentum_features(current_spot: float) -> dict[str, Any]:
+00412 |         history = list(state_store.close_history)
+00413 |         oi_history = list(state_store.oi_history)
+00414 |         volume_history = list(state_store.volume_history)
+00415 | 
+00416 |         price_avail = len(history) >= 5
+00417 |         oi_avail = len(oi_history) >= 5
+00418 |         vol_avail = len(volume_history) >= 5
+00419 | 
+00420 |         if price_avail:
+00421 |             v1 = history[-1] - history[-3]
+00422 |             v2 = history[-3] - history[-5]
+00423 |             accel = v1 - v2
+00424 |         else:
+00425 |             accel = None
+00426 | 
+00427 |         oi_accel = None
+00428 |         if oi_avail:
+00429 |             oi_v1 = oi_history[-1] - oi_history[-3]
+00430 |             oi_v2 = oi_history[-3] - oi_history[-5]
+00431 |             oi_accel = oi_v1 - oi_v2
+00432 | 
+00433 |         vol_accel = None
+00434 |         if vol_avail:
+00435 |             vol_v1 = volume_history[-1] - volume_history[-3]
+00436 |             vol_v2 = volume_history[-3] - volume_history[-5]
+00437 |             vol_accel = vol_v1 - vol_v2
+00438 | 
+00439 |         return {
+00440 |             "price_acceleration": round(accel, 4) if accel is not None else None,
+00441 |             "oi_acceleration": round(oi_accel, 4) if oi_accel is not None else None,
+00442 |             "volume_acceleration": round(vol_accel, 4) if vol_accel is not None else None,
+00443 |             "momentum_availability": {
+00444 |                 "price": price_avail,
+00445 |                 "oi": oi_avail,
+00446 |                 "volume": vol_avail,
+00447 |             },
+00448 |         }
+00449 | 
+00450 |     # ------------------------------------------------------------------
+00451 |     # Technicals
+00452 |     # ------------------------------------------------------------------
+00453 |     @staticmethod
+00454 |     def _compute_technicals(spot: float) -> dict[str, Any]:
+00455 |         prices = list(state_store.close_history)
+00456 | 
+00457 |         def ema_if_enough(window):
+00458 |             return round(FeatureEngine._ema(prices, window), 4) if len(prices) >= window else None
+00459 | 
+00460 |         def rsi_if_enough(window):
+00461 |             return round(FeatureEngine._rsi(prices, window), 4) if len(prices) >= window + 1 else None
+00462 | 
+00463 |         def atr_if_enough(window):
+00464 |             highs = list(state_store.high_history)
+00465 |             lows = list(state_store.low_history)
+00466 |             closes = list(state_store.close_history)
+00467 |             if len(highs) >= window + 1 and len(lows) >= window + 1 and len(closes) >= window + 1:
+00468 |                 return round(FeatureEngine._atr(highs, lows, closes, window), 4)
+00469 |             return None
+00470 | 
+00471 |         def bollinger_if_enough(window):
+00472 |             if len(prices) >= window:
+00473 |                 bands = FeatureEngine._bollinger_bands(prices, window)
+00474 |                 return {
+00475 |                     "upper": round(bands["upper"], 4),
+00476 |                     "middle": round(bands["middle"], 4),
+00477 |                     "lower": round(bands["lower"], 4),
+00478 |                 }
+00479 |             return None
+00480 | 
+00481 |         def macd_if_enough():
+00482 |             if len(prices) >= 26:
+00483 |                 macd = FeatureEngine._macd(prices)
+00484 |                 return {
+00485 |                     "line": round(macd["line"], 4),
+00486 |                     "signal": round(macd["signal"], 4),
+00487 |                     "hist": round(macd["hist"], 4),
+00488 |                 }
+00489 |             return None
+00490 | 
+00491 |         ema_9 = ema_if_enough(9)
+00492 |         ema_21 = ema_if_enough(21)
+00493 |         ema_50 = ema_if_enough(50)
+00494 |         rsi_14 = rsi_if_enough(14)
+00495 |         atr_14 = atr_if_enough(14)
+00496 |         bollinger = bollinger_if_enough(20)
+00497 |         macd = macd_if_enough()
+00498 |         vwap = round(FeatureEngine._vwap(prices, list(state_store.volume_history)), 4) if len(prices) >= 2 else None
+00499 | 
+00500 |         return {
+00501 |             "ema_9": ema_9,
+00502 |             "ema_21": ema_21,
+00503 |             "ema_50": ema_50,
+00504 |             "vwap": vwap,
+00505 |             "rsi_14": rsi_14,
+00506 |             "atr_14": atr_14,
+00507 |             "bollinger_upper": bollinger["upper"] if bollinger else None,
+00508 |             "bollinger_middle": bollinger["middle"] if bollinger else None,
+00509 |             "bollinger_lower": bollinger["lower"] if bollinger else None,
+00510 |             "macd_line": macd["line"] if macd else None,
+00511 |             "macd_signal": macd["signal"] if macd else None,
+00512 |             "macd_hist": macd["hist"] if macd else None,
+00513 |         }
+00514 | 
+00515 |     # ------------------------------------------------------------------
+00516 |     # Market features – **flow_bias normalisation is here**
+00517 |     # ------------------------------------------------------------------
+00518 |     @staticmethod
+00519 |     def _compute_market_features(market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> dict[str, Any]:
+00520 |         market_data = FeatureEngine._safe_dict(market_data)
+00521 |         regime_data = FeatureEngine._safe_dict(regime_data)
+00522 | 
+00523 |         # ---- Normalise flow_bias to a canonical string ----
+00524 |         raw_flow_bias = market_data.get("flow_bias", "NEUTRAL")
+00525 |         if isinstance(raw_flow_bias, int):
+00526 |             # Map integer codes to strings
+00527 |             if raw_flow_bias == 1:
+00528 |                 flow_bias = "BULLISH"
+00529 |             elif raw_flow_bias == -1:
+00530 |                 flow_bias = "BEARISH"
+00531 |             elif raw_flow_bias == 0:
+00532 |                 flow_bias = "NEUTRAL"
+00533 |             else:
+00534 |                 flow_bias = "NEUTRAL"
+00535 |         elif isinstance(raw_flow_bias, str):
+00536 |             flow_bias = raw_flow_bias.upper()
+00537 |             if flow_bias not in ("BULLISH", "BEARISH", "NEUTRAL"):
+00538 |                 flow_bias = "NEUTRAL"
+00539 |         else:
+00540 |             flow_bias = "NEUTRAL"
+00541 | 
+00542 |         # ---- Other market features ----
+00543 |         regime = regime_data.get("market_regime")
+00544 |         regime_value = regime if isinstance(regime, str) else regime_data.get("regime", "UNKNOWN")
+00545 |         breadth = 1.0 if "MOMENTUM_BULL" in str(regime_value) else 0.0 if "MOMENTUM_BEAR" in str(regime_value) else 0.5
+00546 |         market_sentiment = "BULLISH" if breadth > 0.6 else "BEARISH" if breadth < 0.4 else "NEUTRAL"
+00547 | 
+00548 |         return {
+00549 |             "regime": regime_value,
+00550 |             "trend_regime": regime_data.get("trend", regime_data.get("market_regime", "UNKNOWN")),
+00551 |             "volatility_regime": regime_data.get("volatility_regime", market_data.get("volatility_regime", "NORMAL")),
+00552 |             "market_breadth": breadth,
+00553 |             "market_sentiment": market_sentiment,
+00554 |             "flow_bias": flow_bias,   # always a string
+00555 |         }
+00556 | 
+00557 |     @staticmethod
+00558 |     def _get_contract(strike_data: dict[str, Any], side: str) -> dict[str, Any]:
+00559 |         side_upper = side.upper()
+00560 |         contract = strike_data.get(side_upper) or strike_data.get(side) or {}
+00561 |         if not isinstance(contract, dict):
+00562 |             contract = {}
+00563 |         prefix = side.lower()
+00564 |         greeks = strike_data.get(f"{prefix}_greeks")
+00565 |         if isinstance(greeks, dict):
+00566 |             for key, value in greeks.items():
+00567 |                 contract.setdefault(key, value)
+00568 |         for key in ("ltp", "oi", "delta_oi", "change_oi", "iv", "imag", "volume", "delta", "gamma", "theta", "vega",
+00569 |                     "bid", "ask"):
+00570 |             if contract.get(key) is None:
+00571 |                 flat = strike_data.get(f"{prefix}_{key}")
+00572 |                 if flat is not None:
+00573 |                     contract[key] = flat
+00574 |         return contract
+00575 | 
+00576 |     # ------------------------------------------------------------------
+00577 |     # OI and ATM concentration
+00578 |     # ------------------------------------------------------------------
+00579 |     @staticmethod
+00580 |     def _compute_atm_concentration(chain: list[dict[str, Any]], spot: float) -> dict[str, Any]:
+00581 |         total_oi = 0.0
+00582 |         atm_oi = 0.0
+00583 |         atm_band = max(1.0, spot * FeatureEngine.ATM_BAND_PCT)
+00584 |         for strike_data in chain:
+00585 |             try:
+00586 |                 strike = float(strike_data.get("strike", 0) or 0)
+00587 |             except (TypeError, ValueError):
+00588 |                 strike = 0.0
+00589 |             for side in ("ce", "pe"):
+00590 |                 contract = FeatureEngine._get_contract(strike_data, side)
+00591 |                 oi = FeatureEngine._safe_float(contract.get("oi"))
+00592 |                 if oi <= 0:
+00593 |                     continue
+00594 |                 total_oi += oi
+00595 |                 if spot > 0 and abs(strike - spot) <= atm_band:
+00596 |                     atm_oi += oi
+00597 |         raw = round(atm_oi / total_oi, 4) if total_oi > 0 else 0.0
+00598 |         normalized = round(min(1.0, raw / 0.5), 4)
+00599 |         return {
+00600 |             "atm_concentration": raw,
+00601 |             "atm_concentration_raw": raw,
+00602 |             "atm_concentration_normalized": normalized,
+00603 |             "atm_concentration_available": total_oi > 0,
+00604 |         }
+00605 | 
+00606 |     @staticmethod
+00607 |     def _compute_oi_features(chain: list[dict[str, Any]], market_data: dict[str, Any] | None) -> dict[str, Any]:
+00608 |         market_data = FeatureEngine._safe_dict(market_data)
+00609 |         total_oi = 0.0
+00610 |         delta_oi = 0.0
+00611 |         long_oi = 0.0
+00612 |         short_oi = 0.0
+00613 |         for strike_data in chain:
+00614 |             for side in ("ce", "pe"):
+00615 |                 contract = FeatureEngine._get_contract(strike_data, side)
+00616 |                 total_oi += float(contract.get("oi", 0) or 0)
+00617 |                 change_oi = float(contract.get("delta_oi") or contract.get("change_oi") or 0)
+00618 |                 delta_oi += change_oi
+00619 |                 if change_oi > 0:
+00620 |                     long_oi += float(contract.get("oi", 0) or 0)
+00621 |                 else:
+00622 |                     short_oi += float(contract.get("oi", 0) or 0)
+00623 |         long_oi_pct = round(long_oi / total_oi, 4) if total_oi else 0.0
+00624 |         short_oi_pct = round(short_oi / total_oi, 4) if total_oi else 0.0
+00625 |         oi_imbalance = long_oi_pct - short_oi_pct
+00626 |         oi_strength = abs(oi_imbalance)
+00627 |         return {
+00628 |             "total_oi": round(total_oi, 4),
+00629 |             "delta_oi": round(delta_oi, 4),
+00630 |             "oi_change_pct": round((delta_oi / total_oi) * 100.0, 4) if total_oi else 0.0,
+00631 |             "long_oi_pct": long_oi_pct,
+00632 |             "short_oi_pct": short_oi_pct,
+00633 |             "oi_imbalance": round(oi_imbalance, 4),
+00634 |             "oi_strength": round(oi_strength, 4),
+00635 |         }
+00636 | 
+00637 |     @staticmethod
+00638 |     def _compute_pcr_features(market_data: dict[str, Any] | None) -> dict[str, Any]:
+00639 |         market_data = FeatureEngine._safe_dict(market_data)
+00640 |         pcr = float(market_data.get("pcr", 1.0) or 1.0)
+00641 |         change_pcr = FeatureEngine._safe_dict(market_data.get("change_pcr"))
+00642 |         return {
+00643 |             "pcr": round(pcr, 4),
+00644 |             "change_pcr": round(float(change_pcr.get("pcr_change", 0.0) or 0.0), 4),
+00645 |             "pcr_change_pct": round(float(change_pcr.get("pcr_change_pct", 0.0) or 0.0), 4),
+00646 |         }
+00647 | 
+00648 |     @staticmethod
+00649 |     def _compute_greek_features(chain: list[dict[str, Any]], spot: float = 0.0) -> dict[str, Any]:
+00650 |         delta_weighted = 0.0
+00651 |         gamma_weighted = 0.0
+00652 |         theta_weighted = 0.0
+00653 |         vega_weighted = 0.0
+00654 |         total_oi = 0.0
+00655 |         gamma_k = 0.0
+00656 |         for strike_data in chain:
+00657 |             for side in ("ce", "pe"):
+00658 |                 contract = FeatureEngine._get_contract(strike_data, side)
+00659 |                 oi = float(contract.get("oi", 0) or 0)
+00660 |                 if oi == 0:
+00661 |                     continue
+00662 |                 delta_weighted += float(contract.get("delta", 0) or 0) * oi
+00663 |                 gamma_weighted += float(contract.get("gamma", 0) or 0) * oi
+00664 |                 theta_weighted += float(contract.get("theta", 0) or 0) * oi
+00665 |                 vega_weighted += float(contract.get("vega", 0) or 0) * oi
+00666 |                 gamma_k += float(contract.get("gamma", 0) or 0) * oi * spot * 0.01
+00667 |                 total_oi += oi
+00668 |         if total_oi > 0:
+00669 |             delta_weighted /= total_oi
+00670 |             gamma_weighted /= total_oi
+00671 |             theta_weighted /= total_oi
+00672 |             vega_weighted /= total_oi
+00673 |         net_delta = delta_weighted
+00674 |         net_gamma = gamma_weighted
+00675 |         net_theta = theta_weighted
+00676 |         net_vega = vega_weighted
+00677 |         gamma_exposure_pct = round(min(1.0, abs(float(gamma_k) / max(abs(float(net_delta)) * total_oi * 0.01 + 1e-9, 1e-9))), 4) if total_oi else 0.0
+00678 |         delta_bias = "BULLISH" if net_delta > 0 else "BEARISH" if net_delta < 0 else "NEUTRAL"
+00679 |         gamma_bias = "LONG_GAMMA" if net_gamma > 0 else "SHORT_GAMMA" if net_gamma < 0 else "NEUTRAL"
+00680 |         return {
+00681 |             "delta": round(net_delta, 4),
+00682 |             "gamma": round(net_gamma, 4),
+00683 |             "theta": round(net_theta, 4),
+00684 |             "vega": round(net_vega, 4),
+00685 |             "gamma_k": round(gamma_k, 4),
+00686 |             "gamma_proxy": gamma_exposure_pct,
+00687 |             "gamma_exposure_pct": gamma_exposure_pct,
+00688 |             "delta_bias": delta_bias,
+00689 |             "gamma_bias": gamma_bias,
+00690 |         }
+00691 | 
+00692 |     @staticmethod
+00693 |     def _compute_volatility_features(market_data: dict[str, Any] | None, technicals: dict[str, Any],
+00694 |                                      chain: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+00695 |         market_data = FeatureEngine._safe_dict(market_data)
+00696 |         chain = chain or []
+00697 |         spot = market_data.get("spot", 0.0)
+00698 |         atm_strike = None
+00699 |         if spot:
+00700 |             atm_band = max(1.0, spot * FeatureEngine.ATM_BAND_PCT)
+00701 |             for strike_data in chain:
+00702 |                 strike = float(strike_data.get("strike", 0) or 0)
+00703 |                 if strike > 0:
+00704 |                     if atm_strike is None or abs(strike - spot) < abs(atm_strike - spot):
+00705 |                         atm_strike = strike
+00706 |         ce_ivs, pe_ivs, atm_ivs, otm_ivs, all_ivs = [], [], [], [], []
+00707 |         for strike_data in chain:
+00708 |             strike = float(strike_data.get("strike", 0) or 0)
+00709 |             for side in ("ce", "pe"):
+00710 |                 contract = FeatureEngine._get_contract(strike_data, side)
+00711 |                 iv = float(contract.get("iv", 0) or 0)
+00712 |                 if iv <= 0:
+00713 |                     continue
+00714 |                 all_ivs.append(iv)
+00715 |                 if side == "ce":
+00716 |                     ce_ivs.append(iv)
+00717 |                 else:
+00718 |                     pe_ivs.append(iv)
+00719 |                 if atm_strike and abs(strike - atm_strike) <= 1:
+00720 |                     atm_ivs.append(iv)
+00721 |                 elif (side == "ce" and strike > atm_strike) or (side == "pe" and strike < atm_strike):
+00722 |                     otm_ivs.append(iv)
+00723 |         avg_ce_iv = mean(ce_ivs) if ce_ivs else 0.0
+00724 |         avg_pe_iv = mean(pe_ivs) if pe_ivs else 0.0
+00725 |         avg_atm_iv = mean(atm_ivs) if atm_ivs else 0.0
+00726 |         avg_otm_iv = mean(otm_ivs) if otm_ivs else 0.0
+00727 |         avg_all_iv = mean(all_ivs) if all_ivs else 0.0
+00728 |         iv_proxy = avg_atm_iv if avg_atm_iv > 0 else avg_all_iv if avg_all_iv > 0 else float(market_data.get("iv_proxy", 0.0) or 0.0)
+00729 | 
+00730 |         spreads = []
+00731 |         for strike_data in chain:
+00732 |             for side in ("ce", "pe"):
+00733 |                 contract = FeatureEngine._get_contract(strike_data, side)
+00734 |                 bid = float(contract.get("bid", 0) or 0)
+00735 |                 ask = float(contract.get("ask", 0) or 0)
+00736 |                 if bid > 0 and ask > 0:
+00737 |                     mid = (bid + ask) / 2.0
+00738 |                     spread_pct = (ask - bid) / mid if mid > 0 else 0.0
+00739 |                     spreads.append(spread_pct)
+00740 |         spread_pct = mean(spreads) if spreads else float(market_data.get("spread", 0.0) or 0.0)
+00741 | 
+00742 |         iv_rank = min(1.0, max(0.0, iv_proxy / 100.0))
+00743 |         volatility_pct = iv_proxy
+00744 |         iv_state = "HIGH" if iv_proxy > 30 else "LOW" if iv_proxy < 15 else "NORMAL"
+00745 | 
+00746 |         return {
+00747 |             "iv_proxy": round(iv_proxy, 4),
+00748 |             "iv_rank": round(iv_rank, 4),
+00749 |             "volatility_pct": round(volatility_pct, 4),
+00750 |             "iv_state": iv_state,
+00751 |             "spread_pct": round(spread_pct, 4),
+00752 |             "volume_shock": 1.0 if market_data.get("volatility_regime") == "HIGH" else 0.0,
+00753 |             "avg_ce_iv": round(avg_ce_iv, 4),
+00754 |             "avg_pe_iv": round(avg_pe_iv, 4),
+00755 |             "avg_atm_iv": round(avg_atm_iv, 4),
+00756 |             "avg_otm_iv": round(avg_otm_iv, 4),
+00757 |         }
+00758 | 
+00759 |     @staticmethod
+00760 |     def _compute_max_pain_drift() -> dict[str, Any]:
+00761 |         mp = list(state_store.max_pain_history)
+00762 |         if len(mp) < 2:
+00763 |             return {
+00764 |                 "max_pain_drift": None,
+00765 |                 "max_pain_drift_abs": None,
+00766 |                 "max_pain_drift_pct": None,
+00767 |                 "max_pain_drift_available": False,
+00768 |                 "previous_max_pain": mp[-1] if mp else None,
+00769 |             }
+00770 |         current = float(mp[-1])
+00771 |         prev = float(mp[-2])
+00772 |         drift_abs = current - prev
+00773 |         drift_pct = (drift_abs / max(abs(prev), 1e-9)) if prev else 0.0
+00774 |         return {
+00775 |             "max_pain_drift": round(drift_abs, 4),
+00776 |             "max_pain_drift_abs": round(drift_abs, 4),
+00777 |             "max_pain_drift_pct": round(drift_pct, 4),
+00778 |             "max_pain_drift_available": True,
+00779 |             "previous_max_pain": round(prev, 4),
+00780 |         }
+00781 | 
+00782 |     @staticmethod
+00783 |     def _compute_magnet_strength(spot: float, max_pain: float | None, atm_concentration_raw: float) -> float:
+00784 |         max_pain_value = float(max_pain) if max_pain is not None else spot
+00785 |         distance_pct = FeatureEngine._compute_max_pain_distance_pct(spot, max_pain_value)
+00786 |         proximity = max(0.0, 1.0 - distance_pct)
+00787 |         concentration = min(1.0, max(0.0, FeatureEngine._safe_float(atm_concentration_raw)))
+00788 |         return round(min(1.0, (0.7 * proximity) + (0.3 * concentration)), 4)
+00789 | 
+00790 |     # ------------------------------------------------------------------
+00791 |     # Derived scores
+00792 |     # ------------------------------------------------------------------
+00793 |     @staticmethod
+00794 |     def compute_derived_scores(
+00795 |         vector: dict[str, Any],
+00796 |         market_data: dict[str, Any] | None = None,
+00797 |         regime_data: dict[str, Any] | None = None,
+00798 |     ) -> dict[str, Any]:
+00799 |         market_data = FeatureEngine._safe_dict(market_data)
+00800 |         regime_data = FeatureEngine._safe_dict(regime_data)
+00801 | 
+00802 |         price_acc = FeatureEngine._safe_float(vector.get("price_acceleration"))
+00803 |         oi_acc = FeatureEngine._safe_float(vector.get("oi_acceleration"))
+00804 |         vol_acc = FeatureEngine._safe_float(vector.get("volume_acceleration"))
+00805 |         momentum_score = min(1.0, (abs(price_acc) / 100.0 + abs(oi_acc) / 20.0 + abs(vol_acc) / 5.0) / 3.0)
+00806 | 
+00807 |         oi_signal = (
+00808 |             FeatureEngine._safe_float(vector.get("long_buildup"))
+00809 |             + FeatureEngine._safe_float(vector.get("short_covering"))
+00810 |             - FeatureEngine._safe_float(vector.get("short_buildup"))
+00811 |             - FeatureEngine._safe_float(vector.get("long_unwinding"))
+00812 |         ) / 20.0
+00813 |         oi_score = min(1.0, max(0.0, (FeatureEngine._safe_float(vector.get("long_oi_pct"))
+00814 |                                       - FeatureEngine._safe_float(vector.get("short_oi_pct"))
+00815 |                                       + oi_signal + 1.0) / 2.0))
+00816 | 
+00817 |         greeks_score = min(1.0, (abs(FeatureEngine._safe_float(vector.get("delta")))
+00818 |                                  + FeatureEngine._safe_float(vector.get("gamma_exposure_pct"))) / 2.0)
+00819 | 
+00820 |         structure = min(1.0, max(0.0, 1.0 - FeatureEngine._safe_float(vector.get("max_pain_distance_pct"))))
+00821 |         magnet = min(1.0, FeatureEngine._safe_float(vector.get("magnet_strength")))
+00822 |         spread_penalty = min(1.0, FeatureEngine._safe_float(vector.get("spread_pct")) / 10.0)
+00823 |         market_structure_score = min(1.0, max(0.0, (0.6 * structure) + (0.2 * magnet) - (0.2 * spread_penalty)))
+00824 | 
+00825 |         liquidity_score = min(1.0, max(0.0, 1.0 - spread_penalty))
+00826 | 
+00827 |         pcr = FeatureEngine._safe_float(vector.get("pcr"), 1.0)
+00828 |         pcr_score = min(1.0, max(0.0, 1.0 - abs(pcr - 1.0)))
+00829 | 
+00830 |         regime = str(regime_data.get("market_regime") or regime_data.get("regime") or "UNKNOWN").upper()
+00831 |         if "MOMENTUM_BULL" in regime or "BULLISH" in regime:
+00832 |             regime_score = 0.8
+00833 |         elif "MOMENTUM_BEAR" in regime or "BEARISH" in regime:
+00834 |             regime_score = 0.7
+00835 |         elif "RANGE" in regime or "SIDEWAYS" in regime:
+00836 |             regime_score = 0.5
+00837 |         else:
+00838 |             regime_score = 0.55
+00839 | 
+00840 |         volatility_score = min(1.0, FeatureEngine._safe_float(vector.get("iv_rank")))
+00841 | 
+00842 |         # TODO: Move pattern logic to Layer 13 PatternLibrary
+00843 |         patterns = vector.get("contribution_breakdown", {}).get("matched_patterns") or []
+00844 |         if patterns:
+00845 |             pattern_score = min(1.0, (sum(float(p.get("confidence", 0.0) or 0.0) for p in patterns) / len(patterns))
+00846 |                                 + min(0.15, (len(patterns) - 1) * 0.05))
+00847 |         else:
+00848 |             pattern_score = 0.4
+00849 |         pattern_score = min(1.0, pattern_score)
+00850 | 
+00851 |         risks = FeatureEngine._detect_risks(vector, market_data)
+00852 |         risk_penalty = sum(15.0 if r.get("severity") == "HIGH" else 8.0 for r in risks)
+00853 |         risk_score = min(1.0, max(0.0, 1.0 - (risk_penalty / 100.0)))
+00854 | 
+00855 |         completeness = FeatureEngine._safe_float(vector.get("completeness_score"), 100.0) / 100.0
+00856 |         feature_quality_score = min(1.0, (0.5 * completeness)
+00857 |                                     + (0.5 * FeatureEngine._safe_float(vector.get("feature_strength"))))
+00858 | 
+00859 |         return {
+00860 |             "momentum_score": round(momentum_score, 4),
+00861 |             "oi_score": round(oi_score, 4),
+00862 |             "greeks_score": round(greeks_score, 4),
+00863 |             "market_structure_score": round(market_structure_score, 4),
+00864 |             "liquidity_score": round(liquidity_score, 4),
+00865 |             "pcr_score": round(pcr_score, 4),
+00866 |             "regime_score": round(regime_score, 4),
+00867 |             "volatility_score": round(volatility_score, 4),
+00868 |             "pattern_score": round(pattern_score, 4),
+00869 |             "risk_score": round(risk_score, 4),
+00870 |             "feature_quality_score": round(feature_quality_score, 4),
+00871 |         }
+00872 | 
+00873 |     @staticmethod
+00874 |     def _compute_state_features(spot: float, max_pain: float | None, market_data: dict[str, Any] | None,
+00875 |                                 atm_concentration_raw: float = 0.0) -> dict[str, Any]:
+00876 |         market_data = FeatureEngine._safe_dict(market_data)
+00877 |         max_pain_value = float(max_pain) if max_pain is not None else spot
+00878 |         prev_spot = state_store.get_prev_spot() or spot
+00879 |         max_pain_drift = FeatureEngine._compute_max_pain_drift()
+00880 |         magnet = FeatureEngine._compute_magnet_strength(spot, max_pain_value, atm_concentration_raw)
+00881 |         return {
+00882 |             "max_pain_distance": round(abs(spot - max_pain_value), 4),
+00883 |             "magnet_strength": magnet,
+00884 |             "max_pain_drift": max_pain_drift.get("max_pain_drift"),
+00885 |             "max_pain_drift_abs": max_pain_drift.get("max_pain_drift_abs"),
+00886 |             "max_pain_drift_pct": max_pain_drift.get("max_pain_drift_pct"),
+00887 |             "max_pain_drift_available": max_pain_drift.get("max_pain_drift_available", False),
+00888 |             "previous_spot": round(prev_spot, 4),
+00889 |             "previous_max_pain": max_pain_drift.get("previous_max_pain"),
+00890 |             "timestamp": market_data.get("timestamp") or datetime.utcnow().isoformat(),
+00891 |         }
+00892 | 
+00893 |     # ------------------------------------------------------------------
+00894 |     # Technical helpers
+00895 |     # ------------------------------------------------------------------
+00896 |     @staticmethod
+00897 |     def _ema(prices: list[float], window: int) -> float:
+00898 |         if not prices:
+00899 |             return 0.0
+00900 |         if len(prices) < window:
+00901 |             return float(prices[-1])
+00902 |         multiplier = 2.0 / (window + 1.0)
+00903 |         ema = float(prices[0])
+00904 |         for value in prices[1:]:
+00905 |             ema = (float(value) * multiplier) + (ema * (1 - multiplier))
+00906 |         return ema
+00907 | 
+00908 |     @staticmethod
+00909 |     def _rsi(prices: list[float], window: int) -> float:
+00910 |         if len(prices) < 2:
+00911 |             return 50.0
+00912 |         deltas = [prices[i] - prices[i - 1] for i in range(1, len(prices))]
+00913 |         gains = [max(delta, 0.0) for delta in deltas]
+00914 |         losses = [abs(min(delta, 0.0)) for delta in deltas]
+00915 |         avg_gain = mean(gains[-window:]) if len(gains) >= window else mean(gains)
+00916 |         avg_loss = mean(losses[-window:]) if len(losses) >= window else mean(losses)
+00917 |         if avg_loss == 0:
+00918 |             return 100.0
+00919 |         rs = avg_gain / avg_loss
+00920 |         return 100.0 - (100.0 / (1.0 + rs))
+00921 | 
+00922 |     @staticmethod
+00923 |     def _atr(highs: list[float], lows: list[float], closes: list[float], window: int) -> float:
+00924 |         if len(highs) < 2 or len(lows) < 2 or len(closes) < 2:
+00925 |             return 0.0
+00926 |         tr_values = []
+00927 |         for idx in range(1, min(len(highs), len(lows), len(closes))):
+00928 |             high = float(highs[idx])
+00929 |             low = float(lows[idx])
+00930 |             prev_close = float(closes[idx - 1])
+00931 |             tr = max(high - low, abs(high - prev_close), abs(low - prev_close))
+00932 |             tr_values.append(tr)
+00933 |         if not tr_values:
+00934 |             return 0.0
+00935 |         return mean(tr_values[-window:]) if len(tr_values) >= window else mean(tr_values)
+00936 | 
+00937 |     @staticmethod
+00938 |     def _bollinger_bands(prices: list[float], window: int) -> dict[str, float]:
+00939 |         if not prices:
+00940 |             return {"upper": 0.0, "middle": 0.0, "lower": 0.0}
+00941 |         sample = prices[-window:]
+00942 |         if len(sample) < 2:
+00943 |             return {"upper": float(sample[-1]), "middle": float(sample[-1]), "lower": float(sample[-1])}
+00944 |         middle = mean(sample)
+00945 |         variance = sum((value - middle) ** 2 for value in sample) / len(sample)
+00946 |         std = variance ** 0.5
+00947 |         return {"upper": middle + (2 * std), "middle": middle, "lower": middle - (2 * std)}
+00948 | 
+00949 |     @staticmethod
+00950 |     def _macd(prices: list[float]) -> dict[str, float]:
+00951 |         if len(prices) < 2:
+00952 |             return {"line": 0.0, "signal": 0.0, "hist": 0.0}
+00953 |         ema_12 = FeatureEngine._ema(prices, 12)
+00954 |         ema_26 = FeatureEngine._ema(prices, 26)
+00955 |         line = ema_12 - ema_26
+00956 |         signal = line * 0.5
+00957 |         return {"line": line, "signal": signal, "hist": line - signal}
+00958 | 
+00959 |     @staticmethod
+00960 |     def _vwap(prices: list[float], volumes: list[float]) -> float:
+00961 |         if not prices or not volumes:
+00962 |             return float(prices[-1]) if prices else 0.0
+00963 |         total_vol = sum(max(float(volume), 0.0) for volume in volumes[-20:])
+00964 |         if total_vol == 0:
+00965 |             return float(prices[-1])
+00966 |         weighted = sum(float(price) * max(float(volume), 0.0) for price, volume in zip(prices[-20:], volumes[-20:]))
+00967 |         return weighted / total_vol
+00968 | 
+00969 |     @staticmethod
+00970 |     def _compute_max_pain_distance_pct(spot: float, max_pain: float | None) -> float:
+00971 |         if max_pain is None:
+00972 |             return 0.0
+00973 |         distance = abs(float(spot) - float(max_pain))
+00974 |         return round(min(1.0, distance / max(float(spot), 1.0)), 4)
+00975 | 
+00976 |     @staticmethod
+00977 |     def _safe_float(value: Any, default: float = 0.0) -> float:
+00978 |         if value is None:
+00979 |             return default
+00980 |         try:
+00981 |             return float(value)
+00982 |         except (TypeError, ValueError):
+00983 |             return default
+00984 | 
+00985 |     # ------------------------------------------------------------------
+00986 |     # Sentiment and feature strength
+00987 |     # ------------------------------------------------------------------
+00988 |     @staticmethod
+00989 |     def _compute_sentiment_score(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> float:
+00990 |         market_data = FeatureEngine._safe_dict(market_data)
+00991 |         regime_data = FeatureEngine._safe_dict(regime_data)
+00992 |         pcr = FeatureEngine._safe_float(market_data.get("pcr"), 1.0)
+00993 |         change_pcr_data = FeatureEngine._safe_dict(market_data.get("change_pcr"))
+00994 |         change_pcr = FeatureEngine._safe_float(change_pcr_data.get("pcr_change"), 0.0)
+00995 |         flow_bias = str(market_data.get("flow_bias", "NEUTRAL")).upper()
+00996 |         regime = str(regime_data.get("market_regime") or regime_data.get("regime") or "UNKNOWN")
+00997 |         breadth = 1.0 if "MOMENTUM_BULL" in regime else 0.0 if "MOMENTUM_BEAR" in regime else 0.5
+00998 |         flow_component = 1.0 if flow_bias in {"BULLISH", "LONG", "CALLS"} else 0.0 if flow_bias in {"BEARISH", "SHORT", "PUTS"} else 0.5
+00999 |         pcr_component = min(1.0, pcr / 2.0)
+01000 |         change_component = min(1.0, abs(change_pcr) / 3.0)
+01001 |         momentum_component = min(1.0, abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0)) / 100.0)
+01002 |         oi_component = min(1.0, abs(FeatureEngine._safe_float(vector.get("oi_imbalance"), 0.0)))
+01003 |         gamma_component = min(1.0, FeatureEngine._safe_float(vector.get("gamma_exposure_pct"), 0.0))
+01004 | 
+01005 |         score = (
+01006 |             0.25 * pcr_component +
+01007 |             0.15 * change_component +
+01008 |             0.20 * breadth +
+01009 |             0.10 * flow_component +
+01010 |             0.05 * momentum_component +
+01011 |             0.15 * oi_component +
+01012 |             0.10 * gamma_component
+01013 |         )
+01014 |         return round(min(1.0, max(0.0, score)), 4)
+01015 | 
+01016 |     @staticmethod
+01017 |     def _compute_feature_strength(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> float:
+01018 |         market_data = FeatureEngine._safe_dict(market_data)
+01019 |         regime_data = FeatureEngine._safe_dict(regime_data)
+01020 |         sentiment_score = FeatureEngine._safe_float(vector.get("sentiment_score"), 0.5)
+01021 |         momentum_strength = min(1.0, abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0)) / 120.0)
+01022 |         liquidity_strength = max(0.0, 1.0 - min(1.0, FeatureEngine._safe_float(vector.get("spread_pct"), 0.0) / 3.0))
+01023 |         max_pain_strength = max(0.0, 1.0 - FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0))
+01024 |         oi_strength = min(1.0, FeatureEngine._safe_float(vector.get("oi_strength"), 0.0))
+01025 |         gamma_strength = min(1.0, FeatureEngine._safe_float(vector.get("gamma_exposure_pct"), 0.0))
+01026 |         iv_rank = FeatureEngine._safe_float(vector.get("iv_rank"), 0.0)
+01027 | 
+01028 |         score = (
+01029 |             FeatureEngine.SCORING_WEIGHTS["sentiment"] * sentiment_score +
+01030 |             FeatureEngine.SCORING_WEIGHTS["momentum"] * momentum_strength +
+01031 |             FeatureEngine.SCORING_WEIGHTS["liquidity"] * liquidity_strength +
+01032 |             FeatureEngine.SCORING_WEIGHTS["max_pain"] * max_pain_strength +
+01033 |             FeatureEngine.SCORING_WEIGHTS["oi"] * oi_strength +
+01034 |             FeatureEngine.SCORING_WEIGHTS["gamma"] * gamma_strength +
+01035 |             FeatureEngine.SCORING_WEIGHTS["iv"] * iv_rank
+01036 |         )
+01037 |         return round(min(1.0, max(0.0, score)), 4)
+01038 | 
+01039 |     @staticmethod
+01040 |     def _compute_regime_adjusted_score(feature_strength: float, sentiment_score: float, regime_data: dict[str, Any] | None) -> float:
+01041 |         regime_data = FeatureEngine._safe_dict(regime_data)
+01042 |         regime = str(regime_data.get("market_regime") or regime_data.get("regime") or "UNKNOWN")
+01043 |         regime_bonus = 0.08 if "MOMENTUM_BULL" in regime else -0.08 if "MOMENTUM_BEAR" in regime else 0.0
+01044 |         volatility_penalty = 0.05 if str(regime_data.get("volatility_regime") or "NORMAL").upper() == "HIGH" else 0.0
+01045 |         score = feature_strength + regime_bonus - volatility_penalty
+01046 |         return round(min(1.0, max(0.0, score + (0.05 * sentiment_score))), 4)
+01047 | 
+01048 |     @staticmethod
+01049 |     def _build_feature_explanation(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> dict[str, Any]:
+01050 |         market_data = FeatureEngine._safe_dict(market_data)
+01051 |         regime_data = FeatureEngine._safe_dict(regime_data)
+01052 |         drivers: list[str] = []
+01053 |         if FeatureEngine._safe_float(vector.get("sentiment_score"), 0.0) >= 0.65:
+01054 |             drivers.append("PCR and flow bias are aligned")
+01055 |         if abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0)) >= 50.0:
+01056 |             drivers.append("Momentum acceleration is expanding")
+01057 |         if FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0) <= 0.02:
+01058 |             drivers.append("Max pain is tightly clustered around spot")
+01059 |         if FeatureEngine._safe_float(vector.get("spread_pct"), 0.0) <= 1.5:
+01060 |             drivers.append("Liquidity is healthy for the contract")
+01061 |         if not drivers:
+01062 |             drivers = ["Baseline market context remains neutral"]
+01063 |         summary = (
+01064 |             f"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}"
+01065 |             if drivers
+01066 |             else "Feature strength is neutral"
+01067 |         )
+01068 |         return {"summary": summary, "drivers": drivers}
+01069 | 
+01070 |     # ------------------------------------------------------------------
+01071 |     # Completeness & Utilization
+01072 |     # ------------------------------------------------------------------
+01073 |     @staticmethod
+01074 |     def calculate_completeness(vector: dict[str, Any]) -> tuple[float, int, int]:
+01075 |         availability = vector.get("_availability")
+01076 |         if not isinstance(availability, dict):
+01077 |             return 0.0, 0, 0
+01078 |         available = sum(1 for v in availability.values() if v)
+01079 |         total = len(availability)
+01080 |         score = round((available / total) * 100, 2) if total else 0.0
+01081 |         return score, available, total
+01082 | 
+01083 |     @staticmethod
+01084 |     def calculate_utilization(vector: dict[str, Any], available_count: int, total_availability: int) -> float:
+01085 |         availability = vector.get("_availability")
+01086 |         if not isinstance(availability, dict) or total_availability == 0:
+01087 |             return 0.0
+01088 | 
+01089 |         meaningful = 0
+01090 |         for key, avail in availability.items():
+01091 |             if avail:
+01092 |                 value = vector.get(key)
+01093 |                 if value is not None:
+01094 |                     meaningful += 1
+01095 | 
+01096 |         util = round((meaningful / total_availability) * 100, 2) if total_availability else 0.0
+01097 |         return util
+01098 | 
+01099 |     # ------------------------------------------------------------------
+01100 |     # Contribution breakdown, pattern detection, risk detection
+01101 |     # ------------------------------------------------------------------
+01102 |     @staticmethod
+01103 |     def get_contribution_breakdown(vector: dict[str, Any], market_data: dict[str, Any] = None, evolved_weights: dict[str, float] = None) -> dict[str, Any]:
+01104 |         if evolved_weights is None:
+01105 |             evolved_weights = dict(FeatureEngine.CONTRIBUTION_WEIGHTS)
+01106 | 
+01107 |         contributions = {
+01108 |             "sentiment_component": {
+01109 |                 "value": FeatureEngine._safe_float(vector.get("sentiment_score"), 0.0),
+01110 |                 "weight": evolved_weights.get("pcr", 0.21),
+01111 |                 "weighted": FeatureEngine._safe_float(vector.get("sentiment_score"), 0.0) * evolved_weights.get("pcr", 0.21)
+01112 |             },
+01113 |             "flow_component": {
+01114 |                 "value": FeatureEngine._safe_float(vector.get("long_oi_pct"), 0.0) - FeatureEngine._safe_float(vector.get("short_oi_pct"), 0.0),
+01115 |                 "weight": evolved_weights.get("flow", 0.17),
+01116 |                 "weighted": (FeatureEngine._safe_float(vector.get("long_oi_pct"), 0.0) - FeatureEngine._safe_float(vector.get("short_oi_pct"), 0.0)) * evolved_weights.get("flow", 0.17)
+01117 |             },
+01118 |             "gamma_component": {
+01119 |                 "value": FeatureEngine._safe_float(vector.get("gamma_exposure_pct"), 0.0),
+01120 |                 "weight": evolved_weights.get("gamma", 0.25),
+01121 |                 "weighted": FeatureEngine._safe_float(vector.get("gamma_exposure_pct"), 0.0) * evolved_weights.get("gamma", 0.25)
+01122 |             },
+01123 |             "momentum_component": {
+01124 |                 "value": FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0) / 100.0,
+01125 |                 "weight": evolved_weights.get("momentum", 0.14),
+01126 |                 "weighted": (FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0) / 100.0) * evolved_weights.get("momentum", 0.14)
+01127 |             },
+01128 |             "max_pain_component": {
+01129 |                 "value": 1.0 - FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0),
+01130 |                 "weight": evolved_weights.get("max_pain", 0.23),
+01131 |                 "weighted": (1.0 - FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0)) * evolved_weights.get("max_pain", 0.23)
+01132 |             }
+01133 |         }
+01134 | 
+01135 |         top_positive = []
+01136 |         top_negative = []
+01137 |         for component, data in contributions.items():
+01138 |             if data["value"] > 0.3:
+01139 |                 top_positive.append((component, data["weighted"]))
+01140 |             elif data["value"] < -0.3:
+01141 |                 top_negative.append((component, data["weighted"]))
+01142 | 
+01143 |         top_positive.sort(key=lambda x: x[1], reverse=True)
+01144 |         top_negative.sort(key=lambda x: x[1], reverse=True)
+01145 | 
+01146 |         # TODO: Move pattern detection to Layer 13 PatternLibrary
+01147 |         patterns = FeatureEngine._detect_patterns(vector, market_data or {})
+01148 |         risks = FeatureEngine._detect_risks(vector, market_data or {})
+01149 | 
+01150 |         total_weighted = sum(c["weighted"] for c in contributions.values())
+01151 | 
+01152 |         return {
+01153 |             "contributions": {k: v for k, v in contributions.items()},
+01154 |             "top_positive_drivers": [{"component": c, "contribution": round(w, 4)} for c, w in top_positive[:3]],
+01155 |             "top_negative_drivers": [{"component": c, "contribution": round(w, 4)} for c, w in top_negative[:3]],
+01156 |             "matched_patterns": patterns,
+01157 |             "identified_risks": risks,
+01158 |             "overall_contribution": round(total_weighted, 4),
+01159 |             "feature_strength": FeatureEngine._safe_float(vector.get("feature_strength"), 0.0),
+01160 |             "regime_adjusted_score": FeatureEngine._safe_float(vector.get("regime_adjusted_score"), 0.0)
+01161 |         }
+01162 | 
+01163 |     @staticmethod
+01164 |     def _detect_patterns(vector: dict[str, Any], market_data: dict[str, Any]) -> list[dict[str, Any]]:
+01165 |         patterns = []
+01166 | 
+01167 |         momentum = abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0))
+01168 |         if momentum > 80.0:
+01169 |             patterns.append({
+01170 |                 "pattern": "Strong Momentum",
+01171 |                 "confidence": min(1.0, momentum / 200.0),
+01172 |                 "behavior": "breakout_tendency"
+01173 |             })
+01174 |         elif momentum > 40.0:
+01175 |             patterns.append({
+01176 |                 "pattern": "Moderate Momentum",
+01177 |                 "confidence": 0.7,
+01178 |                 "behavior": "trending"
+01179 |             })
+01180 | 
+01181 |         max_pain_distance = FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0)
+01182 |         if max_pain_distance < 0.05:
+01183 |             patterns.append({
+01184 |                 "pattern": "Magnet Near Spot",
+01185 |                 "confidence": 1.0 - max_pain_distance,
+01186 |                 "behavior": "mean_reversion"
+01187 |             })
+01188 |         elif max_pain_distance < 0.15:
+01189 |             patterns.append({
+01190 |                 "pattern": "Max Pain Clustering",
+01191 |                 "confidence": 0.8,
+01192 |                 "behavior": "consolidation"
+01193 |             })
+01194 | 
+01195 |         volatility_pct = FeatureEngine._safe_float(vector.get("volatility_pct"), 0.0)
+01196 |         if volatility_pct > 40.0:
+01197 |             patterns.append({
+01198 |                 "pattern": "Volatility Expansion",
+01199 |                 "confidence": min(1.0, volatility_pct / 100.0),
+01200 |                 "behavior": "option_premium_play"
+01201 |             })
+01202 | 
+01203 |         long_oi = FeatureEngine._safe_float(vector.get("long_oi_pct"), 0.0)
+01204 |         short_oi = FeatureEngine._safe_float(vector.get("short_oi_pct"), 0.0)
+01205 |         flow_imbalance = abs(long_oi - short_oi)
+01206 |         if flow_imbalance > 0.15:
+01207 |             direction = "Bullish" if long_oi > short_oi else "Bearish"
+01208 |             patterns.append({
+01209 |                 "pattern": f"{direction} Flow Imbalance",
+01210 |                 "confidence": min(1.0, flow_imbalance / 0.5),
+01211 |                 "behavior": "directional"
+01212 |             })
+01213 | 
+01214 |         if volatility_pct < 20.0 and max_pain_distance < 0.1:
+01215 |             patterns.append({
+01216 |                 "pattern": "Volatility Squeeze",
+01217 |                 "confidence": 0.9,
+01218 |                 "behavior": "breakout_imminent"
+01219 |             })
+01220 | 
+01221 |         gamma_exposure = FeatureEngine._safe_float(vector.get("gamma_exposure_pct"), 0.0)
+01222 |         if gamma_exposure > 0.6:
+01223 |             patterns.append({
+01224 |                 "pattern": "Gamma Wall",
+01225 |                 "confidence": 0.9,
+01226 |                 "behavior": "pinning"
+01227 |             })
+01228 | 
+01229 |         def _flow_norm(entry):
+01230 |             return FeatureEngine._safe_float((entry or {}).get("normalized"))
+01231 | 
+01232 |         long_bu = _flow_norm(vector.get("long_buildup_entry"))
+01233 |         short_bu = _flow_norm(vector.get("short_buildup_entry"))
+01234 |         long_unw = _flow_norm(vector.get("long_unwinding_entry"))
+01235 |         short_cov = _flow_norm(vector.get("short_covering_entry"))
+01236 | 
+01237 |         if long_bu > 0.25:
+01238 |             klass = (vector.get("long_buildup_entry") or {}).get("classification", "WEAK")
+01239 |             patterns.append({
+01240 |                 "pattern": f"{klass.title()} Long Buildup",
+01241 |                 "confidence": long_bu,
+01242 |                 "behavior": "bullish_conviction"
+01243 |             })
+01244 |         if short_bu > 0.25:
+01245 |             klass = (vector.get("short_buildup_entry") or {}).get("classification", "WEAK")
+01246 |             patterns.append({
+01247 |                 "pattern": f"{klass.title()} Short Buildup",
+01248 |                 "confidence": short_bu,
+01249 |                 "behavior": "bearish_conviction"
+01250 |             })
+01251 |         if long_unw > 0.25:
+01252 |             klass = (vector.get("long_unwinding_entry") or {}).get("classification", "WEAK")
+01253 |             patterns.append({
+01254 |                 "pattern": f"{klass.title()} Long Unwinding",
+01255 |                 "confidence": long_unw,
+01256 |                 "behavior": "bullish_exit"
+01257 |             })
+01258 |         if short_cov > 0.25:
+01259 |             klass = (vector.get("short_covering_entry") or {}).get("classification", "WEAK")
+01260 |             patterns.append({
+01261 |                 "pattern": f"{klass.title()} Short Covering",
+01262 |                 "confidence": short_cov,
+01263 |                 "behavior": "bearish_exit"
+01264 |             })
+01265 | 
+01266 |         oi_change_pct = FeatureEngine._safe_float(vector.get("oi_change_pct"), 0.0)
+01267 |         if oi_change_pct > 20.0:
+01268 |             patterns.append({
+01269 |                 "pattern": "OI Explosion",
+01270 |                 "confidence": min(1.0, oi_change_pct / 50.0),
+01271 |                 "behavior": "volatility_influx"
+01272 |             })
+01273 |         elif oi_change_pct < -20.0:
+01274 |             patterns.append({
+01275 |                 "pattern": "OI Collapse",
+01276 |                 "confidence": min(1.0, abs(oi_change_pct) / 50.0),
+01277 |                 "behavior": "liquidity_drain"
+01278 |             })
+01279 | 
+01280 |         return patterns[:5]
+01281 | 
+01282 |     @staticmethod
+01283 |     def _detect_risks(vector: dict[str, Any], market_data: dict[str, Any]) -> list[dict[str, str]]:
+01284 |         risks = []
+01285 | 
+01286 |         spread_pct = FeatureEngine._safe_float(vector.get("spread_pct"), 0.0)
+01287 |         if spread_pct > 3.0:
+01288 |             risks.append({"type": "LIQUIDITY_RISK", "severity": "HIGH", "reason": "Wide bid-ask spread"})
+01289 |         elif spread_pct > 1.5:
+01290 |             risks.append({"type": "LIQUIDITY_RISK", "severity": "MEDIUM", "reason": "Elevated bid-ask spread"})
+01291 | 
+01292 |         max_pain_distance = FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0)
+01293 |         if max_pain_distance > 0.5:
+01294 |             risks.append({"type": "GAP_RISK", "severity": "HIGH", "reason": "Large gap to max pain"})
+01295 | 
+01296 |         volatility_pct = FeatureEngine._safe_float(vector.get("volatility_pct"), 0.0)
+01297 |         if volatility_pct > 60.0:
+01298 |             risks.append({"type": "VOLATILITY_RISK", "severity": "HIGH", "reason": "Extreme volatility"})
+01299 |         elif volatility_pct < 10.0:
+01300 |             risks.append({"type": "VOLATILITY_RISK", "severity": "MEDIUM", "reason": "Low volatility may limit premiums"})
+01301 | 
+01302 |         atm_concentration = FeatureEngine._safe_float(vector.get("atm_concentration_normalized", vector.get("atm_concentration", 0.0)), 0.0)
+01303 |         if atm_concentration > 0.8:
+01304 |             risks.append({"type": "CONCENTRATION_RISK", "severity": "MEDIUM", "reason": "Open interest heavily concentrated at ATM"})
+01305 | 
+01306 |         completeness = FeatureEngine._safe_float(vector.get("completeness_score"), 100.0)
+01307 |         if completeness < 70.0:
+01308 |             risks.append({"type": "DATA_QUALITY_RISK", "severity": "MEDIUM", "reason": f"Low feature completeness: {completeness:.1f}%"})
+01309 | 
+01310 |         gamma_exposure = FeatureEngine._safe_float(vector.get("gamma_exposure_pct"), 0.0)
+01311 |         if gamma_exposure > 0.8:
+01312 |             risks.append({"type": "GAMMA_RISK", "severity": "HIGH", "reason": "High dealer gamma exposure"})
+01313 | 
+01314 |         return risks
+01315 | 
+01316 |     @staticmethod
+01317 |     def get_explanation_with_breakdown(vector: dict[str, Any], market_data: dict[str, Any] = None, evolved_weights: dict[str, float] = None) -> dict[str, Any]:
+01318 |         breakdown = FeatureEngine.get_contribution_breakdown(vector, market_data, evolved_weights)
+01319 |         base_explanation = vector.get("feature_explanation", {"summary": "", "drivers": []})
+01320 | 
+01321 |         positive_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+01322 |                            for d in breakdown["top_positive_drivers"]]
+01323 |         negative_drivers = [d["component"].replace("_component", "").replace("_", " ").title()
+01324 |                            for d in breakdown["top_negative_drivers"]]
+01325 | 
+01326 |         patterns_text = ", ".join([p["pattern"] for p in breakdown["matched_patterns"]]) if breakdown["matched_patterns"] else "No patterns detected"
+01327 |         risks_text = "; ".join([f"{r['type']}: {r['reason']}" for r in breakdown["identified_risks"][:2]]) if breakdown["identified_risks"] else "No risks detected"
+01328 | 
+01329 |         detailed_summary = (
+01330 |             f"Strength {breakdown['feature_strength']:.0%} ({breakdown['regime_adjusted_score']:.0%} regime-adjusted). "
+01331 |             f"Top drivers: {', '.join(positive_drivers) if positive_drivers else 'balanced'}. "
+01332 |             f"Patterns: {patterns_text}. Risks: {risks_text}."
+01333 |         )
+01334 | 
+01335 |         return {
+01336 |             "summary": detailed_summary,
+01337 |             "drivers": base_explanation.get("drivers", []),
+01338 |             "breakdown": breakdown,
+01339 |             "complexity": "detailed" if len(breakdown["matched_patterns"]) > 2 else "moderate"
+01340 |         }
+
+====================================================================================================
+4. TODO / FIXME FORENSICS
+====================================================================================================
+
+[FOUND] 2 TODO/FIXME marker(s).
+00842 |         # TODO: Move pattern logic to Layer 13 PatternLibrary
+01146 |         # TODO: Move pattern detection to Layer 13 PatternLibrary
+
+====================================================================================================
+5. PATTERN-SPECIFIC TODO FORENSICS
+====================================================================================================
+
+[FOUND] 2 pattern-related TODO(s).
+00842 |         # TODO: Move pattern logic to Layer 13 PatternLibrary
+01146 |         # TODO: Move pattern detection to Layer 13 PatternLibrary
+
+====================================================================================================
+6. _detect_patterns() IMPLEMENTATION
+====================================================================================================
+
+[FOUND] _detect_patterns() — 1 occurrence(s)
+LINE RANGE: 1164-1280
+
+01164 |     def _detect_patterns(vector: dict[str, Any], market_data: dict[str, Any]) -> list[dict[str, Any]]:
+01165 |         patterns = []
+01166 | 
+01167 |         momentum = abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0))
+01168 |         if momentum > 80.0:
+01169 |             patterns.append({
+01170 |                 "pattern": "Strong Momentum",
+01171 |                 "confidence": min(1.0, momentum / 200.0),
+01172 |                 "behavior": "breakout_tendency"
+01173 |             })
+01174 |         elif momentum > 40.0:
+01175 |             patterns.append({
+01176 |                 "pattern": "Moderate Momentum",
+01177 |                 "confidence": 0.7,
+01178 |                 "behavior": "trending"
+01179 |             })
+01180 | 
+01181 |         max_pain_distance = FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0)
+01182 |         if max_pain_distance < 0.05:
+01183 |             patterns.append({
+01184 |                 "pattern": "Magnet Near Spot",
+01185 |                 "confidence": 1.0 - max_pain_distance,
+01186 |                 "behavior": "mean_reversion"
+01187 |             })
+01188 |         elif max_pain_distance < 0.15:
+01189 |             patterns.append({
+01190 |                 "pattern": "Max Pain Clustering",
+01191 |                 "confidence": 0.8,
+01192 |                 "behavior": "consolidation"
+01193 |             })
+01194 | 
+01195 |         volatility_pct = FeatureEngine._safe_float(vector.get("volatility_pct"), 0.0)
+01196 |         if volatility_pct > 40.0:
+01197 |             patterns.append({
+01198 |                 "pattern": "Volatility Expansion",
+01199 |                 "confidence": min(1.0, volatility_pct / 100.0),
+01200 |                 "behavior": "option_premium_play"
+01201 |             })
+01202 | 
+01203 |         long_oi = FeatureEngine._safe_float(vector.get("long_oi_pct"), 0.0)
+01204 |         short_oi = FeatureEngine._safe_float(vector.get("short_oi_pct"), 0.0)
+01205 |         flow_imbalance = abs(long_oi - short_oi)
+01206 |         if flow_imbalance > 0.15:
+01207 |             direction = "Bullish" if long_oi > short_oi else "Bearish"
+01208 |             patterns.append({
+01209 |                 "pattern": f"{direction} Flow Imbalance",
+01210 |                 "confidence": min(1.0, flow_imbalance / 0.5),
+01211 |                 "behavior": "directional"
+01212 |             })
+01213 | 
+01214 |         if volatility_pct < 20.0 and max_pain_distance < 0.1:
+01215 |             patterns.append({
+01216 |                 "pattern": "Volatility Squeeze",
+01217 |                 "confidence": 0.9,
+01218 |                 "behavior": "breakout_imminent"
+01219 |             })
+01220 | 
+01221 |         gamma_exposure = FeatureEngine._safe_float(vector.get("gamma_exposure_pct"), 0.0)
+01222 |         if gamma_exposure > 0.6:
+01223 |             patterns.append({
+01224 |                 "pattern": "Gamma Wall",
+01225 |                 "confidence": 0.9,
+01226 |                 "behavior": "pinning"
+01227 |             })
+01228 | 
+01229 |         def _flow_norm(entry):
+01230 |             return FeatureEngine._safe_float((entry or {}).get("normalized"))
+01231 | 
+01232 |         long_bu = _flow_norm(vector.get("long_buildup_entry"))
+01233 |         short_bu = _flow_norm(vector.get("short_buildup_entry"))
+01234 |         long_unw = _flow_norm(vector.get("long_unwinding_entry"))
+01235 |         short_cov = _flow_norm(vector.get("short_covering_entry"))
+01236 | 
+01237 |         if long_bu > 0.25:
+01238 |             klass = (vector.get("long_buildup_entry") or {}).get("classification", "WEAK")
+01239 |             patterns.append({
+01240 |                 "pattern": f"{klass.title()} Long Buildup",
+01241 |                 "confidence": long_bu,
+01242 |                 "behavior": "bullish_conviction"
+01243 |             })
+01244 |         if short_bu > 0.25:
+01245 |             klass = (vector.get("short_buildup_entry") or {}).get("classification", "WEAK")
+01246 |             patterns.append({
+01247 |                 "pattern": f"{klass.title()} Short Buildup",
+01248 |                 "confidence": short_bu,
+01249 |                 "behavior": "bearish_conviction"
+01250 |             })
+01251 |         if long_unw > 0.25:
+01252 |             klass = (vector.get("long_unwinding_entry") or {}).get("classification", "WEAK")
+01253 |             patterns.append({
+01254 |                 "pattern": f"{klass.title()} Long Unwinding",
+01255 |                 "confidence": long_unw,
+01256 |                 "behavior": "bullish_exit"
+01257 |             })
+01258 |         if short_cov > 0.25:
+01259 |             klass = (vector.get("short_covering_entry") or {}).get("classification", "WEAK")
+01260 |             patterns.append({
+01261 |                 "pattern": f"{klass.title()} Short Covering",
+01262 |                 "confidence": short_cov,
+01263 |                 "behavior": "bearish_exit"
+01264 |             })
+01265 | 
+01266 |         oi_change_pct = FeatureEngine._safe_float(vector.get("oi_change_pct"), 0.0)
+01267 |         if oi_change_pct > 20.0:
+01268 |             patterns.append({
+01269 |                 "pattern": "OI Explosion",
+01270 |                 "confidence": min(1.0, oi_change_pct / 50.0),
+01271 |                 "behavior": "volatility_influx"
+01272 |             })
+01273 |         elif oi_change_pct < -20.0:
+01274 |             patterns.append({
+01275 |                 "pattern": "OI Collapse",
+01276 |                 "confidence": min(1.0, abs(oi_change_pct) / 50.0),
+01277 |                 "behavior": "liquidity_drain"
+01278 |             })
+01279 | 
+01280 |         return patterns[:5]
+
+====================================================================================================
+7. PATTERN-RELATED METHODS IN FEATURE ENGINE
+====================================================================================================
+
+METHOD: _detect_patterns
+LINE: 1164
+END LINE: 1280
+
+
+====================================================================================================
+8. _detect_patterns() CALL-SITE FORENSICS
+====================================================================================================
+
+[FOUND] 1 production call-site(s).
+FILE: backend_v2\layer4_features\feature_engine.py
+LINE: 1147
+CONTEXT: ['FeatureEngine', 'get_contribution_breakdown']
+
+
+====================================================================================================
+9. PATTERN-RELATED PRODUCTION FILE DISCOVERY
+====================================================================================================
+
+[FOUND] 14 pattern-related production file(s).
+backend_v2\layer12_patterns\__init__.py
+backend_v2\layer12_patterns\feature_importance.py
+backend_v2\layer12_patterns\market_behavior.py
+backend_v2\layer12_patterns\pattern_discovery.py
+backend_v2\layer12_patterns\pattern_manager.py
+backend_v2\layer12_patterns\pattern_registry.py
+backend_v2\layer12_patterns\pattern_runtime.py
+backend_v2\layer13_library\library_manager.py
+backend_v2\layer13_library\library_registry.py
+backend_v2\layer13_library\library_runtime.py
+backend_v2\layer13_library\pattern_library.py
+backend_v2\layer13_library\pattern_repository.py
+backend_v2\layer13_library\pattern_versioning.py
+backend_v2\storage\pattern_repository.py
+
+====================================================================================================
+10. PATTERN / DISCOVERY / LIBRARY CLASS DISCOVERY
+====================================================================================================
+
+FILE: backend_v2\layer12_patterns\pattern_discovery.py
+CLASS: PatternDiscovery
+LINE: 7
+
+FILE: backend_v2\layer12_patterns\pattern_manager.py
+CLASS: PatternManager
+LINE: 13
+
+FILE: backend_v2\layer12_patterns\pattern_registry.py
+CLASS: PatternRegistry
+LINE: 6
+
+FILE: backend_v2\layer12_patterns\pattern_runtime.py
+CLASS: PatternRuntime
+LINE: 11
+
+FILE: backend_v2\layer13_library\library_manager.py
+CLASS: LibraryManager
+LINE: 9
+
+FILE: backend_v2\layer13_library\library_registry.py
+CLASS: LibraryRegistry
+LINE: 6
+
+FILE: backend_v2\layer13_library\library_runtime.py
+CLASS: LibraryRuntime
+LINE: 14
+
+FILE: backend_v2\layer13_library\pattern_library.py
+CLASS: PatternLibrary
+LINE: 7
+
+FILE: backend_v2\layer13_library\pattern_repository.py
+CLASS: PatternRepository
+LINE: 7
+
+FILE: backend_v2\layer13_library\pattern_versioning.py
+CLASS: PatternVersioning
+LINE: 7
+
+FILE: backend_v2\storage\pattern_repository.py
+CLASS: PatternRepository
+LINE: 7
+
+
+====================================================================================================
+11. PATTERN ARCHITECTURE OWNERSHIP EVIDENCE
+====================================================================================================
+
+[FOUND] 21 architecture evidence line(s).
+backend_v2\layer12_patterns\__init__.py:3
+TERM: PatternDiscovery
+CODE: from .pattern_discovery import PatternDiscovery
+
+backend_v2\layer12_patterns\__init__.py:4
+TERM: PatternManager
+CODE: from .pattern_manager import PatternManager
+
+backend_v2\layer12_patterns\__init__.py:11
+TERM: PatternDiscovery
+CODE:     "PatternDiscovery",
+
+backend_v2\layer12_patterns\__init__.py:12
+TERM: PatternManager
+CODE:     "PatternManager",
+
+backend_v2\layer12_patterns\pattern_discovery.py:7
+TERM: PatternDiscovery
+CODE: class PatternDiscovery:
+
+backend_v2\layer12_patterns\pattern_manager.py:10
+TERM: PatternDiscovery
+CODE: from .pattern_discovery import PatternDiscovery
+
+backend_v2\layer12_patterns\pattern_manager.py:13
+TERM: PatternManager
+CODE: class PatternManager:
+
+backend_v2\layer12_patterns\pattern_manager.py:21
+TERM: PatternDiscovery
+CODE:         self.pattern_discovery = PatternDiscovery()
+
+backend_v2\layer12_patterns\pattern_manager.py:29
+TERM: pattern discovery
+CODE:         # Pattern discovery is triggered by prediction evaluation events emitted by OutcomeEvaluator.
+
+backend_v2\layer12_patterns\pattern_manager.py:85
+TERM: PATTERN_LIBRARY_UPDATED_EVENT
+CODE:             self.bus.publish_threadsafe("PATTERN_LIBRARY_UPDATED_EVENT", learning_payload)
+
+backend_v2\layer12_patterns\pattern_manager.py:91
+TERM: PATTERN_DISCOVERED_EVENT
+CODE:             self.bus.publish_threadsafe("PATTERN_DISCOVERED_EVENT", legacy_payload)
+
+backend_v2\layer12_patterns\pattern_runtime.py:7
+TERM: PatternManager
+CODE: from .pattern_manager import PatternManager
+
+backend_v2\layer12_patterns\pattern_runtime.py:18
+TERM: PatternManager
+CODE:         self.pattern_manager = PatternManager(bus=self.bus, repository=self.repository)
+
+backend_v2\layer13_library\library_manager.py:6
+TERM: PatternDiscovery
+CODE: from backend_v2.layer12_patterns.pattern_discovery import PatternDiscovery
+
+backend_v2\layer13_library\library_manager.py:10
+TERM: pattern library
+CODE:     """Coordinate pattern library state, versioning, and persistence."""
+
+backend_v2\layer13_library\library_runtime.py:9
+TERM: PatternLibrary
+CODE: from .pattern_library import PatternLibrary
+
+backend_v2\layer13_library\library_runtime.py:15
+TERM: pattern discovery
+CODE:     """Initialize Layer 13 runtime and subscribe to pattern discovery events."""
+
+backend_v2\layer13_library\library_runtime.py:21
+TERM: PatternLibrary
+CODE:         self.pattern_library = PatternLibrary()
+
+backend_v2\layer13_library\library_runtime.py:30
+TERM: PATTERN_DISCOVERED_EVENT
+CODE:         self.bus.subscribe("PATTERN_DISCOVERED_EVENT", self.handle_pattern_discovered)
+
+backend_v2\layer13_library\library_runtime.py:52
+TERM: PATTERN_LIBRARY_UPDATED_EVENT
+CODE:         self.bus.publish_threadsafe("PATTERN_LIBRARY_UPDATED_EVENT", {"patterns": self.library_manager.list_active()})
+
+backend_v2\layer13_library\pattern_library.py:7
+TERM: PatternLibrary
+CODE: class PatternLibrary:
+
+
+====================================================================================================
+12. PATTERN EVENTBUS EVIDENCE
+====================================================================================================
+
+backend_v2\layer12_patterns\pattern_manager.py -> PATTERN_DISCOVERED_EVENT
+backend_v2\layer12_patterns\pattern_manager.py -> PATTERN_LIBRARY_UPDATED_EVENT
+backend_v2\layer13_library\library_runtime.py -> PATTERN_DISCOVERED_EVENT
+backend_v2\layer13_library\library_runtime.py -> PATTERN_LIBRARY_UPDATED_EVENT
+backend_v2\layer14_learning\learning_runtime.py -> PATTERN_LIBRARY_UPDATED_EVENT
+backend_v2\layer17_strategy\strategy_runtime.py -> PATTERN_DISCOVERED_EVENT
+backend_v2\layer20_market_memory\market_memory_manager.py -> PATTERN_DISCOVERED_EVENT
+backend_v2\layer20_market_memory\market_memory_runtime.py -> PATTERN_DISCOVERED_EVENT
+backend_v2\layer20_market_memory\market_memory_validator.py -> PATTERN_DISCOVERED_EVENT
+backend_v2\layer20_market_memory\memory_summary.py -> PATTERN_DISCOVERED_EVENT
+backend_v2\layer21_research\research_runtime.py -> PATTERN_DISCOVERED_EVENT
+backend_v2\services\learning_service.py -> PATTERN_DISCOVERED_EVENT
+backend_v2\services\learning_service.py -> PATTERN_LIBRARY_UPDATED_EVENT
+backend_v2\validation\validation_models.py -> PATTERN_LIBRARY_UPDATED_EVENT
+
+====================================================================================================
+13. FEATURE ENGINE -> PATTERN RESPONSIBILITY
+====================================================================================================
+
+LINE 1147: _detect_patterns()
+
+====================================================================================================
+14. COMPLETE PATTERN-RELATED PRODUCTION SOURCE DUMP
+====================================================================================================
+
+
+####################################################################################################
+FILE: backend_v2\layer12_patterns\__init__.py
+SHA256: 9650e047b2f59c7538607106201173efd43e1317797f56d3c2017e387402ab4a
+####################################################################################################
+
+00001 | from .feature_importance import FeatureImportance
+00002 | from .market_behavior import MarketBehavior
+00003 | from .pattern_discovery import PatternDiscovery
+00004 | from .pattern_manager import PatternManager
+00005 | from .pattern_registry import PatternRegistry
+00006 | from .pattern_runtime import PatternRuntime
+00007 | 
+00008 | __all__ = [
+00009 |     "FeatureImportance",
+00010 |     "MarketBehavior",
+00011 |     "PatternDiscovery",
+00012 |     "PatternManager",
+00013 |     "PatternRegistry",
+00014 |     "PatternRuntime",
+00015 | ]
+
+####################################################################################################
+FILE: backend_v2\layer12_patterns\feature_importance.py
+SHA256: 3922b1546568557b61d28c2e82dfaa1d51e342b323fea3daccd8bfc7083d6d8c
+####################################################################################################
+
+00001 | from __future__ import annotations
+00002 | 
+00003 | from collections import defaultdict
+00004 | from typing import Any
+00005 | 
+00006 | 
+00007 | class FeatureImportance:
+00008 |     """Measure feature relevance without modifying or removing features."""
+00009 | 
+00010 |     def evaluate(self, features: list[dict[str, Any]]) -> dict[str, Any]:
+00011 |         if not features:
+00012 |             return {"top_features": [], "weak_features": [], "ranked_features": [], "correlation": {}, "information_gain": {}, "mutual_dependence": {}}
+00013 | 
+00014 |         grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
+00015 |         for feature in features:
+00016 |             grouped[feature.get("feature", "unknown")].append(feature)
+00017 | 
+00018 |         ranked: list[dict[str, Any]] = []
+00019 |         for name, items in grouped.items():
+00020 |             positives = sum(1 for item in items if item.get("outcome") == "UP")
+00021 |             total = len(items)
+00022 |             contribution = round(positives / total, 3) if total else 0.0
+00023 |             ranked.append({"feature": name, "contribution": contribution, "support": total})
+00024 | 
+00025 |         ranked.sort(key=lambda item: item["contribution"], reverse=True)
+00026 |         top_features = [item["feature"] for item in ranked[:3]]
+00027 |         weak_features = [item["feature"] for item in ranked[-3:]] if len(ranked) >= 3 else [item["feature"] for item in ranked]
+00028 |         return {
+00029 |             "top_features": top_features,
+00030 |             "weak_features": weak_features,
+00031 |             "ranked_features": ranked,
+00032 |             "correlation": {item["feature"]: item["contribution"] for item in ranked},
+00033 |             "information_gain": {item["feature"]: item["contribution"] for item in ranked},
+00034 |             "mutual_dependence": {item["feature"]: item["contribution"] for item in ranked},
+00035 |         }
+
+####################################################################################################
+FILE: backend_v2\layer12_patterns\market_behavior.py
+SHA256: 549a907f2c799aabdecc8e855ce527ccfa715207a74f282db34ea402c5267cac
+####################################################################################################
+
+00001 | from __future__ import annotations
+00002 | 
+00003 | from typing import Any
+00004 | 
+00005 | 
+00006 | class MarketBehavior:
+00007 |     """Summarize market rhythm and behavior clusters without changing trading logic."""
+00008 | 
+00009 |     def evaluate(self, records: list[dict[str, Any]]) -> dict[str, Any]:
+00010 |         if not records:
+00011 |             return {
+00012 |                 "trend_behavior": 0.0,
+00013 |                 "range_behavior": 0.0,
+00014 |                 "volatility_clusters": [],
+00015 |                 "expiry_behavior": [],
+00016 |                 "opening_behavior": [],
+00017 |                 "closing_behavior": [],
+00018 |                 "lunch_behavior": [],
+00019 |                 "gap_statistics": {},
+00020 |                 "market_rhythm": {},
+00021 |             }
+00022 | 
+00023 |         trend_count = sum(1 for record in records if record.get("regime") == "TREND")
+00024 |         range_count = sum(1 for record in records if record.get("regime") == "RANGE")
+00025 |         pnl_values = [float(record.get("pnl", 0.0)) for record in records]
+00026 |         return {
+00027 |             "trend_behavior": round(trend_count / len(records), 3),
+00028 |             "range_behavior": round(range_count / len(records), 3),
+00029 |             "volatility_clusters": ["TREND", "RANGE"],
+00030 |             "expiry_behavior": [record.get("regime") for record in records if record.get("regime")],
+00031 |             "opening_behavior": [record.get("scanner") for record in records if record.get("scanner")],
+00032 |             "closing_behavior": [record.get("scanner") for record in records if record.get("scanner")],
+00033 |             "lunch_behavior": [record.get("scanner") for record in records if record.get("scanner")],
+00034 |             "gap_statistics": {"average_pnl": round(sum(pnl_values) / len(pnl_values), 3) if pnl_values else 0.0},
+00035 |             "market_rhythm": {"observation_count": len(records)},
+00036 |         }
+
+####################################################################################################
+FILE: backend_v2\layer12_patterns\pattern_discovery.py
+SHA256: 9d47339f41bf51a9c6e929d4136f6b9fff060687cc3b5b60810d32812b392c09
+####################################################################################################
+
+00001 | from __future__ import annotations
+00002 | 
+00003 | from collections import Counter, defaultdict
+00004 | from typing import Any
+00005 | 
+00006 | 
+00007 | class PatternDiscovery:
+00008 |     """Discover repeating structures from outcomes and analytics without modifying models."""
+00009 | 
+00010 |     def discover(self, records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+00011 |         patterns: list[dict[str, Any]] = []
+00012 |         grouped: dict[tuple[Any, ...], list[dict[str, Any]]] = defaultdict(list)
+00013 |         for record in records:
+00014 |             # OutcomeEvaluator nests outcome metrics under evaluation_result
+00015 |             evaluation = record.get("evaluation_result", {})
+00016 | 
+00017 |             outcome = record.get("outcome") or evaluation.get("outcome")
+00018 |             expected_direction = record.get("expected_direction")
+00019 | 
+00020 |             key = (
+00021 |                 record.get("scanner"),
+00022 |                 record.get("regime"),
+00023 |                 outcome,
+00024 |                 expected_direction,
+00025 |             )
+00026 |             grouped[key].append(record)
+00027 | 
+00028 | 
+00029 |         for (scanner, regime, outcome, expected_direction), items in grouped.items():
+00030 |             if not items:
+00031 |                 continue
+00032 |             pnl_values: list[float] = []
+00033 |             probability_values: list[float] = []
+00034 |             holding_times = [float(item.get("holding_time", 0.0)) for item in items if item.get("holding_time") is not None]
+00035 | 
+00036 |             for item in items:
+00037 |                 evaluation = item.get("evaluation_result", {})
+00038 | 
+00039 |                 # OutcomeEvaluator stores pnl under evaluation_result.pnl_pct
+00040 |                 pnl = item.get("pnl")
+00041 |                 if pnl is None:
+00042 |                     pnl = evaluation.get("pnl_pct")
+00043 |                 pnl_values.append(float(pnl or 0.0))
+00044 | 
+00045 |                 # Probability can be under predicted_probability or probability
+00046 |                 prob = item.get("predicted_probability")
+00047 |                 if prob is None:
+00048 |                     prob = item.get("probability")
+00049 |                 probability_values.append(float(prob or 0.0))
+00050 | 
+00051 |             patterns.append(
+00052 |                 {
+00053 |                     "scanner": scanner,
+00054 |                     "regime": regime,
+00055 |                     "outcome": outcome,
+00056 |                     "expected_direction": expected_direction,
+00057 |                     "support_count": len(items),
+00058 |                     "confidence": round(
+00059 |                         sum(
+00060 |                             1
+00061 |                             for item in items
+00062 |                             if (item.get("outcome") or item.get("evaluation_result", {}).get("outcome"))
+00063 |                             == expected_direction
+00064 |                         )
+00065 |                         / len(items),
+00066 |                         3,
+00067 |                     ),
+00068 |                     "frequency": len(items),
+00069 |                     "last_occurrence": items[-1].get("prediction_id", "unknown"),
+00070 |                     "average_pnl": round(sum(pnl_values) / len(pnl_values), 3) if pnl_values else 0.0,
+00071 |                     "average_probability": round(sum(probability_values) / len(probability_values), 3) if probability_values else 0.0,
+00072 |                     "average_holding_time": round(sum(holding_times) / len(holding_times), 3) if holding_times else 0.0,
+00073 |                 }
+00074 |             )
+00075 | 
+00076 | 
+00077 |         return sorted(patterns, key=lambda item: item["support_count"], reverse=True)
+
+####################################################################################################
+FILE: backend_v2\layer12_patterns\pattern_manager.py
+SHA256: badd398188140085ae8839a86e09906633f4ab8a525254c5359de4034b7df986
+####################################################################################################
+
+00001 | from __future__ import annotations
+00002 | 
+00003 | from threading import RLock
+00004 | from typing import Any
+00005 | 
+00006 | from backend_v2.core.event_bus import event_bus
+00007 | 
+00008 | from .feature_importance import FeatureImportance
+00009 | from .market_behavior import MarketBehavior
+00010 | from .pattern_discovery import PatternDiscovery
+00011 | 
+00012 | 
+00013 | class PatternManager:
+00014 |     """Receive outcome and analytics events and publish discovered patterns without modifying models."""
+00015 | 
+00016 |     def __init__(self, bus: Any = None, repository: Any = None) -> None:
+00017 |         self.bus = bus or event_bus
+00018 |         self.repository = repository
+00019 |         self._lock = RLock()
+00020 |         self._cache: list[dict[str, Any]] = []
+00021 |         self.pattern_discovery = PatternDiscovery()
+00022 |         self.feature_importance = FeatureImportance()
+00023 |         self.market_behavior = MarketBehavior()
+00024 |         self._initialized = False
+00025 | 
+00026 |     def initialize(self) -> None:
+00027 |         if self._initialized:
+00028 |             return
+00029 |         # Pattern discovery is triggered by prediction evaluation events emitted by OutcomeEvaluator.
+00030 |         self.bus.subscribe("PREDICTION_EVALUATED_EVENT", self.handle_outcome)
+00031 |         self.bus.subscribe("PredictionEvaluatedEvent", self.handle_outcome)
+00032 |         # Backward-compatible: keep listening to the unified fallback event.
+00033 |         self.bus.subscribe("OUTCOME_RECORDED_EVENT", self.handle_outcome)
+00034 |         self.bus.subscribe("ANALYTICS_UPDATED_EVENT", self.handle_analytics)
+00035 | 
+00036 |         self._initialized = True
+00037 | 
+00038 |     def handle_outcome(self, payload: dict[str, Any]) -> None:
+00039 |         if not isinstance(payload, dict):
+00040 |             return
+00041 |         with self._lock:
+00042 |             prediction_id = payload.get("prediction_id") if isinstance(payload, dict) else None
+00043 |             if prediction_id:
+00044 |                 # Prevent unbounded growth when the same prediction is evaluated multiple times.
+00045 |                 self._cache = [
+00046 |                     p for p in self._cache
+00047 |                     if isinstance(p, dict) and p.get("prediction_id") != prediction_id
+00048 |                 ]
+00049 | 
+00050 |             self._cache.append(payload)
+00051 |             if self.repository is not None:
+00052 |                 self.repository.save("DISCOVERED_PATTERNS", payload)
+00053 |             self._publish_discovered_patterns()
+00054 | 
+00055 | 
+00056 |     def handle_analytics(self, payload: dict[str, Any]) -> None:
+00057 |         if not isinstance(payload, dict):
+00058 |             return
+00059 |         with self._lock:
+00060 |             if self.repository is not None:
+00061 |                 self.repository.save("PATTERN_HISTORY", payload)
+00062 |             self._publish_discovered_patterns()
+00063 | 
+00064 |     def _publish_discovered_patterns(self) -> None:
+00065 |         with self._lock:
+00066 |             pattern_payload = {
+00067 |                 "discovered_patterns": self.pattern_discovery.discover(list(self._cache)),
+00068 |                 "feature_importance": self.feature_importance.evaluate(list(self._cache)),
+00069 |                 "market_behavior": self.market_behavior.evaluate(list(self._cache)),
+00070 |                 "cache_size": len(self._cache),
+00071 |             }
+00072 |             if self.repository is not None:
+00073 |                 # Canonical namespace: PATTERN_LIBRARY (contains patterns + metadata)
+00074 |                 self.repository.save("PATTERN_LIBRARY", pattern_payload)
+00075 | 
+00076 |             # Layer14 expects payload shape: {"patterns": [...]}.
+00077 |             # pattern_only is what LearningManager should consume.
+00078 |             legacy_payload = pattern_payload
+00079 |             pattern_only = legacy_payload.get("discovered_patterns", [])
+00080 |             learning_payload = {
+00081 |                 "patterns": pattern_only,
+00082 |                 "feature_importance": legacy_payload.get("feature_importance"),
+00083 |             }
+00084 |             # Emit the event LearningManager waits for.
+00085 |             self.bus.publish_threadsafe("PATTERN_LIBRARY_UPDATED_EVENT", learning_payload)
+00086 | 
+00087 | 
+00088 | 
+00089 | 
+00090 |             # Also publish the full payload for other consumers/debugging.
+00091 |             self.bus.publish_threadsafe("PATTERN_DISCOVERED_EVENT", legacy_payload)
+00092 | 
+00093 |     def get_cache(self) -> list[dict[str, Any]]:
+00094 |         with self._lock:
+00095 |             return list(self._cache)
+00096 | 
+
+####################################################################################################
+FILE: backend_v2\layer12_patterns\pattern_registry.py
+SHA256: 9684bd156c059ecb28a79e424e7afe458c0f140fde1196546e5c9d16b92c608a
+####################################################################################################
+
+00001 | from __future__ import annotations
+00002 | 
+00003 | from backend_v2.core.registry import ServiceRegistry
+00004 | 
+00005 | 
+00006 | class PatternRegistry:
+00007 |     """Register Layer 12 services in the shared service registry."""
+00008 | 
+00009 |     def __init__(self, registry: ServiceRegistry | None = None) -> None:
+00010 |         self.registry = registry or ServiceRegistry()
+00011 | 
+00012 |     def register_all(self, pattern_manager, pattern_discovery, feature_importance, market_behavior, pattern_runtime) -> None:
+00013 |         self.registry.register("pattern_manager", pattern_manager)
+00014 |         self.registry.register("pattern_discovery", pattern_discovery)
+00015 |         self.registry.register("feature_importance", feature_importance)
+00016 |         self.registry.register("market_behavior", market_behavior)
+00017 |         self.registry.register("pattern_runtime", pattern_runtime)
+
+####################################################################################################
+FILE: backend_v2\layer12_patterns\pattern_runtime.py
+SHA256: 3cb44e7e1c35219e73171fb374067e209ccbe4ba1422204cd7b734778f52f4cc
+####################################################################################################
+
+00001 | from __future__ import annotations
+00002 | 
+00003 | from typing import Any
+00004 | 
+00005 | from backend_v2.core.event_bus import event_bus
+00006 | 
+00007 | from .pattern_manager import PatternManager
+00008 | from .pattern_registry import PatternRegistry
+00009 | 
+00010 | 
+00011 | class PatternRuntime:
+00012 |     """Initialize Layer 12 services and register them with the runtime."""
+00013 | 
+00014 |     def __init__(self, bus: Any = None, repository: Any = None, registry: Any = None) -> None:
+00015 |         self.bus = bus or event_bus
+00016 |         self.repository = repository
+00017 |         self.registry = registry or PatternRegistry()
+00018 |         self.pattern_manager = PatternManager(bus=self.bus, repository=self.repository)
+00019 | 
+00020 |     def initialize(self) -> None:
+00021 |         self.pattern_manager.initialize()
+00022 |         self.registry.register_all(
+00023 |             self.pattern_manager,
+00024 |             self.pattern_manager.pattern_discovery,
+00025 |             self.pattern_manager.feature_importance,
+00026 |             self.pattern_manager.market_behavior,
+00027 |             self,
+00028 |         )
+
+####################################################################################################
+FILE: backend_v2\layer13_library\library_manager.py
+SHA256: e8584d99b45e08f9e371e2c6cea93d9beb3d8cada0a4aeb48c4c7922a4796093
+####################################################################################################
+
+00001 | from __future__ import annotations
+00002 | 
+00003 | from threading import RLock
+00004 | from typing import Any
+00005 | 
+00006 | from backend_v2.layer12_patterns.pattern_discovery import PatternDiscovery
+00007 | 
+00008 | 
+00009 | class LibraryManager:
+00010 |     """Coordinate pattern library state, versioning, and persistence."""
+00011 | 
+00012 |     def __init__(self, library: Any = None, repository: Any = None, versioning: Any = None) -> None:
+00013 |         self.library = library
+00014 |         self.repository = repository
+00015 |         self.versioning = versioning
+00016 |         self._lock = RLock()
+00017 | 
+00018 |     def add_candidate(self, pattern_id: str, pattern_data: dict[str, Any]) -> None:
+00019 |         with self._lock:
+00020 |             self.library.add_candidate(pattern_id, pattern_data)
+00021 |             self.repository.save("PATTERN_LIBRARY", {"action": "candidate", "pattern_id": pattern_id, "data": pattern_data})
+00022 | 
+00023 |     def promote(self, pattern_id: str, reason: str, performance: dict[str, Any]) -> None:
+00024 |         with self._lock:
+00025 |             version = self.versioning.create_version(pattern_id, reason, performance)
+00026 |             self.library.promote(pattern_id, version, reason, performance)
+00027 |             self.repository.save("PATTERN_VERSIONS", {"version": version, "pattern_id": pattern_id, "reason": reason, "performance": performance})
+00028 |             self.repository.save("PATTERN_HISTORY", {"action": "promote", "version": version, "pattern_id": pattern_id, "reason": reason, "performance": performance})
+00029 |             self.repository.save("PATTERN_LIBRARY", {"action": "promote", "pattern_id": pattern_id, "version": version})
+00030 |             return version
+00031 | 
+00032 |     def retire(self, pattern_id: str, version: str, reason: str) -> None:
+00033 |         with self._lock:
+00034 |             self.library.retire(pattern_id, version, reason)
+00035 |             self.versioning.retire(version, reason)
+00036 |             self.repository.save("PATTERN_HISTORY", {"action": "retire", "version": version, "pattern_id": pattern_id, "reason": reason})
+00037 |             self.repository.save("ARCHIVED_PATTERNS", {"version": version, "pattern_id": pattern_id, "reason": reason})
+00038 | 
+00039 |     def rollback(self, version: str) -> dict[str, Any] | None:
+00040 |         with self._lock:
+00041 |             result = self.versioning.rollback(version)
+00042 |             if result is not None:
+00043 |                 self.repository.save("PATTERN_HISTORY", {"action": "rollback", "version": version, "pattern_id": result.get("pattern_id"), "reason": result.get("reason")})
+00044 |             return result
+00045 | 
+00046 |     def list_active(self) -> list[dict[str, Any]]:
+00047 |         with self._lock:
+00048 |             return self.library.list_active()
+00049 | 
+00050 |     def list_promoted(self) -> list[dict[str, Any]]:
+00051 |         with self._lock:
+00052 |             return self.library.list_promoted()
+00053 | 
+00054 |     def list_retired(self) -> list[dict[str, Any]]:
+00055 |         with self._lock:
+00056 |             return self.library.list_retired()
+00057 | 
+00058 |     def list_archived(self) -> list[dict[str, Any]]:
+00059 |         with self._lock:
+00060 |             return self.library.list_archived()
+00061 | 
+00062 |     def list_versions(self) -> dict[str, dict[str, Any]]:
+00063 |         with self._lock:
+00064 |             return self.versioning.history()
+
+####################################################################################################
+FILE: backend_v2\layer13_library\library_registry.py
+SHA256: a847cdc32d7232ab9bf65404bcf71b6c5b57d6836bb8ea83a886dde597997500
+####################################################################################################
+
+00001 | from __future__ import annotations
+00002 | 
+00003 | from backend_v2.core.registry import ServiceRegistry
+00004 | 
+00005 | 
+00006 | class LibraryRegistry:
+00007 |     """Register Layer 13 library services in the shared service registry."""
+00008 | 
+00009 |     def __init__(self, registry: ServiceRegistry | None = None) -> None:
+00010 |         self.registry = registry or ServiceRegistry()
+00011 | 
+00012 |     def register_all(self, library_manager, pattern_library, pattern_versioning, library_runtime) -> None:
+00013 |         self.registry.register("library_manager", library_manager)
+00014 |         self.registry.register("pattern_library", pattern_library)
+00015 |         self.registry.register("pattern_versioning", pattern_versioning)
+00016 |         self.registry.register("library_runtime", library_runtime)
+
+####################################################################################################
+FILE: backend_v2\layer13_library\library_runtime.py
+SHA256: ec7a1368f0993214485482ae72fae73fee4364acc7f7e4d80b4ce36ec3c6c0e2
+####################################################################################################
+
+00001 | from __future__ import annotations
+00002 | 
+00003 | from typing import Any
+00004 | 
+00005 | from backend_v2.core.event_bus import event_bus
+00006 | 
+00007 | from .library_manager import LibraryManager
+00008 | from .library_registry import LibraryRegistry
+00009 | from .pattern_library import PatternLibrary
+00010 | from .pattern_repository import PatternRepository
+00011 | from .pattern_versioning import PatternVersioning
+00012 | 
+00013 | 
+00014 | class LibraryRuntime:
+00015 |     """Initialize Layer 13 runtime and subscribe to pattern discovery events."""
+00016 | 
+00017 |     def __init__(self, bus: Any = None, repository: Any = None, registry: Any = None) -> None:
+00018 |         self.bus = bus or event_bus
+00019 |         self.repository = repository or PatternRepository()
+00020 |         self.registry = registry or LibraryRegistry()
+00021 |         self.pattern_library = PatternLibrary()
+00022 |         self.pattern_versioning = PatternVersioning()
+00023 |         self.library_manager = LibraryManager(
+00024 |             library=self.pattern_library,
+00025 |             repository=self.repository,
+00026 |             versioning=self.pattern_versioning,
+00027 |         )
+00028 | 
+00029 |     def initialize(self) -> None:
+00030 |         self.bus.subscribe("PATTERN_DISCOVERED_EVENT", self.handle_pattern_discovered)
+00031 |         self.registry.register_all(
+00032 |             self.library_manager,
+00033 |             self.pattern_library,
+00034 |             self.pattern_versioning,
+00035 |             self,
+00036 |         )
+00037 | 
+00038 |     def handle_pattern_discovered(self, payload: dict[str, Any]) -> None:
+00039 |         if not isinstance(payload, dict):
+00040 |             return
+00041 | 
+00042 |         patterns = payload.get("discovered_patterns", [])
+00043 |         for pattern_data in patterns:
+00044 |             if not isinstance(pattern_data, dict):
+00045 |                 continue
+00046 |             scanner = str(pattern_data.get("scanner") or "unknown")
+00047 |             regime = str(pattern_data.get("regime") or "unknown")
+00048 |             support_count = str(pattern_data.get("support_count") or 0)
+00049 |             pattern_id = f"{scanner}-{regime}-{support_count}"
+00050 |             self.library_manager.add_candidate(pattern_id, pattern_data)
+00051 | 
+00052 |         self.bus.publish_threadsafe("PATTERN_LIBRARY_UPDATED_EVENT", {"patterns": self.library_manager.list_active()})
+
+####################################################################################################
+FILE: backend_v2\layer13_library\pattern_library.py
+SHA256: cc04fff58b132ad954e6f29d4e2f00541fa83e1230ef0a5bd8f55d34a7b1e3c6
+####################################################################################################
+
+00001 | from __future__ import annotations
+00002 | 
+00003 | from datetime import datetime
+00004 | from typing import Any
+00005 | 
+00006 | 
+00007 | class PatternLibrary:
+00008 |     """Maintain active, promoted, retired, and archived patterns."""
+00009 | 
+00010 |     def __init__(self) -> None:
+00011 |         self.active_patterns: dict[str, dict[str, Any]] = {}
+00012 |         self.promoted_patterns: dict[str, dict[str, Any]] = {}
+00013 |         self.retired_patterns: dict[str, dict[str, Any]] = {}
+00014 |         self.archived_patterns: dict[str, dict[str, Any]] = {}
+00015 |         self.version_metadata: dict[str, dict[str, Any]] = {}
+00016 | 
+00017 |     def add_candidate(self, pattern_id: str, pattern_data: dict[str, Any]) -> None:
+00018 |         self.active_patterns[pattern_id] = {
+00019 |             **pattern_data,
+00020 |             "status": "CANDIDATE",
+00021 |             "created_at": datetime.utcnow().isoformat(),
+00022 |         }
+00023 | 
+00024 |     def promote(self, pattern_id: str, version: str, reason: str, performance: dict[str, Any]) -> None:
+00025 |         pattern = self.active_patterns.pop(pattern_id, None)
+00026 |         if pattern is None:
+00027 |             return
+00028 |         pattern["status"] = "PROMOTED"
+00029 |         pattern["promoted_at"] = datetime.utcnow().isoformat()
+00030 |         pattern["reason"] = reason
+00031 |         pattern["performance"] = performance
+00032 |         self.promoted_patterns[pattern_id] = pattern
+00033 |         self.version_metadata[version] = {
+00034 |             "pattern_id": pattern_id,
+00035 |             "created_at": pattern.get("created_at"),
+00036 |             "promoted_at": pattern["promoted_at"],
+00037 |             "reason": reason,
+00038 |             "performance": performance,
+00039 |             "version": version,
+00040 |         }
+00041 | 
+00042 |     def retire(self, pattern_id: str, version: str, reason: str) -> None:
+00043 |         pattern = self.promoted_patterns.pop(pattern_id, None)
+00044 |         if pattern is None:
+00045 |             return
+00046 |         pattern["status"] = "RETIRED"
+00047 |         pattern["retired_at"] = datetime.utcnow().isoformat()
+00048 |         pattern["reason"] = reason
+00049 |         self.retired_patterns[pattern_id] = pattern
+00050 |         self.version_metadata[version] = {
+00051 |             "pattern_id": pattern_id,
+00052 |             "created_at": pattern.get("created_at"),
+00053 |             "promoted_at": pattern.get("promoted_at"),
+00054 |             "retired_at": pattern["retired_at"],
+00055 |             "reason": reason,
+00056 |             "performance": pattern.get("performance", {}),
+00057 |             "version": version,
+00058 |         }
+00059 | 
+00060 |     def archive(self, pattern_id: str, version: str, reason: str) -> None:
+00061 |         pattern = self.retired_patterns.pop(pattern_id, None)
+00062 |         if pattern is None:
+00063 |             return
+00064 |         pattern["status"] = "ARCHIVED"
+00065 |         pattern["archived_at"] = datetime.utcnow().isoformat()
+00066 |         pattern["reason"] = reason
+00067 |         self.archived_patterns[pattern_id] = pattern
+00068 |         self.version_metadata[version] = {
+00069 |             "pattern_id": pattern_id,
+00070 |             "created_at": pattern.get("created_at"),
+00071 |             "promoted_at": pattern.get("promoted_at"),
+00072 |             "retired_at": pattern.get("retired_at"),
+00073 |             "archived_at": pattern["archived_at"],
+00074 |             "reason": reason,
+00075 |             "performance": pattern.get("performance", {}),
+00076 |             "version": version,
+00077 |         }
+00078 | 
+00079 |     def get(self, pattern_id: str) -> dict[str, Any] | None:
+00080 |         return self.active_patterns.get(pattern_id) or self.promoted_patterns.get(pattern_id) or self.retired_patterns.get(pattern_id) or self.archived_patterns.get(pattern_id)
+00081 | 
+00082 |     def list_active(self) -> list[dict[str, Any]]:
+00083 |         return list(self.active_patterns.values())
+00084 | 
+00085 |     def list_promoted(self) -> list[dict[str, Any]]:
+00086 |         return list(self.promoted_patterns.values())
+00087 | 
+00088 |     def list_retired(self) -> list[dict[str, Any]]:
+00089 |         return list(self.retired_patterns.values())
+00090 | 
+00091 |     def list_archived(self) -> list[dict[str, Any]]:
+00092 |         return list(self.archived_patterns.values())
+00093 | 
+00094 |     def list_versions(self) -> dict[str, dict[str, Any]]:
+00095 |         return dict(self.version_metadata)
+
+####################################################################################################
+FILE: backend_v2\layer13_library\pattern_repository.py
+SHA256: 3b5136a553c70c0748b0a3df41816d0d0fce207d2efd597b5fb17b94e0cd8203
+####################################################################################################
+
+00001 | from __future__ import annotations
+00002 | 
+00003 | from threading import RLock
+00004 | from typing import Any
+00005 | 
+00006 | 
+00007 | class PatternRepository:
+00008 |     """Repository for layer 13 library persistence. No business logic."""
+00009 | 
+00010 |     def __init__(self) -> None:
+00011 |         self._lock = RLock()
+00012 |         self._storage: dict[str, list[dict[str, Any]]] = {
+00013 |             "PATTERN_LIBRARY": [],
+00014 |             "PATTERN_HISTORY": [],
+00015 |             "PATTERN_VERSIONS": [],
+00016 |             "ARCHIVED_PATTERNS": [],
+00017 |         }
+00018 | 
+00019 |     def save(self, namespace: str, payload: dict[str, Any]) -> dict[str, Any]:
+00020 |         with self._lock:
+00021 |             self._storage.setdefault(namespace, []).append(payload)
+00022 |             return payload
+00023 | 
+00024 |     def list(self, namespace: str) -> list[dict[str, Any]]:
+00025 |         with self._lock:
+00026 |             return list(self._storage.get(namespace, []))
+
+####################################################################################################
+FILE: backend_v2\layer13_library\pattern_versioning.py
+SHA256: b4cdf5571b5ac1b2a5d037d4c0a644f497d68a7d50c651f61c996a7a2dbc6c82
+####################################################################################################
+
+00001 | from __future__ import annotations
+00002 | 
+00003 | from datetime import datetime
+00004 | from typing import Any
+00005 | 
+00006 | 
+00007 | class PatternVersioning:
+00008 |     """Maintain version metadata for promoted and retired patterns."""
+00009 | 
+00010 |     def __init__(self) -> None:
+00011 |         self._versions: dict[str, dict[str, Any]] = {}
+00012 |         self._history: list[dict[str, Any]] = []
+00013 | 
+00014 |     def create_version(self, pattern_id: str, reason: str, performance: dict[str, Any]) -> str:
+00015 |         version = f"v{len(self._versions) + 1}"
+00016 |         metadata = {
+00017 |             "version": version,
+00018 |             "pattern_id": pattern_id,
+00019 |             "created_at": datetime.utcnow().isoformat(),
+00020 |             "promoted_at": None,
+00021 |             "retired_at": None,
+00022 |             "reason": reason,
+00023 |             "performance": performance,
+00024 |             "origin_pattern_id": pattern_id,
+00025 |         }
+00026 |         self._versions[version] = metadata
+00027 |         self._history.append({**metadata})
+00028 |         return version
+00029 | 
+00030 |     def promote(self, version: str, reason: str, performance: dict[str, Any]) -> None:
+00031 |         metadata = self._versions.get(version)
+00032 |         if metadata is None:
+00033 |             return
+00034 |         metadata["promoted_at"] = datetime.utcnow().isoformat()
+00035 |         metadata["reason"] = reason
+00036 |         metadata["performance"] = performance
+00037 |         self._history.append({**metadata})
+00038 | 
+00039 |     def retire(self, version: str, reason: str) -> None:
+00040 |         metadata = self._versions.get(version)
+00041 |         if metadata is None:
+00042 |             return
+00043 |         metadata["retired_at"] = datetime.utcnow().isoformat()
+00044 |         metadata["reason"] = reason
+00045 |         self._history.append({**metadata})
+00046 | 
+00047 |     def rollback(self, version: str) -> dict[str, Any] | None:
+00048 |         return self._versions.get(version)
+00049 | 
+00050 |     def latest_version(self) -> str | None:
+00051 |         if not self._versions:
+00052 |             return None
+00053 |         return sorted(self._versions.keys(), key=lambda v: int(v.lstrip("v")))[-1]
+00054 | 
+00055 |     def history(self) -> list[dict[str, Any]]:
+00056 |         return list(self._history)
+
+####################################################################################################
+FILE: backend_v2\storage\pattern_repository.py
+SHA256: 714a966aaa61ea274e5872d7d17ddf32b4772ecb6a2fb1afe1a0e8fb8253629e
+####################################################################################################
+
+00001 | from __future__ import annotations
+00002 | 
+00003 | from threading import RLock
+00004 | from typing import Any
+00005 | 
+00006 | 
+00007 | class PatternRepository:
+00008 |     """Repository for Layer 12 pattern persistence. No business logic."""
+00009 | 
+00010 |     def __init__(self) -> None:
+00011 |         self._lock = RLock()
+00012 |         self._storage: dict[str, list[dict[str, Any]]] = {
+00013 |             "PATTERN_LIBRARY": [],
+00014 |             "PATTERN_HISTORY": [],
+00015 |             "FEATURE_IMPORTANCE": [],
+00016 |             "MARKET_BEHAVIOR": [],
+00017 |             "DISCOVERED_PATTERNS": [],
+00018 |         }
+00019 | 
+00020 |     def save(self, namespace: str, payload: dict[str, Any]) -> dict[str, Any]:
+00021 |         with self._lock:
+00022 |             self._storage.setdefault(namespace, []).append(payload)
+00023 |             return payload
+00024 | 
+00025 |     def list(self, namespace: str) -> list[dict[str, Any]]:
+00026 |         with self._lock:
+00027 |             return list(self._storage.get(namespace, []))
+00028 | 
+00029 |     def get_latest(self, namespace: str) -> dict[str, Any] | None:
+00030 |         with self._lock:
+00031 |             items = self._storage.get(namespace, [])
+00032 |             return items[-1] if items else None
+
+====================================================================================================
+15. FEATURE CONTRACT PATTERN REFERENCES
+====================================================================================================
+
+
+FILE: backend_v2\layer4_features\feature_contract.py
+SHA256: e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+01515 |     "pattern_score": DerivedScoreDefinition(
+01516 |         name="pattern_score",
+01523 |         description="Pattern confidence score (from Layer5 patterns)."
+
+FILE: backend_v2\core\contracts\feature_vector.py
+SHA256: fce406906ba6f8a26ba51bf89522872bfe58c7badbf48938fd5d09266cbb1e28
+[NONE] No pattern references.
+
+====================================================================================================
+16. EVIDENCE SUMMARY
+====================================================================================================
+
+Pattern TODO exists: True
+_detect_patterns() exists: True
+_detect_patterns() production call-sites: 1
+Pattern-related production files: 14
+Pattern architecture evidence lines: 21
+Pattern EventBus evidence: 14
+
+
+====================================================================================================
+17. P3-2 FINAL EVIDENCE-GATED DETERMINATION
+====================================================================================================
+
+[CONFIRMED] P3-2 IS A GENUINE ARCHITECTURAL DEBT ISSUE.
+
+Reason:
+1. A pattern-related TODO exists in FeatureEngine.
+2. FeatureEngine contains executable _detect_patterns() logic.
+3. FeatureEngine invokes that pattern-detection logic.
+4. Pattern-related architecture already exists elsewhere.
+
+Interpretation:
+Layer 4 is currently carrying pattern-detection responsibility
+that the TODO explicitly identifies as belonging in the
+Pattern Discovery / Pattern Library architecture.
+
+RECOMMENDATION:
+Keep P3-2 OPEN.
+Do NOT delete the TODO.
+Do NOT blindly move code.
+First establish the canonical Pattern Discovery / Pattern Library
+contract, consumers, ownership and EventBus boundaries.
+
+====================================================================================================
+18. SAFETY VERIFICATION
+====================================================================================================
+
+[PASS] FeatureEngine was read only.
+[PASS] Pattern source files were read only.
+[PASS] No production file modified.
+[PASS] No test file modified.
+[PASS] No EventBus modified.
+[PASS] No PatternManager modified.
+[PASS] No pytest executed.
+[PASS] No automatic refactoring performed.
+
+====================================================================================================
+19. FINAL RESULT
+====================================================================================================
+
+P3-2 STATUS: OPEN — GENUINE ARCHITECTURAL DEBT
+
+FeatureEngine SHA256: 515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+Pattern TODO count: 2
+Pattern method count: 1
+_detect_patterns() call count: 1
+Pattern production file count: 14
+Pattern architecture evidence count: 21
+Pattern EventBus evidence count: 14

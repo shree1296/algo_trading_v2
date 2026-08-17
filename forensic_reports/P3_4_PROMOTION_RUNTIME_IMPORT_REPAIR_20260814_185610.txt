@@ -1,0 +1,144 @@
+====================================================================================================
+ROMALA AI TRADING — P3-4 SECOND LAYER 22 IMPORT-BARRIER REPAIR
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T13:26:10.298692+00:00
+MODE: EVIDENCE-GATED TARGETED PRODUCTION REPAIR
+Production modification: TARGETED ONLY
+Test modification: NONE
+Pytest execution: NONE
+Broker: NOT CONNECTED
+EventBus: NOT USED
+Persistence modification: NONE
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[PASS] Repository exists: C:\Users\Romala\algo_trading_v2
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_runtime.py
+
+====================================================================================================
+2. PRE-FIX HASH
+====================================================================================================
+promotion_runtime.py PRE SHA256=d275ac98ee4dd762d37e6843b32d2b62a0d73ffb9e5969fd775e8e9fcb244651
+
+====================================================================================================
+3. EXACT DEFECT VALIDATION
+====================================================================================================
+Future import occurrences=1
+Future import line=2
+Source=from __future__ import annotations
+[PASS] Exact known import-order defect confirmed.
+       line 1 = import logging
+       line 2 = from __future__ import annotations
+
+====================================================================================================
+4. PRE-FIX COMPILE PROOF
+====================================================================================================
+[PASS] Pre-fix compile fails as expected.
+SyntaxError=from __future__ imports must occur at the beginning of the file (promotion_runtime.py, line 2)
+Line=2
+Offset=1
+
+====================================================================================================
+5. CREATE BYTE-IDENTICAL BACKUP
+====================================================================================================
+[BACKUP] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_runtime.py.p3_4_future_import_backup_20260814_185610
+Backup SHA256=d275ac98ee4dd762d37e6843b32d2b62a0d73ffb9e5969fd775e8e9fcb244651
+[PASS] Backup exactly matches pre-fix source.
+
+====================================================================================================
+6. TARGETED SOURCE TRANSFORMATION
+====================================================================================================
+Exact defective sequence occurrences=1
+
+====================================================================================================
+7. POST-FIX COMPILE BEFORE WRITE
+====================================================================================================
+[PASS] Corrected source compiles successfully.
+
+====================================================================================================
+8. WRITE TARGETED PRODUCTION CHANGE
+====================================================================================================
+[PASS] promotion_runtime.py updated.
+POST SHA256=41f1232cbe2fd371dda59e0252a9e10c3e3c42d5f98bbe05b4444881ae20a523
+
+====================================================================================================
+9. POST-WRITE SOURCE VALIDATION
+====================================================================================================
+LINE 1: from __future__ import annotations
+LINE 2: import logging
+[PASS] Correct future-import ordering confirmed.
+
+====================================================================================================
+10. AST VALIDATION
+====================================================================================================
+[PASS] promotion_runtime.py parses successfully.
+
+====================================================================================================
+11. DIRECT PROMOTION_RUNTIME IMPORT
+====================================================================================================
+[PASS] promotion_runtime.py imported successfully.
+
+====================================================================================================
+12. REAL LAYER 22 PACKAGE IMPORT
+====================================================================================================
+[PASS] backend_v2.layer22_promotion imported successfully.
+PromotionManager=<class 'backend_v2.layer22_promotion.promotion_manager.PromotionManager'>
+
+====================================================================================================
+13. FINAL PRODUCTION INTEGRITY
+====================================================================================================
+PRE SHA256    = d275ac98ee4dd762d37e6843b32d2b62a0d73ffb9e5969fd775e8e9fcb244651
+BACKUP SHA256 = d275ac98ee4dd762d37e6843b32d2b62a0d73ffb9e5969fd775e8e9fcb244651
+FINAL SHA256  = 41f1232cbe2fd371dda59e0252a9e10c3e3c42d5f98bbe05b4444881ae20a523
+[PASS] Backup matches pre-fix production.
+[PASS] Targeted production repair persisted.
+
+====================================================================================================
+14. SCOPE SAFETY
+====================================================================================================
+[PASS] Only promotion_runtime.py modified.
+[PASS] No tests modified.
+[PASS] No repositories modified.
+[PASS] No ModelRegistry modification.
+[PASS] No EventBus modification.
+[PASS] No Layer 5 modification.
+[PASS] No Layer 6 modification.
+[PASS] No Layer 7 modification.
+[PASS] No pytest execution.
+[PASS] No broker connection.
+[PASS] No persistence modification.
+
+====================================================================================================
+15. P3-4 NEXT GATE
+====================================================================================================
+[PASS] Layer 22 import barrier repaired for promotion_runtime.py.
+
+[OPEN] P3-4 persistence survivability is NOT CLOSED.
+
+If Layer 22 package import succeeds:
+  NEXT = run fresh-process restart survivability probe.
+
+The restart probe must establish whether these survive:
+  - models
+  - model_versions
+  - active_model
+  - promotion_history
+  - rollback_history
+  - AI metrics
+  - monitoring events
+
+Do not redesign persistence until runtime evidence proves loss.
+
+====================================================================================================
+16. FINAL STATUS
+====================================================================================================
+[PASS] Second Layer 22 import barrier repaired.
+[PASS] Target compiles.
+[PASS] Target parses.
+[PASS] Direct target import succeeds.
+[PASS] Layer 22 package import succeeds.
+
+FINAL STATUS: LAYER 22 IMPORT BARRIER REPAIRED
+REPORT: C:\Users\Romala\algo_trading_v2\forensic_reports\P3_4_PROMOTION_RUNTIME_IMPORT_REPAIR_20260814_185610.txt

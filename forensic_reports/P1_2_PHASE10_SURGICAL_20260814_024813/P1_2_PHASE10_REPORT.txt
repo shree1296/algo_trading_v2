@@ -1,0 +1,60 @@
+====================================================================================================
+ROMALA AI TRADING — P1-2 PHASE 10
+SURGICAL CANONICAL TEST MIGRATION
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Scope: P1-2 ONLY
+P1-3 excluded.
+Production modification: NONE
+[FOUND] backend_v2\tests\test_layer5_scanners.py
+[FOUND] backend_v2\tests\test_layer6_probability.py
+[FOUND] backend_v2\tests\test_layer7_signals.py
+[PROTECTED] backend_v2\tests\test_eventbus_integrity.py
+[BACKUP] backend_v2\tests\test_layer5_scanners.py
+[BACKUP] backend_v2\tests\test_layer6_probability.py
+[BACKUP] backend_v2\tests\test_layer7_signals.py
+
+====================================================================================================
+CURRENT CONSTRUCTOR INVENTORY
+====================================================================================================
+
+backend_v2\tests\test_layer5_scanners.py
+  L50: ScannerManager: manager = ScannerManager(bus=bus, registry=registry)
+  L127: ScannerManager: manager = ScannerManager(bus=bus, registry=registry)
+  L151: ScannerManager: manager = ScannerManager(bus=EventBus(), registry=ScannerRegistry())
+  L196: ScannerManager: container.register("scanner_manager", ScannerManager())
+
+backend_v2\tests\test_layer6_probability.py
+  NONE
+
+backend_v2\tests\test_layer7_signals.py
+  NONE
+
+====================================================================================================
+LAYER 5
+====================================================================================================
+L50: ScannerManager: manager = ScannerManager(bus=bus, registry=registry)
+L127: ScannerManager: manager = ScannerManager(bus=bus, registry=registry)
+L151: ScannerManager: manager = ScannerManager(bus=EventBus(), registry=ScannerRegistry())
+L196: ScannerManager: container.register("scanner_manager", ScannerManager())
+
+Layer 5 is deliberately NOT rewritten in this phase.
+Reason: existing Layer 5 tests previously passed, and this phase must not invent ScannerManager dependencies.
+
+====================================================================================================
+LAYER 6 SURGICAL MIGRATION
+====================================================================================================
+
+====================================================================================================
+P1-2 RESULT: OPEN
+====================================================================================================
+SyntaxError: invalid syntax (test_layer6_probability.py, line 84)
+
+====================================================================================================
+ROLLBACK
+====================================================================================================
+[RESTORED] backend_v2\tests\test_layer5_scanners.py
+[RESTORED] backend_v2\tests\test_layer6_probability.py
+[RESTORED] backend_v2\tests\test_layer7_signals.py
+[PASS] Production source unchanged.
+P1-2 remains OPEN.

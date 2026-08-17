@@ -1,0 +1,208 @@
+
+==========================================================================================
+ROMALA AI TRADING — P3-5.4A-R6 INDSTOCKS TOKEN SYNCHRONIZATION + REST CLOSURE
+==========================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment : C:\Users\Romala\algo_trading_v2\.env
+API base URL : https://api.indstocks.com
+Started UTC : 2026-08-17T04:36:59.283973+00:00
+Current IST : 2026-08-17T10:06:59.283973+05:30
+
+==========================================================================================
+1. TARGET VALIDATION
+==========================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+
+==========================================================================================
+2. FRESH TOKEN CONFIGURATION
+==========================================================================================
+[PASS] Fresh token supplied locally.
+[PASS] Fresh token value NOT printed.
+[INFO] Fresh token fingerprint = 9cec5c2ccf58
+
+==========================================================================================
+3. CURRENT .ENV TOKEN FORENSICS
+==========================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN found in .env.
+[INFO] Existing .env token fingerprint = c0b74457f8cb
+[WARN] .env contains a different token.
+[INFO] Existing .env token will be replaced.
+
+==========================================================================================
+4. FRESH TOKEN JWT FORENSICS
+==========================================================================================
+iss = indmoney
+clientID = 64JDB
+partnerID = 18583
+tokenID = PRESENT
+iat = 1786941303
+exp = 1787016600
+CURRENT_EPOCH = 1786941419
+TOKEN_EXPIRY_UTC = 2026-08-18T01:30:00+00:00
+SECONDS_UNTIL_EXPIRY = 75181
+[PASS] Fresh token is currently valid.
+
+==========================================================================================
+5. .ENV TOKEN SYNCHRONIZATION
+==========================================================================================
+[PASS] .env token updated successfully.
+[PASS] Real token value not printed.
+
+==========================================================================================
+6. POST-SYNCHRONIZATION .ENV VERIFICATION
+==========================================================================================
+[INFO] Reloaded .env token fingerprint = 9cec5c2ccf58
+[PASS] Fresh token successfully synchronized into .env.
+
+==========================================================================================
+7. READ-ONLY SAFETY BOUNDARY
+==========================================================================================
+[PASS] GET only.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No WebSocket.
+[PASS] No order payload.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] No broker adapter.
+[PASS] No production source modification.
+[PASS] Zerodha untouched.
+
+==========================================================================================
+TEST — PROFILE_FROM_SYNCHRONIZED_ENV
+==========================================================================================
+METHOD = GET
+PATH = /user/profile
+AUTHORIZATION = fresh token loaded from .env
+HTTP_STATUS = 200
+LATENCY_MS = 440.59
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 307
+[PASS] HTTP 200
+TOP_LEVEL_KEYS = ['status', 'data']
+API_STATUS = success
+
+==========================================================================================
+TEST — FUNDS_FROM_SYNCHRONIZED_ENV
+==========================================================================================
+METHOD = GET
+PATH = /funds
+AUTHORIZATION = fresh token loaded from .env
+HTTP_STATUS = 200
+LATENCY_MS = 436.75
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 345
+[PASS] HTTP 200
+TOP_LEVEL_KEYS = ['status', 'data']
+API_STATUS = success
+
+==========================================================================================
+TEST — EQUITY_INSTRUMENT_MASTER
+==========================================================================================
+METHOD = GET
+PATH = /market/instruments
+PARAMETERS = {"source":"equity"}
+AUTHORIZATION = fresh token loaded from .env
+HTTP_STATUS = 200
+LATENCY_MS = 965.43
+CONTENT_TYPE = text/csv
+RESPONSE_BYTES = 2194551
+[PASS] HTTP 200
+[INFO] Response is CSV/non-JSON.
+
+==========================================================================================
+TEST — FNO_INSTRUMENT_MASTER
+==========================================================================================
+METHOD = GET
+PATH = /market/instruments
+PARAMETERS = {"source":"fno"}
+AUTHORIZATION = fresh token loaded from .env
+HTTP_STATUS = 200
+LATENCY_MS = 3302.85
+CONTENT_TYPE = text/csv
+RESPONSE_BYTES = 10386168
+[PASS] HTTP 200
+[INFO] Response is CSV/non-JSON.
+
+==========================================================================================
+TEST — INDEX_INSTRUMENT_MASTER
+==========================================================================================
+METHOD = GET
+PATH = /market/instruments
+PARAMETERS = {"source":"index"}
+AUTHORIZATION = fresh token loaded from .env
+HTTP_STATUS = 200
+LATENCY_MS = 463.46
+CONTENT_TYPE = text/csv
+RESPONSE_BYTES = 3766
+[PASS] HTTP 200
+[INFO] Response is CSV/non-JSON.
+
+==========================================================================================
+TEST — LTP_NSE_RELIANCE
+==========================================================================================
+METHOD = GET
+PATH = /market/quotes/ltp
+PARAMETERS = {"scrip-codes":"NSE_2885"}
+AUTHORIZATION = fresh token loaded from .env
+HTTP_STATUS = 200
+LATENCY_MS = 460.55
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 62
+[PASS] HTTP 200
+TOP_LEVEL_KEYS = ['status', 'data']
+API_STATUS = success
+
+==========================================================================================
+14. SYNCHRONIZED TOKEN AUTHORIZATION MATRIX
+==========================================================================================
+[PASS] profile = HTTP 200
+[PASS] funds = HTTP 200
+[PASS] equity_instruments = HTTP 200
+[PASS] fno_instruments = HTTP 200
+[PASS] index_instruments = HTTP 200
+[PASS] ltp = HTTP 200
+PASS_COUNT = 6
+TOTAL_TESTS = 6
+
+==========================================================================================
+15. FINAL P3-5.4A-R6 GATE
+==========================================================================================
+[PASS] Fresh token and .env token are synchronized.
+[PASS] /user/profile authorized.
+[PASS] /funds authorized.
+[PASS] Equity instrument access authorized.
+[PASS] F&O instrument access authorized.
+[PASS] Index instrument access authorized.
+[PASS] REST LTP authorized.
+P3-5.4A-R6 STATUS: REST_AUTHORIZATION_CLOSED
+NEXT: P3-5.4A-R7 LIVE PRICE WEBSOCKET RETEST
+
+==========================================================================================
+16. PRODUCTION ISOLATION
+==========================================================================================
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No order operation.
+[PASS] No WebSocket.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No repository.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] No production broker modification.
+[PASS] No production source modification.
+[PASS] Zerodha untouched.
+
+==========================================================================================
+17. REPORT
+==========================================================================================
+Completed UTC : 2026-08-17T04:37:05.374473+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_4a_r6_indstocks_token_sync_rest_closure\P3_5_4A_R6_INDSTOCKS_TOKEN_SYNC_REST_CLOSURE_20260817_043659.txt

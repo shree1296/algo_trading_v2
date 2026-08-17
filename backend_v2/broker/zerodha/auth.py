@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 """Zerodha auth adapter for backend_v2 broker compatibility endpoints."""
 
 from __future__ import annotations
@@ -70,7 +72,7 @@ class ZerodhaAuth:
                 SessionManager.save_session(session)
                 return session
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in auth.py:74 function=<module>")
         return {"user_id": None, "access_token": None, "request_token": request_token}
 
     def get_status(self) -> dict[str, Any]:

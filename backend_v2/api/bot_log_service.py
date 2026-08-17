@@ -474,7 +474,7 @@ class BotLogService:
             try:
                 event_bus.unsubscribe(event_type, callback)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in bot_log_service.py:476 function=<module>")
         self._subscriptions.clear()
 
         if self._heartbeat_task is not None:
@@ -486,7 +486,7 @@ class BotLogService:
             try:
                 ws.close(code=1001)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in bot_log_service.py:488 function=<module>")
         self._connections.clear()
         self._ring_buffer.clear()
         self._started = False

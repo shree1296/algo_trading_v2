@@ -1,0 +1,555 @@
+{
+  "audit": "P3-4.4",
+  "timestamp_utc": "2026-08-14T13:44:30.811302+00:00",
+  "mode": "READ_ONLY_SCHEMA_DESIGN",
+  "repository_root": "C:\\Users\\Romala\\algo_trading_v2",
+  "backend_root": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2",
+  "targets": {
+    "production_repository": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer22_promotion\\production_repository.py",
+    "monitoring_repository": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\storage\\monitoring_repository.py",
+    "promotion_manager": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer22_promotion\\promotion_manager.py",
+    "monitoring_manager": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer23_monitoring\\monitoring_manager.py",
+    "database": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\storage\\predictions.db"
+  },
+  "hashes": {
+    "production_repository": "6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa",
+    "monitoring_repository": "c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b",
+    "promotion_manager": "8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2",
+    "monitoring_manager": "6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896",
+    "database": "f2b4fd8100e180948fc97af4fa489b37ad0eacaf4f91701a7e40dd5dfb91efdf"
+  },
+  "repository_contracts": {
+    "production": {
+      "file": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer22_promotion\\production_repository.py",
+      "sha256": "6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa",
+      "class": "ProductionRepository",
+      "methods": {
+        "save": {
+          "found": true,
+          "line": 23,
+          "args": [
+            "self",
+            "namespace",
+            "payload"
+          ]
+        },
+        "list": {
+          "found": true,
+          "line": 28,
+          "args": [
+            "self",
+            "namespace"
+          ]
+        },
+        "get_latest": {
+          "found": true,
+          "line": 32,
+          "args": [
+            "self",
+            "namespace"
+          ]
+        },
+        "activate_model": {
+          "found": true,
+          "line": 37,
+          "args": [
+            "self",
+            "model_id"
+          ]
+        },
+        "rollback": {
+          "found": true,
+          "line": 53,
+          "args": [
+            "self",
+            "version_id"
+          ]
+        }
+      }
+    },
+    "monitoring": {
+      "file": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\storage\\monitoring_repository.py",
+      "sha256": "c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b",
+      "class": "MonitoringRepository",
+      "methods": {
+        "save": {
+          "found": true,
+          "line": 19,
+          "args": [
+            "self",
+            "namespace",
+            "payload"
+          ]
+        },
+        "list": {
+          "found": true,
+          "line": 24,
+          "args": [
+            "self",
+            "namespace"
+          ]
+        },
+        "get_latest": {
+          "found": true,
+          "line": 28,
+          "args": [
+            "self",
+            "namespace"
+          ]
+        }
+      }
+    }
+  },
+  "observed_namespaces": {
+    "PRODUCTION_EVENTS": {
+      "namespace": "PRODUCTION_EVENTS",
+      "occurrences": 3,
+      "payload_keys": [
+        "event",
+        "model_id",
+        "payload",
+        "version_id"
+      ],
+      "dynamic_payload": false,
+      "sources": [
+        {
+          "file": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer22_promotion\\promotion_manager.py",
+          "line": 29
+        },
+        {
+          "file": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer22_promotion\\promotion_manager.py",
+          "line": 51
+        },
+        {
+          "file": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer22_promotion\\promotion_manager.py",
+          "line": 65
+        }
+      ]
+    },
+    "VALIDATION_RESULTS": {
+      "namespace": "VALIDATION_RESULTS",
+      "occurrences": 1,
+      "payload_keys": [
+        "model_id",
+        "result"
+      ],
+      "dynamic_payload": false,
+      "sources": [
+        {
+          "file": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer22_promotion\\promotion_manager.py",
+          "line": 33
+        }
+      ]
+    },
+    "CANARY_RESULTS": {
+      "namespace": "CANARY_RESULTS",
+      "occurrences": 1,
+      "payload_keys": [
+        "canary",
+        "compare",
+        "model_id"
+      ],
+      "dynamic_payload": false,
+      "sources": [
+        {
+          "file": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer22_promotion\\promotion_manager.py",
+          "line": 42
+        }
+      ]
+    },
+    "PRODUCTION_MODELS": {
+      "namespace": "PRODUCTION_MODELS",
+      "occurrences": 1,
+      "payload_keys": [],
+      "dynamic_payload": true,
+      "sources": [
+        {
+          "file": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer22_promotion\\promotion_manager.py",
+          "line": 47
+        }
+      ]
+    },
+    "ACTIVE_MODEL": {
+      "namespace": "ACTIVE_MODEL",
+      "occurrences": 1,
+      "payload_keys": [
+        "candidate",
+        "model_id",
+        "version_id"
+      ],
+      "dynamic_payload": false,
+      "sources": [
+        {
+          "file": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer22_promotion\\promotion_manager.py",
+          "line": 49
+        }
+      ]
+    },
+    "PROMOTION_HISTORY": {
+      "namespace": "PROMOTION_HISTORY",
+      "occurrences": 2,
+      "payload_keys": [
+        "action",
+        "decision",
+        "model"
+      ],
+      "dynamic_payload": false,
+      "sources": [
+        {
+          "file": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer22_promotion\\promotion_manager.py",
+          "line": 50
+        },
+        {
+          "file": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer22_promotion\\promotion_manager.py",
+          "line": 59
+        }
+      ]
+    },
+    "DRIFT_METRICS": {
+      "namespace": "DRIFT_METRICS",
+      "occurrences": 1,
+      "payload_keys": [
+        "drift",
+        "event_type"
+      ],
+      "dynamic_payload": false,
+      "sources": [
+        {
+          "file": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer23_monitoring\\monitoring_manager.py",
+          "line": 57
+        }
+      ]
+    }
+  },
+  "namespace_contract": {
+    "production": [
+      "ACTIVE_MODEL",
+      "CANARY_RESULTS",
+      "MODEL_HISTORY",
+      "PRODUCTION_EVENTS",
+      "PRODUCTION_MODELS",
+      "PROMOTION_HISTORY",
+      "ROLLBACK_HISTORY",
+      "VALIDATION_RESULTS"
+    ],
+    "monitoring": [
+      "AI_METRICS",
+      "DRIFT_METRICS",
+      "HEALTH",
+      "LATENCY",
+      "LAYER_METRICS",
+      "MONITORING_EVENTS",
+      "MONITORING_SNAPSHOT",
+      "SYSTEM_METRICS",
+      "THROUGHPUT"
+    ],
+    "dynamic": true
+  },
+  "database": {
+    "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\storage\\predictions.db",
+    "exists": true,
+    "sha256": "f2b4fd8100e180948fc97af4fa489b37ad0eacaf4f91701a7e40dd5dfb91efdf",
+    "read_only_open": true,
+    "journal_mode": "delete",
+    "user_version": 0,
+    "tables": [
+      {
+        "name": "AI_FEATURE_HISTORY",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "notnull": 0,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "name": "timestamp",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "symbol",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "underlying",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "option_type",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "strike",
+            "type": "REAL",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "spot",
+            "type": "REAL",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "expiry",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "regime",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "features_json",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "normalized_json",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "quality_json",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "drift_json",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "contribution_breakdown_json",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "detailed_explanation_json",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "indexes": [
+          {
+            "name": "idx_feature_history_symbol_ts",
+            "unique": 0
+          }
+        ]
+      },
+      {
+        "name": "AI_FEATURE_SNAPSHOTS",
+        "columns": [
+          {
+            "name": "symbol",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 1
+          },
+          {
+            "name": "latest_json",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "updated_at",
+            "type": "TEXT",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "indexes": [
+          {
+            "name": "sqlite_autoindex_AI_FEATURE_SNAPSHOTS_1",
+            "unique": 1
+          }
+        ]
+      },
+      {
+        "name": "sqlite_sequence",
+        "columns": [
+          {
+            "name": "name",
+            "type": "",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          },
+          {
+            "name": "seq",
+            "type": "",
+            "notnull": 0,
+            "default": null,
+            "pk": 0
+          }
+        ],
+        "indexes": []
+      }
+    ]
+  },
+  "schema_design": {
+    "database": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\storage\\predictions.db",
+    "table": "repository_records",
+    "purpose": "Durable append-oriented storage for namespace-based ProductionRepository and MonitoringRepository records.",
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "constraints": [
+          "PRIMARY KEY",
+          "AUTOINCREMENT"
+        ]
+      },
+      {
+        "name": "namespace",
+        "type": "TEXT",
+        "constraints": [
+          "NOT NULL"
+        ]
+      },
+      {
+        "name": "sequence_no",
+        "type": "INTEGER",
+        "constraints": [
+          "NOT NULL"
+        ]
+      },
+      {
+        "name": "created_at",
+        "type": "TEXT",
+        "constraints": [
+          "NOT NULL"
+        ]
+      },
+      {
+        "name": "model_id",
+        "type": "TEXT",
+        "constraints": []
+      },
+      {
+        "name": "version_id",
+        "type": "TEXT",
+        "constraints": []
+      },
+      {
+        "name": "record_type",
+        "type": "TEXT",
+        "constraints": []
+      },
+      {
+        "name": "payload_json",
+        "type": "TEXT",
+        "constraints": [
+          "NOT NULL"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "name": "idx_repository_records_namespace_sequence",
+        "columns": [
+          "namespace",
+          "sequence_no"
+        ]
+      },
+      {
+        "name": "idx_repository_records_namespace_created",
+        "columns": [
+          "namespace",
+          "created_at"
+        ]
+      },
+      {
+        "name": "idx_repository_records_model_id",
+        "columns": [
+          "model_id"
+        ]
+      },
+      {
+        "name": "idx_repository_records_version_id",
+        "columns": [
+          "version_id"
+        ]
+      }
+    ]
+  },
+  "compatibility": {
+    "ProductionRepository": {
+      "save": "save(namespace, payload)",
+      "list": "list(namespace)",
+      "get_latest": "get_latest(namespace)",
+      "activate_model": "activate_model(model_id)",
+      "rollback": "rollback(version_id)"
+    },
+    "MonitoringRepository": {
+      "save": "save(namespace, payload)",
+      "list": "list(namespace)",
+      "get_latest": "get_latest(namespace)"
+    },
+    "invariants": [
+      "Dynamic namespace behavior preserved",
+      "Append ordering preserved",
+      "get_latest returns latest persisted namespace record",
+      "list returns namespace records in insertion order",
+      "Payload remains authoritative JSON",
+      "model_id remains optional metadata",
+      "version_id remains optional metadata",
+      "activate_model(model_id) semantics preserved",
+      "rollback(version_id) semantics preserved",
+      "No caller signature changes",
+      "No Layer 5 modification",
+      "No Layer 6 modification",
+      "No Layer 7 modification",
+      "No EventBus modification"
+    ]
+  },
+  "authorization": {
+    "database_write": false,
+    "migration": false,
+    "production_modification": false,
+    "repository_runtime": false,
+    "pytest": false,
+    "broker": false,
+    "eventbus": false
+  },
+  "gate": {
+    "status": "PASS",
+    "next_step": "P3-4.5 \u2014 Migration Dry-Run / Verification"
+  }
+}

@@ -1,3 +1,4 @@
+import logging
 from __future__ import annotations
 
 import importlib
@@ -12,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 
+logger = logging.getLogger(__name__)
 REPORT_PATH = "backend_v2/debug_reports/runtime_runtime_search.json"
 
 KEYWORDS = [
@@ -104,7 +106,7 @@ def main() -> None:
         try:
             importlib.import_module(name)
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in runtime_runtime_search.py:108 function=<module>")
 
     seen = set()
     modules_to_scan = []

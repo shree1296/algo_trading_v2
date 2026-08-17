@@ -1,0 +1,163 @@
+==========================================================================================
+ROMALA AI TRADING — P1-2 FINAL CONTROLLED FIX
+==========================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+
+==========================================================================================
+RESTORING P1-2 KNOWN-GOOD BACKUP
+==========================================================================================
+Backup: forensic_reports\P1_2_BACKUPS\20260813_214044
+[RESTORED] backend_v2\tests\test_layer5_scanners.py
+[RESTORED] backend_v2\tests\test_layer6_probability.py
+[RESTORED] backend_v2\tests\test_layer7_signals.py
+
+==========================================================================================
+CURRENT PRODUCTION COMPOSITION
+==========================================================================================
+LifecycleManager(self, validator, health_manager, service_registry, dependency_container)
+ScannerManager(self, bus, registry, ranker, enhancer)
+ProbabilityEngine(self, registry, scoring_engine, confidence_engine, brain_score_engine)
+ProbabilityManager(self, bus, probability_engine)
+SignalEngine(self, entry_signal, exit_signal, risk_filter, confirmation_engine, minimum_entry_probability, minimum_brain_score, minimum_confidence)
+SignalManager(self, bus, signal_engine, ev_engine)
+
+LIFECYCLE COMPOSITION LINES:
+   565:         from backend_v2.layer6_probability.probability_engine import ProbabilityEngine
+   588:         probability_engine = self.dependency_container.resolve("probability_engine")
+   589:         if probability_engine is None:
+   590:             probability_engine = ProbabilityEngine(
+   595:             self.dependency_container.register("probability_engine", probability_engine)
+   596:             self.service_registry.register("probability_engine", probability_engine)
+   607:         from backend_v2.layer7_signals.signal_engine import SignalEngine
+   639:         signal_engine = self.dependency_container.resolve("signal_engine")
+   640:         if signal_engine is None:
+   641:             signal_engine = SignalEngine(
+   647:             self.dependency_container.register("signal_engine", signal_engine)
+   648:             self.service_registry.register("signal_engine", signal_engine)
+  1435:         from backend_v2.layer5_scanners.scanner_manager import ScannerManager
+  1440:         probability_engine = self.service_registry.get("probability_engine")
+  1441:         signal_engine = self.service_registry.get("signal_engine")
+  1445:                                    probability_engine, signal_engine, execution_engine)):
+  1448:         scanner_manager = ScannerManager(
+  1453:         self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  1454:         self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  1457:         from backend_v2.layer5_scanners.scanner_runtime import ScannerRuntime
+  1458:         scanner_runtime = ScannerRuntime(manager=scanner_manager)
+  1459:         self.service_registry.register("scanner_runtime", scanner_runtime, overwrite=True)
+  1460:         self.dependency_container.register("scanner_runtime", scanner_runtime, overwrite=True)
+  1461:         scanner_runtime.initialize()
+  1464:         from backend_v2.layer6_probability.probability_manager import ProbabilityManager
+  1465:         from backend_v2.layer6_probability.probability_runtime import ProbabilityRuntime
+  1466:         prob_manager = self.dependency_container.resolve("probability_manager")
+  1468:             prob_manager = ProbabilityManager(probability_engine=probability_engine)
+  1469:             self.dependency_container.register("probability_manager", prob_manager)
+  1470:             self.service_registry.register("probability_manager", prob_manager)
+  1471:         prob_runtime = self.dependency_container.resolve("probability_runtime")
+  1473:             prob_runtime = ProbabilityRuntime(manager=prob_manager, probability_engine=probability_engine)
+  1474:             self.dependency_container.register("probability_runtime", prob_runtime)
+  1475:             self.service_registry.register("probability_runtime", prob_runtime)
+  1486:         from backend_v2.layer7_signals.signal_manager import SignalManager
+  1487:         from backend_v2.layer7_signals.signal_runtime import SignalRuntime
+  1488:         signal_manager = self.dependency_container.resolve("signal_manager")
+  1489:         if signal_manager is None:
+  1490:             signal_manager = SignalManager(signal_engine=signal_engine, ev_engine=ev_engine)
+  1491:             self.dependency_container.register("signal_manager", signal_manager)
+  1492:             self.service_registry.register("signal_manager", signal_manager)
+  1493:         signal_runtime = self.dependency_container.resolve("signal_runtime")
+  1494:         if signal_runtime is None:
+  1495:             signal_runtime = SignalRuntime(
+  1496:                 signal_engine=signal_engine,
+  1497:                 manager=signal_manager,
+  1500:             self.dependency_container.register("signal_runtime", signal_runtime)
+  1501:             self.service_registry.register("signal_runtime", signal_runtime)
+  1502:         signal_runtime.initialize()
+
+==========================================================================================
+EXISTING TEST RUNTIME COMPOSITION
+==========================================================================================
+[CANDIDATE] backend_v2\tests\test_eventbus_integrity.py
+[CANDIDATE] backend_v2\tests\test_phase2c_b5_entry_contract.py
+[CANDIDATE] backend_v2\tests\test_phase2c_b6_outcome_runtime_wiring.py
+[CANDIDATE] backend_v2\tests\test_layer10_outcomes.py
+[CANDIDATE] backend_v2\tests\test_layer8_risk.py
+[CANDIDATE] backend_v2\tests\test_layer19_capital.py
+[CANDIDATE] backend_v2\tests\test_signal_compat.py
+[CANDIDATE] backend_v2\tests\test_execution_metadata_integrity.py
+[CANDIDATE] backend_v2\tests\test_shadow_trading.py
+[CANDIDATE] backend_v2\tests\test_shutdown_lifecycle.py
+[CANDIDATE] backend_v2\tests\test_runtime_object_graph.py
+[CANDIDATE] backend_v2\tests\test_scanner_compat.py
+[CANDIDATE] backend_v2\tests\test_repository_dependency_integrity.py
+[CANDIDATE] backend_v2\tests\test_production_readiness.py
+[CANDIDATE] backend_v2\tests\test_pipeline_data_consistency.py
+[CANDIDATE] backend_v2\tests\test_pipeline.py
+[CANDIDATE] backend_v2\tests\test_mock_market_mode.py
+[CANDIDATE] backend_v2\tests\test_layer8_execution.py
+[CANDIDATE] backend_v2\tests\test_layer4_features.py
+[CANDIDATE] backend_v2\tests\test_layer2_runtime.py
+
+[CANONICAL TEST FIXTURE CANDIDATE]
+File    : backend_v2\tests\test_layer8_risk.py
+Fixture : signal_payload
+
+Using canonical fixture: backend_v2\tests\test_layer8_risk.py::signal_payload
+
+==========================================================================================
+STALE CONSTRUCTOR DISCOVERY
+==========================================================================================
+
+LAYER5
+  line 50: manager = ScannerManager(bus=bus, registry=registry)
+  line 127: manager = ScannerManager(bus=bus, registry=registry)
+  line 151: manager = ScannerManager(bus=EventBus(), registry=ScannerRegistry())
+  line 196: container.register("scanner_manager", ScannerManager())
+
+LAYER6
+  line 38: engine = ProbabilityEngine()
+  line 54: manager = ProbabilityManager(bus=bus)
+  line 84: container.register("probability_manager", ProbabilityManager())
+  line 85: container.register("probability_engine", ProbabilityEngine())
+
+LAYER7
+  line 116: engine = SignalEngine()
+  line 124: manager = SignalManager(bus=bus)
+  line 155: container.register("signal_manager", SignalManager())
+  line 156: container.register("signal_engine", SignalEngine())
+[L5] ScannerManager assignment migrations: 2
+[AST OK] backend_v2\tests\test_layer5_scanners.py
+
+[L6] ProbabilityManager constructions replaced: 1
+[AST OK] backend_v2\tests\test_layer6_probability.py
+
+[L7] SignalManager constructions replaced: 1
+[AST OK] backend_v2\tests\test_layer7_signals.py
+
+==========================================================================================
+FINAL AST VALIDATION
+==========================================================================================
+[AST OK] backend_v2\tests\test_layer5_scanners.py
+[AST OK] backend_v2\tests\test_layer6_probability.py
+[AST OK] backend_v2\tests\test_layer7_signals.py
+
+[SAFETY PASS] Production source unchanged.
+
+==========================================================================================
+TARGETED P1-2 TEST EXECUTION
+==========================================================================================
+COMMAND:
+C:\Users\Romala\algo_trading_v2\venv\Scripts\python.exe -m pytest -q C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer5_scanners.py C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+
+pytest exit code: 1
+
+==========================================================================================
+P1-2 FINAL RESULT
+==========================================================================================
+Canonical fixture : backend_v2\tests\test_layer8_risk.py::signal_payload
+Production source modified : NO
+DI guards modified : NO
+LifecycleManager modified : NO
+Broker/feed activity : NONE
+pytest exit code : 1
+Elapsed : 0:00:13.158373
+
+Report saved: C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_FINAL_FIX_REPORT.txt

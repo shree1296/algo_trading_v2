@@ -1,0 +1,210 @@
+====================================================================================
+ROMALA AI TRADING — P3-5.3D INDSTOCKS LTP LIVE VALIDATION
+====================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment  : C:\Users\Romala\algo_trading_v2\.env
+Report file  : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3d_indstocks_ltp_live_validation\P3_5_3D_INDSTOCKS_LTP_LIVE_VALIDATION_20260815_122728.txt
+API base URL : https://api.indstocks.com
+Started UTC  : 2026-08-15T06:57:28.035770+00:00
+====================================================================================
+1. TARGET VALIDATION
+====================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+====================================================================================
+2. TOKEN CONFIGURATION
+====================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN configured.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = c0b74457f8cb
+====================================================================================
+3. READ-ONLY SAFETY BOUNDARY
+====================================================================================
+[PASS] Only GET requests.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No WebSocket.
+[PASS] No database.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] Zerodha untouched.
+====================================================================================
+4. INSTRUMENT MASTER DOWNLOAD
+====================================================================================
+[INFO] Downloading equity master.
+EQUITY HTTP_STATUS = 200
+EQUITY LATENCY_MS = 1803.23
+[PASS] equity master loaded.
+EQUITY ROW_COUNT = 22687
+[INFO] Downloading fno master.
+FNO HTTP_STATUS = 200
+FNO LATENCY_MS = 4043.54
+[PASS] fno master loaded.
+FNO ROW_COUNT = 81614
+[INFO] Downloading index master.
+INDEX HTTP_STATUS = 200
+INDEX LATENCY_MS = 552.63
+[PASS] index master loaded.
+INDEX ROW_COUNT = 129
+====================================================================================
+5. LTP TARGET RESOLUTION
+====================================================================================
+[PASS] NSE CASH EQUITY — RELIANCE
+       SECURITY_ID = 2885
+       SCRIP_CODE = NSE_2885
+       TRADING_SYMBOL = RELIANCE
+[PASS] BSE CASH EQUITY — RELIANCE
+       SECURITY_ID = 500325
+       SCRIP_CODE = BSE_500325
+       TRADING_SYMBOL = RELIANCE
+[PASS] STOCK OPTION — CE
+       SECURITY_ID = 146023
+       SCRIP_CODE = NFO_146023
+       TRADING_SYMBOL = SONACOMS-Aug2026-670-CE
+[PASS] STOCK OPTION — PE
+       SECURITY_ID = 44640
+       SCRIP_CODE = NFO_44640
+       TRADING_SYMBOL = KALYANKJIL-Sep2026-630-PE
+[PASS] NIFTY INDEX OPTION — CE
+       SECURITY_ID = 73088
+       SCRIP_CODE = NFO_73088
+       TRADING_SYMBOL = MIDCPNIFTY-Sep2026-15400-CE
+[PASS] NIFTY INDEX OPTION — PE
+       SECURITY_ID = 41237
+       SCRIP_CODE = NFO_41237
+       TRADING_SYMBOL = MIDCPNIFTY-Aug2026-12050-PE
+[PASS] BANKNIFTY INDEX OPTION — CE
+       SECURITY_ID = 59298
+       SCRIP_CODE = NFO_59298
+       TRADING_SYMBOL = BANKNIFTY-Aug2026-63400-CE
+[PASS] BANKNIFTY INDEX OPTION — PE
+       SECURITY_ID = 70540
+       SCRIP_CODE = NFO_70540
+       TRADING_SYMBOL = BANKNIFTY-Sep2026-71600-PE
+[PASS] NIFTY 50 INDEX
+       SECURITY_ID = 40000001
+       SCRIP_CODE = NIDX_40000001
+       TRADING_SYMBOL = 
+[PASS] BANK NIFTY INDEX
+       SECURITY_ID = 40000003
+       SCRIP_CODE = NIDX_40000003
+       TRADING_SYMBOL = 
+====================================================================================
+6. GET /market/quotes/ltp
+====================================================================================
+REQUEST_INSTRUMENT_COUNT = 10
+REQUEST_SCRIP_CODES:
+  - NSE_2885
+  - BSE_500325
+  - NFO_146023
+  - NFO_44640
+  - NFO_73088
+  - NFO_41237
+  - NFO_59298
+  - NFO_70540
+  - NIDX_40000001
+  - NIDX_40000003
+HTTP_STATUS = 200
+LATENCY_MS = 462.93
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 200
+API_STATUS = success
+[PASS] LTP endpoint returned success.
+====================================================================================
+7. LTP RESPONSE FORENSICS
+====================================================================================
+
+TARGET: NSE CASH EQUITY — RELIANCE
+SCRIP_CODE = NSE_2885
+LTP = 1310.0
+[PASS] Live LTP received.
+
+TARGET: BSE CASH EQUITY — RELIANCE
+SCRIP_CODE = BSE_500325
+[FAIL] Instrument missing from LTP response.
+
+TARGET: STOCK OPTION — CE
+SCRIP_CODE = NFO_146023
+LTP = 129.0
+[PASS] Live LTP received.
+
+TARGET: STOCK OPTION — PE
+SCRIP_CODE = NFO_44640
+LTP = 43.7
+[PASS] Live LTP received.
+
+TARGET: NIFTY INDEX OPTION — CE
+SCRIP_CODE = NFO_73088
+[FAIL] Instrument missing from LTP response.
+
+TARGET: NIFTY INDEX OPTION — PE
+SCRIP_CODE = NFO_41237
+[FAIL] Instrument missing from LTP response.
+
+TARGET: BANKNIFTY INDEX OPTION — CE
+SCRIP_CODE = NFO_59298
+[FAIL] Instrument missing from LTP response.
+
+TARGET: BANKNIFTY INDEX OPTION — PE
+SCRIP_CODE = NFO_70540
+[FAIL] Instrument missing from LTP response.
+
+TARGET: NIFTY 50 INDEX
+SCRIP_CODE = NIDX_40000001
+LTP = 24366.0
+[PASS] Live LTP received.
+
+TARGET: BANK NIFTY INDEX
+SCRIP_CODE = NIDX_40000003
+LTP = 57491.1
+[PASS] Live LTP received.
+====================================================================================
+8. LTP RESPONSE COVERAGE
+====================================================================================
+REQUESTED_COUNT = 10
+RESPONSE_KEY_COUNT = 5
+SUCCESSFUL_LTP_COUNT = 5
+MISSING_LTP_COUNT = 5
+INVALID_LTP_COUNT = 0
+[WARN] Partial LTP coverage.
+====================================================================================
+9. ASSET CLASS COVERAGE
+====================================================================================
+[PASS] NSE_EQUITY
+[WARN] BSE_EQUITY
+[PASS] STOCK_OPTION_CE
+[PASS] STOCK_OPTION_PE
+[WARN] NIFTY_OPTION_CE
+[WARN] NIFTY_OPTION_PE
+[WARN] BANKNIFTY_OPTION_CE
+[WARN] BANKNIFTY_OPTION_PE
+[PASS] NIFTY_INDEX
+[PASS] BANKNIFTY_INDEX
+====================================================================================
+10. PRODUCTION ISOLATION
+====================================================================================
+[PASS] predictions.db not accessed.
+[PASS] No repository instantiated.
+[PASS] No repository methods executed.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] No order endpoint.
+[PASS] No order payload.
+[PASS] No order submitted.
+[PASS] No WebSocket.
+[PASS] Zerodha untouched.
+====================================================================================
+11. FINAL P3-5.3D GATE
+====================================================================================
+[FAIL] P3-5.3D LTP gate incomplete.
+[ACTION] Do not proceed to full quote until resolved.
+[ACTION] Do not modify Layer 9.
+[ACTION] Do not test orders.
+====================================================================================
+Completed UTC : 2026-08-15T06:57:35.268836+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3d_indstocks_ltp_live_validation\P3_5_3D_INDSTOCKS_LTP_LIVE_VALIDATION_20260815_122728.txt

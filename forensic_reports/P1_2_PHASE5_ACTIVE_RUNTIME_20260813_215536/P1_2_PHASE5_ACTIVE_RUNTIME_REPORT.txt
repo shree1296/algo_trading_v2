@@ -1,0 +1,299 @@
+====================================================================================================
+ROMALA AI TRADING — P1-2 PHASE 5
+ACTIVE CANONICAL RUNTIME IDENTIFICATION
+====================================================================================================
+
+Repository: C:\Users\Romala\algo_trading_v2
+Backend: C:\Users\Romala\algo_trading_v2\backend_v2
+Run directory: C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE5_ACTIVE_RUNTIME_20260813_215536
+
+READ-ONLY MODE
+No source/test modifications will occur.
+
+====================================================================================================
+ACTIVE PRODUCTION SOURCE SET
+====================================================================================================
+application                         backend_v2\core\application.py FOUND
+lifecycle                           backend_v2\core\lifecycle.py FOUND
+dependencies                        backend_v2\core\dependencies.py FOUND
+layer5_scanner_manager              backend_v2\layer5_scanners\scanner_manager.py FOUND
+layer5_runtime                      backend_v2\layer5_scanners\scanner_runtime.py FOUND
+layer6_probability_engine           backend_v2\layer6_probability\probability_engine.py FOUND
+layer6_probability_runtime          backend_v2\layer6_probability\probability_runtime.py FOUND
+layer6_scoring_engine               backend_v2\layer6_probability\scoring_engine.py FOUND
+layer7_signal_runtime               backend_v2\layer7_signals\signal_runtime.py FOUND
+layer7_signal_registry              backend_v2\layer7_signals\signal_registry.py FOUND
+layer6_test                         backend_v2\tests\test_layer6_probability.py FOUND
+layer7_test                         backend_v2\tests\test_layer7_signals.py FOUND
+layer5_test                         backend_v2\tests\test_layer5_scanners.py FOUND
+
+====================================================================================================
+ACTIVE LIFECYCLE ANALYSIS
+====================================================================================================
+CLASSES:
+  14: LifecycleManager
+
+TARGET LIFECYCLE CLASSES:
+  [FOUND] LifecycleManager
+
+LIFECYCLE METHODS:
+  21: __init__
+  140: bootstrap
+  1731: shutdown
+
+====================================================================================================
+ACTIVE APPLICATION ANALYSIS
+====================================================================================================
+
+LIFECYCLE CONSTRUCTION:
+  line 144: LifecycleManager(
+        service_registry=ServiceRegistry(),
+        dependency_container=DependencyContainer()
+    )
+
+BOOTSTRAP:
+  line 151: lifecycle_manager.bootstrap()
+
+INITIALIZE:
+  line 102: runtime_manager.initialize()
+  line 235: liquidity_filter.initialize()
+  line 252: outcome_runtime.initialize()
+
+====================================================================================================
+ACTIVE LAYER 5/6/7 SERVICE REGISTRATION
+====================================================================================================
+
+scanner_manager
+  1453: self.service_registry.register("scanner_manager", scanner_manager, overwrite=True)
+  1454: self.dependency_container.register("scanner_manager", scanner_manager, overwrite=True)
+  1577: svc = self.service_registry.get("scanner_manager")
+
+probability_engine
+  588: probability_engine = self.dependency_container.resolve("probability_engine")
+  595: self.dependency_container.register("probability_engine", probability_engine)
+  596: self.service_registry.register("probability_engine", probability_engine)
+  1440: probability_engine = self.service_registry.get("probability_engine")
+
+probability_manager
+  1466: prob_manager = self.dependency_container.resolve("probability_manager")
+  1469: self.dependency_container.register("probability_manager", prob_manager)
+  1470: self.service_registry.register("probability_manager", prob_manager)
+  1584: svc = self.service_registry.get("probability_manager")
+
+signal_engine
+  639: signal_engine = self.dependency_container.resolve("signal_engine")
+  647: self.dependency_container.register("signal_engine", signal_engine)
+  648: self.service_registry.register("signal_engine", signal_engine)
+  1441: signal_engine = self.service_registry.get("signal_engine")
+
+signal_manager
+  1488: signal_manager = self.dependency_container.resolve("signal_manager")
+  1491: self.dependency_container.register("signal_manager", signal_manager)
+  1492: self.service_registry.register("signal_manager", signal_manager)
+  1591: svc = self.service_registry.get("signal_manager")
+
+====================================================================================================
+ACTIVE LAYER5 RUNTIME ANALYSIS
+====================================================================================================
+
+backend_v2\layer5_scanners\__init__.py
+
+backend_v2\layer5_scanners\candidate_ranker.py
+  class CandidateRanker (line 6)
+  function __init__ (line 21)
+
+backend_v2\layer5_scanners\scanner_enhancer.py
+  class ScannerEnhancer (line 12)
+  class PatternMatcher (line 306)
+  function __init__ (line 23)
+
+backend_v2\layer5_scanners\scanner_manager.py
+  class ScannerManager (line 27)
+  function __init__ (line 56)
+  function initialize (line 116)
+  function start (line 126)
+
+backend_v2\layer5_scanners\scanner_registry.py
+  class ScannerRegistry (line 6)
+  function __init__ (line 29)
+  function initialize (line 42)
+
+backend_v2\layer5_scanners\scanner_runtime.py
+  class ScannerRuntime (line 10)
+  function __init__ (line 13)
+  function initialize (line 19)
+
+====================================================================================================
+ACTIVE LAYER6 RUNTIME ANALYSIS
+====================================================================================================
+
+backend_v2\layer6_probability\__init__.py
+
+backend_v2\layer6_probability\brain_score_engine.py
+  class BrainScoreEngine (line 25)
+  function __init__ (line 47)
+
+backend_v2\layer6_probability\confidence_engine.py
+  class ConfidenceEngine (line 6)
+  function __init__ (line 27)
+
+backend_v2\layer6_probability\probability_engine.py
+  class ProbabilityEngine (line 21)
+  function __init__ (line 45)
+
+backend_v2\layer6_probability\probability_enhancers.py
+  class RiskAdjustmentEngine (line 31)
+  class RegimeAnalyzer (line 82)
+  class PatternConfidenceBooster (line 174)
+  class EdgeCaseHandler (line 242)
+  function __init__ (line 34)
+  function __init__ (line 85)
+  function __init__ (line 177)
+  function __init__ (line 245)
+
+backend_v2\layer6_probability\probability_manager.py
+  class ProbabilityManager (line 17)
+  function __init__ (line 28)
+  function initialize (line 63)
+
+backend_v2\layer6_probability\probability_registry.py
+  class ProbabilityRegistry (line 13)
+  function __init__ (line 21)
+  function initialize (line 53)
+
+backend_v2\layer6_probability\probability_runtime.py
+  class ProbabilityRuntime (line 11)
+  function __init__ (line 19)
+  function initialize (line 38)
+
+backend_v2\layer6_probability\probability_specialists.py
+  class SpecialistProbability (line 136)
+  class MomentumProbability (line 152)
+  class ReversionProbability (line 241)
+  class VolatilityProbability (line 331)
+  class BaselineProbability (line 427)
+
+backend_v2\layer6_probability\scoring_engine.py
+  class ScoringEngine (line 8)
+  function __init__ (line 29)
+  function initialize (line 34)
+  function score (line 77)
+
+====================================================================================================
+ACTIVE LAYER7 RUNTIME ANALYSIS
+====================================================================================================
+
+backend_v2\layer7_signals\__init__.py
+
+backend_v2\layer7_signals\confirmation_engine.py
+  class ConfirmationEngine (line 8)
+  function __init__ (line 15)
+  function evaluate (line 24)
+
+backend_v2\layer7_signals\entry_signal.py
+  class EntrySignal (line 11)
+  function __init__ (line 25)
+  function evaluate (line 82)
+
+backend_v2\layer7_signals\exit_signal.py
+  class ExitSignal (line 8)
+  function __init__ (line 11)
+  function evaluate (line 17)
+
+backend_v2\layer7_signals\risk_filter.py
+  class RiskFilter (line 8)
+  function __init__ (line 14)
+  function evaluate (line 22)
+
+backend_v2\layer7_signals\signal_engine.py
+  class SignalEngine (line 18)
+  function __init__ (line 31)
+  function generate_signal (line 149)
+
+backend_v2\layer7_signals\signal_manager.py
+  class SignalManager (line 20)
+  function __init__ (line 44)
+  function initialize (line 81)
+
+backend_v2\layer7_signals\signal_registry.py
+  class SignalRegistry (line 12)
+  function __init__ (line 20)
+  function initialize (line 23)
+
+backend_v2\layer7_signals\signal_runtime.py
+  class SignalRuntime (line 10)
+  function __init__ (line 20)
+  function initialize (line 38)
+
+====================================================================================================
+LAYER 5/6/7 TEST ANALYSIS
+====================================================================================================
+
+backend_v2\tests\test_layer5_scanners.py
+  LifecycleManager calls: 1
+  bootstrap calls: 1
+  pytest fixtures: 1
+  DIRECT CONSTRUCTORS:
+    line 50: manager = ScannerManager(bus=bus, registry=registry)
+    line 127: manager = ScannerManager(bus=bus, registry=registry)
+    line 151: manager = ScannerManager(bus=EventBus(), registry=ScannerRegistry())
+    line 196: container.register("scanner_manager", ScannerManager())
+
+backend_v2\tests\test_layer6_probability.py
+  LifecycleManager calls: 1
+  bootstrap calls: 1
+  pytest fixtures: 1
+  DIRECT CONSTRUCTORS:
+    line 38: engine = ProbabilityEngine()
+    line 54: manager = ProbabilityManager(bus=bus)
+    line 84: container.register("probability_manager", ProbabilityManager())
+    line 85: container.register("probability_engine", ProbabilityEngine())
+
+backend_v2\tests\test_layer7_signals.py
+  LifecycleManager calls: 1
+  bootstrap calls: 1
+  pytest fixtures: 1
+  DIRECT CONSTRUCTORS:
+    line 116: engine = SignalEngine()
+    line 124: manager = SignalManager(bus=bus)
+    line 155: container.register("signal_manager", SignalManager())
+    line 156: container.register("signal_engine", SignalEngine())
+
+====================================================================================================
+CANONICAL RUNTIME PATH INFERENCE
+====================================================================================================
+
+CANONICAL RUNTIME: PROVEN
+
+ENTRYPOINT:
+  backend_v2\core\application.py:144
+  LifecycleManager(
+        service_registry=ServiceRegistry(),
+        dependency_container=DependencyContainer()
+    )
+
+STARTUP PATH:
+  line 151: lifecycle_manager.bootstrap()
+
+LAYER CHAIN:
+  -> Layer 5 Scanner Manager
+  -> Layer 6 Probability Engine
+  -> Layer 6 Probability Manager
+  -> Layer 7 Signal Engine
+  -> Layer 7 Signal Manager
+
+====================================================================================================
+P1-2 PHASE 5 FINAL DECISION
+====================================================================================================
+P1-2 STATUS: READY_FOR_P1_2_RUNTIME_BRIDGE
+
+Canonical runtime evidence is now sufficient to design the test-only runtime bridge.
+
+IMPORTANT:
+The script intentionally did NOT modify Layer 6/7 tests.
+The next script should use the exact constructor/bootstrap path identified here.
+No assumptions about LifecycleManager constructor arguments were made.
+
+====================================================================================================
+REPORT: C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE5_ACTIVE_RUNTIME_20260813_215536\P1_2_PHASE5_ACTIVE_RUNTIME_REPORT.txt
+JSON  : C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE5_ACTIVE_RUNTIME_20260813_215536\P1_2_PHASE5_ACTIVE_RUNTIME_REPORT.json

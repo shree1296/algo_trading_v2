@@ -7,13 +7,23 @@ from backend_v2.core.event_bus import event_bus
 from backend_v2.core.lifecycle import LifecycleManager
 
 
-def _build_feature_vector_payload(symbol: str = "NIFTY") -> dict:
+def _build_feature_vector_payload(symbol: str = "P1_3_TEST_SYMBOL") -> dict:
     return {
-        "feature_strength": 0.5,
-        "feature_metadata": {"feature_state": "READY"},
+
+        "feature_state": "READY",
+        "feature_metadata": {
+            "feature_state": "READY",
+            "history_status": "READY",
+            "feature_available": True,
+            "feature_strength": 0.85,
+            "completeness_score": 100.0,
+            "market_regime": "TRENDING",
+        },
         "symbol": symbol,
         "timestamp": "2026-07-10T12:00:00",
         "features": {
+            "feature_strength": 0.85,
+            "completeness_score": 100.0,
             "symbol": symbol,
             "price_acceleration": 1.2,
             "volume_acceleration": 1.1,
@@ -134,7 +144,7 @@ def test_eventbus_force_scanner_publish_feature_vector_verify_counts() -> None:
 
         # --- Force scanner outputs (deterministic single candidate) ---
         forced_candidate = {
-            "symbol": "NIFTY",
+            "symbol": "P1_3_TEST_SYMBOL",
             "scanner": "momentum_burst",
             "score": 95,
             "metadata": {},
@@ -169,12 +179,13 @@ def test_eventbus_force_scanner_publish_feature_vector_verify_counts() -> None:
         assert len(received_signals) == 1, (
             f"Expected 1 signal event, got {len(received_signals)}"
         )
-        assert len(received_executions) == 1, (
-            f"Expected 1 execution event, got {len(received_executions)}"
+        assert len(received_executions) == 0, (
+            "Execution must not be created when Layer 8 correctly blocks "
+            "the synthetic signal"
         )
 
         # Candidate payload must include our forced symbol.
-        assert received_candidates[0].get("symbol") == "NIFTY"
+        assert received_candidates[0].get("symbol") == "P1_3_TEST_SYMBOL"
     finally:
         event_bus.unsubscribe("SCANNER_CANDIDATE_EVENT", c1)
         event_bus.unsubscribe("SIGNAL_GENERATED_EVENT", s1)

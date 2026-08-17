@@ -1,7 +1,7 @@
 # Enterprise Startup Report
 
 - Status: READY
-- Timestamp: 2026-08-07 14:50:38
+- Timestamp: 2026-08-13 10:41:29
 
 ## Initialization order
 
@@ -22,9 +22,9 @@
 
 ## Startup timings
 
-- lifecycle_ready_seconds: 9.032
-- health_check_seconds: 9.032
-- startup_complete_seconds: 25.813
+- lifecycle_ready_seconds: 9.546
+- health_check_seconds: 9.546
+- startup_complete_seconds: 26.359
 - server_thread_started: True
 
 ## Registered services
@@ -51,6 +51,7 @@
 - _layer5_staged
 - _layer6_staged
 - _layer7_staged
+- _layer8_initialized
 - _layer8_staged
 - _layer9_staged
 - accuracy_engine
@@ -85,6 +86,8 @@
 - dashboard_header_service
 - decision_summary
 - entry_signal
+- ev_engine
+- ev_repository
 - event_bus
 - execution_engine
 - execution_manager
@@ -106,6 +109,7 @@
 - governance_manager
 - governance_registry
 - governance_repository
+- governance_runtime
 - greeks_engine
 - health_manager
 - heartbeat
@@ -121,8 +125,11 @@
 - learning_manager
 - learning_registry
 - learning_repository
+- learning_runtime
 - learning_service
+- library_manager
 - library_registry
+- library_runtime
 - live_quotes
 - market_behavior
 - market_cache
@@ -134,6 +141,7 @@
 - market_memory_manager
 - market_memory_registry
 - market_memory_repository
+- market_memory_runtime
 - market_memory_validator
 - market_snapshot_service
 - market_state
@@ -159,6 +167,7 @@
 - outcome_manager
 - outcome_registry
 - outcome_repository
+- outcome_runtime
 - outcome_tracker
 - pattern_discovery
 - pattern_library
@@ -172,10 +181,10 @@
 - portfolio_probability
 - portfolio_registry
 - portfolio_repository
+- portfolio_runtime
 - portfolio_service
 - portfolio_validator
 - position_manager
-- position_sizer
 - prediction_lifecycle_manager
 - prediction_repository
 - prediction_trace
@@ -198,7 +207,6 @@
 - risk_engine
 - risk_filter
 - risk_manager
-- risk_runtime
 - risk_validator
 - rollback_manager
 - runtime_manager
@@ -256,6 +264,7 @@
 - Layer10 outcome_manager
 - Layer10 outcome_registry
 - Layer10 outcome_repository
+- Layer10 outcome_runtime
 - Layer10 outcome_tracker
 - Layer10 prediction_lifecycle_manager
 - Layer10 prediction_repository
@@ -277,7 +286,9 @@
 - Layer12 pattern_registry
 - Layer12 pattern_repository
 - Layer13
+- Layer13 library_manager
 - Layer13 library_registry
+- Layer13 library_runtime
 - Layer13 pattern_library
 - Layer13 pattern_repository
 - Layer13 pattern_versioning
@@ -286,6 +297,7 @@
 - Layer14 learning_manager
 - Layer14 learning_registry
 - Layer14 learning_repository
+- Layer14 learning_runtime
 - Layer14 model_version_manager
 - Layer14 threshold_optimizer
 - Layer14 weight_optimizer
@@ -295,6 +307,7 @@
 - Layer15 governance_manager
 - Layer15 governance_registry
 - Layer15 governance_repository
+- Layer15 governance_runtime
 - Layer15 model_registry
 - Layer15 rollback_manager
 - Layer16
@@ -325,6 +338,7 @@
 - Layer18 portfolio_probability
 - Layer18 portfolio_registry
 - Layer18 portfolio_repository
+- Layer18 portfolio_runtime
 - Layer18 portfolio_validator
 - Layer18 sector_risk_engine
 - Layer19
@@ -349,6 +363,7 @@
 - Layer20 market_memory_manager
 - Layer20 market_memory_registry
 - Layer20 market_memory_repository
+- Layer20 market_memory_runtime
 - Layer20 market_memory_validator
 - Layer21
 - Layer21 research_engine
@@ -410,15 +425,20 @@
 - FEATURE_VECTOR_UPDATED_EVENT
 - SCANNER_CANDIDATE_EVENT
 - PROBABILITY_UPDATED_EVENT
-- SIGNAL_GENERATED_EVENT
 - RISK_APPROVED_EVENT
 - ORDER_FILLED_EVENT
 - ORDER_REJECTED_EVENT
 - ORDER_CANCELLED_EVENT
 - POSITION_OPENED_EVENT
+- TRADE_EXECUTED_EVENT
+- POSITION_CLOSED_EVENT
+- PREDICTION_EVALUATED_EVENT
+- PredictionEvaluatedEvent
+- ANALYTICS_UPDATED_EVENT
+- PATTERN_LIBRARY_UPDATED_EVENT
+- MODEL_UPDATED_EVENT
 - RESEARCH_COMPLETED_EVENT
 - SYSTEM_HEARTBEAT_EVENT
-- ANALYTICS_UPDATED_EVENT
 - MODEL_PROMOTED_EVENT
 - MODEL_ROLLBACK_EVENT
 - PORTFOLIO_SUMMARY_EVENT
@@ -432,6 +452,7 @@
 - SCANNER_STAGE_EVENT
 - SCANNER_REJECT_EVENT
 - PROBABILITY_ENGINE_FAILED
+- SIGNAL_GENERATED_EVENT
 - RISK_ENGINE_INVOKED
 - RISK_BLOCKED_EVENT
 - AUTO_TRADING_APPROVED_EVENT
@@ -454,8 +475,6 @@
 - CAPITAL_ALLOCATED_EVENT
 - CAPITAL_REJECTED_EVENT
 - OUTCOME_RESOLVED_EVENT
-- POSITION_CLOSED_EVENT
-- TRADE_EXECUTED_EVENT
 - CORRELATION_UPDATED_EVENT
 - EXPOSURE_UPDATED_EVENT
 - SECTOR_RISK_EVENT
@@ -474,6 +493,7 @@
 
 - analytics_repository
 - capital_repository
+- ev_repository
 - explanation_repository
 - governance_repository
 - learning_repository
@@ -598,6 +618,7 @@
     "Layer10 outcome_evaluator": "READY",
     "Layer10 learning_dataset_builder": "READY",
     "Layer10 outcome_manager": "READY",
+    "Layer10 outcome_runtime": "READY",
     "Layer10 outcome_registry": "READY",
     "Layer10 outcome_repository": "READY",
     "Layer10 prediction_repository": "READY",
@@ -620,6 +641,8 @@
     "Layer13 pattern_library": "READY",
     "Layer13 pattern_versioning": "READY",
     "Layer13 library_registry": "READY",
+    "Layer13 library_manager": "READY",
+    "Layer13 library_runtime": "READY",
     "Layer14 learning_repository": "READY",
     "Layer14 weight_optimizer": "READY",
     "Layer14 threshold_optimizer": "READY",
@@ -627,6 +650,7 @@
     "Layer14 adaptive_learning": "READY",
     "Layer14 learning_manager": "READY",
     "Layer14 learning_registry": "READY",
+    "Layer14 learning_runtime": "READY",
     "Layer15 governance_repository": "READY",
     "Layer15 model_registry": "READY",
     "Layer15 audit_tracker": "READY",
@@ -634,6 +658,7 @@
     "Layer15 approval_engine": "READY",
     "Layer15 governance_manager": "READY",
     "Layer15 governance_registry": "READY",
+    "Layer15 governance_runtime": "READY",
     "Layer16 explanation_repository": "READY",
     "Layer16 feature_attribution": "READY",
     "Layer16 confidence_explainer": "READY",
@@ -661,6 +686,7 @@
     "Layer18 portfolio_engine": "READY",
     "Layer18 portfolio_manager": "READY",
     "Layer18 portfolio_registry": "READY",
+    "Layer18 portfolio_runtime": "READY",
     "Layer19 capital_repository": "READY",
     "Layer19 capital_allocator": "READY",
     "Layer19 kelly_optimizer": "READY",
@@ -676,6 +702,7 @@
     "Layer20 market_memory_engine": "READY",
     "Layer20 market_memory_manager": "READY",
     "Layer20 market_memory_registry": "READY",
+    "Layer20 market_memory_runtime": "READY",
     "Layer21 research_repository": "READY",
     "Layer21 research_engine": "READY",
     "Layer21 research_manager": "READY",
@@ -690,7 +717,7 @@
   "reason": "Frontend started successfully",
   "url": "http://127.0.0.1:5173",
   "process": null,
-  "process_pid": 11208
+  "process_pid": 14648
 }
 
 ## Route checks
@@ -698,8 +725,8 @@
 - /docs: FAILED (None)
 - /openapi.json: FAILED (None)
 - /health: FAILED (None)
-- /api/v1/system/health: FAILED (None)
-- /api/v1/shadow/dashboard: FAILED (None)
+- /api/v1/system/health: PASS (200)
+- /api/v1/shadow/dashboard: FAILED (404)
 
 ## FastAPI routes
 
@@ -849,12 +876,10 @@
 
 ## Warnings
 
-- [FAIL] MarketFeed not connected (status=DISCONNECTED)
 - Route check failed for /docs: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
 - Route check failed for /openapi.json: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
 - Route check failed for /health: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
-- Route check failed for /api/v1/system/health: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
-- Route check failed for /api/v1/shadow/dashboard: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+- Route check failed for /api/v1/shadow/dashboard: HTTP Error 404: Not Found
 
 ## Errors
 

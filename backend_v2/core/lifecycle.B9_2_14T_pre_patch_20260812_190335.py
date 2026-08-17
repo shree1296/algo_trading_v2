@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 """Lifecycle coordination for backend_v2."""
 
 import asyncio
@@ -1536,7 +1538,7 @@ class LifecycleManager:
                 try:
                     svc.stop()
                 except Exception:
-                    pass
+                    logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1540 function=<module>")
     def _shutdown_layer2(self) -> None:
         for name in ["scheduler", "heartbeat", "runtime_manager"]:
             svc = self.service_registry.get(name)
@@ -1544,7 +1546,7 @@ class LifecycleManager:
                 try:
                     svc.stop()
                 except Exception:
-                    pass
+                    logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1548 function=<module>")
     def _shutdown_layer3(self) -> None:
         for name in ["intraday_runtime", "insights_runtime"]:
             svc = self.service_registry.get(name)
@@ -1552,147 +1554,147 @@ class LifecycleManager:
                 try:
                     svc.stop()
                 except Exception:
-                    pass
+                    logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1556 function=<module>")
     def _shutdown_layer4(self) -> None:
         svc = self.service_registry.get("feature_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1563 function=<module>")
     def _shutdown_layer5(self) -> None:
         svc = self.service_registry.get("scanner_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1570 function=<module>")
     def _shutdown_layer6(self) -> None:
         svc = self.service_registry.get("probability_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1577 function=<module>")
     def _shutdown_layer7(self) -> None:
         svc = self.service_registry.get("signal_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1584 function=<module>")
     def _shutdown_layer8(self) -> None:
         svc = self.service_registry.get("risk_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1591 function=<module>")
     def _shutdown_layer9(self) -> None:
         svc = self.service_registry.get("execution_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1598 function=<module>")
     def _shutdown_layer10(self) -> None:
         svc = self.service_registry.get("outcome_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1605 function=<module>")
     def _shutdown_layer11(self) -> None:
         svc = self.service_registry.get("analytics_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1612 function=<module>")
     def _shutdown_layer12(self) -> None:
         svc = self.service_registry.get("pattern_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1619 function=<module>")
     def _shutdown_layer13(self) -> None:
         svc = self.service_registry.get("library_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1626 function=<module>")
     def _shutdown_layer14(self) -> None:
         svc = self.service_registry.get("learning_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1633 function=<module>")
     def _shutdown_layer15(self) -> None:
         svc = self.service_registry.get("governance_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1640 function=<module>")
     def _shutdown_layer16(self) -> None:
         svc = self.service_registry.get("explanation_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1647 function=<module>")
     def _shutdown_layer17(self) -> None:
         svc = self.service_registry.get("strategy_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1654 function=<module>")
     def _shutdown_layer18(self) -> None:
         svc = self.service_registry.get("portfolio_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1661 function=<module>")
     def _shutdown_layer19(self) -> None:
         svc = self.service_registry.get("capital_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1668 function=<module>")
     def _shutdown_layer20(self) -> None:
         svc = self.service_registry.get("market_memory_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1675 function=<module>")
     def _shutdown_layer21(self) -> None:
         svc = self.service_registry.get("research_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1682 function=<module>")
     def _shutdown_layer22(self) -> None:
         svc = self.service_registry.get("promotion_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1689 function=<module>")
     def _shutdown_layer23(self) -> None:
         svc = self.service_registry.get("monitoring_manager")
         if svc and hasattr(svc, "stop"):
             try:
                 svc.stop()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1696 function=<module>")
 
     # ------------------------------------------------------------------
     # Public lifecycle methods

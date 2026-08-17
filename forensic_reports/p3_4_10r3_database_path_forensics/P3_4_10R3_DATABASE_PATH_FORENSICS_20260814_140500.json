@@ -1,0 +1,455 @@
+{
+  "phase": "P3-4.10R3",
+  "status": "PATH_RESOLUTION_IDENTIFIED",
+  "timestamp": "2026-08-14T14:05:00.801620+00:00",
+  "hashes_before": {
+    "production_repository": "2251b1116fee71641791e2bd04be39a7e23addf9e2a3c8eb8072c2e1a9ff6620",
+    "monitoring_repository": "35cb7972277ff8334d2b6df6458da8730feb09554c5c584d5e8fb55b4778556f",
+    "promotion_manager": "8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2",
+    "monitoring_manager": "6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896",
+    "monitoring_runtime": "3268ea1e8d546d2f1a78603ee96b02d4c13fb63dbbe1f8b848d4b1c35a287d8b",
+    "monitoring_init": "d48ea09770d87d688cee59471f977a236f500feb98ace680abfdc22335da5213",
+    "database": "79a64364aee142e3c9f8dc07b7b87845b70807d532e2c4d6f0bf36e445c2c40c"
+  },
+  "path_resolution_strategies": [
+    "STATIC_PREDICTIONS_DB_REFERENCE",
+    "ENVIRONMENT_VARIABLE",
+    "SOURCE_RELATIVE_PATH"
+  ],
+  "production_forensics": {
+    "file": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer22_promotion\\production_repository.py",
+    "class": "ProductionRepository",
+    "constructor_arguments": [
+      "self"
+    ],
+    "constructor_source": "def __init__(self) -> None:\n        self._lock = RLock()\n\n        self._db_path = os.environ.get(\n            \"ROMALA_REPOSITORY_DB_PATH\",\n            os.path.join(\n                os.path.dirname(os.path.dirname(__file__)),\n                \"storage\",\n                \"predictions.db\",\n            ),\n        )",
+    "constructor_assignments": [
+      {
+        "line": 14,
+        "targets": [
+          "self._lock"
+        ],
+        "value": {
+          "call": "RLock",
+          "args": [],
+          "keywords": {}
+        },
+        "source": "self._lock = RLock()"
+      },
+      {
+        "line": 16,
+        "targets": [
+          "self._db_path"
+        ],
+        "value": {
+          "call": "os.environ.get",
+          "args": [
+            "'ROMALA_REPOSITORY_DB_PATH'",
+            {
+              "call": "os.path.join",
+              "args": [
+                {
+                  "call": "os.path.dirname",
+                  "args": [
+                    {
+                      "call": "os.path.dirname",
+                      "args": [
+                        "__file__"
+                      ],
+                      "keywords": {}
+                    }
+                  ],
+                  "keywords": {}
+                },
+                "'storage'",
+                "'predictions.db'"
+              ],
+              "keywords": {}
+            }
+          ],
+          "keywords": {}
+        },
+        "source": "self._db_path = os.environ.get(\n            \"ROMALA_REPOSITORY_DB_PATH\",\n            os.path.join(\n                os.path.dirname(os.path.dirname(__file__)),\n                \"storage\",\n                \"predictions.db\",\n            ),\n        )"
+      }
+    ],
+    "path_related_nodes": [
+      {
+        "line": 13,
+        "type": "FunctionDef",
+        "source": "def __init__(self) -> None:\n        self._lock = RLock()\n\n        self._db_path = os.environ.get(\n            \"ROMALA_REPOSITORY_DB_PATH\",\n            os.path.join(\n                os.path.dirname(os.path.dirname(__file__)),\n                \"storage\",\n                \"predictions.db\",\n            ),\n        )"
+      },
+      {
+        "line": 16,
+        "type": "Assign",
+        "source": "self._db_path = os.environ.get(\n            \"ROMALA_REPOSITORY_DB_PATH\",\n            os.path.join(\n                os.path.dirname(os.path.dirname(__file__)),\n                \"storage\",\n                \"predictions.db\",\n            ),\n        )"
+      },
+      {
+        "line": 16,
+        "type": "Attribute",
+        "source": "self._db_path"
+      },
+      {
+        "line": 16,
+        "type": "Call",
+        "source": "os.environ.get(\n            \"ROMALA_REPOSITORY_DB_PATH\",\n            os.path.join(\n                os.path.dirname(os.path.dirname(__file__)),\n                \"storage\",\n                \"predictions.db\",\n            ),\n        )"
+      },
+      {
+        "line": 17,
+        "type": "Constant",
+        "source": "\"ROMALA_REPOSITORY_DB_PATH\""
+      },
+      {
+        "line": 18,
+        "type": "Call",
+        "source": "os.path.join(\n                os.path.dirname(os.path.dirname(__file__)),\n                \"storage\",\n                \"predictions.db\",\n            )"
+      },
+      {
+        "line": 18,
+        "type": "Attribute",
+        "source": "os.path.join"
+      },
+      {
+        "line": 19,
+        "type": "Call",
+        "source": "os.path.dirname(os.path.dirname(__file__))"
+      },
+      {
+        "line": 20,
+        "type": "Constant",
+        "source": "\"storage\""
+      },
+      {
+        "line": 21,
+        "type": "Constant",
+        "source": "\"predictions.db\""
+      },
+      {
+        "line": 18,
+        "type": "Attribute",
+        "source": "os.path"
+      },
+      {
+        "line": 19,
+        "type": "Attribute",
+        "source": "os.path.dirname"
+      },
+      {
+        "line": 19,
+        "type": "Call",
+        "source": "os.path.dirname(__file__)"
+      },
+      {
+        "line": 19,
+        "type": "Attribute",
+        "source": "os.path"
+      },
+      {
+        "line": 19,
+        "type": "Attribute",
+        "source": "os.path.dirname"
+      },
+      {
+        "line": 19,
+        "type": "Attribute",
+        "source": "os.path"
+      }
+    ],
+    "database_string_candidates": [
+      "storage",
+      "predictions.db"
+    ],
+    "imports": [
+      {
+        "type": "from_import",
+        "source": "from __future__ import annotations"
+      },
+      {
+        "type": "import",
+        "source": "import json"
+      },
+      {
+        "type": "import",
+        "source": "import os"
+      },
+      {
+        "type": "import",
+        "source": "import sqlite3"
+      },
+      {
+        "type": "from_import",
+        "source": "from datetime import datetime, timezone"
+      },
+      {
+        "type": "from_import",
+        "source": "from threading import RLock"
+      },
+      {
+        "type": "from_import",
+        "source": "from typing import Any"
+      }
+    ],
+    "class_methods": [
+      {
+        "name": "__init__",
+        "line": 13,
+        "private": true
+      },
+      {
+        "name": "_connect",
+        "line": 25,
+        "private": true
+      },
+      {
+        "name": "_serialize",
+        "line": 31,
+        "private": true
+      },
+      {
+        "name": "_deserialize",
+        "line": 42,
+        "private": true
+      },
+      {
+        "name": "_metadata",
+        "line": 55,
+        "private": true
+      },
+      {
+        "name": "save",
+        "line": 77,
+        "private": false
+      },
+      {
+        "name": "list",
+        "line": 143,
+        "private": false
+      },
+      {
+        "name": "get_latest",
+        "line": 172,
+        "private": false
+      },
+      {
+        "name": "activate_model",
+        "line": 202,
+        "private": false
+      },
+      {
+        "name": "rollback",
+        "line": 255,
+        "private": false
+      }
+    ]
+  },
+  "monitoring_forensics": {
+    "file": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\storage\\monitoring_repository.py",
+    "class": "MonitoringRepository",
+    "constructor_arguments": [
+      "self"
+    ],
+    "constructor_source": "def __init__(self) -> None:\n        self._lock = RLock()\n\n        self._db_path = os.environ.get(\n            \"ROMALA_REPOSITORY_DB_PATH\",\n            os.path.join(\n                os.path.dirname(__file__),\n                \"predictions.db\",\n            ),\n        )",
+    "constructor_assignments": [
+      {
+        "line": 14,
+        "targets": [
+          "self._lock"
+        ],
+        "value": {
+          "call": "RLock",
+          "args": [],
+          "keywords": {}
+        },
+        "source": "self._lock = RLock()"
+      },
+      {
+        "line": 16,
+        "targets": [
+          "self._db_path"
+        ],
+        "value": {
+          "call": "os.environ.get",
+          "args": [
+            "'ROMALA_REPOSITORY_DB_PATH'",
+            {
+              "call": "os.path.join",
+              "args": [
+                {
+                  "call": "os.path.dirname",
+                  "args": [
+                    "__file__"
+                  ],
+                  "keywords": {}
+                },
+                "'predictions.db'"
+              ],
+              "keywords": {}
+            }
+          ],
+          "keywords": {}
+        },
+        "source": "self._db_path = os.environ.get(\n            \"ROMALA_REPOSITORY_DB_PATH\",\n            os.path.join(\n                os.path.dirname(__file__),\n                \"predictions.db\",\n            ),\n        )"
+      }
+    ],
+    "path_related_nodes": [
+      {
+        "line": 13,
+        "type": "FunctionDef",
+        "source": "def __init__(self) -> None:\n        self._lock = RLock()\n\n        self._db_path = os.environ.get(\n            \"ROMALA_REPOSITORY_DB_PATH\",\n            os.path.join(\n                os.path.dirname(__file__),\n                \"predictions.db\",\n            ),\n        )"
+      },
+      {
+        "line": 16,
+        "type": "Assign",
+        "source": "self._db_path = os.environ.get(\n            \"ROMALA_REPOSITORY_DB_PATH\",\n            os.path.join(\n                os.path.dirname(__file__),\n                \"predictions.db\",\n            ),\n        )"
+      },
+      {
+        "line": 16,
+        "type": "Attribute",
+        "source": "self._db_path"
+      },
+      {
+        "line": 16,
+        "type": "Call",
+        "source": "os.environ.get(\n            \"ROMALA_REPOSITORY_DB_PATH\",\n            os.path.join(\n                os.path.dirname(__file__),\n                \"predictions.db\",\n            ),\n        )"
+      },
+      {
+        "line": 17,
+        "type": "Constant",
+        "source": "\"ROMALA_REPOSITORY_DB_PATH\""
+      },
+      {
+        "line": 18,
+        "type": "Call",
+        "source": "os.path.join(\n                os.path.dirname(__file__),\n                \"predictions.db\",\n            )"
+      },
+      {
+        "line": 18,
+        "type": "Attribute",
+        "source": "os.path.join"
+      },
+      {
+        "line": 19,
+        "type": "Call",
+        "source": "os.path.dirname(__file__)"
+      },
+      {
+        "line": 20,
+        "type": "Constant",
+        "source": "\"predictions.db\""
+      },
+      {
+        "line": 18,
+        "type": "Attribute",
+        "source": "os.path"
+      },
+      {
+        "line": 19,
+        "type": "Attribute",
+        "source": "os.path.dirname"
+      },
+      {
+        "line": 19,
+        "type": "Attribute",
+        "source": "os.path"
+      }
+    ],
+    "database_string_candidates": [
+      "predictions.db"
+    ],
+    "imports": [
+      {
+        "type": "from_import",
+        "source": "from __future__ import annotations"
+      },
+      {
+        "type": "import",
+        "source": "import json"
+      },
+      {
+        "type": "import",
+        "source": "import os"
+      },
+      {
+        "type": "import",
+        "source": "import sqlite3"
+      },
+      {
+        "type": "from_import",
+        "source": "from datetime import datetime, timezone"
+      },
+      {
+        "type": "from_import",
+        "source": "from threading import RLock"
+      },
+      {
+        "type": "from_import",
+        "source": "from typing import Any"
+      }
+    ],
+    "class_methods": [
+      {
+        "name": "__init__",
+        "line": 13,
+        "private": true
+      },
+      {
+        "name": "_connect",
+        "line": 24,
+        "private": true
+      },
+      {
+        "name": "_serialize",
+        "line": 34,
+        "private": true
+      },
+      {
+        "name": "_deserialize",
+        "line": 45,
+        "private": true
+      },
+      {
+        "name": "_metadata",
+        "line": 61,
+        "private": true
+      },
+      {
+        "name": "save",
+        "line": 92,
+        "private": false
+      },
+      {
+        "name": "list",
+        "line": 171,
+        "private": false
+      },
+      {
+        "name": "get_latest",
+        "line": 203,
+        "private": false
+      }
+    ]
+  },
+  "production_module_paths": [],
+  "monitoring_module_paths": [],
+  "production_database_state": {
+    "tables": [
+      "AI_FEATURE_HISTORY",
+      "AI_FEATURE_SNAPSHOTS",
+      "repository_records",
+      "sqlite_sequence"
+    ],
+    "repository_records": 0,
+    "AI_FEATURE_HISTORY": 2128,
+    "AI_FEATURE_SNAPSHOTS": 392,
+    "integrity": "ok"
+  },
+  "hashes_after": {
+    "production_repository": "2251b1116fee71641791e2bd04be39a7e23addf9e2a3c8eb8072c2e1a9ff6620",
+    "monitoring_repository": "35cb7972277ff8334d2b6df6458da8730feb09554c5c584d5e8fb55b4778556f",
+    "promotion_manager": "8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2",
+    "monitoring_manager": "6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896",
+    "monitoring_runtime": "3268ea1e8d546d2f1a78603ee96b02d4c13fb63dbbe1f8b848d4b1c35a287d8b",
+    "monitoring_init": "d48ea09770d87d688cee59471f977a236f500feb98ace680abfdc22335da5213",
+    "database": "79a64364aee142e3c9f8dc07b7b87845b70807d532e2c4d6f0bf36e445c2c40c"
+  },
+  "completed_at": "2026-08-14T14:05:01.067622+00:00"
+}

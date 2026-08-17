@@ -1,0 +1,639 @@
+
+====================================================================================================
+ROMALA AI TRADING — P3-4.2 DURABLE SCHEMA / MIGRATION FORENSIC
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Backend root: C:\Users\Romala\algo_trading_v2\backend_v2
+Timestamp: 2026-08-14T13:39:15.142217+00:00
+MODE: READ-ONLY EVIDENCE-GATED ARCHITECTURAL AUDIT
+Production modification: NONE
+Test modification: NONE
+Database writes: NONE
+Repository runtime calls: NONE
+Pytest: NOT EXECUTED
+Broker: NOT CONNECTED
+EventBus: NOT USED
+
+====================================================================================================
+0. TARGET VALIDATION
+====================================================================================================
+[PASS] Repository exists.
+[PASS] Canonical DB exists: C:\Users\Romala\algo_trading_v2\backend_v2\storage\predictions.db
+DB SHA256=f2b4fd8100e180948fc97af4fa489b37ad0eacaf4f91701a7e40dd5dfb91efdf
+Python files available for forensic search=630
+
+====================================================================================================
+1. DATABASE INITIALIZATION / SCHEMA CREATION FORENSICS
+====================================================================================================
+PATTERN: CREATE\s+TABLE
+  occurrences=4
+  backend_v2\layer0_system\archive_manager.py:75 CREATE TABLE IF NOT EXISTS archive (
+  backend_v2\layer0_system\snapshot_manager.py:59 CREATE TABLE IF NOT EXISTS learning_snapshots (
+  backend_v2\layer4_features\feature_service.py:531 CREATE TABLE IF NOT EXISTS AI_FEATURE_HISTORY (
+  backend_v2\layer4_features\feature_service.py:540 CREATE TABLE IF NOT EXISTS AI_FEATURE_SNAPSHOTS (
+PATTERN: CREATE\s+TABLE\s+IF\s+NOT\s+EXISTS
+  occurrences=4
+  backend_v2\layer0_system\archive_manager.py:75 CREATE TABLE IF NOT EXISTS archive (
+  backend_v2\layer0_system\snapshot_manager.py:59 CREATE TABLE IF NOT EXISTS learning_snapshots (
+  backend_v2\layer4_features\feature_service.py:531 CREATE TABLE IF NOT EXISTS AI_FEATURE_HISTORY (
+  backend_v2\layer4_features\feature_service.py:540 CREATE TABLE IF NOT EXISTS AI_FEATURE_SNAPSHOTS (
+PATTERN: sqlite3\.connect
+  occurrences=15
+  backend_v2\data\feature_store.py:13 # A fresh sqlite3.connect(":memory:") returns a brand-new, empty database on
+  backend_v2\data\feature_store.py:19 _memory_connection: Optional[sqlite3.Connection] = None
+  backend_v2\data\feature_store.py:22 def connect(db_path: Optional[Path | str] = None) -> sqlite3.Connection:
+  backend_v2\data\feature_store.py:27 conn = sqlite3.connect(str(target))
+  backend_v2\data\feature_store.py:32 _memory_connection = sqlite3.connect(":memory:")
+  backend_v2\layer0\database_monitor.py:31 conn: sqlite3.Connection | None = None
+  backend_v2\layer0\database_monitor.py:33 conn = sqlite3.connect(self.db_path)
+  backend_v2\layer0_system\archive_manager.py:41 with sqlite3.connect(self.active_db_path) as conn:
+  backend_v2\layer0_system\archive_manager.py:71 with sqlite3.connect(archive_db_path) as archive_conn:
+  backend_v2\layer0_system\database_optimizer.py:21 with sqlite3.connect(self.db_path) as conn:
+  backend_v2\layer0_system\snapshot_manager.py:56 with sqlite3.connect(self.db_path) as conn:
+  backend_v2\layer0_system\storage_lifecycle_manager.py:243 with sqlite3.connect(str(db_path), timeout=0.5) as conn:
+  backend_v2\layer4_features\feature_service.py:549 def _ensure_feature_history_columns(self, conn: sqlite3.Connection) -> None:
+  backend_v2\tests\test_layer4_features.py:116 with sqlite3.connect(db_path) as conn:
+  backend_v2\tools\runtime_pipeline_diagnostic.py:776 conn = sqlite3.connect(str(db_path))
+PATTERN: \.executescript\s*\(
+  occurrences=0
+PATTERN: \.execute\s*\(
+  occurrences=50
+  backend_v2\broker\zerodha\kite_client.py:13 4. RetryPolicy.execute() — retry with exponential backoff + timeout
+  backend_v2\broker\zerodha\kite_client.py:253 result = self.retry_policy.execute(
+  backend_v2\broker\zerodha\retry_policy.py:14 result = retry_policy.execute("place_order", method, ...)
+  backend_v2\core\contracts\execution.py:40 # generated ONCE at the authoritative ``ExecutionEngine.execute()`` boundary
+  backend_v2\core\performance_timer.py:166 execution_result = execution_engine.execute(signal)
+  backend_v2\layer0\database_monitor.py:35 cur.execute("PRAGMA quick_check")
+  backend_v2\layer0_system\archive_manager.py:45 columns = [r[1] for r in cur.execute("PRAGMA table_info(predictions)")]
+  backend_v2\layer0_system\archive_manager.py:56 eligible_count = cur.execute(
+  backend_v2\layer0_system\archive_manager.py:73 archive_conn.execute(
+  backend_v2\layer0_system\archive_manager.py:83 conn.execute("BEGIN")
+  backend_v2\layer0_system\archive_manager.py:86 rows = cur.execute(
+  backend_v2\layer0_system\archive_manager.py:93 archive_conn.execute(
+  backend_v2\layer0_system\archive_manager.py:100 archive_db_archived_count = archive_conn.execute(
+  backend_v2\layer0_system\archive_manager.py:108 cur.execute(
+  backend_v2\layer0_system\database_optimizer.py:22 conn.execute("VACUUM")
+  backend_v2\layer0_system\database_optimizer.py:23 conn.execute("ANALYZE")
+  backend_v2\layer0_system\database_optimizer.py:25 conn.execute("PRAGMA optimize")
+  backend_v2\layer0_system\snapshot_manager.py:57 conn.execute(
+  backend_v2\layer0_system\snapshot_manager.py:73 conn.execute(
+  backend_v2\layer0_system\storage_lifecycle_manager.py:245 cur.execute("BEGIN IMMEDIATE")
+  backend_v2\layer4_features\feature_service.py:529 conn.execute(
+  backend_v2\layer4_features\feature_service.py:536 conn.execute("CREATE INDEX IF NOT EXISTS idx_feature_history_symbol_ts ON AI_FEATURE_HISTORY (symbol, timestamp)")
+  backend_v2\layer4_features\feature_service.py:538 conn.execute(
+  backend_v2\layer4_features\feature_service.py:552 for row in conn.execute("PRAGMA table_info(AI_FEATURE_HISTORY)").fetchall()
+  backend_v2\layer4_features\feature_service.py:559 conn.execute(f"ALTER TABLE AI_FEATURE_HISTORY ADD COLUMN {column} {column_type}")
+  backend_v2\layer4_features\feature_service.py:568 rows = conn.execute("PRAGMA table_info(AI_FEATURE_HISTORY)").fetchall()
+  backend_v2\layer4_features\feature_service.py:595 existing = conn.execute(
+  backend_v2\layer4_features\feature_service.py:601 conn.execute(
+  backend_v2\layer4_features\feature_service.py:624 conn.execute(
+  backend_v2\layer4_features\feature_service.py:630 conn.execute("DELETE FROM AI_FEATURE_HISTORY WHERE id NOT IN (SELECT id FROM AI_FEATURE_HISTORY ORDER BY id DESC LIMIT 2000)")
+  backend_v2\layer4_features\feature_service.py:638 rows = conn.execute("SELECT feature_name, weight FROM AI_MODEL_WEIGHTS").fetchall()
+  backend_v2\layer9_execution\execution_manager.py:7 ExecutionEngine.execute()
+  backend_v2\layer9_execution\execution_manager.py:174 execution = self.execution_engine.execute(payload)
+  backend_v2\qa\trading_harness.py:187 execution = engine.execute(risk_payload, quantity=2, strike=scenario.strike, expiry="2026-12-31")
+  backend_v2\tests\engines\test_execution_coordinator.py:43 result = c.execute({"symbol": "NIFTY"})
+  backend_v2\tests\engines\test_execution_coordinator.py:56 result = c.execute({"symbol": "NIFTY"})
+  backend_v2\tests\engines\test_execution_coordinator.py:80 result = c.execute({"symbol": "NIFTY"})
+  backend_v2\tests\priority6_failure\test_execution_failures.py:25 execution = engine.execute({"symbol": "NIFTY", "action": "BUY", "quantity": 1, "expiry": "2026-12-31", "strike": "22000"})
+  backend_v2\tests\priority6_failure\test_execution_failures.py:36 execution = engine.execute({"symbol": "NIFTY", "action": "BUY", "quantity": 1, "expiry": "2026-12-31", "strike": "22000"})
+  backend_v2\tests\priority6_failure\test_execution_failures.py:45 execution = engine.execute({"symbol": "NIFTY", "action": "BUY", "quantity": 1000000, "expiry": "2026-12-31", "strike": "22000"})
+  backend_v2\tests\priority6_failure\test_order_validation_failures.py:31 execution = engine.execute({"symbol": "NIFTY", "action": "BUY", "quantity": 0, "expiry": "2026-12-31", "strike": "22000"})
+  backend_v2\tests\production\production_pipeline_validator.py:296 conn.execute("SELECT 1")
+  backend_v2\tests\production\production_pipeline_validator.py:402 row = conn.execute("SELECT 1 FROM AI_FEATURE_SNAPSHOTS WHERE symbol=?", (vector.get("symbol"),)).fetchone()
+  backend_v2\tests\test_execution_metadata_integrity.py:91 direct_execution = execution_engine.execute({"symbol": symbol, "action": "BUY", "quantity": 1})
+  backend_v2\tests\test_layer4_features.py:117 row_count = conn.execute("SELECT COUNT(*) FROM AI_FEATURE_HISTORY").fetchone()[0]
+  backend_v2\tests\test_layer4_features.py:119 snapshot_count = conn.execute("SELECT COUNT(*) FROM AI_FEATURE_SNAPSHOTS").fetchone()[0]
+  backend_v2\tests\test_layer8_execution.py:53 result = engine.execute(signal_payload, quantity=2, strike="22000", expiry="2026-07-02")
+  backend_v2\tests\test_phase2c_b1_full_chain.py:187 exec_result = ExecutionEngine().execute(
+  backend_v2\tests\test_phase2c_b1_full_chain.py:201 exec_result = ExecutionEngine().execute(
+  backend_v2\tests\test_phase2c_b1_full_chain.py:230 exec_result = ExecutionEngine().execute(
+PATTERN: PRAGMA\s+user_version
+  occurrences=0
+PATTERN: PRAGMA\s+application_id
+  occurrences=0
+
+====================================================================================================
+3. EXISTING SQLITE SCHEMA
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\storage\predictions.db
+SHA256=f2b4fd8100e180948fc97af4fa489b37ad0eacaf4f91701a7e40dd5dfb91efdf
+[PASS] Read-only database connection established.
+journal_mode=delete
+user_version=0
+application_id=0
+tables=3
+  TABLE=AI_FEATURE_HISTORY
+  TABLE=AI_FEATURE_SNAPSHOTS
+  TABLE=sqlite_sequence
+
+====================================================================================================
+2. PROPOSED P3-4 TABLE NAME CONFLICT AUDIT
+====================================================================================================
+[AVAILABLE] table name not currently present: models
+  source references=30
+    backend_v2\api\compat_router.py:21 from . import mappers, models
+    backend_v2\api\compat_router.py:191 @router.get("/system/health", response_model=models.HealthResponse)
+    backend_v2\api\compat_router.py:202 @router.get("/market/feed-health", response_model=models.GenericResponse)
+    backend_v2\api\compat_router.py:206 return models.GenericResponse(ok=bool(healthy), data={})
+    backend_v2\api\compat_router.py:246 @router.get("/optionchain/{symbol}/analytics", response_model=models.OptionChainAnalyticsResponse)
+    backend_v2\api\compat_router.py:256 @router.get("/signals/{symbol}", response_model=models.SignalsResponse)
+    backend_v2\api\compat_router.py:266 @router.post("/scanner/{scanner_id}/start", response_model=models.ScannerControlResponse)
+    backend_v2\api\compat_router.py:276 @router.post("/scanner/{scanner_id}/stop", response_model=models.ScannerControlResponse)
+    backend_v2\api\compat_router.py:286 @router.get("/ai/patterns", response_model=models.AiPatternsResponse)
+    backend_v2\api\compat_router.py:296 @router.get("/broker/profile", response_model=models.BrokerProfileResponse)
+    backend_v2\api\compat_router.py:306 @router.get("/positions", response_model=models.PositionsResponse)
+    backend_v2\api\compat_router.py:316 @router.get("/holdings", response_model=models.HoldingsResponse)
+    backend_v2\api\dashboard_router.py:11 from backend_v2.api.models import DashboardHeaderResponse, AnalyticsResponse
+    backend_v2\api\mappers.py:5 from . import dashboard_utils, models
+    backend_v2\api\mappers.py:8 def map_health(status: str, components: Dict[str, Any] | None = None) -> models.HealthResponse:
+    backend_v2\api\mappers.py:9 return models.HealthResponse(status=status, components=components)
+    backend_v2\api\mappers.py:12 def map_option_chain(symbol: str, analytics: Dict[str, Any]) -> models.OptionChainAnalyticsResponse:
+    backend_v2\api\mappers.py:13 return models.OptionChainAnalyticsResponse(symbol=symbol, analytics=analytics)
+    backend_v2\api\mappers.py:16 def map_signals(raw_signals: List[Dict[str, Any]]) -> models.SignalsResponse:
+    backend_v2\api\mappers.py:20 items.append(models.SignalItem(
+    backend_v2\api\mappers.py:27 return models.SignalsResponse(signals=items)
+    backend_v2\api\mappers.py:30 def map_scanner_status(status: str, message: str | None = None) -> models.ScannerControlResponse:
+    backend_v2\api\mappers.py:31 return models.ScannerControlResponse(status=status, message=message)
+    backend_v2\api\mappers.py:34 def map_ai_patterns(raw: List[Dict[str, Any]]) -> models.AiPatternsResponse:
+    backend_v2\api\mappers.py:35 return models.AiPatternsResponse(patterns=raw)
+    backend_v2\api\mappers.py:38 def map_broker_profile(raw: Dict[str, Any]) -> models.BrokerProfileResponse:
+    backend_v2\api\mappers.py:39 return models.BrokerProfileResponse(profile=raw)
+    backend_v2\api\mappers.py:54 def map_positions(raw: Any) -> models.PositionsResponse:
+    backend_v2\api\mappers.py:55 return models.PositionsResponse(positions=_normalize_list_payload(raw))
+    backend_v2\api\mappers.py:58 def map_holdings(raw: Any) -> models.HoldingsResponse:
+[AVAILABLE] table name not currently present: model_versions
+  source references=0
+[AVAILABLE] table name not currently present: active_model
+  source references=23
+    backend_v2\layer14_learning\learning_manager.py:77 active_model = self.version_manager.get_active_version()
+    backend_v2\layer14_learning\learning_manager.py:79 self.repository.save("AI_MODEL_HISTORY", {"active_model": active_model})
+    backend_v2\layer14_learning\learning_manager.py:85 "active_model": active_model,
+    backend_v2\layer14_learning\learning_manager.py:121 active_model = self.version_manager.get_active_version() if self.version_manager else None
+    backend_v2\layer14_learning\learning_manager.py:128 "active_model": active_model,
+    backend_v2\layer15_governance\governance_manager.py:42 "active_model": self.model_registry.get_active_model(),
+    backend_v2\layer15_governance\governance_manager.py:72 active_model = getattr(self.model_registry, "get_active_model", lambda: None)()
+    backend_v2\layer15_governance\governance_manager.py:73 if active_model is None:
+    backend_v2\layer15_governance\governance_manager.py:75 return [{"id": active_model.get("version") or "active", "weight": 1.0, "model": active_model}]
+    backend_v2\layer22_promotion\production_repository.py:14 "ACTIVE_MODEL": [],
+    backend_v2\layer22_promotion\production_repository.py:44 self._storage.setdefault("ACTIVE_MODEL", []).append(m)
+    backend_v2\layer22_promotion\production_repository.py:48 self._storage.setdefault("ACTIVE_MODEL", []).append(latest)
+    backend_v2\layer22_promotion\production_repository.py:59 self._storage.setdefault("ACTIVE_MODEL", []).append(m)
+    backend_v2\layer22_promotion\promotion_manager.py:40 active = self._repo.get_latest("ACTIVE_MODEL") or {"summary": {"samples": len(historical)}}
+    backend_v2\layer22_promotion\promotion_manager.py:49 self._repo.save("ACTIVE_MODEL", {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "candidate": candidate})
+    backend_v2\services\learning_service.py:295 if "version" in payload or "active_model" in payload:
+    backend_v2\services\learning_service.py:332 or self._model_update.get("active_model")
+    backend_v2\services\learning_service.py:687 or self._model_update.get("active_model")
+    backend_v2\tests\test_layer14_learning.py:48 assert published[0]["active_model"]["version"] == "v1"
+    backend_v2\tests\test_layer22_promotion.py:52 latest = repo.get_latest("ACTIVE_MODEL")
+    backend_v2\tests\test_layer22_promotion.py:75 latest = repo.get_latest("ACTIVE_MODEL")
+    backend_v2\tests\test_learning_runtime_validation.py:68 {"version": "v2", "active_model": {"version": "v2"}},
+    backend_v2\tests\test_shadow_trading.py:152 assert promotion_repository.get_latest("ACTIVE_MODEL") is not None
+[AVAILABLE] table name not currently present: promotion_history
+  source references=3
+    backend_v2\layer22_promotion\production_repository.py:16 "PROMOTION_HISTORY": [],
+    backend_v2\layer22_promotion\promotion_manager.py:50 self._repo.save("PROMOTION_HISTORY", {"action": "promote", "model": candidate})
+    backend_v2\layer22_promotion\promotion_manager.py:59 self._repo.save("PROMOTION_HISTORY", {"action": "reject", "model": candidate, "decision": decision})
+[AVAILABLE] table name not currently present: rollback_history
+  source references=2
+    backend_v2\layer22_promotion\production_repository.py:17 "ROLLBACK_HISTORY": [],
+    backend_v2\layer22_promotion\production_repository.py:60 self._storage.setdefault("ROLLBACK_HISTORY", []).append({"action": "rollback", "version": version_id})
+[AVAILABLE] table name not currently present: ai_metrics
+  source references=2
+    backend_v2\layer23_monitoring\monitoring_manager.py:80 return "AI_METRICS"
+    backend_v2\tests\test_layer23_monitoring.py:69 assert repo.list("AI_METRICS")
+[AVAILABLE] table name not currently present: monitoring_events
+  source references=1
+    backend_v2\layer23_monitoring\monitoring_manager.py:83 return "MONITORING_EVENTS"
+
+====================================================================================================
+4. EXISTING COLUMN / SERIALIZATION PATTERN
+====================================================================================================
+
+[TABLE] AI_FEATURE_HISTORY
+  column=id type=INTEGER pk=1 notnull=0 default=None
+  column=timestamp type=TEXT pk=0 notnull=0 default=None
+  column=symbol type=TEXT pk=0 notnull=0 default=None
+  column=underlying type=TEXT pk=0 notnull=0 default=None
+  column=option_type type=TEXT pk=0 notnull=0 default=None
+  column=strike type=REAL pk=0 notnull=0 default=None
+  column=spot type=REAL pk=0 notnull=0 default=None
+  column=expiry type=TEXT pk=0 notnull=0 default=None
+  column=regime type=TEXT pk=0 notnull=0 default=None
+  column=features_json type=TEXT pk=0 notnull=0 default=None
+  column=normalized_json type=TEXT pk=0 notnull=0 default=None
+  column=quality_json type=TEXT pk=0 notnull=0 default=None
+  column=drift_json type=TEXT pk=0 notnull=0 default=None
+  column=contribution_breakdown_json type=TEXT pk=0 notnull=0 default=None
+  column=detailed_explanation_json type=TEXT pk=0 notnull=0 default=None
+
+[TABLE] AI_FEATURE_SNAPSHOTS
+  column=symbol type=TEXT pk=1 notnull=0 default=None
+  column=latest_json type=TEXT pk=0 notnull=0 default=None
+  column=updated_at type=TEXT pk=0 notnull=0 default=None
+
+[TABLE] sqlite_sequence
+  column=name type= pk=0 notnull=0 default=None
+  column=seq type= pk=0 notnull=0 default=None
+
+====================================================================================================
+5. TRANSACTION / LOCKING PATTERN FORENSICS
+====================================================================================================
+\bBEGIN\b: 5 occurrence(s)
+  backend_v2\core\dependencies.py:1464 the EventBus subscriptions begin before the first request. This provider
+  backend_v2\core\dependencies.py:1481 the EventBus subscriptions begin before the first request. This provider
+  backend_v2\layer0_system\archive_manager.py:83 conn.execute("BEGIN")
+  backend_v2\layer0_system\storage_lifecycle_manager.py:245 cur.execute("BEGIN IMMEDIATE")
+  backend_v2\layer15_governance\engine_contract.py:75 """Begin running. READY -> RUNNING."""
+\bBEGIN\s+TRANSACTION\b: 0 occurrence(s)
+\bCOMMIT\b: 7 occurrence(s)
+  backend_v2\layer0_system\archive_manager.py:116 conn.commit()
+  backend_v2\layer0_system\archive_manager.py:117 archive_conn.commit()
+  backend_v2\layer0_system\database_optimizer.py:29 conn.commit()
+  backend_v2\layer0_system\snapshot_manager.py:97 conn.commit()
+  backend_v2\layer4_features\feature_service.py:547 conn.commit()
+  backend_v2\layer4_features\feature_service.py:632 conn.commit()
+  backend_v2\tools\runtime_pipeline_diagnostic.py:147 # Git branch / commit hash (best-effort)
+\bROLLBACK\b: 50 occurrence(s)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:48 "✅ Stopped deferred runtime during rollback: %s",
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:53 "Failed to stop deferred runtime during rollback: %s",
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:215 # Rollback all layers that were successfully initialized
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:246 """Rollback layers in reverse order."""
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:250 pass  # nothing to rollback
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:299 logger.exception(f"Failed to rollback {layer_name}")
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1532 # Shutdown methods (for rollback)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:48 "✅ Stopped deferred runtime during rollback: %s",
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:53 "Failed to stop deferred runtime during rollback: %s",
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:215 # Rollback all layers that were successfully initialized
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:246 """Rollback layers in reverse order."""
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:250 pass  # nothing to rollback
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:299 logger.exception(f"Failed to rollback {layer_name}")
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1532 # Shutdown methods (for rollback)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:48 "✅ Stopped deferred runtime during rollback: %s",
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:53 "Failed to stop deferred runtime during rollback: %s",
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:215 # Rollback all layers that were successfully initialized
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:246 """Rollback layers in reverse order."""
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:250 pass  # nothing to rollback
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:299 logger.exception(f"Failed to rollback {layer_name}")
+\.commit\s*\(: 6 occurrence(s)
+  backend_v2\layer0_system\archive_manager.py:116 conn.commit()
+  backend_v2\layer0_system\archive_manager.py:117 archive_conn.commit()
+  backend_v2\layer0_system\database_optimizer.py:29 conn.commit()
+  backend_v2\layer0_system\snapshot_manager.py:97 conn.commit()
+  backend_v2\layer4_features\feature_service.py:547 conn.commit()
+  backend_v2\layer4_features\feature_service.py:632 conn.commit()
+\.rollback\s*\(: 5 occurrence(s)
+  backend_v2\layer0_system\archive_manager.py:119 conn.rollback()
+  backend_v2\layer0_system\archive_manager.py:120 archive_conn.rollback()
+  backend_v2\layer0_system\storage_lifecycle_manager.py:246 conn.rollback()
+  backend_v2\layer13_library\library_manager.py:41 result = self.versioning.rollback(version)
+  backend_v2\layer22_promotion\promotion_manager.py:63 res = self._repo.rollback(version_id)
+RLock\s*\(: 50 occurrence(s)
+  backend_v2\broker\zerodha\circuit_breaker.py:78 self._lock = RLock()
+  backend_v2\broker\zerodha\execution_audit.py:21 _LOCK = RLock()
+  backend_v2\broker\zerodha\order_deduplicator.py:41 self._lock = RLock()
+  backend_v2\broker\zerodha\rate_limiter.py:89 self._lock = RLock()
+  backend_v2\broker\zerodha\retry_policy.py:79 self._lock = RLock()
+  backend_v2\core\dependency_container.py:28 self._lock = threading.RLock()
+  backend_v2\engines\circuit_breaker.py:37 self._lock = threading.RLock()
+  backend_v2\engines\metrics.py:23 self._lock = threading.RLock()
+  backend_v2\engines\scheduler.py:63 self._lock = threading.RLock()
+  backend_v2\eventbus\dead_letter.py:18 self._lock = threading.RLock()
+  backend_v2\eventbus\event_store.py:27 self._lock = threading.RLock()
+  backend_v2\eventbus\idempotency.py:25 self._lock = threading.RLock()
+  backend_v2\eventbus\metrics.py:19 self._lock = threading.RLock()
+  backend_v2\eventbus\ordering.py:24 self._lock = threading.RLock()
+  backend_v2\eventbus\snapshot.py:20 self._lock = threading.RLock()
+  backend_v2\eventbus\subscriptions.py:24 self._lock = threading.RLock()
+  backend_v2\layer10_outcomes\outcome_evaluator.py:79 self._lock = RLock()
+  backend_v2\layer10_outcomes\outcome_manager.py:33 self._lock = RLock()
+  backend_v2\layer10_outcomes\prediction_lifecycle_manager.py:51 self._lock = RLock()
+  backend_v2\layer10_outcomes\prediction_tracker.py:14 self._lock = RLock()
+threading\.Lock: 7 occurrence(s)
+  backend_v2\core\application_lifecycle.py:18 self._lock = threading.Lock()
+  backend_v2\core\trace_id_service.py:32 self._lock = threading.Lock()
+  backend_v2\layer1_market\market_feed.py:121 self._state_lock = threading.Lock()
+  backend_v2\layer1_market\market_feed.py:122 self._reconnect_lock = threading.Lock()
+  backend_v2\layer1_market\market_feed.py:125 self._subscriptions_lock = threading.Lock()
+  backend_v2\services\broker_account_service.py:57 self._lock = threading.Lock()
+  backend_v2\utils\index_tick_logger.py:8 _lock = threading.Lock()
+sqlite3\.connect: 15 occurrence(s)
+  backend_v2\data\feature_store.py:13 # A fresh sqlite3.connect(":memory:") returns a brand-new, empty database on
+  backend_v2\data\feature_store.py:19 _memory_connection: Optional[sqlite3.Connection] = None
+  backend_v2\data\feature_store.py:22 def connect(db_path: Optional[Path | str] = None) -> sqlite3.Connection:
+  backend_v2\data\feature_store.py:27 conn = sqlite3.connect(str(target))
+  backend_v2\data\feature_store.py:32 _memory_connection = sqlite3.connect(":memory:")
+  backend_v2\layer0\database_monitor.py:31 conn: sqlite3.Connection | None = None
+  backend_v2\layer0\database_monitor.py:33 conn = sqlite3.connect(self.db_path)
+  backend_v2\layer0_system\archive_manager.py:41 with sqlite3.connect(self.active_db_path) as conn:
+  backend_v2\layer0_system\archive_manager.py:71 with sqlite3.connect(archive_db_path) as archive_conn:
+  backend_v2\layer0_system\database_optimizer.py:21 with sqlite3.connect(self.db_path) as conn:
+  backend_v2\layer0_system\snapshot_manager.py:56 with sqlite3.connect(self.db_path) as conn:
+  backend_v2\layer0_system\storage_lifecycle_manager.py:243 with sqlite3.connect(str(db_path), timeout=0.5) as conn:
+  backend_v2\layer4_features\feature_service.py:549 def _ensure_feature_history_columns(self, conn: sqlite3.Connection) -> None:
+  backend_v2\tests\test_layer4_features.py:116 with sqlite3.connect(db_path) as conn:
+  backend_v2\tools\runtime_pipeline_diagnostic.py:776 conn = sqlite3.connect(str(db_path))
+
+====================================================================================================
+6. STORAGE LIFECYCLE / RETENTION FORENSICS
+====================================================================================================
+PATTERN=\bretention\b occurrences=6
+  backend_v2\layer0_system\retention_manager.py:14 """Apply retention rules. Never delete without archive."""
+  backend_v2\layer0_system\retention_manager.py:47 return StageResult(True, f"Retention applied; moved={moved}", duration_seconds=time.perf_counter() - t0)
+  backend_v2\layer0_system\retention_manager.py:49 return StageResult(False, f"Retention failed: {exc}", duration_seconds=time.perf_counter() - t0)
+  backend_v2\layer0_system\storage_lifecycle_manager.py:134 logger.info("[StorageLifecycle] Starting RETENTION")
+  backend_v2\layer0_system\storage_lifecycle_manager.py:137 self._log_skipped(f"Retention failed; aborting: {retention_result.message}")
+  backend_v2\layer0_system\storage_lifecycle_manager.py:299 "retention": retention_result.message,
+PATTERN=\barchive\b occurrences=28
+  backend_v2\api\signal_mapper.py:112 Archive contract.
+  backend_v2\api\signal_mapper.py:116 "archive": [map_signal(item) for item in (history or [])]
+  backend_v2\core\constants.py:7 BACKEND_ROOT = PROJECT_ROOT / "archive" / "backend_legacy"
+  backend_v2\layer0\configuration_validator.py:24 config_path = self.project_root / "archive" / "backend_legacy" / "config" / "startup.json"
+  backend_v2\layer0\database_monitor.py:18 self.db_path = db_path or (PROJECT_ROOT / "archive" / "backend_legacy" / "storage" / "predictions.db")
+  backend_v2\layer0_system\archive_manager.py:15 """Archive historical prediction data into monthly SQLite DBs."""
+  backend_v2\layer0_system\archive_manager.py:25 self.archive_dir = Path(archive_dir or "backend/storage/archive")
+  backend_v2\layer0_system\archive_manager.py:64 # compute archive DB for month of record date (monthly partition)
+  backend_v2\layer0_system\archive_manager.py:65 # For safety and simplicity: archive by inserting whole eligible set into current month archive DB.
+  backend_v2\layer0_system\archive_manager.py:72 # Ensure archive table exists
+  backend_v2\layer0_system\archive_manager.py:75 CREATE TABLE IF NOT EXISTS archive (
+  backend_v2\layer0_system\archive_manager.py:94 "INSERT INTO archive (payload) VALUES (?)",
+  backend_v2\layer0_system\archive_manager.py:101 "SELECT COUNT(*) FROM archive"
+  backend_v2\layer0_system\retention_manager.py:14 """Apply retention rules. Never delete without archive."""
+  backend_v2\layer0_system\retention_manager.py:24 self.archive_root = Path("backend/storage/archive")
+  backend_v2\layer0_system\retention_manager.py:29 # Move archive DBs older than 2 years to cold_storage
+  backend_v2\layer0_system\storage_lifecycle_manager.py:122 logger.info("[StorageLifecycle] Starting ARCHIVE")
+  backend_v2\layer0_system\storage_lifecycle_manager.py:125 self._log_skipped(f"Archive failed; aborting: {archive_result.message}")
+  backend_v2\layer0_system\storage_lifecycle_manager.py:268 archive_dir = Path("backend/storage/archive")
+  backend_v2\layer0_system\storage_lifecycle_manager.py:297 "archive": archive_result.message,
+PATTERN=\bsnapshot\b occurrences=50
+  backend_v2\api\compat_router.py:104 if feed_status and feed_status in ("LIVE", "REST", "SNAPSHOT"):
+  backend_v2\api\compat_router.py:109 source = "SNAPSHOT"
+  backend_v2\api\compat_router.py:148 # LIVE_QUOTES → REST Quote → Snapshot → None
+  backend_v2\api\dashboard_router.py:41 Uses MarketStatusService (hybrid: LIVE_QUOTES → REST → Snapshot) for all
+  backend_v2\api\debug_router.py:270 source_hint = "SNAPSHOT"
+  backend_v2\api\market_intelligence_mapper.py:46 def _map_array(snapshot: dict[str, Any], key: str) -> list[dict[str, Any]]:
+  backend_v2\api\market_intelligence_mapper.py:47 """Map a wrapper snapshot's inner list to a flat camelCase array."""
+  backend_v2\api\market_intelligence_mapper.py:48 items = snapshot.get(key, []) if isinstance(snapshot, dict) else []
+  backend_v2\api\market_intelligence_mapper.py:70 SectorRotationEngine produces a wrapper snapshot with a ``sectors`` list.
+  backend_v2\api\monitoring_router.py:170 snapshot = service_registry_snapshot()
+  backend_v2\api\monitoring_router.py:171 services = snapshot.get("services", {})
+  backend_v2\api\monitoring_router.py:232 snapshot = service_registry_snapshot()
+  backend_v2\api\monitoring_router.py:233 services = snapshot.get("services", {})
+  backend_v2\api\monitoring_router.py:310 snapshot = service_registry_snapshot()
+  backend_v2\api\monitoring_router.py:311 services = snapshot.get("services", {})
+  backend_v2\api\monitoring_router.py:406 snapshot = event_bus_snapshot()
+  backend_v2\api\monitoring_router.py:407 eb_health = snapshot.get("health", {})
+  backend_v2\api\monitoring_router.py:408 queue_depth = snapshot.get("queue_size", 0)
+  backend_v2\api\monitoring_router.py:413 "publishedEvents": snapshot.get("processed_events", 0),
+  backend_v2\api\monitoring_router.py:414 "consumedEvents": snapshot.get("processed_events", 0),
+PATTERN=\bcleanup\b occurrences=12
+  backend_v2\core\application.py:121 # Schedule periodic cleanup of stale quotes (every 60 seconds)
+  backend_v2\layer19_capital\capital_orchestrator.py:27 intentionally deferred until a later cleanup phase. Do NOT use this module
+  backend_v2\layer1_market\market_state.py:550 # Layer 1 -- Stale Quote Cleanup
+  backend_v2\layer3_optionchain\analytics_service.py:61 no live data (e.g. market closed, WebSocket disconnected, stale cleanup).
+  backend_v2\layer3_optionchain\analytics_service.py:63 so it survives stale cleanup.
+  backend_v2\layer4_features\chain_aggregate.py:30 # Centralized normalization / threshold constants (magic-number cleanup).
+  backend_v2\layer8_risk\capital_manager.py:23 intentionally deferred until a later cleanup phase. Do NOT use this module
+  backend_v2\layer8_risk\position_sizer.py:22 intentionally deferred until a later cleanup phase. Do NOT use this module
+  backend_v2\layer8_risk\risk_runtime.py:25 intentionally deferred until a later cleanup phase. Do NOT use this module
+  backend_v2\tests\priority6_failure\base_failure_test.py:51 # best-effort cleanup: restore injector backups
+  backend_v2\tests\priority9_cleanup\cleanup_assertions.py:45 assert name not in alive_names, f"Thread '{name}' should not be alive after cleanup"
+  backend_v2\tools\runtime_diagnostics\runtime_candidate_trace.py:198 # Cleanup old report for deterministic runs
+PATTERN=\bpurge\b occurrences=0
+PATTERN=\bvacuum\b occurrences=3
+  backend_v2\layer0_system\database_optimizer.py:22 conn.execute("VACUUM")
+  backend_v2\layer0_system\database_optimizer.py:34 f"VACUUM/ANALYZE complete; reclaimed={reclaimed} bytes",
+  backend_v2\layer0_system\storage_lifecycle_manager.py:142 logger.info("[StorageLifecycle] Starting VACUUM")
+PATTERN=\bdelete\b occurrences=7
+  backend_v2\broker\zerodha\session_manager.py:85 """Delete the session file if it exists."""
+  backend_v2\core\runtime_mode.py:16 - We never delete code. We gate via runtime mode so services remain
+  backend_v2\layer0_system\archive_manager.py:107 # delete only after successful insert
+  backend_v2\layer0_system\archive_manager.py:109 f"DELETE FROM predictions WHERE DATE({date_col}) < DATE('now','-{self.predictions_days} days')"
+  backend_v2\layer0_system\compression_manager.py:59 # delete only after gzip verification
+  backend_v2\layer0_system\retention_manager.py:14 """Apply retention rules. Never delete without archive."""
+  backend_v2\layer4_features\feature_service.py:630 conn.execute("DELETE FROM AI_FEATURE_HISTORY WHERE id NOT IN (SELECT id FROM AI_FEATURE_HISTORY ORDER BY id DESC LIMIT 2000)")
+PATTERN=storage_lifecycle occurrences=50
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:305 from backend_v2.layer0_system.storage_lifecycle_manager import StorageLifecycleManager
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:306 storage_lifecycle_manager = StorageLifecycleManager()
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:307 self.service_registry.register("storage_lifecycle_manager", storage_lifecycle_manager)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:308 self.dependency_container.register("storage_lifecycle_manager", storage_lifecycle_manager)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:305 from backend_v2.layer0_system.storage_lifecycle_manager import StorageLifecycleManager
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:306 storage_lifecycle_manager = StorageLifecycleManager()
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:307 self.service_registry.register("storage_lifecycle_manager", storage_lifecycle_manager)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:308 self.dependency_container.register("storage_lifecycle_manager", storage_lifecycle_manager)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:305 from backend_v2.layer0_system.storage_lifecycle_manager import StorageLifecycleManager
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:306 storage_lifecycle_manager = StorageLifecycleManager()
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:307 self.service_registry.register("storage_lifecycle_manager", storage_lifecycle_manager)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:308 self.dependency_container.register("storage_lifecycle_manager", storage_lifecycle_manager)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:305 from backend_v2.layer0_system.storage_lifecycle_manager import StorageLifecycleManager
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:306 storage_lifecycle_manager = StorageLifecycleManager()
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:307 self.service_registry.register("storage_lifecycle_manager", storage_lifecycle_manager)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:308 self.dependency_container.register("storage_lifecycle_manager", storage_lifecycle_manager)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:305 from backend_v2.layer0_system.storage_lifecycle_manager import StorageLifecycleManager
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:306 storage_lifecycle_manager = StorageLifecycleManager()
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:307 self.service_registry.register("storage_lifecycle_manager", storage_lifecycle_manager)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:308 self.dependency_container.register("storage_lifecycle_manager", storage_lifecycle_manager)
+PATTERN=retention_manager occurrences=3
+  backend_v2\layer0_system\storage_lifecycle_manager.py:14 from backend_v2.layer0_system.retention_manager import RetentionManager
+  backend_v2\layer0_system\storage_lifecycle_manager.py:49 self.retention_manager = RetentionManager(archive_years=self.archive_years)
+  backend_v2\layer0_system\storage_lifecycle_manager.py:135 retention_result = self.retention_manager.apply_retention()
+
+====================================================================================================
+7. DATABASE MIGRATION / VERSIONING INFRASTRUCTURE
+====================================================================================================
+PATTERN=\bmigration\b occurrences=5
+  backend_v2\layer12_patterns\feature_pattern_adapter.py:14 - Future migration to PatternDiscovery/PatternLibrary must preserve
+  backend_v2\layer4_features\feature_engine.py:18 and future migration to a WeightRegistry / PatternLibrary.
+  backend_v2\layer4_features\feature_service.py:564 logger.info("AI_FEATURE_HISTORY schema migration added columns: %s", ", ".join(added))
+  backend_v2\layer4_features\market_state_store.py:3 Stage 1 (state-isolation migration):
+  backend_v2\tests\test_instrument_service_migration.py:1 """Regression tests for the native backend_v2 InstrumentService migration.
+PATTERN=\bmigrations\b occurrences=0
+PATTERN=\bschema_version\b occurrences=16
+  backend_v2\eventbus\envelope.py:31 schema_version    - canonical schema registry version the payload conforms to
+  backend_v2\eventbus\envelope.py:44 schema_version: str = "1"
+  backend_v2\eventbus\envelope.py:65 "schema_version": self.schema_version,
+  backend_v2\eventbus\envelope.py:81 schema_version=data.get("schema_version", "1"),
+  backend_v2\eventbus\envelope.py:99 schema_version: str = "1",
+  backend_v2\eventbus\envelope.py:108 schema_version=schema_version,
+  backend_v2\layer4_features\feature_contract.py:1844 "version": SCHEMA_VERSION,
+  backend_v2\layer4_features\feature_contract.py:2123 SCHEMA_VERSION = "2.0"
+  backend_v2\layer4_features\feature_contract.py:2139 "version": SCHEMA_VERSION,
+  backend_v2\layer4_features\feature_contract.py:2269 "SCHEMA_VERSION",
+  backend_v2\layer4_features\feature_service.py:21 SCHEMA_VERSION,
+  backend_v2\layer4_features\feature_service.py:497 "contract_version": SCHEMA_VERSION,
+  backend_v2\layer4_features\feature_service.py:582 "schema_version": AI_FEATURE_HISTORY_SCHEMA_VERSION,
+  backend_v2\tests\eventbus\test_event_envelope.py:25 assert env.schema_version == "1"
+  backend_v2\tests\production\production_pipeline_validator.py:47 SCHEMA_VERSION,
+  backend_v2\tests\production\production_pipeline_validator.py:325 if contract["version"] != SCHEMA_VERSION:
+PATTERN=\buser_version\b occurrences=0
+PATTERN=\bversion_table\b occurrences=0
+PATTERN=\bupgrade\b occurrences=2
+  backend_v2\tools\live_engine_verification.py:103 "Upgrade: websocket\r\n"
+  backend_v2\tools\live_engine_verification.py:104 "Connection: Upgrade\r\n"
+PATTERN=\bdowngrade\b occurrences=0
+PATTERN=\balembic\b occurrences=0
+
+====================================================================================================
+8. DATABASE PATH OWNERSHIP
+====================================================================================================
+PATTERN=predictions\.db occurrences=15
+  backend_v2\data\feature_store.py:11 DB_PATH = PROJECT_ROOT / "backend_v2" / "storage" / "predictions.db"
+  backend_v2\layer0\database_monitor.py:18 self.db_path = db_path or (PROJECT_ROOT / "archive" / "backend_legacy" / "storage" / "predictions.db")
+  backend_v2\layer0_system\archive_manager.py:24 self.active_db_path = Path(active_db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\database_optimizer.py:12 self.db_path = Path(db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\snapshot_manager.py:17 self.db_path = Path(db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\storage_lifecycle_manager.py:239 db_path = Path("backend/storage/predictions.db")
+  backend_v2\layer0_system\storage_lifecycle_manager.py:267 active_db = Path("backend/storage/predictions.db")
+  backend_v2\tests\production\production_pipeline_validator.py:282 # Must point to backend_v2/storage/predictions.db
+  backend_v2\tests\production\production_pipeline_validator.py:285 if not str(db_path.resolve()).lower().endswith(("predictions.db", "predictions.sqlite")):
+  backend_v2\tests\production\production_pipeline_validator.py:286 errors.append(f"DB_PATH does not end with predictions.db: {db_path}")
+  backend_v2\tests\production\production_pipeline_validator.py:302 result.details["expected_prefix"] = "backend_v2/storage/predictions.db"
+  backend_v2\tools\runtime_pipeline_diagnostic.py:754 WORKSPACE_ROOT / "storage" / "predictions.db",
+  backend_v2\tools\runtime_pipeline_diagnostic.py:755 WORKSPACE_ROOT / "archive" / "backend_legacy" / "storage" / "predictions.db",
+  backend_v2\tools\runtime_pipeline_diagnostic.py:757 WORKSPACE_ROOT / "archive" / "backend_legacy" / "storage" / "predictions.db",
+  backend_v2\tools\runtime_pipeline_diagnostic.py:758 WORKSPACE_ROOT / "backend_v2" / "storage" / "predictions.db",
+PATTERN=DB_PATH occurrences=70
+  backend_v2\data\feature_store.py:11 DB_PATH = PROJECT_ROOT / "backend_v2" / "storage" / "predictions.db"
+  backend_v2\data\feature_store.py:17 # File-based DB_PATH is unaffected (never memoised), so production behaviour is
+  backend_v2\data\feature_store.py:22 def connect(db_path: Optional[Path | str] = None) -> sqlite3.Connection:
+  backend_v2\data\feature_store.py:24 if db_path is None or str(db_path) != ":memory:":
+  backend_v2\data\feature_store.py:25 target = Path(db_path) if db_path is not None else DB_PATH
+  backend_v2\layer0\database_monitor.py:17 def __init__(self, db_path: Path | None = None) -> None:
+  backend_v2\layer0\database_monitor.py:18 self.db_path = db_path or (PROJECT_ROOT / "archive" / "backend_legacy" / "storage" / "predictions.db")
+  backend_v2\layer0\database_monitor.py:26 if not self.db_path.exists():
+  backend_v2\layer0\database_monitor.py:33 conn = sqlite3.connect(self.db_path)
+  backend_v2\layer0\database_monitor.py:41 result.update({"status": LayerStatus.READY.value, "path": str(self.db_path)})
+  backend_v2\layer0_system\archive_manager.py:19 active_db_path: str | None = None,
+  backend_v2\layer0_system\archive_manager.py:24 self.active_db_path = Path(active_db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\archive_manager.py:33 if not self.active_db_path.exists():
+  backend_v2\layer0_system\archive_manager.py:34 return StageResult(False, f"Active predictions DB missing: {self.active_db_path}", duration_seconds=time.perf_counter() - t0)
+  backend_v2\layer0_system\archive_manager.py:41 with sqlite3.connect(self.active_db_path) as conn:
+  backend_v2\layer0_system\archive_manager.py:68 archive_db_path = self.archive_dir / f"predictions_{datetime.utcnow().strftime('%Y_%m')}.db"
+  backend_v2\layer0_system\archive_manager.py:69 archive_db_path.parent.mkdir(parents=True, exist_ok=True)
+  backend_v2\layer0_system\archive_manager.py:71 with sqlite3.connect(archive_db_path) as archive_conn:
+  backend_v2\layer0_system\database_optimizer.py:11 def __init__(self, db_path: str | None = None) -> None:
+  backend_v2\layer0_system\database_optimizer.py:12 self.db_path = Path(db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\database_optimizer.py:17 if not self.db_path.exists():
+  backend_v2\layer0_system\database_optimizer.py:18 return StageResult(False, f"DB missing: {self.db_path}", duration_seconds=time.perf_counter() - t0)
+  backend_v2\layer0_system\database_optimizer.py:20 before = self.db_path.stat().st_size
+  backend_v2\layer0_system\database_optimizer.py:21 with sqlite3.connect(self.db_path) as conn:
+  backend_v2\layer0_system\database_optimizer.py:30 after = self.db_path.stat().st_size
+  backend_v2\layer0_system\snapshot_manager.py:16 def __init__(self, db_path: str | None = None) -> None:
+  backend_v2\layer0_system\snapshot_manager.py:17 self.db_path = Path(db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\snapshot_manager.py:50 self.db_path.parent.mkdir(parents=True, exist_ok=True)
+  backend_v2\layer0_system\snapshot_manager.py:51 if not self.db_path.exists():
+  backend_v2\layer0_system\snapshot_manager.py:54 return StageResult(False, f"Database for snapshots not found: {self.db_path}", duration_seconds=time.perf_counter() - t0)
+PATTERN=db_path occurrences=70
+  backend_v2\data\feature_store.py:11 DB_PATH = PROJECT_ROOT / "backend_v2" / "storage" / "predictions.db"
+  backend_v2\data\feature_store.py:17 # File-based DB_PATH is unaffected (never memoised), so production behaviour is
+  backend_v2\data\feature_store.py:22 def connect(db_path: Optional[Path | str] = None) -> sqlite3.Connection:
+  backend_v2\data\feature_store.py:24 if db_path is None or str(db_path) != ":memory:":
+  backend_v2\data\feature_store.py:25 target = Path(db_path) if db_path is not None else DB_PATH
+  backend_v2\layer0\database_monitor.py:17 def __init__(self, db_path: Path | None = None) -> None:
+  backend_v2\layer0\database_monitor.py:18 self.db_path = db_path or (PROJECT_ROOT / "archive" / "backend_legacy" / "storage" / "predictions.db")
+  backend_v2\layer0\database_monitor.py:26 if not self.db_path.exists():
+  backend_v2\layer0\database_monitor.py:33 conn = sqlite3.connect(self.db_path)
+  backend_v2\layer0\database_monitor.py:41 result.update({"status": LayerStatus.READY.value, "path": str(self.db_path)})
+  backend_v2\layer0_system\archive_manager.py:19 active_db_path: str | None = None,
+  backend_v2\layer0_system\archive_manager.py:24 self.active_db_path = Path(active_db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\archive_manager.py:33 if not self.active_db_path.exists():
+  backend_v2\layer0_system\archive_manager.py:34 return StageResult(False, f"Active predictions DB missing: {self.active_db_path}", duration_seconds=time.perf_counter() - t0)
+  backend_v2\layer0_system\archive_manager.py:41 with sqlite3.connect(self.active_db_path) as conn:
+  backend_v2\layer0_system\archive_manager.py:68 archive_db_path = self.archive_dir / f"predictions_{datetime.utcnow().strftime('%Y_%m')}.db"
+  backend_v2\layer0_system\archive_manager.py:69 archive_db_path.parent.mkdir(parents=True, exist_ok=True)
+  backend_v2\layer0_system\archive_manager.py:71 with sqlite3.connect(archive_db_path) as archive_conn:
+  backend_v2\layer0_system\database_optimizer.py:11 def __init__(self, db_path: str | None = None) -> None:
+  backend_v2\layer0_system\database_optimizer.py:12 self.db_path = Path(db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\database_optimizer.py:17 if not self.db_path.exists():
+  backend_v2\layer0_system\database_optimizer.py:18 return StageResult(False, f"DB missing: {self.db_path}", duration_seconds=time.perf_counter() - t0)
+  backend_v2\layer0_system\database_optimizer.py:20 before = self.db_path.stat().st_size
+  backend_v2\layer0_system\database_optimizer.py:21 with sqlite3.connect(self.db_path) as conn:
+  backend_v2\layer0_system\database_optimizer.py:30 after = self.db_path.stat().st_size
+  backend_v2\layer0_system\snapshot_manager.py:16 def __init__(self, db_path: str | None = None) -> None:
+  backend_v2\layer0_system\snapshot_manager.py:17 self.db_path = Path(db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\snapshot_manager.py:50 self.db_path.parent.mkdir(parents=True, exist_ok=True)
+  backend_v2\layer0_system\snapshot_manager.py:51 if not self.db_path.exists():
+  backend_v2\layer0_system\snapshot_manager.py:54 return StageResult(False, f"Database for snapshots not found: {self.db_path}", duration_seconds=time.perf_counter() - t0)
+PATTERN=database_path occurrences=0
+PATTERN=active_db_path occurrences=5
+  backend_v2\layer0_system\archive_manager.py:19 active_db_path: str | None = None,
+  backend_v2\layer0_system\archive_manager.py:24 self.active_db_path = Path(active_db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\archive_manager.py:33 if not self.active_db_path.exists():
+  backend_v2\layer0_system\archive_manager.py:34 return StageResult(False, f"Active predictions DB missing: {self.active_db_path}", duration_seconds=time.perf_counter() - t0)
+  backend_v2\layer0_system\archive_manager.py:41 with sqlite3.connect(self.active_db_path) as conn:
+
+====================================================================================================
+9. P3-4 REQUIRED DURABLE LOGICAL MODEL
+====================================================================================================
+[TABLE] models
+  purpose=Durable production model records
+  required=True
+[TABLE] model_versions
+  purpose=Durable model version records
+  required=True
+[TABLE] active_model
+  purpose=Current active production model
+  required=True
+[TABLE] promotion_history
+  purpose=Promotion/rejection history
+  required=True
+[TABLE] rollback_history
+  purpose=Rollback history
+  required=True
+[TABLE] ai_metrics
+  purpose=Layer 23 AI monitoring metrics
+  required=True
+[TABLE] monitoring_events
+  purpose=Layer 23 monitoring events
+  required=True
+
+[REQUIREMENT] Repository APIs must remain unchanged.
+  ProductionRepository.save(namespace, payload)
+  ProductionRepository.list(namespace)
+  ProductionRepository.get_latest(namespace)
+  ProductionRepository.activate_model(model_id)
+  ProductionRepository.rollback(version_id)
+
+  MonitoringRepository.save(namespace, payload)
+  MonitoringRepository.list(namespace)
+  MonitoringRepository.get_latest(namespace)
+
+====================================================================================================
+10. P3-4.2 MIGRATION SAFETY DECISION
+====================================================================================================
+[PASS] Canonical SQLite database is available.
+[PASS] Proposed P3-4 table names do not collide with existing tables.
+[PASS] Existing database can be extended without renaming existing tables.
+[PASS] Repository signatures can remain unchanged.
+[PASS] Existing JSON/TEXT storage convention is compatible with payload persistence.
+
+[RECOMMENDATION]
+Use the existing backend_v2/storage/predictions.db.
+Add only the minimum P3-4 schema required for durable repository state.
+Do not alter existing AI_FEATURE_HISTORY or AI_FEATURE_SNAPSHOTS tables.
+Do not modify Layer 4, Layer 5, Layer 6, Layer 7, EventBus, or broker code.
+Preserve namespace-based repository API.
+Use explicit transaction boundaries for multi-record promotion/rollback operations.
+Use JSON TEXT serialization for arbitrary payloads unless an existing stronger convention is discovered.
+Introduce schema versioning before production migration.
+
+[GATE] This audit does NOT modify production.
+[GATE] This audit does NOT create tables.
+[GATE] This audit does NOT execute repositories.
+P3-4.2 STATUS: COMPLETE — SCHEMA IMPLEMENTATION MAY NOW BE DESIGNED
+
+====================================================================================================
+11. FINAL SAFETY GATE
+====================================================================================================
+[PASS] Source files read only.
+[PASS] SQLite opened with mode=ro.
+[PASS] No CREATE TABLE.
+[PASS] No INSERT.
+[PASS] No UPDATE.
+[PASS] No DELETE.
+[PASS] No ALTER TABLE.
+[PASS] No repository instantiation.
+[PASS] No repository method execution.
+[PASS] No pytest.
+[PASS] No broker connection.
+[PASS] No EventBus usage.

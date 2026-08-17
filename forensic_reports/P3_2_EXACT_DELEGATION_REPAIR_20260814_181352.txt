@@ -1,0 +1,83 @@
+
+====================================================================================================
+ROMALA AI TRADING — P3-2 EXACT DELEGATION REPAIR
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T18:13:52.068317
+MODE: EVIDENCE-GATED TARGETED PRODUCTION REPAIR
+Production modification: CONDITIONAL
+Test modification: NONE
+Pytest execution: NONE
+EventBus modification: NONE
+Layer 5 modification: NONE
+Layer 6 modification: NONE
+Layer 7 modification: NONE
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[PASS] Repository exists.
+[PASS] FeatureEngine exists.
+[PASS] FeaturePatternAdapter exists.
+
+====================================================================================================
+2. PRE-FIX HASHES
+====================================================================================================
+feature_engine.py PRE SHA256=515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+feature_pattern_adapter.py SHA256=362be5309d8e6a5cc8fbf80652e28b6a603d312207f0b5400c0be168c6ba8740
+
+====================================================================================================
+3. SOURCE VALIDATION
+====================================================================================================
+[PASS] feature_engine.py parses successfully.
+[PASS] feature_pattern_adapter.py parses successfully.
+
+====================================================================================================
+4. ADAPTER CONTRACT
+====================================================================================================
+[PASS] FeaturePatternAdapter.detect() exists exactly once.
+
+====================================================================================================
+5. OLD PATTERN CALL DISCOVERY
+====================================================================================================
+AST _detect_patterns() call count: 1
+LINE 1147: FeatureEngine._detect_patterns(vector, market_data or {})
+
+====================================================================================================
+6. SOURCE-LEVEL PATTERN DISCOVERY
+====================================================================================================
+Source _detect_patterns( occurrences: 2
+LINE 1147: patterns = FeatureEngine._detect_patterns(vector, market_data or {})
+LINE 1164: def _detect_patterns(vector: dict[str, Any], market_data: dict[str, Any]) -> list[dict[str, Any]]:
+
+====================================================================================================
+7. SAFE DELEGATION TARGET
+====================================================================================================
+[PASS] Exactly one old pattern call discovered.
+LINE: 1147
+EXPRESSION: FeatureEngine._detect_patterns(vector, market_data or {})
+[BLOCKED] Existing call expression is not an approved safe form.
+Expression requiring review: FeatureEngine._detect_patterns(vector, market_data or {})
+No production modification performed.
+
+====================================================================================================
+14. FINAL FEATURE ENGINE HASH
+====================================================================================================
+PRE SHA256 : 515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+POST SHA256: 515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+[INFO] FeatureEngine unchanged.
+
+====================================================================================================
+15. LEGACY METHOD OWNERSHIP
+====================================================================================================
+[INFO] FeatureEngine._detect_patterns() still exists.
+[IMPORTANT] Legacy method removal is intentionally deferred until runtime validation.
+
+====================================================================================================
+16. P3-2 FINAL STATUS
+====================================================================================================
+[OPEN] OPEN — CALL FORM REQUIRES REVIEW
+
+====================================================================================================
+17. REPORT
+====================================================================================================

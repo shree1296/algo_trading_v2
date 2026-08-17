@@ -1,0 +1,183 @@
+
+==========================================================================================
+ROMALA AI TRADING — P3-5.4A-R5 INDSTOCKS FRESH TOKEN AUTHORIZATION VALIDATION
+==========================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+API base URL : https://api.indstocks.com
+Started UTC : 2026-08-17T04:34:02.810054+00:00
+Current IST : 2026-08-17T10:04:02.810054+05:30
+
+==========================================================================================
+1. TARGET VALIDATION
+==========================================================================================
+[PASS] Project root exists.
+
+==========================================================================================
+2. NEW TOKEN CONFIGURATION
+==========================================================================================
+[PASS] Fresh token supplied locally.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = 9cec5c2ccf58
+
+==========================================================================================
+3. JWT EXPIRY FORENSICS
+==========================================================================================
+iss = indmoney
+clientID = 64JDB
+partnerID = 18583
+tokenID = PRESENT
+iat = 1786941303
+exp = 1787016600
+CURRENT_EPOCH = 1786941242
+TOKEN_EXPIRY_UTC = 2026-08-18T01:30:00+00:00
+SECONDS_UNTIL_EXPIRY = 75358
+[PASS] JWT is currently valid.
+
+==========================================================================================
+4. AUTHORIZATION TRANSPORT
+==========================================================================================
+[PASS] Authorization uses raw token.
+[PASS] Bearer prefix NOT used.
+
+==========================================================================================
+5. SAFETY BOUNDARY
+==========================================================================================
+[PASS] GET only.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No WebSocket.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] No production source modification.
+[PASS] No broker adapter instantiation.
+[PASS] Zerodha untouched.
+
+==========================================================================================
+TEST — USER_PROFILE
+==========================================================================================
+METHOD = GET
+ENDPOINT = /user/profile
+Authorization token = REDACTED
+HTTP_STATUS = 200
+LATENCY_MS = 567.10
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 307
+[PASS] HTTP 200
+TOP_LEVEL_KEYS = ['status', 'data']
+API_STATUS = success
+
+==========================================================================================
+TEST — FUNDS
+==========================================================================================
+METHOD = GET
+ENDPOINT = /funds
+Authorization token = REDACTED
+HTTP_STATUS = 200
+LATENCY_MS = 568.23
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 345
+[PASS] HTTP 200
+TOP_LEVEL_KEYS = ['status', 'data']
+API_STATUS = success
+
+==========================================================================================
+TEST — EQUITY_INSTRUMENT_MASTER
+==========================================================================================
+METHOD = GET
+ENDPOINT = /market/instruments
+PARAMETERS = {"source":"equity"}
+Authorization token = REDACTED
+HTTP_STATUS = 200
+LATENCY_MS = 975.66
+CONTENT_TYPE = text/csv
+RESPONSE_BYTES = 2194551
+[PASS] HTTP 200
+[INFO] Response is not JSON.
+
+==========================================================================================
+TEST — FNO_INSTRUMENT_MASTER
+==========================================================================================
+METHOD = GET
+ENDPOINT = /market/instruments
+PARAMETERS = {"source":"fno"}
+Authorization token = REDACTED
+HTTP_STATUS = 200
+LATENCY_MS = 3317.02
+CONTENT_TYPE = text/csv
+RESPONSE_BYTES = 10386168
+[PASS] HTTP 200
+[INFO] Response is not JSON.
+
+==========================================================================================
+TEST — INDEX_INSTRUMENT_MASTER
+==========================================================================================
+METHOD = GET
+ENDPOINT = /market/instruments
+PARAMETERS = {"source":"index"}
+Authorization token = REDACTED
+HTTP_STATUS = 200
+LATENCY_MS = 422.87
+CONTENT_TYPE = text/csv
+RESPONSE_BYTES = 3766
+[PASS] HTTP 200
+[INFO] Response is not JSON.
+
+==========================================================================================
+TEST — LTP_RELIANCE
+==========================================================================================
+METHOD = GET
+ENDPOINT = /market/quotes/ltp
+PARAMETERS = {"scrip-codes":"NSE_2885"}
+Authorization token = REDACTED
+HTTP_STATUS = 200
+LATENCY_MS = 439.83
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 62
+[PASS] HTTP 200
+TOP_LEVEL_KEYS = ['status', 'data']
+API_STATUS = success
+
+==========================================================================================
+12. AUTHORIZATION MATRIX
+==========================================================================================
+[PASS] user_profile = HTTP 200
+[PASS] funds = HTTP 200
+[PASS] equity_instruments = HTTP 200
+[PASS] fno_instruments = HTTP 200
+[PASS] index_instruments = HTTP 200
+[PASS] ltp = HTTP 200
+
+==========================================================================================
+13. FINAL CLASSIFICATION
+==========================================================================================
+[PASS] Fresh token authenticated across all read-only market-data endpoints.
+P3-5.4A-R5 STATUS: AUTHORIZATION_FULLY_VERIFIED
+NEXT: P3-5.4A-R6 CONTROLLED LIVE PRICE WEBSOCKET RETEST
+
+==========================================================================================
+14. PRODUCTION ISOLATION
+==========================================================================================
+[PASS] No order operation.
+[PASS] No order endpoint.
+[PASS] No WebSocket.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No repository.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] No production source modification.
+[PASS] No broker adapter modification.
+[PASS] Zerodha untouched.
+
+==========================================================================================
+15. REPORT
+==========================================================================================
+Completed UTC : 2026-08-17T04:34:09.119107+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_4a_r5_indstocks_new_token_auth\P3_5_4A_R5_INDSTOCKS_NEW_TOKEN_AUTH_20260817_043402.txt

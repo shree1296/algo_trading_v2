@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 """LearningService — authoritative read-model for the AI Learning page.
 
 ARCHITECTURE
@@ -169,12 +171,12 @@ class LearningService:
             try:
                 self._bus.unsubscribe(event_type, self._handle_event)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in learning_service.py:173 function=<module>")
         for session_event in _SESSION_EVENTS:
             try:
                 self._bus.unsubscribe(session_event, self._handle_session_event)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in learning_service.py:178 function=<module>")
         with self._lock:
             self._initialized = False
             self._started_at = None

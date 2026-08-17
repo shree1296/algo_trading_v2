@@ -1,0 +1,188 @@
+==============================================================================================================
+ROMALA AI TRADING — P1-3 COMPLETE EVENTBUS SOURCE DUMP SUMMARY
+==============================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Backend: C:\Users\Romala\algo_trading_v2\backend_v2
+Target: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_eventbus_integrity.py
+Timestamp: 20260814_030225
+Mode: READ-ONLY
+Production modified: NO
+Tests modified: NO
+Pytest executed: NO
+
+Python files scanned: 623
+Relevant files dumped: 53
+
+CANONICAL CONTRACT:
+  payload.features.feature_strength
+  payload.feature_state
+  payload.features.completeness_score
+
+SELECTED FILES:
+  backend_v2/api/bot_log_service.py
+  backend_v2/core/bot_log_events.py
+  backend_v2/core/engine_trace.py
+  backend_v2/core/event_bus.py
+  backend_v2/core/event_presentation.py
+  backend_v2/core/lifecycle.py
+  backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py
+  backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py
+  backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py
+  backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py
+  backend_v2/core/pipeline_events.py
+  backend_v2/core/pipeline_logger.py
+  backend_v2/layer4_features/__init__.py
+  backend_v2/layer4_features/chain_aggregate.py
+  backend_v2/layer4_features/feature_contract.py
+  backend_v2/layer4_features/feature_engine.py
+  backend_v2/layer4_features/feature_manager.py
+  backend_v2/layer4_features/feature_service.py
+  backend_v2/layer4_features/market_state_store.py
+  backend_v2/layer5_scanners/__init__.py
+  backend_v2/layer5_scanners/candidate_ranker.py
+  backend_v2/layer5_scanners/scanner_enhancer.py
+  backend_v2/layer5_scanners/scanner_manager.py
+  backend_v2/layer5_scanners/scanner_registry.py
+  backend_v2/layer5_scanners/scanner_runtime.py
+  backend_v2/layer6_probability/brain_score_engine.py
+  backend_v2/layer6_probability/confidence_engine.py
+  backend_v2/layer6_probability/scoring_engine.py
+  backend_v2/tests/debug/debug_inject.py
+  backend_v2/tests/debug_eventbus_subscriptions.py
+  backend_v2/tests/priority8_logging/log_assertions.py
+  backend_v2/tests/priority8_logging/test_duplicate_logs.py
+  backend_v2/tests/priority8_logging/test_execution_trace.py
+  backend_v2/tests/priority8_logging/test_missing_logs.py
+  backend_v2/tests/priority8_logging/test_pipeline_logging.py
+  backend_v2/tests/priority9_cleanup/test_shutdown_cleanup.py
+  backend_v2/tests/production/production_pipeline_validator.py
+  backend_v2/tests/test_debug_scanner_router.py
+  backend_v2/tests/test_deterministic_replay.py
+  backend_v2/tests/test_eventbus_integrity.py
+  backend_v2/tests/test_execution_metadata_integrity.py
+  backend_v2/tests/test_layer4_features.py
+  backend_v2/tests/test_layer5_scanners.py
+  backend_v2/tests/test_learning_runtime_validation.py
+  backend_v2/tests/test_live_engine_verification.py
+  backend_v2/tests/test_pipeline.py
+  backend_v2/tests/test_pipeline_data_consistency.py
+  backend_v2/tests/test_production_readiness.py
+  backend_v2/tests/test_runtime_object_graph.py
+  backend_v2/tests/test_shadow_prediction_validation.py
+  backend_v2/tools/live_engine_verification.py
+  backend_v2/tools/runtime_pipeline_diagnostic.py
+  backend_v2/validation/validation_models.py
+
+MISSING PRIORITY FILES:
+  NONE
+
+SHA256:
+  backend_v2/api/bot_log_service.py
+    c28365178eb4fb42335a4c1a28502e00699b11563d624fec575d3e00d961699d
+  backend_v2/core/bot_log_events.py
+    c7dd99449ee63f874d9fcd20b494eb0326d4422dd24960754eb4c25aa5ddd5e3
+  backend_v2/core/engine_trace.py
+    e0b134d83aaeaed0a5e066e7b7522a94a0a95791b63afa15284ba76277589938
+  backend_v2/core/event_bus.py
+    b1b01adaf5908bdd71e5699394e68f1a18043eb2d1599f486c6b5026c71aa559
+  backend_v2/core/event_presentation.py
+    64e630b8e1f5a743beb1589f998aac5cf46428fc1faac6d2e8358a7e0612b429
+  backend_v2/core/lifecycle.py
+    6aaa43cb5c64d6f68a4996e40614857b801a6f93c623e334dffd71e7b49de28e
+  backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py
+    1423240cd7c9323d305cceaba4ca02cc85ec8f81def57d7e337cbabc84d39283
+  backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py
+    1423240cd7c9323d305cceaba4ca02cc85ec8f81def57d7e337cbabc84d39283
+  backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py
+    1423240cd7c9323d305cceaba4ca02cc85ec8f81def57d7e337cbabc84d39283
+  backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py
+    1423240cd7c9323d305cceaba4ca02cc85ec8f81def57d7e337cbabc84d39283
+  backend_v2/core/pipeline_events.py
+    7b4f61308d2a4be7062aa11f25bb311c5f46263310ac097d39039207b593480c
+  backend_v2/core/pipeline_logger.py
+    ca5cfd73ae21b4eb4374066f258175c9e99ba557db6de0a8cd79dd1e947923e7
+  backend_v2/layer4_features/__init__.py
+    0ecce8f924ba47bb3c340ee221aafab5efc35531adcf28d9428d0df96fde9be2
+  backend_v2/layer4_features/chain_aggregate.py
+    32036875b4ad40b9b970a7a67e41e035e82b9cb8e48c3aa3a70185fd852e82d2
+  backend_v2/layer4_features/feature_contract.py
+    e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+  backend_v2/layer4_features/feature_engine.py
+    d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+  backend_v2/layer4_features/feature_manager.py
+    185ed343070904ef2f2aca132214a5e06724c1e4ddca3ff395656e699551edd9
+  backend_v2/layer4_features/feature_service.py
+    6e20d78dbc77bdb2e8b0f69edd91432e4ef78169285903dc8dff05a79e72eed8
+  backend_v2/layer4_features/market_state_store.py
+    e70835084cddc344152292d033e920312db1c021304cb5e1339ea89dbea610f3
+  backend_v2/layer5_scanners/__init__.py
+    e2249fdee9630e7010cd60da6e593f66ca799785a7a38cdaa8e34b53d9123452
+  backend_v2/layer5_scanners/candidate_ranker.py
+    c6d1cb6846cdd28a87839b3f5b319fca44074d366f0eac54ab6a03b04aa015b5
+  backend_v2/layer5_scanners/scanner_enhancer.py
+    8d8bfc7e24003c0ce9c0b45f5f8c6e05c74573cf0d249115adc998e11af6a240
+  backend_v2/layer5_scanners/scanner_manager.py
+    5b46c06a57d2165fc322073f25d9ae7554ebc2b495f20e867235d1729ff9d37e
+  backend_v2/layer5_scanners/scanner_registry.py
+    d8ed9f26a4b6a786571ce13a7055ee812c83df535247b416c632533f8c90051f
+  backend_v2/layer5_scanners/scanner_runtime.py
+    9abcc1e4632d644ae78a01102f5af64b4a29c988f34b2cbe89dfde7b5214d32a
+  backend_v2/layer6_probability/brain_score_engine.py
+    f61ec2c4aaa853918b95574fa71fc00436a94e1f2103bedf807e1de4c3c68fc8
+  backend_v2/layer6_probability/confidence_engine.py
+    fabfff579a7f6a2d128b96f15bd0ea44ec1a794b7ea0b21ef5b61a340f75b28a
+  backend_v2/layer6_probability/scoring_engine.py
+    36303f6b07b1c93d025494fb1553f6be1a6c9912f2979a913557a321a994803c
+  backend_v2/tests/debug/debug_inject.py
+    38eb1ac9df21623be0cf827c4f7ef08dc502c737694a1263b305323b1ea706c5
+  backend_v2/tests/debug_eventbus_subscriptions.py
+    3b8c678af87c60d6c47fed05427a48d57a4e5134056a6d5c11ee9f778f40e157
+  backend_v2/tests/priority8_logging/log_assertions.py
+    6580c9b5528a414102fec111b3244ad6c221af294a7a76b0a8c2e3546a2c4ea1
+  backend_v2/tests/priority8_logging/test_duplicate_logs.py
+    6bc565f38e45f8b5f280d5918e5127ac73a16cca729b10e85fdc3d8ca984313e
+  backend_v2/tests/priority8_logging/test_execution_trace.py
+    28a64854d732bf137f441b242c31158ce0a1148ed96f31de67cfd2ff33fe03a1
+  backend_v2/tests/priority8_logging/test_missing_logs.py
+    3b9afc79cb8fb6e7805a72cd4d5875d4ad4de0743ac37d2a9157b55164a1910d
+  backend_v2/tests/priority8_logging/test_pipeline_logging.py
+    6d95cd01ea6eb8b4d82e35b371fdc3c9f79d88b8c741d970637230ddc124e62b
+  backend_v2/tests/priority9_cleanup/test_shutdown_cleanup.py
+    f3afa712a0850dcfc893da40d9392374e3d09b3f98e36faba9d2d6438999d2f2
+  backend_v2/tests/production/production_pipeline_validator.py
+    5ebe0f9a9514ab086ce4f2e1ad99dd46a2ca22882df3b9f5f2e285baf991d6e1
+  backend_v2/tests/test_debug_scanner_router.py
+    af550505120610ff614115c1856e2c2541b1af8b959d4b56279df231789917e3
+  backend_v2/tests/test_deterministic_replay.py
+    a5665cb5809358520ceb72c7a80ede0696c3edb9b8c4577bf34299c82217dc65
+  backend_v2/tests/test_eventbus_integrity.py
+    49eb7768f91a36ed619097b9617f75ee9062b517e51790e2fb2c9da18bc5117b
+  backend_v2/tests/test_execution_metadata_integrity.py
+    e173aa65f824e162823910596e2a1ee3b725c43a690ec5d5f6d850a12e341cbb
+  backend_v2/tests/test_layer4_features.py
+    76c8af7e539442a9e0a5d1c3f932c018c5875d726143790000a03c1be26cba37
+  backend_v2/tests/test_layer5_scanners.py
+    40e3aa5f6026ad02e92ddee403e464c7f27226785010311dc2bcef8a0f44d4fa
+  backend_v2/tests/test_learning_runtime_validation.py
+    90b4d98e47fa4dbf853652ae5bff2c567e1005c1ac00128ca8189e6b04a87469
+  backend_v2/tests/test_live_engine_verification.py
+    aa58546d0bcfcced3e1e79dfbdeb524b7d720ee54e400d528b6a7bbc00136e68
+  backend_v2/tests/test_pipeline.py
+    7d0742afb189d6c5c0056bfd6e56f8e255dcc120e41307a03a5f408c1259ca91
+  backend_v2/tests/test_pipeline_data_consistency.py
+    617521f2a75108aa9623ecdbf244b754602eff1c7c011ff75aa30aa244f1c148
+  backend_v2/tests/test_production_readiness.py
+    f484ca25f81ebf6c4aa11d9fc46c31e839f3c154cc534bd2f5a0761708042128
+  backend_v2/tests/test_runtime_object_graph.py
+    88aa0c1559b328e6cf84d8d9266eb582534538f8218e0b42c5ae3b28cd82761f
+  backend_v2/tests/test_shadow_prediction_validation.py
+    ac4b939d038acb4fb097b0c1c15a64392aa33d0c2d365df1c9173f8e7821e4ed
+  backend_v2/tools/live_engine_verification.py
+    bdbec0a9f87e47e2c41c2c3fbd2147c01f84dedefd318309d8b3dd5a7dd4c3d3
+  backend_v2/tools/runtime_pipeline_diagnostic.py
+    b3abd47a055ac0dec77f26dbc9d21a5f54a1a15b1aa80e7c1d3c5dbcbd0301d9
+  backend_v2/validation/validation_models.py
+    b2700b7278a3a1dd1bb9612329ea03d83b716ba419dd9904c2736b4d434bb741
+
+IMPORTANT:
+This report must be reviewed before modifying test_eventbus_integrity.py.

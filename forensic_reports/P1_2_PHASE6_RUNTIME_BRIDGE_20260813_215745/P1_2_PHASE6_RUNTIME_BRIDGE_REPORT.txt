@@ -1,0 +1,133 @@
+====================================================================================================
+ROMALA AI TRADING — P1-2 PHASE 6
+CANONICAL TEST RUNTIME BRIDGE
+====================================================================================================
+
+Repository: C:\Users\Romala\algo_trading_v2
+Run directory: C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE6_RUNTIME_BRIDGE_20260813_215745
+
+MODE: READ-ONLY
+Production source modification: NONE
+Test modification: NONE
+Broker activity: NONE
+Live market activity: NONE
+
+====================================================================================================
+CANONICAL RUNTIME CONSTRUCTION
+====================================================================================================
+Using EXACT application.py runtime composition:
+
+LifecycleManager(
+    service_registry=ServiceRegistry(),
+    dependency_container=DependencyContainer()
+)
+
+[PASS] LifecycleManager constructed.
+
+====================================================================================================
+CANONICAL RUNTIME BOOTSTRAP
+====================================================================================================
+[PASS] lifecycle.bootstrap() completed.
+
+Bootstrap result keys:
+  layer0: {'status': 'NOT_STARTED', 'initialized': False}
+  layer1: {'status': 'READY', 'initialized': True}
+  layer10: {'status': 'READY', 'initialized': True}
+  layer11: {'status': 'READY', 'initialized': True}
+  layer12: {'status': 'READY', 'initialized': True}
+  layer13: {'status': 'READY', 'initialized': True}
+  layer14: {'status': 'READY', 'initialized': True}
+  layer15: {'status': 'READY', 'initialized': True}
+  layer16: {'status': 'READY', 'initialized': True}
+  layer17: {'status': 'READY', 'initialized': True}
+  layer18: {'status': 'READY', 'initialized': True}
+  layer19: {'status': 'READY', 'initialized': True}
+  layer2: {'status': 'READY', 'initialized': True}
+  layer20: {'status': 'READY', 'initialized': True}
+  layer21: {'status': 'READY', 'initialized': True}
+  layer22: {'status': 'READY', 'initialized': True}
+  layer23: {'status': 'READY', 'initialized': True}
+  layer3: {'status': 'READY', 'initialized': True}
+  layer4: {'status': 'READY', 'initialized': True}
+  layer5: {'status': 'READY', 'initialized': True}
+  layer6: {'status': 'NOT_STARTED', 'initialized': False}
+  layer7: {'status': 'NOT_STARTED', 'initialized': False}
+  layer8: {'status': 'READY', 'initialized': True}
+  layer9: {'status': 'NOT_STARTED', 'initialized': False}
+
+====================================================================================================
+CANONICAL LAYER 5/6/7 SERVICE RESOLUTION
+====================================================================================================
+
+SERVICE: scanner_manager
+[PASS] ServiceRegistry.get()
+[PASS] DependencyContainer.resolve()
+[PASS] Registry object IS Container object
+
+SERVICE: probability_engine
+[PASS] ServiceRegistry.get()
+[PASS] DependencyContainer.resolve()
+[PASS] Registry object IS Container object
+
+SERVICE: probability_manager
+[PASS] ServiceRegistry.get()
+[PASS] DependencyContainer.resolve()
+[PASS] Registry object IS Container object
+
+SERVICE: signal_engine
+[PASS] ServiceRegistry.get()
+[PASS] DependencyContainer.resolve()
+[PASS] Registry object IS Container object
+
+SERVICE: signal_manager
+[PASS] ServiceRegistry.get()
+[PASS] DependencyContainer.resolve()
+[PASS] Registry object IS Container object
+
+====================================================================================================
+GLOBAL DEPENDENCY CONTAINER CHECK
+====================================================================================================
+[PASS] Canonical DependencyContainer installed into dependency access layer.
+
+scanner_manager
+[PASS] accessor resolves canonical object.
+
+probability_engine
+[PASS] accessor resolves canonical object.
+
+probability_manager
+[PASS] accessor resolves canonical object.
+
+signal_engine
+[PASS] accessor resolves canonical object.
+
+signal_manager
+[PASS] accessor resolves canonical object.
+
+====================================================================================================
+LAYER 5/6/7 SERVICE CONTRACT CHECK
+====================================================================================================
+[PASS] scanner_manager: ScannerManager
+[PASS] probability_engine: ProbabilityEngine
+[PASS] probability_manager: ProbabilityManager
+[PASS] signal_engine: SignalEngine
+[PASS] signal_manager: SignalManager
+
+====================================================================================================
+P1-2 PHASE 6 FINAL DECISION
+====================================================================================================
+P1-2 STATUS: READY_FOR_TEST_MIGRATION
+
+Canonical Layer 5/6/7 runtime is proven.
+All target services resolve successfully.
+Registry and DependencyContainer resolve the same object instances.
+Dependency accessors resolve the same canonical objects.
+
+The stale direct constructors can now be migrated inside tests.
+
+IMPORTANT:
+No production changes are required by this phase.
+
+====================================================================================================
+REPORT: C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE6_RUNTIME_BRIDGE_20260813_215745\P1_2_PHASE6_RUNTIME_BRIDGE_REPORT.txt
+JSON:   C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE6_RUNTIME_BRIDGE_20260813_215745\P1_2_PHASE6_RUNTIME_BRIDGE_REPORT.json

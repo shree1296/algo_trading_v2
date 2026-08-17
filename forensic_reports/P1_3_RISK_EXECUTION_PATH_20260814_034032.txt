@@ -1,0 +1,221 @@
+====================================================================================================
+ROMALA AI TRADING — P1-3 RISK → EXECUTION PATH FORENSIC
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 20260814_034032
+
+MODE: READ-ONLY RUNTIME FORENSICS
+
+Production modification: NONE
+Test modification: NONE
+EventBus modification: NONE
+Pytest execution: NONE
+[PASS] LifecycleManager.bootstrap() completed.
+
+====================================================================================================
+EVENTBUS SUBSCRIBERS AFTER BOOTSTRAP
+====================================================================================================
+{
+  "subscribers": {
+    "FEATURE_VECTOR_UPDATED_EVENT": [
+      "<dict>",
+      "<dict>",
+      "<dict>"
+    ],
+    "SCANNER_CANDIDATE_EVENT": [
+      "<dict>",
+      "<dict>"
+    ],
+    "PROBABILITY_UPDATED_EVENT": [
+      "<dict>",
+      "<dict>"
+    ],
+    "SIGNAL_GENERATED_EVENT": [
+      "<dict>",
+      "<dict>"
+    ],
+    "RISK_APPROVED_EVENT": [
+      "<dict>",
+      "<dict>"
+    ],
+    "RISK_BLOCKED_EVENT": [
+      "<dict>"
+    ],
+    "EXECUTION_CREATED_EVENT": [
+      "<dict>"
+    ],
+    "AUTO_TRADING_BLOCKED_EVENT": [
+      "<dict>"
+    ],
+    "TICK_UPDATE_EVENT": [
+      "<dict>",
+      "<dict>",
+      "<dict>"
+    ],
+    "OPTION_CHAIN_UPDATED_EVENT": [
+      "<dict>",
+      "<dict>",
+      "<dict>"
+    ],
+    "REGIME_UPDATED_EVENT": [
+      "<dict>"
+    ],
+    "ORDER_FILLED_EVENT": [
+      "<dict>"
+    ],
+    "ORDER_REJECTED_EVENT": [
+      "<dict>"
+    ],
+    "ORDER_CANCELLED_EVENT": [
+      "<dict>"
+    ],
+    "POSITION_OPENED_EVENT": [
+      "<dict>"
+    ],
+    "TRADE_EXECUTED_EVENT": [
+      "<dict>"
+    ],
+    "POSITION_CLOSED_EVENT": [
+      "<dict>"
+    ],
+    "PREDICTION_EVALUATED_EVENT": [
+      "<dict>"
+    ],
+    "PredictionEvaluatedEvent": [
+      "<dict>"
+    ],
+    "ANALYTICS_UPDATED_EVENT": [
+      "<dict>",
+      "<dict>"
+    ],
+    "PATTERN_LIBRARY_UPDATED_EVENT": [
+      "<dict>"
+    ],
+    "MODEL_UPDATED_EVENT": [
+      "<dict>"
+    ],
+    "RESEARCH_COMPLETED_EVENT": [
+      "<dict>",
+      "<dict>"
+    ],
+    "SYSTEM_HEARTBEAT_EVENT": [
+      "<dict>"
+    ],
+    "MODEL_PROMOTED_EVENT": [
+      "<dict>"
+    ],
+    "MODEL_ROLLBACK_EVENT": [
+      "<dict>"
+    ],
+    "PORTFOLIO_SUMMARY_EVENT": [
+      "<dict>"
+    ],
+    "CAPITAL_SUMMARY_EVENT": [
+      "<dict>"
+    ],
+    "MARKET_MEMORY_SUMMARY_EVENT": [
+      "<dict>"
+    ]
+  }
+}
+
+====================================================================================================
+IDENTIFIED PIPELINE MANAGERS
+====================================================================================================
+{
+  "scanner_manager": null,
+  "probability_manager": null,
+  "signal_manager": null,
+  "risk_manager": null,
+  "execution_manager": null
+}
+
+====================================================================================================
+FEATURE VECTOR
+====================================================================================================
+{
+  "symbol": "P1_3_TEST_SYMBOL",
+  "underlying": "NIFTY",
+  "timestamp": "2026-07-10T12:00:00",
+  "feature_state": "READY",
+  "feature_metadata": {
+    "feature_state": "READY",
+    "feature_available": true,
+    "feature_strength": 0.85,
+    "completeness_score": 100.0,
+    "history_status": "READY"
+  },
+  "features": {
+    "feature_state": "READY",
+    "feature_strength": 0.85,
+    "completeness_score": 100.0,
+    "price_acceleration": 1.2,
+    "volume_acceleration": 1.1,
+    "oi_acceleration": 1.3,
+    "pcr": 0.92,
+    "gamma_proxy": 1.1,
+    "market_regime": "TRENDING"
+  },
+  "normalized_features": {
+    "PRICE_ACCELERATION": 1.2,
+    "VOLUME_ACCELERATION": 1.1,
+    "OI_ACCELERATION": 1.3,
+    "PCR": 0.92,
+    "GAMMA_PROXY": 1.1,
+    "MAX_PAIN_DISTANCE": 1.0,
+    "SPREAD_PCT": 0.5,
+    "LIQUIDITY_SCORE": 1.0,
+    "CONFIDENCE": 1.0
+  },
+  "market_data": {
+    "volume": 120000,
+    "oi": 250000,
+    "iv": 15
+  }
+}
+
+====================================================================================================
+PUBLISH FEATURE_VECTOR_UPDATED_EVENT
+====================================================================================================
+publish_threadsafe result: None
+
+====================================================================================================
+EVENT COUNTS
+====================================================================================================
+{
+  "FEATURE_VECTOR_UPDATED_EVENT": 1,
+  "SCANNER_CANDIDATE_EVENT": 0,
+  "PROBABILITY_UPDATED_EVENT": 0,
+  "SIGNAL_GENERATED_EVENT": 0,
+  "RISK_APPROVED_EVENT": 0,
+  "RISK_BLOCKED_EVENT": 0,
+  "EXECUTION_CREATED_EVENT": 0,
+  "AUTO_TRADING_BLOCKED_EVENT": 0
+}
+
+====================================================================================================
+CAPTURED — FEATURE_VECTOR_UPDATED_EVENT
+====================================================================================================
+[
+  {
+    "timestamp": "2026-08-14T03:40:42.987283",
+    "args": [
+      "<dict>"
+    ],
+    "kwargs": {}
+  }
+]
+
+====================================================================================================
+P1-3 RISK PATH CLASSIFICATION
+====================================================================================================
+
+[FAIL] Layer 7 did not emit SIGNAL_GENERATED_EVENT.
+
+====================================================================================================
+FINAL P1-3 DIAGNOSIS
+====================================================================================================
+
+STATUS: OPEN
+
+Insufficient downstream evidence.

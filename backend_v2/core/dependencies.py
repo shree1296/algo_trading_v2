@@ -40,7 +40,7 @@ class _FallbackBrokerAuthService:
             if settings.KITE_API_KEY:
                 return f"https://kite.zerodha.com/connect/login?api_key={settings.KITE_API_KEY}&v=3"
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in dependencies.py:42 function=<module>")
         return ""
 
     def generate_session(self, request_token: str) -> dict[str, Any]:

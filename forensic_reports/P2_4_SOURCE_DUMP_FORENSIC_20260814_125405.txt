@@ -1,0 +1,1680 @@
+
+====================================================================================================
+ROMALA AI TRADING — P2-4 BRAIN-SCORE FIXTURE FORENSIC
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T12:54:05.864436
+
+MODE: READ-ONLY SOURCE DUMP + CONTRACT FORENSICS
+Production modification: NONE
+Test modification: NONE
+Pytest execution: NONE
+
+====================================================================================================
+1. REPOSITORY
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2
+
+====================================================================================================
+2. TARGET FILE DISCOVERY
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_manager.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py
+[NOT FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_contract.py
+[NOT FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_generator.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_manager.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py
+[NOT FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_contract.py
+[NOT FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\analytics\brain_engine.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+[NOT FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_signal_engine.py
+[NOT FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_signal_manager.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py
+
+====================================================================================================
+3. COMPLETE SOURCE DUMP
+====================================================================================================
+
+====================================================================================================
+SOURCE DUMP — C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_manager.py
+====================================================================================================
+PATH: C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_manager.py
+SHA256: 44f38bb5ec7b9da7cad0c9c453f3073b73b84c3ff9f1956e7e00d2920f366e8f
+LINES: 337
+
+from __future__ import annotations
+
+import math
+import time
+import uuid
+from datetime import datetime, timezone
+from typing import Any
+
+from backend_v2.core.contracts import Signal
+from backend_v2.core.event_bus import event_bus
+from backend_v2.core.trace_id_service import trace_id_service
+from backend_v2.core.logger import get_logger
+
+from .signal_engine import SignalEngine
+from backend_v2.layer19_capital.ev_engine import EVEngine
+
+logger = get_logger(__name__)
+
+
+class SignalManager:
+    """Subscribe to Layer 6 probability events and publish Layer 7 signals.
+
+    B5: Injects the canonical EVEngine so that DecisionTrace identity can be
+    propagated downstream. The EVEngine is used to enrich the signal with
+    expected value (EV) and decision trace, but not to replace the signal
+    generation logic.
+
+    B5 entry-price contract: this manager only RECEIVES and VALIDATES a
+    strategy-defined ``payload["entry_price"]`` (numeric, finite, > 0). It
+    never calculates entry price and never falls back to ltp/spot/entry. A
+    missing or invalid entry_price, OR a non-positive/non-numeric probability,
+    means NO ``decision_artifact_id``, NO EV invocation and NO DecisionTrace
+    for that payload.
+
+    B5 propagation contract: the authoritative upstream
+    ``payload["entry_price"]`` is preserved UNCHANGED into
+    ``SIGNAL_GENERATED_EVENT["entry_price"]`` and is never replaced by
+    ltp / spot / entry / strike / probability / scanner_score / brain_score /
+    timestamp. Downstream ``decision_artifact_id`` / ``decision_trace_id`` are
+    published ONLY when the EVEngine actually produced a DecisionTrace (no
+    orphan artifacts).
+    """
+
+    def __init__(
+        self,
+        bus: Any = None,
+        signal_engine: SignalEngine | None = None,
+        ev_engine: EVEngine | None = None,
+    ) -> None:
+        self.bus = bus or event_bus
+        if signal_engine is None:
+            raise RuntimeError(
+                "SignalManager requires injected SignalEngine from LifecycleManager."
+            )
+
+        self.signal_engine = signal_engine
+        self.ev_engine = ev_engine  # may be None in legacy setups
+
+        self._initialized = False
+        # Cache: use a composite key (symbol + candidate_id) to support multiple candidates
+        self._cache: dict[str, Signal] = {}
+        self._signal_count = 0
+        self._signals_received = 0
+        self._signals_generated = 0
+        self._signals_rejected = 0
+        self._signals_published = 0
+        self._last_symbol = None
+        self._last_candidate_id = None
+        self._last_trace_id = None
+        self._last_timestamp = None
+
+    def _trace_pipeline_event(self, stage: str, count: int, symbol: Any = None, timestamp: Any = None) -> None:
+        logger.info(
+            "TRACE stage=%s count=%s last_symbol=%s timestamp=%s",
+            stage,
+            count,
+            symbol or "-",
+            timestamp or datetime.now(timezone.utc).isoformat(),
+        )
+
+    def initialize(self) -> None:
+        if self._initialized:
+            return
+        self.bus.subscribe("PROBABILITY_UPDATED_EVENT", self.handle_probability)
+        self._initialized = True
+        logger.info(
+            "SignalManager initialized (engine_id=%s, ev_engine=%s, subscriber_count=1)",
+            id(self.signal_engine),
+            self.ev_engine is not None,
+        )
+
+    def handle_probability(self, payload: dict[str, Any]) -> None:
+        if not isinstance(payload, dict):
+            return
+
+        self._signals_received += 1
+
+        # ── Extract identifiers ──────────────────────────────────────
+        instrument = payload.get("instrument")
+        symbol = instrument.get("symbol", "UNKNOWN") if instrument else payload.get("symbol", "UNKNOWN")
+        candidate_id = payload.get("candidate_id")
+        trace_id = payload.get("trace_id") or trace_id_service.ensure_id()
+
+        self._last_symbol = symbol
+        self._last_candidate_id = candidate_id
+        self._last_trace_id = trace_id
+        self._last_timestamp = payload.get("timestamp") or payload.get("metadata", {}).get("timestamp")
+        self._trace_pipeline_event("layer7.probability_received", self._signals_received, symbol, self._last_timestamp)
+
+        _t0 = time.perf_counter()
+        signal = self.signal_engine.generate_signal(payload)
+        signal_latency = round((time.perf_counter() - _t0) * 1000.0, 3)
+
+        self._signals_generated += 1
+
+        # ── Determine cache key ──────────────────────────────────────
+        cache_key = f"{symbol}:{candidate_id}" if candidate_id else symbol
+        self._cache[cache_key] = signal
+
+        self._trace_pipeline_event("layer7.signal_generated", self._signals_generated, symbol, self._last_timestamp)
+
+        # ── Extract rejection metadata ─────────────────────────────
+        rejection = None
+        meta = getattr(signal, "metadata", None) or {}
+        if isinstance(meta, dict):
+            rejection = meta.get("rejection")
+            if rejection is not None:
+                self._signals_rejected += 1
+
+        # ── Enriched fields from probability payload ──────────────
+        prob_meta = payload.get("metadata") or {}
+        brain_score = float(payload.get("brain_score") or prob_meta.get("brain_score") or 0.0)
+
+        scanner_name = payload.get("scanner_name") or prob_meta.get("scanner_name")
+        pattern_type = prob_meta.get("pattern_type")
+        regime = prob_meta.get("regime")
+
+        specialist_model = payload.get("specialist_model") or prob_meta.get("specialist_model")
+        scoring_models = payload.get("scoring_models") or prob_meta.get("scoring_models")
+
+        # ── Build intelligence grouping ────────────────────────────
+        intelligence = {
+            "scanner": scanner_name,
+            "scanner_score": payload.get("scanner_score"),
+            "strategy": prob_meta.get("strategy"),
+            "pattern": pattern_type,
+            "regime": regime,
+            "probability": payload.get("probability"),
+            "confidence": payload.get("confidence"),
+            "brain_score": brain_score,
+            "specialist_model": specialist_model,
+            "scoring_models": scoring_models,
+        }
+
+        # ---- B5: Strategy-defined entry price contract ----
+        # entry_price is ONLY accepted from payload["entry_price"], validated
+        # numeric/finite/>0, and NEVER derived from ltp / spot / entry / any
+        # other field. If it is missing or invalid there is NO decision_artifact
+        # allocation, NO EV invocation and NO DecisionTrace for this payload.
+        entry_raw = payload.get("entry_price")
+        try:
+            _parsed_entry = float(entry_raw) if entry_raw is not None else None
+        except (TypeError, ValueError):
+            _parsed_entry = None
+        if _parsed_entry is not None and math.isfinite(_parsed_entry) and _parsed_entry > 0:
+            validated_entry_price = _parsed_entry
+        else:
+            validated_entry_price = None
+
+        # ---- B5: probability gate ----
+        # A non-positive or non-numeric probability means NO EV decision is
+        # allocated even when entry_price is valid.
+        prob_raw = payload.get("probability")
+        try:
+            _parsed_probability = float(prob_raw) if prob_raw is not None else None
+        except (TypeError, ValueError):
+            _parsed_probability = None
+        valid_probability = (
+            _parsed_probability is not None
+            and math.isfinite(_parsed_probability)
+            and _parsed_probability > 0
+        )
+
+        decision_artifact_id = None
+        decision_trace_id = None
+
+        if (
+            validated_entry_price is not None
+            and valid_probability
+            and self.ev_engine is not None
+        ):
+            # Allocate exactly once: a fresh UUID, never derived from
+            # candidate_id / opportunity_id / lifecycle_trace_id / timestamp.
+            allocated_artifact_id = str(uuid.uuid4())
+            try:
+                # The B5 invocation receives the validated explicit value;
+                # ltp / spot / entry can never substitute for it.
+                ev_result = self.ev_engine.compute_ev(
+                    payload,
+                    allocated_artifact_id,
+                    entry_price=validated_entry_price,
+                )
+                decision_trace = ev_result.decision_trace
+                if decision_trace:
+                    # ONLY a real DecisionTrace produced by the EVEngine can
+                    # publish identity downstream (no orphan artifacts). The
+                    # published id IS the DecisionTrace.trace_id (== the
+                    # allocated UUID), never the lifecycle trace.
+                    decision_artifact_id = decision_trace.trace_id
+                    decision_trace_id = decision_trace.trace_id
+                    meta["decision_trace"] = (
+                        decision_trace.to_dict()
+                        if hasattr(decision_trace, "to_dict")
+                        else decision_trace
+                    )
+                    meta["decision_trace_id"] = decision_trace_id
+                meta["expected_value"] = ev_result.ev
+                meta["ev_decision"] = ev_result.decision
+                meta["ev_decision_state"] = ev_result.decision_state
+            except Exception:
+                logger.exception(
+                    "EV enrichment failed for symbol %s", symbol
+                )
+
+        # ── Build published payload ──────────────────────────────────
+        payload_out: dict[str, Any] = {
+            "symbol": getattr(signal, "symbol", None) or symbol,
+            "action": getattr(signal, "action", None),
+            "strength": getattr(signal, "strength", None),
+            "confidence": payload.get("confidence"),
+            "timestamp": getattr(signal, "timestamp", None) or payload.get("timestamp"),
+            "score": payload.get("score"),
+            "probability": payload.get("probability"),
+            "brain_score": brain_score,
+            "scanner": scanner_name,
+            "pattern": pattern_type,
+            "regime": regime,
+            "intelligence": intelligence,
+            "metadata": meta,
+            "scanner_score": payload.get("scanner_score"),
+            "specialist_model": specialist_model,
+            "scoring_models": scoring_models,
+            "trace_id": trace_id,
+            "latency_ms": signal_latency,
+        }
+
+        # ---- B5: preserve the authoritative upstream entry_price UNCHANGED ----
+        # The raw payload["entry_price"] value is propagated verbatim (never
+        # derived from ltp / spot / entry / strike / probability /
+        # scanner_score / brain_score / timestamp). The key is only added when
+        # upstream supplied it — a value is never invented.
+        if "entry_price" in payload:
+            payload_out["entry_price"] = payload["entry_price"]
+
+        # ---- B5: propagate explicit decision identity (only when created) ----
+        # decision_artifact_id / decision_trace_id exist ONLY when the EVEngine
+        # produced a real DecisionTrace (valid probability > 0 AND valid
+        # strategy-defined entry_price AND successful EV). A failed EV or a
+        # missing DecisionTrace never publishes an orphan artifact id.
+        if decision_artifact_id is not None:
+            payload_out["decision_artifact_id"] = decision_artifact_id
+        if decision_trace_id is not None:
+            payload_out["decision_trace_id"] = decision_trace_id
+
+        # ── Propagate candidate_id ──────────────────────────────────
+        if candidate_id is not None:
+            payload_out["candidate_id"] = candidate_id
+
+        # ── Propagate instrument ────────────────────────────────────
+        if instrument is not None:
+            payload_out["instrument"] = instrument
+        signal_instrument = getattr(signal, "instrument", None)
+        if signal_instrument is not None and "instrument" not in payload_out:
+            payload_out["instrument"] = signal_instrument
+
+        # ── Propagate metadata ─────────────────────────────────────
+        for key in ("underlying_metadata", "feature_metadata"):
+            if key in payload:
+                payload_out[key] = payload[key]
+
+        # ── Rejection flags ─────────────────────────────────────────
+        if rejection is not None:
+            payload_out["rejection"] = rejection
+            payload_out["rejected"] = True
+            payload_out["confirmed"] = False
+        else:
+            payload_out["rejected"] = False
+            payload_out["confirmed"] = bool(getattr(signal, "confirmed", False))
+
+        # ── Propagate observability metadata ──────────────────────
+        payload_out["signal_version"] = getattr(signal, "signal_version", "1.0")
+        if isinstance(meta, dict):
+            for key in ("confirmation_reason", "conflict_resolution", "signal_quality", "decision_trace"):
+                if key in meta:
+                    payload_out[key] = meta[key]
+
+        # ── Latency breakdown ──────────────────────────────────────
+        if isinstance(meta, dict):
+            for key in ("risk_filter_latency_ms", "confirmation_latency_ms", "entry_evaluation_latency_ms"):
+                if key in meta:
+                    payload_out[key] = meta[key]
+
+        self._signals_published += 1
+        self.bus.publish_threadsafe("SIGNAL_GENERATED_EVENT", payload_out)
+        self._trace_pipeline_event("layer7.SIGNAL_GENERATED_EVENT_published", self._signals_published, symbol, self._last_timestamp)
+
+    def get_latest(self, symbol: str, candidate_id: str | None = None) -> Signal | None:
+        """Retrieve a cached signal by symbol (and optional candidate_id)."""
+        cache_key = f"{symbol}:{candidate_id}" if candidate_id else symbol
+        return self._cache.get(cache_key)
+
+    def get_signals_for_symbol(self, symbol: str) -> list[dict[str, Any]]:
+        """Return all cached signals for a symbol (across candidates)."""
+        results = []
+        for key, signal in self._cache.items():
+            if key.startswith(f"{symbol}:"):
+                results.append({
+                    "symbol": signal.symbol,
+                    "signal": getattr(signal, "signal", None) or getattr(signal, "action", None),
+                    "confidence": getattr(signal, "confidence", 0.0),
+                    "timestamp": getattr(signal, "timestamp", None),
+                })
+        return results
+
+    def get_runtime(self) -> dict[str, Any]:
+        """Return pipeline metrics for production observability."""
+        return {
+            "signals_received": self._signals_received,
+            "signals_generated": self._signals_generated,
+            "signals_rejected": self._signals_rejected,
+            "signals_published": self._signals_published,
+            "last_symbol": self._last_symbol,
+            "last_candidate_id": self._last_candidate_id,
+            "last_trace_id": self._last_trace_id,
+            "cache_size": len(self._cache),
+            "ev_engine_present": self.ev_engine is not None,
+        }
+
+
+====================================================================================================
+SOURCE DUMP — C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py
+====================================================================================================
+PATH: C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py
+SHA256: 82d8350df14140521e2dec0b8ca2ae0c6640a29ff6bf8ba6bc8ce06c79916d76
+LINES: 220
+
+from __future__ import annotations
+
+import time
+from typing import Any
+
+from backend_v2.core.contracts import Signal
+from backend_v2.core.rejection_rules import SignalRule
+from backend_v2.core.logger import get_logger
+
+from .confirmation_engine import ConfirmationEngine
+from .entry_signal import EntrySignal
+from .exit_signal import ExitSignal
+from .risk_filter import RiskFilter
+
+logger = get_logger(__name__)
+
+
+class SignalEngine:
+    """Coordinate risk filtering, confirmation, and entry/exit decisioning.
+
+    Entry is permitted only when ALL of the following are true:
+        - win_probability/probability >= minimum_entry_probability
+        - brain_score >= minimum_brain_score
+        - confidence >= minimum_confidence
+
+    If any of these conditions is not met, the engine produces an exit/neutral signal.
+    All upstream context (instrument, candidate_id, trace_id, etc.) is
+    propagated to the final Signal for full traceability.
+    """
+
+    def __init__(
+        self,
+        entry_signal: EntrySignal | None = None,
+        exit_signal: ExitSignal | None = None,
+        risk_filter: RiskFilter | None = None,
+        confirmation_engine: ConfirmationEngine | None = None,
+        minimum_entry_probability: float = 55.0,
+        minimum_brain_score: float = 50.0,
+        minimum_confidence: float = 50.0,
+    ) -> None:
+        if entry_signal is None:
+            raise RuntimeError("SignalEngine requires injected EntrySignal.")
+        if exit_signal is None:
+            raise RuntimeError("SignalEngine requires injected ExitSignal.")
+        if risk_filter is None:
+            raise RuntimeError("SignalEngine requires injected RiskFilter.")
+        if confirmation_engine is None:
+            raise RuntimeError("SignalEngine requires injected ConfirmationEngine.")
+
+        self.entry_signal = entry_signal
+        self.exit_signal = exit_signal
+        self.risk_filter = risk_filter
+        self.confirmation_engine = confirmation_engine
+        self.minimum_entry_probability = minimum_entry_probability
+        self.minimum_brain_score = minimum_brain_score
+        self.minimum_confidence = minimum_confidence
+
+    # ── Private helpers ──────────────────────────────────────────────
+
+    def _run_risk_filter(self, payload: dict[str, Any]) -> tuple[dict[str, Any], float]:
+        """Run risk filter and return (result, latency_ms)."""
+        _t0 = time.perf_counter()
+        result = self.risk_filter.evaluate(payload)
+        latency = round((time.perf_counter() - _t0) * 1000.0, 3)
+        return result, latency
+
+    def _run_confirmation(self, payload: dict[str, Any]) -> tuple[dict[str, Any], float]:
+        """Run confirmation engine and return (result, latency_ms)."""
+        _t0 = time.perf_counter()
+        result = self.confirmation_engine.evaluate(payload)
+        latency = round((time.perf_counter() - _t0) * 1000.0, 3)
+        return result, latency
+
+    def _generate_trade_signal(self, payload: dict[str, Any]) -> tuple[Signal, float]:
+        """
+        Generate entry or exit signal based on ALL three thresholds:
+            - probability >= minimum_entry_probability
+            - brain_score >= minimum_brain_score
+            - confidence >= minimum_confidence
+
+        If any condition fails, the engine produces an exit/neutral signal.
+        """
+        probability = float(payload.get("win_probability") or payload.get("probability") or 0.0)
+        brain_score = float(payload.get("brain_score") or 0.0)
+        confidence = float(payload.get("confidence") or 0.0)
+
+        # Check all three thresholds
+        if (
+            probability >= self.minimum_entry_probability
+            and brain_score >= self.minimum_brain_score
+            and confidence >= self.minimum_confidence
+        ):
+            _t0 = time.perf_counter()
+            signal = self.entry_signal.evaluate(payload)
+            latency = round((time.perf_counter() - _t0) * 1000.0, 3)
+            return signal, latency
+        else:
+            _t0 = time.perf_counter()
+            signal = self.exit_signal.evaluate(payload)
+            latency = round((time.perf_counter() - _t0) * 1000.0, 3)
+            return signal, latency
+
+    def _extract_context(self, payload: dict[str, Any]) -> dict[str, Any]:
+        """Extract upstream context fields for propagation."""
+        context = {}
+        for key in ("instrument", "candidate_id", "trace_id", "underlying_metadata", "feature_metadata"):
+            if key in payload:
+                context[key] = payload[key]
+        return context
+
+    def _attach_observability_metadata(
+        self,
+        signal: Signal,
+        payload: dict[str, Any],
+        confirm_result: dict[str, Any],
+    ) -> None:
+        """Attach pure-observability metadata to a successful signal.
+
+        This does NOT change any trading logic, threshold, or probability.
+        It only enriches the signal contract with traceability fields so the
+        dashboard and downstream consumers can explain *why* a signal was
+        confirmed and how it resolved conflicting signals.
+
+        ``confirmed`` is set True only for actionable BUY/SELL signals; it
+        remains False for NEUTRAL/no-trade decisions.
+        """
+        if getattr(signal, "action", None) not in ("BUY", "SELL"):
+            return
+
+        signal.confirmed = True
+        signal.trace_id = payload.get("trace_id")
+        signal.signal_version = "1.0"
+
+        meta = signal.metadata if isinstance(signal.metadata, dict) else {}
+        meta.setdefault("confirmation_reason", "; ".join(confirm_result.get("checks", [])) or "confirmed")
+        meta.setdefault("conflict_resolution", "NONE")
+        meta.setdefault("signal_quality", signal.strength)
+        meta.setdefault("decision_trace", {
+            "engine": "SignalEngine",
+            "risk_filter_passed": True,
+            "confirmation_passed": True,
+            "entry_action": signal.action,
+        })
+        meta.setdefault("signal_version", "1.0")
+        signal.metadata = meta
+
+    # ── Public orchestration ─────────────────────────────────────────
+
+    def generate_signal(self, payload: dict[str, Any]) -> Signal:
+        """Generate a Signal by orchestrating risk, confirmation, and entry/exit logic.
+
+        All upstream context is propagated to the Signal's metadata for full traceability.
+        """
+        symbol = payload.get("symbol") or "UNKNOWN"
+        context = self._extract_context(payload)
+
+        # ── Stage 1: Risk filter ─────────────────────────────────────
+        risk_result, risk_latency = self._run_risk_filter(payload)
+        if not risk_result["passed"]:
+            reasons = risk_result.get("reasons", [])
+            meta = {
+                "rejection": {
+                    "stage": "Risk Filter",
+                    "rule": SignalRule.RISK_FILTER_FAILED,
+                    "reason": "; ".join(reasons) if reasons else "Risk filter failed",
+                },
+                "risk_filter_latency_ms": risk_latency,
+                **context,
+            }
+            return Signal(symbol=symbol, action="NEUTRAL", strength=0.0, metadata=meta)
+
+        # ── Stage 2: Confirmation engine ─────────────────────────────
+        confirm_result, confirm_latency = self._run_confirmation(payload)
+        if not confirm_result["passed"]:
+            meta = {
+                "rejection": {
+                    "stage": "Confirmation Engine",
+                    "rule": SignalRule.CONFIRMATION_FAILED,
+                    "reason": f"Confirmation checks failed: {confirm_result.get('checks', [])}",
+                },
+                "risk_filter_latency_ms": risk_latency,
+                "confirmation_latency_ms": confirm_latency,
+                **context,
+            }
+            return Signal(symbol=symbol, action="NEUTRAL", strength=0.0, metadata=meta)
+
+        # ── Stage 3: Entry / Exit signal (using all three thresholds) ──
+        signal, entry_latency = self._generate_trade_signal(payload)
+
+        # ── Attach pure-observability metadata (confirmed + traceability) ──
+        self._attach_observability_metadata(signal, payload, confirm_result)
+
+        # ── Attach latencies and context to the Signal's metadata ────
+        existing_meta = getattr(signal, "metadata", None) or {}
+        if isinstance(existing_meta, dict):
+            existing_meta["risk_filter_latency_ms"] = risk_latency
+            existing_meta["confirmation_latency_ms"] = confirm_latency
+            existing_meta["entry_evaluation_latency_ms"] = entry_latency
+            # Add context if not already present
+            for key, value in context.items():
+                if key not in existing_meta:
+                    existing_meta[key] = value
+
+        # Return the signal (it already has its own metadata merged)
+        return signal
+
+    # ── Runtime info ────────────────────────────────────────────────
+
+    def get_runtime(self) -> dict[str, Any]:
+        """Return engine configuration and component IDs."""
+        return {
+            "engine_type": "SignalEngine",
+            "entry_signal_id": id(self.entry_signal),
+            "exit_signal_id": id(self.exit_signal),
+            "risk_filter_id": id(self.risk_filter),
+            "confirmation_engine_id": id(self.confirmation_engine),
+            "minimum_entry_probability": self.minimum_entry_probability,
+            "minimum_brain_score": self.minimum_brain_score,
+            "minimum_confidence": self.minimum_confidence,
+        }
+
+
+====================================================================================================
+SOURCE DUMP — C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_manager.py
+====================================================================================================
+PATH: C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_manager.py
+SHA256: 94a02adec565b77dca0f77c93e0adce51903103d0070b0aadf1807598b845198
+LINES: 157
+
+from __future__ import annotations
+
+import time
+from datetime import datetime, timezone
+from typing import Any
+
+from backend_v2.core.event_bus import event_bus
+from backend_v2.core.logger import get_logger
+from backend_v2.core.trace_id_service import trace_id_service
+
+from .probability_engine import ProbabilityEngine
+
+
+logger = get_logger(__name__)
+
+
+class ProbabilityManager:
+    """Own the Layer 6 runtime and publish probability updates.
+
+    Tracks pipeline counters for production observability:
+      - candidate_received  : total SCANNER_CANDIDATE_EVENT messages
+      - candidate_rejected  : non-dict payloads discarded
+      - candidate_failed    : exceptions raised during scoring
+      - probability_generated : succeeded score_candidate() calls
+      - probability_published: PROBABILITY_UPDATED_EVENT published
+    """
+
+    def __init__(
+        self,
+        bus: Any = None,
+        probability_engine: ProbabilityEngine | None = None,
+    ) -> None:
+
+        self.bus = bus or event_bus
+
+        if probability_engine is None:
+            raise RuntimeError(
+                "ProbabilityManager requires an injected ProbabilityEngine from LifecycleManager."
+            )
+
+        self.probability_engine = probability_engine
+        self._initialized = False
+        self._candidate_received_count = 0
+        self._candidate_rejected_count = 0
+        self._candidate_failed_count = 0
+        self._probability_generated_count = 0
+        self._probability_published_count = 0
+        self._last_symbol = None
+        self._last_candidate_id = None
+        self._last_trace_id = None
+        self._last_timestamp = None
+        self._last_error = None
+
+    def _trace_pipeline_event(self, stage: str, count: int, symbol: Any = None, timestamp: Any = None) -> None:
+        logger.info(
+            "TRACE stage=%s count=%s last_symbol=%s timestamp=%s",
+            stage,
+            count,
+            symbol or "-",
+            timestamp or datetime.now(timezone.utc).isoformat(),
+        )
+
+    def initialize(self) -> None:
+        if self._initialized:
+            return
+        self.bus.subscribe("SCANNER_CANDIDATE_EVENT", self.handle_candidate)
+        self._initialized = True
+        logger.info(
+            "ProbabilityManager initialized (engine_id=%s, subscriber_count=1)",
+            id(self.probability_engine),
+        )
+
+    def handle_candidate(self, payload: dict[str, Any]) -> None:
+        if not isinstance(payload, dict):
+            self._candidate_rejected_count += 1
+            logger.warning("Layer 6 rejected non-dict payload: %s", type(payload).__name__)
+            return
+
+        self._candidate_received_count += 1
+
+        # ── Extract instrument and symbol ──────────────────────────
+        instrument = payload.get("instrument")
+        if instrument is None:
+            symbol = payload.get("symbol", "UNKNOWN")
+            instrument = None
+        else:
+            symbol = instrument.get("symbol", "UNKNOWN")
+
+        candidate_id = payload.get("candidate_id")
+        trace_id = payload.get("trace_id") or trace_id_service.ensure_id()
+
+        self._last_symbol = symbol
+        self._last_candidate_id = candidate_id
+        self._last_trace_id = trace_id
+        self._last_timestamp = payload.get("timestamp") or payload.get("metadata", {}).get("timestamp")
+        self._trace_pipeline_event("layer6.candidate_received", self._candidate_received_count, self._last_symbol, self._last_timestamp)
+        logger.info("Layer 6 received SCANNER_CANDIDATE_EVENT for %s (candidate=%s, trace=%s, score=%s)",
+                    symbol, candidate_id, trace_id, payload.get("score"))
+
+        _t0 = time.perf_counter()
+        try:
+            result = self.probability_engine.score_candidate(payload)
+        except Exception as exc:
+            self._candidate_failed_count += 1
+            self._last_error = str(exc)
+            logger.exception("Layer 6 score_candidate failed for %s: %s", symbol, exc)
+            return
+
+        latency_ms = round((time.perf_counter() - _t0) * 1000.0, 3)
+
+        self._probability_generated_count += 1
+        self._trace_pipeline_event("layer6.probability_generated", self._probability_generated_count, result.get("symbol") or symbol, result.get("timestamp") or self._last_timestamp)
+
+        # ── Preserve instrument and metadata ──────────────────────────
+        if instrument is not None and "instrument" not in result:
+            result["instrument"] = instrument
+
+        if "underlying_metadata" in payload:
+            result["underlying_metadata"] = payload["underlying_metadata"]
+
+        if "feature_metadata" in payload:
+            result["feature_metadata"] = payload["feature_metadata"]
+
+        # ── Preserve scanner_score end-to-end ──────────────────────
+        scanner_score = payload.get("scanner_score")
+        if scanner_score is not None:
+            result["scanner_score"] = scanner_score
+
+        # ── Enrich with pipeline metadata ──────────────────────────
+        result["trace_id"] = trace_id
+        result["latency_ms"] = latency_ms
+        result["layer"] = "LAYER6"
+        result["engine"] = "ProbabilityEngine"
+        result["generated_at"] = datetime.now(timezone.utc).isoformat()
+
+        self._probability_published_count += 1
+        self.bus.publish_threadsafe("PROBABILITY_UPDATED_EVENT", result)
+        self._trace_pipeline_event(
+            "layer6.PROBABILITY_UPDATED_EVENT_published",
+            self._probability_published_count,
+            result.get("symbol") or symbol,
+            result.get("timestamp") or self._last_timestamp,
+        )
+
+    def get_runtime(self) -> dict[str, Any]:
+        """Return pipeline metrics for production observability."""
+        return {
+            "candidate_received": self._candidate_received_count,
+            "candidate_rejected": self._candidate_rejected_count,
+            "candidate_failed": self._candidate_failed_count,
+            "probability_generated": self._probability_generated_count,
+            "probability_published": self._probability_published_count,
+            "last_symbol": self._last_symbol,
+            "last_candidate_id": self._last_candidate_id,
+            "last_trace_id": self._last_trace_id,
+            "last_error": self._last_error,
+        }
+
+====================================================================================================
+SOURCE DUMP — C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py
+====================================================================================================
+PATH: C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py
+SHA256: d841bc4fe399ebe37a664d26cd1c5f487275a050c530bf3fd3a2853ce9a69f1c
+LINES: 257
+
+from __future__ import annotations
+
+from typing import Any
+
+from backend_v2.core.contracts import Prediction
+from backend_v2.core.event_bus import event_bus
+
+from .confidence_engine import ConfidenceEngine
+from .probability_registry import ProbabilityRegistry
+from .scoring_engine import ScoringEngine
+from .probability_specialists import detect_pattern_type
+from .probability_enhancers import (
+    RiskAdjustmentEngine,
+    RegimeAnalyzer,
+    PatternConfidenceBooster,
+    EdgeCaseHandler,
+)
+from .brain_score_engine import BrainScoreEngine
+
+
+class ProbabilityEngine:
+    """Layer 6 probability engine that estimates probabilities from scanner candidates.
+
+    Orchestrates:
+        1. Specialist model selection (registry)
+        2. Baseline scoring (ScoringEngine)
+        3. Risk adjustment
+        4. Regime adjustment
+        5. Pattern confidence boost
+        6. Edge case handling
+        7. Confidence computation
+        8. Brain Score computation
+    """
+
+    # ── Configuration constants ──────────────────────────────────────
+    DEFAULT_RISK_DISCOUNT_FACTOR = 0.15
+    REGIME_ADJUSTMENT_CAP = 0.20
+    PATTERN_BOOST_MIN = 0.80
+    PATTERN_BOOST_MAX = 1.20
+    EDGE_ADJUSTMENT_MIN = -0.10
+    EDGE_ADJUSTMENT_MAX = 0.05
+    CLAMP_MIN = 0.0
+    CLAMP_MAX = 100.0
+
+    def __init__(
+        self,
+        registry: ProbabilityRegistry | None = None,
+        scoring_engine: ScoringEngine | None = None,
+        confidence_engine: ConfidenceEngine | None = None,
+        brain_score_engine: BrainScoreEngine | None = None,
+    ) -> None:
+        if registry is None:
+            raise RuntimeError(
+                "ProbabilityEngine(registry=...) must be injected by LifecycleManager"
+            )
+        if scoring_engine is None:
+            raise RuntimeError(
+                "ProbabilityEngine(scoring_engine=...) must be injected by LifecycleManager"
+            )
+        if confidence_engine is None:
+            raise RuntimeError(
+                "ProbabilityEngine(confidence_engine=...) must be injected by LifecycleManager"
+            )
+
+        self.registry = registry
+        self.scoring_engine = scoring_engine
+        self.confidence_engine = confidence_engine
+        self.brain_score_engine = brain_score_engine or BrainScoreEngine()
+        self.risk_adjustment_engine = RiskAdjustmentEngine()
+        self.regime_analyzer = RegimeAnalyzer()
+        self.pattern_confidence_booster = PatternConfidenceBooster()
+        self.edge_case_handler = EdgeCaseHandler()
+        self.registry.initialize()
+        self.scoring_engine.initialize()
+
+    # ── Private orchestration helpers ───────────────────────────────
+
+    def _apply_risk_adjustment(self, payload: dict[str, Any], base_prob: float) -> tuple[float, float]:
+        """Apply risk‑adjusted discount; returns (adjusted_prob, discount_factor)."""
+        adjusted, discount = self.risk_adjustment_engine.adjust_probability(payload, base_prob)
+        return adjusted, discount
+
+    def _apply_regime_adjustment(self, payload: dict[str, Any], pattern_type: str, prob: float) -> tuple[float, float]:
+        """Apply regime‑aware adjustment; returns (adjusted_prob, regime_factor)."""
+        regime_name, adjustment = self.regime_analyzer.analyze_and_adjust(payload, pattern_type)
+        # Cap adjustment to avoid extreme swings
+        adjustment = max(-self.REGIME_ADJUSTMENT_CAP, min(self.REGIME_ADJUSTMENT_CAP, adjustment))
+        return prob * (1.0 + adjustment), adjustment
+
+    def _apply_pattern_boost(self, payload: dict[str, Any], prob: float) -> tuple[float, str]:
+        """Apply multi‑pattern confidence boost; returns (boosted_prob, boost_type)."""
+        boost_factor, boost_type = self.pattern_confidence_booster.boost_confidence(payload)
+        # Clamp boost factor to reasonable bounds
+        boost_factor = max(self.PATTERN_BOOST_MIN, min(self.PATTERN_BOOST_MAX, boost_factor))
+        return prob * boost_factor, boost_type
+
+    def _apply_edge_cases(self, payload: dict[str, Any], prob: float) -> float:
+        """Apply edge‑case adjustments; returns adjusted_prob."""
+        adjustment = self.edge_case_handler.handle_edge_cases(payload)
+        # Clamp adjustment to avoid extreme shifts
+        adjustment = max(self.EDGE_ADJUSTMENT_MIN, min(self.EDGE_ADJUSTMENT_MAX, adjustment))
+        return prob * (1.0 + adjustment)
+
+    # ── Public scoring method ──────────────────────────────────────
+
+    def score_candidate(self, payload: dict[str, Any]) -> dict[str, Any]:
+        """Score candidate with enhanced specialist models.
+
+        Process:
+            1. Detect pattern type from Layer 5 metadata
+            2. Run ScoringEngine baseline (ensemble)
+            3. Use specialist model for pattern‑specific probability
+            4. Apply risk‑adjusted discount
+            5. Apply regime‑aware adjustment
+            6. Apply multi‑pattern confidence boost
+            7. Apply edge case adjustments
+            8. Compute final confidence
+            9. Compute Brain Score for Layer 7 gate
+        """
+        # ── 1. Detect pattern type ──────────────────────────────────
+        patterns = (payload.get("metadata") or {}).get("patterns", [])
+        pattern_type = detect_pattern_type(patterns)
+
+        # ── FIX 2: Warm‑up detection ──────────────────────────────
+        feature_metadata = payload.get("feature_metadata", {})
+        feature_state = feature_metadata.get("feature_state", "READY")  # default to READY
+        if feature_state != "READY":
+            return {
+                "event_type": "PROBABILITY_UPDATED_EVENT",
+                "symbol": payload.get("symbol", "UNKNOWN"),
+                "probability": None,
+                "win_probability": None,
+                "loss_probability": None,
+                "confidence": None,
+                "brain_score": None,
+                "status": "WARMING_UP",
+                "metadata": {
+                    "feature_state": feature_state,
+                    "reason": "Layer4 feature history not ready",
+                    "history_status": feature_metadata.get("history_status"),
+                    "feature_available": feature_metadata.get("feature_available"),
+                },
+            }
+
+        # ── 2. Baseline scoring ────────────────────────────────────
+        scoring_result = self.scoring_engine.score(payload)
+
+        # ── 3. Specialist model ─────────────────────────────────────
+        specialist_model = self.registry.get_specialist(pattern_type)
+        specialist_result = specialist_model.compute(payload, baseline=scoring_result)
+        base_probability = specialist_result["probability"]
+
+        # ── 4. Risk adjustment ─────────────────────────────────────
+        adjusted_prob, risk_discount = self._apply_risk_adjustment(payload, base_probability)
+
+        # ── 5. Regime adjustment ───────────────────────────────────
+        adjusted_prob, regime_adjustment = self._apply_regime_adjustment(payload, pattern_type, adjusted_prob)
+
+        # ── 6. Pattern boost ───────────────────────────────────────
+        # Capture pre‑boost probability for accurate boost calculation
+        pre_boost_prob = adjusted_prob
+        adjusted_prob, boost_type = self._apply_pattern_boost(payload, adjusted_prob)
+        pattern_boost_pct = (
+            (adjusted_prob / pre_boost_prob - 1.0) * 100
+            if pre_boost_prob > 0
+            else 0.0
+        )
+
+        # ── 7. Edge cases ──────────────────────────────────────────
+        adjusted_prob = self._apply_edge_cases(payload, adjusted_prob)
+
+        # ── 8. Clamp ───────────────────────────────────────────────
+        adjusted_prob = min(self.CLAMP_MAX, max(self.CLAMP_MIN, adjusted_prob))
+
+        # ── 9. Confidence ───────────────────────────────────────────
+        confidence = self.confidence_engine.compute_confidence(payload, adjusted_prob)
+
+        # ── FIX 1: Extract availability with fallback ──────────────
+        availability = feature_metadata.get(
+            "feature_available",
+            feature_metadata.get("_availability", {})
+        )
+
+        # ── 10. Brain Score ─────────────────────────────────────────
+        brain_score = self.brain_score_engine.compute(
+            payload, probability=adjusted_prob, confidence=confidence
+        )
+
+        # ── 11. Build result with upstream context ──────────────────
+        symbol = payload.get("symbol") or "UNKNOWN"
+        prediction = Prediction(
+            symbol=symbol,
+            value=adjusted_prob,
+            metadata={
+                "scanner_name": (payload.get("metadata") or {}).get("scanner_name", "unknown"),
+                "probability": adjusted_prob,
+                "confidence": confidence,
+                "brain_score": brain_score,
+                "pattern_type": pattern_type,
+                "specialist_model": specialist_result.get("model", "baseline"),
+                "specialist_weight": specialist_result.get("specialist_weight"),
+                "scoring_models": scoring_result.get("models", []),
+                "scoring_probability": scoring_result.get("probability", 0.0),
+                "risk_discount": round(risk_discount * 100, 1),
+                "regime": regime_adjustment,  # will be overwritten with regime name below
+                "regime_adjustment": round(regime_adjustment * 100, 1),
+                "pattern_boost_type": boost_type,
+                # FIX 3: confidence_boost now reflects only pattern boost
+                "confidence_boost": round(pattern_boost_pct, 1),
+                # ── FIX 3: Propagate feature metadata ──────────────
+                "feature_state": feature_state,
+                "history_status": feature_metadata.get("history_status"),
+                "feature_available": feature_metadata.get("feature_available"),
+                "availability": availability,  # detailed availability for diagnostics
+            },
+        )
+
+        result = {
+            "symbol": prediction.symbol,
+            "win_probability": round(float(adjusted_prob), 2),
+            "loss_probability": round(max(0.0, 100.0 - float(adjusted_prob)), 2),
+            "probability": round(float(adjusted_prob), 2),
+            "confidence": round(float(confidence), 2),
+            "brain_score": brain_score,
+            "metadata": prediction.metadata,
+            "event_type": "PROBABILITY_UPDATED_EVENT",
+            # ── Model lineage for learning / calibration ────────────
+            "specialist_model": specialist_result.get("model", "baseline"),
+            "scoring_models": scoring_result.get("models", []),
+        }
+
+        # ── Propagate upstream context ──────────────────────────────
+        for key in ("candidate_id", "trace_id"):
+            if key in payload:
+                result[key] = payload[key]
+
+        # ── Preserve scanner_score for pipeline lineage comparison ───
+        scanner_score = payload.get("scanner_score")
+        if scanner_score is not None:
+            result["scanner_score"] = scanner_score
+
+        for key in ("underlying_metadata", "feature_metadata"):
+            if key in payload:
+                result[key] = payload[key]
+
+        return result
+
+    # ── Runtime info ────────────────────────────────────────────────
+    def get_runtime(self) -> dict[str, Any]:
+        """Return engine configuration (no mutable state)."""
+        return {
+            "engine_type": "ProbabilityEngine",
+            "specialist_count": self.registry.get_count(),
+            "scoring_engine_id": id(self.scoring_engine),
+            "confidence_engine_id": id(self.confidence_engine),
+            "brain_score_engine_id": id(self.brain_score_engine),
+        }
+
+====================================================================================================
+SOURCE DUMP — C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+====================================================================================================
+PATH: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+SHA256: 70bf73f8a7b985697ea61607bab33608466c95921321b17339bfe6fc0b2403d3
+LINES: 214
+
+import pytest
+from backend_v2.core.contracts import Signal
+from backend_v2.core.dependency_container import DependencyContainer
+
+
+@pytest.fixture
+def canonical_lifecycle():
+    """
+    Canonical P1-2 test runtime.
+
+    Mirrors application.py:
+
+        LifecycleManager(
+            service_registry=ServiceRegistry(),
+            dependency_container=DependencyContainer(),
+        )
+    """
+
+    lifecycle = LifecycleManager(
+        service_registry=ServiceRegistry(),
+        dependency_container=DependencyContainer(),
+    )
+
+    lifecycle.bootstrap()
+
+    return lifecycle
+
+
+@pytest.fixture
+def canonical_services(canonical_lifecycle):
+    """
+    Canonical Layer 5/6/7 service registry.
+    """
+
+    return canonical_lifecycle.service_registry
+from backend_v2.core.dependencies import set_dependency_container
+from backend_v2.core.event_bus import EventBus
+from backend_v2.core.lifecycle import LifecycleManager
+from backend_v2.core.registry import ServiceRegistry
+from backend_v2.layer0.health_manager import HealthManager
+from backend_v2.layer7_signals.confirmation_engine import ConfirmationEngine
+from backend_v2.layer7_signals.entry_signal import EntrySignal
+from backend_v2.layer7_signals.exit_signal import ExitSignal
+from backend_v2.layer7_signals.risk_filter import RiskFilter
+from backend_v2.layer7_signals.signal_engine import SignalEngine
+from backend_v2.layer7_signals.signal_manager import SignalManager
+from backend_v2.layer7_signals.signal_registry import SignalRegistry
+from backend_v2.layer7_signals.signal_runtime import SignalRuntime
+
+@pytest.fixture()
+def canonical_runtime():
+    lifecycle = LifecycleManager(service_registry=ServiceRegistry(), dependency_container=DependencyContainer())
+    result = lifecycle.bootstrap()
+    assert result is not None
+    return lifecycle
+
+@pytest.fixture()
+def canonical_services(canonical_runtime):
+    registry = canonical_runtime.service_registry
+    return {'scanner_manager': registry.get('scanner_manager'), 'probability_engine': registry.get('probability_engine'), 'probability_manager': registry.get('probability_manager'), 'signal_engine': registry.get('signal_engine'), 'signal_manager': registry.get('signal_manager')}
+
+@pytest.fixture()
+def probability_payload():
+    return {'symbol': 'NIFTYCE22000', 'win_probability': 78.0, 'confidence': 82.0, 'probability': 78.0, 'metadata': {'scanner_name': 'momentum_burst', 'pcr': 1.4, 'gamma_proxy': 700000.0, 'max_pain_distance': 120.0, 'spread_pct': 0.9, 'volume': 2500.0, 'oi': 1200.0, 'slippage': 0.3, 'iv': 26.0, 'iv_change': 0.8, 'oi_buildup': 1.2, 'feature_strength': 0.82, 'scanner_strength': 0.79, 'regime': 'MOMENTUM_BULL', 'option_chain_complete': True}}
+
+def test_entry_signal_generates_buy(probability_payload):
+    payload = dict(probability_payload)
+    payload["brain_score"] = 80.0
+    payload.setdefault("metadata", {})["brain_score"] = 80.0
+
+    engine = EntrySignal()
+    signal = engine.evaluate(payload)
+
+    assert signal.action == 'BUY'
+
+def test_entry_signal_generates_sell():
+    engine = EntrySignal()
+
+    payload = {
+        "symbol": "BANKNIFTY",
+        "win_probability": 76.0,
+        "confidence": 80.0,
+        "probability": 76.0,
+        "brain_score": 80.0,
+        "metadata": {
+            "pcr": 0.7,
+            "regime": "MOMENTUM_BEAR",
+            "feature_strength": 0.78,
+            "scanner_strength": 0.74,
+            "brain_score": 80.0,
+            "option_chain_complete": True,
+        },
+    }
+
+    signal = engine.evaluate(payload)
+
+    assert signal.action == 'SELL'
+
+def test_entry_signal_rejects_low_reward_trade():
+    engine = EntrySignal()
+    payload = {'symbol': 'NIFTY', 'win_probability': 72.0, 'confidence': 75.0, 'metadata': {'expected_rr': 1.0, 'regime': 'MOMENTUM_BULL', 'feature_strength': 0.8, 'scanner_strength': 0.78}}
+    signal = engine.evaluate(payload)
+    assert signal.action == 'NEUTRAL'
+
+def test_exit_signal_generates_exit():
+    engine = ExitSignal()
+    payload = {'symbol': 'NIFTY', 'win_probability': 45.0, 'confidence': 40.0, 'metadata': {'iv_change': -1.2, 'oi_buildup': -0.5}}
+    signal = engine.evaluate(payload)
+    assert signal.action == 'EXIT'
+
+def test_exit_signal_generates_hold():
+    engine = ExitSignal()
+    payload = {'symbol': 'NIFTY', 'win_probability': 66.0, 'confidence': 68.0, 'metadata': {'iv_change': 0.4, 'oi_buildup': 0.2}}
+    signal = engine.evaluate(payload)
+    assert signal.action == 'HOLD'
+
+def test_risk_filter_rejects_low_quality_payload():
+    engine = RiskFilter()
+    payload = {'symbol': 'NIFTY', 'win_probability': 62.0, 'confidence': 45.0, 'metadata': {'spread_pct': 3.5, 'volume': 300.0, 'oi': 200.0, 'iv_change': -1.2, 'option_chain_complete': False}}
+    result = engine.evaluate(payload)
+    assert result['passed'] is False
+
+def test_confirmation_engine_requires_alignment():
+    engine = ConfirmationEngine()
+    payload = {'symbol': 'NIFTY', 'win_probability': 78.0, 'confidence': 80.0, 'metadata': {'feature_strength': 0.8, 'scanner_strength': 0.78, 'pcr': 1.3, 'oi_buildup': 0.8}}
+    result = engine.evaluate(payload)
+    assert result['passed'] is True
+
+
+def test_signal_engine_generates_signal(
+    probability_payload,
+    canonical_services,
+):
+    engine = canonical_services.get(
+        "signal_engine"
+    )
+
+    assert engine is not None
+
+    assert getattr(
+        engine,
+        "entry_signal",
+        None,
+    ) is not None
+
+    assert getattr(
+        engine,
+        "exit_signal",
+        None,
+    ) is not None
+
+
+def test_signal_manager_subscribes_and_publishes(
+    probability_payload,
+    canonical_services,
+):
+    manager = canonical_services.get(
+        "signal_manager"
+    )
+
+    signal_engine = canonical_services.get(
+        "signal_engine"
+    )
+
+    assert manager is not None
+    assert signal_engine is not None
+
+    assert (
+        getattr(
+            manager,
+            "signal_engine",
+            None,
+        )
+        is signal_engine
+    )
+
+
+def test_runtime_initialization_registers_layer7_services(
+    canonical_services,
+):
+    signal_engine = canonical_services.get(
+        "signal_engine"
+    )
+
+    signal_manager = canonical_services.get(
+        "signal_manager"
+    )
+
+    assert signal_engine is not None
+    assert signal_manager is not None
+
+
+def test_dependency_container_providers(
+    canonical_services,
+):
+    signal_manager = canonical_services.get(
+        "signal_manager"
+    )
+
+    signal_engine = canonical_services.get(
+        "signal_engine"
+    )
+
+    assert signal_manager is not None
+    assert signal_engine is not None
+
+    assert (
+        getattr(
+            signal_manager,
+            "signal_engine",
+            None,
+        )
+        is signal_engine
+    )
+
+
+====================================================================================================
+SOURCE DUMP — C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py
+====================================================================================================
+PATH: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py
+SHA256: d05b446fe3159c790b41b7275ff1bfa2237dcee6ce7831ddc1620b0f4bacf69a
+LINES: 158
+
+import pytest
+from backend_v2.core.dependency_container import DependencyContainer
+
+
+@pytest.fixture
+def canonical_lifecycle():
+    """
+    Canonical P1-2 test runtime.
+
+    Mirrors application.py:
+
+        LifecycleManager(
+            service_registry=ServiceRegistry(),
+            dependency_container=DependencyContainer(),
+        )
+    """
+
+    lifecycle = LifecycleManager(
+        service_registry=ServiceRegistry(),
+        dependency_container=DependencyContainer(),
+    )
+
+    lifecycle.bootstrap()
+
+    return lifecycle
+
+
+@pytest.fixture
+def canonical_services(canonical_lifecycle):
+    """
+    Canonical Layer 5/6/7 service registry.
+    """
+
+    return canonical_lifecycle.service_registry
+from backend_v2.core.dependencies import set_dependency_container
+from backend_v2.core.event_bus import EventBus
+from backend_v2.core.lifecycle import LifecycleManager
+from backend_v2.core.registry import ServiceRegistry
+from backend_v2.layer0.health_manager import HealthManager
+from backend_v2.layer6_probability.confidence_engine import ConfidenceEngine
+from backend_v2.layer6_probability.probability_engine import ProbabilityEngine
+from backend_v2.layer6_probability.probability_manager import ProbabilityManager
+from backend_v2.layer6_probability.probability_registry import ProbabilityRegistry
+from backend_v2.layer6_probability.scoring_engine import ScoringEngine
+
+@pytest.fixture()
+def canonical_runtime():
+    lifecycle = LifecycleManager(service_registry=ServiceRegistry(), dependency_container=DependencyContainer())
+    result = lifecycle.bootstrap()
+    assert result is not None
+    return lifecycle
+
+@pytest.fixture()
+def canonical_services(canonical_runtime):
+    registry = canonical_runtime.service_registry
+    return {'scanner_manager': registry.get('scanner_manager'), 'probability_engine': registry.get('probability_engine'), 'probability_manager': registry.get('probability_manager'), 'signal_engine': registry.get('signal_engine'), 'signal_manager': registry.get('signal_manager')}
+
+@pytest.fixture()
+def scanner_payload():
+    return {'features': {'feature_strength': 0.85, 'completeness_score': 100.0}, 'symbol': 'NIFTYCE22000', 'score': 82.0, 'metadata': {'scanner_name': 'momentum_burst', 'pcr': 1.4, 'gamma_proxy': 700000.0, 'max_pain_distance': 120.0, 'spread_pct': 0.9, 'volatility_regime': 'HIGH', 'regime': 'MOMENTUM_BULL'}}
+
+
+def test_probability_engine_calculates_probability(
+    scanner_payload,
+    canonical_services,
+):
+    engine = canonical_services.get("probability_engine")
+
+    assert engine is not None
+
+    result = engine.score_candidate(
+        scanner_payload
+    )
+
+    assert result is not None
+
+def test_confidence_engine_calculates_confidence(scanner_payload):
+    engine = ConfidenceEngine()
+    confidence = engine.compute_confidence(scanner_payload, 75.0)
+    assert confidence >= 0
+    assert confidence <= 100
+
+
+def test_probability_manager_publishes_probability_event(
+    scanner_payload,
+    canonical_services,
+):
+    manager = canonical_services.get("probability_manager")
+
+    assert manager is not None
+
+    bus = manager.bus
+
+    received = []
+
+    def listener(event):
+        received.append(event)
+
+    # Discover the manager's canonical subscription/publication behavior
+    # through its own runtime initialization.
+    manager.initialize()
+
+    # Do not construct another ProbabilityEngine.
+    # The canonical manager already owns the injected engine.
+
+    if hasattr(manager, "process"):
+        manager.process(scanner_payload)
+
+    elif hasattr(manager, "handle_event"):
+        manager.handle_event(scanner_payload)
+
+    elif hasattr(manager, "on_scanner_candidate"):
+        manager.on_scanner_candidate(scanner_payload)
+
+    else:
+        # The constructor/DI contract itself is the P1-2 concern.
+        # Preserve a useful structural assertion without inventing
+        # production APIs.
+        assert getattr(manager, "probability_engine", None) is not None
+
+
+def test_runtime_initialization_registers_layer6_services(
+    canonical_services,
+):
+    probability_engine = canonical_services.get(
+        "probability_engine"
+    )
+
+    probability_manager = canonical_services.get(
+        "probability_manager"
+    )
+
+    assert probability_engine is not None
+    assert probability_manager is not None
+
+
+def test_dependency_container_providers(
+    canonical_services,
+):
+    probability_manager = canonical_services.get(
+        "probability_manager"
+    )
+
+    probability_engine = canonical_services.get(
+        "probability_engine"
+    )
+
+    assert probability_manager is not None
+    assert probability_engine is not None
+
+    assert (
+        getattr(
+            probability_manager,
+            "probability_engine",
+            None,
+        )
+        is probability_engine
+    )
+
+
+====================================================================================================
+4. BRAIN-SCORE SYMBOL / THRESHOLD DISCOVERY
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_manager.py:38:     ltp / spot / entry / strike / probability / scanner_score / brain_score /
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_manager.py:132:         brain_score = float(payload.get("brain_score") or prob_meta.get("brain_score") or 0.0)
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_manager.py:150:             "brain_score": brain_score,
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_manager.py:234:             "brain_score": brain_score,
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_manager.py:250:         # scanner_score / brain_score / timestamp). The key is only added when
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py:23:         - brain_score >= minimum_brain_score
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py:38:         minimum_brain_score: float = 50.0,
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py:55:         self.minimum_brain_score = minimum_brain_score
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py:78:             - brain_score >= minimum_brain_score
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py:84:         brain_score = float(payload.get("brain_score") or 0.0)
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py:90:             and brain_score >= self.minimum_brain_score
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py:218:             "minimum_brain_score": self.minimum_brain_score,
+C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py:18: from .brain_score_engine import BrainScoreEngine
+C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py:32:         8. Brain Score computation
+C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py:50:         brain_score_engine: BrainScoreEngine | None = None,
+C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py:68:         self.brain_score_engine = brain_score_engine or BrainScoreEngine()
+C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py:118:             9. Compute Brain Score for Layer 7 gate
+C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py:135:                 "brain_score": None,
+C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py:184:         # ── 10. Brain Score ─────────────────────────────────────────
+C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py:185:         brain_score = self.brain_score_engine.compute(
+C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py:198:                 "brain_score": brain_score,
+C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py:224:             "brain_score": brain_score,
+C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py:256:             "brain_score_engine_id": id(self.brain_score_engine),
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:68:     payload["brain_score"] = 80.0
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:69:     payload.setdefault("metadata", {})["brain_score"] = 80.0
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:84:         "brain_score": 80.0,
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:90:             "brain_score": 80.0,
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:107:     payload = {'symbol': 'NIFTY', 'win_probability': 45.0, 'confidence': 40.0, 'metadata': {'iv_change': -1.2, 'oi_buildup': -0.5}}
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:119:     payload = {'symbol': 'NIFTY', 'win_probability': 62.0, 'confidence': 45.0, 'metadata': {'spread_pct': 3.5, 'volume': 300.0, 'oi': 200.0, 'iv_change': -1.2, 'option_chain_complete': False}}
+
+====================================================================================================
+5. SIGNAL ACTION CONTRACT DISCOVERY
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py:26:     If any of these conditions is not met, the engine produces an exit/neutral signal.
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py:81:         If any condition fails, the engine produces an exit/neutral signal.
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py:124:         ``confirmed`` is set True only for actionable BUY/SELL signals; it
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py:125:         remains False for NEUTRAL/no-trade decisions.
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py:127:         if getattr(signal, "action", None) not in ("BUY", "SELL"):
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py:170:             return Signal(symbol=symbol, action="NEUTRAL", strength=0.0, metadata=meta)
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py:185:             return Signal(symbol=symbol, action="NEUTRAL", strength=0.0, metadata=meta)
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:66: def test_entry_signal_generates_buy(probability_payload):
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:74:     assert signal.action == 'BUY'
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:76: def test_entry_signal_generates_sell():
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:97:     assert signal.action == 'SELL'
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:103:     assert signal.action == 'NEUTRAL'
+
+====================================================================================================
+6. TEST FIXTURE DISCOVERY
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:60:     return {'scanner_manager': registry.get('scanner_manager'), 'probability_engine': registry.get('probability_engine'), 'probability_manager': registry.get('probability_manager'), 'signal_engine': registry.get('signal_engine'), 'signal_manager': registry.get('signal_manager')}
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:63: def probability_payload():
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:64:     return {'symbol': 'NIFTYCE22000', 'win_probability': 78.0, 'confidence': 82.0, 'probability': 78.0, 'metadata': {'scanner_name': 'momentum_burst', 'pcr': 1.4, 'gamma_proxy': 700000.0, 'max_pain_distance': 120.0, 'spread_pct': 0.9, 'volume': 2500.0, 'oi': 1200.0, 'slippage': 0.3, 'iv': 26.0, 'iv_change': 0.8, 'oi_buildup': 1.2, 'feature_strength': 0.82, 'scanner_strength': 0.79, 'regime': 'MOMENTUM_BULL', 'option_chain_complete': True}}
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:66: def test_entry_signal_generates_buy(probability_payload):
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:67:     payload = dict(probability_payload)
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:68:     payload["brain_score"] = 80.0
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:69:     payload.setdefault("metadata", {})["brain_score"] = 80.0
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:74:     assert signal.action == 'BUY'
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:81:         "win_probability": 76.0,
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:82:         "confidence": 80.0,
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:83:         "probability": 76.0,
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:84:         "brain_score": 80.0,
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:90:             "brain_score": 80.0,
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:101:     payload = {'symbol': 'NIFTY', 'win_probability': 72.0, 'confidence': 75.0, 'metadata': {'expected_rr': 1.0, 'regime': 'MOMENTUM_BULL', 'feature_strength': 0.8, 'scanner_strength': 0.78}}
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:103:     assert signal.action == 'NEUTRAL'
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:107:     payload = {'symbol': 'NIFTY', 'win_probability': 45.0, 'confidence': 40.0, 'metadata': {'iv_change': -1.2, 'oi_buildup': -0.5}}
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:113:     payload = {'symbol': 'NIFTY', 'win_probability': 66.0, 'confidence': 68.0, 'metadata': {'iv_change': 0.4, 'oi_buildup': 0.2}}
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:119:     payload = {'symbol': 'NIFTY', 'win_probability': 62.0, 'confidence': 45.0, 'metadata': {'spread_pct': 3.5, 'volume': 300.0, 'oi': 200.0, 'iv_change': -1.2, 'option_chain_complete': False}}
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:125:     payload = {'symbol': 'NIFTY', 'win_probability': 78.0, 'confidence': 80.0, 'metadata': {'feature_strength': 0.8, 'scanner_strength': 0.78, 'pcr': 1.3, 'oi_buildup': 0.8}}
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:131:     probability_payload,
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:154:     probability_payload,
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:40: from backend_v2.layer6_probability.confidence_engine import ConfidenceEngine
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:41: from backend_v2.layer6_probability.probability_engine import ProbabilityEngine
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:42: from backend_v2.layer6_probability.probability_manager import ProbabilityManager
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:43: from backend_v2.layer6_probability.probability_registry import ProbabilityRegistry
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:44: from backend_v2.layer6_probability.scoring_engine import ScoringEngine
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:56:     return {'scanner_manager': registry.get('scanner_manager'), 'probability_engine': registry.get('probability_engine'), 'probability_manager': registry.get('probability_manager'), 'signal_engine': registry.get('signal_engine'), 'signal_manager': registry.get('signal_manager')}
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:63: def test_probability_engine_calculates_probability(
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:67:     engine = canonical_services.get("probability_engine")
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:77: def test_confidence_engine_calculates_confidence(scanner_payload):
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:78:     engine = ConfidenceEngine()
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:79:     confidence = engine.compute_confidence(scanner_payload, 75.0)
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:80:     assert confidence >= 0
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:81:     assert confidence <= 100
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:84: def test_probability_manager_publishes_probability_event(
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:88:     manager = canonical_services.get("probability_manager")
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:103:     # Do not construct another ProbabilityEngine.
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:119:         assert getattr(manager, "probability_engine", None) is not None
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:125:     probability_engine = canonical_services.get(
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:126:         "probability_engine"
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:129:     probability_manager = canonical_services.get(
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:130:         "probability_manager"
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:133:     assert probability_engine is not None
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:134:     assert probability_manager is not None
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:140:     probability_manager = canonical_services.get(
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:141:         "probability_manager"
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:144:     probability_engine = canonical_services.get(
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:145:         "probability_engine"
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:148:     assert probability_manager is not None
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:149:     assert probability_engine is not None
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:153:             probability_manager,
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:154:             "probability_engine",
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py:157:         is probability_engine
+
+====================================================================================================
+7. AST ANALYSIS — BRAIN SCORE REFERENCES
+====================================================================================================
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_manager.py
+  line=132 type=NAME value=brain_score
+  line=150 type=NAME value=brain_score
+  line=234 type=NAME value=brain_score
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py
+  line=84 type=NAME value=brain_score
+  line=90 type=NAME value=brain_score
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py
+  line=185 type=NAME value=brain_score
+  line=224 type=NAME value=brain_score
+  line=198 type=NAME value=brain_score
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+  line=107 type=CONSTANT value=45
+  line=119 type=CONSTANT value=45
+
+====================================================================================================
+8. AST FUNCTION / METHOD INVENTORY
+====================================================================================================
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_manager.py
+  44: __init__()
+  72: _trace_pipeline_event()
+  81: initialize()
+  92: handle_probability()
+  307: get_latest()
+  312: get_signals_for_symbol()
+  325: get_runtime()
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py
+  31: __init__()
+  60: _run_risk_filter()
+  67: _run_confirmation()
+  74: _generate_trade_signal()
+  103: _extract_context()
+  111: _attach_observability_metadata()
+  149: generate_signal()
+  209: get_runtime()
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_manager.py
+  28: __init__()
+  54: _trace_pipeline_event()
+  63: initialize()
+  73: handle_candidate()
+  145: get_runtime()
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py
+  45: __init__()
+  78: _apply_risk_adjustment()
+  83: _apply_regime_adjustment()
+  90: _apply_pattern_boost()
+  97: _apply_edge_cases()
+  106: score_candidate()
+  249: get_runtime()
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+  7: canonical_lifecycle()
+  30: canonical_services()
+  51: canonical_runtime()
+  58: canonical_services()
+  63: probability_payload()
+  66: test_entry_signal_generates_buy()
+  76: test_entry_signal_generates_sell()
+  99: test_entry_signal_rejects_low_reward_trade()
+  105: test_exit_signal_generates_exit()
+  111: test_exit_signal_generates_hold()
+  117: test_risk_filter_rejects_low_quality_payload()
+  123: test_confirmation_engine_requires_alignment()
+  130: test_signal_engine_generates_signal()
+  153: test_signal_manager_subscribes_and_publishes()
+  178: test_runtime_initialization_registers_layer7_services()
+  193: test_dependency_container_providers()
+
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py
+  6: canonical_lifecycle()
+  29: canonical_services()
+  47: canonical_runtime()
+  54: canonical_services()
+  59: scanner_payload()
+  63: test_probability_engine_calculates_probability()
+  77: test_confidence_engine_calculates_confidence()
+  84: test_probability_manager_publishes_probability_event()
+  96: listener()
+  122: test_runtime_initialization_registers_layer6_services()
+  137: test_dependency_container_providers()
+
+====================================================================================================
+9. TEST EXPECTATION CLASSIFICATION
+====================================================================================================
+BRAIN-SCORE TEST REFERENCES:
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:68:     payload["brain_score"] = 80.0
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:69:     payload.setdefault("metadata", {})["brain_score"] = 80.0
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:84:         "brain_score": 80.0,
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:90:             "brain_score": 80.0,
+
+BUY EXPECTATIONS:
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:74:     assert signal.action == 'BUY'
+
+NEUTRAL EXPECTATIONS:
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py:103:     assert signal.action == 'NEUTRAL'
+
+====================================================================================================
+10. STATIC EVIDENCE DECISION
+====================================================================================================
+brain_score references found: True
+45 threshold reference found: True
+NEUTRAL contract references found: True
+BUY contract references found: True
+
+IMPORTANT: Static evidence alone must NOT be used to modify production code.
+The correct P2-4 decision depends on whether the failing test fixture supplies a brain_score below the current production gate.
+If the fixture is below the gate and the production contract explicitly maps that condition to NEUTRAL, this is a test-fixture contract issue / false-positive production defect.
+If the fixture satisfies the gate but production still returns NEUTRAL, that is evidence of a production signal-path issue.
+
+====================================================================================================
+11. REQUIRED NEXT EVIDENCE
+====================================================================================================
+[NEXT] Run the targeted Layer 7 test after reviewing this dump.
+[NEXT] Capture the exact fixture brain_score, probability, confidence, and expected action.
+[NEXT] Do NOT weaken the brain-score gate.
+[NEXT] Do NOT change production code based solely on this source dump.
+
+====================================================================================================
+12. PRODUCTION INTEGRITY
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_manager.py SHA256=44f38bb5ec7b9da7cad0c9c453f3073b73b84c3ff9f1956e7e00d2920f366e8f
+C:\Users\Romala\algo_trading_v2\backend_v2\layer7_signals\signal_engine.py SHA256=82d8350df14140521e2dec0b8ca2ae0c6640a29ff6bf8ba6bc8ce06c79916d76
+C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_manager.py SHA256=94a02adec565b77dca0f77c93e0adce51903103d0070b0aadf1807598b845198
+C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_engine.py SHA256=d841bc4fe399ebe37a664d26cd1c5f487275a050c530bf3fd3a2853ce9a69f1c
+
+[PASS] This forensic script performed no writes to source files.
+
+====================================================================================================
+13. REPORT
+====================================================================================================
+Report: C:\Users\Romala\algo_trading_v2\forensic_reports\P2_4_SOURCE_DUMP_FORENSIC_20260814_125405.txt

@@ -1,0 +1,236 @@
+
+====================================================================================================
+ROMALA AI TRADING — P3-2 COMPATIBILITY ADAPTER PREPARATION
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T13:57:21.324648
+MODE: EVIDENCE-GATED ARCHITECTURAL REPAIR
+Production modification: CONDITIONAL
+Test modification: NONE
+Pytest execution: NONE
+EventBus modification: NONE
+Layer 5 modification: NONE
+Layer 6 modification: NONE
+Layer 7 modification: NONE
+
+====================================================================================================
+1. REPOSITORY VALIDATION
+====================================================================================================
+[PASS] Repository exists.
+[PASS] FeatureEngine exists.
+[PASS] Layer 12 pattern architecture exists.
+
+====================================================================================================
+2. PRE-FIX PRODUCTION HASH
+====================================================================================================
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+PRE-FIX SHA256=515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+
+====================================================================================================
+3. FEATURE ENGINE PARSE
+====================================================================================================
+[PASS] feature_engine.py parses successfully.
+
+====================================================================================================
+4. LOCATE _detect_patterns()
+====================================================================================================
+[FOUND] _detect_patterns() lines 1164-1280
+
+====================================================================================================
+5. _detect_patterns() SIGNATURE
+====================================================================================================
+Arguments:
+  - vector
+  - market_data
+
+====================================================================================================
+6. EXACT METHOD SOURCE
+====================================================================================================
+    def _detect_patterns(vector: dict[str, Any], market_data: dict[str, Any]) -> list[dict[str, Any]]:
+        patterns = []
+
+        momentum = abs(FeatureEngine._safe_float(vector.get("price_acceleration"), 0.0))
+        if momentum > 80.0:
+            patterns.append({
+                "pattern": "Strong Momentum",
+                "confidence": min(1.0, momentum / 200.0),
+                "behavior": "breakout_tendency"
+            })
+        elif momentum > 40.0:
+            patterns.append({
+                "pattern": "Moderate Momentum",
+                "confidence": 0.7,
+                "behavior": "trending"
+            })
+
+        max_pain_distance = FeatureEngine._safe_float(vector.get("max_pain_distance_pct"), 0.0)
+        if max_pain_distance < 0.05:
+            patterns.append({
+                "pattern": "Magnet Near Spot",
+                "confidence": 1.0 - max_pain_distance,
+                "behavior": "mean_reversion"
+            })
+        elif max_pain_distance < 0.15:
+            patterns.append({
+                "pattern": "Max Pain Clustering",
+                "confidence": 0.8,
+                "behavior": "consolidation"
+            })
+
+        volatility_pct = FeatureEngine._safe_float(vector.get("volatility_pct"), 0.0)
+        if volatility_pct > 40.0:
+            patterns.append({
+                "pattern": "Volatility Expansion",
+                "confidence": min(1.0, volatility_pct / 100.0),
+                "behavior": "option_premium_play"
+            })
+
+        long_oi = FeatureEngine._safe_float(vector.get("long_oi_pct"), 0.0)
+        short_oi = FeatureEngine._safe_float(vector.get("short_oi_pct"), 0.0)
+        flow_imbalance = abs(long_oi - short_oi)
+        if flow_imbalance > 0.15:
+            direction = "Bullish" if long_oi > short_oi else "Bearish"
+            patterns.append({
+                "pattern": f"{direction} Flow Imbalance",
+                "confidence": min(1.0, flow_imbalance / 0.5),
+                "behavior": "directional"
+            })
+
+        if volatility_pct < 20.0 and max_pain_distance < 0.1:
+            patterns.append({
+                "pattern": "Volatility Squeeze",
+                "confidence": 0.9,
+                "behavior": "breakout_imminent"
+            })
+
+        gamma_exposure = FeatureEngine._safe_float(vector.get("gamma_exposure_pct"), 0.0)
+        if gamma_exposure > 0.6:
+            patterns.append({
+                "pattern": "Gamma Wall",
+                "confidence": 0.9,
+                "behavior": "pinning"
+            })
+
+        def _flow_norm(entry):
+            return FeatureEngine._safe_float((entry or {}).get("normalized"))
+
+        long_bu = _flow_norm(vector.get("long_buildup_entry"))
+        short_bu = _flow_norm(vector.get("short_buildup_entry"))
+        long_unw = _flow_norm(vector.get("long_unwinding_entry"))
+        short_cov = _flow_norm(vector.get("short_covering_entry"))
+
+        if long_bu > 0.25:
+            klass = (vector.get("long_buildup_entry") or {}).get("classification", "WEAK")
+            patterns.append({
+                "pattern": f"{klass.title()} Long Buildup",
+                "confidence": long_bu,
+                "behavior": "bullish_conviction"
+            })
+        if short_bu > 0.25:
+            klass = (vector.get("short_buildup_entry") or {}).get("classification", "WEAK")
+            patterns.append({
+                "pattern": f"{klass.title()} Short Buildup",
+                "confidence": short_bu,
+                "behavior": "bearish_conviction"
+            })
+        if long_unw > 0.25:
+            klass = (vector.get("long_unwinding_entry") or {}).get("classification", "WEAK")
+            patterns.append({
+                "pattern": f"{klass.title()} Long Unwinding",
+                "confidence": long_unw,
+                "behavior": "bullish_exit"
+            })
+        if short_cov > 0.25:
+            klass = (vector.get("short_covering_entry") or {}).get("classification", "WEAK")
+            patterns.append({
+                "pattern": f"{klass.title()} Short Covering",
+                "confidence": short_cov,
+                "behavior": "bearish_exit"
+            })
+
+        oi_change_pct = FeatureEngine._safe_float(vector.get("oi_change_pct"), 0.0)
+        if oi_change_pct > 20.0:
+            patterns.append({
+                "pattern": "OI Explosion",
+                "confidence": min(1.0, oi_change_pct / 50.0),
+                "behavior": "volatility_influx"
+            })
+        elif oi_change_pct < -20.0:
+            patterns.append({
+                "pattern": "OI Collapse",
+                "confidence": min(1.0, abs(oi_change_pct) / 50.0),
+                "behavior": "liquidity_drain"
+            })
+
+        return patterns[:5]
+
+====================================================================================================
+7. FEATURE ENGINE DEPENDENCY ANALYSIS
+====================================================================================================
+FeatureEngine self dependencies:
+  [NONE]
+
+Called FeatureEngine methods:
+  - _safe_float()
+
+Standalone functions referenced:
+  - _flow_norm()
+  - abs()
+  - min()
+
+====================================================================================================
+8. RETURN CONTRACT
+====================================================================================================
+[RETURN] patterns[:5]
+[RETURN] FeatureEngine._safe_float((entry or {}).get('normalized'))
+
+====================================================================================================
+9. PATTERN OUTPUT CONTRACT
+====================================================================================================
+[NOT FOUND] matched_patterns
+[NOT FOUND] pattern_score
+[FOUND] pattern
+[FOUND] patterns
+
+====================================================================================================
+10. ARCHITECTURAL SAFETY ANALYSIS
+====================================================================================================
+[PASS] _detect_patterns() has no non-trivial FeatureEngine instance dependencies.
+
+====================================================================================================
+11. EXISTING ADAPTER CHECK
+====================================================================================================
+[NOT FOUND] feature_pattern_adapter.py does not exist.
+
+====================================================================================================
+12. EVIDENCE-GATED DECISION
+====================================================================================================
+[PASS] _detect_patterns() appears sufficiently isolated for adapter extraction.
+[ACTION] Creating compatibility adapter.
+[BACKUP] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py.p3_2_adapter_backup_20260814_135721
+BACKUP SHA256=515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+[CREATED] C:\Users\Romala\algo_trading_v2\backend_v2\layer12_patterns\feature_pattern_adapter.py
+[PASS] Adapter parses successfully.
+
+[IMPORTANT] FeatureEngine was NOT delegated automatically.
+[IMPORTANT] This prevents semantic behavior changes.
+
+====================================================================================================
+13. PRODUCTION INTEGRITY
+====================================================================================================
+FeatureEngine PRE SHA256 : 515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+FeatureEngine POST SHA256: 515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+[PASS] FeatureEngine unchanged by this preparation script.
+
+====================================================================================================
+14. FINAL P3-2 STATUS
+====================================================================================================
+P3-2 STATUS: OPEN — ADAPTER SCAFFOLD CREATED
+P3-2 remains OPEN.
+A compatibility adapter scaffold was created.
+The FeatureEngine implementation remains untouched.
+Next step is controlled implementation of the adapter followed by behavior-preservation validation.
+
+====================================================================================================
+15. REPORT
+====================================================================================================

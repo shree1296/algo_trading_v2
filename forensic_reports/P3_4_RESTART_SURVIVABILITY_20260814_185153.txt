@@ -1,0 +1,30 @@
+
+====================================================================================================
+ROMALA AI TRADING — P3-4 RUNTIME RESTART SURVIVABILITY PROBE
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T13:21:53.561998+00:00
+MODE: READ-ONLY ARCHITECTURAL RUNTIME PROBE
+Production modification: NONE
+Test modification: NONE
+Pytest: NOT EXECUTED
+Broker: NOT CONNECTED
+FastAPI/Uvicorn: NOT STARTED
+EventBus: NOT USED
+
+====================================================================================================
+1. INSTANCE A — CREATE STATE
+====================================================================================================
+INSTANCE A RETURN CODE: 1
+INSTANCE A OUTPUT:
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\__init__.py", line 2, in <module>
+    from .promotion_manager import PromotionManager
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py", line 2
+    from __future__ import annotations
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: from __future__ imports must occur at the beginning of the file
+
+INSTANCE A FAILED.
+Cannot perform restart survivability comparison.

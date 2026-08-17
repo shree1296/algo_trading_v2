@@ -1,0 +1,55 @@
+
+==========================================================================================
+ROMALA AI TRADING — P3-5.4A-R3 INDSTOCKS LIVE PRICE STREAM VALIDATION
+==========================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment : C:\Users\Romala\algo_trading_v2\.env
+Price WS URL : wss://ws-prices.indstocks.com/api/v1/ws/prices
+Started UTC : 2026-08-17T04:31:23.550043+00:00
+
+==========================================================================================
+1. TARGET VALIDATION
+==========================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+
+==========================================================================================
+2. TOKEN CONFIGURATION
+==========================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN configured.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = c0b74457f8cb
+
+==========================================================================================
+3. MARKET SESSION GATE
+==========================================================================================
+CURRENT_IST = 2026-08-17T10:01:23.551042+05:30
+MARKET_SESSION = OPEN
+[PASS] Live market session confirmed.
+
+==========================================================================================
+4. SAFETY BOUNDARY
+==========================================================================================
+[PASS] Price WebSocket only.
+[PASS] No order WebSocket.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No order payload.
+[PASS] No order submission.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] No production broker adapter.
+[PASS] Zerodha untouched.
+[PASS] Production source untouched.
+
+==========================================================================================
+5. REST MARKET-DATA CONTROL
+==========================================================================================
+HTTP_STATUS = 403
+LATENCY_MS = 549.91
+[FAIL] REST LTP control failed.

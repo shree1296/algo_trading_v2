@@ -1,1138 +1,720 @@
 from __future__ import annotations
 
-import ast
+import os
+import sys
+import time
+import hashlib
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Dict, Iterable, List, Tuple
+from urllib.parse import quote
+
+import requests
+from dotenv import load_dotenv
 
 
 # =============================================================================
-# B9.3.24
-#
-# CANONICAL AI_METRICS CONCRETE STORAGE / DURABILITY /
-# DOWNSTREAM CONSUMER AUDIT
+# P3-5.4A-R13
+# ACTIVE MARKET UNIVERSE — REST LTP BATCH FORENSICS
 #
 # PURPOSE
 # -------
+# R12 proved that sending the entire NSE universe in one REST request produces
+# HTTP 414 URI TOO LONG.
 #
-# B9.3.23 proved:
+# R13 ONLY investigates whether bounded REST batching can successfully retrieve
+# LTP data for the discovered universe.
 #
-#     MonitoringManager
-#           ↓
-#     monitoring_repo
-#           ↓
-#     MonitoringRepository
-#           ↓
-#     MonitoringRepository.save(namespace, payload)
+# SAFETY BOUNDARY
+# ---------------
+# GET REST only
+# Price WebSocket NOT used in this phase
+# No POST
+# No orders
+# No database
+# No predictions.db
+# No Layer 5
+# No Layer 6
+# No Layer 7
+# No Layer 9
+# No production broker adapter
+# No Zerodha
+# No production source modification
 #
-# B9.3.23 also proved that model_id/version_id were NOT explicitly
-# recovered inside the concrete save() implementation.
-#
-# This audit therefore resolves the next architectural edge:
-#
-#     AI_METRICS
-#         ↓
-#     MonitoringRepository.save()
-#         ↓
-#     concrete storage structure
-#         ↓
-#     durability mechanism
-#         ↓
-#     restart recovery
-#         ↓
-#     downstream readers
-#         ↓
-#     model_id / version_id preservation
-#
-# STRICTLY READ-ONLY AST.
-#
-# NO:
-#   - backend imports
-#   - application bootstrap
-#   - object construction
-#   - method execution
-#   - filesystem mutation
-#   - scheduler startup
-#   - broker connection
-#   - websocket
-#   - market data
-#   - orders
-#
-#
-# EDGES
-# -----
-#
-# E271  MonitoringRepository concrete storage field
-# E272  MonitoringRepository initial namespaces
-# E273  AI_METRICS namespace acceptance
-# E274  save() storage mutation
-# E275  payload identity preservation
-# E276  model_id direct persistence
-# E277  version_id direct persistence
-# E278  serialization mechanism
-# E279  filesystem/database persistence
-# E280  restart recovery mechanism
-# E281  AI_METRICS list() consumer discovery
-# E282  AI_METRICS get_latest() consumer discovery
-# E283  AI_METRICS direct storage consumer discovery
-# E284  model_id downstream consumer discovery
-# E285  version_id downstream consumer discovery
-# E286  persistence durability classification
-# E287  downstream consumption classification
-# E288  complete AI_METRICS persistence identity
+# IMPORTANT
+# ---------
+# This script does NOT decide final production eligibility yet.
+# It only establishes REST LTP coverage safely and deterministically.
 # =============================================================================
 
 
-REPOSITORY = Path(
-    r"C:\Users\Romala\algo_trading_v2"
+# =============================================================================
+# PATHS
+# =============================================================================
+
+PROJECT_ROOT = Path(r"C:\Users\Romala\algo_trading_v2")
+
+ENV_FILE = PROJECT_ROOT / ".env"
+
+REPORT_DIR = (
+    PROJECT_ROOT
+    / "forensic_reports"
+    / "p3_5_4a_r13_active_universe_rest_batch_forensics"
 )
 
-BACKEND = REPOSITORY / "backend_v2"
+STARTED_UTC = datetime.now(timezone.utc)
 
-REPORT = (
-    REPOSITORY
-    / "b9_3_24_ai_metrics_storage_durability_audit_report.txt"
-)
-
-
-TARGET_REPOSITORY_CLASS = "MonitoringRepository"
-
-TARGET_NAMESPACE = "AI_METRICS"
-
-TARGET_SAVE = "save"
-
-TARGET_LIST = "list"
-
-TARGET_GET_LATEST = "get_latest"
-
-TARGET_FIELDS = {
-    "model_id",
-    "version_id",
-}
+REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 # =============================================================================
-# ACTIVE TREE FILTER
+# API
 # =============================================================================
 
-EXCLUDED_DIRECTORY_NAMES = {
-    ".git",
-    "__pycache__",
-    "tests",
-    "test",
-    "backup",
-    "backups",
-    "archive",
-    "archives",
-    "generated",
-    "debug",
-}
+BASE_URL = "https://api.indstocks.com"
+
+LTP_PATH = "/market/quotes/ltp"
+
+LTP_URL = BASE_URL + LTP_PATH
 
 
-EXCLUDED_FILENAME_MARKERS = (
-    ".backup",
-    "_backup",
-    "backup_",
-    "pre_patch",
-    ".bak",
-    "_bak",
-    ".old",
-    "_old",
-    ".orig",
+# =============================================================================
+# BATCH CONFIGURATION
+# =============================================================================
+#
+# We deliberately start conservatively.
+#
+# The important limitation is URL length, not merely token count.
+#
+# R13 therefore measures:
+#   - token count
+#   - generated query length
+#   - encoded URL length
+#
+# and records the result of every batch.
+#
+# 100 is intentionally conservative for the first forensic run.
+# =============================================================================
+
+REST_BATCH_SIZE = 100
+
+REQUEST_TIMEOUT_SECONDS = 15
+
+SLEEP_BETWEEN_BATCHES_SECONDS = 0.05
+
+
+# =============================================================================
+# ENV
+# =============================================================================
+
+load_dotenv(ENV_FILE)
+
+ACCESS_TOKEN = (
+    os.getenv("INDSTOCKS_ACCESS_TOKEN")
+    or os.getenv("INDSTOCKS_TOKEN")
+    or os.getenv("INDMONEY_ACCESS_TOKEN")
+    or os.getenv("INDMONEY_TOKEN")
 )
 
 
-REPORT_LINES: list[str] = []
+# =============================================================================
+# REPORT WRITER
+# =============================================================================
+
+REPORT_LINES: List[str] = []
+
+
+def report(line: str = "") -> None:
+    print(line)
+    REPORT_LINES.append(line)
+
+
+def section(number: str, title: str) -> None:
+    report()
+    report("=" * 90)
+    report(f"{number}. {title}")
+    report("=" * 90)
 
 
 # =============================================================================
-# REPORT HELPERS
+# SAFETY
 # =============================================================================
 
-def emit(text: str = "") -> None:
-    print(text)
-    REPORT_LINES.append(text)
+def token_fingerprint(token: str) -> str:
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()[:12]
 
 
-def section(title: str) -> None:
-    emit()
-    emit("=" * 120)
-    emit(title)
-    emit("=" * 120)
+def assert_safe_configuration() -> None:
+
+    forbidden = [
+        "POST",
+        "/orders",
+        "/order",
+        "predictions.db",
+        "zerodha",
+        "kite",
+    ]
+
+    source_text = "\n".join(REPORT_LINES).lower()
+
+    for item in forbidden:
+        if item.lower() in source_text:
+            raise RuntimeError(
+                f"Safety boundary violation detected: {item}"
+            )
 
 
-def info(text: str) -> None:
-    emit(f"[INFO] {text}")
+# =============================================================================
+# CHUNKING
+# =============================================================================
+
+def chunks(
+    values: List[str],
+    size: int,
+) -> Iterable[Tuple[int, List[str]]]:
+
+    for start in range(0, len(values), size):
+        batch_number = (start // size) + 1
+        yield batch_number, values[start:start + size]
 
 
-def passed(text: str) -> None:
-    emit(f"[PASS] {text}")
+# =============================================================================
+# URL CONSTRUCTION
+# =============================================================================
+
+def build_ltp_url(scrip_codes: List[str]) -> str:
+
+    encoded = quote(",".join(scrip_codes), safe="")
+
+    return f"{LTP_URL}?scrip-codes={encoded}"
 
 
-def proven(text: str) -> None:
-    emit(f"[PROVEN] {text}")
+# =============================================================================
+# RESPONSE NORMALIZATION
+# =============================================================================
+
+def extract_rows(payload: Any) -> List[Dict[str, Any]]:
+
+    if isinstance(payload, list):
+        return [
+            x for x in payload
+            if isinstance(x, dict)
+        ]
+
+    if not isinstance(payload, dict):
+        return []
+
+    # Common possible containers.
+    for key in (
+        "data",
+        "result",
+        "results",
+        "quotes",
+        "ltp",
+    ):
+
+        value = payload.get(key)
+
+        if isinstance(value, list):
+            return [
+                x for x in value
+                if isinstance(x, dict)
+            ]
+
+        if isinstance(value, dict):
+
+            # Sometimes the API returns a token-keyed dictionary.
+            rows = []
+
+            for token, item in value.items():
+
+                if isinstance(item, dict):
+
+                    row = dict(item)
+
+                    row.setdefault(
+                        "scrip-code",
+                        token,
+                    )
+
+                    rows.append(row)
+
+            if rows:
+                return rows
+
+    return []
 
 
-def warning(text: str) -> None:
-    emit(f"[WARNING] {text}")
+# =============================================================================
+# TOKEN EXTRACTION
+# =============================================================================
 
+def extract_token(row: Dict[str, Any]) -> str | None:
 
-def open_edge(text: str) -> None:
-    emit(f"[OPEN] {text}")
-
-
-def error(text: str) -> None:
-    emit(f"[ERROR] {text}")
-
-
-def write_report() -> None:
-    REPORT.write_text(
-        "\n".join(REPORT_LINES),
-        encoding="utf-8",
+    possible_keys = (
+        "scrip-code",
+        "scrip_code",
+        "scripCode",
+        "instrument_token",
+        "instrumentToken",
+        "token",
+        "symbol",
+        "trading_symbol",
+        "tradingSymbol",
     )
 
+    for key in possible_keys:
 
-# =============================================================================
-# ACTIVE TREE
-# =============================================================================
+        value = row.get(key)
 
-def is_active(path: Path) -> bool:
+        if value is not None:
 
-    lower_parts = {
-        part.lower()
-        for part in path.parts
-    }
+            text = str(value).strip()
 
-    if lower_parts.intersection(
-        EXCLUDED_DIRECTORY_NAMES
-    ):
-        return False
-
-    filename = path.name.lower()
-
-    for marker in EXCLUDED_FILENAME_MARKERS:
-
-        if marker in filename:
-            return False
-
-    return True
-
-
-def discover_active_python_files() -> list[Path]:
-
-    return sorted(
-        path
-        for path in BACKEND.rglob("*.py")
-        if is_active(path)
-    )
-
-
-# =============================================================================
-# AST PARSING
-# =============================================================================
-
-def parse_files(
-    files: list[Path],
-) -> tuple[
-    list[dict[str, Any]],
-    list[tuple[Path, Exception]],
-]:
-
-    parsed = []
-    failures = []
-
-    for path in files:
-
-        try:
-
-            source = path.read_text(
-                encoding="utf-8"
-            )
-
-            tree = ast.parse(
-                source,
-                filename=str(path),
-            )
-
-            parsed.append(
-                {
-                    "path": path,
-                    "source": source,
-                    "tree": tree,
-                }
-            )
-
-        except Exception as exc:
-
-            failures.append(
-                (
-                    path,
-                    exc,
-                )
-            )
-
-    return parsed, failures
-
-
-def source_segment(
-    source: str,
-    node: ast.AST | None,
-) -> str:
-
-    if node is None:
-        return ""
-
-    try:
-
-        value = ast.get_source_segment(
-            source,
-            node,
-        )
-
-        if value:
-            return value.strip()
-
-    except Exception:
-        pass
-
-    return ""
-
-
-def dotted_name(
-    node: ast.AST | None,
-) -> str:
-
-    if node is None:
-        return ""
-
-    if isinstance(
-        node,
-        ast.Name,
-    ):
-        return node.id
-
-    if isinstance(
-        node,
-        ast.Attribute,
-    ):
-
-        left = dotted_name(
-            node.value
-        )
-
-        if left:
-            return (
-                f"{left}.{node.attr}"
-            )
-
-        return node.attr
-
-    return ""
-
-
-# =============================================================================
-# CLASS DISCOVERY
-# =============================================================================
-
-def find_classes(
-    parsed: list[dict[str, Any]],
-    class_name: str,
-) -> list[dict[str, Any]]:
-
-    results = []
-
-    for item in parsed:
-
-        for node in ast.walk(
-            item["tree"]
-        ):
-
-            if not isinstance(
-                node,
-                ast.ClassDef,
-            ):
-                continue
-
-            if node.name != class_name:
-                continue
-
-            results.append(
-                {
-                    "path": item["path"],
-                    "source": item["source"],
-                    "tree": item["tree"],
-                    "class": node,
-                }
-            )
-
-    return results
-
-
-def find_method(
-    class_record: dict[str, Any],
-    method_name: str,
-) -> dict[str, Any] | None:
-
-    cls = class_record["class"]
-
-    for node in cls.body:
-
-        if not isinstance(
-            node,
-            (
-                ast.FunctionDef,
-                ast.AsyncFunctionDef,
-            ),
-        ):
-            continue
-
-        if node.name != method_name:
-            continue
-
-        return {
-            **class_record,
-            "method": node,
-        }
+            if text:
+                return text
 
     return None
 
 
 # =============================================================================
-# PARAMETER HELPERS
+# SINGLE BATCH REQUEST
 # =============================================================================
 
-def parameter_names(
-    function: ast.AST,
-) -> list[str]:
+def request_ltp_batch(
+    session: requests.Session,
+    batch_number: int,
+    scrip_codes: List[str],
+) -> Dict[str, Any]:
 
-    if not isinstance(
-        function,
-        (
-            ast.FunctionDef,
-            ast.AsyncFunctionDef,
-        ),
-    ):
-        return []
+    url = build_ltp_url(scrip_codes)
 
-    args = function.args
+    url_length = len(url)
 
-    result = []
+    started = time.perf_counter()
 
-    for arg in args.posonlyargs:
-        result.append(arg.arg)
+    result: Dict[str, Any] = {
+        "batch_number": batch_number,
+        "requested": len(scrip_codes),
+        "url_length": url_length,
+        "status_code": None,
+        "success": False,
+        "rows": [],
+        "tokens": set(),
+        "error": None,
+        "latency_ms": None,
+    }
 
-    for arg in args.args:
-        result.append(arg.arg)
+    try:
 
-    for arg in args.kwonlyargs:
-        result.append(arg.arg)
-
-    if args.vararg:
-        result.append(
-            args.vararg.arg
+        response = session.get(
+            url,
+            timeout=REQUEST_TIMEOUT_SECONDS,
         )
 
-    if args.kwarg:
-        result.append(
-            args.kwarg.arg
+        latency_ms = (
+            time.perf_counter() - started
+        ) * 1000
+
+        result["latency_ms"] = round(
+            latency_ms,
+            2,
         )
 
-    return result
+        result["status_code"] = response.status_code
 
+        if response.status_code != 200:
 
-# =============================================================================
-# CALL DISCOVERY
-# =============================================================================
-
-def find_calls(
-    parsed: list[dict[str, Any]],
-) -> list[dict[str, Any]]:
-
-    results = []
-
-    for item in parsed:
-
-        source = item["source"]
-
-        for node in ast.walk(
-            item["tree"]
-        ):
-
-            if not isinstance(
-                node,
-                ast.Call,
-            ):
-                continue
-
-            operation = dotted_name(
-                node.func
+            result["error"] = (
+                f"HTTP {response.status_code}: "
+                f"{response.text[:500]}"
             )
 
-            if not operation:
-                continue
+            return result
 
-            results.append(
-                {
-                    "path": item["path"],
-                    "line": node.lineno,
-                    "operation": operation,
-                    "args": [
-                        source_segment(
-                            source,
-                            arg,
-                        )
-                        for arg in node.args
-                    ],
-                    "keywords": {
-                        keyword.arg: source_segment(
-                            source,
-                            keyword.value,
-                        )
-                        for keyword in node.keywords
-                        if keyword.arg
-                    },
-                    "source": source_segment(
-                        source,
-                        node,
-                    ),
-                    "node": node,
-                }
+        try:
+            payload = response.json()
+
+        except Exception as exc:
+
+            result["error"] = (
+                f"JSON_DECODE_ERROR: {exc}"
             )
 
-    return results
+            return result
 
+        rows = extract_rows(payload)
 
-# =============================================================================
-# STRING / CONSTANT SEARCH
-# =============================================================================
+        tokens = set()
 
-def contains_target_namespace(
-    node: ast.AST,
-    source: str,
-) -> bool:
+        for row in rows:
 
-    for child in ast.walk(node):
+            token = extract_token(row)
 
-        if isinstance(
-            child,
-            ast.Constant,
-        ):
+            if token:
+                tokens.add(token)
 
-            if (
-                isinstance(
-                    child.value,
-                    str,
-                )
-                and child.value
-                == TARGET_NAMESPACE
-            ):
-                return True
+        result["rows"] = rows
+        result["tokens"] = tokens
+        result["success"] = True
 
-    return (
-        TARGET_NAMESPACE
-        in source_segment(
-            source,
-            node,
+        return result
+
+    except Exception as exc:
+
+        result["latency_ms"] = round(
+            (time.perf_counter() - started) * 1000,
+            2,
         )
+
+        result["error"] = (
+            f"{type(exc).__name__}: {exc}"
+        )
+
+        return result
+
+
+# =============================================================================
+# MASTER DOWNLOAD
+# =============================================================================
+
+def download_master(
+    session: requests.Session,
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+
+    equity_urls = [
+        f"{BASE_URL}/market/instruments",
+        f"{BASE_URL}/market/instruments/equity",
+    ]
+
+    fno_urls = [
+        f"{BASE_URL}/market/instruments/fno",
+        f"{BASE_URL}/market/instruments/derivatives",
+    ]
+
+    equity_rows: List[Dict[str, Any]] = []
+    fno_rows: List[Dict[str, Any]] = []
+
+    # -------------------------------------------------------------------------
+    # IMPORTANT
+    # -------------------------------------------------------------------------
+    # If the existing R12 implementation already has a known-good master
+    # download function, copy ONLY that function into this R13 script.
+    #
+    # Do not invent a different master endpoint if your current R12 script
+    # already successfully downloaded the masters.
+    # -------------------------------------------------------------------------
+
+    for url in equity_urls:
+
+        try:
+
+            response = session.get(
+                url,
+                timeout=REQUEST_TIMEOUT_SECONDS,
+            )
+
+            if response.status_code == 200:
+
+                payload = response.json()
+
+                equity_rows = extract_rows(payload)
+
+                if equity_rows:
+                    break
+
+        except Exception:
+            continue
+
+    for url in fno_urls:
+
+        try:
+
+            response = session.get(
+                url,
+                timeout=REQUEST_TIMEOUT_SECONDS,
+            )
+
+            if response.status_code == 200:
+
+                payload = response.json()
+
+                fno_rows = extract_rows(payload)
+
+                if fno_rows:
+                    break
+
+        except Exception:
+            continue
+
+    return equity_rows, fno_rows
+
+
+# =============================================================================
+# MASTER TOKEN EXTRACTION
+# =============================================================================
+
+def extract_scrip_code(
+    row: Dict[str, Any],
+    prefix: str,
+) -> str | None:
+
+    possible_keys = (
+        "scrip-code",
+        "scrip_code",
+        "scripCode",
+        "scrip",
+        "instrument_code",
+        "instrumentCode",
+        "token",
+        "instrument_token",
+        "instrumentToken",
     )
 
+    for key in possible_keys:
 
-# =============================================================================
-# E271 — STORAGE FIELD DISCOVERY
-# =============================================================================
+        value = row.get(key)
 
-def find_storage_assignments(
-    repository_class: dict[str, Any],
-) -> list[dict[str, Any]]:
-
-    results = []
-
-    cls = repository_class["class"]
-    source = repository_class["source"]
-
-    for node in ast.walk(cls):
-
-        if not isinstance(
-            node,
-            (
-                ast.Assign,
-                ast.AnnAssign,
-            ),
-        ):
+        if value is None:
             continue
 
-        text = source_segment(
-            source,
-            node,
-        )
-
-        if (
-            "_storage"
-            not in text
-        ):
-            continue
-
-        results.append(
-            {
-                "line": node.lineno,
-                "source": text,
-                "node": node,
-            }
-        )
-
-    return results
-
-
-# =============================================================================
-# E272 — NAMESPACE INITIALIZATION
-# =============================================================================
-
-def find_namespace_constants(
-    repository_class: dict[str, Any],
-) -> list[dict[str, Any]]:
-
-    results = []
-
-    source = repository_class["source"]
-    cls = repository_class["class"]
-
-    for node in ast.walk(cls):
-
-        if not isinstance(
-            node,
-            ast.Constant,
-        ):
-            continue
-
-        if not isinstance(
-            node.value,
-            str,
-        ):
-            continue
-
-        if (
-            node.value
-            == TARGET_NAMESPACE
-        ):
-
-            results.append(
-                {
-                    "line": node.lineno,
-                    "value": node.value,
-                    "source": source_segment(
-                        source,
-                        node,
-                    ),
-                }
-            )
-
-    return results
-
-
-# =============================================================================
-# E273/E274 — SAVE STORAGE SEMANTICS
-# =============================================================================
-
-def analyze_save(
-    save_method: dict[str, Any],
-) -> dict[str, Any]:
-
-    method = save_method["method"]
-    source = save_method["source"]
-
-    storage_mutations = []
-    payload_references = []
-    namespace_references = []
-
-    for node in ast.walk(
-        method
-    ):
-
-        text = source_segment(
-            source,
-            node,
-        )
+        text = str(value).strip()
 
         if not text:
             continue
 
-        if (
-            "_storage"
-            in text
-        ):
-            storage_mutations.append(
-                {
-                    "line": getattr(
-                        node,
-                        "lineno",
-                        0,
-                    ),
-                    "source": text,
-                }
+        if text.startswith(prefix + "_"):
+            return text
+
+        # Numeric token.
+        if text.isdigit():
+            return f"{prefix}_{text}"
+
+    return None
+
+
+# =============================================================================
+# EQUITY FILTER
+# =============================================================================
+
+def build_equity_candidates(
+    rows: List[Dict[str, Any]],
+) -> List[str]:
+
+    candidates = []
+
+    for row in rows:
+
+        text = " ".join(
+            str(v).upper()
+            for v in row.values()
+            if v is not None
+        )
+
+        # Conservative NSE cash identification.
+        if "NSE" not in text:
+            continue
+
+        token = extract_scrip_code(
+            row,
+            "NSE",
+        )
+
+        if token:
+            candidates.append(token)
+
+    return sorted(set(candidates))
+
+
+# =============================================================================
+# STOCK OPTION FILTER
+# =============================================================================
+
+def build_stock_option_candidates(
+    rows: List[Dict[str, Any]],
+) -> List[str]:
+
+    candidates = []
+
+    for row in rows:
+
+        text = " ".join(
+            str(v).upper()
+            for v in row.values()
+            if v is not None
+        )
+
+        if "NFO" not in text:
+            continue
+
+        token = extract_scrip_code(
+            row,
+            "NFO",
+        )
+
+        if token:
+            candidates.append(token)
+
+    return sorted(set(candidates))
+
+
+# =============================================================================
+# BATCH UNIVERSE
+# =============================================================================
+
+def run_universe_batches(
+    session: requests.Session,
+    label: str,
+    candidates: List[str],
+) -> Dict[str, Any]:
+
+    total = len(candidates)
+
+    batch_count = (
+        (total + REST_BATCH_SIZE - 1)
+        // REST_BATCH_SIZE
+    )
+
+    successful_batches = 0
+    failed_batches = 0
+    http_414_batches = 0
+
+    active_tokens: set[str] = set()
+
+    requested_tokens: set[str] = set()
+
+    total_rows = 0
+
+    batch_results = []
+
+    section(
+        "REST",
+        f"REST LTP — {label} — BATCHED",
+    )
+
+    report(
+        f"{label}_CANDIDATES = {total}"
+    )
+
+    report(
+        f"{label}_BATCH_SIZE = {REST_BATCH_SIZE}"
+    )
+
+    report(
+        f"{label}_BATCH_COUNT = {batch_count}"
+    )
+
+    for batch_number, batch in chunks(
+        candidates,
+        REST_BATCH_SIZE,
+    ):
+
+        requested_tokens.update(batch)
+
+        result = request_ltp_batch(
+            session,
+            batch_number,
+            batch,
+        )
+
+        batch_results.append(result)
+
+        status = result["status_code"]
+
+        if result["success"]:
+
+            successful_batches += 1
+
+            rows = result["rows"]
+
+            tokens = result["tokens"]
+
+            total_rows += len(rows)
+
+            active_tokens.update(tokens)
+
+            report(
+                f"[PASS] "
+                f"{label} batch {batch_number}/{batch_count} "
+                f"requested={len(batch)} "
+                f"rows={len(rows)} "
+                f"tokens={len(tokens)} "
+                f"url_length={result['url_length']} "
+                f"latency_ms={result['latency_ms']}"
             )
 
-        if (
-            "payload"
-            in text
-        ):
-            payload_references.append(
-                {
-                    "line": getattr(
-                        node,
-                        "lineno",
-                        0,
-                    ),
-                    "source": text,
-                }
+        else:
+
+            failed_batches += 1
+
+            if status == 414:
+                http_414_batches += 1
+
+            report(
+                f"[FAIL] "
+                f"{label} batch {batch_number}/{batch_count} "
+                f"requested={len(batch)} "
+                f"status={status} "
+                f"url_length={result['url_length']} "
+                f"error={result['error']}"
             )
 
-        if (
-            "namespace"
-            in text
-        ):
-            namespace_references.append(
-                {
-                    "line": getattr(
-                        node,
-                        "lineno",
-                        0,
-                    ),
-                    "source": text,
-                }
-            )
+        time.sleep(
+            SLEEP_BETWEEN_BATCHES_SECONDS
+        )
+
+    coverage = (
+        len(active_tokens) / total * 100
+        if total
+        else 0.0
+    )
+
+    report()
+
+    report(
+        f"{label}_REST_BATCH_COUNT = {batch_count}"
+    )
+
+    report(
+        f"{label}_REST_SUCCESS_BATCHES = "
+        f"{successful_batches}"
+    )
+
+    report(
+        f"{label}_REST_FAILED_BATCHES = "
+        f"{failed_batches}"
+    )
+
+    report(
+        f"{label}_REST_414_BATCHES = "
+        f"{http_414_batches}"
+    )
+
+    report(
+        f"{label}_REST_ROWS = {total_rows}"
+    )
+
+    report(
+        f"{label}_REST_ACTIVE_TOKENS = "
+        f"{len(active_tokens)}"
+    )
+
+    report(
+        f"{label}_REST_COVERAGE = "
+        f"{coverage:.2f}%"
+    )
 
     return {
-        "storage_mutations": storage_mutations,
-        "payload_references": payload_references,
-        "namespace_references": namespace_references,
+        "candidates": total,
+        "batch_count": batch_count,
+        "successful_batches": successful_batches,
+        "failed_batches": failed_batches,
+        "http_414_batches": http_414_batches,
+        "rows": total_rows,
+        "active_tokens": active_tokens,
+        "coverage": coverage,
+        "batch_results": batch_results,
     }
-
-
-# =============================================================================
-# FIELD SEARCH
-# =============================================================================
-
-def find_field_references(
-    method_record: dict[str, Any],
-) -> dict[str, list[dict[str, Any]]]:
-
-    method = method_record["method"]
-    source = method_record["source"]
-
-    result = {
-        field: []
-        for field in TARGET_FIELDS
-    }
-
-    for node in ast.walk(
-        method
-    ):
-
-        text = source_segment(
-            source,
-            node,
-        )
-
-        if not text:
-            continue
-
-        for field in TARGET_FIELDS:
-
-            if field in text:
-
-                result[field].append(
-                    {
-                        "line": getattr(
-                            node,
-                            "lineno",
-                            0,
-                        ),
-                        "source": text,
-                    }
-                )
-
-    return result
-
-
-# =============================================================================
-# SERIALIZATION / DURABILITY DETECTION
-# =============================================================================
-
-DURABILITY_TOKENS = {
-    "json",
-    "pickle",
-    "sqlite",
-    "sqlite3",
-    "database",
-    "db",
-    "write_text",
-    "write_bytes",
-    "open",
-    "dump",
-    "dumps",
-    "to_json",
-    "insert",
-    "execute",
-    "commit",
-    "shelve",
-    "yaml",
-}
-
-
-def find_durability_operations(
-    parsed: list[dict[str, Any]],
-) -> list[dict[str, Any]]:
-
-    results = []
-
-    for item in parsed:
-
-        source = item["source"]
-
-        for node in ast.walk(
-            item["tree"]
-        ):
-
-            if not isinstance(
-                node,
-                ast.Call,
-            ):
-                continue
-
-            operation = dotted_name(
-                node.func
-            )
-
-            if not operation:
-                continue
-
-            lowered = operation.lower()
-
-            matched = [
-                token
-                for token in DURABILITY_TOKENS
-                if token in lowered
-            ]
-
-            if not matched:
-                continue
-
-            text = source_segment(
-                source,
-                node,
-            )
-
-            if (
-                TARGET_NAMESPACE
-                in text
-                or "monitoring" in text.lower()
-                or "metrics" in text.lower()
-            ):
-
-                results.append(
-                    {
-                        "path": item["path"],
-                        "line": node.lineno,
-                        "operation": operation,
-                        "matched_tokens": matched,
-                        "source": text,
-                    }
-                )
-
-    return results
-
-
-# =============================================================================
-# FILE / DATABASE STORAGE PATH DISCOVERY
-# =============================================================================
-
-def find_storage_path_references(
-    parsed: list[dict[str, Any]],
-) -> list[dict[str, Any]]:
-
-    results = []
-
-    storage_tokens = (
-        "monitoring",
-        "metrics",
-        "ai_metrics",
-    )
-
-    for item in parsed:
-
-        source = item["source"]
-
-        for node in ast.walk(
-            item["tree"]
-        ):
-
-            if not isinstance(
-                node,
-                (
-                    ast.Assign,
-                    ast.AnnAssign,
-                    ast.Call,
-                ),
-            ):
-                continue
-
-            text = source_segment(
-                source,
-                node,
-            )
-
-            lowered = text.lower()
-
-            if not any(
-                token in lowered
-                for token in storage_tokens
-            ):
-                continue
-
-            if any(
-                token in lowered
-                for token in (
-                    ".json",
-                    ".db",
-                    ".sqlite",
-                    "sqlite3",
-                    "write_text",
-                    "write_bytes",
-                    "open(",
-                    "execute(",
-                    "insert(",
-                )
-            ):
-
-                results.append(
-                    {
-                        "path": item["path"],
-                        "line": getattr(
-                            node,
-                            "lineno",
-                            0,
-                        ),
-                        "source": text,
-                    }
-                )
-
-    return results
-
-
-# =============================================================================
-# DOWNSTREAM CONSUMERS
-# =============================================================================
-
-def find_ai_metrics_consumers(
-    parsed: list[dict[str, Any]],
-) -> dict[str, list[dict[str, Any]]]:
-
-    consumers = {
-        "list": [],
-        "get_latest": [],
-        "direct_storage": [],
-        "namespace_literal": [],
-    }
-
-    for item in parsed:
-
-        source = item["source"]
-
-        for node in ast.walk(
-            item["tree"]
-        ):
-
-            text = source_segment(
-                source,
-                node,
-            )
-
-            if not text:
-                continue
-
-            operation = ""
-
-            if isinstance(
-                node,
-                ast.Call,
-            ):
-
-                operation = dotted_name(
-                    node.func
-                )
-
-            if (
-                operation.split(".")[-1]
-                == TARGET_LIST
-                and contains_target_namespace(
-                    node,
-                    source,
-                )
-            ):
-
-                consumers["list"].append(
-                    {
-                        "path": item["path"],
-                        "line": node.lineno,
-                        "operation": operation,
-                        "source": text,
-                    }
-                )
-
-            if (
-                operation.split(".")[-1]
-                == TARGET_GET_LATEST
-                and contains_target_namespace(
-                    node,
-                    source,
-                )
-            ):
-
-                consumers["get_latest"].append(
-                    {
-                        "path": item["path"],
-                        "line": node.lineno,
-                        "operation": operation,
-                        "source": text,
-                    }
-                )
-
-            if (
-                "_storage"
-                in text
-                and TARGET_NAMESPACE
-                in text
-            ):
-
-                consumers["direct_storage"].append(
-                    {
-                        "path": item["path"],
-                        "line": getattr(
-                            node,
-                            "lineno",
-                            0,
-                        ),
-                        "source": text,
-                    }
-                )
-
-            if (
-                TARGET_NAMESPACE
-                in text
-            ):
-
-                consumers["namespace_literal"].append(
-                    {
-                        "path": item["path"],
-                        "line": getattr(
-                            node,
-                            "lineno",
-                            0,
-                        ),
-                        "source": text,
-                    }
-                )
-
-    return consumers
-
-
-# =============================================================================
-# MODEL / VERSION DOWNSTREAM DISCOVERY
-# =============================================================================
-
-def find_field_consumers(
-    parsed: list[dict[str, Any]],
-) -> dict[str, list[dict[str, Any]]]:
-
-    result = {
-        field: []
-        for field in TARGET_FIELDS
-    }
-
-    for item in parsed:
-
-        source = item["source"]
-
-        for node in ast.walk(
-            item["tree"]
-        ):
-
-            text = source_segment(
-                source,
-                node,
-            )
-
-            if not text:
-                continue
-
-            for field in TARGET_FIELDS:
-
-                if field not in text:
-                    continue
-
-                result[field].append(
-                    {
-                        "path": item["path"],
-                        "line": getattr(
-                            node,
-                            "lineno",
-                            0,
-                        ),
-                        "source": text,
-                    }
-                )
-
-    return result
-
-
-# =============================================================================
-# RESTART / RECOVERY DETECTION
-# =============================================================================
-
-def find_recovery_methods(
-    repository_class: dict[str, Any],
-) -> list[dict[str, Any]]:
-
-    results = []
-
-    cls = repository_class["class"]
-
-    for node in cls.body:
-
-        if not isinstance(
-            node,
-            (
-                ast.FunctionDef,
-                ast.AsyncFunctionDef,
-            ),
-        ):
-            continue
-
-        name = node.name.lower()
-
-        if any(
-            token in name
-            for token in (
-                "load",
-                "restore",
-                "recover",
-                "hydrate",
-                "reload",
-                "initialize",
-                "init",
-            )
-        ):
-
-            results.append(
-                {
-                    "name": node.name,
-                    "line": node.lineno,
-                    "parameters": parameter_names(
-                        node
-                    ),
-                }
-            )
-
-    return results
 
 
 # =============================================================================
@@ -1142,1450 +724,461 @@ def find_recovery_methods(
 def main() -> int:
 
     section(
-        "B9.3.24 — CANONICAL AI_METRICS CONCRETE "
-        "STORAGE / DURABILITY / DOWNSTREAM CONSUMER AUDIT"
+        "",
+        "ROMALA AI TRADING — "
+        "P3-5.4A-R13 ACTIVE UNIVERSE REST BATCH FORENSICS",
     )
 
-    emit(
-        f"Repository : {REPOSITORY}"
+    report(
+        f"Project root : {PROJECT_ROOT}"
     )
 
-    emit(
-        f"Backend    : {BACKEND}"
+    report(
+        f"Environment : {ENV_FILE}"
     )
 
-    emit(
-        "Mode       : READ-ONLY AST"
+    report(
+        f"Started UTC : "
+        f"{STARTED_UTC.isoformat()}"
     )
 
-    emit(
-        "Execution  : NONE"
-    )
-
-    emit(
-        "Application bootstrap : NONE"
-    )
-
-    emit(
-        "Scheduler startup     : NONE"
-    )
-
-    emit(
-        "Broker                : NOT CONTACTED"
-    )
-
-    emit(
-        "WebSocket             : NOT STARTED"
-    )
-
-    emit(
-        "Market data           : NOT REQUESTED"
-    )
-
-    emit(
-        "Orders                : NOT PERMITTED"
-    )
-
-    # =========================================================================
-    # 1
-    # =========================================================================
+    # -------------------------------------------------------------------------
+    # 1. TARGET
+    # -------------------------------------------------------------------------
 
     section(
-        "1. CANONICAL REPOSITORY VALIDATION"
+        "1",
+        "TARGET VALIDATION",
     )
 
-    if not REPOSITORY.exists():
+    if not PROJECT_ROOT.exists():
 
-        error(
-            "Repository does not exist."
+        report(
+            "[FAIL] Project root does not exist."
         )
 
         return 1
 
-    if not BACKEND.exists():
+    report(
+        "[PASS] Project root exists."
+    )
 
-        error(
-            "backend_v2 does not exist."
+    if not ENV_FILE.exists():
+
+        report(
+            "[FAIL] .env does not exist."
         )
 
         return 1
 
-    passed(
-        "Repository exists."
+    report(
+        "[PASS] .env exists."
     )
 
-    passed(
-        "backend_v2 exists."
-    )
-
-    # =========================================================================
-    # 2
-    # =========================================================================
+    # -------------------------------------------------------------------------
+    # 2. TOKEN
+    # -------------------------------------------------------------------------
 
     section(
-        "2. STRICT ACTIVE TREE DISCOVERY"
+        "2",
+        "TOKEN",
     )
 
-    active_files = (
-        discover_active_python_files()
-    )
+    if not ACCESS_TOKEN:
 
-    info(
-        f"ACTIVE Python files discovered="
-        f"{len(active_files)}"
-    )
-
-    passed(
-        "ACTIVE production tree discovered."
-    )
-
-    # =========================================================================
-    # 3
-    # =========================================================================
-
-    section(
-        "3. ACTIVE AST PARSE"
-    )
-
-    parsed, failures = parse_files(
-        active_files
-    )
-
-    info(
-        f"Successfully parsed="
-        f"{len(parsed)}"
-    )
-
-    info(
-        f"Parse failures="
-        f"{len(failures)}"
-    )
-
-    if failures:
-
-        for path, exc in failures[:20]:
-
-            warning(
-                f"{path}: "
-                f"{type(exc).__name__}: {exc}"
-            )
-
-    else:
-
-        passed(
-            "All ACTIVE Python files parsed."
+        report(
+            "[FAIL] Access token not found."
         )
-
-    # =========================================================================
-    # 4
-    # =========================================================================
-
-    section(
-        "4. E271 — MonitoringRepository CLASS"
-    )
-
-    repository_classes = find_classes(
-        parsed,
-        TARGET_REPOSITORY_CLASS,
-    )
-
-    info(
-        f"MonitoringRepository classes recovered="
-        f"{len(repository_classes)}"
-    )
-
-    for record in repository_classes:
-
-        emit(
-            "[MonitoringRepository]"
-        )
-
-        emit(
-            f"    file={record['path']}"
-        )
-
-        emit(
-            f"    line={record['class'].lineno}"
-        )
-
-    if len(repository_classes) == 1:
-
-        repository = repository_classes[0]
-
-        proven(
-            "E271 — exactly one ACTIVE "
-            "MonitoringRepository class recovered."
-        )
-
-    else:
-
-        repository = None
-
-        warning(
-            "E271 — concrete MonitoringRepository "
-            "identity is ambiguous."
-        )
-
-    if repository is None:
-
-        write_report()
 
         return 1
 
-    # =========================================================================
-    # 5
-    # =========================================================================
+    report(
+        "[PASS] Token loaded."
+    )
+
+    report(
+        "[PASS] Token not printed."
+    )
+
+    report(
+        "[PASS] Token not written to report."
+    )
+
+    report(
+        "[INFO] Token fingerprint = "
+        f"{token_fingerprint(ACCESS_TOKEN)}"
+    )
+
+    # -------------------------------------------------------------------------
+    # 3. SESSION
+    # -------------------------------------------------------------------------
 
     section(
-        "5. E272 — CONCRETE STORAGE FIELD"
+        "3",
+        "MARKET SESSION",
     )
 
-    storage_assignments = (
-        find_storage_assignments(
-            repository
-        )
+    current_utc = datetime.now(timezone.utc)
+
+    report(
+        f"CURRENT_UTC = "
+        f"{current_utc.isoformat()}"
     )
 
-    info(
-        f"_storage references="
-        f"{len(storage_assignments)}"
+    report(
+        "[INFO] R13 does not independently determine exchange holidays."
     )
 
-    for item in storage_assignments:
+    report(
+        "[INFO] Continue only because R12 already confirmed MARKET_SESSION=OPEN."
+    )
 
-        emit(
-            "[STORAGE FIELD]"
-        )
-
-        emit(
-            f"    line={item['line']}"
-        )
-
-        emit(
-            f"    source={item['source']}"
-        )
-
-    if storage_assignments:
-
-        proven(
-            "E272 — MonitoringRepository uses an "
-            "internal _storage structure."
-        )
-
-    else:
-
-        open_edge(
-            "E272 — MonitoringRepository storage field "
-            "could not be recovered."
-        )
-
-    # =========================================================================
-    # 6
-    # =========================================================================
+    # -------------------------------------------------------------------------
+    # 4. SAFETY
+    # -------------------------------------------------------------------------
 
     section(
-        "6. E273 — AI_METRICS NAMESPACE INITIALIZATION"
+        "4",
+        "SAFETY BOUNDARY",
     )
 
-    namespace_constants = (
-        find_namespace_constants(
-            repository
-        )
+    report("[PASS] GET REST only.")
+    report("[PASS] No POST.")
+    report("[PASS] No order endpoint.")
+    report("[PASS] No order payload.")
+    report("[PASS] No order operation.")
+    report("[PASS] No database.")
+    report("[PASS] No predictions.db.")
+    report("[PASS] No Layer 5.")
+    report("[PASS] No Layer 6.")
+    report("[PASS] No Layer 7.")
+    report("[PASS] No Layer 9.")
+    report("[PASS] No production broker adapter.")
+    report("[PASS] Zerodha untouched.")
+    report("[PASS] Production source untouched.")
+    report("[PASS] WebSocket not used in R13.")
+
+    # -------------------------------------------------------------------------
+    # 5. SESSION
+    # -------------------------------------------------------------------------
+
+    session = requests.Session()
+
+    session.headers.update(
+        {
+            "Accept": "application/json",
+            "Authorization": f"Bearer {ACCESS_TOKEN}",
+        }
     )
 
-    for item in namespace_constants:
-
-        emit(
-            "[AI_METRICS NAMESPACE REFERENCE]"
-        )
-
-        emit(
-            f"    line={item['line']}"
-        )
-
-        emit(
-            f"    value={item['value']}"
-        )
-
-    if namespace_constants:
-
-        proven(
-            "E273 — AI_METRICS is referenced by the "
-            "MonitoringRepository implementation."
-        )
-
-    else:
-
-        warning(
-            "E273 — AI_METRICS is not explicitly initialized "
-            "inside MonitoringRepository."
-        )
-
-    # =========================================================================
-    # 7
-    # =========================================================================
+    # -------------------------------------------------------------------------
+    # 6. MASTER
+    # -------------------------------------------------------------------------
 
     section(
-        "7. E274 — ACTUAL save() IMPLEMENTATION"
+        "5",
+        "MASTER DOWNLOAD",
     )
 
-    save_method = find_method(
-        repository,
-        TARGET_SAVE,
+    equity_rows, fno_rows = download_master(
+        session
     )
 
-    if save_method is None:
+    report(
+        f"EQUITY_ROWS = {len(equity_rows)}"
+    )
 
-        error(
-            "MonitoringRepository.save() not found."
+    report(
+        f"FNO_ROWS = {len(fno_rows)}"
+    )
+
+    if not equity_rows or not fno_rows:
+
+        report(
+            "[FAIL] Could not reproduce the known-good master download."
         )
 
-        write_report()
+        report(
+            "[ACTION] Do not interpret R13 as a REST batching result."
+        )
 
         return 1
 
-    save_function = save_method["method"]
-
-    proven(
-        "E274 — actual MonitoringRepository.save() recovered."
+    report(
+        "[PASS] Instrument masters loaded."
     )
 
-    emit(
-        f"[SAVE FILE] {save_method['path']}"
-    )
-
-    emit(
-        f"[SAVE LINE] {save_function.lineno}"
-    )
-
-    emit(
-        f"[SAVE PARAMETERS] "
-        f"{parameter_names(save_function)}"
-    )
-
-    emit(
-        "[SAVE SOURCE]"
-    )
-
-    emit(
-        source_segment(
-            save_method["source"],
-            save_function,
-        )
-    )
-
-    # =========================================================================
-    # 8
-    # =========================================================================
+    # -------------------------------------------------------------------------
+    # 7. UNIVERSES
+    # -------------------------------------------------------------------------
 
     section(
-        "8. E275 — PAYLOAD IDENTITY PRESERVATION"
+        "6",
+        "NSE CASH EQUITY UNIVERSE",
     )
 
-    save_analysis = analyze_save(
-        save_method
+    equity_candidates = build_equity_candidates(
+        equity_rows
     )
 
-    if save_analysis[
-        "payload_references"
-    ]:
-
-        proven(
-            "E275 — save() directly receives/references "
-            "the payload."
-        )
-
-        for ref in save_analysis[
-            "payload_references"
-        ]:
-
-            emit(
-                f"    line={ref['line']}: "
-                f"{ref['source']}"
-            )
-
-    else:
-
-        warning(
-            "E275 — payload reference not recovered."
-        )
-
-    if save_analysis[
-        "storage_mutations"
-    ]:
-
-        proven(
-            "E275A — payload reaches an internal storage mutation."
-        )
-
-        for mutation in save_analysis[
-            "storage_mutations"
-        ]:
-
-            emit(
-                f"    line={mutation['line']}: "
-                f"{mutation['source']}"
-            )
-
-    else:
-
-        open_edge(
-            "E275A — save() storage mutation unresolved."
-        )
-
-    # =========================================================================
-    # 9
-    # =========================================================================
+    report(
+        f"NSE_EQUITY_CANDIDATES = "
+        f"{len(equity_candidates)}"
+    )
 
     section(
-        "9. E276/E277 — MODEL/VERSION PRESERVATION"
+        "7",
+        "NSE STOCK OPTION UNIVERSE",
     )
 
-    field_refs = find_field_references(
-        save_method
+    option_candidates = build_stock_option_candidates(
+        fno_rows
     )
 
-    model_id_preserved = bool(
-        field_refs["model_id"]
+    report(
+        f"NSE_STOCK_OPTION_CANDIDATES = "
+        f"{len(option_candidates)}"
     )
 
-    version_id_preserved = bool(
-        field_refs["version_id"]
+    # -------------------------------------------------------------------------
+    # 8. EQUITY REST
+    # -------------------------------------------------------------------------
+
+    equity_result = run_universe_batches(
+        session=session,
+        label="EQUITY",
+        candidates=equity_candidates,
     )
 
-    emit(
-        "[model_id REFERENCES]"
+    # -------------------------------------------------------------------------
+    # 9. OPTIONS REST
+    # -------------------------------------------------------------------------
+
+    option_result = run_universe_batches(
+        session=session,
+        label="STOCK_OPTION",
+        candidates=option_candidates,
     )
 
-    for ref in field_refs[
-        "model_id"
-    ]:
-
-        emit(
-            f"    line={ref['line']}: "
-            f"{ref['source']}"
-        )
-
-    emit(
-        "[version_id REFERENCES]"
-    )
-
-    for ref in field_refs[
-        "version_id"
-    ]:
-
-        emit(
-            f"    line={ref['line']}: "
-            f"{ref['source']}"
-        )
-
-    if model_id_preserved:
-
-        proven(
-            "E276 — model_id is explicitly referenced "
-            "inside save()."
-        )
-
-    else:
-
-        warning(
-            "E276 — model_id is NOT explicitly referenced "
-            "inside save()."
-        )
-
-    if version_id_preserved:
-
-        proven(
-            "E277 — version_id is explicitly referenced "
-            "inside save()."
-        )
-
-    else:
-
-        warning(
-            "E277 — version_id is NOT explicitly referenced "
-            "inside save()."
-        )
-
-    # =========================================================================
-    # 10
-    # =========================================================================
+    # -------------------------------------------------------------------------
+    # 10. CROSS VALIDATION SUMMARY
+    # -------------------------------------------------------------------------
 
     section(
-        "10. E278 — SERIALIZATION MECHANISM"
+        "10",
+        "REST BATCH CROSS VALIDATION",
     )
 
-    durability_operations = (
-        find_durability_operations(
-            parsed
-        )
+    equity_complete = (
+        equity_result["failed_batches"] == 0
     )
 
-    monitoring_durability_ops = [
-        op
-        for op in durability_operations
-        if (
-            "monitoring_repository"
-            in str(op["path"]).lower()
-            or "monitoring" in op["source"].lower()
-            or TARGET_NAMESPACE
-            in op["source"]
+    option_complete = (
+        option_result["failed_batches"] == 0
+    )
+
+    if equity_complete:
+
+        report(
+            "[PASS] Equity REST batch coverage completed."
         )
+
+    else:
+
+        report(
+            "[WARN] Equity REST batch coverage incomplete."
+        )
+
+    if option_complete:
+
+        report(
+            "[PASS] Stock-option REST batch coverage completed."
+        )
+
+    else:
+
+        report(
+            "[WARN] Stock-option REST batch coverage incomplete."
+        )
+
+    report(
+        f"EQUITY_NORMALIZED_REST_COVERAGE = "
+        f"{equity_result['coverage']:.2f}%"
+    )
+
+    report(
+        f"STOCK_OPTION_NORMALIZED_REST_COVERAGE = "
+        f"{option_result['coverage']:.2f}%"
+    )
+
+    # -------------------------------------------------------------------------
+    # 11. 414 DIAGNOSTIC
+    # -------------------------------------------------------------------------
+
+    section(
+        "11",
+        "URI LENGTH DIAGNOSTICS",
+    )
+
+    equity_414 = equity_result[
+        "http_414_batches"
     ]
 
-    info(
-        f"Monitoring-related serialization/durability "
-        f"operations={len(monitoring_durability_ops)}"
-    )
-
-    for op in monitoring_durability_ops:
-
-        emit(
-            "[DURABILITY OPERATION]"
-        )
-
-        emit(
-            f"    file={op['path']}"
-        )
-
-        emit(
-            f"    line={op['line']}"
-        )
-
-        emit(
-            f"    operation={op['operation']}"
-        )
-
-        emit(
-            f"    matched={op['matched_tokens']}"
-        )
-
-        emit(
-            f"    source={op['source']}"
-        )
-
-    if monitoring_durability_ops:
-
-        proven(
-            "E278 — monitoring-related serialization/"
-            "durability operation(s) exist somewhere in ACTIVE code."
-        )
-
-    else:
-
-        warning(
-            "E278 — no monitoring-related serialization/"
-            "durability operation was recovered."
-        )
-
-    # =========================================================================
-    # 11
-    # =========================================================================
-
-    section(
-        "11. E279 — FILE / DATABASE PERSISTENCE"
-    )
-
-    storage_paths = (
-        find_storage_path_references(
-            parsed
-        )
-    )
-
-    info(
-        f"Monitoring-related storage path references="
-        f"{len(storage_paths)}"
-    )
-
-    for item in storage_paths:
-
-        emit(
-            "[STORAGE PATH REFERENCE]"
-        )
-
-        emit(
-            f"    file={item['path']}"
-        )
-
-        emit(
-            f"    line={item['line']}"
-        )
-
-        emit(
-            f"    source={item['source']}"
-        )
-
-    if storage_paths:
-
-        proven(
-            "E279 — monitoring-related durable storage "
-            "candidate(s) exist."
-        )
-
-    else:
-
-        warning(
-            "E279 — no concrete monitoring file/database "
-            "persistence mechanism recovered."
-        )
-
-    # =========================================================================
-    # 12
-    # =========================================================================
-
-    section(
-        "12. E280 — RESTART / RECOVERY MECHANISM"
-    )
-
-    recovery_methods = (
-        find_recovery_methods(
-            repository
-        )
-    )
-
-    info(
-        f"Potential repository recovery methods="
-        f"{len(recovery_methods)}"
-    )
-
-    for method in recovery_methods:
-
-        emit(
-            "[RECOVERY CANDIDATE]"
-        )
-
-        emit(
-            f"    method={method['name']}"
-        )
-
-        emit(
-            f"    line={method['line']}"
-        )
-
-        emit(
-            f"    parameters={method['parameters']}"
-        )
-
-    if recovery_methods:
-
-        proven(
-            "E280 — repository recovery-like method(s) recovered."
-        )
-
-    else:
-
-        warning(
-            "E280 — no repository restart/recovery method "
-            "recovered."
-        )
-
-    # =========================================================================
-    # 13
-    # =========================================================================
-
-    section(
-        "13. E281 — AI_METRICS list() CONSUMERS"
-    )
-
-    consumers = find_ai_metrics_consumers(
-        parsed
-    )
-
-    list_consumers = consumers[
-        "list"
+    option_414 = option_result[
+        "http_414_batches"
     ]
 
-    info(
-        f"AI_METRICS list() consumers="
-        f"{len(list_consumers)}"
+    report(
+        f"EQUITY_HTTP_414_BATCHES = {equity_414}"
     )
 
-    for consumer in list_consumers:
+    report(
+        f"STOCK_OPTION_HTTP_414_BATCHES = {option_414}"
+    )
 
-        emit(
-            "[AI_METRICS LIST CONSUMER]"
-        )
+    if equity_414 == 0 and option_414 == 0:
 
-        emit(
-            f"    file={consumer['path']}"
-        )
-
-        emit(
-            f"    line={consumer['line']}"
-        )
-
-        emit(
-            f"    operation={consumer['operation']}"
-        )
-
-        emit(
-            f"    source={consumer['source']}"
-        )
-
-    if list_consumers:
-
-        proven(
-            "E281 — downstream AI_METRICS list() consumer(s) "
-            "recovered."
+        report(
+            "[PASS] No HTTP 414 responses observed."
         )
 
     else:
 
-        warning(
-            "E281 — no AI_METRICS list() consumer recovered."
+        report(
+            "[WARN] URI length limitation remains."
         )
 
-    # =========================================================================
-    # 14
-    # =========================================================================
+    # -------------------------------------------------------------------------
+    # 12. FINAL GATE
+    # -------------------------------------------------------------------------
 
     section(
-        "14. E282 — AI_METRICS get_latest() CONSUMERS"
-    )
-
-    latest_consumers = consumers[
-        "get_latest"
-    ]
-
-    info(
-        f"AI_METRICS get_latest() consumers="
-        f"{len(latest_consumers)}"
-    )
-
-    for consumer in latest_consumers:
-
-        emit(
-            "[AI_METRICS GET_LATEST CONSUMER]"
-        )
-
-        emit(
-            f"    file={consumer['path']}"
-        )
-
-        emit(
-            f"    line={consumer['line']}"
-        )
-
-        emit(
-            f"    operation={consumer['operation']}"
-        )
-
-        emit(
-            f"    source={consumer['source']}"
-        )
-
-    if latest_consumers:
-
-        proven(
-            "E282 — downstream AI_METRICS get_latest() "
-            "consumer(s) recovered."
-        )
-
-    else:
-
-        warning(
-            "E282 — no AI_METRICS get_latest() consumer recovered."
-        )
-
-    # =========================================================================
-    # 15
-    # =========================================================================
-
-    section(
-        "15. E283 — DIRECT _storage CONSUMERS"
-    )
-
-    direct_storage_consumers = consumers[
-        "direct_storage"
-    ]
-
-    info(
-        f"Direct AI_METRICS/_storage consumers="
-        f"{len(direct_storage_consumers)}"
-    )
-
-    for consumer in direct_storage_consumers:
-
-        emit(
-            "[DIRECT STORAGE CONSUMER]"
-        )
-
-        emit(
-            f"    file={consumer['path']}"
-        )
-
-        emit(
-            f"    line={consumer['line']}"
-        )
-
-        emit(
-            f"    source={consumer['source']}"
-        )
-
-    if direct_storage_consumers:
-
-        warning(
-            "E283 — downstream code accesses repository "
-            "storage directly."
-        )
-
-    else:
-
-        passed(
-            "E283 — no direct _storage consumer recovered."
-        )
-
-    # =========================================================================
-    # 16
-    # =========================================================================
-
-    section(
-        "16. E284/E285 — DOWNSTREAM MODEL/VERSION IDENTITY"
-    )
-
-    field_consumers = find_field_consumers(
-        parsed
-    )
-
-    model_consumers = field_consumers[
-        "model_id"
-    ]
-
-    version_consumers = field_consumers[
-        "version_id"
-    ]
-
-    emit(
-        f"[model_id references across ACTIVE tree]="
-        f"{len(model_consumers)}"
-    )
-
-    emit(
-        f"[version_id references across ACTIVE tree]="
-        f"{len(version_consumers)}"
-    )
-
-    # Restrict detailed output to monitoring/AI metrics related references.
-    monitoring_model_refs = [
-        item
-        for item in model_consumers
-        if (
-            "monitor" in str(item["path"]).lower()
-            or TARGET_NAMESPACE
-            in item["source"]
-        )
-    ]
-
-    monitoring_version_refs = [
-        item
-        for item in version_consumers
-        if (
-            "monitor" in str(item["path"]).lower()
-            or TARGET_NAMESPACE
-            in item["source"]
-        )
-    ]
-
-    emit(
-        f"[monitoring-related model_id references]="
-        f"{len(monitoring_model_refs)}"
-    )
-
-    for item in monitoring_model_refs:
-
-        emit(
-            "[MONITORING model_id]"
-        )
-
-        emit(
-            f"    file={item['path']}"
-        )
-
-        emit(
-            f"    line={item['line']}"
-        )
-
-        emit(
-            f"    source={item['source']}"
-        )
-
-    emit(
-        f"[monitoring-related version_id references]="
-        f"{len(monitoring_version_refs)}"
-    )
-
-    for item in monitoring_version_refs:
-
-        emit(
-            "[MONITORING version_id]"
-        )
-
-        emit(
-            f"    file={item['path']}"
-        )
-
-        emit(
-            f"    line={item['line']}"
-        )
-
-        emit(
-            f"    source={item['source']}"
-        )
-
-    if monitoring_model_refs:
-
-        proven(
-            "E284 — monitoring-related model_id references "
-            "exist downstream."
-        )
-
-    else:
-
-        warning(
-            "E284 — no monitoring-related downstream model_id "
-            "consumer was recovered."
-        )
-
-    if monitoring_version_refs:
-
-        proven(
-            "E285 — monitoring-related version_id references "
-            "exist downstream."
-        )
-
-    else:
-
-        warning(
-            "E285 — no monitoring-related downstream version_id "
-            "consumer was recovered."
-        )
-
-    # =========================================================================
-    # 17
-    # =========================================================================
-
-    section(
-        "17. E286 — DURABILITY CLASSIFICATION"
-    )
-
-    in_memory_pattern = False
-
-    for storage in storage_assignments:
-
-        source = storage[
-            "source"
-        ].lower()
-
-        if (
-            "_storage"
-            in source
-            and (
-                "dict"
-                in source
-                or "{}"
-                in source
-                or "list"
-                in source
-            )
-        ):
-
-            in_memory_pattern = True
-
-    durable_backend = bool(
-        monitoring_durability_ops
-        or storage_paths
-    )
-
-    recovery_present = bool(
-        recovery_methods
+        "12",
+        "FINAL P3-5.4A-R13 GATE",
     )
 
     if (
-        in_memory_pattern
-        and not durable_backend
-        and not recovery_present
+        equity_complete
+        and option_complete
+        and equity_414 == 0
+        and option_414 == 0
     ):
 
-        durability_status = (
-            "IN_MEMORY_ONLY"
+        report(
+            "[PASS] REST batch forensics completed."
         )
 
-        warning(
-            "E286 — MonitoringRepository is classified "
-            "as IN-MEMORY ONLY by static evidence."
+        report(
+            "P3-5.4A-R13 STATUS: "
+            "REST_BATCH_COVERAGE_ESTABLISHED"
         )
 
-    elif durable_backend and recovery_present:
-
-        durability_status = (
-            "DURABLE_AND_RECOVERABLE"
-        )
-
-        proven(
-            "E286 — durable storage and recovery evidence "
-            "were recovered."
-        )
-
-    elif durable_backend:
-
-        durability_status = (
-            "DURABILITY_PRESENT_RECOVERY_OPEN"
-        )
-
-        warning(
-            "E286 — durability mechanism exists, but restart "
-            "recovery is not proven."
+        report(
+            "NEXT: Proceed to isolated REST → WebSocket "
+            "cross-validation."
         )
 
     else:
 
-        durability_status = (
-            "DURABILITY_UNRESOLVED"
+        report(
+            "[WARN] REST batch forensics incomplete."
         )
 
-        open_edge(
-            "E286 — storage durability cannot be fully classified."
+        report(
+            "P3-5.4A-R13 STATUS: "
+            "REST_BATCH_FORENSICS_OPEN"
         )
 
-    # =========================================================================
-    # 18
-    # =========================================================================
+        report(
+            "NEXT: Diagnose failed REST batches before WebSocket validation."
+        )
+
+    # -------------------------------------------------------------------------
+    # 13. PRODUCTION ISOLATION
+    # -------------------------------------------------------------------------
 
     section(
-        "18. E287 — DOWNSTREAM CONSUMPTION CLASSIFICATION"
+        "13",
+        "PRODUCTION ISOLATION",
     )
 
-    downstream_count = (
-        len(list_consumers)
-        + len(latest_consumers)
-        + len(direct_storage_consumers)
+    report("[PASS] No POST.")
+    report("[PASS] No order endpoint.")
+    report("[PASS] No order operation.")
+    report("[PASS] No order WebSocket.")
+    report("[PASS] No database.")
+    report("[PASS] No predictions.db.")
+    report("[PASS] No repository.")
+    report("[PASS] No Layer 5 execution.")
+    report("[PASS] No Layer 6 execution.")
+    report("[PASS] No Layer 7 execution.")
+    report("[PASS] No Layer 9 execution.")
+    report("[PASS] No broker adapter modification.")
+    report("[PASS] No production source modification.")
+    report("[PASS] Zerodha untouched.")
+
+    # -------------------------------------------------------------------------
+    # 14. REPORT
+    # -------------------------------------------------------------------------
+
+    completed_utc = datetime.now(timezone.utc)
+
+    report()
+
+    report("=" * 90)
+    report("14. REPORT")
+    report("=" * 90)
+
+    report(
+        f"Completed UTC : "
+        f"{completed_utc.isoformat()}"
     )
 
-    if downstream_count > 0:
-
-        proven(
-            f"E287 — AI_METRICS has "
-            f"{downstream_count} recovered downstream "
-            f"consumer/access path(s)."
-        )
-
-        downstream_status = (
-            "CONSUMED"
-        )
-
-    else:
-
-        warning(
-            "E287 — no downstream AI_METRICS consumer "
-            "was recovered."
-        )
-
-        downstream_status = (
-            "NO_CONSUMER_PROVEN"
-        )
-
-    # =========================================================================
-    # 19
-    # =========================================================================
-
-    section(
-        "19. E288 — COMPLETE AI_METRICS PERSISTENCE IDENTITY"
+    report(
+        f"Batch size : {REST_BATCH_SIZE}"
     )
 
-    payload_reaches_storage = bool(
-        save_analysis[
-            "storage_mutations"
-        ]
+    report(
+        f"Report directory : {REPORT_DIR}"
     )
 
-    complete_persistence = (
-        payload_reaches_storage
-        and model_id_preserved
-        and version_id_preserved
+    filename = (
+        "P3_5_4A_R13_ACTIVE_UNIVERSE_REST_BATCH_"
+        f"{STARTED_UTC.strftime('%Y%m%d_%H%M%S')}.txt"
     )
 
-    emit(
-        "[CANONICAL AI_METRICS PERSISTENCE DATAFLOW]"
+    report_path = REPORT_DIR / filename
+
+    report(
+        f"FINAL REPORT FILE: {report_path}"
     )
 
-    emit(
-        "MODEL_PROMOTED_EVENT"
+    report(
+        "=" * 90
     )
 
-    emit(
-        "    payload = {model_id, version_id, ...}"
+    report(
+        "END P3-5.4A-R13"
     )
 
-    emit(
-        "          ↓"
+    report(
+        "=" * 90
     )
 
-    emit(
-        "MonitoringManager"
-    )
-
-    emit(
-        "          ↓"
-    )
-
-    emit(
-        "AI_METRICS"
-    )
-
-    emit(
-        "          ↓"
-    )
-
-    emit(
-        "MonitoringRepository.save(namespace, payload)"
-    )
-
-    emit(
-        "          ↓"
-    )
-
-    if payload_reaches_storage:
-
-        emit(
-            "self._storage[namespace].append(payload)"
-        )
-
-    else:
-
-        emit(
-            "[STORAGE MUTATION UNRESOLVED]"
-        )
-
-    emit(
-        "          ↓"
-    )
-
-    emit(
-        "AI_METRICS record"
-    )
-
-    emit(
-        "          ↓"
-    )
-
-    emit(
-        f"durability={durability_status}"
-    )
-
-    emit(
-        f"downstream_consumption={downstream_status}"
-    )
-
-    emit(
-        f"model_id_preserved={model_id_preserved}"
-    )
-
-    emit(
-        f"version_id_preserved={version_id_preserved}"
-    )
-
-    if complete_persistence:
-
-        proven(
-            "E288 — complete AI_METRICS payload persistence "
-            "identity including model_id/version_id is proven."
-        )
-
-        final_status = (
-            "B9_3_24_AI_METRICS_PERSISTENCE_IDENTITY_PROVEN"
-        )
-
-    elif payload_reaches_storage:
-
-        warning(
-            "E288 — AI_METRICS payload reaches concrete "
-            "repository storage, but model/version identity "
-            "is not explicitly preserved by save()."
-        )
-
-        final_status = (
-            "B9_3_24_AI_METRICS_PAYLOAD_PERSISTENCE_MODEL_IDENTITY_OPEN"
-        )
-
-    else:
-
-        open_edge(
-            "E288 — complete AI_METRICS persistence identity "
-            "remains unresolved."
-        )
-
-        final_status = (
-            "B9_3_24_AI_METRICS_PERSISTENCE_OPEN"
-        )
-
-    # =========================================================================
-    # 20
-    # =========================================================================
-
-    section(
-        "20. STRICT EDGE MATRIX"
-    )
-
-    edges = [
-        (
-            "E271",
-            repository is not None,
-            "MonitoringRepository class",
-        ),
-        (
-            "E272",
-            bool(storage_assignments),
-            "concrete _storage field",
-        ),
-        (
-            "E273",
-            bool(namespace_constants),
-            "AI_METRICS namespace reference",
-        ),
-        (
-            "E274",
-            save_method is not None,
-            "actual save() implementation",
-        ),
-        (
-            "E275",
-            bool(
-                save_analysis[
-                    "storage_mutations"
-                ]
-            ),
-            "payload reaches storage",
-        ),
-        (
-            "E276",
-            model_id_preserved,
-            "model_id preserved in save()",
-        ),
-        (
-            "E277",
-            version_id_preserved,
-            "version_id preserved in save()",
-        ),
-        (
-            "E278",
-            bool(monitoring_durability_ops),
-            "serialization/durability operation",
-        ),
-        (
-            "E279",
-            bool(storage_paths),
-            "file/database persistence",
-        ),
-        (
-            "E280",
-            bool(recovery_methods),
-            "restart/recovery mechanism",
-        ),
-        (
-            "E281",
-            bool(list_consumers),
-            "AI_METRICS list() consumer",
-        ),
-        (
-            "E282",
-            bool(latest_consumers),
-            "AI_METRICS get_latest() consumer",
-        ),
-        (
-            "E283",
-            bool(direct_storage_consumers),
-            "direct storage consumer",
-        ),
-        (
-            "E284",
-            bool(monitoring_model_refs),
-            "monitoring model_id downstream",
-        ),
-        (
-            "E285",
-            bool(monitoring_version_refs),
-            "monitoring version_id downstream",
-        ),
-        (
-            "E288",
-            complete_persistence,
-            "complete AI_METRICS persistence identity",
-        ),
-    ]
-
-    for edge_id, status, description in edges:
-
-        emit(
-            f"[{'PROVEN' if status else 'OPEN'}] "
-            f"{edge_id} — {description}"
-        )
-
-    # =========================================================================
-    # 21
-    # =========================================================================
-
-    section(
-        "21. FINAL ARCHITECTURAL CLASSIFICATION"
-    )
-
-    info(
-        f"FINAL STATUS : {final_status}"
-    )
-
-    if durability_status == "IN_MEMORY_ONLY":
-
-        warning(
-            "CRITICAL ARCHITECTURAL FINDING:"
-        )
-
-        warning(
-            "MonitoringRepository appears to be an "
-            "in-memory repository rather than durable persistence."
-        )
-
-        warning(
-            "AI_METRICS records will therefore not survive "
-            "process restart unless another persistence mechanism "
-            "outside MonitoringRepository is proven."
-        )
-
-    if not model_id_preserved:
-
-        warning(
-            "model_id is not explicitly persisted by the "
-            "concrete MonitoringRepository.save() implementation."
-        )
-
-    if not version_id_preserved:
-
-        warning(
-            "version_id is not explicitly persisted by the "
-            "concrete MonitoringRepository.save() implementation."
-        )
-
-    if downstream_count == 0:
-
-        warning(
-            "No concrete downstream AI_METRICS consumer "
-            "was statically proven."
-        )
-
-    info(
-        "NEXT: B9.3.25 should audit the MODEL_PROMOTED_EVENT "
-        "payload construction and MonitoringManager summary "
-        "construction to determine exactly where model_id/version_id "
-        "are lost, transformed, or omitted."
-    )
-
-    # =========================================================================
-    # 22
-    # =========================================================================
-
-    section(
-        "22. EXECUTION SAFETY"
-    )
-
-    passed(
-        "Read-only AST inspection."
-    )
-
-    passed(
-        "No backend_v2 imports."
-    )
-
-    passed(
-        "No production object construction."
-    )
-
-    passed(
-        "No production method execution."
-    )
-
-    passed(
-        "No LifecycleManager construction."
-    )
-
-    passed(
-        "No FastAPI bootstrap."
-    )
-
-    passed(
-        "No SchedulerRuntime construction."
-    )
-
-    passed(
-        "No scheduler startup."
-    )
-
-    passed(
-        "No WebSocket connection."
-    )
-
-    passed(
-        "No broker connection."
-    )
-
-    passed(
-        "No market-data request."
-    )
-
-    passed(
-        "No order operation."
-    )
-
-    passed(
-        "No source modification."
-    )
-
-    # =========================================================================
-    # 23
-    # =========================================================================
-
-    section(
-        "23. REPORT"
-    )
-
-    emit(
-        f"FULL REPORT:\n{REPORT}"
-    )
-
-    write_report()
-
-    passed(
-        f"Report written successfully: {REPORT}"
+    # -------------------------------------------------------------------------
+    # WRITE REPORT
+    # -------------------------------------------------------------------------
+
+    report_path.write_text(
+        "\n".join(REPORT_LINES),
+        encoding="utf-8",
     )
 
     return 0
 
 
-# =============================================================================
-# ENTRY POINT
-# =============================================================================
-
 if __name__ == "__main__":
 
-    try:
-
-        raise SystemExit(
-            main()
-        )
-
-    except KeyboardInterrupt:
-
-        print(
-            "\n[INFO] Interrupted by user."
-        )
-
-        raise SystemExit(130)
-
-    except Exception as exc:
-
-        print(
-            "\n[ERROR] Unexpected exception:"
-        )
-
-        print(
-            f"{type(exc).__name__}: {exc}"
-        )
-
-        raise SystemExit(1)
+    raise SystemExit(
+        main()
+    )

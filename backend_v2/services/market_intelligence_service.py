@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 """MarketIntelligenceService — projection-only read-model for Market Intelligence page.
 
 ARCHITECTURE
@@ -99,7 +101,7 @@ class MarketIntelligenceService:
             try:
                 self._bus.unsubscribe(event_type, self._handle_event)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in market_intelligence_service.py:103 function=<module>")
         self._initialized = False
         logger.info("MarketIntelligenceService stopped")
 

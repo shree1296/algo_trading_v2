@@ -1,0 +1,242 @@
+
+==========================================================================================
+ROMALA AI TRADING — P3-5.4A-R10 INDSTOCKS BATCH STREAM SCALING
+==========================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment : C:\Users\Romala\algo_trading_v2\.env
+Price WS URL : wss://ws-prices.indstocks.com/api/v1/ws/prices
+Started UTC : 2026-08-17T04:55:36.378713+00:00
+
+==========================================================================================
+1. TARGET VALIDATION
+==========================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+
+==========================================================================================
+2. TOKEN CONFIGURATION
+==========================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN loaded.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = 9cec5c2ccf58
+
+==========================================================================================
+3. MARKET SESSION
+==========================================================================================
+CURRENT_IST = 2026-08-17T10:25:36.380714+05:30
+MARKET_SESSION = OPEN
+[PASS] Live market session confirmed.
+
+==========================================================================================
+4. SAFETY BOUNDARY
+==========================================================================================
+[PASS] Price WebSocket only.
+[PASS] No order WebSocket.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No order payload.
+[PASS] No order submission.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No repository.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] No production broker adapter.
+[PASS] Zerodha untouched.
+[PASS] Production source untouched.
+
+==========================================================================================
+5. INSTRUMENT MASTER
+==========================================================================================
+EQUITY_ROW_COUNT = 22687
+[PASS] Equity master loaded.
+FNO_ROW_COUNT = 81832
+[PASS] F&O master loaded.
+
+==========================================================================================
+6. BATCH UNIVERSE CONSTRUCTION
+==========================================================================================
+NSE_EQUITY_BATCH_SIZE = 100
+NSE_STOCK_OPTION_BATCH_SIZE = 100
+MIXED_BATCH_SIZE = 100
+NSE_EQUITY_SAMPLE = NSE:15783, NSE:17181, NSE:23082, NSE:14230, NSE:3655, NSE:11275, NSE:20353, NSE:25372, NSE:23809, NSE:22533
+STOCK_OPTION_SAMPLE = NFO:87731, NFO:87736, NFO:82321, NFO:55717, NFO:101725, NFO:109855, NFO:125129, NFO:116279, NFO:89896, NFO:80706
+
+==========================================================================================
+7. BATCH TEST — 100 NSE CASH EQUITIES
+==========================================================================================
+
+==========================================================================================
+BATCH TEST — NSE_EQUITY_100
+==========================================================================================
+REQUESTED_INSTRUMENT_COUNT = 100
+INSTRUMENT_SAMPLE = NSE:15783, NSE:17181, NSE:23082, NSE:14230, NSE:3655, NSE:11275, NSE:20353, NSE:25372, NSE:23809, NSE:22533
+HANDSHAKE_LATENCY_MS = 296.67
+[PASS] Price WebSocket connection established.
+SUBSCRIBE_REQUEST_BYTES = 1255
+[PASS] Batch subscription message sent.
+[PASS] Unsubscribe message sent.
+
+BATCH STREAM METRICS
+OBSERVATION_SECONDS = 10.013
+RAW_MESSAGES = 0
+DECODED_MESSAGES = 0
+LTP_MESSAGES = 0
+UNIQUE_INSTRUMENTS = 0
+TIMESTAMP_MESSAGES = 0
+PARSE_ERRORS = 0
+OTHER_MESSAGES = 0
+TOTAL_TICKS_PER_SECOND = 0.00
+INSTRUMENT_COVERAGE_PERCENT = 0.00
+MISSING_INSTRUMENT_COUNT = 100
+MISSING_SAMPLE = NSE:10055, NSE:10247, NSE:1092, NSE:11275, NSE:11698, NSE:11910, NSE:11932, NSE:12018, NSE:13049, NSE:13243, NSE:13359, NSE:13372, NSE:13886, NSE:13972, NSE:14230, NSE:14812, NSE:154, NSE:15783, NSE:1627, NSE:17181
+[PASS] Price WebSocket closed.
+
+==========================================================================================
+8. BATCH TEST — 100 NSE STOCK OPTIONS
+==========================================================================================
+
+==========================================================================================
+BATCH TEST — NSE_STOCK_OPTIONS_100
+==========================================================================================
+REQUESTED_INSTRUMENT_COUNT = 100
+INSTRUMENT_SAMPLE = NFO:87731, NFO:87736, NFO:82321, NFO:55717, NFO:101725, NFO:109855, NFO:125129, NFO:116279, NFO:89896, NFO:80706
+HANDSHAKE_LATENCY_MS = 257.42
+[PASS] Price WebSocket connection established.
+SUBSCRIBE_REQUEST_BYTES = 1289
+[PASS] Batch subscription message sent.
+[PASS] Unsubscribe message sent.
+
+BATCH STREAM METRICS
+OBSERVATION_SECONDS = 8.083
+RAW_MESSAGES = 31
+DECODED_MESSAGES = 31
+LTP_MESSAGES = 0
+UNIQUE_INSTRUMENTS = 0
+TIMESTAMP_MESSAGES = 0
+PARSE_ERRORS = 0
+OTHER_MESSAGES = 31
+TOTAL_TICKS_PER_SECOND = 0.00
+INSTRUMENT_COVERAGE_PERCENT = 0.00
+MISSING_INSTRUMENT_COUNT = 100
+MISSING_SAMPLE = NFO:101725, NFO:102498, NFO:103495, NFO:103812, NFO:104215, NFO:104584, NFO:104798, NFO:105012, NFO:105289, NFO:109855, NFO:109956, NFO:110100, NFO:110442, NFO:111092, NFO:114050, NFO:114343, NFO:115124, NFO:116279, NFO:117451, NFO:117886
+[PASS] Price WebSocket closed.
+
+==========================================================================================
+9. BATCH TEST — MIXED 50 EQUITY + 50 STOCK OPTIONS
+==========================================================================================
+
+==========================================================================================
+BATCH TEST — MIXED_100
+==========================================================================================
+REQUESTED_INSTRUMENT_COUNT = 100
+INSTRUMENT_SAMPLE = NSE:15783, NSE:17181, NSE:23082, NSE:14230, NSE:3655, NSE:11275, NSE:20353, NSE:25372, NSE:23809, NSE:22533
+HANDSHAKE_LATENCY_MS = 336.00
+[PASS] Price WebSocket connection established.
+SUBSCRIBE_REQUEST_BYTES = 1275
+[PASS] Batch subscription message sent.
+[PASS] Unsubscribe message sent.
+
+BATCH STREAM METRICS
+OBSERVATION_SECONDS = 8.995
+RAW_MESSAGES = 0
+DECODED_MESSAGES = 0
+LTP_MESSAGES = 0
+UNIQUE_INSTRUMENTS = 0
+TIMESTAMP_MESSAGES = 0
+PARSE_ERRORS = 0
+OTHER_MESSAGES = 0
+TOTAL_TICKS_PER_SECOND = 0.00
+INSTRUMENT_COVERAGE_PERCENT = 0.00
+MISSING_INSTRUMENT_COUNT = 100
+MISSING_SAMPLE = NFO:101725, NFO:104215, NFO:104584, NFO:105012, NFO:109855, NFO:110100, NFO:114050, NFO:114343, NFO:116279, NFO:117971, NFO:121449, NFO:121584, NFO:122316, NFO:125129, NFO:133836, NFO:140832, NFO:147550, NFO:150061, NFO:155618, NFO:37233
+[PASS] Price WebSocket closed.
+
+==========================================================================================
+10. SCALING FORENSICS
+==========================================================================================
+
+NSE_EQUITY_100
+  REQUESTED = 100
+  UNIQUE_OBSERVED = 0
+  COVERAGE_PERCENT = 0.00
+  LTP_MESSAGES = 0
+  TICKS_PER_SECOND = 0.00
+  PARSE_ERRORS = 0
+
+NSE_STOCK_OPTIONS_100
+  REQUESTED = 100
+  UNIQUE_OBSERVED = 0
+  COVERAGE_PERCENT = 0.00
+  LTP_MESSAGES = 0
+  TICKS_PER_SECOND = 0.00
+  PARSE_ERRORS = 0
+
+MIXED_100
+  REQUESTED = 100
+  UNIQUE_OBSERVED = 0
+  COVERAGE_PERCENT = 0.00
+  LTP_MESSAGES = 0
+  TICKS_PER_SECOND = 0.00
+  PARSE_ERRORS = 0
+
+==========================================================================================
+11. AI SCANNER CAPACITY REQUIREMENT
+==========================================================================================
+TARGET_ARCHITECTURE:
+NSE EQUITY UNIVERSE
+        +
+NSE STOCK OPTION UNIVERSE
+        |
+        v
+REALTIME TICK INGESTION
+        |
+        v
+NORMALIZED MARKET STATE
+        |
+        v
+SCANNER
+        |
+        v
+AI / PROBABILITY ENGINE
+        |
+        v
+SIGNAL DECISION
+
+[INFO] Final production target is NOT 100 symbols.
+[INFO] 100-symbol testing validates the transport before scaling.
+[INFO] Production design must support the complete eligible NSE stock + stock-option universe.
+[INFO] AI decision latency must be measured from tick arrival to decision output.
+
+==========================================================================================
+12. FINAL P3-5.4A-R10 GATE
+==========================================================================================
+[WARN] One or more 100-symbol batches produced no LTP data.
+P3-5.4A-R10 STATUS: BATCH_TRANSPORT_PARTIAL
+NEXT: Investigate failed batch.
+
+==========================================================================================
+13. PRODUCTION ISOLATION
+==========================================================================================
+[PASS] No order operation.
+[PASS] No order endpoint.
+[PASS] No order WebSocket.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No repository.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] No broker adapter modification.
+[PASS] No production source modification.
+[PASS] Zerodha untouched.
+
+==========================================================================================
+14. REPORT
+==========================================================================================
+Completed UTC : 2026-08-17T04:56:09.219674+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_4a_r10_indstocks_batch_stream_scaling\P3_5_4A_R10_INDSTOCKS_BATCH_STREAM_SCALING_20260817_045536.txt

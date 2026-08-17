@@ -59,7 +59,7 @@ class StorageLifecycleManager:
             if self._config_path.exists():
                 return yaml.safe_load(self._config_path.read_text(encoding="utf-8")) or {}
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in storage_lifecycle_manager.py:61 function=<module>")
         return {}
 
     def _acquire_lock(self) -> bool:
@@ -77,7 +77,7 @@ class StorageLifecycleManager:
         try:
             self._maintenance_lock_path.unlink(missing_ok=True)
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in storage_lifecycle_manager.py:79 function=<module>")
 
     def run_daily_maintenance(self) -> dict[str, Any]:
         """Run the end-of-day storage lifecycle.
@@ -172,7 +172,7 @@ class StorageLifecycleManager:
         try:
             from backend_v2.core.dependencies import get_learning_repository, get_model_version_manager  # type: ignore
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in storage_lifecycle_manager.py:174 function=<module>")
 
         # Fallback: snapshot payload from latest model version manager if available.
         try:

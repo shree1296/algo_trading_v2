@@ -1,0 +1,6 @@
+BUY ACTION= BUY STRENGTH= 0.8025
+BUY RESULT= Signal(symbol='NIFTYCE22000', action='BUY', strength=0.8025, metadata={'probability_reason': 'Probability 78.0% >= 72.0% threshold', 'confidence_reason': 'Confidence 82.0% >= 75.0% threshold', 'brain_reason': 'Brain score 80.0 >= 45.0 minimum', 'directional_reason': 'Bullish alignment � regime=MOMENTUM_BULL, PCR=1.40 >= 0.7, features=0.82, scanner=0.79', 'action': 'BUY', 'regime': 'MOMENTUM_BULL', 'pcr': 1.4, 'feature_strength': 0.82, 'scanner_strength': 0.79, 'brain_score': 80.0, 'probability': 78.0, 'confidence': 82.0}, instrument=None, confirmed=False, trace_id=None, signal_version='1.0')
+SELL ACTION= SELL STRENGTH= 0.77
+SELL RESULT= Signal(symbol='BANKNIFTY', action='SELL', strength=0.77, metadata={'probability_reason': 'Probability 76.0% >= 72.0% threshold', 'confidence_reason': 'Confidence 80.0% >= 75.0% threshold', 'brain_reason': 'Brain score 80.0 >= 45.0 minimum', 'directional_reason': 'Bearish alignment � regime=MOMENTUM_BEAR, PCR=0.70 < 0.3', 'action': 'SELL', 'regime': 'MOMENTUM_BEAR', 'pcr': 0.7, 'feature_strength': 0.78, 'scanner_strength': 0.74, 'brain_score': 80.0, 'probability': 76.0, 'confidence': 80.0}, instrument=None, confirmed=False, trace_id=None, signal_version='1.0')
+ENTRY_SIGNAL_PROBE=PASS
+

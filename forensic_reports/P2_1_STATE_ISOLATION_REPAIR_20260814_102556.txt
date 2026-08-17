@@ -1,0 +1,188 @@
+
+====================================================================================================
+ROMALA AI TRADING — P2-1 STATE ISOLATION TEST REPAIR
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 20260814_102556
+
+MODE: TARGETED TEST-ONLY CONTRACT REPAIR
+
+Production modification: NONE
+Layer 4 production modification: NONE
+Layer 5 modification: NONE
+Layer 6 modification: NONE
+Layer 7 modification: NONE
+Pytest execution: NONE
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\market_state_store.py
+
+====================================================================================================
+2. PRE-FIX PRODUCTION HASHES
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+SHA256=d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+SHA256=e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+SHA256=dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+
+TEST SHA256=5ebf0f517dbd1e753a2e1d319956f47f5661b7d217e74e0365c8e21ba885494f
+
+====================================================================================================
+3. STATE STORE RESET CONTRACT VERIFICATION
+====================================================================================================
+[PASS] state_store.reset() implementation exists.
+
+====================================================================================================
+4. LOCATE P2-1 TEST
+====================================================================================================
+[FOUND] test_layer4_insufficient_history_preserves_none_and_exposes_readiness
+Function lines: 203-260
+
+====================================================================================================
+5. PRE-FIX STATE ISOLATION CHECK
+====================================================================================================
+[CONFIRMED] P2-1 test does not reset the shared state store.
+[CONFIRMED] Shared state can therefore leak from earlier Layer 4 tests.
+
+====================================================================================================
+6. PRODUCTION VWAP CONTRACT CHECK
+====================================================================================================
+[INFO] P2-1 canonical test intentionally requires a cold state with zero history.
+[INFO] Therefore state reset is the correct test isolation mechanism.
+
+====================================================================================================
+7. TEST BACKUP
+====================================================================================================
+[PASS] Backup created: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py.p2_1_state_isolation_backup_20260814_102556
+BACKUP SHA256=5ebf0f517dbd1e753a2e1d319956f47f5661b7d217e74e0365c8e21ba885494f
+[PASS] Backup matches original test.
+
+====================================================================================================
+8. ADD STATE STORE IMPORT
+====================================================================================================
+[PASS] Added state_store import.
+
+====================================================================================================
+9. TARGETED STATE ISOLATION REPAIR
+====================================================================================================
+[REPLACED] No production behavior.
+[ADDED] state_store.reset() immediately before P2-1 FeatureEngine execution.
+[PASS] Repair is limited to deterministic test isolation.
+
+====================================================================================================
+10. POST-FIX TEST SYNTAX VALIDATION
+====================================================================================================
+[PASS] Repaired test parses successfully.
+
+====================================================================================================
+11. RESET PLACEMENT VERIFICATION
+====================================================================================================
+[PASS] state_store.reset() is inside the P2-1 test.
+
+====================================================================================================
+12. PRODUCTION INTEGRITY
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+EXPECTED SHA256=d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+ACTUAL SHA256  =d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+[PASS] Production file unchanged.
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+EXPECTED SHA256=e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+ACTUAL SHA256  =e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+[PASS] Production file unchanged.
+C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+EXPECTED SHA256=dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+ACTUAL SHA256  =dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+[PASS] Production file unchanged.
+
+====================================================================================================
+13. TEST-ONLY DELTA
+====================================================================================================
+PRE-FIX TEST SHA256 : 5ebf0f517dbd1e753a2e1d319956f47f5661b7d217e74e0365c8e21ba885494f
+POST-FIX TEST SHA256: 2bbaad65cb5c5b40f4be4c7985b76ef2542ed83b332f03c620b14e19c9b6ca92
+[PASS] Test file changed as intended.
+
+====================================================================================================
+14. P2-1 CONTRACT PRESERVATION
+====================================================================================================
+[PASS] assert "history_ready" in vector
+[PASS] assert "feature_state" in vector
+[PASS] assert "feature_available" in vector
+[PASS] assert vector["feature_state"] != "READY"
+[PASS] assert vector["feature_available"] is False
+[PASS] assert vector.get("ema_9") is None
+[PASS] assert vector.get("vwap") is None
+[PASS] assert vector.get("rsi_14") is None
+[PASS] assert vector.get("atr_14") is None
+[PASS] assert vector.get("macd_line") is None
+[PASS] assert vector.get("macd_signal") is None
+[PASS] assert vector.get("macd_hist") is None
+
+====================================================================================================
+15. SCOPE SAFETY
+====================================================================================================
+[PASS] Only backend_v2/tests/test_layer4_features.py was modified.
+[PASS] EventBus untouched.
+[PASS] Layer 4 production engine untouched.
+[PASS] Layer 4 feature contract untouched.
+[PASS] Feature state untouched.
+[PASS] Layer 5 untouched.
+[PASS] Layer 6 untouched.
+[PASS] Layer 7 untouched.
+[PASS] No pytest execution.
+
+====================================================================================================
+16. P2-1 CONTRACT REPAIR DETERMINATION
+====================================================================================================
+[CONFIRMED] Cold-state forensic execution produced:
+  history_ready=False
+  feature_state=INITIALIZING
+  feature_available=False
+  ema_9=None
+  vwap=None
+  rsi_14=None
+  atr_14=None
+  macd_line=None
+  macd_signal=None
+  macd_hist=None
+
+[CONFIRMED] Previous pytest vwap=22000.0 was inconsistent with the cold-state fixture.
+[CONFIRMED] Shared state contamination is the supported explanation.
+[PASS] Test now explicitly establishes a cold state.
+[PASS] Production behavior remains unchanged.
+[PASS] No artificial numeric values introduced.
+[PASS] P2-1 scope remains limited to insufficient-history contract semantics.
+
+P2-1 TARGETED STATE-ISOLATION REPAIR COMPLETE.
+
+IMPORTANT:
+Pytest was NOT executed by this script.
+Run the dedicated Layer 4 pytest validation next.
+If the P2-1 test passes while the two unrelated failures remain,
+those failures must be handled as separate contracts.
+
+====================================================================================================
+17. FINAL HASHES
+====================================================================================================
+TEST PRE-FIX  : 5ebf0f517dbd1e753a2e1d319956f47f5661b7d217e74e0365c8e21ba885494f
+TEST POST-FIX : 2bbaad65cb5c5b40f4be4c7985b76ef2542ed83b332f03c620b14e19c9b6ca92
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+SHA256=d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+SHA256=e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+SHA256=dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+
+====================================================================================================
+18. REPORT
+====================================================================================================
+Report: C:\Users\Romala\algo_trading_v2\forensic_reports\P2_1_STATE_ISOLATION_REPAIR_20260814_102556.txt
+Backup: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py.p2_1_state_isolation_backup_20260814_102556

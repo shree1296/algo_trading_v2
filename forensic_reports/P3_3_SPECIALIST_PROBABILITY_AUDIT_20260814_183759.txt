@@ -1,0 +1,1027 @@
+
+====================================================================================================
+ROMALA AI TRADING — P3-3 SPECIALIST PROBABILITY FORENSIC AUDIT
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T18:37:59.233459
+MODE: READ-ONLY EVIDENCE-GATED FORENSIC AUDIT
+Production modification: NONE
+Test modification: NONE
+Pytest execution: NONE
+
+====================================================================================================
+1. REPOSITORY VALIDATION
+====================================================================================================
+[PASS] Repository exists: C:\Users\Romala\algo_trading_v2
+[PASS] backend_v2 exists: C:\Users\Romala\algo_trading_v2\backend_v2
+
+====================================================================================================
+2. PYTHON SOURCE INVENTORY
+====================================================================================================
+[INFO] Python files scanned: 630
+
+====================================================================================================
+3. SPECIALISTPROBABILITY SYMBOL DISCOVERY
+====================================================================================================
+Occurrences of SpecialistProbability: 6
+[FOUND] backend_v2\layer6_probability\probability_specialists.py:136 | class SpecialistProbability:
+[FOUND] backend_v2\layer6_probability\probability_specialists.py:152 | class MomentumProbability(SpecialistProbability):
+[FOUND] backend_v2\layer6_probability\probability_specialists.py:241 | class ReversionProbability(SpecialistProbability):
+[FOUND] backend_v2\layer6_probability\probability_specialists.py:331 | class VolatilityProbability(SpecialistProbability):
+[FOUND] backend_v2\layer6_probability\probability_specialists.py:427 | class BaselineProbability(SpecialistProbability):
+[FOUND] backend_v2\layer6_probability\probability_specialists.py:463 | def get_specialist_model(pattern_type: str) -> SpecialistProbability:
+
+====================================================================================================
+4. AST ANALYSIS
+====================================================================================================
+[PASS] AST repository analysis completed.
+
+====================================================================================================
+5. SPECIALISTPROBABILITY BASE CLASS
+====================================================================================================
+[FOUND] SpecialistProbability in backend_v2\layer6_probability\probability_specialists.py
+Class lines: 136-149
+
+Base class methods:
+  - compute (line 139) [NOTIMPLEMENTED]
+
+[FOUND] Base-class NotImplementedError methods:
+  - compute
+
+====================================================================================================
+6. SPECIALISTPROBABILITY SUBCLASS DISCOVERY
+====================================================================================================
+[FOUND] Direct subclasses: 4
+[SUBCLASS] MomentumProbability in backend_v2\layer6_probability\probability_specialists.py line 152
+           bases=['SpecialistProbability']
+           methods=['compute', '_calculate_pattern_boost', '_calculate_multi_pattern_bonus']
+[SUBCLASS] ReversionProbability in backend_v2\layer6_probability\probability_specialists.py line 241
+           bases=['SpecialistProbability']
+           methods=['compute', '_calculate_pattern_boost', '_calculate_multi_pattern_bonus']
+[SUBCLASS] VolatilityProbability in backend_v2\layer6_probability\probability_specialists.py line 331
+           bases=['SpecialistProbability']
+           methods=['compute', '_calculate_pattern_boost', '_detect_regime', '_calculate_regime_adjustment']
+[SUBCLASS] BaselineProbability in backend_v2\layer6_probability\probability_specialists.py line 427
+           bases=['SpecialistProbability']
+           methods=['compute']
+
+====================================================================================================
+7. BASE METHOD OVERRIDE COVERAGE
+====================================================================================================
+[OVERRIDDEN] MomentumProbability.compute -> backend_v2\layer6_probability\probability_specialists.py
+    base line=139
+    override line=155
+    override raises NotImplementedError=False
+[OVERRIDDEN] ReversionProbability.compute -> backend_v2\layer6_probability\probability_specialists.py
+    base line=139
+    override line=244
+    override raises NotImplementedError=False
+[OVERRIDDEN] VolatilityProbability.compute -> backend_v2\layer6_probability\probability_specialists.py
+    base line=139
+    override line=334
+    override raises NotImplementedError=False
+[OVERRIDDEN] BaselineProbability.compute -> backend_v2\layer6_probability\probability_specialists.py
+    base line=139
+    override line=430
+    override raises NotImplementedError=False
+
+====================================================================================================
+8. ALL SPECIALISTPROBABILITY-RELATED NotImplementedError FINDINGS
+====================================================================================================
+[FOUND] backend_v2\layer6_probability\probability_specialists.py:149 class=SpecialistProbability method=compute
+Total related NotImplementedError findings: 1
+
+====================================================================================================
+9. SPECIALISTPROBABILITY CALL / REFERENCE ANALYSIS
+====================================================================================================
+[NONE] No AST call sites referencing SpecialistProbability were found.
+
+====================================================================================================
+10. PRODUCTION RUNTIME PATH CLASSIFICATION
+====================================================================================================
+Production call/reference sites: 0
+Test call/reference sites: 0
+
+====================================================================================================
+11. TARGET CLASS SOURCE CONTEXT
+====================================================================================================
+   131 |             blended,
+   132 |         ),
+   133 |     )
+   134 | 
+   135 | 
+   136 | class SpecialistProbability:
+   137 |     """Base class for specialist probability models."""
+   138 | 
+   139 |     def compute(self, candidate: dict[str, Any], baseline: dict[str, Any] | None = None) -> dict[str, float]:
+   140 |         """Compute probability from candidate data.
+   141 | 
+   142 |         Args:
+   143 |             candidate: The candidate payload from Layer 5.
+   144 |             baseline: Optional result from ScoringEngine.score() for ensemble blending.
+   145 | 
+   146 |         Returns:
+   147 |             dict with keys: probability, model, pattern_type
+   148 |         """
+   149 |         raise NotImplementedError
+   150 | 
+   151 | 
+   152 | class MomentumProbability(SpecialistProbability):
+   153 |     """Specialist model for momentum breakout patterns."""
+   154 | 
+
+====================================================================================================
+12. SUBCLASS SOURCE CONTEXT
+====================================================================================================
+
+CLASS: MomentumProbability
+FILE: backend_v2\layer6_probability\probability_specialists.py
+   147 |             dict with keys: probability, model, pattern_type
+   148 |         """
+   149 |         raise NotImplementedError
+   150 | 
+   151 | 
+   152 | class MomentumProbability(SpecialistProbability):
+   153 |     """Specialist model for momentum breakout patterns."""
+   154 | 
+   155 |     def compute(self, candidate: dict[str, Any], baseline: dict[str, Any] | None = None) -> dict[str, float]:
+   156 |         """Compute probability for momentum patterns.
+   157 | 
+   158 |         Higher directional confidence for Strong/Moderate Momentum.
+   159 |         Pattern boost: +10-20% for matched patterns.
+   160 |         Multi-pattern bonus: +5% for "Strong Momentum" + "Breakout Imminent".
+   161 |         When baseline is provided, the final probability is a 60/40 blend
+   162 |         of the specialist score and the ScoringEngine ensemble baseline.
+   163 |         """
+   164 |         score = float(candidate.get("score", 0.0) or 0.0)
+   165 |         metadata = candidate.get("metadata") or {}
+   166 |         feature_strength = float(metadata.get("feature_strength", 0.0) or 0.0)
+   167 | 
+   168 |         # Extract patterns (normalized to canonical dict form)
+   169 |         patterns, _ = _normalize_patterns(metadata.get("patterns", []))
+   170 |         pattern_boost = self._calculate_pattern_boost(patterns)
+   171 | 
+   172 |         # Base formula for momentum: 60% score + 20% feature_strength + pattern_boost
+   173 |         base_prob = (score * 0.60) + (feature_strength * 20.0)
+   174 | 
+   175 |         # Apply pattern boost
+   176 |         prob_with_pattern = base_prob + pattern_boost
+   177 | 
+   178 |         # Multi-pattern bonus for cross-category confirmation
+   179 |         multi_pattern_bonus = self._calculate_multi_pattern_bonus(patterns)
+   180 | 
+   181 |         probability = min(100.0, max(0.0, prob_with_pattern * (1.0 + multi_pattern_bonus)))
+   182 | 
+   183 |         # Blend with ScoringEngine baseline so the injected engine is not dead code
+   184 |         probability = _blend_with_baseline(
+   185 |             probability,
+   186 |             candidate,
+   187 |             baseline,
+   188 |         )
+   189 | 
+   190 |         return {
+   191 |             "probability": round(probability, 2),
+   192 |             "model": "momentum_specialist",
+   193 |             "pattern_type": "momentum",
+   194 |             "pattern_boost": pattern_boost,
+   195 |             "multi_pattern_bonus": multi_pattern_bonus,
+   196 |             "specialist_weight": round(
+   197 |                 _calculate_specialist_weight(
+   198 |                     candidate,
+   199 |                     baseline,
+   200 |                 ),
+   201 |                 3,
+   202 |             ),
+   203 |         }
+   204 | 
+   205 |     def _calculate_pattern_boost(self, patterns: list) -> float:
+   206 |         """Calculate boost for momentum-aligned patterns."""
+   207 |         pattern_names = [p.get("pattern", "") for p in patterns]
+   208 |         boost = 0.0
+   209 | 
+   210 |         # Momentum patterns: Strong Momentum, Moderate Momentum
+   211 |         momentum_patterns = [p for p in patterns if "Momentum" in p.get("pattern", "")]
+   212 |         for p in momentum_patterns:
+   213 |             confidence = p.get("confidence", 0.0) or 0.0
+   214 |             if "Strong" in p.get("pattern", ""):
+   215 |                 boost += 20.0 * confidence  # Strong momentum: +20 * confidence
+   216 |             else:
+   217 |                 boost += 12.0 * confidence  # Moderate momentum: +12 * confidence
+   218 | 
+   219 |         return min(20.0, boost)  # Cap at +20
+   220 | 
+   221 |     def _calculate_multi_pattern_bonus(self, patterns: list) -> float:
+   222 |         """Calculate bonus for multi-pattern confirmation."""
+   223 |         if len(patterns) < 2:
+   224 |             return 0.0
+   225 | 
+   226 |         # Check for cross-category patterns
+   227 |         has_momentum = any("Momentum" in p.get("pattern", "") for p in patterns)
+   228 |         has_breakout = any("Breakout" in p.get("pattern", "") for p in patterns)
+   229 |         has_flow = any("Flow" in p.get("pattern", "") or "Positioning" in p.get("pattern", "") for p in patterns)
+   230 | 
+   231 |         categories = sum([has_momentum, has_breakout, has_flow])
+   232 | 
+   233 |         if categories >= 2:
+   234 |             # Multi-pattern bonus: +5% if different categories
+   235 |             min_confidence = min([p.get("confidence", 0.0) or 0.0 for p in patterns])
+   236 |             return 0.05 * min_confidence  # +5% * min confidence
+   237 | 
+   238 |         return 0.0
+   239 | 
+   240 | 
+   241 | class ReversionProbability(SpecialistProbability):
+   242 |     """Specialist model for mean reversion patterns."""
+   243 | 
+
+CLASS: ReversionProbability
+FILE: backend_v2\layer6_probability\probability_specialists.py
+   236 |             return 0.05 * min_confidence  # +5% * min confidence
+   237 | 
+   238 |         return 0.0
+   239 | 
+   240 | 
+   241 | class ReversionProbability(SpecialistProbability):
+   242 |     """Specialist model for mean reversion patterns."""
+   243 | 
+   244 |     def compute(self, candidate: dict[str, Any], baseline: dict[str, Any] | None = None) -> dict[str, float]:
+   245 |         """Compute probability for reversion patterns.
+   246 | 
+   247 |         Higher reversion probability for Magnet/Reversal patterns.
+   248 |         Pattern boost: +15-25% for matched patterns.
+   249 |         Multi-pattern bonus: +5% for "Magnet Near Spot" + "Reversal Zone".
+   250 |         When baseline is provided, the final probability is a 60/40 blend
+   251 |         of the specialist score and the ScoringEngine ensemble baseline.
+   252 |         """
+   253 |         score = float(candidate.get("score", 0.0) or 0.0)
+   254 |         metadata = candidate.get("metadata") or {}
+   255 |         feature_strength = float(metadata.get("feature_strength", 0.0) or 0.0)
+   256 | 
+   257 |         # Extract patterns (normalized to canonical dict form)
+   258 |         patterns, _ = _normalize_patterns(metadata.get("patterns", []))
+   259 |         pattern_boost = self._calculate_pattern_boost(patterns)
+   260 | 
+   261 |         # Base formula for reversion: 55% score + 25% feature_strength + pattern_boost
+   262 |         base_prob = (score * 0.55) + (feature_strength * 25.0)
+   263 | 
+   264 |         # Apply pattern boost
+   265 |         prob_with_pattern = base_prob + pattern_boost
+   266 | 
+   267 |         # Multi-pattern bonus
+   268 |         multi_pattern_bonus = self._calculate_multi_pattern_bonus(patterns)
+   269 | 
+   270 |         probability = min(100.0, max(0.0, prob_with_pattern * (1.0 + multi_pattern_bonus)))
+   271 | 
+   272 |         # Blend with ScoringEngine baseline so the injected engine is not dead code
+   273 |         probability = _blend_with_baseline(
+   274 |             probability,
+   275 |             candidate,
+   276 |             baseline,
+   277 |         )
+   278 | 
+   279 |         return {
+   280 |             "probability": round(probability, 2),
+   281 |             "model": "reversion_specialist",
+   282 |             "pattern_type": "reversion",
+   283 |             "pattern_boost": pattern_boost,
+   284 |             "multi_pattern_bonus": multi_pattern_bonus,
+   285 |             "specialist_weight": round(
+   286 |                 _calculate_specialist_weight(
+   287 |                     candidate,
+   288 |                     baseline,
+   289 |                 ),
+   290 |                 3,
+   291 |             ),
+   292 |         }
+   293 | 
+   294 |     def _calculate_pattern_boost(self, patterns: list) -> float:
+   295 |         """Calculate boost for reversion-aligned patterns."""
+   296 |         boost = 0.0
+   297 | 
+   298 |         # Reversion patterns: Magnet Near Spot, Reversal Zone, PCR Extreme
+   299 |         reversion_keywords = ["Magnet", "Reversal", "PCR"]
+   300 |         reversion_patterns = [p for p in patterns if any(kw in p.get("pattern", "") for kw in reversion_keywords)]
+   301 | 
+   302 |         for p in reversion_patterns:
+   303 |             confidence = p.get("confidence", 0.0) or 0.0
+   304 |             if "Magnet" in p.get("pattern", ""):
+   305 |                 boost += 25.0 * confidence  # Magnet: +25 * confidence
+   306 |             else:
+   307 |                 boost += 18.0 * confidence  # Others: +18 * confidence
+   308 | 
+   309 |         return min(25.0, boost)  # Cap at +25
+   310 | 
+   311 |     def _calculate_multi_pattern_bonus(self, patterns: list) -> float:
+   312 |         """Calculate bonus for multi-pattern confirmation."""
+   313 |         if len(patterns) < 2:
+   314 |             return 0.0
+   315 | 
+   316 |         # Check for cross-category patterns
+   317 |         reversion_keywords = ["Magnet", "Reversal", "PCR"]
+   318 |         has_reversion = any(any(kw in p.get("pattern", "") for kw in reversion_keywords) for p in patterns)
+   319 |         has_flow = any("Flow" in p.get("pattern", "") or "Positioning" in p.get("pattern", "") for p in patterns)
+   320 |         has_momentum = any("Momentum" in p.get("pattern", "") for p in patterns)
+   321 | 
+   322 |         categories = sum([has_reversion, has_flow, has_momentum])
+   323 | 
+   324 |         if categories >= 2:
+   325 |             min_confidence = min([p.get("confidence", 0.0) or 0.0 for p in patterns])
+   326 |             return 0.05 * min_confidence  # +5% * min confidence
+   327 | 
+   328 |         return 0.0
+   329 | 
+   330 | 
+   331 | class VolatilityProbability(SpecialistProbability):
+   332 |     """Specialist model for volatility regime patterns."""
+   333 | 
+
+CLASS: VolatilityProbability
+FILE: backend_v2\layer6_probability\probability_specialists.py
+   326 |             return 0.05 * min_confidence  # +5% * min confidence
+   327 | 
+   328 |         return 0.0
+   329 | 
+   330 | 
+   331 | class VolatilityProbability(SpecialistProbability):
+   332 |     """Specialist model for volatility regime patterns."""
+   333 | 
+   334 |     def compute(self, candidate: dict[str, Any], baseline: dict[str, Any] | None = None) -> dict[str, float]:
+   335 |         """Compute probability for volatility patterns.
+   336 | 
+   337 |         Regime-aware probability for squeeze/expansion patterns.
+   338 |         Pattern boost: +10-15% for matched patterns.
+   339 |         Regime sensitivity: ±10% based on current IV environment.
+   340 |         When baseline is provided, the final probability is a 60/40 blend
+   341 |         of the specialist score and the ScoringEngine ensemble baseline.
+   342 |         """
+   343 |         score = float(candidate.get("score", 0.0) or 0.0)
+   344 |         metadata = candidate.get("metadata") or {}
+   345 |         feature_strength = float(metadata.get("feature_strength", 0.0) or 0.0)
+   346 | 
+   347 |         # Extract patterns and regime (patterns normalized to dict form)
+   348 |         patterns, _ = _normalize_patterns(metadata.get("patterns", []))
+   349 |         pattern_boost = self._calculate_pattern_boost(patterns)
+   350 | 
+   351 |         # Detect implied regime from patterns
+   352 |         implied_regime = self._detect_regime(patterns)
+   353 | 
+   354 |         # Base formula for volatility: 50% score + 30% feature_strength + pattern_boost
+   355 |         base_prob = (score * 0.50) + (feature_strength * 30.0)
+   356 | 
+   357 |         # Apply pattern boost
+   358 |         prob_with_pattern = base_prob + pattern_boost
+   359 | 
+   360 |         # Apply regime adjustment
+   361 |         regime_adjustment = self._calculate_regime_adjustment(implied_regime, patterns)
+   362 | 
+   363 |         probability = min(100.0, max(0.0, prob_with_pattern * (1.0 + regime_adjustment)))
+   364 | 
+   365 |         # Blend with ScoringEngine baseline so the injected engine is not dead code
+   366 |         probability = _blend_with_baseline(
+   367 |             probability,
+   368 |             candidate,
+   369 |             baseline,
+   370 |         )
+   371 | 
+   372 |         return {
+   373 |             "probability": round(probability, 2),
+   374 |             "model": "volatility_specialist",
+   375 |             "pattern_type": "volatility",
+   376 |             "pattern_boost": pattern_boost,
+   377 |             "regime_adjustment": regime_adjustment,
+   378 |             "implied_regime": implied_regime,
+   379 |             "specialist_weight": round(
+   380 |                 _calculate_specialist_weight(
+   381 |                     candidate,
+   382 |                     baseline,
+   383 |                 ),
+   384 |                 3,
+   385 |             ),
+   386 |         }
+   387 | 
+   388 |     def _calculate_pattern_boost(self, patterns: list) -> float:
+   389 |         """Calculate boost for volatility-aligned patterns."""
+   390 |         boost = 0.0
+   391 | 
+   392 |         # Volatility patterns: Volatility Expansion, Volatility Squeeze, Gamma Exposure
+   393 |         volatility_keywords = ["Volatility", "Gamma", "Squeeze", "Expansion"]
+   394 |         volatility_patterns = [p for p in patterns if any(kw in p.get("pattern", "") for kw in volatility_keywords)]
+   395 | 
+   396 |         for p in volatility_patterns:
+   397 |             confidence = p.get("confidence", 0.0) or 0.0
+   398 |             if "Expansion" in p.get("pattern", ""):
+   399 |                 boost += 15.0 * confidence  # Expansion: +15 * confidence
+   400 |             else:
+   401 |                 boost += 10.0 * confidence  # Others: +10 * confidence
+   402 | 
+   403 |         return min(15.0, boost)  # Cap at +15
+   404 | 
+   405 |     def _detect_regime(self, patterns: list) -> str:
+   406 |         """Detect implied market regime from patterns."""
+   407 |         pattern_names = [p.get("pattern", "") for p in patterns]
+   408 | 
+   409 |         if any("Expansion" in p for p in pattern_names):
+   410 |             return "VOLATILITY_SPIKE"
+   411 |         elif any("Squeeze" in p for p in pattern_names):
+   412 |             return "CONSOLIDATION"
+   413 |         else:
+   414 |             return "NEUTRAL"
+   415 | 
+   416 |     def _calculate_regime_adjustment(self, regime: str, patterns: list) -> float:
+   417 |         """Calculate regime-based probability adjustment."""
+   418 |         if regime == "VOLATILITY_SPIKE":
+   419 |             return 0.10  # +10% for expansion
+   420 |         elif regime == "CONSOLIDATION":
+   421 |             # Consolidation with squeeze → tight range, lower prob for wide moves
+   422 |             return -0.05  # -5% for squeeze in consolidation
+   423 |         else:
+   424 |             return 0.0  # Neutral
+   425 | 
+   426 | 
+   427 | class BaselineProbability(SpecialistProbability):
+   428 |     """Fallback baseline model when no patterns detected."""
+   429 | 
+
+CLASS: BaselineProbability
+FILE: backend_v2\layer6_probability\probability_specialists.py
+   422 |             return -0.05  # -5% for squeeze in consolidation
+   423 |         else:
+   424 |             return 0.0  # Neutral
+   425 | 
+   426 | 
+   427 | class BaselineProbability(SpecialistProbability):
+   428 |     """Fallback baseline model when no patterns detected."""
+   429 | 
+   430 |     def compute(self, candidate: dict[str, Any], baseline: dict[str, Any] | None = None) -> dict[str, float]:
+   431 |         """Fallback baseline probability calculation.
+   432 | 
+   433 |         When a ScoringEngine baseline is available it is returned directly
+   434 |         (since there are no specialist patterns to contribute).
+   435 |         """
+   436 |         # If we have a ScoringEngine baseline, use it directly
+   437 |         if baseline is not None:
+   438 |             prob = float(baseline.get("probability", 50.0) or 50.0)
+   439 |             conf = float(baseline.get("confidence", 50.0) or 50.0)
+   440 |             return {
+   441 |                 "probability": round(prob, 2),
+   442 |                 "model": "baseline_ensemble",
+   443 |                 "pattern_type": "none",
+   444 |                 "scoring_confidence": conf,
+   445 |             }
+   446 | 
+   447 |         # Fully fallback when no scoring engine available
+   448 |         score = float(candidate.get("score", 0.0) or 0.0)
+   449 |         metadata = candidate.get("metadata") or {}
+   450 |         feature_strength = float(metadata.get("feature_strength", 0.0) or 0.0)
+   451 |         sentiment_score = float(metadata.get("sentiment_score", 0.0) or 0.0)
+   452 | 
+   453 |         # Generic formula: 60% score + 20% feature + 10% sentiment
+   454 |         probability = min(100.0, max(0.0, (score * 0.60) + (feature_strength * 20.0) + (sentiment_score * 10.0)))
+   455 | 
+   456 |         return {
+   457 |             "probability": round(probability, 2),
+   458 |             "model": "baseline",
+   459 |             "pattern_type": "none",
+   460 |         }
+   461 | 
+   462 | 
+   463 | def get_specialist_model(pattern_type: str) -> SpecialistProbability:
+   464 |     """Get specialist model based on pattern type."""
+   465 |     models = {
+
+====================================================================================================
+13. EVIDENCE-GATED P3-3 DECISION
+====================================================================================================
+STATUS: LIKELY_FALSE_POSITIVE_INTENTIONAL_BASE_CLASS
+
+[EVIDENCE] Direct subclasses were discovered.
+[EVIDENCE] Subclass override coverage exists for the base NotImplementedError methods.
+[EVIDENCE] No production call site directly reaches SpecialistProbability.
+[EVIDENCE] This is consistent with an intentional base-class contract.
+
+====================================================================================================
+14. PRODUCTION SAFETY DECISION
+====================================================================================================
+[SAFE] No production modification is justified.
+[SAFE] NotImplementedError appears to represent base-class contract behavior.
+
+====================================================================================================
+SOURCE DUMP — RELEVANT FILES
+====================================================================================================
+
+----------------------------------------------------------------------------------------------------
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer6_probability\probability_specialists.py
+RELATIVE: backend_v2\layer6_probability\probability_specialists.py
+SHA256: 18a0628ebd835a1b304cc40548c5555af5ec214143de64d30eebffc64b46c144
+----------------------------------------------------------------------------------------------------
+"""Specialist probability models for different pattern types.
+
+Each specialist now accepts an optional ``baseline`` dict from
+:class:`ScoringEngine.score` so that the final probability is an ensemble
+blend of the general-purpose models (weighted_score / confidence_weighted)
+and the pattern-specific specialist model.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+
+def _normalize_patterns(patterns: Any) -> tuple[list[dict[str, Any]], list[str]]:
+    """Normalize a heterogeneous ``patterns`` list into (dict_patterns, names).
+
+    The pipeline may supply ``patterns`` as either:
+      - a list of dicts: ``[{"pattern": "Strong Momentum", "confidence": 0.9}]``
+      - a list of plain strings: ``["Strong Momentum", "Breakout Imminent"]``
+
+    This helper normalizes both to a canonical list of dicts plus a flat list
+    of pattern names so all downstream consumers operate on a single contract.
+    It never fabricates data: missing confidence defaults to None and is
+    treated as 0.0 upstream.
+    """
+    dict_patterns: list[dict[str, Any]] = []
+    names: list[str] = []
+    for item in patterns or []:
+        if isinstance(item, dict):
+            name = str(item.get("pattern", ""))
+            dict_patterns.append(item)
+        elif isinstance(item, str):
+            name = item
+            dict_patterns.append({"pattern": item, "confidence": None})
+        else:
+            name = str(item)
+            dict_patterns.append({"pattern": name, "confidence": None})
+        if name:
+            names.append(name)
+    return dict_patterns, names
+
+
+def _calculate_specialist_weight(
+    candidate: dict[str, Any],
+    baseline: dict[str, Any] | None,
+) -> float:
+    """
+    Dynamically determine how much trust to place in the specialist model.
+
+    Higher confidence in the scanner, features and patterns means
+    the specialist contributes more.
+
+    Returns a weight in [0.40, 0.85].
+    """
+    metadata = candidate.get("metadata") or {}
+
+    scanner_score = float(candidate.get("score", 50.0) or 50.0)
+
+    feature_strength = float(
+        metadata.get("feature_strength", 0.50) or 0.50
+    )
+
+    baseline_confidence = 50.0
+
+    if baseline:
+        baseline_confidence = float(
+            baseline.get("confidence", 50.0) or 50.0
+        )
+
+    patterns, _ = _normalize_patterns(metadata.get("patterns", []))
+
+    if patterns:
+        avg_pattern_confidence = (
+            sum(
+                float(p.get("confidence", 0.0) or 0.0)
+                for p in patterns
+            )
+            / len(patterns)
+        )
+    else:
+        avg_pattern_confidence = 0.50
+
+    weight = (
+        (scanner_score / 100.0) * 0.30 +
+        feature_strength * 0.25 +
+        avg_pattern_confidence * 0.25 +
+        (baseline_confidence / 100.0) * 0.20
+    )
+
+    return min(
+        0.85,
+        max(
+            0.40,
+            weight,
+        ),
+    )
+
+
+def _blend_with_baseline(
+    specialist_prob: float,
+    candidate: dict[str, Any],
+    baseline: dict[str, Any] | None,
+) -> float:
+    """
+    Blend specialist probability with baseline using a
+    dynamic specialist weight.
+    """
+    if baseline is None:
+        return specialist_prob
+
+    specialist_weight = _calculate_specialist_weight(
+        candidate,
+        baseline,
+    )
+
+    baseline_weight = 1.0 - specialist_weight
+
+    baseline_probability = float(
+        baseline.get("probability", 0.0) or 0.0
+    )
+
+    blended = (
+        specialist_weight * specialist_prob +
+        baseline_weight * baseline_probability
+    )
+
+    return min(
+        100.0,
+        max(
+            0.0,
+            blended,
+        ),
+    )
+
+
+class SpecialistProbability:
+    """Base class for specialist probability models."""
+
+    def compute(self, candidate: dict[str, Any], baseline: dict[str, Any] | None = None) -> dict[str, float]:
+        """Compute probability from candidate data.
+
+        Args:
+            candidate: The candidate payload from Layer 5.
+            baseline: Optional result from ScoringEngine.score() for ensemble blending.
+
+        Returns:
+            dict with keys: probability, model, pattern_type
+        """
+        raise NotImplementedError
+
+
+class MomentumProbability(SpecialistProbability):
+    """Specialist model for momentum breakout patterns."""
+
+    def compute(self, candidate: dict[str, Any], baseline: dict[str, Any] | None = None) -> dict[str, float]:
+        """Compute probability for momentum patterns.
+
+        Higher directional confidence for Strong/Moderate Momentum.
+        Pattern boost: +10-20% for matched patterns.
+        Multi-pattern bonus: +5% for "Strong Momentum" + "Breakout Imminent".
+        When baseline is provided, the final probability is a 60/40 blend
+        of the specialist score and the ScoringEngine ensemble baseline.
+        """
+        score = float(candidate.get("score", 0.0) or 0.0)
+        metadata = candidate.get("metadata") or {}
+        feature_strength = float(metadata.get("feature_strength", 0.0) or 0.0)
+
+        # Extract patterns (normalized to canonical dict form)
+        patterns, _ = _normalize_patterns(metadata.get("patterns", []))
+        pattern_boost = self._calculate_pattern_boost(patterns)
+
+        # Base formula for momentum: 60% score + 20% feature_strength + pattern_boost
+        base_prob = (score * 0.60) + (feature_strength * 20.0)
+
+        # Apply pattern boost
+        prob_with_pattern = base_prob + pattern_boost
+
+        # Multi-pattern bonus for cross-category confirmation
+        multi_pattern_bonus = self._calculate_multi_pattern_bonus(patterns)
+
+        probability = min(100.0, max(0.0, prob_with_pattern * (1.0 + multi_pattern_bonus)))
+
+        # Blend with ScoringEngine baseline so the injected engine is not dead code
+        probability = _blend_with_baseline(
+            probability,
+            candidate,
+            baseline,
+        )
+
+        return {
+            "probability": round(probability, 2),
+            "model": "momentum_specialist",
+            "pattern_type": "momentum",
+            "pattern_boost": pattern_boost,
+            "multi_pattern_bonus": multi_pattern_bonus,
+            "specialist_weight": round(
+                _calculate_specialist_weight(
+                    candidate,
+                    baseline,
+                ),
+                3,
+            ),
+        }
+
+    def _calculate_pattern_boost(self, patterns: list) -> float:
+        """Calculate boost for momentum-aligned patterns."""
+        pattern_names = [p.get("pattern", "") for p in patterns]
+        boost = 0.0
+
+        # Momentum patterns: Strong Momentum, Moderate Momentum
+        momentum_patterns = [p for p in patterns if "Momentum" in p.get("pattern", "")]
+        for p in momentum_patterns:
+            confidence = p.get("confidence", 0.0) or 0.0
+            if "Strong" in p.get("pattern", ""):
+                boost += 20.0 * confidence  # Strong momentum: +20 * confidence
+            else:
+                boost += 12.0 * confidence  # Moderate momentum: +12 * confidence
+
+        return min(20.0, boost)  # Cap at +20
+
+    def _calculate_multi_pattern_bonus(self, patterns: list) -> float:
+        """Calculate bonus for multi-pattern confirmation."""
+        if len(patterns) < 2:
+            return 0.0
+
+        # Check for cross-category patterns
+        has_momentum = any("Momentum" in p.get("pattern", "") for p in patterns)
+        has_breakout = any("Breakout" in p.get("pattern", "") for p in patterns)
+        has_flow = any("Flow" in p.get("pattern", "") or "Positioning" in p.get("pattern", "") for p in patterns)
+
+        categories = sum([has_momentum, has_breakout, has_flow])
+
+        if categories >= 2:
+            # Multi-pattern bonus: +5% if different categories
+            min_confidence = min([p.get("confidence", 0.0) or 0.0 for p in patterns])
+            return 0.05 * min_confidence  # +5% * min confidence
+
+        return 0.0
+
+
+class ReversionProbability(SpecialistProbability):
+    """Specialist model for mean reversion patterns."""
+
+    def compute(self, candidate: dict[str, Any], baseline: dict[str, Any] | None = None) -> dict[str, float]:
+        """Compute probability for reversion patterns.
+
+        Higher reversion probability for Magnet/Reversal patterns.
+        Pattern boost: +15-25% for matched patterns.
+        Multi-pattern bonus: +5% for "Magnet Near Spot" + "Reversal Zone".
+        When baseline is provided, the final probability is a 60/40 blend
+        of the specialist score and the ScoringEngine ensemble baseline.
+        """
+        score = float(candidate.get("score", 0.0) or 0.0)
+        metadata = candidate.get("metadata") or {}
+        feature_strength = float(metadata.get("feature_strength", 0.0) or 0.0)
+
+        # Extract patterns (normalized to canonical dict form)
+        patterns, _ = _normalize_patterns(metadata.get("patterns", []))
+        pattern_boost = self._calculate_pattern_boost(patterns)
+
+        # Base formula for reversion: 55% score + 25% feature_strength + pattern_boost
+        base_prob = (score * 0.55) + (feature_strength * 25.0)
+
+        # Apply pattern boost
+        prob_with_pattern = base_prob + pattern_boost
+
+        # Multi-pattern bonus
+        multi_pattern_bonus = self._calculate_multi_pattern_bonus(patterns)
+
+        probability = min(100.0, max(0.0, prob_with_pattern * (1.0 + multi_pattern_bonus)))
+
+        # Blend with ScoringEngine baseline so the injected engine is not dead code
+        probability = _blend_with_baseline(
+            probability,
+            candidate,
+            baseline,
+        )
+
+        return {
+            "probability": round(probability, 2),
+            "model": "reversion_specialist",
+            "pattern_type": "reversion",
+            "pattern_boost": pattern_boost,
+            "multi_pattern_bonus": multi_pattern_bonus,
+            "specialist_weight": round(
+                _calculate_specialist_weight(
+                    candidate,
+                    baseline,
+                ),
+                3,
+            ),
+        }
+
+    def _calculate_pattern_boost(self, patterns: list) -> float:
+        """Calculate boost for reversion-aligned patterns."""
+        boost = 0.0
+
+        # Reversion patterns: Magnet Near Spot, Reversal Zone, PCR Extreme
+        reversion_keywords = ["Magnet", "Reversal", "PCR"]
+        reversion_patterns = [p for p in patterns if any(kw in p.get("pattern", "") for kw in reversion_keywords)]
+
+        for p in reversion_patterns:
+            confidence = p.get("confidence", 0.0) or 0.0
+            if "Magnet" in p.get("pattern", ""):
+                boost += 25.0 * confidence  # Magnet: +25 * confidence
+            else:
+                boost += 18.0 * confidence  # Others: +18 * confidence
+
+        return min(25.0, boost)  # Cap at +25
+
+    def _calculate_multi_pattern_bonus(self, patterns: list) -> float:
+        """Calculate bonus for multi-pattern confirmation."""
+        if len(patterns) < 2:
+            return 0.0
+
+        # Check for cross-category patterns
+        reversion_keywords = ["Magnet", "Reversal", "PCR"]
+        has_reversion = any(any(kw in p.get("pattern", "") for kw in reversion_keywords) for p in patterns)
+        has_flow = any("Flow" in p.get("pattern", "") or "Positioning" in p.get("pattern", "") for p in patterns)
+        has_momentum = any("Momentum" in p.get("pattern", "") for p in patterns)
+
+        categories = sum([has_reversion, has_flow, has_momentum])
+
+        if categories >= 2:
+            min_confidence = min([p.get("confidence", 0.0) or 0.0 for p in patterns])
+            return 0.05 * min_confidence  # +5% * min confidence
+
+        return 0.0
+
+
+class VolatilityProbability(SpecialistProbability):
+    """Specialist model for volatility regime patterns."""
+
+    def compute(self, candidate: dict[str, Any], baseline: dict[str, Any] | None = None) -> dict[str, float]:
+        """Compute probability for volatility patterns.
+
+        Regime-aware probability for squeeze/expansion patterns.
+        Pattern boost: +10-15% for matched patterns.
+        Regime sensitivity: ±10% based on current IV environment.
+        When baseline is provided, the final probability is a 60/40 blend
+        of the specialist score and the ScoringEngine ensemble baseline.
+        """
+        score = float(candidate.get("score", 0.0) or 0.0)
+        metadata = candidate.get("metadata") or {}
+        feature_strength = float(metadata.get("feature_strength", 0.0) or 0.0)
+
+        # Extract patterns and regime (patterns normalized to dict form)
+        patterns, _ = _normalize_patterns(metadata.get("patterns", []))
+        pattern_boost = self._calculate_pattern_boost(patterns)
+
+        # Detect implied regime from patterns
+        implied_regime = self._detect_regime(patterns)
+
+        # Base formula for volatility: 50% score + 30% feature_strength + pattern_boost
+        base_prob = (score * 0.50) + (feature_strength * 30.0)
+
+        # Apply pattern boost
+        prob_with_pattern = base_prob + pattern_boost
+
+        # Apply regime adjustment
+        regime_adjustment = self._calculate_regime_adjustment(implied_regime, patterns)
+
+        probability = min(100.0, max(0.0, prob_with_pattern * (1.0 + regime_adjustment)))
+
+        # Blend with ScoringEngine baseline so the injected engine is not dead code
+        probability = _blend_with_baseline(
+            probability,
+            candidate,
+            baseline,
+        )
+
+        return {
+            "probability": round(probability, 2),
+            "model": "volatility_specialist",
+            "pattern_type": "volatility",
+            "pattern_boost": pattern_boost,
+            "regime_adjustment": regime_adjustment,
+            "implied_regime": implied_regime,
+            "specialist_weight": round(
+                _calculate_specialist_weight(
+                    candidate,
+                    baseline,
+                ),
+                3,
+            ),
+        }
+
+    def _calculate_pattern_boost(self, patterns: list) -> float:
+        """Calculate boost for volatility-aligned patterns."""
+        boost = 0.0
+
+        # Volatility patterns: Volatility Expansion, Volatility Squeeze, Gamma Exposure
+        volatility_keywords = ["Volatility", "Gamma", "Squeeze", "Expansion"]
+        volatility_patterns = [p for p in patterns if any(kw in p.get("pattern", "") for kw in volatility_keywords)]
+
+        for p in volatility_patterns:
+            confidence = p.get("confidence", 0.0) or 0.0
+            if "Expansion" in p.get("pattern", ""):
+                boost += 15.0 * confidence  # Expansion: +15 * confidence
+            else:
+                boost += 10.0 * confidence  # Others: +10 * confidence
+
+        return min(15.0, boost)  # Cap at +15
+
+    def _detect_regime(self, patterns: list) -> str:
+        """Detect implied market regime from patterns."""
+        pattern_names = [p.get("pattern", "") for p in patterns]
+
+        if any("Expansion" in p for p in pattern_names):
+            return "VOLATILITY_SPIKE"
+        elif any("Squeeze" in p for p in pattern_names):
+            return "CONSOLIDATION"
+        else:
+            return "NEUTRAL"
+
+    def _calculate_regime_adjustment(self, regime: str, patterns: list) -> float:
+        """Calculate regime-based probability adjustment."""
+        if regime == "VOLATILITY_SPIKE":
+            return 0.10  # +10% for expansion
+        elif regime == "CONSOLIDATION":
+            # Consolidation with squeeze → tight range, lower prob for wide moves
+            return -0.05  # -5% for squeeze in consolidation
+        else:
+            return 0.0  # Neutral
+
+
+class BaselineProbability(SpecialistProbability):
+    """Fallback baseline model when no patterns detected."""
+
+    def compute(self, candidate: dict[str, Any], baseline: dict[str, Any] | None = None) -> dict[str, float]:
+        """Fallback baseline probability calculation.
+
+        When a ScoringEngine baseline is available it is returned directly
+        (since there are no specialist patterns to contribute).
+        """
+        # If we have a ScoringEngine baseline, use it directly
+        if baseline is not None:
+            prob = float(baseline.get("probability", 50.0) or 50.0)
+            conf = float(baseline.get("confidence", 50.0) or 50.0)
+            return {
+                "probability": round(prob, 2),
+                "model": "baseline_ensemble",
+                "pattern_type": "none",
+                "scoring_confidence": conf,
+            }
+
+        # Fully fallback when no scoring engine available
+        score = float(candidate.get("score", 0.0) or 0.0)
+        metadata = candidate.get("metadata") or {}
+        feature_strength = float(metadata.get("feature_strength", 0.0) or 0.0)
+        sentiment_score = float(metadata.get("sentiment_score", 0.0) or 0.0)
+
+        # Generic formula: 60% score + 20% feature + 10% sentiment
+        probability = min(100.0, max(0.0, (score * 0.60) + (feature_strength * 20.0) + (sentiment_score * 10.0)))
+
+        return {
+            "probability": round(probability, 2),
+            "model": "baseline",
+            "pattern_type": "none",
+        }
+
+
+def get_specialist_model(pattern_type: str) -> SpecialistProbability:
+    """Get specialist model based on pattern type."""
+    models = {
+        "momentum": MomentumProbability(),
+        "reversion": ReversionProbability(),
+        "volatility": VolatilityProbability(),
+    }
+    return models.get(pattern_type, BaselineProbability())
+
+
+def detect_pattern_type(patterns: Any) -> str:
+    """Detect dominant pattern type from pattern list."""
+    if not patterns:
+        return "none"
+
+    _, pattern_names = _normalize_patterns(patterns)
+
+    # Momentum patterns
+    if any("Momentum" in name or "Breakout" in name for name in pattern_names):
+        return "momentum"
+
+    # Reversion patterns
+    if any("Magnet" in name or "Reversal" in name or "PCR" in name for name in pattern_names):
+        return "reversion"
+
+    # Volatility patterns
+    if any("Volatility" in name or "Gamma" in name or "Squeeze" in name or "Expansion" in name for name in pattern_names):
+        return "volatility"
+
+    return "none"
+
+
+----------------------------------------------------------------------------------------------------
+
+====================================================================================================
+SOURCE FILE HASH MANIFEST
+====================================================================================================
+backend_v2\layer6_probability\probability_specialists.py
+SHA256=18a0628ebd835a1b304cc40548c5555af5ec214143de64d30eebffc64b46c144
+
+====================================================================================================
+FINAL SAFETY SUMMARY
+====================================================================================================
+[PASS] No production files modified.
+[PASS] No test files modified.
+[PASS] No pytest execution.
+[PASS] Read-only forensic analysis.
+[PASS] Source dump generated.
+Report path: C:\Users\Romala\algo_trading_v2\forensic_reports\P3_3_SPECIALIST_PROBABILITY_AUDIT_20260814_183759.txt

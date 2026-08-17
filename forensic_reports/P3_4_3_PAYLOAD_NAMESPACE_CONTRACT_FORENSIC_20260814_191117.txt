@@ -1,0 +1,796 @@
+
+====================================================================================================
+ROMALA AI TRADING — P3-4.3 PAYLOAD / NAMESPACE CONTRACT FORENSIC
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Backend root: C:\Users\Romala\algo_trading_v2\backend_v2
+Timestamp: 2026-08-14T13:41:12.721852+00:00
+MODE: READ-ONLY EVIDENCE-GATED ARCHITECTURAL AUDIT
+Production modification: NONE
+Test modification: NONE
+Database writes: NONE
+Repository runtime calls: NONE
+Pytest: NOT EXECUTED
+Broker: NOT CONNECTED
+EventBus: NOT USED
+
+====================================================================================================
+0. TARGET VALIDATION
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+  SHA256=6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\storage\monitoring_repository.py
+  SHA256=c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+  SHA256=8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+  SHA256=6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896
+Python files discovered=630
+
+====================================================================================================
+1. REPOSITORY SOURCE — backend_v2\layer22_promotion\production_repository.py
+====================================================================================================
+SHA256=6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa
+[CLASS] ProductionRepository
+  METHOD __init__
+    args=['self']
+    line=10
+  METHOD save
+    args=['self', 'namespace', 'payload']
+    line=23
+    CALL append line=25
+    CALL setdefault line=25
+  METHOD list
+    args=['self', 'namespace']
+    line=28
+    CALL get line=30
+  METHOD get_latest
+    args=['self', 'namespace']
+    line=32
+    CALL get line=34
+  METHOD activate_model
+    args=['self', 'model_id']
+    line=37
+    CALL append line=48
+    CALL append line=49
+    CALL get line=40
+    CALL get line=42
+    CALL get line=43
+    CALL append line=44
+    CALL append line=45
+    CALL setdefault line=48
+    CALL setdefault line=49
+    CALL setdefault line=44
+    CALL setdefault line=45
+  METHOD rollback
+    args=['self', 'version_id']
+    line=53
+    CALL get line=55
+    CALL get line=57
+    CALL append line=59
+    CALL append line=60
+    CALL get line=58
+    CALL setdefault line=59
+    CALL setdefault line=60
+
+====================================================================================================
+1. REPOSITORY SOURCE — backend_v2\storage\monitoring_repository.py
+====================================================================================================
+SHA256=c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b
+[CLASS] MonitoringRepository
+  METHOD __init__
+    args=['self']
+    line=10
+  METHOD save
+    args=['self', 'namespace', 'payload']
+    line=19
+    CALL append line=21
+    CALL setdefault line=21
+  METHOD list
+    args=['self', 'namespace']
+    line=24
+    CALL get line=26
+  METHOD get_latest
+    args=['self', 'namespace']
+    line=28
+    CALL get line=30
+
+====================================================================================================
+2. REPOSITORY CONSUMER CALL-SITE FORENSICS
+====================================================================================================
+
+[PRODUCTION REPOSITORY]
+call-site indicators=98
+  backend_v2\core\dependencies.py:1075 def get_production_repository() -> Any:
+  backend_v2\core\dependencies.py:1076 """Get ProductionRepository from container."""
+  backend_v2\core\dependencies.py:1078 repo = container.resolve("production_repository")
+  backend_v2\core\dependencies.py:1081 from backend_v2.layer22_promotion.production_repository import ProductionRepository
+  backend_v2\core\dependencies.py:1083 repo = ProductionRepository()
+  backend_v2\core\dependencies.py:1084 container.register("production_repository", repo)
+  backend_v2\core\dependencies.py:1086 raise RuntimeError("ProductionRepository not registered in DependencyContainer and could not be instantiated")
+  backend_v2\core\dependencies.py:1097 repo = get_production_repository()
+  backend_v2\core\dependencies.py:1115 canary = CanaryEvaluator(get_production_repository())
+  backend_v2\core\dependencies.py:1130 repo = get_production_repository()
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1376 from backend_v2.layer22_promotion.production_repository import ProductionRepository
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1384 production_repository = ProductionRepository()
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1385 promotion_validator = PromotionValidator(production_repository)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1386 canary = CanaryEvaluator(production_repository)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1389 promotion_manager = PromotionManager(production_repository, event_bus, promotion_engine, promotion_validator, canary)
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1393 production_repository, promotion_validator, promotion_engine,
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1376 from backend_v2.layer22_promotion.production_repository import ProductionRepository
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1384 production_repository = ProductionRepository()
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1385 promotion_validator = PromotionValidator(production_repository)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1386 canary = CanaryEvaluator(production_repository)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1389 promotion_manager = PromotionManager(production_repository, event_bus, promotion_engine, promotion_validator, canary)
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1393 production_repository, promotion_validator, promotion_engine,
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1376 from backend_v2.layer22_promotion.production_repository import ProductionRepository
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1384 production_repository = ProductionRepository()
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1385 promotion_validator = PromotionValidator(production_repository)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1386 canary = CanaryEvaluator(production_repository)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1389 promotion_manager = PromotionManager(production_repository, event_bus, promotion_engine, promotion_validator, canary)
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1393 production_repository, promotion_validator, promotion_engine,
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1376 from backend_v2.layer22_promotion.production_repository import ProductionRepository
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1384 production_repository = ProductionRepository()
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1385 promotion_validator = PromotionValidator(production_repository)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1386 canary = CanaryEvaluator(production_repository)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1389 promotion_manager = PromotionManager(production_repository, event_bus, promotion_engine, promotion_validator, canary)
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1393 production_repository, promotion_validator, promotion_engine,
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1376 from backend_v2.layer22_promotion.production_repository import ProductionRepository
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1384 production_repository = ProductionRepository()
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1385 promotion_validator = PromotionValidator(production_repository)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1386 canary = CanaryEvaluator(production_repository)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1389 promotion_manager = PromotionManager(production_repository, event_bus, promotion_engine, promotion_validator, canary)
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1393 production_repository, promotion_validator, promotion_engine,
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1373 from backend_v2.layer22_promotion.production_repository import ProductionRepository
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1381 production_repository = ProductionRepository()
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1382 promotion_validator = PromotionValidator(production_repository)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1383 canary = CanaryEvaluator(production_repository)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1386 promotion_manager = PromotionManager(production_repository, event_bus, promotion_engine, promotion_validator, canary)
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1390 production_repository, promotion_validator, promotion_engine,
+  backend_v2\core\lifecycle.py:1382 from backend_v2.layer22_promotion.production_repository import ProductionRepository
+  backend_v2\core\lifecycle.py:1390 production_repository = ProductionRepository()
+  backend_v2\core\lifecycle.py:1391 promotion_validator = PromotionValidator(production_repository)
+  backend_v2\core\lifecycle.py:1392 canary = CanaryEvaluator(production_repository)
+  backend_v2\core\lifecycle.py:1395 promotion_manager = PromotionManager(production_repository, event_bus, promotion_engine, promotion_validator, canary)
+  backend_v2\core\lifecycle.py:1399 production_repository, promotion_validator, promotion_engine,
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1364 from backend_v2.layer22_promotion.production_repository import ProductionRepository
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1372 production_repository = ProductionRepository()
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1373 promotion_validator = PromotionValidator(production_repository)
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1374 canary = CanaryEvaluator(production_repository)
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1377 promotion_manager = PromotionManager(production_repository, event_bus, promotion_engine, promotion_validator, canary)
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1381 production_repository, promotion_validator, promotion_engine,
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1364 from backend_v2.layer22_promotion.production_repository import ProductionRepository
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1372 production_repository = ProductionRepository()
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1373 promotion_validator = PromotionValidator(production_repository)
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1374 canary = CanaryEvaluator(production_repository)
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1377 promotion_manager = PromotionManager(production_repository, event_bus, promotion_engine, promotion_validator, canary)
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1381 production_repository, promotion_validator, promotion_engine,
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1364 from backend_v2.layer22_promotion.production_repository import ProductionRepository
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1372 production_repository = ProductionRepository()
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1373 promotion_validator = PromotionValidator(production_repository)
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1374 canary = CanaryEvaluator(production_repository)
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1377 promotion_manager = PromotionManager(production_repository, event_bus, promotion_engine, promotion_validator, canary)
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1381 production_repository, promotion_validator, promotion_engine,
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1364 from backend_v2.layer22_promotion.production_repository import ProductionRepository
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1372 production_repository = ProductionRepository()
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1373 promotion_validator = PromotionValidator(production_repository)
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1374 canary = CanaryEvaluator(production_repository)
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1377 promotion_manager = PromotionManager(production_repository, event_bus, promotion_engine, promotion_validator, canary)
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1381 production_repository, promotion_validator, promotion_engine,
+  backend_v2\layer22_promotion\production_repository.py:7 class ProductionRepository:
+  backend_v2\layer22_promotion\promotion_manager.py:29 self._repo.save("PRODUCTION_EVENTS", {"event": RESEARCH_COMPLETED_EVENT, "payload": event_payload})
+  backend_v2\layer22_promotion\promotion_manager.py:33 self._repo.save("VALIDATION_RESULTS", {"model_id": candidate.get("model_id"), "result": validation})
+  backend_v2\layer22_promotion\promotion_manager.py:40 active = self._repo.get_latest("ACTIVE_MODEL") or {"summary": {"samples": len(historical)}}
+  backend_v2\layer22_promotion\promotion_manager.py:42 self._repo.save("CANARY_RESULTS", {"model_id": candidate.get("model_id"), "canary": canary_res, "compare": compare})
+  backend_v2\layer22_promotion\promotion_manager.py:47 self._repo.save("PRODUCTION_MODELS", candidate)
+  backend_v2\layer22_promotion\promotion_manager.py:48 activated = self._repo.activate_model(candidate.get("model_id"))
+  backend_v2\layer22_promotion\promotion_manager.py:49 self._repo.save("ACTIVE_MODEL", {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "candidate": candidate})
+  backend_v2\layer22_promotion\promotion_manager.py:50 self._repo.save("PROMOTION_HISTORY", {"action": "promote", "model": candidate})
+  backend_v2\layer22_promotion\promotion_manager.py:51 self._repo.save("PRODUCTION_EVENTS", {"event": MODEL_PROMOTED_EVENT, "model_id": candidate.get("model_id")})
+  backend_v2\layer22_promotion\promotion_manager.py:59 self._repo.save("PROMOTION_HISTORY", {"action": "reject", "model": candidate, "decision": decision})
+  backend_v2\layer22_promotion\promotion_manager.py:63 res = self._repo.rollback(version_id)
+  backend_v2\layer22_promotion\promotion_manager.py:65 self._repo.save("PRODUCTION_EVENTS", {"event": MODEL_ROLLBACK_EVENT, "version_id": version_id})
+  backend_v2\layer22_promotion\promotion_registry.py:4 def register_all(service_registry, dependency_container, production_repository, promotion_validator, promotion_engine, promotion_manager, promotion_runtime):
+  backend_v2\layer22_promotion\promotion_registry.py:6 service_registry.register("production_repository", production_repository)
+  backend_v2\layer22_promotion\promotion_registry.py:13 dependency_container.register("get_production_repository", lambda: production_repository)
+  backend_v2\layer23_monitoring\monitoring_manager.py:44 self._repo.save(ns, summary)
+  backend_v2\layer23_monitoring\monitoring_manager.py:57 self._repo.save("DRIFT_METRICS", {"event_type": event_type, "drift": drift})
+  backend_v2\tests\test_layer22_promotion.py:5 from backend_v2.layer22_promotion.production_repository import ProductionRepository
+  backend_v2\tests\test_layer22_promotion.py:30 repo = ProductionRepository()
+  backend_v2\tests\test_layer22_promotion.py:58 repo = ProductionRepository()
+  backend_v2\tests\test_shadow_trading.py:145 promotion_repository = lifecycle.service_registry.get("production_repository")
+
+[MONITORING REPOSITORY]
+call-site indicators=166
+  backend_v2\core\dependencies.py:826 def get_monitoring_repository() -> Any:
+  backend_v2\core\dependencies.py:827 """Get MonitoringRepository from container."""
+  backend_v2\core\dependencies.py:829 repo = container.resolve("monitoring_repository")
+  backend_v2\core\dependencies.py:832 from backend_v2.storage.monitoring_repository import MonitoringRepository
+  backend_v2\core\dependencies.py:834 repo = MonitoringRepository()
+  backend_v2\core\dependencies.py:835 container.register("monitoring_repository", repo)
+  backend_v2\core\dependencies.py:837 raise RuntimeError("MonitoringRepository not registered in DependencyContainer and could not be instantiated")
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1408 from backend_v2.storage.monitoring_repository import MonitoringRepository
+  backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1410 monitoring_repo = MonitoringRepository()
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1408 from backend_v2.storage.monitoring_repository import MonitoringRepository
+  backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1410 monitoring_repo = MonitoringRepository()
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1408 from backend_v2.storage.monitoring_repository import MonitoringRepository
+  backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1410 monitoring_repo = MonitoringRepository()
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1408 from backend_v2.storage.monitoring_repository import MonitoringRepository
+  backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1410 monitoring_repo = MonitoringRepository()
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1408 from backend_v2.storage.monitoring_repository import MonitoringRepository
+  backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1410 monitoring_repo = MonitoringRepository()
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1405 from backend_v2.storage.monitoring_repository import MonitoringRepository
+  backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1407 monitoring_repo = MonitoringRepository()
+  backend_v2\core\lifecycle.py:1414 from backend_v2.storage.monitoring_repository import MonitoringRepository
+  backend_v2\core\lifecycle.py:1416 monitoring_repo = MonitoringRepository()
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1396 from backend_v2.storage.monitoring_repository import MonitoringRepository
+  backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1398 monitoring_repo = MonitoringRepository()
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1396 from backend_v2.storage.monitoring_repository import MonitoringRepository
+  backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1398 monitoring_repo = MonitoringRepository()
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1396 from backend_v2.storage.monitoring_repository import MonitoringRepository
+  backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1398 monitoring_repo = MonitoringRepository()
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1396 from backend_v2.storage.monitoring_repository import MonitoringRepository
+  backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1398 monitoring_repo = MonitoringRepository()
+  backend_v2\layer0_system\storage_lifecycle_manager.py:194 model_history = learning_repo.list("AI_MODEL_VERSION")
+  backend_v2\layer11_analytics\analytics_manager.py:66 persisted = self.repository.get_latest_dashboard()
+  backend_v2\layer11_analytics\analytics_manager.py:70 latest = self.repository.get_latest(
+  backend_v2\layer11_analytics\analytics_manager.py:96 self.repository.save(
+  backend_v2\layer11_analytics\analytics_manager.py:124 self.repository.save("AI_ANALYTICS", payload)
+  backend_v2\layer11_analytics\analytics_manager.py:125 self.repository.save(
+  backend_v2\layer11_analytics\analytics_manager.py:129 self.repository.save("CALIBRATION_HISTORY", payload)
+  backend_v2\layer11_analytics\analytics_manager.py:169 self.repository.save(
+  backend_v2\layer11_analytics\analytics_manager.py:173 self.repository.save("AI_ANALYTICS", analytics_payload)
+  backend_v2\layer12_patterns\pattern_manager.py:52 self.repository.save("DISCOVERED_PATTERNS", payload)
+  backend_v2\layer12_patterns\pattern_manager.py:61 self.repository.save("PATTERN_HISTORY", payload)
+  backend_v2\layer12_patterns\pattern_manager.py:74 self.repository.save("PATTERN_LIBRARY", pattern_payload)
+  backend_v2\layer13_library\library_manager.py:21 self.repository.save("PATTERN_LIBRARY", {"action": "candidate", "pattern_id": pattern_id, "data": pattern_data})
+  backend_v2\layer13_library\library_manager.py:27 self.repository.save("PATTERN_VERSIONS", {"version": version, "pattern_id": pattern_id, "reason": reason, "performance": performance})
+  backend_v2\layer13_library\library_manager.py:28 self.repository.save("PATTERN_HISTORY", {"action": "promote", "version": version, "pattern_id": pattern_id, "reason": reason, "performance": performance})
+  backend_v2\layer13_library\library_manager.py:29 self.repository.save("PATTERN_LIBRARY", {"action": "promote", "pattern_id": pattern_id, "version": version})
+  backend_v2\layer13_library\library_manager.py:36 self.repository.save("PATTERN_HISTORY", {"action": "retire", "version": version, "pattern_id": pattern_id, "reason": reason})
+  backend_v2\layer13_library\library_manager.py:37 self.repository.save("ARCHIVED_PATTERNS", {"version": version, "pattern_id": pattern_id, "reason": reason})
+  backend_v2\layer13_library\library_manager.py:43 self.repository.save("PATTERN_HISTORY", {"action": "rollback", "version": version, "pattern_id": result.get("pattern_id"), "reason": result.get("reason")})
+  backend_v2\layer14_learning\adaptive_learning.py:40 self.repository.save("AI_LEARNING_STATE", payload)
+  backend_v2\layer14_learning\adaptive_learning.py:68 self.repository.save(
+  backend_v2\layer14_learning\adaptive_learning.py:72 self.repository.save("AI_WEIGHT_HISTORY", {"version": version, "weights": weight_updates})
+  backend_v2\layer14_learning\adaptive_learning.py:73 self.repository.save("AI_THRESHOLD_HISTORY", {"version": version, "thresholds": threshold_updates})
+  backend_v2\layer14_learning\adaptive_learning.py:74 self.repository.save("AI_MODEL_HISTORY", {"version": version, "model": model_metadata})
+  backend_v2\layer14_learning\learning_manager.py:79 self.repository.save("AI_MODEL_HISTORY", {"active_model": active_model})
+  backend_v2\layer15_governance\audit_tracker.py:19 self.repository.save("AI_GOVERNANCE_AUDIT", audit_entry)
+  backend_v2\layer15_governance\rollback_manager.py:31 self.repository.save("AI_MODEL_ROLLBACKS", rollback_record)
+  backend_v2\layer16_explainability\explanation_manager.py:39 self.repository.save("AI_EXPLANATION", report)
+  backend_v2\layer16_explainability\explanation_manager.py:40 self.repository.save("FEATURE_IMPORTANCE", {"report_id": report["payload_id"], "feature_importance": report["feature_importance"]})
+  backend_v2\layer16_explainability\explanation_manager.py:41 self.repository.save("PREDICTION_TRACE", {"report_id": report["payload_id"], "prediction_trace": report["prediction_trace"]})
+  backend_v2\layer16_explainability\explanation_manager.py:42 self.repository.save("CONFIDENCE_EXPLANATION", {"report_id": report["payload_id"], "confidence_explanation": report["confidence_explanation"]})
+  backend_v2\layer17_strategy\strategy_engine.py:45 self.repository.save("ACTIVE_STRATEGIES", {"context": context, "active_strategies": result["active_strategies"], "weights": weight_map})
+  backend_v2\layer17_strategy\strategy_engine.py:46 self.repository.save("STRATEGY_WEIGHTS", {"weights": weight_map, "context": context})
+  backend_v2\layer17_strategy\strategy_manager.py:24 self.repository.save("ACTIVE_STRATEGIES", {"active_strategies": result["active_strategies"], "weights": result["weights"], "context": result["context"]})
+  backend_v2\layer17_strategy\strategy_manager.py:25 self.repository.save("STRATEGY_PERFORMANCE", {"active_strategies": result["active_strategies"], "weights": result["weights"]})
+  backend_v2\layer17_strategy\strategy_manager.py:33 self.repository.save("STRATEGY_HISTORY", {"action": "ACTIVATED", "strategy": name, "reason": reason})
+  backend_v2\layer17_strategy\strategy_manager.py:34 self.repository.save("ACTIVE_STRATEGIES", {"action": "ACTIVATED", "strategy": name, "reason": reason})
+  backend_v2\layer17_strategy\strategy_manager.py:40 self.repository.save("STRATEGY_HISTORY", {"action": "DISABLED", "strategy": name, "reason": reason})
+  backend_v2\layer17_strategy\strategy_manager.py:41 self.repository.save("ACTIVE_STRATEGIES", {"action": "DISABLED", "strategy": name, "reason": reason})
+  backend_v2\layer17_strategy\strategy_manager.py:47 self.repository.save("STRATEGY_HISTORY", {"action": "ENABLED", "strategy": name, "reason": reason})
+  backend_v2\layer17_strategy\strategy_manager.py:48 self.repository.save("ACTIVE_STRATEGIES", {"action": "ENABLED", "strategy": name, "reason": reason})
+  backend_v2\layer18_portfolio\portfolio_engine.py:65 self.repository.save("PORTFOLIO_SNAPSHOTS", result)
+  backend_v2\layer18_portfolio\portfolio_engine.py:66 self.repository.save("PORTFOLIO_SUMMARY", summary)
+  backend_v2\layer18_portfolio\portfolio_engine.py:67 self.repository.save("PORTFOLIO_PROBABILITIES", probability)
+  backend_v2\layer18_portfolio\portfolio_engine.py:68 self.repository.save("CORRELATION_MATRICES", correlation)
+  backend_v2\layer18_portfolio\portfolio_engine.py:69 self.repository.save("SECTOR_EXPOSURE", sector_risk)
+  backend_v2\layer18_portfolio\portfolio_engine.py:70 self.repository.save("INDEX_EXPOSURE", index_risk)
+  backend_v2\layer18_portfolio\portfolio_engine.py:71 self.repository.save("HEDGE_HISTORY", hedge)
+  backend_v2\layer18_portfolio\portfolio_engine.py:72 self.repository.save("RISK_HISTORY", probability)
+  backend_v2\layer19_capital\capital_manager.py:73 self.repository.save_capital_plan(result)
+  backend_v2\layer19_capital\ev_engine.py:276 self.repository.save(result.to_dict())
+  backend_v2\layer20_market_memory\market_memory_manager.py:32 self.repository.save(namespace, {"event_type": event_type, "payload": payload})
+  backend_v2\layer20_market_memory\market_memory_manager.py:33 self.repository.save("MARKET_MEMORY_EVENTS", {"event_type": event_type, "payload": payload})
+  backend_v2\layer20_market_memory\market_memory_manager.py:36 self.repository.save(
+  backend_v2\layer21_research\research_manager.py:31 self.repository.save("RESEARCH_INPUT_EVENTS", {"event_type": event_type, "payload": payload})
+  backend_v2\layer21_research\research_manager.py:37 self.repository.save("RESEARCH_EXPERIMENTS", experiment)
+  backend_v2\layer21_research\research_manager.py:38 self.repository.save("TRAINED_MODELS", experiment.get("trained_model", {}))
+  backend_v2\layer21_research\research_manager.py:39 self.repository.save("BENCHMARK_RESULTS", experiment.get("benchmark", {}))
+  backend_v2\layer21_research\research_manager.py:40 self.repository.save("ARCHITECTURE_RESULTS", experiment.get("architecture_results", {}))
+  backend_v2\layer21_research\research_manager.py:41 self.repository.save("HYPERPARAMETER_RESULTS", experiment.get("hyperparameter_results", {}))
+  backend_v2\layer21_research\research_manager.py:42 self.repository.save("CANDIDATE_MODELS", experiment.get("candidate_model", {}))
+  backend_v2\layer21_research\research_manager.py:43 self.repository.save("RESEARCH_SUMMARIES", result.get("summary", {}))
+  backend_v2\layer22_promotion\promotion_manager.py:29 self._repo.save("PRODUCTION_EVENTS", {"event": RESEARCH_COMPLETED_EVENT, "payload": event_payload})
+  backend_v2\layer22_promotion\promotion_manager.py:33 self._repo.save("VALIDATION_RESULTS", {"model_id": candidate.get("model_id"), "result": validation})
+  backend_v2\layer22_promotion\promotion_manager.py:40 active = self._repo.get_latest("ACTIVE_MODEL") or {"summary": {"samples": len(historical)}}
+  backend_v2\layer22_promotion\promotion_manager.py:42 self._repo.save("CANARY_RESULTS", {"model_id": candidate.get("model_id"), "canary": canary_res, "compare": compare})
+  backend_v2\layer22_promotion\promotion_manager.py:47 self._repo.save("PRODUCTION_MODELS", candidate)
+  backend_v2\layer22_promotion\promotion_manager.py:49 self._repo.save("ACTIVE_MODEL", {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "candidate": candidate})
+  backend_v2\layer22_promotion\promotion_manager.py:50 self._repo.save("PROMOTION_HISTORY", {"action": "promote", "model": candidate})
+  backend_v2\layer22_promotion\promotion_manager.py:51 self._repo.save("PRODUCTION_EVENTS", {"event": MODEL_PROMOTED_EVENT, "model_id": candidate.get("model_id")})
+  backend_v2\layer22_promotion\promotion_manager.py:59 self._repo.save("PROMOTION_HISTORY", {"action": "reject", "model": candidate, "decision": decision})
+  backend_v2\layer22_promotion\promotion_manager.py:65 self._repo.save("PRODUCTION_EVENTS", {"event": MODEL_ROLLBACK_EVENT, "version_id": version_id})
+  backend_v2\layer23_monitoring\monitoring_manager.py:44 self._repo.save(ns, summary)
+  backend_v2\layer23_monitoring\monitoring_manager.py:57 self._repo.save("DRIFT_METRICS", {"event_type": event_type, "drift": drift})
+  backend_v2\layer23_monitoring\monitoring_registry.py:6 def register_all(service_registry, dependency_container, monitoring_engine, monitoring_manager, monitoring_runtime, monitoring_repository) -> None:
+  backend_v2\layer23_monitoring\monitoring_registry.py:12 service_registry.register("monitoring_repository", monitoring_repository)
+  backend_v2\layer23_monitoring\monitoring_registry.py:13 dependency_container.register("monitoring_repository", monitoring_repository)
+  backend_v2\layer2_runtime\scheduler_runtime.py:185 self._persist_repository("monitoring_repository", "MONITORING_SNAPSHOT", {"event": "MARKET_SNAPSHOT_EVENT"})
+  backend_v2\layer2_runtime\scheduler_runtime.py:237 repo.save(namespace, payload)
+  backend_v2\layer9_execution\order_monitor.py:131 self.repository.save(self._to_record(broker_order, broker_status))
+  backend_v2\services\portfolio_service.py:301 return repo.list_outcomes() or []
+  backend_v2\storage\monitoring_repository.py:7 class MonitoringRepository:
+  backend_v2\tests\debug_phase3_dataflow.py:54 outcomes = repo.list_outcomes()
+  backend_v2\tests\debug_phase3_pipeline.py:68 outcomes = repo.list_outcomes()
+  backend_v2\tests\debug_phase3_pipeline.py:126 perf = repo.list("PERFORMANCE_METRICS")
+  backend_v2\tests\debug_phase3_pipeline.py:155 outcomes = repo.list_outcomes()
+  backend_v2\tests\priority6_failure\test_capital_portfolio_failures.py:65 assert repo.saved
+  backend_v2\tests\priority6_failure\test_capital_portfolio_failures.py:66 assert repo.saved[0]["allocation"]["allocated_capital"] >= 0
+  backend_v2\tests\priority6_failure\test_capital_portfolio_failures.py:88 assert repo.saved.get("PORTFOLIO_SUMMARY")
+  backend_v2\tests\priority6_failure\test_capital_portfolio_failures.py:89 assert repo.saved.get("PORTFOLIO_PROBABILITIES")
+  backend_v2\tests\test_layer10_outcomes.py:46 repo.save_outcome({"prediction_id": "pred-1", "outcome": "UP"})
+  backend_v2\tests\test_layer10_outcomes.py:47 repo.save_dataset_row({"prediction_id": "pred-1", "correct": True})
+  backend_v2\tests\test_layer10_outcomes.py:48 repo.save_prediction_history({"prediction_id": "pred-1", "event": "executed"})
+  backend_v2\tests\test_layer10_outcomes.py:49 assert len(repo.list_outcomes()) == 1
+  backend_v2\tests\test_layer10_outcomes.py:50 assert len(repo.list_dataset()) == 1
+  backend_v2\tests\test_layer10_outcomes.py:51 assert len(repo.list_history()) == 1
+  backend_v2\tests\test_layer11_analytics.py:90 assert repo.list("AI_ANALYTICS")
+  backend_v2\tests\test_layer12_patterns.py:87 assert repo.list("DISCOVERED_PATTERNS")
+  backend_v2\tests\test_layer12_patterns.py:139 repo.save("PATTERN_LIBRARY", {"scanner": "MOMENTUM"})
+  backend_v2\tests\test_layer12_patterns.py:140 repo.save("FEATURE_IMPORTANCE", {"feature": "volatility"})
+  backend_v2\tests\test_layer12_patterns.py:142 assert repo.list("PATTERN_LIBRARY")
+  backend_v2\tests\test_layer12_patterns.py:143 assert repo.list("FEATURE_IMPORTANCE")
+  backend_v2\tests\test_layer14_learning.py:44 assert repo.list("AI_LEARNING_STATE")
+  backend_v2\tests\test_layer14_learning.py:45 assert repo.list("AI_MODEL_VERSION")
+  backend_v2\tests\test_layer14_learning.py:46 assert repo.list("AI_MODEL_HISTORY")
+  backend_v2\tests\test_layer22_promotion.py:52 latest = repo.get_latest("ACTIVE_MODEL")
+  backend_v2\tests\test_layer22_promotion.py:75 latest = repo.get_latest("ACTIVE_MODEL")
+  backend_v2\tests\test_layer23_monitoring.py:6 from backend_v2.storage.monitoring_repository import MonitoringRepository
+  backend_v2\tests\test_layer23_monitoring.py:24 def test_monitoring_repository_basic():
+  backend_v2\tests\test_layer23_monitoring.py:25 repo = MonitoringRepository()
+  backend_v2\tests\test_layer23_monitoring.py:26 assert repo.get_latest("LATENCY") is None
+  backend_v2\tests\test_layer23_monitoring.py:27 repo.save("LATENCY", {"v": 1})
+  backend_v2\tests\test_layer23_monitoring.py:28 assert repo.get_latest("LATENCY")["v"] == 1
+  backend_v2\tests\test_layer23_monitoring.py:40 repo = MonitoringRepository()
+  backend_v2\tests\test_layer23_monitoring.py:69 assert repo.list("AI_METRICS")
+  backend_v2\tests\test_monitoring_compat.py:24 class StubMonitoringRepository:
+  backend_v2\tests\test_monitoring_compat.py:47 app.dependency_overrides[deps.get_monitoring_repository] = lambda: StubMonitoringRepository()
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:172 rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:205 rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:255 rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:298 rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:336 assert len([r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]) == 1
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:356 rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:398 rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+  backend_v2\tests\test_phase2c_b4_learning_dataset_runtime.py:432 rows = [r for r in outcome_repo.list_dataset() if r.get("prediction_id") == prediction_id]
+  backend_v2\tests\test_production_readiness.py:137 "monitoring_repository": FakeRepository(),
+  backend_v2\tests\test_production_readiness.py:166 repo.save("snapshots", {"value": 1})
+  backend_v2\tests\test_production_readiness.py:167 repo.save("snapshots", {"value": 2})
+  backend_v2\tests\test_production_readiness.py:169 assert repo.list("snapshots") == [{"value": 1}, {"value": 2}]
+  backend_v2\tests\test_production_readiness.py:170 assert repo.get_latest("snapshots") == {"value": 2}
+  backend_v2\tests\test_production_readiness.py:171 assert repo.list("missing") == []
+  backend_v2\tests\test_production_readiness.py:172 assert repo.get_latest("missing") is None
+  backend_v2\tests\test_repository_dependency_integrity.py:24 assert repo.get_latest("MISSING_NAMESPACE") is None
+  backend_v2\tests\test_scheduler_runtime.py:125 "monitoring_repository": SimpleNamespace(initialize=lambda: None),
+  backend_v2\tests\test_scheduler_runtime.py:262 "monitoring_repository": FakeRepository(),
+  backend_v2\tests\test_shadow_trading.py:143 monitoring_repository = lifecycle.service_registry.get("monitoring_repository")
+  backend_v2\tests\test_shadow_trading.py:150 assert monitoring_repository.get_latest("SYSTEM_METRICS") is not None
+
+====================================================================================================
+3. SAVE() PAYLOAD CONTRACT FORENSICS
+====================================================================================================
+
+[NAMESPACE] PRODUCTION_EVENTS
+  source=backend_v2\layer22_promotion\promotion_manager.py
+  line=29
+  literal payload keys=event, payload
+
+[NAMESPACE] VALIDATION_RESULTS
+  source=backend_v2\layer22_promotion\promotion_manager.py
+  line=33
+  literal payload keys=model_id, result
+
+[NAMESPACE] CANARY_RESULTS
+  source=backend_v2\layer22_promotion\promotion_manager.py
+  line=42
+  literal payload keys=model_id, canary, compare
+
+[NAMESPACE] PRODUCTION_MODELS
+  source=backend_v2\layer22_promotion\promotion_manager.py
+  line=47
+  payload expression=candidate
+
+[NAMESPACE] ACTIVE_MODEL
+  source=backend_v2\layer22_promotion\promotion_manager.py
+  line=49
+  literal payload keys=model_id, version_id, candidate
+
+[NAMESPACE] PROMOTION_HISTORY
+  source=backend_v2\layer22_promotion\promotion_manager.py
+  line=50
+  literal payload keys=action, model
+
+[NAMESPACE] PRODUCTION_EVENTS
+  source=backend_v2\layer22_promotion\promotion_manager.py
+  line=51
+  literal payload keys=event, model_id
+
+[NAMESPACE] PROMOTION_HISTORY
+  source=backend_v2\layer22_promotion\promotion_manager.py
+  line=59
+  literal payload keys=action, model, decision
+
+[NAMESPACE] PRODUCTION_EVENTS
+  source=backend_v2\layer22_promotion\promotion_manager.py
+  line=65
+  literal payload keys=event, version_id
+
+[NAMESPACE] DRIFT_METRICS
+  source=backend_v2\layer23_monitoring\monitoring_manager.py
+  line=57
+  literal payload keys=event_type, drift
+
+[NAMESPACE] LATENCY
+  source=backend_v2\tests\test_layer23_monitoring.py
+  line=27
+  literal payload keys=v
+
+====================================================================================================
+4. INDIRECT / VARIABLE PAYLOAD FORENSICS
+====================================================================================================
+backend_v2\layer20_market_memory\market_memory_manager.py:32 self.repository.save(namespace, {"event_type": event_type, "payload": payload})
+backend_v2\layer2_runtime\scheduler_runtime.py:237 repo.save(namespace, payload)
+PATTERN=\.save\s*\(\s*namespace count=2
+backend_v2\layer23_monitoring\monitoring_manager.py:44 self._repo.save(ns, summary)
+PATTERN=\.save\s*\(\s*ns count=1
+backend_v2\layer23_monitoring\monitoring_manager.py:44 self._repo.save(ns, summary)
+backend_v2\layer2_runtime\scheduler_runtime.py:237 repo.save(namespace, payload)
+backend_v2\layer3_optionchain\analytics_service.py:215 option_chain_snapshot_service.save(symbol, snapshot)
+backend_v2\layer3_optionchain\option_chain_snapshot_service.py:54 snapshot_service.save(symbol, snapshot)   # On valid data
+PATTERN=\.save\s*\(\s*[A-Za-z_][A-Za-z0-9_]*\s*,\s*[A-Za-z_] count=4
+backend_v2\layer11_analytics\analytics_manager.py:96 self.repository.save(
+backend_v2\layer11_analytics\analytics_manager.py:124 self.repository.save("AI_ANALYTICS", payload)
+backend_v2\layer11_analytics\analytics_manager.py:125 self.repository.save(
+backend_v2\layer11_analytics\analytics_manager.py:129 self.repository.save("CALIBRATION_HISTORY", payload)
+backend_v2\layer11_analytics\analytics_manager.py:169 self.repository.save(
+backend_v2\layer11_analytics\analytics_manager.py:173 self.repository.save("AI_ANALYTICS", analytics_payload)
+backend_v2\layer12_patterns\pattern_manager.py:52 self.repository.save("DISCOVERED_PATTERNS", payload)
+backend_v2\layer12_patterns\pattern_manager.py:61 self.repository.save("PATTERN_HISTORY", payload)
+backend_v2\layer12_patterns\pattern_manager.py:74 self.repository.save("PATTERN_LIBRARY", pattern_payload)
+backend_v2\layer13_library\library_manager.py:21 self.repository.save("PATTERN_LIBRARY", {"action": "candidate", "pattern_id": pattern_id, "data": pattern_data})
+backend_v2\layer13_library\library_manager.py:27 self.repository.save("PATTERN_VERSIONS", {"version": version, "pattern_id": pattern_id, "reason": reason, "performance": performance})
+backend_v2\layer13_library\library_manager.py:28 self.repository.save("PATTERN_HISTORY", {"action": "promote", "version": version, "pattern_id": pattern_id, "reason": reason, "performance": performance})
+backend_v2\layer13_library\library_manager.py:29 self.repository.save("PATTERN_LIBRARY", {"action": "promote", "pattern_id": pattern_id, "version": version})
+backend_v2\layer13_library\library_manager.py:36 self.repository.save("PATTERN_HISTORY", {"action": "retire", "version": version, "pattern_id": pattern_id, "reason": reason})
+backend_v2\layer13_library\library_manager.py:37 self.repository.save("ARCHIVED_PATTERNS", {"version": version, "pattern_id": pattern_id, "reason": reason})
+backend_v2\layer13_library\library_manager.py:43 self.repository.save("PATTERN_HISTORY", {"action": "rollback", "version": version, "pattern_id": result.get("pattern_id"), "reason": result.get("reason")})
+backend_v2\layer14_learning\adaptive_learning.py:40 self.repository.save("AI_LEARNING_STATE", payload)
+backend_v2\layer14_learning\adaptive_learning.py:68 self.repository.save(
+backend_v2\layer14_learning\adaptive_learning.py:72 self.repository.save("AI_WEIGHT_HISTORY", {"version": version, "weights": weight_updates})
+backend_v2\layer14_learning\adaptive_learning.py:73 self.repository.save("AI_THRESHOLD_HISTORY", {"version": version, "thresholds": threshold_updates})
+backend_v2\layer14_learning\adaptive_learning.py:74 self.repository.save("AI_MODEL_HISTORY", {"version": version, "model": model_metadata})
+backend_v2\layer14_learning\learning_manager.py:79 self.repository.save("AI_MODEL_HISTORY", {"active_model": active_model})
+backend_v2\layer15_governance\audit_tracker.py:19 self.repository.save("AI_GOVERNANCE_AUDIT", audit_entry)
+backend_v2\layer15_governance\rollback_manager.py:31 self.repository.save("AI_MODEL_ROLLBACKS", rollback_record)
+backend_v2\layer16_explainability\explanation_manager.py:39 self.repository.save("AI_EXPLANATION", report)
+backend_v2\layer16_explainability\explanation_manager.py:40 self.repository.save("FEATURE_IMPORTANCE", {"report_id": report["payload_id"], "feature_importance": report["feature_importance"]})
+backend_v2\layer16_explainability\explanation_manager.py:41 self.repository.save("PREDICTION_TRACE", {"report_id": report["payload_id"], "prediction_trace": report["prediction_trace"]})
+backend_v2\layer16_explainability\explanation_manager.py:42 self.repository.save("CONFIDENCE_EXPLANATION", {"report_id": report["payload_id"], "confidence_explanation": report["confidence_explanation"]})
+backend_v2\layer17_strategy\strategy_engine.py:45 self.repository.save("ACTIVE_STRATEGIES", {"context": context, "active_strategies": result["active_strategies"], "weights": weight_map})
+backend_v2\layer17_strategy\strategy_engine.py:46 self.repository.save("STRATEGY_WEIGHTS", {"weights": weight_map, "context": context})
+backend_v2\layer17_strategy\strategy_manager.py:24 self.repository.save("ACTIVE_STRATEGIES", {"active_strategies": result["active_strategies"], "weights": result["weights"], "context": result["context"]})
+backend_v2\layer17_strategy\strategy_manager.py:25 self.repository.save("STRATEGY_PERFORMANCE", {"active_strategies": result["active_strategies"], "weights": result["weights"]})
+backend_v2\layer17_strategy\strategy_manager.py:33 self.repository.save("STRATEGY_HISTORY", {"action": "ACTIVATED", "strategy": name, "reason": reason})
+backend_v2\layer17_strategy\strategy_manager.py:34 self.repository.save("ACTIVE_STRATEGIES", {"action": "ACTIVATED", "strategy": name, "reason": reason})
+backend_v2\layer17_strategy\strategy_manager.py:40 self.repository.save("STRATEGY_HISTORY", {"action": "DISABLED", "strategy": name, "reason": reason})
+backend_v2\layer17_strategy\strategy_manager.py:41 self.repository.save("ACTIVE_STRATEGIES", {"action": "DISABLED", "strategy": name, "reason": reason})
+backend_v2\layer17_strategy\strategy_manager.py:47 self.repository.save("STRATEGY_HISTORY", {"action": "ENABLED", "strategy": name, "reason": reason})
+backend_v2\layer17_strategy\strategy_manager.py:48 self.repository.save("ACTIVE_STRATEGIES", {"action": "ENABLED", "strategy": name, "reason": reason})
+backend_v2\layer18_portfolio\portfolio_engine.py:65 self.repository.save("PORTFOLIO_SNAPSHOTS", result)
+backend_v2\layer18_portfolio\portfolio_engine.py:66 self.repository.save("PORTFOLIO_SUMMARY", summary)
+backend_v2\layer18_portfolio\portfolio_engine.py:67 self.repository.save("PORTFOLIO_PROBABILITIES", probability)
+backend_v2\layer18_portfolio\portfolio_engine.py:68 self.repository.save("CORRELATION_MATRICES", correlation)
+backend_v2\layer18_portfolio\portfolio_engine.py:69 self.repository.save("SECTOR_EXPOSURE", sector_risk)
+backend_v2\layer18_portfolio\portfolio_engine.py:70 self.repository.save("INDEX_EXPOSURE", index_risk)
+backend_v2\layer18_portfolio\portfolio_engine.py:71 self.repository.save("HEDGE_HISTORY", hedge)
+backend_v2\layer18_portfolio\portfolio_engine.py:72 self.repository.save("RISK_HISTORY", probability)
+backend_v2\layer19_capital\ev_engine.py:276 self.repository.save(result.to_dict())
+backend_v2\layer20_market_memory\market_memory_manager.py:32 self.repository.save(namespace, {"event_type": event_type, "payload": payload})
+backend_v2\layer20_market_memory\market_memory_manager.py:33 self.repository.save("MARKET_MEMORY_EVENTS", {"event_type": event_type, "payload": payload})
+backend_v2\layer20_market_memory\market_memory_manager.py:36 self.repository.save(
+PATTERN=\.save\s*\( count=80
+
+====================================================================================================
+5. NAMESPACE → PAYLOAD KEY CONSOLIDATION
+====================================================================================================
+
+[NAMESPACE] ACTIVE_MODEL
+  save occurrences=1
+  key=candidate occurrences=1
+  key=model_id occurrences=1
+  key=version_id occurrences=1
+
+[NAMESPACE] CANARY_RESULTS
+  save occurrences=1
+  key=canary occurrences=1
+  key=compare occurrences=1
+  key=model_id occurrences=1
+
+[NAMESPACE] DRIFT_METRICS
+  save occurrences=1
+  key=drift occurrences=1
+  key=event_type occurrences=1
+
+[NAMESPACE] LATENCY
+  save occurrences=1
+  key=v occurrences=1
+
+[NAMESPACE] PRODUCTION_EVENTS
+  save occurrences=3
+  key=event occurrences=3
+  key=model_id occurrences=1
+  key=payload occurrences=1
+  key=version_id occurrences=1
+
+[NAMESPACE] PRODUCTION_MODELS
+  save occurrences=1
+  dynamic payload occurrences=1
+
+[NAMESPACE] PROMOTION_HISTORY
+  save occurrences=2
+  key=action occurrences=2
+  key=decision occurrences=1
+  key=model occurrences=2
+
+[NAMESPACE] VALIDATION_RESULTS
+  save occurrences=1
+  key=model_id occurrences=1
+  key=result occurrences=1
+
+====================================================================================================
+6. MODEL_ID / VERSION_ID SEMANTICS
+====================================================================================================
+
+PATTERN=\bmodel_id\b occurrences=18
+  backend_v2\layer16_explainability\explainability_engine.py:316 or payload.get("model_id")
+  backend_v2\layer22_promotion\canary_evaluator.py:22 summary = {"candidate_id": candidate.get("model_id"), "samples": len(results), "benchmark_score": benchmark_score}
+  backend_v2\layer22_promotion\production_repository.py:37 def activate_model(self, model_id: str) -> dict[str, Any] | None:
+  backend_v2\layer22_promotion\production_repository.py:40 if not latest or latest.get("model_id") != model_id:
+  backend_v2\layer22_promotion\production_repository.py:43 if m.get("model_id") == model_id:
+  backend_v2\layer22_promotion\promotion_engine.py:19 return {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "approved": ok, "benchmark_score": bench_score}
+  backend_v2\layer22_promotion\promotion_manager.py:33 self._repo.save("VALIDATION_RESULTS", {"model_id": candidate.get("model_id"), "result": validation})
+  backend_v2\layer22_promotion\promotion_manager.py:42 self._repo.save("CANARY_RESULTS", {"model_id": candidate.get("model_id"), "canary": canary_res, "compare": compare})
+  backend_v2\layer22_promotion\promotion_manager.py:48 activated = self._repo.activate_model(candidate.get("model_id"))
+  backend_v2\layer22_promotion\promotion_manager.py:49 self._repo.save("ACTIVE_MODEL", {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "candidate": candidate})
+  backend_v2\layer22_promotion\promotion_manager.py:51 self._repo.save("PRODUCTION_EVENTS", {"event": MODEL_PROMOTED_EVENT, "model_id": candidate.get("model_id")})
+  backend_v2\layer22_promotion\promotion_manager.py:54 self._event_bus.publish_threadsafe(MODEL_PROMOTED_EVENT, {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id")})
+  backend_v2\layer22_promotion\promotion_validator.py:16 required = ["model_id", "version_id", "checksum", "benchmarks", "feature_schema"]
+  backend_v2\layer22_promotion\promotion_validator.py:54 res = {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "checks": {}}
+  backend_v2\tests\test_layer22_promotion.py:42 candidate = {"model_id": "m1", "version_id": "v1", "checksum": "", "model_blob": "blob", "benchmarks": {"score": 1.0}, "feature_schema": {"f1": "float"}}
+  backend_v2\tests\test_layer22_promotion.py:54 assert latest.get("model_id") == "m1"
+  backend_v2\tests\test_layer22_promotion.py:69 candidate = {"model_id": "m2", "version_id": "v1", "checksum": "", "model_blob": "blob", "benchmarks": {"score": 0.0}, "feature_schema": {"f1": "float"}}
+  backend_v2\tests\test_shadow_trading.py:126 "model_id": "m1",
+
+PATTERN=\bversion_id\b occurrences=15
+  backend_v2\layer22_promotion\production_repository.py:53 def rollback(self, version_id: str) -> dict[str, Any] | None:
+  backend_v2\layer22_promotion\production_repository.py:58 if m and m.get("version_id") == version_id:
+  backend_v2\layer22_promotion\production_repository.py:60 self._storage.setdefault("ROLLBACK_HISTORY", []).append({"action": "rollback", "version": version_id})
+  backend_v2\layer22_promotion\promotion_engine.py:19 return {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "approved": ok, "benchmark_score": bench_score}
+  backend_v2\layer22_promotion\promotion_manager.py:49 self._repo.save("ACTIVE_MODEL", {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "candidate": candidate})
+  backend_v2\layer22_promotion\promotion_manager.py:54 self._event_bus.publish_threadsafe(MODEL_PROMOTED_EVENT, {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id")})
+  backend_v2\layer22_promotion\promotion_manager.py:61 def rollback(self, version_id: str) -> None:
+  backend_v2\layer22_promotion\promotion_manager.py:63 res = self._repo.rollback(version_id)
+  backend_v2\layer22_promotion\promotion_manager.py:65 self._repo.save("PRODUCTION_EVENTS", {"event": MODEL_ROLLBACK_EVENT, "version_id": version_id})
+  backend_v2\layer22_promotion\promotion_manager.py:67 self._event_bus.publish_threadsafe(MODEL_ROLLBACK_EVENT, {"version_id": version_id})
+  backend_v2\layer22_promotion\promotion_validator.py:16 required = ["model_id", "version_id", "checksum", "benchmarks", "feature_schema"]
+  backend_v2\layer22_promotion\promotion_validator.py:54 res = {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "checks": {}}
+  backend_v2\tests\test_layer22_promotion.py:42 candidate = {"model_id": "m1", "version_id": "v1", "checksum": "", "model_blob": "blob", "benchmarks": {"score": 1.0}, "feature_schema": {"f1": "float"}}
+  backend_v2\tests\test_layer22_promotion.py:69 candidate = {"model_id": "m2", "version_id": "v1", "checksum": "", "model_blob": "blob", "benchmarks": {"score": 0.0}, "feature_schema": {"f1": "float"}}
+  backend_v2\tests\test_shadow_trading.py:127 "version_id": "v1",
+
+PATTERN=\bmodelId\b occurrences=0
+
+PATTERN=\bversionId\b occurrences=0
+
+PATTERN=get_latest\s*\( occurrences=59
+  backend_v2\layer11_analytics\analytics_manager.py:70 latest = self.repository.get_latest(
+  backend_v2\layer22_promotion\production_repository.py:32 def get_latest(self, namespace: str) -> dict[str, Any] | None:
+  backend_v2\layer22_promotion\production_repository.py:39 latest = self.get_latest("PRODUCTION_MODELS")
+  backend_v2\layer22_promotion\promotion_manager.py:40 active = self._repo.get_latest("ACTIVE_MODEL") or {"summary": {"samples": len(historical)}}
+  backend_v2\layer4_features\feature_manager.py:201 def get_latest(self, underlying: str, expiry: str | None = None) -> dict[str, dict[str, Any]] | dict[str, dict[str, dict[str, Any]]]:
+  backend_v2\layer7_signals\signal_manager.py:307 def get_latest(self, symbol: str, candidate_id: str | None = None) -> Signal | None:
+  backend_v2\layer8_risk\risk_manager.py:247 def get_latest(self, symbol: str) -> dict[str, Any] | None:
+  backend_v2\layer9_execution\execution_manager.py:507 def get_latest(self, symbol: str) -> Execution | None:
+  backend_v2\storage\analytics_repository.py:34 def get_latest(self, namespace: str) -> dict[str, Any] | None:
+  backend_v2\storage\analytics_repository.py:45 latest = self.get_latest(self.PERFORMANCE_METRICS)
+  backend_v2\storage\capital_repository.py:31 def get_latest(self, namespace: str) -> dict[str, Any] | None:
+  backend_v2\storage\explanation_repository.py:28 def get_latest(self, namespace: str) -> dict[str, Any] | None:
+  backend_v2\storage\governance_repository.py:28 def get_latest(self, namespace: str) -> dict[str, Any] | None:
+  backend_v2\storage\learning_repository.py:29 def get_latest(self, namespace: str) -> dict[str, Any] | None:
+  backend_v2\storage\market_memory_repository.py:33 def get_latest(self, namespace: str) -> dict[str, Any] | None:
+  backend_v2\storage\monitoring_repository.py:28 def get_latest(self, namespace: str) -> dict[str, Any] | None:
+  backend_v2\storage\outcome_repository.py:34 def get_latest(self, namespace: str) -> dict[str, Any] | None:
+  backend_v2\storage\pattern_repository.py:29 def get_latest(self, namespace: str) -> dict[str, Any] | None:
+  backend_v2\storage\portfolio_repository.py:32 def get_latest(self, namespace: str) -> dict[str, Any] | None:
+  backend_v2\storage\prediction_repository.py:68 def get_latest(self, namespace: str) -> dict[str, Any] | None:
+  backend_v2\storage\research_repository.py:33 def get_latest(self, namespace: str) -> dict[str, Any] | None:
+  backend_v2\storage\strategy_repository.py:28 def get_latest(self, namespace: str) -> dict[str, Any] | None:
+  backend_v2\tests\test_layer16_explainability.py:89 assert repository.get_latest("AI_EXPLANATION") is not None
+  backend_v2\tests\test_layer16_explainability.py:90 assert repository.get_latest("FEATURE_IMPORTANCE") is not None
+  backend_v2\tests\test_layer16_explainability.py:91 assert repository.get_latest("PREDICTION_TRACE") is not None
+  backend_v2\tests\test_layer16_explainability.py:92 assert repository.get_latest("CONFIDENCE_EXPLANATION") is not None
+  backend_v2\tests\test_layer17_strategy.py:74 assert repository.get_latest("ACTIVE_STRATEGIES") is not None
+  backend_v2\tests\test_layer17_strategy.py:75 assert repository.get_latest("STRATEGY_WEIGHTS") is not None
+  backend_v2\tests\test_layer17_strategy.py:92 assert repository.get_latest("ACTIVE_STRATEGIES") is not None
+  backend_v2\tests\test_layer17_strategy.py:93 assert repository.get_latest("STRATEGY_HISTORY") is not None
+  backend_v2\tests\test_layer18_portfolio.py:86 assert repository.get_latest("PORTFOLIO_SUMMARY") is not None
+  backend_v2\tests\test_layer18_portfolio.py:87 assert repository.get_latest("PORTFOLIO_PROBABILITIES") is not None
+  backend_v2\tests\test_layer18_portfolio.py:103 assert repository.get_latest("HEDGE_HISTORY") is not None
+  backend_v2\tests\test_layer19_capital.py:89 assert repository.get_latest("CAPITAL_PLANS") is not None
+  backend_v2\tests\test_layer19_capital.py:105 assert repository.get_latest("CAPITAL_PLANS") is not None
+  backend_v2\tests\test_layer20_market_memory.py:69 assert repository.get_latest("MARKET_REGIME_HISTORY") is not None
+  backend_v2\tests\test_layer20_market_memory.py:70 assert repository.get_latest("PORTFOLIO_SUMMARY_HISTORY") is not None
+  backend_v2\tests\test_layer20_market_memory.py:71 assert repository.get_latest("SIGNAL_HISTORY") is not None
+  backend_v2\tests\test_layer20_market_memory.py:72 assert repository.get_latest("MARKET_MEMORY_SUMMARIES") is not None
+  backend_v2\tests\test_layer21_research.py:71 assert repository.get_latest("RESEARCH_EXPERIMENTS") is not None
+  backend_v2\tests\test_layer22_promotion.py:52 latest = repo.get_latest("ACTIVE_MODEL")
+  backend_v2\tests\test_layer22_promotion.py:75 latest = repo.get_latest("ACTIVE_MODEL")
+  backend_v2\tests\test_layer23_monitoring.py:26 assert repo.get_latest("LATENCY") is None
+  backend_v2\tests\test_layer23_monitoring.py:28 assert repo.get_latest("LATENCY")["v"] == 1
+  backend_v2\tests\test_layer4_features.py:134 assert manager.get_latest("NIFTY") is not None
+  backend_v2\tests\test_monitoring_compat.py:28 def get_latest(self, namespace: str) -> dict | None:
+  backend_v2\tests\test_production_readiness.py:170 assert repo.get_latest("snapshots") == {"value": 2}
+  backend_v2\tests\test_production_readiness.py:172 assert repo.get_latest("missing") is None
+  backend_v2\tests\test_repository_dependency_integrity.py:24 assert repo.get_latest("MISSING_NAMESPACE") is None
+  backend_v2\tests\test_shadow_trading.py:70 signal = signal_manager.get_latest("NIFTY")
+  backend_v2\tests\test_shadow_trading.py:71 risk_decision = risk_manager.get_latest("NIFTY")
+  backend_v2\tests\test_shadow_trading.py:72 execution = execution_manager.get_latest("NIFTY")
+  backend_v2\tests\test_shadow_trading.py:147 assert analytics_repository.get_latest("AI_ANALYTICS") is not None
+  backend_v2\tests\test_shadow_trading.py:148 assert portfolio_repository.get_latest("PORTFOLIO_SUMMARY") is not None
+  backend_v2\tests\test_shadow_trading.py:149 assert capital_repository.get_latest("CAPITAL_PLANS") is not None
+  backend_v2\tests\test_shadow_trading.py:150 assert monitoring_repository.get_latest("SYSTEM_METRICS") is not None
+  backend_v2\tests\test_shadow_trading.py:151 assert research_repository.get_latest("RESEARCH_EXPERIMENTS") is not None
+  backend_v2\tests\test_shadow_trading.py:152 assert promotion_repository.get_latest("ACTIVE_MODEL") is not None
+  backend_v2\tools\find_current_decision_dependencies.py:14 "get_latest(",
+
+PATTERN=activate_model\s*\( occurrences=2
+  backend_v2\layer22_promotion\production_repository.py:37 def activate_model(self, model_id: str) -> dict[str, Any] | None:
+  backend_v2\layer22_promotion\promotion_manager.py:48 activated = self._repo.activate_model(candidate.get("model_id"))
+
+PATTERN=rollback\s*\( occurrences=11
+  backend_v2\layer0_system\archive_manager.py:119 conn.rollback()
+  backend_v2\layer0_system\archive_manager.py:120 archive_conn.rollback()
+  backend_v2\layer0_system\storage_lifecycle_manager.py:246 conn.rollback()
+  backend_v2\layer13_library\library_manager.py:39 def rollback(self, version: str) -> dict[str, Any] | None:
+  backend_v2\layer13_library\library_manager.py:41 result = self.versioning.rollback(version)
+  backend_v2\layer13_library\pattern_versioning.py:47 def rollback(self, version: str) -> dict[str, Any] | None:
+  backend_v2\layer14_learning\model_version_manager.py:26 # Active version should only change via promote()/rollback().
+  backend_v2\layer14_learning\model_version_manager.py:40 def rollback(self, version: str) -> dict[str, Any] | None:
+  backend_v2\layer22_promotion\production_repository.py:53 def rollback(self, version_id: str) -> dict[str, Any] | None:
+  backend_v2\layer22_promotion\promotion_manager.py:61 def rollback(self, version_id: str) -> None:
+  backend_v2\layer22_promotion\promotion_manager.py:63 res = self._repo.rollback(version_id)
+
+====================================================================================================
+7. GET_LATEST ORDERING — backend_v2\layer22_promotion\production_repository.py
+====================================================================================================
+def get_latest(self, namespace: str) -> dict[str, Any] | None:
+        with self._lock:
+            items = self._storage.get(namespace, [])
+            return items[-1] if items else None
+
+====================================================================================================
+7. GET_LATEST ORDERING — backend_v2\storage\monitoring_repository.py
+====================================================================================================
+def get_latest(self, namespace: str) -> dict[str, Any] | None:
+        with self._lock:
+            items = self._storage.get(namespace, [])
+            return items[-1] if items else None
+
+====================================================================================================
+8. NAMESPACE COVERAGE
+====================================================================================================
+PRODUCTION NAMESPACES
+  [OBSERVED] ACTIVE_MODEL
+  [OBSERVED] CANARY_RESULTS
+  [NOT OBSERVED] MODEL_HISTORY
+  [OBSERVED] PRODUCTION_EVENTS
+  [OBSERVED] PRODUCTION_MODELS
+  [OBSERVED] PROMOTION_HISTORY
+  [NOT OBSERVED] ROLLBACK_HISTORY
+  [OBSERVED] VALIDATION_RESULTS
+
+MONITORING NAMESPACES
+  [NOT OBSERVED] AI_METRICS
+  [OBSERVED] DRIFT_METRICS
+  [NOT OBSERVED] HEALTH
+  [OBSERVED] LATENCY
+  [NOT OBSERVED] LAYER_METRICS
+  [NOT OBSERVED] MONITORING_EVENTS
+  [NOT OBSERVED] MONITORING_SNAPSHOT
+  [NOT OBSERVED] SYSTEM_METRICS
+  [NOT OBSERVED] THROUGHPUT
+
+====================================================================================================
+9. EVIDENCE-DERIVED SCHEMA DESIGN CONSTRAINTS
+====================================================================================================
+[CONSTRAINT 1] Repository method signatures MUST NOT change.
+[CONSTRAINT 2] Namespace MUST remain caller supplied.
+[CONSTRAINT 3] Arbitrary payload content MUST remain JSON serializable.
+[CONSTRAINT 4] The persistence layer MUST preserve append ordering.
+[CONSTRAINT 5] get_latest() MUST resolve the latest persisted record, not the latest in-memory record.
+[CONSTRAINT 6] activate_model(model_id) MUST retain model identity semantics.
+[CONSTRAINT 7] rollback(version_id) MUST retain version identity semantics.
+[CONSTRAINT 8] Payload JSON SHOULD remain authoritative for fields not proven queryable.
+[CONSTRAINT 9] Do not create one SQL table per namespace unless evidence requires it.
+[CONSTRAINT 10] Schema must support namespaces that are currently not observed but are contractually declared.
+
+Observed namespaces:
+  - ACTIVE_MODEL
+  - CANARY_RESULTS
+  - DRIFT_METRICS
+  - LATENCY
+  - PRODUCTION_EVENTS
+  - PRODUCTION_MODELS
+  - PROMOTION_HISTORY
+  - VALIDATION_RESULTS
+
+Namespaces containing dynamic/indirect payloads:
+  - PRODUCTION_MODELS
+
+[IMPORTANT] These namespaces strongly favor a generic namespace + JSON payload persistence model.
+
+====================================================================================================
+10. CANDIDATE SCHEMA SHAPE — DESIGN ONLY
+====================================================================================================
+The following is a DESIGN CANDIDATE only.
+No table will be created by this script.
+
+Candidate durable record structure:
+  id
+  namespace
+  model_id
+  version_id
+  created_at
+  payload_json
+  record_type / lifecycle marker
+
+Potential indexes:
+  namespace + id
+  namespace + created_at
+  model_id
+  version_id
+
+[WARNING] These columns are NOT yet authorized for implementation.
+They must be validated against the actual payload forensics above.
+
+====================================================================================================
+11. P3-4.3 SCHEMA DESIGN GATE
+====================================================================================================
+[PASS] At least one P3-4 namespace has recoverable consumer evidence.
+[PASS] Payload contract can be inspected without repository execution.
+[PASS] Dynamic namespace behavior remains visible.
+[PASS] Model/version identity semantics can be forensically inspected.
+
+[DESIGN GATE]
+Do NOT yet modify ProductionRepository.
+Do NOT yet modify MonitoringRepository.
+Do NOT yet create database tables.
+Do NOT yet run a migration.
+
+Next authorized step after review:
+P3-4.4 — explicit SQL schema contract + migration script design.
+
+P3-4.3 STATUS: COMPLETE — PAYLOAD EVIDENCE ESTABLISHED
+
+====================================================================================================
+12. FINAL SAFETY SUMMARY
+====================================================================================================
+[PASS] Source files inspected read-only.
+[PASS] AST parsing only.
+[PASS] No repository instantiated.
+[PASS] No repository method executed.
+[PASS] No database connection required.
+[PASS] No INSERT.
+[PASS] No UPDATE.
+[PASS] No DELETE.
+[PASS] No CREATE TABLE.
+[PASS] No ALTER TABLE.
+[PASS] No migration.
+[PASS] No pytest.
+[PASS] Broker not connected.
+[PASS] EventBus not used.

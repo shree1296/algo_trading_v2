@@ -1,9 +1,11 @@
 from __future__ import annotations
+import logging
 
 from threading import RLock
 from typing import Any
 
 # Events we subscribe to
+logger = logging.getLogger(__name__)
 SUBSCRIBE_EVENTS = [
     "SYSTEM_HEARTBEAT_EVENT",
     "ANALYTICS_UPDATED_EVENT",
@@ -32,7 +34,7 @@ class MonitoringRuntime:
                     self._event_bus.subscribe(ev, lambda payload, e=ev: self._on_event(e, payload))
                 except Exception:
                     # best-effort subscribe
-                    pass
+                    logger.exception("P3-1: suppressed exception in monitoring_runtime.py:35 function=<module>")
 
     def _on_event(self, event_type: str, payload: dict[str, Any]) -> None:
         self._manager.handle_event(event_type, payload)

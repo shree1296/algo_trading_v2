@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 """Live production-pipeline verifier for backend_v2.
 
 This is not a simulator and does not inject market data or events. It observes a
@@ -137,7 +139,7 @@ def read_websocket_json_messages(base_url: str, path: str, timeout: float = 5.0,
         try:
             sock.close()
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in live_engine_verification.py:141 function=<module>")
 
 
 def _read_ws_frame(sock: socket.socket) -> tuple[int, bytes] | None:

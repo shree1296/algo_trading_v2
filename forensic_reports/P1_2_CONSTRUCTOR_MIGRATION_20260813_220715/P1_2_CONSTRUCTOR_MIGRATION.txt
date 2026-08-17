@@ -1,0 +1,82 @@
+====================================================================================================
+ROMALA AI TRADING — P1-2 CONSTRUCTOR MIGRATION
+====================================================================================================
+
+Repository: C:\Users\Romala\algo_trading_v2
+SCOPE: P1-2 ONLY
+P1-3 test_eventbus_integrity.py: EXCLUDED
+Production code: EXCLUDED
+
+====================================================================================================
+TARGET VERIFICATION
+====================================================================================================
+FOUND: backend_v2\tests\test_layer5_scanners.py
+FOUND: backend_v2\tests\test_layer6_probability.py
+FOUND: backend_v2\tests\test_layer7_signals.py
+
+====================================================================================================
+BACKUP
+====================================================================================================
+BACKED UP: backend_v2\tests\test_layer5_scanners.py
+BACKED UP: backend_v2\tests\test_layer6_probability.py
+BACKED UP: backend_v2\tests\test_layer7_signals.py
+
+====================================================================================================
+APPLY P1-2 MIGRATION
+====================================================================================================
+
+TARGET: backend_v2\tests\test_layer5_scanners.py
+Direct constructors BEFORE: 0
+Direct constructors AFTER: 0
+
+TARGET: backend_v2\tests\test_layer6_probability.py
+Direct constructors BEFORE: 0
+Direct constructors AFTER: 0
+
+TARGET: backend_v2\tests\test_layer7_signals.py
+Direct constructors BEFORE: 0
+Direct constructors AFTER: 0
+
+====================================================================================================
+AST VALIDATION
+====================================================================================================
+backend_v2\tests\test_layer5_scanners.py: PASS
+backend_v2\tests\test_layer6_probability.py: PASS
+backend_v2\tests\test_layer7_signals.py: PASS
+
+====================================================================================================
+P1-2 STALE CONSTRUCTOR VALIDATION
+====================================================================================================
+
+backend_v2\tests\test_layer5_scanners.py
+  PASS — no direct Layer 5/6/7 constructors
+
+backend_v2\tests\test_layer6_probability.py
+  PASS — no direct Layer 5/6/7 constructors
+
+backend_v2\tests\test_layer7_signals.py
+  PASS — no direct Layer 5/6/7 constructors
+
+====================================================================================================
+TARGETED P1-2 PYTEST
+====================================================================================================
+
+COMMAND:
+C:\Users\Romala\algo_trading_v2\venv\Scripts\python.exe -m pytest -vv -s C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer5_scanners.py C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+
+pytest return code: 1
+
+====================================================================================================
+P1-2 RESULT: FAILED
+====================================================================================================
+
+ERROR: RuntimeError: P1-2 targeted pytest FAILED.
+
+Automatic rollback will now be performed.
+
+====================================================================================================
+ROLLBACK
+====================================================================================================
+RESTORED: backend_v2\tests\test_layer5_scanners.py
+RESTORED: backend_v2\tests\test_layer6_probability.py
+RESTORED: backend_v2\tests\test_layer7_signals.py

@@ -1,0 +1,1309 @@
+
+====================================================================================================
+ROMALA AI TRADING — P3-1 GLOBAL SILENT EXCEPTION CLOSURE
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T13:49:35.327186
+MODE: EVIDENCE-GATED GLOBAL HARDENING
+Production modification: TARGETED EXACT SILENT HANDLERS ONLY
+Test modification: NONE
+EventBus modification: NONE
+Layer 5 modification: NONE
+Layer 6 modification: NONE
+Layer 7 modification: NONE
+
+====================================================================================================
+1. REPOSITORY VALIDATION
+====================================================================================================
+[PASS] Repository exists.
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2
+
+====================================================================================================
+2. REPOSITORY-WIDE EXCEPTION DISCOVERY
+====================================================================================================
+Python files analyzed: 201
+Exception handlers analyzed: 1257
+Syntax-error files: 0
+Exact Exception/pass handlers: 339
+Production exact Exception/pass handlers: 335
+Test exact Exception/pass handlers: 4
+
+====================================================================================================
+3. EXACT SILENT HANDLER INVENTORY
+====================================================================================================
+[PRODUCTION] backend_v2\api\bot_log_service.py:476 logger=False
+[PRODUCTION] backend_v2\api\bot_log_service.py:488 logger=False
+[PRODUCTION] backend_v2\api\broker_status_router.py:143 logger=False
+[PRODUCTION] backend_v2\api\debug_router.py:61 logger=False
+[PRODUCTION] backend_v2\api\debug_router.py:146 logger=False
+[PRODUCTION] backend_v2\api\debug_router.py:172 logger=False
+[PRODUCTION] backend_v2\api\debug_router.py:696 logger=False
+[PRODUCTION] backend_v2\api\debug_router.py:705 logger=False
+[PRODUCTION] backend_v2\api\monitoring_router.py:440 logger=False
+[PRODUCTION] backend_v2\api\monitoring_router.py:623 logger=False
+[PRODUCTION] backend_v2\api\monitoring_router.py:691 logger=False
+[PRODUCTION] backend_v2\api\monitoring_router.py:797 logger=False
+[PRODUCTION] backend_v2\api\monitoring_router.py:329 logger=False
+[PRODUCTION] backend_v2\api\monitoring_router.py:490 logger=False
+[PRODUCTION] backend_v2\api\monitoring_router.py:502 logger=False
+[PRODUCTION] backend_v2\api\websocket_compat.py:443 logger=False
+[PRODUCTION] backend_v2\api\websocket_compat.py:565 logger=False
+[PRODUCTION] backend_v2\api\websocket_compat.py:654 logger=False
+[PRODUCTION] backend_v2\api\websocket_compat.py:721 logger=False
+[PRODUCTION] backend_v2\api\websocket_compat.py:198 logger=False
+[PRODUCTION] backend_v2\api\websocket_compat.py:206 logger=False
+[PRODUCTION] backend_v2\api\websocket_compat.py:601 logger=False
+[PRODUCTION] backend_v2\api\websocket_compat.py:313 logger=False
+[PRODUCTION] backend_v2\api\websocket_compat.py:759 logger=False
+[PRODUCTION] backend_v2\api\websocket_compat.py:624 logger=False
+[PRODUCTION] backend_v2\broker\zerodha\auth.py:72 logger=False
+[PRODUCTION] backend_v2\core\dependencies.py:42 logger=False
+[PRODUCTION] backend_v2\core\engine_trace.py:532 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1561 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1568 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1575 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1582 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1589 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1596 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1603 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1610 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1617 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1624 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1631 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1638 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1645 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1652 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1659 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1666 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1673 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1680 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1687 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1694 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1538 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1546 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py:1554 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1561 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1568 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1575 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1582 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1589 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1596 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1603 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1610 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1617 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1624 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1631 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1638 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1645 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1652 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1659 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1666 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1673 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1680 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1687 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1694 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1538 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1546 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1554 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1561 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1568 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1575 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1582 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1589 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1596 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1603 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1610 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1617 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1624 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1631 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1638 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1645 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1652 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1659 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1666 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1673 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1680 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1687 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1694 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1538 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1546 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1554 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1561 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1568 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1575 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1582 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1589 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1596 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1603 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1610 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1617 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1624 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1631 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1638 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1645 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1652 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1659 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1666 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1673 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1680 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1687 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1694 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1538 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1546 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1554 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1561 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1568 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1575 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1582 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1589 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1596 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1603 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1610 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1617 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1624 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1631 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1638 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1645 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1652 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1659 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1666 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1673 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1680 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1687 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1694 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1538 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1546 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1554 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1558 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1565 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1572 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1579 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1586 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1593 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1600 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1607 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1614 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1621 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1628 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1635 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1642 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1649 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1656 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1663 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1670 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1677 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1684 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1691 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1535 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1543 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py:1551 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1574 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1581 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1588 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1595 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1602 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1609 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1616 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1623 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1630 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1637 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1644 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1651 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1658 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1665 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1672 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1679 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1686 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1693 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1700 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1707 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1551 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1559 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py:1567 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1549 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1556 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1563 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1570 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1577 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1584 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1591 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1598 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1605 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1612 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1619 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1626 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1633 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1640 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1647 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1654 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1661 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1668 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1675 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1682 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1526 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1534 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py:1542 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1549 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1556 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1563 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1570 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1577 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1584 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1591 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1598 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1605 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1612 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1619 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1626 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1633 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1640 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1647 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1654 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1661 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1668 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1675 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1682 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1526 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1534 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py:1542 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1549 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1556 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1563 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1570 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1577 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1584 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1591 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1598 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1605 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1612 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1619 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1626 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1633 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1640 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1647 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1654 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1661 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1668 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1675 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1682 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1526 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1534 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py:1542 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1549 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1556 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1563 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1570 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1577 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1584 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1591 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1598 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1605 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1612 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1619 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1626 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1633 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1640 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1647 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1654 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1661 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1668 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1675 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1682 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1526 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1534 logger=False
+[PRODUCTION] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py:1542 logger=False
+[PRODUCTION] backend_v2\core\pipeline_logger.py:53 logger=False
+[PRODUCTION] backend_v2\core\pipeline_logger.py:108 logger=False
+[PRODUCTION] backend_v2\core\runtime_observability.py:129 logger=False
+[PRODUCTION] backend_v2\launch.py:182 logger=False
+[PRODUCTION] backend_v2\launch.py:468 logger=False
+[PRODUCTION] backend_v2\launch.py:188 logger=False
+[PRODUCTION] backend_v2\launch.py:350 logger=False
+[PRODUCTION] backend_v2\layer0_system\storage_lifecycle_manager.py:61 logger=False
+[PRODUCTION] backend_v2\layer0_system\storage_lifecycle_manager.py:79 logger=False
+[PRODUCTION] backend_v2\layer0_system\storage_lifecycle_manager.py:174 logger=False
+[PRODUCTION] backend_v2\layer14_learning\threshold_optimizer.py:41 logger=False
+[PRODUCTION] backend_v2\layer14_learning\threshold_optimizer.py:48 logger=False
+[PRODUCTION] backend_v2\layer1_market\sub_clean.py:281 logger=False
+[PRODUCTION] backend_v2\layer22_promotion\promotion_manager.py:53 logger=False
+[PRODUCTION] backend_v2\layer22_promotion\promotion_manager.py:66 logger=False
+[PRODUCTION] backend_v2\layer22_promotion\promotion_runtime.py:33 logger=False
+[PRODUCTION] backend_v2\layer22_promotion\promotion_runtime.py:26 logger=False
+[PRODUCTION] backend_v2\layer23_monitoring\monitoring_runtime.py:33 logger=False
+[PRODUCTION] backend_v2\layer2_runtime\shutdown_pipeline.py:33 logger=False
+[PRODUCTION] backend_v2\layer5_scanners\scanner_manager.py:543 logger=False
+[PRODUCTION] backend_v2\layer5_scanners\scanner_manager.py:942 logger=False
+[PRODUCTION] backend_v2\layer5_scanners\scanner_manager.py:674 logger=False
+[PRODUCTION] backend_v2\layer9_execution\broker_router.py:93 logger=False
+[PRODUCTION] backend_v2\market_intelligence\sector_rotation_engine.py:294 logger=False
+[PRODUCTION] backend_v2\market_intelligence\sector_rotation_manager.py:213 logger=False
+[PRODUCTION] backend_v2\services\learning_service.py:171 logger=False
+[PRODUCTION] backend_v2\services\learning_service.py:176 logger=False
+[PRODUCTION] backend_v2\services\market_intelligence_service.py:101 logger=False
+[PRODUCTION] backend_v2\services\opportunities_service.py:150 logger=False
+[PRODUCTION] backend_v2\services\opportunities_service.py:155 logger=False
+[PRODUCTION] backend_v2\services\portfolio_service.py:166 logger=False
+[PRODUCTION] backend_v2\services\portfolio_service.py:171 logger=False
+[TEST] backend_v2\tests\eventbus\conftest.py:48 logger=False
+[TEST] backend_v2\tests\priority6_failure\base_failure_test.py:47 logger=False
+[TEST] backend_v2\tests\priority6_failure\base_failure_test.py:56 logger=False
+[TEST] backend_v2\tests\priority6_failure\failure_injector.py:48 logger=False
+[PRODUCTION] backend_v2\tools\live_engine_verification.py:139 logger=False
+[PRODUCTION] backend_v2\tools\runtime_diagnostics\runtime_candidate_trace.py:202 logger=False
+[PRODUCTION] backend_v2\tools\runtime_diagnostics\runtime_event_bus_inspector.py:96 logger=False
+[PRODUCTION] backend_v2\tools\runtime_diagnostics\runtime_object_graph.py:146 logger=False
+[PRODUCTION] backend_v2\tools\runtime_diagnostics\runtime_runtime_search.py:106 logger=False
+[PRODUCTION] backend_v2\tools\runtime_diagnostics\runtime_source_verification.py:124 logger=False
+[PRODUCTION] backend_v2\tools\runtime_pipeline_diagnostic.py:565 logger=False
+[PRODUCTION] backend_v2\tools\runtime_pipeline_diagnostic.py:866 logger=False
+[PRODUCTION] backend_v2\validation\api_validator.py:71 logger=False
+[PRODUCTION] backend_v2\validation\api_validator.py:76 logger=False
+[PRODUCTION] backend_v2\validation\api_validator.py:86 logger=False
+[PRODUCTION] backend_v2\validation\api_validator.py:91 logger=False
+[PRODUCTION] backend_v2\validation\api_validator.py:220 logger=False
+[PRODUCTION] backend_v2\validation\event_validator.py:227 logger=False
+[PRODUCTION] backend_v2\validation\ownership_validator.py:86 logger=False
+[PRODUCTION] backend_v2\validation\ownership_validator.py:91 logger=False
+[PRODUCTION] backend_v2\validation\ownership_validator.py:101 logger=False
+[PRODUCTION] backend_v2\validation\ownership_validator.py:106 logger=False
+[PRODUCTION] backend_v2\validation\ownership_validator.py:179 logger=False
+[PRODUCTION] backend_v2\validation\runtime_validator.py:92 logger=False
+[PRODUCTION] backend_v2\validation\runtime_validator.py:97 logger=False
+[PRODUCTION] backend_v2\validation\runtime_validator.py:144 logger=False
+
+====================================================================================================
+4. SAFETY GATE
+====================================================================================================
+[PASS] No syntax-error files discovered.
+
+====================================================================================================
+5. TARGETED PRODUCTION REPAIR
+====================================================================================================
+[BACKUP] backend_v2\api\bot_log_service.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\api\bot_log_service.py
+  handlers replaced: 2
+[BACKUP] backend_v2\api\bot_log_service.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\bot_log_service.py
+[BACKUP] backend_v2\api\broker_status_router.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\api\broker_status_router.py
+  handlers replaced: 1
+[BACKUP] backend_v2\api\debug_router.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\api\debug_router.py
+  handlers replaced: 5
+[BACKUP] backend_v2\api\debug_router.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\debug_router.py
+[BACKUP] backend_v2\api\debug_router.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\debug_router.py
+[BACKUP] backend_v2\api\debug_router.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\debug_router.py
+[BACKUP] backend_v2\api\debug_router.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\debug_router.py
+[BACKUP] backend_v2\api\monitoring_router.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\api\monitoring_router.py
+  handlers replaced: 7
+[BACKUP] backend_v2\api\monitoring_router.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\monitoring_router.py
+[BACKUP] backend_v2\api\monitoring_router.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\monitoring_router.py
+[BACKUP] backend_v2\api\monitoring_router.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\monitoring_router.py
+[BACKUP] backend_v2\api\monitoring_router.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\monitoring_router.py
+[BACKUP] backend_v2\api\monitoring_router.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\monitoring_router.py
+[BACKUP] backend_v2\api\monitoring_router.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\monitoring_router.py
+[BACKUP] backend_v2\api\websocket_compat.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\api\websocket_compat.py
+  handlers replaced: 10
+[BACKUP] backend_v2\api\websocket_compat.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\websocket_compat.py
+[BACKUP] backend_v2\api\websocket_compat.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\websocket_compat.py
+[BACKUP] backend_v2\api\websocket_compat.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\websocket_compat.py
+[BACKUP] backend_v2\api\websocket_compat.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\websocket_compat.py
+[BACKUP] backend_v2\api\websocket_compat.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\websocket_compat.py
+[BACKUP] backend_v2\api\websocket_compat.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\websocket_compat.py
+[BACKUP] backend_v2\api\websocket_compat.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\websocket_compat.py
+[BACKUP] backend_v2\api\websocket_compat.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\websocket_compat.py
+[BACKUP] backend_v2\api\websocket_compat.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\api\websocket_compat.py
+[BACKUP] backend_v2\broker\zerodha\auth.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\broker\zerodha\auth.py
+  handlers replaced: 1
+[BACKUP] backend_v2\core\dependencies.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\dependencies.py
+  handlers replaced: 1
+[BACKUP] backend_v2\core\engine_trace.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\engine_trace.py
+  handlers replaced: 1
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+  handlers replaced: 23
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+  handlers replaced: 23
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+  handlers replaced: 23
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+  handlers replaced: 23
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+  handlers replaced: 23
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+  handlers replaced: 23
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\lifecycle.py
+  handlers replaced: 23
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+  handlers replaced: 23
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+  handlers replaced: 23
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+  handlers replaced: 23
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+  handlers replaced: 23
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[BACKUP] backend_v2\core\pipeline_logger.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\pipeline_logger.py
+  handlers replaced: 2
+[BACKUP] backend_v2\core\pipeline_logger.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\core\pipeline_logger.py
+[BACKUP] backend_v2\core\runtime_observability.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\core\runtime_observability.py
+  handlers replaced: 1
+[BACKUP] backend_v2\launch.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\launch.py
+  handlers replaced: 4
+[BACKUP] backend_v2\launch.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\launch.py
+[BACKUP] backend_v2\launch.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\launch.py
+[BACKUP] backend_v2\launch.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\launch.py
+[BACKUP] backend_v2\layer0_system\storage_lifecycle_manager.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\layer0_system\storage_lifecycle_manager.py
+  handlers replaced: 3
+[BACKUP] backend_v2\layer0_system\storage_lifecycle_manager.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\layer0_system\storage_lifecycle_manager.py
+[BACKUP] backend_v2\layer0_system\storage_lifecycle_manager.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\layer0_system\storage_lifecycle_manager.py
+[BACKUP] backend_v2\layer14_learning\threshold_optimizer.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\layer14_learning\threshold_optimizer.py
+  handlers replaced: 2
+[BACKUP] backend_v2\layer14_learning\threshold_optimizer.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\layer14_learning\threshold_optimizer.py
+[BACKUP] backend_v2\layer1_market\sub_clean.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\layer1_market\sub_clean.py
+  handlers replaced: 1
+[BACKUP] backend_v2\layer22_promotion\promotion_manager.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\layer22_promotion\promotion_manager.py
+  handlers replaced: 2
+[BACKUP] backend_v2\layer22_promotion\promotion_manager.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\layer22_promotion\promotion_manager.py
+[BACKUP] backend_v2\layer22_promotion\promotion_runtime.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\layer22_promotion\promotion_runtime.py
+  handlers replaced: 2
+[BACKUP] backend_v2\layer22_promotion\promotion_runtime.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\layer22_promotion\promotion_runtime.py
+[BACKUP] backend_v2\layer23_monitoring\monitoring_runtime.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\layer23_monitoring\monitoring_runtime.py
+  handlers replaced: 1
+[BACKUP] backend_v2\layer2_runtime\shutdown_pipeline.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\layer2_runtime\shutdown_pipeline.py
+  handlers replaced: 1
+[BACKUP] backend_v2\layer5_scanners\scanner_manager.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\layer5_scanners\scanner_manager.py
+  handlers replaced: 3
+[BACKUP] backend_v2\layer5_scanners\scanner_manager.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\layer5_scanners\scanner_manager.py
+[BACKUP] backend_v2\layer5_scanners\scanner_manager.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\layer5_scanners\scanner_manager.py
+[BACKUP] backend_v2\layer9_execution\broker_router.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\layer9_execution\broker_router.py
+  handlers replaced: 1
+[BACKUP] backend_v2\market_intelligence\sector_rotation_engine.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\market_intelligence\sector_rotation_engine.py
+  handlers replaced: 1
+[BACKUP] backend_v2\market_intelligence\sector_rotation_manager.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\market_intelligence\sector_rotation_manager.py
+  handlers replaced: 1
+[BACKUP] backend_v2\services\learning_service.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\services\learning_service.py
+  handlers replaced: 2
+[BACKUP] backend_v2\services\learning_service.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\services\learning_service.py
+[BACKUP] backend_v2\services\market_intelligence_service.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\services\market_intelligence_service.py
+  handlers replaced: 1
+[BACKUP] backend_v2\services\opportunities_service.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\services\opportunities_service.py
+  handlers replaced: 2
+[BACKUP] backend_v2\services\opportunities_service.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\services\opportunities_service.py
+[BACKUP] backend_v2\services\portfolio_service.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\services\portfolio_service.py
+  handlers replaced: 2
+[BACKUP] backend_v2\services\portfolio_service.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\services\portfolio_service.py
+[BACKUP] backend_v2\tools\live_engine_verification.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\tools\live_engine_verification.py
+  handlers replaced: 1
+[BACKUP] backend_v2\tools\runtime_diagnostics\runtime_candidate_trace.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\tools\runtime_diagnostics\runtime_candidate_trace.py
+  handlers replaced: 1
+[BACKUP] backend_v2\tools\runtime_diagnostics\runtime_event_bus_inspector.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\tools\runtime_diagnostics\runtime_event_bus_inspector.py
+  handlers replaced: 1
+[BACKUP] backend_v2\tools\runtime_diagnostics\runtime_object_graph.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\tools\runtime_diagnostics\runtime_object_graph.py
+  handlers replaced: 1
+[BACKUP] backend_v2\tools\runtime_diagnostics\runtime_runtime_search.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\tools\runtime_diagnostics\runtime_runtime_search.py
+  handlers replaced: 1
+[BACKUP] backend_v2\tools\runtime_diagnostics\runtime_source_verification.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\tools\runtime_diagnostics\runtime_source_verification.py
+  handlers replaced: 1
+[BACKUP] backend_v2\tools\runtime_pipeline_diagnostic.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\tools\runtime_pipeline_diagnostic.py
+  handlers replaced: 2
+[BACKUP] backend_v2\tools\runtime_pipeline_diagnostic.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\tools\runtime_pipeline_diagnostic.py
+[BACKUP] backend_v2\validation\api_validator.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\validation\api_validator.py
+  handlers replaced: 5
+[BACKUP] backend_v2\validation\api_validator.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\validation\api_validator.py
+[BACKUP] backend_v2\validation\api_validator.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\validation\api_validator.py
+[BACKUP] backend_v2\validation\api_validator.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\validation\api_validator.py
+[BACKUP] backend_v2\validation\api_validator.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\validation\api_validator.py
+[BACKUP] backend_v2\validation\event_validator.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\validation\event_validator.py
+  handlers replaced: 1
+[BACKUP] backend_v2\validation\ownership_validator.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\validation\ownership_validator.py
+  handlers replaced: 5
+[BACKUP] backend_v2\validation\ownership_validator.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\validation\ownership_validator.py
+[BACKUP] backend_v2\validation\ownership_validator.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\validation\ownership_validator.py
+[BACKUP] backend_v2\validation\ownership_validator.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\validation\ownership_validator.py
+[BACKUP] backend_v2\validation\ownership_validator.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\validation\ownership_validator.py
+[BACKUP] backend_v2\validation\runtime_validator.py.p3_1_global_backup_20260814_134935
+[REPAIRED] backend_v2\validation\runtime_validator.py
+  handlers replaced: 3
+[BACKUP] backend_v2\validation\runtime_validator.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\validation\runtime_validator.py
+[BACKUP] backend_v2\validation\runtime_validator.py.p3_1_global_backup_20260814_134935
+[SKIP] No safe exact replacement generated: backend_v2\validation\runtime_validator.py
+
+====================================================================================================
+6. POST-REPAIR PRODUCTION VERIFICATION
+====================================================================================================
+[PASS] Syntax valid: backend_v2\api\bot_log_service.py
+  POST SHA256=d2dc495aa09d85d3ca678f18b901bd60542c8683045dc61d07347a1483eeb860
+[PASS] Syntax valid: backend_v2\api\broker_status_router.py
+  POST SHA256=d414a27bd26c035ec1825409cf6680af079abb0a59061b0357f886e7dbba6600
+[PASS] Syntax valid: backend_v2\api\debug_router.py
+  POST SHA256=1d1f464626bc44706ca43af2dfb0e68e8278e32a912abd9d0fc298d54a936fe2
+[PASS] Syntax valid: backend_v2\api\monitoring_router.py
+  POST SHA256=953353b12c4b8fd844cb4e9227daff83382aa60ff0689644c5e3eb0e4145f80a
+[PASS] Syntax valid: backend_v2\api\websocket_compat.py
+  POST SHA256=97e36e5db4a45ced36ffccc4ee6af5b377e8d4c8f797102064a48d79cbf98031
+[PASS] Syntax valid: backend_v2\broker\zerodha\auth.py
+  POST SHA256=a051352436fee879c5a444efc399e248a485abcd6d44fa1bb9e821a964e4021f
+[PASS] Syntax valid: backend_v2\core\dependencies.py
+  POST SHA256=d2239d18504df2df2675158dd1cf1803078d60333ebd16534588aa48358d433c
+[PASS] Syntax valid: backend_v2\core\engine_trace.py
+  POST SHA256=db33f3b0f32cdf092b8438a9ee3b55d5d1b4c7a45274953b18731f3e843cd763
+[PASS] Syntax valid: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+  POST SHA256=1f52cd3ada0e30200318a190eae2c746f4d1f82c8b921fb99bb6b6c35069e6f7
+[PASS] Syntax valid: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+  POST SHA256=76afe9a3381001d193e02f0fa660581b2bd0d09d26f0cd8fcac3cb08f07f6842
+[PASS] Syntax valid: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+  POST SHA256=50baad6b6f2576c3cf099b25203824ef7fb83d99b476a73a1255017ee1403cb3
+[PASS] Syntax valid: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+  POST SHA256=8b6ca6506571b9dd9e22f7ed5b561b45dc3f9025e3acab306c37f15255942ce1
+[PASS] Syntax valid: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+  POST SHA256=ba49e380a0c882a471be6bc166cafa4845de4bb1dd40bfaa37362008406d1e89
+[PASS] Syntax valid: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+  POST SHA256=68785e597c4536068163d4ed309ca5cc7b1f7ca835d2b9127f65bc3237b72560
+[PASS] Syntax valid: backend_v2\core\lifecycle.py
+  POST SHA256=4a2eeaa10108c05fdea0010382f02b26d0ed8346267b04d2c7533025777c2475
+[PASS] Syntax valid: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+  POST SHA256=f4e198d3534464fe6b3ec4241de52f4c11094334012d77e02cddea3bedfd57f9
+[PASS] Syntax valid: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+  POST SHA256=f4e198d3534464fe6b3ec4241de52f4c11094334012d77e02cddea3bedfd57f9
+[PASS] Syntax valid: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+  POST SHA256=f4e198d3534464fe6b3ec4241de52f4c11094334012d77e02cddea3bedfd57f9
+[PASS] Syntax valid: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+  POST SHA256=f4e198d3534464fe6b3ec4241de52f4c11094334012d77e02cddea3bedfd57f9
+[PASS] Syntax valid: backend_v2\core\pipeline_logger.py
+  POST SHA256=5757acd2e0159338479a1b85c93bcd23154461a75d1afcbd4f30689086148ea1
+[PASS] Syntax valid: backend_v2\core\runtime_observability.py
+  POST SHA256=963949f65f08df787a01857d8351d0444d9df3bcc850ab71aae75d4efba32592
+[PASS] Syntax valid: backend_v2\launch.py
+  POST SHA256=f0178854e3c4f67a6943221525219ce0a6ade0e9d24782dfc1413f7025a99b6a
+[PASS] Syntax valid: backend_v2\layer0_system\storage_lifecycle_manager.py
+  POST SHA256=8b99c7a9610d2bb46f8c20bd4fe990182ec0cf0161f93a7d783617858ae24490
+[PASS] Syntax valid: backend_v2\layer14_learning\threshold_optimizer.py
+  POST SHA256=d2eeac91dfd95055a1978e0cdf122a0db347216fe2b0c956b1cb8188195ef0d3
+[PASS] Syntax valid: backend_v2\layer1_market\sub_clean.py
+  POST SHA256=c6303735022b21b02eaa70ad3596c8a8c55370abad76949ee69d3bccfac3fc08
+[PASS] Syntax valid: backend_v2\layer22_promotion\promotion_manager.py
+  POST SHA256=8283fff109bd81a9d83fa338d349aae78b99825af13659cc8ac9f1876c4cef8d
+[PASS] Syntax valid: backend_v2\layer22_promotion\promotion_runtime.py
+  POST SHA256=d275ac98ee4dd762d37e6843b32d2b62a0d73ffb9e5969fd775e8e9fcb244651
+[PASS] Syntax valid: backend_v2\layer23_monitoring\monitoring_runtime.py
+  POST SHA256=d96acd2c25498d6223e093cbcbf16ee7516a7d36e3bc2e0c63ec60fc28e03085
+[PASS] Syntax valid: backend_v2\layer2_runtime\shutdown_pipeline.py
+  POST SHA256=25871424aed545b5650bca72ced599125fbff81bd218411ee3e5003a8b0f8c02
+[PASS] Syntax valid: backend_v2\layer5_scanners\scanner_manager.py
+  POST SHA256=62f4546496aa65a095fa22cca0449b40bc6a8298169ad8ce5773bd457ab68d45
+[PASS] Syntax valid: backend_v2\layer9_execution\broker_router.py
+  POST SHA256=9bb8676a34cd3b856a5cf6e96e32c9b98565b61f9c77cc45352c3f1d7245c815
+[PASS] Syntax valid: backend_v2\market_intelligence\sector_rotation_engine.py
+  POST SHA256=a5de827fa9aa13d78157fdf44a963217f2adcf5a2b4f19d6f01cd6419501a674
+[PASS] Syntax valid: backend_v2\market_intelligence\sector_rotation_manager.py
+  POST SHA256=5abd824968a643d2340fae064e4dd2c49ba88ddf456ded6cd84311e9d20e47ea
+[PASS] Syntax valid: backend_v2\services\learning_service.py
+  POST SHA256=f91f3a5451188e351fb5dca9275e69eac400252a53ddba11f464ee82cd5d8111
+[PASS] Syntax valid: backend_v2\services\market_intelligence_service.py
+  POST SHA256=77f131a0bbf413305cc08c5314f534d0d0db8ecc2c50a5f3a10572e427b7e22d
+[PASS] Syntax valid: backend_v2\services\opportunities_service.py
+  POST SHA256=47e547cf77a221c53593bc308fa811878f784fbb2a8911b28e49c75f4f7740fa
+[PASS] Syntax valid: backend_v2\services\portfolio_service.py
+  POST SHA256=1509f61394334100ff79a15ae49ee517f1fea1698e1d99137ea0fa31bbcec69e
+[PASS] Syntax valid: backend_v2\tools\live_engine_verification.py
+  POST SHA256=4b01f4ace84d672ba237cd5ae6c35fa47c24d6f10cc2769a29cc874f4cfd6f75
+[PASS] Syntax valid: backend_v2\tools\runtime_diagnostics\runtime_candidate_trace.py
+  POST SHA256=65931e87c4f4aa2d0984cffddfe2e0228007fb6c4a1a5d2a6d21914904a03386
+[PASS] Syntax valid: backend_v2\tools\runtime_diagnostics\runtime_event_bus_inspector.py
+  POST SHA256=a232d589633640f25d488d8a629d0781b5ef44cb215e38c599b676dc2d947870
+[PASS] Syntax valid: backend_v2\tools\runtime_diagnostics\runtime_object_graph.py
+  POST SHA256=1eab4b1c52f7c9f293a8a5c7b3ca93707ce148a7d6832f0abab90cc9ddfb0d0f
+[PASS] Syntax valid: backend_v2\tools\runtime_diagnostics\runtime_runtime_search.py
+  POST SHA256=1ae8db4eb0e48e733380f05b9bdc1139f27f09de50ac329f0d11e45acda51d6b
+[PASS] Syntax valid: backend_v2\tools\runtime_diagnostics\runtime_source_verification.py
+  POST SHA256=f92edda07a2d95eb2ea04af6558a0a458ef241642f6cdb7321dbecb5db37e8b8
+[PASS] Syntax valid: backend_v2\tools\runtime_pipeline_diagnostic.py
+  POST SHA256=a87f85172f83391f28a2987e8c611c593d79afb7b14687256bb5fb2f8d6dbe77
+[PASS] Syntax valid: backend_v2\validation\api_validator.py
+  POST SHA256=dacfa3ae67f5b66e77397f8808f8b565e2826c178e5c935feaad9d3d2c252097
+[PASS] Syntax valid: backend_v2\validation\event_validator.py
+  POST SHA256=992dabe2a27177423dc19adc4ce7e4536028b855dc46391cbf2630d33c9032a7
+[PASS] Syntax valid: backend_v2\validation\ownership_validator.py
+  POST SHA256=c108149f8ad2e8c20c03d92756487ccd3a560f8ec356b1302a91ece6231e4201
+[PASS] Syntax valid: backend_v2\validation\runtime_validator.py
+  POST SHA256=5ae28c941dc3700fb3121901bc4083817a5bb70dca5c3fb091c35b15ffd6e9f8
+
+====================================================================================================
+7. FINAL EXACT SILENT HANDLER SCAN
+====================================================================================================
+Remaining exact Exception/pass handlers: 4
+Remaining production exact Exception/pass handlers: 0
+Remaining test exact Exception/pass handlers: 4
+[REMAINING] backend_v2\tests\eventbus\conftest.py:48
+[REMAINING] backend_v2\tests\priority6_failure\base_failure_test.py:47
+[REMAINING] backend_v2\tests\priority6_failure\base_failure_test.py:56
+[REMAINING] backend_v2\tests\priority6_failure\failure_injector.py:48
+
+====================================================================================================
+8. SPECIFIC EXCEPTION PRESERVATION
+====================================================================================================
+[PASS] Specific/non-generic handlers discovered: 173
+
+====================================================================================================
+9. TEST INTEGRITY
+====================================================================================================
+[PASS] No test files modified.
+
+====================================================================================================
+10. SCOPE VERIFICATION
+====================================================================================================
+[PASS] Production modification within backend_v2: backend_v2\api\bot_log_service.py
+[PASS] Production modification within backend_v2: backend_v2\api\broker_status_router.py
+[PASS] Production modification within backend_v2: backend_v2\api\debug_router.py
+[PASS] Production modification within backend_v2: backend_v2\api\monitoring_router.py
+[PASS] Production modification within backend_v2: backend_v2\api\websocket_compat.py
+[PASS] Production modification within backend_v2: backend_v2\broker\zerodha\auth.py
+[PASS] Production modification within backend_v2: backend_v2\core\dependencies.py
+[PASS] Production modification within backend_v2: backend_v2\core\engine_trace.py
+[PASS] Production modification within backend_v2: backend_v2\core\lifecycle.B9_2_14_pre_patch_20260812_185755.py
+[PASS] Production modification within backend_v2: backend_v2\core\lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+[PASS] Production modification within backend_v2: backend_v2\core\lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+[PASS] Production modification within backend_v2: backend_v2\core\lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+[PASS] Production modification within backend_v2: backend_v2\core\lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+[PASS] Production modification within backend_v2: backend_v2\core\lifecycle.B9_7_1D_backup_20260812_143035.py
+[PASS] Production modification within backend_v2: backend_v2\core\lifecycle.py
+[PASS] Production modification within backend_v2: backend_v2\core\lifecycle.py.b9_2_1_backup_20260812_115510\lifecycle.py
+[PASS] Production modification within backend_v2: backend_v2\core\lifecycle.py.b9_2_2_backup_20260812_115808\lifecycle.py
+[PASS] Production modification within backend_v2: backend_v2\core\lifecycle.py.b9_2_4_backup_20260812_120319\lifecycle.py
+[PASS] Production modification within backend_v2: backend_v2\core\lifecycle.py.b9_2_backup_20260812_115346\lifecycle.py
+[PASS] Production modification within backend_v2: backend_v2\core\pipeline_logger.py
+[PASS] Production modification within backend_v2: backend_v2\core\runtime_observability.py
+[PASS] Production modification within backend_v2: backend_v2\launch.py
+[PASS] Production modification within backend_v2: backend_v2\layer0_system\storage_lifecycle_manager.py
+[PASS] Production modification within backend_v2: backend_v2\layer14_learning\threshold_optimizer.py
+[PASS] Production modification within backend_v2: backend_v2\layer1_market\sub_clean.py
+[PASS] Production modification within backend_v2: backend_v2\layer22_promotion\promotion_manager.py
+[PASS] Production modification within backend_v2: backend_v2\layer22_promotion\promotion_runtime.py
+[PASS] Production modification within backend_v2: backend_v2\layer23_monitoring\monitoring_runtime.py
+[PASS] Production modification within backend_v2: backend_v2\layer2_runtime\shutdown_pipeline.py
+[PASS] Production modification within backend_v2: backend_v2\layer5_scanners\scanner_manager.py
+[PASS] Production modification within backend_v2: backend_v2\layer9_execution\broker_router.py
+[PASS] Production modification within backend_v2: backend_v2\market_intelligence\sector_rotation_engine.py
+[PASS] Production modification within backend_v2: backend_v2\market_intelligence\sector_rotation_manager.py
+[PASS] Production modification within backend_v2: backend_v2\services\learning_service.py
+[PASS] Production modification within backend_v2: backend_v2\services\market_intelligence_service.py
+[PASS] Production modification within backend_v2: backend_v2\services\opportunities_service.py
+[PASS] Production modification within backend_v2: backend_v2\services\portfolio_service.py
+[PASS] Production modification within backend_v2: backend_v2\tools\live_engine_verification.py
+[PASS] Production modification within backend_v2: backend_v2\tools\runtime_diagnostics\runtime_candidate_trace.py
+[PASS] Production modification within backend_v2: backend_v2\tools\runtime_diagnostics\runtime_event_bus_inspector.py
+[PASS] Production modification within backend_v2: backend_v2\tools\runtime_diagnostics\runtime_object_graph.py
+[PASS] Production modification within backend_v2: backend_v2\tools\runtime_diagnostics\runtime_runtime_search.py
+[PASS] Production modification within backend_v2: backend_v2\tools\runtime_diagnostics\runtime_source_verification.py
+[PASS] Production modification within backend_v2: backend_v2\tools\runtime_pipeline_diagnostic.py
+[PASS] Production modification within backend_v2: backend_v2\validation\api_validator.py
+[PASS] Production modification within backend_v2: backend_v2\validation\event_validator.py
+[PASS] Production modification within backend_v2: backend_v2\validation\ownership_validator.py
+[PASS] Production modification within backend_v2: backend_v2\validation\runtime_validator.py
+
+====================================================================================================
+11. P3-1 GLOBAL CLOSURE DETERMINATION
+====================================================================================================
+[PASS] no_syntax_errors
+[PASS] no_remaining_production_silent_handlers
+[PASS] no_test_modification
+[PASS] modified_files_parse
+
+[CLOSED] P3-1 — SILENT EXCEPTION HANDLING
+
+Closure basis:
+  - Repository-wide exact Exception/pass handlers were identified.
+  - Production exact silent handlers were converted to explicit logger.exception() reporting.
+  - Specific exception handlers were preserved.
+  - Tests were not modified.
+  - Modified production files passed syntax validation.
+  - No exact Exception/pass handlers remain in production backend code.
+
+====================================================================================================
+12. FINAL SUMMARY
+====================================================================================================
+Initial exact Exception/pass handlers: 339
+Initial production exact silent handlers: 335
+Files modified: 48
+Remaining production exact silent handlers: 0
+Remaining test exact silent handlers: 4
+Final status: CLOSED
+
+IMPORTANT:
+This script only treats the exact pattern 'except Exception: pass' as a P3-1 silent handler.
+Specific exception handlers were deliberately preserved and therefore require no automatic conversion.
+Runtime behavioral validation of the modified modules should still be performed separately before production deployment.
+
+====================================================================================================
+13. REPORT
+====================================================================================================

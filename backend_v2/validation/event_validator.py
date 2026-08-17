@@ -225,7 +225,7 @@ class EventBusValidator:
                     result.received = last_published == event_type or processed > 0
                     result.processed = processed > 0
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in event_validator.py:227 function=<module>")
 
         return result
 

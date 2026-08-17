@@ -48,6 +48,25 @@ class ResearchManager:
                     "metrics": experiment.get("metrics"),
                     "benchmark_score": experiment.get("benchmark_score"),
                     "candidate_status": experiment.get("candidate_status"),
+
+                    # ----------------------------------------------------------
+                    # B9 P0-3:
+                    # Layer 21 ExperimentRunner already produces the canonical
+                    # candidate object as experiment["candidate_model"].
+                    #
+                    # Forward that exact object to Layer 22.
+                    #
+                    # DO NOT reconstruct or fabricate candidate metadata here.
+                    # ----------------------------------------------------------
+                    "candidate": experiment.get("candidate_model"),
+
+                    # ----------------------------------------------------------
+                    # B9 P0-3:
+                    # Forward the historical dataset used by the research event.
+                    #
+                    # Layer 22 CanaryEvaluator consumes this for replay.
+                    # ----------------------------------------------------------
+                    "historical_dataset": payload.get("historical_data", []),
                 }
                 self.bus.publish_threadsafe("RESEARCH_COMPLETED_EVENT", completed_event)
             return result

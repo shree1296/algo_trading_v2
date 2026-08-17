@@ -1,0 +1,15 @@
+{
+  "phase": "P3-4.9",
+  "status": "FAILED_AND_RESTORED",
+  "timestamp_utc": "2026-08-14T13:56:05.274213+00:00",
+  "repository": "C:\\Users\\Romala\\algo_trading_v2",
+  "database": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\storage\\predictions.db",
+  "pytest": false,
+  "broker_connected": false,
+  "real_eventbus_used": false,
+  "error": {
+    "type": "RuntimeError",
+    "message": "Manager integration runtime failed.\nSTDOUT:\n\nSTDERR:\nTraceback (most recent call last):\n  File \"<string>\", line 14, in <module>\n  File \"C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer23_monitoring\\__init__.py\", line 3, in <module>\n    from .monitoring_runtime import MonitoringRuntime\n  File \"C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer23_monitoring\\monitoring_runtime.py\", line 2\n    from __future__ import annotations\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: from __future__ imports must occur at the beginning of the file\n"
+  },
+  "database_sha256_after_restore": "79a64364aee142e3c9f8dc07b7b87845b70807d532e2c4d6f0bf36e445c2c40c"
+}

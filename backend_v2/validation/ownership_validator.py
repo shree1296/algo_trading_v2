@@ -84,12 +84,12 @@ class OwnershipValidator:
             try:
                 self._registry = ServiceRegistry()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in ownership_validator.py:86 function=<module>")
         if self._container is None:
             try:
                 self._container = DependencyContainer()
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in ownership_validator.py:91 function=<module>")
 
     def _get_service(self, service_key: str) -> Any | None:
         """Get a service by key from registry or container."""
@@ -99,12 +99,12 @@ class OwnershipValidator:
             try:
                 service = self._registry.get(service_key)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in ownership_validator.py:101 function=<module>")
         if service is None and self._container is not None:
             try:
                 service = self._container.resolve(service_key)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in ownership_validator.py:106 function=<module>")
         return service
 
     def _get_service_name(self, service_key: str) -> str | None:
@@ -177,7 +177,7 @@ class OwnershipValidator:
                             found = True
                             break
                 except Exception:
-                    pass
+                    logger.exception("P3-1: suppressed exception in ownership_validator.py:179 function=<module>")
             if not found:
                 errors.append(
                     f"Backend service class '{service_name}' not found in any registered service"

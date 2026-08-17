@@ -1,3 +1,4 @@
+import logging
 from __future__ import annotations
 
 from threading import RLock
@@ -28,7 +29,7 @@ class PredictionTracker:
                 if bus is not None:
                     bus.publish_threadsafe("PREDICTION_CAPTURED_EVENT", record)
             except Exception:
-                pass
+                logger.exception("P3-1: exception suppressed in track")
 
             return record
 
@@ -36,3 +37,5 @@ class PredictionTracker:
     def get(self, prediction_id: str) -> dict[str, Any] | None:
         with self._lock:
             return self._predictions.get(prediction_id)
+
+logger = logging.getLogger(__name__)

@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 """Read-only runtime observability helpers.
 
 These helpers inspect already-registered runtime objects. They do not create
@@ -127,7 +129,7 @@ def _try_add_dashboard_services(services: dict[str, Any]) -> None:
                 from backend_v2.layer1_market.market_status_service import market_status_service
                 services[name] = market_status_service
         except Exception:
-            pass  # Not available — skip
+            logger.exception("P3-1: suppressed exception in runtime_observability.py:131 function=<module>")
 
 
 def service_registry_snapshot() -> dict[str, Any]:

@@ -1,0 +1,57 @@
+{
+  "phase": "P1-2",
+  "phase_number": 9,
+  "status": "FIXED",
+  "production_modified": false,
+  "test_files_modified": [
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\tests\\test_layer6_probability.py",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\tests\\test_layer7_signals.py"
+  ],
+  "rollback_performed": false,
+  "ast_validation": {
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\tests\\test_layer5_scanners.py": {
+      "status": "PASS"
+    },
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\tests\\test_layer6_probability.py": {
+      "status": "PASS"
+    },
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\tests\\test_layer7_signals.py": {
+      "status": "PASS"
+    }
+  },
+  "migration": {
+    "layer6": {
+      "status": "PASS",
+      "functions_changed": [
+        "test_probability_engine_calculates_probability",
+        "test_probability_manager_publishes_probability_event",
+        "test_dependency_container_providers"
+      ]
+    },
+    "layer7": {
+      "status": "PASS",
+      "functions_changed": [
+        "test_signal_engine_generates_signal",
+        "test_signal_manager_subscribes_and_publishes",
+        "test_dependency_container_providers",
+        "test_dependency_container_providers"
+      ]
+    },
+    "stale_constructors": []
+  },
+  "pytest": {
+    "returncode": 1
+  },
+  "remaining_failures": {
+    "di_guard": [],
+    "lifecycle_status": [
+      "layer6",
+      "layer7"
+    ],
+    "layer7_behavior": [
+      "test_entry_signal_generates_buy",
+      "test_entry_signal_generates_sell"
+    ],
+    "other": []
+  }
+}

@@ -1,0 +1,22 @@
+====================================================================================
+ROMALA AI TRADING — P3-5.3B-R4 INDSTOCKS TOKEN REFRESH
+====================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment  : C:\Users\Romala\algo_trading_v2\.env
+Report file  : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3b_r4_indstocks_token_refresh\P3_5_3B_R4_INDSTOCKS_TOKEN_REFRESH_20260815_121806.txt
+API base URL : https://api.indstocks.com
+====================================================================================
+1. TARGET VALIDATION
+====================================================================================
+[PASS] Project root exists: C:\Users\Romala\algo_trading_v2
+[PASS] .env exists: C:\Users\Romala\algo_trading_v2\.env
+====================================================================================
+2. FRESH TOKEN INPUT
+====================================================================================
+
+Enter the NEW INDstocks access token.
+Input will NOT be displayed.
+Token will NOT be printed.
+Token will NOT be written to this report.
+
+[ABORTED] User interrupted execution.

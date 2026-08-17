@@ -1,0 +1,36 @@
+
+====================================================================================
+ROMALA AI TRADING — P3-5.4A-R2 INDSTOCKS LIVE PRICE STREAM VALIDATION
+====================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment  : C:\Users\Romala\algo_trading_v2\.env
+Report file  : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_4a_r2_indstocks_live_price_stream\P3_5_4A_R2_INDSTOCKS_LIVE_PRICE_STREAM_20260815_125715.txt
+Price WS URL : wss://ws-prices.indstocks.com/api/v1/ws/prices
+Started UTC  : 2026-08-15T12:57:15.957505+00:00
+
+====================================================================================
+1. TARGET VALIDATION
+====================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+
+====================================================================================
+2. TOKEN CONFIGURATION
+====================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN configured.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = c0b74457f8cb
+
+====================================================================================
+3. MARKET SESSION GATE
+====================================================================================
+CURRENT_IST = 2026-08-15T18:27:15.958505+05:30
+MARKET_SESSION = WEEKEND
+[BLOCKED] This script must be run during the live NSE/BSE session.
+[ACTION] Run between approximately 09:15 and 15:30 IST on a trading day.
+[IMPORTANT] No WebSocket connection will be opened during a closed session.
+
+P3-5.4A-R2 STATUS: WAITING_FOR_LIVE_MARKET_SESSION
+Completed UTC : 2026-08-15T12:57:15.958505+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_4a_r2_indstocks_live_price_stream\P3_5_4A_R2_INDSTOCKS_LIVE_PRICE_STREAM_20260815_125715.txt

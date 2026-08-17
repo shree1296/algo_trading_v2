@@ -1,0 +1,12 @@
+{
+  "status": "FAILED",
+  "timestamp": "2026-08-14T14:01:51.332720+00:00",
+  "phase": "P3-4.10",
+  "purpose": "Final P3-4 durable storage regression and forensic closure",
+  "error": {
+    "type": "RuntimeError",
+    "message": "ProductionRepository public contract changed.\nExpected: {'save': ['self', 'namespace', 'payload'], 'list': ['self', 'namespace'], 'get_latest': ['self', 'namespace'], 'activate_model': ['self', 'model_id'], 'rollback': ['self', 'version_id']}\nActual:   {'__init__': ['self'], '_connect': ['self'], '_serialize': ['payload'], '_deserialize': ['payload_json'], '_metadata': ['payload'], 'save': ['self', 'namespace', 'payload'], 'list': ['self', 'namespace'], 'get_latest': ['self', 'namespace'], 'activate_model': ['self', 'model_id'], 'rollback': ['self', 'version_id']}"
+  },
+  "completed_at": "2026-08-14T14:01:51.339722+00:00",
+  "return_code": 1
+}

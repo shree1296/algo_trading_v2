@@ -1,0 +1,335 @@
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[PASS] C:\Users\Romala\algo_trading_v2
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\storage\predictions.db
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\storage\monitoring_repository.py
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+
+====================================================================================================
+2. SOURCE / DATABASE IMMUTABILITY SNAPSHOT
+====================================================================================================
+PRE-TEST SHA256:
+{
+  "production_repository": "2251b1116fee71641791e2bd04be39a7e23addf9e2a3c8eb8072c2e1a9ff6620",
+  "monitoring_repository": "35cb7972277ff8334d2b6df6458da8730feb09554c5c584d5e8fb55b4778556f",
+  "promotion_manager": "8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2",
+  "monitoring_manager": "6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896",
+  "database": "79a64364aee142e3c9f8dc07b7b87845b70807d532e2c4d6f0bf36e445c2c40c"
+}
+
+====================================================================================================
+3. SOURCE STATIC VALIDATION
+====================================================================================================
+[PASS] ProductionRepository compiles.
+[PASS] MonitoringRepository compiles.
+
+====================================================================================================
+4. PRODUCTIONREPOSITORY ROLLBACK SOURCE FORENSICS
+====================================================================================================
+    def rollback(
+        self,
+        version_id: str,
+    ) -> dict[str, Any] | None:
+
+        with self._lock:
+
+            history = self.list(
+                "MODEL_HISTORY"
+            )
+
+            for entry in reversed(history):
+
+                model = entry.get("model")
+
+                if (
+                    model
+                    and model.get("version_id")
+                    == version_id
+                ):
+                    self.save(
+                        "ACTIVE_MODEL",
+                        model,
+                    )
+
+                    self.save(
+                        "ROLLBACK_HISTORY",
+                        {
+                            "action": "rollback",
+                            "version": version_id,
+                        },
+                    )
+
+                    return model
+
+            return None
+
+====================================================================================================
+5. SAVE SOURCE FORENSICS
+====================================================================================================
+    def save(
+        self,
+        namespace: str,
+        payload: dict[str, Any],
+    ) -> dict[str, Any]:
+
+        with self._lock:
+            connection = self._connect()
+
+            try:
+                connection.execute("BEGIN IMMEDIATE")
+
+                row = connection.execute(
+                    """
+                    SELECT COALESCE(MAX(sequence_no), 0) + 1
+                    FROM repository_records
+                    WHERE namespace = ?
+                    """,
+                    (namespace,),
+                ).fetchone()
+
+                sequence_no = int(row[0])
+
+                (
+                    model_id,
+                    version_id,
+                    record_type,
+                ) = self._metadata(payload)
+
+                connection.execute(
+                    """
+                    INSERT INTO repository_records (
+                        namespace,
+                        sequence_no,
+                        created_at,
+                        model_id,
+                        version_id,
+                        record_type,
+                        payload_json
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        namespace,
+                        sequence_no,
+                        datetime.now(
+                            timezone.utc
+                        ).isoformat(),
+                        model_id,
+                        version_id,
+                        record_type,
+                        self._serialize(payload),
+                    ),
+                )
+
+                connection.commit()
+
+                return payload
+
+            except Exception:
+                connection.rollback()
+                raise
+
+            finally:
+                connection.close()
+
+====================================================================================================
+6. INTERNAL SERIALIZATION / METADATA FORENSICS
+====================================================================================================
+    def _serialize(
+        payload: dict[str, Any],
+    ) -> str:
+        return json.dumps(
+            payload,
+            ensure_ascii=False,
+            separators=(",", ":"),
+            default=str,
+        )
+    def _deserialize(
+        payload_json: str,
+    ) -> dict[str, Any]:
+        value = json.loads(payload_json)
+
+        if not isinstance(value, dict):
+            raise ValueError(
+                "repository payload must deserialize to a dict"
+            )
+
+        return value
+    def _metadata(
+        payload: dict[str, Any],
+    ):
+        model_id = payload.get("model_id")
+        version_id = payload.get("version_id")
+        record_type = payload.get("record_type")
+
+        if model_id is not None:
+            model_id = str(model_id)
+
+        if version_id is not None:
+            version_id = str(version_id)
+
+        if record_type is not None:
+            record_type = str(record_type)
+
+        return (
+            model_id,
+            version_id,
+            record_type,
+        )
+    def _connect(self) -> sqlite3.Connection:
+        connection = sqlite3.connect(self._db_path)
+        connection.row_factory = sqlite3.Row
+        return connection
+
+====================================================================================================
+7. CANONICAL DATABASE SAFETY GATE
+====================================================================================================
+[PASS] Canonical repository_records = 0.
+[PASS] Canonical SQLite integrity_check = ok.
+
+====================================================================================================
+8. DISPOSABLE DATABASE PREPARATION
+====================================================================================================
+[PASS] Disposable database created: C:\Users\Romala\AppData\Local\Temp\romala_p3_4_10r5_rd43svw1\predictions_runtime.db
+[PASS] Disposable repository_records starts empty.
+
+====================================================================================================
+9. ENVIRONMENT DATABASE-PATH ISOLATION
+====================================================================================================
+[PASS] ROMALA_REPOSITORY_DB_PATH configured.
+[INFO] Runtime database = C:\Users\Romala\AppData\Local\Temp\romala_p3_4_10r5_rd43svw1\predictions_runtime.db
+
+====================================================================================================
+10. ACTUAL PRODUCTIONREPOSITORY RUNTIME
+====================================================================================================
+[PASS] Actual ProductionRepository instantiated.
+
+====================================================================================================
+11. CONTROLLED SYNTHETIC SAVE
+====================================================================================================
+[PASS] Synthetic repository records saved.
+
+====================================================================================================
+12. EXACT PERSISTED repository_records ROWS
+====================================================================================================
+PERSISTED ROWS:
+[
+  {
+    "id": 1,
+    "namespace": "PRODUCTION_MODELS",
+    "sequence_no": 1,
+    "created_at": "2026-08-14T14:06:50.708389+00:00",
+    "model_id": "P3_4_10R5_MODEL_A",
+    "version_id": "P3_4_10R5_VERSION_A",
+    "record_type": "MODEL",
+    "payload_json": "{\"model_id\":\"P3_4_10R5_MODEL_A\",\"version_id\":\"P3_4_10R5_VERSION_A\",\"record_type\":\"MODEL\",\"payload\":{\"model_id\":\"P3_4_10R5_MODEL_A\",\"version_id\":\"P3_4_10R5_VERSION_A\"}}"
+  },
+  {
+    "id": 2,
+    "namespace": "PRODUCTION_MODELS",
+    "sequence_no": 2,
+    "created_at": "2026-08-14T14:06:50.733389+00:00",
+    "model_id": "P3_4_10R5_MODEL_B",
+    "version_id": "P3_4_10R5_VERSION_B",
+    "record_type": "MODEL",
+    "payload_json": "{\"model_id\":\"P3_4_10R5_MODEL_B\",\"version_id\":\"P3_4_10R5_VERSION_B\",\"record_type\":\"MODEL\",\"payload\":{\"model_id\":\"P3_4_10R5_MODEL_B\",\"version_id\":\"P3_4_10R5_VERSION_B\"}}"
+  }
+]
+
+====================================================================================================
+13. VERSION IDENTIFIER FORENSICS
+====================================================================================================
+PERSISTED VERSION IDS:
+[
+  "P3_4_10R5_VERSION_A",
+  "P3_4_10R5_VERSION_B"
+]
+PERSISTED MODEL IDS:
+[
+  "P3_4_10R5_MODEL_A",
+  "P3_4_10R5_MODEL_B"
+]
+[PASS] Expected version identifier is persisted.
+
+====================================================================================================
+14. GET_LATEST FORENSICS
+====================================================================================================
+GET_LATEST(PRODUCTION_MODELS):
+{
+  "model_id": "P3_4_10R5_MODEL_B",
+  "version_id": "P3_4_10R5_VERSION_B",
+  "record_type": "MODEL",
+  "payload": {
+    "model_id": "P3_4_10R5_MODEL_B",
+    "version_id": "P3_4_10R5_VERSION_B"
+  }
+}
+[PASS] get_latest returned a record.
+
+====================================================================================================
+15. ROLLBACK WITH EXACT PERSISTED VERSION ID
+====================================================================================================
+ROLLBACK RESULT:
+null
+[WARN] rollback() returned None even when given the exact persisted version_id.
+
+====================================================================================================
+16. ROLLBACK_HISTORY FORENSICS
+====================================================================================================
+ROLLBACK_HISTORY ROWS:
+[]
+[WARN] No rollback history was created because rollback() returned None.
+
+====================================================================================================
+17. ROLLBACK BEHAVIOR CLASSIFICATION
+====================================================================================================
+ROLLBACK CLASSIFICATIONS:
+[
+  "VERSION_ID_REFERENCED",
+  "MODEL_HISTORY_NAMESPACE_REFERENCED",
+  "ROLLBACK_HISTORY_NAMESPACE_REFERENCED",
+  "LIST_USED",
+  "EXPLICIT_NONE_PATH_PRESENT"
+]
+
+====================================================================================================
+18. FINAL DISPOSABLE DATABASE STATE
+====================================================================================================
+NAMESPACE COUNTS:
+{
+  "PRODUCTION_MODELS": 2
+}
+
+====================================================================================================
+19. PRODUCTION IMMUTABILITY VERIFICATION
+====================================================================================================
+[PASS] production_repository unchanged.
+[PASS] monitoring_repository unchanged.
+[PASS] promotion_manager unchanged.
+[PASS] monitoring_manager unchanged.
+[PASS] database unchanged.
+
+====================================================================================================
+P3-4.10R5 FORENSIC STATUS
+====================================================================================================
+[WARN] rollback() still returned None.
+[WARN] No source modification performed.
+[WARN] Further implementation correction must be based on the captured rollback contract, not guessed.
+P3-4.10R5 STATUS: ROLLBACK_SEMANTICS_ISOLATED
+PRODUCTION DATABASE REMAINED UNMODIFIED
+PRODUCTION SOURCE REMAINED UNMODIFIED
+
+====================================================================================================
+21. FINAL IMMUTABILITY HASH CHECK
+====================================================================================================
+[PASS] production_repository SHA256 unchanged.
+[PASS] monitoring_repository SHA256 unchanged.
+[PASS] promotion_manager SHA256 unchanged.
+[PASS] monitoring_manager SHA256 unchanged.
+[PASS] database SHA256 unchanged.
+[PASS] Disposable database cleaned up.

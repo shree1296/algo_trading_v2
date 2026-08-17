@@ -1,0 +1,22 @@
+
+==========================================================================================
+ROMALA AI TRADING — P3-5.4A-R6 INDSTOCKS TOKEN SYNCHRONIZATION + REST CLOSURE
+==========================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment : C:\Users\Romala\algo_trading_v2\.env
+API base URL : https://api.indstocks.com
+Started UTC : 2026-08-17T04:36:18.588651+00:00
+Current IST : 2026-08-17T10:06:18.588651+05:30
+
+==========================================================================================
+1. TARGET VALIDATION
+==========================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+
+==========================================================================================
+2. FRESH TOKEN CONFIGURATION
+==========================================================================================
+[FAIL] Dummy token placeholder detected.
+[ACTION] Replace NEW_TOKEN locally.
+[ACTION] Do NOT paste the token into ChatGPT.

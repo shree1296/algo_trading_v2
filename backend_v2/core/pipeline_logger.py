@@ -51,7 +51,7 @@ class PipelineLogger:
                 return
             cls._seen_keys.add(key)
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in pipeline_logger.py:53 function=<module>")
         cls.records.append(rec)
         try:
             logger.info(json.dumps(rec, default=str))
@@ -107,7 +107,7 @@ def _subscribe_mappings() -> None:
             event_bus.subscribe(src, callback)
         except Exception:
             # event_bus may not be ready during import in some tests; ignore
-            pass
+            logger.exception("P3-1: suppressed exception in pipeline_logger.py:108 function=<module>")
 
 
 def resubscribe_mappings() -> None:

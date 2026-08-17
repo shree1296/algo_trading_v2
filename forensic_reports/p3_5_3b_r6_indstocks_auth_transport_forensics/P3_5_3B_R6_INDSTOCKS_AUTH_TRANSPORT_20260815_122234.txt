@@ -1,0 +1,128 @@
+====================================================================================
+ROMALA AI TRADING — P3-5.3B-R6 INDSTOCKS AUTH TRANSPORT FORENSICS
+====================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment  : C:\Users\Romala\algo_trading_v2\.env
+Report file  : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3b_r6_indstocks_auth_transport_forensics\P3_5_3B_R6_INDSTOCKS_AUTH_TRANSPORT_20260815_122234.txt
+API base URL : https://api.indstocks.com
+Started UTC  : 2026-08-15T06:52:34.354654+00:00
+====================================================================================
+1. TARGET VALIDATION
+====================================================================================
+[PASS] Project root exists: C:\Users\Romala\algo_trading_v2
+[PASS] .env exists: C:\Users\Romala\algo_trading_v2\.env
+====================================================================================
+2. TOKEN CONFIGURATION
+====================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN loaded.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = c0b74457f8cb
+====================================================================================
+3. JWT EXPIRY FORENSICS
+====================================================================================
+iss = indmoney
+clientID = 64JDB
+partnerID = 18394
+tokenID = PRESENT
+iat = 1786776717
+exp = 1786843800
+CURRENT_EPOCH = 1786776754
+TOKEN_EXPIRY_UTC = 2026-08-16T01:30:00+00:00
+SECONDS_UNTIL_EXPIRY = 67046
+[PASS] JWT is currently valid.
+====================================================================================
+4. OFFICIAL AUTHORIZATION TRANSPORT
+====================================================================================
+[PASS] Authorization header will use the raw access token.
+[PASS] 'Bearer ' prefix is NOT used.
+[PASS] API-Version: v1 included.
+====================================================================================
+5. READ-ONLY SAFETY BOUNDARY
+====================================================================================
+[PASS] GET requests only.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No WebSocket.
+[PASS] No database access.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] Zerodha untouched.
+====================================================================================
+PROFILE GET /user/profile
+====================================================================================
+HTTP_STATUS = 200
+LATENCY_MS = 491.86
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 307
+CLASSIFICATION = SUCCESS
+[PASS] Endpoint returned HTTP 200.
+====================================================================================
+FUNDS GET /funds
+====================================================================================
+HTTP_STATUS = 200
+LATENCY_MS = 450.32
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 345
+CLASSIFICATION = SUCCESS
+[PASS] Endpoint returned HTTP 200.
+====================================================================================
+EQUITY INSTRUMENT MASTER GET /market/instruments?source=equity
+====================================================================================
+HTTP_STATUS = 200
+LATENCY_MS = 1544.31
+CONTENT_TYPE = text/csv
+RESPONSE_BYTES = 2194551
+CLASSIFICATION = SUCCESS
+[PASS] Endpoint returned HTTP 200.
+====================================================================================
+F&O INSTRUMENT MASTER GET /market/instruments?source=fno
+====================================================================================
+HTTP_STATUS = 200
+LATENCY_MS = 4067.93
+CONTENT_TYPE = text/csv
+RESPONSE_BYTES = 10359128
+CLASSIFICATION = SUCCESS
+[PASS] Endpoint returned HTTP 200.
+====================================================================================
+INDEX INSTRUMENT MASTER GET /market/instruments?source=index
+====================================================================================
+HTTP_STATUS = 200
+LATENCY_MS = 420.76
+CONTENT_TYPE = text/csv
+RESPONSE_BYTES = 3766
+CLASSIFICATION = SUCCESS
+[PASS] Endpoint returned HTTP 200.
+====================================================================================
+11. FINAL CLASSIFICATION
+====================================================================================
+[PASS] /user/profile
+[PASS] /funds
+[PASS] source=equity
+[PASS] source=fno
+[PASS] source=index
+
+TRADING REQUIREMENT COVERAGE
+[TARGET] Cash equity / stocks
+[TARGET] Stock options — CE / PE
+[TARGET] Index options — CE / PE
+[BLOCKED] Live order execution
+[BLOCKED] Layer 9 broker routing
+[BLOCKED] Order WebSocket
+====================================================================================
+12. NEXT-STEP DECISION
+====================================================================================
+[PASS] Authentication transport verified.
+[PASS] Equity instrument access verified.
+[PASS] F&O instrument access verified.
+[PASS] Index instrument access verified.
+[PASS] Stock-option instrument data prerequisite verified.
+[PASS] Index-option instrument data prerequisite verified.
+[PASS] No trading operation performed.
+P3-5.3B-R6 STATUS: COMPLETE
+NEXT: P3-5.3C SECURITY_ID RESOLVER
+====================================================================================
+Completed UTC : 2026-08-15T06:52:41.344783+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3b_r6_indstocks_auth_transport_forensics\P3_5_3B_R6_INDSTOCKS_AUTH_TRANSPORT_20260815_122234.txt

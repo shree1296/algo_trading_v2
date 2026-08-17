@@ -1,0 +1,87 @@
+====================================================================================================
+ROMALA AI TRADING — P3-4 PROMOTION MANAGER IMPORT-BARRIER REPAIR
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T13:25:21.194159+00:00
+MODE: EVIDENCE-GATED TARGETED PRODUCTION REPAIR
+Production modification: TARGETED ONLY
+Test modification: NONE
+Pytest execution: NONE
+Broker: NOT CONNECTED
+EventBus: NOT USED
+Layer 5 modification: NONE
+Layer 6 modification: NONE
+Layer 7 modification: NONE
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[PASS] Repository exists: C:\Users\Romala\algo_trading_v2
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+
+====================================================================================================
+2. PRE-FIX PRODUCTION HASH
+====================================================================================================
+promotion_manager.py PRE SHA256=8283fff109bd81a9d83fa338d349aae78b99825af13659cc8ac9f1876c4cef8d
+
+====================================================================================================
+3. EXACT SOURCE DEFECT VALIDATION
+====================================================================================================
+[FOUND] Future import: line 2
+         from __future__ import annotations
+[PASS] Exact known defect confirmed:
+       line 1 = import logging
+       line 2 = from __future__ import annotations
+
+====================================================================================================
+4. PRE-FIX PYTHON COMPILE PROOF
+====================================================================================================
+[PASS] Pre-fix source fails compilation as expected.
+SyntaxError: from __future__ imports must occur at the beginning of the file (promotion_manager.py, line 2)
+Line: 2
+Offset: 1
+Source: from __future__ import annotations
+
+====================================================================================================
+5. CREATE BYTE-IDENTICAL PRODUCTION BACKUP
+====================================================================================================
+[BACKUP] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py.p3_4_future_import_backup_20260814_185521
+Backup SHA256=8283fff109bd81a9d83fa338d349aae78b99825af13659cc8ac9f1876c4cef8d
+[PASS] Backup exactly matches pre-fix production.
+
+====================================================================================================
+6. TARGETED FUTURE-IMPORT REPAIR
+====================================================================================================
+Exact defective sequence occurrences=1
+
+====================================================================================================
+7. POST-FIX COMPILE VALIDATION BEFORE WRITE
+====================================================================================================
+[PASS] Corrected source compiles successfully.
+
+====================================================================================================
+8. WRITE TARGETED PRODUCTION CHANGE
+====================================================================================================
+[PASS] promotion_manager.py updated.
+POST SHA256=8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2
+[PASS] Production file changed.
+
+====================================================================================================
+9. POST-WRITE SOURCE VERIFICATION
+====================================================================================================
+LINE 1: from __future__ import annotations
+LINE 2: import logging
+[PASS] Future import now precedes normal imports.
+
+====================================================================================================
+10. AST PARSE VALIDATION
+====================================================================================================
+[PASS] promotion_manager.py parses successfully.
+
+====================================================================================================
+11. REAL LAYER 22 IMPORT VALIDATION
+====================================================================================================
+[FAIL] Layer 22 package import failed after repair.
+SyntaxError: from __future__ imports must occur at the beginning of the file (promotion_runtime.py, line 2)
+[IMPORTANT] Import barrier is repaired, but Layer 22 has another import/runtime dependency issue.
+[ACTION] Do not proceed to persistence testing yet.

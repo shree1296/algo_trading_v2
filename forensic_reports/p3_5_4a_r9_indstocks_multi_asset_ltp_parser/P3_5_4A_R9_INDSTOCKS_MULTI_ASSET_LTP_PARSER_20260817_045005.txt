@@ -1,0 +1,113 @@
+
+==========================================================================================
+ROMALA AI TRADING — P3-5.4A-R9 INDSTOCKS MULTI-ASSET LTP PARSER VALIDATION
+==========================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment : C:\Users\Romala\algo_trading_v2\.env
+Price WS URL : wss://ws-prices.indstocks.com/api/v1/ws/prices
+Started UTC : 2026-08-17T04:50:05.794533+00:00
+
+==========================================================================================
+1. TARGET VALIDATION
+==========================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+
+==========================================================================================
+2. TOKEN CONFIGURATION
+==========================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN loaded.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = 9cec5c2ccf58
+
+==========================================================================================
+3. MARKET SESSION
+==========================================================================================
+CURRENT_IST = 2026-08-17T10:20:05.796531+05:30
+MARKET_SESSION = OPEN
+[PASS] Live market session confirmed.
+
+==========================================================================================
+4. READ-ONLY SAFETY BOUNDARY
+==========================================================================================
+[PASS] Only price WebSocket.
+[PASS] No order WebSocket.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No order payload.
+[PASS] No order operation.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] No repository.
+[PASS] No production broker adapter.
+[PASS] Zerodha untouched.
+[PASS] Production source untouched.
+
+==========================================================================================
+5. REST LTP AUTHORIZATION CONTROL
+==========================================================================================
+HTTP_STATUS = 200
+LATENCY_MS = 491.06
+[PASS] REST LTP control succeeded.
+
+==========================================================================================
+6. MULTI-ASSET CONTROLLED BASKET
+==========================================================================================
+TARGET_COUNT = 10
+NSE_RELIANCE = NSE:2885 [EQUITY]
+BSE_RELIANCE = BSE:500325 [EQUITY]
+STOCK_OPTION_CE = NFO:146023 [STOCK_OPTION]
+STOCK_OPTION_PE = NFO:44640 [STOCK_OPTION]
+NIFTY_OPTION_CE = NFO:61047 [INDEX_OPTION]
+NIFTY_OPTION_PE = NFO:46890 [INDEX_OPTION]
+BANKNIFTY_OPTION_CE = NFO:59298 [INDEX_OPTION]
+BANKNIFTY_OPTION_PE = NFO:70540 [INDEX_OPTION]
+NIFTY_50_INDEX = NIDX:40000001 [INDEX]
+BANK_NIFTY_INDEX = NIDX:40000003 [INDEX]
+
+==========================================================================================
+7. INDIVIDUAL MULTI-ASSET LTP STREAM TESTS
+==========================================================================================
+
+==========================================================================================
+TEST — NSE_RELIANCE — LTP
+==========================================================================================
+INSTRUMENT = NSE:2885
+MODE = ltp
+HANDSHAKE_LATENCY_MS = 311.17
+[PASS] Price WebSocket connection established.
+SUBSCRIBE_REQUEST = {"action":"subscribe","mode":"ltp","instruments":["NSE:2885"]}
+[PASS] Subscription message sent.
+[PASS] Unsubscribe message sent.
+[PASS] WebSocket closed.
+
+==========================================================================================
+TEST — BSE_RELIANCE — LTP
+==========================================================================================
+INSTRUMENT = BSE:500325
+MODE = ltp
+HANDSHAKE_LATENCY_MS = 242.03
+[PASS] Price WebSocket connection established.
+SUBSCRIBE_REQUEST = {"action":"subscribe","mode":"ltp","instruments":["BSE:500325"]}
+[PASS] Subscription message sent.
+[PASS] Unsubscribe message sent.
+[PASS] WebSocket closed.
+
+==========================================================================================
+TEST — STOCK_OPTION_CE — LTP
+==========================================================================================
+INSTRUMENT = NFO:146023
+MODE = ltp
+HANDSHAKE_LATENCY_MS = 256.89
+[PASS] Price WebSocket connection established.
+SUBSCRIBE_REQUEST = {"action":"subscribe","mode":"ltp","instruments":["NFO:146023"]}
+[PASS] Subscription message sent.
+[PASS] WebSocket closed.
+
+[WARN] Test interrupted by user.
+Partial forensic results have been retained.

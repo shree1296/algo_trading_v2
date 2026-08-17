@@ -1,0 +1,116 @@
+
+====================================================================================================
+ROMALA AI TRADING — P3-4 CORRECTED RESTART FORENSIC
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T13:24:08.788604+00:00
+MODE: READ-ONLY EVIDENCE-GATED RUNTIME FORENSIC
+Production modification: NONE
+Test modification: NONE
+Pytest execution: NONE
+Broker connection: NONE
+EventBus modification: NONE
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\storage\monitoring_repository.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer15_governance\model_registry.py
+
+====================================================================================================
+2. DIRECT PYTHON COMPILE TEST
+====================================================================================================
+RETURN CODE: 1
+STDOUT:
+TARGET: C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+SOURCE_LENGTH: 3616
+COMPILE_RESULT: FAIL
+SYNTAX_ERROR: from __future__ imports must occur at the beginning of the file (promotion_manager.py, line 2)
+LINE: 2
+OFFSET: 1
+SOURCE_LINE: from __future__ import annotations
+STDERR:
+Traceback (most recent call last):
+  File "<string>", line 17, in <module>
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py", line 2
+    from __future__ import annotations
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: from __future__ imports must occur at the beginning of the file
+
+====================================================================================================
+3. PROMOTION_MANAGER PHYSICAL SOURCE PROOF
+====================================================================================================
+001: import logging
+002: from __future__ import annotations
+003: 
+004: from threading import RLock
+005: from typing import Any
+006: 
+007: logger = logging.getLogger(__name__)
+008: MODEL_PROMOTED_EVENT = "MODEL_PROMOTED_EVENT"
+009: MODEL_ROLLBACK_EVENT = "MODEL_ROLLBACK_EVENT"
+010: RESEARCH_COMPLETED_EVENT = "RESEARCH_COMPLETED_EVENT"
+011: 
+012: 
+013: class PromotionManager:
+014:     """Orchestrates validation, canary, activation and publishing of promotion events."""
+015: 
+016:     def __init__(self, repository, event_bus, engine, validator, canary) -> None:
+017:         self._lock = RLock()
+018:         self._repo = repository
+019:         self._event_bus = event_bus
+020:         self._engine = engine
+021:         self._validator = validator
+022:         self._canary = canary
+023: 
+024:     def handle_research_completed(self, event_payload: dict[str, Any]) -> None:
+025:         candidate = event_payload.get("candidate")
+026:         if not candidate:
+027:             return
+028:         # Persist raw event
+029:         self._repo.save("PRODUCTION_EVENTS", {"event": RESEARCH_COMPLETED_EVENT, "payload": event_payload})
+030:         # Run validation
+031:         # require a minimal benchmark threshold for promotion (local policy)
+032:         validation = self._validator.validate(candidate, threshold=0.5, required_schema={})
+033:         self._repo.save("VALIDATION_RESULTS", {"model_id": candidate.get("model_id"), "result": validation})
+034:         if not validation.get("ok"):
+035:             # publish rejection as no-op (no external event besides logs)
+036:             return
+037:         # Run canary
+038:         historical = event_payload.get("historical_dataset", [])
+039:         canary_res = self._canary.run_replay(candidate, historical)
+040:         active = self._repo.get_latest("ACTIVE_MODEL") or {"summary": {"samples": len(historical)}}
+
+Future import occurrences: 1
+Future import line 2: from __future__ import annotations
+
+====================================================================================================
+4. REAL LAYER 22 PACKAGE IMPORT TEST
+====================================================================================================
+RETURN CODE: 1
+STDOUT:
+Attempting actual Layer 22 import...
+STDERR:
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\__init__.py", line 2, in <module>
+    from .promotion_manager import PromotionManager
+  File "C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py", line 2
+    from __future__ import annotations
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: from __future__ imports must occur at the beginning of the file
+
+====================================================================================================
+5. P3-4 RUNTIME PROBE GATE
+====================================================================================================
+[BLOCKED] Restart survivability test was NOT executed.
+[REASON] Layer 22 cannot currently be reliably compiled/imported.
+[IMPORTANT] This does NOT prove P3-4 persistence is false or true.
+[IMPORTANT] It proves only that the runtime survivability experiment is currently blocked.
+[ACTION] The import barrier must be independently resolved/verified before persistence can be tested.
+Production modification: NONE
+The script intentionally did NOT modify promotion_manager.py.
+FINAL STATUS: P3-4 RUNTIME TEST BLOCKED BY IMPORT BARRIER
+REPORT: C:\Users\Romala\algo_trading_v2\forensic_reports\P3_4_CORRECTED_RESTART_FORENSIC_20260814_185408.txt

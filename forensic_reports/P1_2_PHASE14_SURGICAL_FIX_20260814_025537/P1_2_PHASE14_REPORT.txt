@@ -1,0 +1,294 @@
+====================================================================================================
+ROMALA AI TRADING — P1-2 PHASE 14
+SURGICAL CURRENT-API + ENTRY-CONTRACT TEST FIX
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Scope: P1-2 ONLY
+P1-3 excluded.
+Production modification: NONE
+[FOUND] backend_v2\tests\test_layer5_scanners.py
+[FOUND] backend_v2\tests\test_layer6_probability.py
+[FOUND] backend_v2\tests\test_layer7_signals.py
+[FOUND] backend_v2\tests\test_eventbus_integrity.py
+[FOUND] backend_v2\layer6_probability\probability_engine.py
+[FOUND] backend_v2\layer7_signals\entry_signal.py
+[BACKUP] backend_v2\tests\test_layer6_probability.py
+[BACKUP] backend_v2\tests\test_layer7_signals.py
+
+====================================================================================================
+LAYER 6 CURRENT PRODUCTION API
+====================================================================================================
+FOUND: ProbabilityEngine.score_candidate() line 106
+    def score_candidate(self, payload: dict[str, Any]) -> dict[str, Any]:
+        """Score candidate with enhanced specialist models.
+
+        Process:
+            1. Detect pattern type from Layer 5 metadata
+            2. Run ScoringEngine baseline (ensemble)
+            3. Use specialist model for pattern‑specific probability
+            4. Apply risk‑adjusted discount
+            5. Apply regime‑aware adjustment
+            6. Apply multi‑pattern confidence boost
+            7. Apply edge case adjustments
+            8. Compute final confidence
+            9. Compute Brain Score for Layer 7 gate
+        """
+        # ── 1. Detect pattern type ──────────────────────────────────
+        patterns = (payload.get("metadata") or {}).get("patterns", [])
+        pattern_type = detect_pattern_type(patterns)
+
+        # ── FIX 2: Warm‑up detection ──────────────────────────────
+        feature_metadata = payload.get("feature_metadata", {})
+        feature_state = feature_metadata.get("feature_state", "READY")  # default to READY
+        if feature_state != "READY":
+            return {
+                "event_type": "PROBABILITY_UPDATED_EVENT",
+                "symbol": payload.get("symbol", "UNKNOWN"),
+                "probability": None,
+                "win_probability": None,
+                "loss_probability": None,
+                "confidence": None,
+                "brain_score": None,
+                "status": "WARMING_UP",
+                "metadata": {
+                    "feature_state": feature_state,
+                    "reason": "Layer4 feature history not ready",
+                    "history_status": feature_metadata.get("history_status"),
+                    "feature_available": feature_metadata.get("feature_available"),
+                },
+            }
+
+        # ── 2. Baseline scoring ────────────────────────────────────
+        scoring_result = self.scoring_engine.score(payload)
+
+        # ── 3. Specialist model ─────────────────────────────────────
+        specialist_model = self.registry.get_specialist(pattern_type)
+        specialist_result = specialist_model.compute(payload, baseline=scoring_result)
+        base_probability = specialist_result["probability"]
+
+        # ── 4. Risk adjustment ─────────────────────────────────────
+        adjusted_prob, risk_discount = self._apply_risk_adjustment(payload, base_probability)
+
+        # ── 5. Regime adjustment ───────────────────────────────────
+        adjusted_prob, regime_adjustment = self._apply_regime_adjustment(payload, pattern_type, adjusted_prob)
+
+        # ── 6. Pattern boost ───────────────────────────────────────
+        # Capture pre‑boost probability for accurate boost calculation
+        pre_boost_prob = adjusted_prob
+        adjusted_prob, boost_type = self._apply_pattern_boost(payload, adjusted_prob)
+        pattern_boost_pct = (
+            (adjusted_prob / pre_boost_prob - 1.0) * 100
+            if pre_boost_prob > 0
+            else 0.0
+        )
+
+        # ── 7. Edge cases ──────────────────────────────────────────
+        adjusted_prob = self._apply_edge_cases(payload, adjusted_prob)
+
+        # ── 8. Clamp ───────────────────────────────────────────────
+        adjusted_prob = min(self.CLAMP_MAX, max(self.CLAMP_MIN, adjusted_prob))
+
+        # ── 9. Confidence ───────────────────────────────────────────
+        confidence = self.confidence_engine.compute_confidence(payload, adjusted_prob)
+
+        # ── FIX 1: Extract availability with fallback ──────────────
+        availability = feature_metadata.get(
+            "feature_available",
+            feature_metadata.get("_availability", {})
+        )
+
+        # ── 10. Brain Score ─────────────────────────────────────────
+        brain_score = self.brain_score_engine.compute(
+            payload, probability=adjusted_prob, confidence=confidence
+        )
+
+        # ── 11. Build result with upstream context ──────────────────
+        symbol = payload.get("symbol") or "UNKNOWN"
+        prediction = Prediction(
+            symbol=symbol,
+            value=adjusted_prob,
+            metadata={
+                "scanner_name": (payload.get("metadata") or {}).get("scanner_name", "unknown"),
+                "probability": adjusted_prob,
+                "confidence": confidence,
+                "brain_score": brain_score,
+                "pattern_type": pattern_type,
+                "specialist_model": specialist_result.get("model", "baseline"),
+                "specialist_weight": specialist_result.get("specialist_weight"),
+                "scoring_models": scoring_result.get("models", []),
+                "scoring_probability": scoring_result.get("probability", 0.0),
+                "risk_discount": round(risk_discount * 100, 1),
+                "regime": regime_adjustment,  # will be overwritten with regime name below
+                "regime_adjustment": round(regime_adjustment * 100, 1),
+                "pattern_boost_type": boost_type,
+                # FIX 3: confidence_boost now reflects only pattern boost
+                "confidence_boost": round(pattern_boost_pct, 1),
+                # ── FIX 3: Propagate feature metadata ──────────────
+                "feature_state": feature_state,
+                "history_status": feature_metadata.get("history_status"),
+                "feature_available": feature_metadata.get("feature_available"),
+                "availability": availability,  # detailed availability for diagnostics
+            },
+        )
+
+        result = {
+            "symbol": prediction.symbol,
+            "win_probability": round(float(adjusted_prob), 2),
+            "loss_probability": round(max(0.0, 100.0 - float(adjusted_prob)), 2),
+            "probability": round(float(adjusted_prob), 2),
+            "confidence": round(float(confidence), 2),
+            "brain_score": brain_score,
+            "metadata": prediction.metadata,
+            "event_type": "PROBABILITY_UPDATED_EVENT",
+            # ── Model lineage for learning / calibration ────────────
+            "specialist_model": specialist_result.get("model", "baseline"),
+            "scoring_models": scoring_result.get("models", []),
+        }
+
+        # ── Propagate upstream context ──────────────────────────────
+        for key in ("candidate_id", "trace_id"):
+            if key in payload:
+                result[key] = payload[key]
+
+        # ── Preserve scanner_score for pipeline lineage comparison ───
+        scanner_score = payload.get("scanner_score")
+        if scanner_score is not None:
+            result["scanner_score"] = scanner_score
+
+        for key in ("underlying_metadata", "feature_metadata"):
+            if key in payload:
+                result[key] = payload[key]
+
+        return result
+
+====================================================================================================
+LAYER 7 CURRENT ENTRY SIGNAL CONTRACT
+====================================================================================================
+FOUND: EntrySignal.evaluate() line 82
+    def evaluate(self, payload: dict[str, Any]) -> Signal:
+        metadata = payload.get("metadata") or {}
+        probability = float(payload.get("win_probability") or payload.get("probability") or 0.0)
+        confidence = float(payload.get("confidence") or 0.0)
+        brain_score = float(payload.get("brain_score") or metadata.get("brain_score") or 0.0)
+        pcr = float(metadata.get("pcr") or 0.0)
+        feature_strength = float(metadata.get("feature_strength") or 0.0)
+        scanner_strength = float(metadata.get("scanner_strength") or 0.0)
+        regime = str(metadata.get("regime") or "NORMAL").upper()
+        expected_rr = float(metadata.get("expected_rr") or metadata.get("rr") or 0.0)
+        symbol = payload.get("symbol") or "UNKNOWN"
+
+        # --- SIDEWAYS regime: no trade ---
+        if regime == "SIDEWAYS":
+            return self._reject(
+                symbol,
+                SignalRule.SIDEWAYS_REGIME,
+                "Market regime is SIDEWAYS — no directional bias",
+            )
+
+        # --- Probability >= 72%, confidence >= 75% gates ---
+        if probability < self.entry_probability_threshold:
+            return self._reject(
+                symbol,
+                SignalRule.PROBABILITY_THRESHOLD,
+                f"Probability {probability:.1f}% below {self.entry_probability_threshold}% threshold",
+            )
+
+        if confidence < self.entry_confidence_threshold:
+            return self._reject(
+                symbol,
+                SignalRule.CONFIDENCE_THRESHOLD,
+                f"Confidence {confidence:.1f}% below {self.entry_confidence_threshold}% threshold",
+            )
+
+        # --- Brain Score gate (market intelligence check) ---
+        if brain_score < self.entry_brain_score_threshold:
+            return self._reject(
+                symbol,
+                SignalRule.BRAIN_SCORE_TOO_LOW,
+                f"Brain score {brain_score:.1f} below {self.entry_brain_score_threshold} minimum — market intelligence insufficient",
+            )
+
+        # --- Risk-reward gate ---
+        min_rr = self.min_rr_threshold
+        if probability < 70.0:
+            min_rr = self.min_rr_for_low_probability
+        elif probability < 80.0:
+            min_rr = self.min_rr_for_medium_probability
+
+        if expected_rr > 0.0 and expected_rr < min_rr:
+            return self._reject(
+                symbol,
+                SignalRule.RISK_REWARD_RATIO,
+                f"Expected RR {expected_rr:.1f} below {min_rr:.1f} minimum for probability {probability:.1f}%",
+                strength=max(0.0, min(1.0, (probability + confidence) / 200.0)),
+            )
+
+        # --- Directional decisions ---
+        if regime.startswith("MOMENTUM_BEAR") or pcr < self.bear_threshold:
+            return Signal(
+                symbol=symbol,
+                action="SELL",
+                strength=max(0.0, min(1.0, ((confidence + scanner_strength * 100.0) / 200.0))),
+                metadata=self._build_success_metadata(
+                    payload,
+                    "SELL",
+                    f"Bearish alignment — regime={regime}, PCR={pcr:.2f} < {self.bear_threshold}",
+                ),
+            )
+
+        if regime.startswith("MOMENTUM_BULL") or pcr >= self.bull_threshold or (
+            feature_strength >= 0.75 and scanner_strength >= 0.75
+        ):
+            return Signal(
+                symbol=symbol,
+                action="BUY",
+                strength=max(
+                    0.0,
+                    min(
+                        1.0,
+                        ((probability + confidence + feature_strength * 100.0 + scanner_strength * 100.0) / 400.0),
+                    ),
+                ),
+                metadata=self._build_success_metadata(
+                    payload,
+                    "BUY",
+                    f"Bullish alignment — regime={regime}, PCR={pcr:.2f} >= {self.bull_threshold}, "
+                    f"features={feature_strength:.2f}, scanner={scanner_strength:.2f}",
+                ),
+            )
+
+        return self._reject(
+            symbol,
+            SignalRule.SCANNER_SCORE,
+            "No directional bias detected — insufficient bull/bear signals",
+            strength=max(0.0, min(1.0, (probability + confidence) / 200.0)),
+        )
+
+====================================================================================================
+LAYER 6 SURGICAL API FIX
+====================================================================================================
+calculate_probability() test call occurrences: 1
+[REPLACED] ProbabilityEngine.calculate_probability() -> score_candidate()
+[AST PASS] backend_v2\tests\test_layer6_probability.py
+
+[PROBE] ENTRY_SIGNAL_MATRIX exit=1
+
+Traceback (most recent call last):
+  File "C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE14_SURGICAL_FIX_20260814_025537\ENTRY_SIGNAL_MATRIX.py", line 4, in <module>
+    from backend_v2.layer7_signals.entry_signal import EntrySignal
+ModuleNotFoundError: No module named 'backend_v2'
+
+====================================================================================================
+P1-2 PHASE 14 FAILED
+====================================================================================================
+RuntimeError: EntrySignal probe failed.
+Production source was NOT intentionally modified.
+
+====================================================================================================
+AUTOMATIC ROLLBACK
+====================================================================================================
+[RESTORED] backend_v2\tests\test_layer6_probability.py
+[RESTORED] backend_v2\tests\test_layer7_signals.py
+[PASS] Production source hashes unchanged.
+[PASS] Production source hashes unchanged after rollback.
+P1-2 remains OPEN.

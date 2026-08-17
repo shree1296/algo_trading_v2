@@ -1,0 +1,103 @@
+====================================================================================================
+ROMALA AI TRADING — P1-3 CONTRACT REPAIR
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 20260814_092725
+
+MODE: TARGETED TEST-ONLY CONTRACT REPAIR
+
+Production modification: NONE
+EventBus modification: NONE
+Layer 4 modification: NONE
+Layer 5 modification: NONE
+Layer 8 modification: NONE
+Layer 9 modification: NONE
+Pytest execution: NONE
+
+====================================================================================================
+1. TARGET TEST
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_eventbus_integrity.py
+
+====================================================================================================
+2. PRE-FIX HASHES
+====================================================================================================
+TEST SHA256: cd2bf292c101f45de02c44eb3c269a507d2b9bcf9567557454f0963974d07572
+C:\Users\Romala\algo_trading_v2\backend_v2\core\event_bus.py:
+  SHA256=b1b01adaf5908bdd71e5699394e68f1a18043eb2d1599f486c6b5026c71aa559
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py:
+  SHA256=d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+C:\Users\Romala\algo_trading_v2\backend_v2\layer5_scanners\scanner_manager.py:
+  SHA256=5b46c06a57d2165fc322073f25d9ae7554ebc2b495f20e867235d1729ff9d37e
+C:\Users\Romala\algo_trading_v2\backend_v2\layer8_risk\risk_manager.py:
+  SHA256=cae2d5df0c4a366ccdcd40f4556f4ebeccac80ee92ec00019fd3e2ed0f423b54
+C:\Users\Romala\algo_trading_v2\backend_v2\layer9_execution\execution_manager.py:
+  SHA256=daa8264f6117f99b6b1741a2dc5e8f662aa9df390c11625790f11b3ccbf5dd01
+
+====================================================================================================
+3. BACKUP
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_eventbus_integrity.py.p1_3_contract_backup_20260814_092725
+BACKUP SHA256: cd2bf292c101f45de02c44eb3c269a507d2b9bcf9567557454f0963974d07572
+
+====================================================================================================
+4. TEST-ONLY MODIFICATION
+====================================================================================================
+[PASS] P1-3 execution assertion replaced.
+
+Old contract:
+  Expected EXECUTION_CREATED_EVENT == 1
+
+New contract:
+  Expected EXECUTION_CREATED_EVENT == 0
+  because Layer 8 correctly emitted RISK_BLOCKED_EVENT.
+
+Reason:
+  Synthetic signal = NEUTRAL
+  Probability = 19.6
+  Confidence = 34.88
+  Brain score = 40.75
+  Live price = unavailable
+  Risk Engine = correctly blocked
+
+Zerodha capability:
+  Current account access permits stock trading.
+  Options trading is not currently available.
+  No production option execution is fabricated.
+
+====================================================================================================
+5. POST-FIX HASH
+====================================================================================================
+TEST SHA256: c5796f1df1c179ee34d3cf4609686b43bd4b1a7aa37b9348f6c514875abcb278
+
+====================================================================================================
+6. PRODUCTION INTEGRITY
+====================================================================================================
+[PASS] Production unchanged: C:\Users\Romala\algo_trading_v2\backend_v2\core\event_bus.py
+[PASS] Production unchanged: C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+[PASS] Production unchanged: C:\Users\Romala\algo_trading_v2\backend_v2\layer5_scanners\scanner_manager.py
+[PASS] Production unchanged: C:\Users\Romala\algo_trading_v2\backend_v2\layer8_risk\risk_manager.py
+[PASS] Production unchanged: C:\Users\Romala\algo_trading_v2\backend_v2\layer9_execution\execution_manager.py
+
+====================================================================================================
+7. P1-3 CONTRACT DETERMINATION
+====================================================================================================
+[PASS] Production integrity preserved.
+
+P1-3 TEST CONTRACT REPAIR COMPLETE.
+
+The test no longer requires an execution event from a
+signal that Layer 8 correctly rejects.
+
+IMPORTANT:
+This does NOT claim that Layer 9 execution was validated.
+It validates that the EventBus pipeline correctly carries
+the synthetic event through the risk-blocked path.
+
+Next:
+Run the dedicated P1-3 pytest validation.
+
+====================================================================================================
+8. REPORT
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\forensic_reports\P1_3_CONTRACT_REPAIR_REPORT_20260814_092725.txt

@@ -1,0 +1,53 @@
+====================================================================================================
+ROMALA AI TRADING — P3-5.3B INDSTOCKS INSTRUMENT RESOLVER
+====================================================================================================
+
+Project root : C:\Users\Romala\algo_trading_v2
+Environment  : C:\Users\Romala\algo_trading_v2\.env
+Report file  : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3b_indstocks_instrument_resolver\P3_5_3B_INDSTOCKS_INSTRUMENT_RESOLVER_20260815_060156.txt
+API endpoint : https://api.indstocks.com/market/instruments
+Source       : fno
+Started UTC  : 2026-08-15T06:01:56.364507+00:00
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[PASS] Project root exists: C:\Users\Romala\algo_trading_v2
+[PASS] .env exists: C:\Users\Romala\algo_trading_v2\.env
+
+====================================================================================================
+2. TOKEN CONFIGURATION
+====================================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN configured.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = 6d95327c0029
+
+====================================================================================================
+3. READ-ONLY SAFETY BOUNDARY
+====================================================================================================
+[PASS] Only GET /market/instruments?source=fno.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No WebSocket.
+[PASS] No broker adapter instantiation.
+[PASS] No predictions.db.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] Zerodha untouched.
+
+====================================================================================================
+4. GET /market/instruments?source=fno
+====================================================================================================
+[INFO] Requesting documented F&O instrument master.
+HTTP_STATUS = 403
+LATENCY_MS = 550.0
+CONTENT_TYPE = application/json; charset=utf-8
+RESPONSE_BYTES = 141
+[FAIL] F&O instrument master returned non-200.
+
+====================================================================================================
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3b_indstocks_instrument_resolver\P3_5_3B_INDSTOCKS_INSTRUMENT_RESOLVER_20260815_060156.txt
+====================================================================================================

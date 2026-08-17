@@ -1,0 +1,202 @@
+====================================================================================================
+ROMALA AI TRADING — P2-1 TEST CONTRACT REPAIR
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 20260814_102259
+
+MODE: TARGETED TEST-ONLY CONTRACT REPAIR
+
+Production modification: NONE
+Layer 4 production modification: NONE
+Layer 5 modification: NONE
+Layer 6 modification: NONE
+Layer 7 modification: NONE
+Pytest execution: NONE
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+
+====================================================================================================
+2. PRE-FIX HASHES
+====================================================================================================
+TEST SHA256: 12770ab184bc1c3f56832826e12db6521806b068cb131e0cfe7c87b10d2fc6bc
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+SHA256=d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+SHA256=e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+SHA256=dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+
+====================================================================================================
+3. LOCATE P2-1 TEST
+====================================================================================================
+[FOUND] test_layer4_insufficient_history_preserves_none_and_exposes_readiness lines 203-242
+
+====================================================================================================
+4. INVALID P2-1 API USAGE CHECK
+====================================================================================================
+[FOUND] Invalid argument: underlying="NIFTY"
+[CONFIRMED] Production build_feature_vector() does not accept underlying.
+
+====================================================================================================
+5. PRODUCTION API CONTRACT
+====================================================================================================
+Actual production parameters:
+  1. symbol
+  2. chain
+  3. market_data
+  4. regime_data
+  5. chain_aggregate
+
+[PASS] Production API contract verified.
+
+====================================================================================================
+6. BACKUP
+====================================================================================================
+[PASS] Backup created: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py.p2_1_api_repair_backup_20260814_102259
+BACKUP SHA256: 12770ab184bc1c3f56832826e12db6521806b068cb131e0cfe7c87b10d2fc6bc
+
+====================================================================================================
+7. TARGETED P2-1 API CONTRACT REPAIR
+====================================================================================================
+[REPLACED] P2-1 invalid API invocation.
+
+OLD:
+        vector = FeatureEngine.build_feature_vector(
+            symbol="P2_1_TEST_SYMBOL",
+            underlying="NIFTY",
+        )
+
+NEW:
+        vector = FeatureEngine.build_feature_vector(
+            symbol="P2_1_TEST_SYMBOL",
+            chain=[
+                {
+                    "strike": 25000,
+                    "ce": {
+                        "ltp": 100.0,
+                        "volume": 0,
+                        "oi": 0,
+                    },
+                    "pe": {
+                        "ltp": 100.0,
+                        "volume": 0,
+                        "oi": 0,
+                    },
+                }
+            ],
+            market_data={
+                "spot": 25000.0,
+            },
+            regime_data={},
+        )
+
+====================================================================================================
+8. PRODUCTION INTEGRITY
+====================================================================================================
+[PASS] Production unchanged: C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+SHA256=d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+[PASS] Production unchanged: C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+SHA256=e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+[PASS] Production unchanged: C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+SHA256=dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+
+====================================================================================================
+9. APPLY TEST-ONLY CHANGE
+====================================================================================================
+PRE-FIX SHA256 : 12770ab184bc1c3f56832826e12db6521806b068cb131e0cfe7c87b10d2fc6bc
+POST-FIX SHA256: 5ebf0f517dbd1e753a2e1d319956f47f5661b7d217e74e0365c8e21ba885494f
+[PASS] Test file changed.
+
+====================================================================================================
+10. POST-FIX TEST SYNTAX VALIDATION
+====================================================================================================
+[PASS] Repaired test file parses successfully.
+
+====================================================================================================
+11. INVALID API ARGUMENT REMOVAL
+====================================================================================================
+[PASS] underlying="NIFTY" removed from P2-1 test.
+
+====================================================================================================
+12. REQUIRED PRODUCTION API ARGUMENTS
+====================================================================================================
+[PASS] symbol="P2_1_TEST_SYMBOL"
+[PASS] chain=
+[PASS] market_data=
+[PASS] regime_data=
+
+====================================================================================================
+13. P2-1 CONTRACT PRESERVATION
+====================================================================================================
+[PASS] assert "history_ready" in vector
+[PASS] assert "feature_state" in vector
+[PASS] assert "feature_available" in vector
+[PASS] assert vector["feature_state"] != "READY"
+[PASS] assert vector["feature_available"] is False
+[PASS] assert vector.get("ema_9") is None
+[PASS] assert vector.get("vwap") is None
+[PASS] assert vector.get("rsi_14") is None
+[PASS] assert vector.get("atr_14") is None
+[PASS] assert vector.get("macd_line") is None
+[PASS] assert vector.get("macd_signal") is None
+[PASS] assert vector.get("macd_hist") is None
+
+====================================================================================================
+14. SCOPE SAFETY
+====================================================================================================
+[PASS] Repair script modified only:
+  C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py
+[PASS] No EventBus modification.
+[PASS] No Layer 4 production modification.
+[PASS] No Layer 5 modification.
+[PASS] No Layer 6 modification.
+[PASS] No Layer 7 modification.
+
+====================================================================================================
+15. UNRELATED FAILURES — INTENTIONALLY NOT MODIFIED
+====================================================================================================
+[INFO] feature_explanation.drivers failure was NOT changed.
+[INFO] Layer 3 -> Layer 4 features.volume failure was NOT changed.
+[REASON] Neither failure is sufficient evidence for a P2-1 production modification.
+[REASON] P2-1 scope is insufficient-history/readiness contract semantics.
+
+====================================================================================================
+16. P2-1 CONTRACT REPAIR DETERMINATION
+====================================================================================================
+[CONFIRMED] Layer 4 production API requires symbol, chain, market_data and regime_data.
+[CONFIRMED] P2-1 test incorrectly supplied underlying instead.
+[PASS] P2-1 test now uses the real production API.
+[PASS] None/warm-up assertions preserved.
+[PASS] history_ready semantics preserved.
+[PASS] feature_state semantics preserved.
+[PASS] feature_available semantics preserved.
+[PASS] No artificial numeric indicator values introduced.
+[PASS] Production Layer 4 untouched.
+[PASS] Repair limited to P2-1 test contract.
+
+IMPORTANT:
+Pytest was NOT executed by this script.
+The next step is dedicated P2-1 pytest validation.
+If pytest still reports the two unrelated failures, do NOT automatically change production code.
+
+====================================================================================================
+17. FINAL HASHES
+====================================================================================================
+TEST PRE-FIX : 12770ab184bc1c3f56832826e12db6521806b068cb131e0cfe7c87b10d2fc6bc
+TEST POST-FIX: 5ebf0f517dbd1e753a2e1d319956f47f5661b7d217e74e0365c8e21ba885494f
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+SHA256=d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+SHA256=e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+SHA256=dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+
+====================================================================================================
+18. REPORT
+====================================================================================================

@@ -1,0 +1,297 @@
+
+====================================================================================
+ROMALA AI TRADING — P3-5.4A CONTROLLED INDSTOCKS PRICE WEBSOCKET CONTRACT VALIDATION
+====================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment  : C:\Users\Romala\algo_trading_v2\.env
+Report file  : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_4a_indstocks_price_websocket_contract\P3_5_4A_INDSTOCKS_PRICE_WEBSOCKET_CONTRACT_20260815_125025.txt
+Price WS URL : wss://ws-prices.indstocks.com/api/v1/ws/prices
+Started UTC  : 2026-08-15T12:50:25.695444+00:00
+
+====================================================================================
+1. TARGET VALIDATION
+====================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+
+====================================================================================
+2. TOKEN CONFIGURATION
+====================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN configured.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = c0b74457f8cb
+
+====================================================================================
+3. READ-ONLY SAFETY BOUNDARY
+====================================================================================
+[PASS] GET instrument master only.
+[PASS] Price WebSocket only.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No order WebSocket.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] No broker adapter instantiation.
+[PASS] Zerodha untouched.
+[PASS] No production source modification.
+[PASS] No order payload.
+[PASS] No order submission.
+
+====================================================================================
+4. DOCUMENTED PRICE WEBSOCKET CONTRACT
+====================================================================================
+ENDPOINT = wss://ws-prices.indstocks.com/api/v1/ws/prices
+AUTHORIZATION = raw access token
+ACTION = subscribe / unsubscribe
+MODE = ltp / quote
+INSTRUMENT FORMAT = SEGMENT:TOKEN
+LTP SUBSCRIBE = {"action":"subscribe","mode":"ltp","instruments":["NSE:2885"]}
+QUOTE SUBSCRIBE = {"action":"subscribe","mode":"quote","instruments":["NSE:2885"]}
+[PASS] Documented contract recorded.
+
+====================================================================================
+5. LIVE INSTRUMENT MASTER
+====================================================================================
+EQUITY HTTP_STATUS = 200
+EQUITY LATENCY_MS = 2326.41
+[PASS] equity master loaded.
+EQUITY ROW_COUNT = 22687
+FNO HTTP_STATUS = 200
+FNO LATENCY_MS = 4135.36
+[PASS] fno master loaded.
+FNO ROW_COUNT = 81614
+INDEX HTTP_STATUS = 200
+INDEX LATENCY_MS = 569.69
+[PASS] index master loaded.
+INDEX ROW_COUNT = 129
+
+====================================================================================
+6. CONTROLLED MARKET-DATA BASKET
+====================================================================================
+CONTROLLED_SYMBOL_COUNT = 13
+
+TARGET = NSE_RELIANCE
+  SOURCE = equity
+  SECURITY_ID = 2885
+  WS_IDENTIFIER = NSE:2885
+  TRADING_SYMBOL = RELIANCE
+  INSTRUMENT_NAME = EQUITY
+  OPTION_TYPE = 
+  EXPIRY = 
+  STRIKE = 0.00000
+  LOT_UNITS = 1
+
+TARGET = BSE_RELIANCE
+  SOURCE = equity
+  SECURITY_ID = 500325
+  WS_IDENTIFIER = BSE:500325
+  TRADING_SYMBOL = RELIANCE
+  INSTRUMENT_NAME = EQUITY
+  OPTION_TYPE = 
+  EXPIRY = 
+  STRIKE = 0.00000
+  LOT_UNITS = 1
+
+TARGET = STOCK_OPTION_CE
+  SOURCE = fno
+  SECURITY_ID = 146023
+  WS_IDENTIFIER = NFO:146023
+  TRADING_SYMBOL = SONACOMS-Aug2026-670-CE
+  INSTRUMENT_NAME = OPTSTK
+  OPTION_TYPE = CE
+  EXPIRY = 25 Aug 2026
+  STRIKE = 670.00000
+  LOT_UNITS = 1225
+
+TARGET = STOCK_OPTION_PE
+  SOURCE = fno
+  SECURITY_ID = 44640
+  WS_IDENTIFIER = NFO:44640
+  TRADING_SYMBOL = KALYANKJIL-Sep2026-630-PE
+  INSTRUMENT_NAME = OPTSTK
+  OPTION_TYPE = PE
+  EXPIRY = 29 Sep 2026
+  STRIKE = 630.00000
+  LOT_UNITS = 1350
+
+TARGET = REST_400_NIFTY_OPTION_CE
+  SOURCE = fno
+  SECURITY_ID = 61047
+  WS_IDENTIFIER = NFO:61047
+  TRADING_SYMBOL = NIFTY-Aug2026-20500-CE
+  INSTRUMENT_NAME = OPTIDX
+  OPTION_TYPE = CE
+  EXPIRY = 25 Aug 2026
+  STRIKE = 20500.00000
+  LOT_UNITS = 65
+
+TARGET = REST_400_NIFTY_OPTION_PE
+  SOURCE = fno
+  SECURITY_ID = 46890
+  WS_IDENTIFIER = NFO:46890
+  TRADING_SYMBOL = NIFTY-Sep2026-21600-PE
+  INSTRUMENT_NAME = OPTIDX
+  OPTION_TYPE = PE
+  EXPIRY = 01 Sep 2026
+  STRIKE = 21600.00000
+  LOT_UNITS = 65
+
+TARGET = REST_400_BANKNIFTY_OPTION_PE
+  SOURCE = fno
+  SECURITY_ID = 70540
+  WS_IDENTIFIER = NFO:70540
+  TRADING_SYMBOL = BANKNIFTY-Sep2026-71600-PE
+  INSTRUMENT_NAME = OPTIDX
+  OPTION_TYPE = PE
+  EXPIRY = 29 Sep 2026
+  STRIKE = 71600.00000
+  LOT_UNITS = 30
+
+TARGET = BANKNIFTY_OPTION_CE
+  SOURCE = fno
+  SECURITY_ID = 59298
+  WS_IDENTIFIER = NFO:59298
+  TRADING_SYMBOL = BANKNIFTY-Aug2026-63400-CE
+  INSTRUMENT_NAME = OPTIDX
+  OPTION_TYPE = CE
+  EXPIRY = 25 Aug 2026
+  STRIKE = 63400.00000
+  LOT_UNITS = 30
+
+TARGET = NIFTY_50_INDEX
+  SOURCE = index
+  SECURITY_ID = 40000001
+  WS_IDENTIFIER = NIDX:40000001
+  TRADING_SYMBOL = 
+  INSTRUMENT_NAME = 
+  OPTION_TYPE = 
+  EXPIRY = 
+  STRIKE = 
+  LOT_UNITS = 
+
+TARGET = BANK_NIFTY_INDEX
+  SOURCE = index
+  SECURITY_ID = 40000003
+  WS_IDENTIFIER = NIDX:40000003
+  TRADING_SYMBOL = 
+  INSTRUMENT_NAME = 
+  OPTION_TYPE = 
+  EXPIRY = 
+  STRIKE = 
+  LOT_UNITS = 
+
+TARGET = ADDITIONAL_STOCK_OPTION_CE
+  SOURCE = fno
+  SECURITY_ID = 81513
+  WS_IDENTIFIER = NFO:81513
+  TRADING_SYMBOL = IDFCFIRSTB-Oct2026-86-CE
+  INSTRUMENT_NAME = OPTSTK
+  OPTION_TYPE = CE
+  EXPIRY = 27 Oct 2026
+  STRIKE = 86.00000
+  LOT_UNITS = 9275
+
+TARGET = ADDITIONAL_INDEX_OPTION_CE
+  SOURCE = fno
+  SECURITY_ID = 62733
+  WS_IDENTIFIER = NFO:62733
+  TRADING_SYMBOL = NIFTY-Aug2026-28850-CE
+  INSTRUMENT_NAME = OPTIDX
+  OPTION_TYPE = CE
+  EXPIRY = 25 Aug 2026
+  STRIKE = 28850.00000
+  LOT_UNITS = 65
+
+TARGET = ADDITIONAL_INDEX_OPTION_PE
+  SOURCE = fno
+  SECURITY_ID = 842730
+  WS_IDENTIFIER = BFO:842730
+  TRADING_SYMBOL = BANKEX-24Sep2026-63200-PE
+  INSTRUMENT_NAME = OPTIDX
+  OPTION_TYPE = PE
+  EXPIRY = 24 Sep 2026
+  STRIKE = 63200.00000
+  LOT_UNITS = 30
+
+====================================================================================
+7. CONTROLLED PRICE WEBSOCKET CONNECTION
+====================================================================================
+[INFO] Opening controlled price WebSocket.
+HTTP/WebSocket HANDSHAKE LATENCY_MS = 657.39
+[PASS] Price WebSocket connection established.
+
+====================================================================================
+8. LTP SUBSCRIPTION
+====================================================================================
+LTP_REQUEST = {"action":"subscribe","mode":"ltp","instruments":["NSE:2885","BSE:500325","NFO:146023","NFO:44640","NFO:61047","NFO:46890","NFO:70540","NFO:59298","NIDX:40000001","NIDX:40000003","NFO:81513","NFO:62733","BFO:842730"]}
+[PASS] LTP subscription message sent.
+
+====================================================================================
+9. CONTROLLED LTP OBSERVATION
+====================================================================================
+TOTAL_MESSAGES_RECEIVED = 0
+MARKET_DATA_MESSAGES = 0
+CONTROL_MESSAGES = 0
+[WARN] No WebSocket messages received during observation window.
+
+====================================================================================
+10. LTP MESSAGE FORENSICS
+====================================================================================
+UNIQUE_STREAM_INSTRUMENTS = 0
+INSTRUMENTS_WITH_LTP = 0
+MESSAGES_WITH_TIMESTAMP = 0
+[WARN] No LTP payload successfully parsed.
+
+====================================================================================
+11. PREVIOUS REST HTTP-400 OPTION FORENSICS
+====================================================================================
+[WARN] NIFTY_OPTION_CE did not produce observed WebSocket data.
+[WARN] NIFTY_OPTION_PE did not produce observed WebSocket data.
+[WARN] BANKNIFTY_OPTION_PE did not produce observed WebSocket data.
+
+====================================================================================
+12. CONTROLLED QUOTE MODE CONTRACT
+====================================================================================
+QUOTE_REQUEST = {"action":"subscribe","mode":"quote","instruments":["NSE:2885","BSE:500325","NFO:146023","NFO:44640","NFO:61047"]}
+[PASS] Quote subscription message sent.
+QUOTE_MESSAGES_RECEIVED = 0
+[WARN] No quote payload received during controlled observation.
+
+====================================================================================
+13. MARKET-DATA MESSAGE SCHEMA
+====================================================================================
+[WARN] No market-data schema available.
+
+====================================================================================
+14. CONTROLLED UNSUBSCRIBE
+====================================================================================
+[PASS] Unsubscribe message sent.
+
+====================================================================================
+15. CONTROLLED CONNECTION CLOSE
+====================================================================================
+[PASS] Price WebSocket closed.
+
+====================================================================================
+16. FINAL P3-5.4A GATE
+====================================================================================
+[PASS] Price WebSocket connection established.
+[WARN] WebSocket message transport not verified.
+[WARN] LTP streaming payload not verified.
+[WARN] Quote streaming payload not verified.
+[PASS] No order operation performed.
+[PASS] No database access.
+[PASS] No Layer 5/6/7/9 execution.
+[PASS] Zerodha untouched.
+[PASS] Production source untouched.
+
+P3-5.4A STATUS: CONNECTION_ONLY
+NEXT: INVESTIGATE WEBSOCKET SUBSCRIPTION/RESPONSE CONTRACT
+
+Completed UTC : 2026-08-15T12:51:06.823719+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_4a_indstocks_price_websocket_contract\P3_5_4A_INDSTOCKS_PRICE_WEBSOCKET_CONTRACT_20260815_125025.txt

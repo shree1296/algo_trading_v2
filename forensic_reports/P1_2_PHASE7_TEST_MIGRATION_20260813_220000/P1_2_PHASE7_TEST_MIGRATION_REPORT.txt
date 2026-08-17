@@ -1,0 +1,76 @@
+====================================================================================================
+ROMALA AI TRADING — P1-2 PHASE 7
+CONTROLLED TEST RUNTIME MIGRATION
+====================================================================================================
+
+Repository: C:\Users\Romala\algo_trading_v2
+Run directory: C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE7_TEST_MIGRATION_20260813_220000
+
+MODE: CONTROLLED TEST-ONLY MODIFICATION
+Production source modification: NONE
+Automatic rollback: ENABLED
+
+====================================================================================================
+PRODUCTION SAFETY CHECK
+====================================================================================================
+[PASS] Protected production paths detected.
+
+Production files that this script is allowed to modify:
+  NONE
+
+====================================================================================================
+TARGET TEST FILE CHECK
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+
+====================================================================================================
+PRE-MIGRATION SYNTAX CHECK
+====================================================================================================
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer5_scanners.py
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py
+[PASS] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+
+====================================================================================================
+TEST BACKUP
+====================================================================================================
+[BACKUP] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py
+         -> C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE7_TEST_MIGRATION_20260813_220000\BACKUPS\test_layer6_probability.py
+[BACKUP] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+         -> C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE7_TEST_MIGRATION_20260813_220000\BACKUPS\test_layer7_signals.py
+
+[PASS] Layer 6/7 tests backed up.
+
+----------------------------------------------------------------------------------------------------
+MIGRATING: C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py
+[MIGRATE] Layer 6 ProbabilityEngine constructors replaced: 1
+[MIGRATE] Layer 6 ProbabilityManager constructors replaced: 1
+[FIXTURE] Added canonical_services fixture to test_probability_manager_publishes_probability_event (line 88).
+[FIXTURE] Added canonical_services fixture to test_probability_engine_calculates_probability (line 73).
+
+[ERROR] Controlled P1-2 migration failed:
+Migration generated invalid Python in C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py: unexpected indent (test_layer6_probability.py, line 74)
+
+====================================================================================================
+AUTOMATIC ROLLBACK
+====================================================================================================
+[RESTORED] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer6_probability.py
+[RESTORED] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer7_signals.py
+
+[PASS] Test rollback completed.
+
+====================================================================================================
+ROLLBACK VERIFICATION
+====================================================================================================
+[PASS] Restored exactly: test_layer6_probability.py
+[PASS] Restored exactly: test_layer7_signals.py
+
+====================================================================================================
+P1-2 PHASE 7 FINAL DECISION
+====================================================================================================
+P1-2 STATUS: OPEN
+
+Reason: controlled test migration failed.
+Reason: Layer 5/6/7 pytest suite failed after migration.
+
+The modified tests will be restored.

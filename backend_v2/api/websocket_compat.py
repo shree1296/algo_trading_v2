@@ -196,7 +196,7 @@ class IndexWebSocketHandler:
             try:
                 ws.close(code=1001)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in websocket_compat.py:198 function=<module>")
         self._connections.clear()
         if self._flush_task is not None and not self._flush_task.done():
             self._flush_task.cancel()
@@ -204,7 +204,7 @@ class IndexWebSocketHandler:
             try:
                 self.event_bus.unsubscribe("OPTION_CHAIN_UPDATED_EVENT", self._option_chain_callback)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in websocket_compat.py:206 function=<module>")
             self._option_chain_callback = None
 
     async def _flush_loop(self) -> None:
@@ -311,7 +311,7 @@ class IndexWebSocketHandler:
                 try:
                     self.event_bus.unsubscribe("OPTION_CHAIN_UPDATED_EVENT", self._option_chain_callback)
                 except Exception:
-                    pass
+                    logger.exception("P3-1: suppressed exception in websocket_compat.py:313 function=<module>")
                 self._option_chain_callback = None
 
     async def _send_snapshot(self, websocket: WebSocket) -> None:
@@ -441,7 +441,7 @@ class IndexWebSocketHandler:
         try:
             await self._send_json(websocket, snapshot)
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in websocket_compat.py:443 function=<module>")
 
     def _extract_tick(self, quote: dict | None) -> dict:
         """Extract compact tick data from a LIVE_QUOTES entry."""
@@ -563,7 +563,7 @@ class IndexWebSocketHandler:
         except asyncio.CancelledError:
             raise
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in websocket_compat.py:565 function=<module>")
 
 
 INDEX_WS_HANDLER = IndexWebSocketHandler()
@@ -599,7 +599,7 @@ class OptionChainWebSocketHandler:
             try:
                 ws.close(code=1001)
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in websocket_compat.py:601 function=<module>")
         self._connections.clear()
 
     async def handle_connection(self, websocket: WebSocket, symbol: str = "NIFTY") -> None:
@@ -622,7 +622,7 @@ class OptionChainWebSocketHandler:
                         if req.get("action") == "subscribe" and req.get("symbol"):
                             pass
                     except Exception:
-                        pass
+                        logger.exception("P3-1: suppressed exception in websocket_compat.py:624 function=<module>")
                 except asyncio.TimeoutError:
                     continue
         except WebSocketDisconnect:
@@ -652,7 +652,7 @@ class OptionChainWebSocketHandler:
                 }
                 await self._send_json(websocket, snapshot)
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in websocket_compat.py:654 function=<module>")
 
     def _extract_chain(self, snapshot: dict | None) -> dict:
         if not snapshot or not isinstance(snapshot, dict):
@@ -719,7 +719,7 @@ class OptionChainWebSocketHandler:
         except asyncio.CancelledError:
             raise
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in websocket_compat.py:721 function=<module>")
 
 
 OPTION_CHAIN_WS_HANDLER = OptionChainWebSocketHandler()
@@ -757,7 +757,7 @@ class LegacyWebSocketCompatibilityAdapter:
                     if not websocket.client_state.name == "DISCONNECTED":
                         websocket.close(code=1001)
                 except Exception:
-                    pass
+                    logger.exception("P3-1: suppressed exception in websocket_compat.py:759 function=<module>")
         self._connections.clear()
 
     async def handle_connection(self, websocket: WebSocket, stream_name: str, event_types: list[str]) -> None:

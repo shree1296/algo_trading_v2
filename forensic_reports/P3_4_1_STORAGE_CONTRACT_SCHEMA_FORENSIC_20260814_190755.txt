@@ -1,0 +1,301 @@
+
+====================================================================================================
+ROMALA AI TRADING — P3-4.1 STORAGE CONTRACT / SCHEMA FORENSIC AUDIT
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Backend root: C:\Users\Romala\algo_trading_v2\backend_v2
+Timestamp: 2026-08-14T13:37:45.238525+00:00
+MODE: READ-ONLY EVIDENCE-GATED ARCHITECTURAL AUDIT
+Production modification: NONE
+Test modification: NONE
+Database writes: NONE
+Repository runtime calls: NONE
+Pytest: NOT EXECUTED
+Broker: NOT CONNECTED
+EventBus: NOT USED
+
+====================================================================================================
+1. REPOSITORY VALIDATION
+====================================================================================================
+[PASS] Repository exists: C:\Users\Romala\algo_trading_v2
+[PASS] backend_v2 exists: C:\Users\Romala\algo_trading_v2\backend_v2
+
+====================================================================================================
+2. TARGET VALIDATION
+====================================================================================================
+[FOUND] ProductionRepository: C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+SHA256=6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa
+[FOUND] MonitoringRepository: C:\Users\Romala\algo_trading_v2\backend_v2\storage\monitoring_repository.py
+SHA256=c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b
+[FOUND] PromotionManager: C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+SHA256=8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2
+[FOUND] MonitoringManager: C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+SHA256=6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896
+
+====================================================================================================
+REPOSITORY CONTRACT — ProductionRepository
+====================================================================================================
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+SHA256: 6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa
+[PASS] ProductionRepository.save args=['self', 'namespace', 'payload'] line=23
+[PASS] ProductionRepository.list args=['self', 'namespace'] line=28
+[PASS] ProductionRepository.get_latest args=['self', 'namespace'] line=32
+[PASS] ProductionRepository.activate_model args=['self', 'model_id'] line=37
+[PASS] ProductionRepository.rollback args=['self', 'version_id'] line=53
+
+====================================================================================================
+REPOSITORY CONTRACT — MonitoringRepository
+====================================================================================================
+FILE: C:\Users\Romala\algo_trading_v2\backend_v2\storage\monitoring_repository.py
+SHA256: c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b
+[PASS] MonitoringRepository.save args=['self', 'namespace', 'payload'] line=19
+[PASS] MonitoringRepository.list args=['self', 'namespace'] line=24
+[PASS] MonitoringRepository.get_latest args=['self', 'namespace'] line=28
+
+====================================================================================================
+STORAGE IMPLEMENTATION FORENSICS — backend_v2\layer22_promotion\production_repository.py
+====================================================================================================
+Storage-related assignments=0
+
+====================================================================================================
+STORAGE IMPLEMENTATION FORENSICS — backend_v2\storage\monitoring_repository.py
+====================================================================================================
+Storage-related assignments=0
+
+====================================================================================================
+EXISTING REPOSITORY IMPLEMENTATION FORENSICS
+====================================================================================================
+Repository implementations discovered=14
+[REPOSITORY] backend_v2\storage\analytics_repository.py classes=['AnalyticsRepository']
+  persistence indicators=_storage
+[REPOSITORY] backend_v2\storage\capital_repository.py classes=['CapitalRepository']
+  persistence indicators=_storage
+[REPOSITORY] backend_v2\storage\explanation_repository.py classes=['ExplanationRepository']
+  persistence indicators=_storage
+[REPOSITORY] backend_v2\storage\governance_repository.py classes=['GovernanceRepository']
+  persistence indicators=_storage
+[REPOSITORY] backend_v2\storage\learning_repository.py classes=['LearningRepository']
+  persistence indicators=_storage
+[REPOSITORY] backend_v2\storage\market_memory_repository.py classes=['MarketMemoryRepository']
+  persistence indicators=_storage
+[REPOSITORY] backend_v2\storage\monitoring_repository.py classes=['MonitoringRepository']
+  persistence indicators=_storage
+[REPOSITORY] backend_v2\storage\order_repository.py classes=['OrderRepository']
+  persistence indicators=_storage,Path(
+[REPOSITORY] backend_v2\storage\outcome_repository.py classes=['OutcomeRepository']
+  persistence indicators=NONE
+[REPOSITORY] backend_v2\storage\pattern_repository.py classes=['PatternRepository']
+  persistence indicators=_storage
+[REPOSITORY] backend_v2\storage\portfolio_repository.py classes=['PortfolioRepository']
+  persistence indicators=_storage
+[REPOSITORY] backend_v2\storage\prediction_repository.py classes=['PredictionRepository']
+  persistence indicators=_storage,Path(
+[REPOSITORY] backend_v2\storage\research_repository.py classes=['ResearchRepository']
+  persistence indicators=_storage
+[REPOSITORY] backend_v2\storage\strategy_repository.py classes=['StrategyRepository']
+  persistence indicators=_storage
+
+====================================================================================================
+JSON / SERIALIZATION CONVENTION FORENSICS
+====================================================================================================
+json.dumps: 25 source file(s)
+  backend_v2\debug_market_pipeline.py
+  backend_v2\launch.py
+  backend_v2\broker\zerodha\execution_audit.py
+  backend_v2\broker\zerodha\session_manager.py
+  backend_v2\broker\zerodha\structured_logger.py
+  backend_v2\core\performance_timer.py
+  backend_v2\core\pipeline_logger.py
+  backend_v2\eventbus\event_store.py
+  backend_v2\layer0_system\storage_report.py
+  backend_v2\layer1_market\market_snapshot_service.py
+  backend_v2\layer1_market\market_state.py
+  backend_v2\layer3_optionchain\option_chain_snapshot_service.py
+  backend_v2\layer4_features\feature_contract.py
+  backend_v2\layer4_features\feature_service.py
+  backend_v2\scripts\diagnostic_pipeline.py
+  backend_v2\tests\debug_phase3_pipeline.py
+  backend_v2\tools\engine_trace_report.py
+  backend_v2\tools\live_engine_verification.py
+  backend_v2\tools\runtime_pipeline_diagnostic.py
+  backend_v2\tools\runtime_diagnostics\runtime_candidate_trace.py
+  backend_v2\tools\runtime_diagnostics\runtime_event_bus_inspector.py
+  backend_v2\tools\runtime_diagnostics\runtime_object_graph.py
+  backend_v2\tools\runtime_diagnostics\runtime_runtime_search.py
+  backend_v2\tools\runtime_diagnostics\runtime_source_verification.py
+  backend_v2\validation\production_validator.py
+json.loads: 8 source file(s)
+  backend_v2\api\websocket_compat.py
+  backend_v2\broker\zerodha\execution_audit.py
+  backend_v2\broker\zerodha\session_manager.py
+  backend_v2\layer1_market\market_snapshot_service.py
+  backend_v2\layer1_market\market_state.py
+  backend_v2\layer3_optionchain\option_chain_snapshot_service.py
+  backend_v2\tests\test_deterministic_replay.py
+  backend_v2\tools\live_engine_verification.py
+safe_json: 0 source file(s)
+orjson: 0 source file(s)
+pickle: 0 source file(s)
+
+====================================================================================================
+DATABASE PATH CONVENTION FORENSICS
+====================================================================================================
+PATTERN: backend_v2[\\/]+storage[\\/]+predictions\.db
+  occurrences=2
+  backend_v2\tests\production\production_pipeline_validator.py:282 # Must point to backend_v2/storage/predictions.db
+  backend_v2\tests\production\production_pipeline_validator.py:302 result.details["expected_prefix"] = "backend_v2/storage/predictions.db"
+PATTERN: backend[\\/]+storage[\\/]+predictions\.db
+  occurrences=5
+  backend_v2\layer0_system\archive_manager.py:24 self.active_db_path = Path(active_db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\database_optimizer.py:12 self.db_path = Path(db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\snapshot_manager.py:17 self.db_path = Path(db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\storage_lifecycle_manager.py:239 db_path = Path("backend/storage/predictions.db")
+  backend_v2\layer0_system\storage_lifecycle_manager.py:267 active_db = Path("backend/storage/predictions.db")
+PATTERN: backend_legacy[\\/]+storage[\\/]+predictions\.db
+  occurrences=0
+PATTERN: predictions\.sqlite
+  occurrences=2
+  backend_v2\tests\production\production_pipeline_validator.py:285 if not str(db_path.resolve()).lower().endswith(("predictions.db", "predictions.sqlite")):
+  backend_v2\tools\runtime_pipeline_diagnostic.py:756 WORKSPACE_ROOT / "archive" / "backend_legacy" / "storage" / "predictions.sqlite3",
+PATTERN: predictions\.db
+  occurrences=15
+  backend_v2\data\feature_store.py:11 DB_PATH = PROJECT_ROOT / "backend_v2" / "storage" / "predictions.db"
+  backend_v2\layer0\database_monitor.py:18 self.db_path = db_path or (PROJECT_ROOT / "archive" / "backend_legacy" / "storage" / "predictions.db")
+  backend_v2\layer0_system\archive_manager.py:24 self.active_db_path = Path(active_db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\database_optimizer.py:12 self.db_path = Path(db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\snapshot_manager.py:17 self.db_path = Path(db_path or "backend/storage/predictions.db")
+  backend_v2\layer0_system\storage_lifecycle_manager.py:239 db_path = Path("backend/storage/predictions.db")
+  backend_v2\layer0_system\storage_lifecycle_manager.py:267 active_db = Path("backend/storage/predictions.db")
+  backend_v2\tests\production\production_pipeline_validator.py:282 # Must point to backend_v2/storage/predictions.db
+  backend_v2\tests\production\production_pipeline_validator.py:285 if not str(db_path.resolve()).lower().endswith(("predictions.db", "predictions.sqlite")):
+  backend_v2\tests\production\production_pipeline_validator.py:286 errors.append(f"DB_PATH does not end with predictions.db: {db_path}")
+  backend_v2\tests\production\production_pipeline_validator.py:302 result.details["expected_prefix"] = "backend_v2/storage/predictions.db"
+  backend_v2\tools\runtime_pipeline_diagnostic.py:754 WORKSPACE_ROOT / "storage" / "predictions.db",
+  backend_v2\tools\runtime_pipeline_diagnostic.py:755 WORKSPACE_ROOT / "archive" / "backend_legacy" / "storage" / "predictions.db",
+  backend_v2\tools\runtime_pipeline_diagnostic.py:757 WORKSPACE_ROOT / "archive" / "backend_legacy" / "storage" / "predictions.db",
+  backend_v2\tools\runtime_pipeline_diagnostic.py:758 WORKSPACE_ROOT / "backend_v2" / "storage" / "predictions.db",
+
+====================================================================================================
+LAYER 0 STORAGE LIFECYCLE COMPATIBILITY
+====================================================================================================
+[FOUND] backend_v2\layer0_system\archive_manager.py
+  indicators=predictions.db,sqlite3.connect,CREATE TABLE,INSERT INTO,SELECT ,DELETE ,commit(,rollback(,archive
+[FOUND] backend_v2\layer0_system\database_optimizer.py
+  indicators=predictions.db,sqlite3.connect,commit(
+[FOUND] backend_v2\layer0_system\snapshot_manager.py
+  indicators=predictions.db,sqlite3.connect,CREATE TABLE,INSERT INTO,commit(,snapshot
+[FOUND] backend_v2\layer0_system\storage_lifecycle_manager.py
+  indicators=predictions.db,sqlite3.connect,rollback(,archive,snapshot,retention
+
+====================================================================================================
+P3-4 NAMESPACE CONTRACT
+====================================================================================================
+Production namespaces:
+  PRODUCTION_MODELS
+  ACTIVE_MODEL
+  MODEL_HISTORY
+  PROMOTION_HISTORY
+  ROLLBACK_HISTORY
+  CANARY_RESULTS
+  VALIDATION_RESULTS
+  PRODUCTION_EVENTS
+
+Monitoring namespaces:
+  MONITORING_SNAPSHOT
+  LATENCY
+  THROUGHPUT
+  HEALTH
+  AI_METRICS
+  MONITORING_EVENTS
+  SYSTEM_METRICS
+  LAYER_METRICS
+  DRIFT_METRICS
+
+[IMPORTANT] Namespaces remain dynamically supplied by repository.save(namespace, payload).
+[IMPORTANT] No caller redesign is authorized by this audit.
+
+====================================================================================================
+10. DATABASE DISCOVERY
+====================================================================================================
+SQLite/database files discovered=1
+[DATABASE] backend_v2\storage\predictions.db
+
+====================================================================================================
+CANONICAL V2 DATABASE PATH DECISION
+====================================================================================================
+[FOUND] Expected V2 database: backend_v2\storage\predictions.db
+[PASS] Canonical V2 database candidate is backend_v2/storage/predictions.db
+
+====================================================================================================
+EXISTING DATABASE — backend_v2\storage\predictions.db
+====================================================================================================
+SHA256=f2b4fd8100e180948fc97af4fa489b37ad0eacaf4f91701a7e40dd5dfb91efdf
+READ_ONLY_OPEN=PASS
+journal_mode=delete
+user_version=0
+tables=3
+
+[TABLE] AI_FEATURE_HISTORY
+  COLUMN name=id type=INTEGER pk=1 notnull=0 default=None
+  COLUMN name=timestamp type=TEXT pk=0 notnull=0 default=None
+  COLUMN name=symbol type=TEXT pk=0 notnull=0 default=None
+  COLUMN name=underlying type=TEXT pk=0 notnull=0 default=None
+  COLUMN name=option_type type=TEXT pk=0 notnull=0 default=None
+  COLUMN name=strike type=REAL pk=0 notnull=0 default=None
+  COLUMN name=spot type=REAL pk=0 notnull=0 default=None
+  COLUMN name=expiry type=TEXT pk=0 notnull=0 default=None
+  COLUMN name=regime type=TEXT pk=0 notnull=0 default=None
+  COLUMN name=features_json type=TEXT pk=0 notnull=0 default=None
+  COLUMN name=normalized_json type=TEXT pk=0 notnull=0 default=None
+  COLUMN name=quality_json type=TEXT pk=0 notnull=0 default=None
+  COLUMN name=drift_json type=TEXT pk=0 notnull=0 default=None
+  COLUMN name=contribution_breakdown_json type=TEXT pk=0 notnull=0 default=None
+  COLUMN name=detailed_explanation_json type=TEXT pk=0 notnull=0 default=None
+  INDEX name=idx_feature_history_symbol_ts unique=0
+
+[TABLE] AI_FEATURE_SNAPSHOTS
+  COLUMN name=symbol type=TEXT pk=1 notnull=0 default=None
+  COLUMN name=latest_json type=TEXT pk=0 notnull=0 default=None
+  COLUMN name=updated_at type=TEXT pk=0 notnull=0 default=None
+  INDEX name=sqlite_autoindex_AI_FEATURE_SNAPSHOTS_1 unique=1
+
+[TABLE] sqlite_sequence
+  COLUMN name=name type= pk=0 notnull=0 default=None
+  COLUMN name=seq type= pk=0 notnull=0 default=None
+
+====================================================================================================
+P3-4.1 COMPATIBILITY DECISION
+====================================================================================================
+[PASS] Canonical V2 database exists.
+[PASS] Canonical V2 database can be opened read-only.
+[PASS] Existing SQLite infrastructure can be inspected without repository execution.
+
+[DECISION] Persistence implementation should reuse the existing SQLite architecture.
+[DECISION] Do NOT introduce SQLAlchemy/ORM unless a later evidence gate specifically authorizes it.
+[DECISION] Preserve all existing repository method signatures.
+[DECISION] Preserve dynamic namespace behavior.
+[DECISION] Preserve append-oriented ordering semantics.
+[DECISION] Preserve get_latest() as latest persisted record.
+[DECISION] Preserve activate_model(model_id) semantics.
+[DECISION] Preserve rollback(version_id) semantics.
+
+[GATE] This audit does NOT authorize production modification.
+[GATE] Next step after review: schema design / implementation plan only.
+P3-4.1 STATUS: COMPLETE — DESIGN INPUT ESTABLISHED
+
+====================================================================================================
+14. FINAL SAFETY SUMMARY
+====================================================================================================
+[PASS] Read-only source inspection.
+[PASS] Database opened using SQLite read-only URI mode.
+[PASS] No INSERT executed.
+[PASS] No UPDATE executed.
+[PASS] No DELETE executed.
+[PASS] No CREATE TABLE executed.
+[PASS] No repository methods executed.
+[PASS] No ProductionRepository instantiated.
+[PASS] No MonitoringRepository instantiated.
+[PASS] No tests modified.
+[PASS] Pytest not executed.
+[PASS] Broker not connected.
+[PASS] EventBus not used.

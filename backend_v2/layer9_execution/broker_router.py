@@ -91,7 +91,7 @@ class BrokerRouter:
                 if ltp is not None and ltp > 0:
                     return float(ltp)
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in broker_router.py:93 function=<module>")
 
         return 0.0
 

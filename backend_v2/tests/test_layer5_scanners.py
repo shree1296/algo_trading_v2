@@ -14,6 +14,8 @@ from backend_v2.layer5_scanners.scanner_registry import ScannerRegistry
 @pytest.fixture()
 def feature_vector_payload():
     features = {
+        "feature_strength": 0.85,
+        "completeness_score": 100.0,
         "symbol": "NIFTYCE22000",
         "underlying": "NIFTY",
         "spot": 22000.0,
@@ -31,6 +33,9 @@ def feature_vector_payload():
         "timestamp": "2026-07-01T10:00:00",
     }
     return {
+        "feature_metadata": {
+            "feature_state": "READY",
+        },
         "event_type": "FEATURE_VECTOR_UPDATED_EVENT",
         "symbol": "NIFTYCE22000",
         "underlying": "NIFTY",

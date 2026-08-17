@@ -59,7 +59,7 @@ def _get_runtime_market_feed() -> Any:
         if feed is not None:
             return feed
     except Exception:
-        pass
+        logger.exception("P3-1: suppressed exception in debug_router.py:61 function=<module>")
     return websocket_manager
 
 
@@ -144,7 +144,7 @@ def debug_dashboard() -> dict[str, Any]:
                 if repository_patterns is not None:
                     pattern_library_size = len(repository_patterns.list("PATTERN_LIBRARY"))
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in debug_router.py:146 function=<module>")
 
         model_version = "v0"
         learning_progress = 0
@@ -170,7 +170,7 @@ def debug_dashboard() -> dict[str, Any]:
                 except Exception:
                     accuracy = None
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in debug_router.py:172 function=<module>")
 
         available_capital: float | str = "UNAVAILABLE"
         try:
@@ -694,7 +694,7 @@ def debug_pipeline() -> dict[str, Any]:
                             option_chain_data["non_zero_ce"] = non_zero_ce
                             option_chain_data["non_zero_pe"] = non_zero_pe
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in debug_router.py:696 function=<module>")
 
         api_data: dict[str, Any] = {"dashboard_nifty_spot": None, "dashboard_banknifty_spot": None}
         try:
@@ -703,7 +703,7 @@ def debug_pipeline() -> dict[str, Any]:
             api_data["dashboard_nifty_spot"] = status.get("nifty")
             api_data["dashboard_banknifty_spot"] = status.get("banknifty")
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in debug_router.py:705 function=<module>")
 
         pipeline_health = "HEALTHY"
         if websocket_data["ticks_per_second"] == 0:

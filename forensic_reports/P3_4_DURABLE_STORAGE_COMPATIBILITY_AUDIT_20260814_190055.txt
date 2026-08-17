@@ -1,0 +1,717 @@
+====================================================================================================
+ROMALA AI TRADING — P3-4 DURABLE STORAGE COMPATIBILITY AUDIT
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T13:30:55.466941+00:00
+MODE: READ-ONLY EVIDENCE-GATED ARCHITECTURAL AUDIT
+Production modification: NONE
+Test modification: NONE
+Pytest: NOT EXECUTED
+Repository runtime calls: NONE
+Broker: NOT CONNECTED
+EventBus: NOT USED
+
+====================================================================================================
+1. TARGET FILE HASHES
+====================================================================================================
+[FOUND] ProductionRepository: C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+SHA256=6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa
+[FOUND] MonitoringRepository: C:\Users\Romala\algo_trading_v2\backend_v2\storage\monitoring_repository.py
+SHA256=c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b
+[FOUND] PromotionManager: C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+SHA256=8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2
+[FOUND] MonitoringManager: C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+SHA256=6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896
+
+====================================================================================================
+2. ACTIVE PRODUCTION REPOSITORY CALL CONTRACTS
+====================================================================================================
+ProductionRepository calls=0
+MonitoringRepository calls=9
+
+[CALL] backend_v2\core\dependencies.py:834
+       repository=MonitoringRepository
+       method=None
+       namespace=[]
+       payload=None
+       source=MonitoringRepository()
+
+[CALL] backend_v2\core\dependencies.py:1083
+       repository=MonitoringRepository
+       method=None
+       namespace=[]
+       payload=None
+       source=ProductionRepository()
+
+[CALL] backend_v2\core\lifecycle.py:1390
+       repository=MonitoringRepository
+       method=None
+       namespace=[]
+       payload=None
+       source=ProductionRepository()
+
+[CALL] backend_v2\core\lifecycle.py:1416
+       repository=MonitoringRepository
+       method=None
+       namespace=[]
+       payload=None
+       source=MonitoringRepository()
+
+[CALL] backend_v2\tests\test_layer22_promotion.py:30
+       repository=MonitoringRepository
+       method=None
+       namespace=[]
+       payload=None
+       source=ProductionRepository()
+
+[CALL] backend_v2\tests\test_layer22_promotion.py:58
+       repository=MonitoringRepository
+       method=None
+       namespace=[]
+       payload=None
+       source=ProductionRepository()
+
+[CALL] backend_v2\tests\test_layer23_monitoring.py:25
+       repository=MonitoringRepository
+       method=None
+       namespace=[]
+       payload=None
+       source=MonitoringRepository()
+
+[CALL] backend_v2\tests\test_layer23_monitoring.py:40
+       repository=MonitoringRepository
+       method=None
+       namespace=[]
+       payload=None
+       source=MonitoringRepository()
+
+[CALL] backend_v2\tests\test_monitoring_compat.py:47
+       repository=MonitoringRepository
+       method=None
+       namespace=[]
+       payload=None
+       source=StubMonitoringRepository()
+
+====================================================================================================
+3. ACTUAL NAMESPACE CONTRACT
+====================================================================================================
+
+[ProductionRepository]
+  [NONE] No literal namespace calls discovered.
+  Required/static namespace candidates:
+    PRODUCTION_MODELS: NOT_DIRECTLY_USED
+    ACTIVE_MODEL: NOT_DIRECTLY_USED
+    MODEL_HISTORY: NOT_DIRECTLY_USED
+    PROMOTION_HISTORY: NOT_DIRECTLY_USED
+    ROLLBACK_HISTORY: NOT_DIRECTLY_USED
+    CANARY_RESULTS: NOT_DIRECTLY_USED
+    VALIDATION_RESULTS: NOT_DIRECTLY_USED
+    PRODUCTION_EVENTS: NOT_DIRECTLY_USED
+
+[MonitoringRepository]
+  [NONE] No literal namespace calls discovered.
+  Required/static namespace candidates:
+    MONITORING_SNAPSHOT: NOT_DIRECTLY_USED
+    LATENCY: NOT_DIRECTLY_USED
+    THROUGHPUT: NOT_DIRECTLY_USED
+    HEALTH: NOT_DIRECTLY_USED
+    AI_METRICS: NOT_DIRECTLY_USED
+    MONITORING_EVENTS: NOT_DIRECTLY_USED
+
+====================================================================================================
+4. P3-4 STATE SYMBOL DISCOVERY
+====================================================================================================
+
+PRODUCTION_MODELS: 4 occurrence(s)
+  backend_v2\layer22_promotion\production_repository.py:13
+  backend_v2\layer22_promotion\production_repository.py:39
+  backend_v2\layer22_promotion\production_repository.py:42
+  backend_v2\layer22_promotion\promotion_manager.py:47
+
+MODEL_HISTORY: 4 occurrence(s)
+  backend_v2\layer22_promotion\production_repository.py:15
+  backend_v2\layer22_promotion\production_repository.py:45
+  backend_v2\layer22_promotion\production_repository.py:49
+  backend_v2\layer22_promotion\production_repository.py:55
+
+MODEL_VERSIONS: 0 occurrence(s)
+
+ACTIVE_MODEL: 9 occurrence(s)
+  backend_v2\layer22_promotion\production_repository.py:14
+  backend_v2\layer22_promotion\production_repository.py:44
+  backend_v2\layer22_promotion\production_repository.py:48
+  backend_v2\layer22_promotion\production_repository.py:59
+  backend_v2\layer22_promotion\promotion_manager.py:40
+  backend_v2\layer22_promotion\promotion_manager.py:49
+  backend_v2\tests\test_layer22_promotion.py:52
+  backend_v2\tests\test_layer22_promotion.py:75
+  backend_v2\tests\test_shadow_trading.py:152
+
+PROMOTION_HISTORY: 3 occurrence(s)
+  backend_v2\layer22_promotion\production_repository.py:16
+  backend_v2\layer22_promotion\promotion_manager.py:50
+  backend_v2\layer22_promotion\promotion_manager.py:59
+
+ROLLBACK_HISTORY: 2 occurrence(s)
+  backend_v2\layer22_promotion\production_repository.py:17
+  backend_v2\layer22_promotion\production_repository.py:60
+
+CANARY_RESULTS: 2 occurrence(s)
+  backend_v2\layer22_promotion\production_repository.py:18
+  backend_v2\layer22_promotion\promotion_manager.py:42
+
+VALIDATION_RESULTS: 2 occurrence(s)
+  backend_v2\layer22_promotion\production_repository.py:19
+  backend_v2\layer22_promotion\promotion_manager.py:33
+
+PRODUCTION_EVENTS: 4 occurrence(s)
+  backend_v2\layer22_promotion\production_repository.py:20
+  backend_v2\layer22_promotion\promotion_manager.py:29
+  backend_v2\layer22_promotion\promotion_manager.py:51
+  backend_v2\layer22_promotion\promotion_manager.py:65
+
+AI_METRICS: 2 occurrence(s)
+  backend_v2\layer23_monitoring\monitoring_manager.py:80
+  backend_v2\tests\test_layer23_monitoring.py:69
+
+MONITORING_EVENTS: 1 occurrence(s)
+  backend_v2\layer23_monitoring\monitoring_manager.py:83
+
+MONITORING_SNAPSHOT: 2 occurrence(s)
+  backend_v2\layer2_runtime\scheduler_runtime.py:185
+  backend_v2\storage\monitoring_repository.py:13
+
+LATENCY: 4 occurrence(s)
+  backend_v2\storage\monitoring_repository.py:14
+  backend_v2\tests\test_layer23_monitoring.py:26
+  backend_v2\tests\test_layer23_monitoring.py:27
+  backend_v2\tests\test_layer23_monitoring.py:28
+
+THROUGHPUT: 1 occurrence(s)
+  backend_v2\storage\monitoring_repository.py:15
+
+HEALTH: 1 occurrence(s)
+  backend_v2\storage\monitoring_repository.py:16
+
+====================================================================================================
+5. EXISTING SQLITE / DATABASE INFRASTRUCTURE
+====================================================================================================
+SQLite/database files discovered=1
+
+[DATABASE] backend_v2\storage\predictions.db
+SHA256=f2b4fd8100e180948fc97af4fa489b37ad0eacaf4f91701a7e40dd5dfb91efdf
+  TABLE=AI_FEATURE_HISTORY
+  TABLE=AI_FEATURE_SNAPSHOTS
+  TABLE=sqlite_sequence
+
+Database-related source references=319
+  backend_v2\debug_market_pipeline.py:205 [Session(]
+  backend_v2\debug_market_pipeline.py:227 [Session(]
+  backend_v2\debug_market_pipeline.py:1085 [Session(]
+  backend_v2\api\broker_mapper.py:49 [Session(]
+  backend_v2\api\broker_router.py:140 [Session(]
+  backend_v2\api\broker_router.py:145 [Session(]
+  backend_v2\api\debug_router.py:592 [database]
+  backend_v2\api\debug_router.py:593 [database]
+  backend_v2\api\debug_router.py:594 [database]
+  backend_v2\api\debug_router.py:599 [database]
+  backend_v2\api\debug_router.py:602 [database]
+  backend_v2\api\debug_router.py:604 [database]
+  backend_v2\api\monitoring_router.py:164 [database]
+  backend_v2\api\monitoring_router.py:165 [database]
+  backend_v2\api\monitoring_router.py:167 [database]
+  backend_v2\api\monitoring_router.py:174 [database]
+  backend_v2\api\monitoring_router.py:282 [database]
+  backend_v2\api\monitoring_router.py:282 [database]
+  backend_v2\api\monitoring_router.py:295 [database]
+  backend_v2\api\monitoring_router.py:295 [database]
+  backend_v2\api\monitoring_router.py:578 [database]
+  backend_v2\api\monitoring_router.py:656 [database]
+  backend_v2\api\monitoring_router.py:656 [database]
+  backend_v2\api\websocket_compat.py:875 [UPDATE ]
+  backend_v2\api\websocket_compat.py:904 [UPDATE ]
+  backend_v2\broker\zerodha\auth.py:64 [Session(]
+  backend_v2\broker\zerodha\auth.py:70 [Session(]
+  backend_v2\broker\zerodha\auth.py:72 [Session(]
+  backend_v2\broker\zerodha\auth.py:79 [Session(]
+  backend_v2\broker\zerodha\auth.py:91 [Session(]
+  backend_v2\broker\zerodha\auth.py:94 [Session(]
+  backend_v2\broker\zerodha\auth.py:95 [Session(]
+  backend_v2\broker\zerodha\session_manager.py:30 [Session(]
+  backend_v2\broker\zerodha\session_manager.py:41 [Session(]
+  backend_v2\broker\zerodha\session_manager.py:84 [Session(]
+  backend_v2\broker\zerodha\session_manager.py:104 [Session(]
+  backend_v2\broker\zerodha\session_manager.py:135 [Session(]
+  backend_v2\broker\zerodha\session_manager.py:147 [Session(]
+  backend_v2\broker\zerodha\session_manager.py:155 [Session(]
+  backend_v2\broker\zerodha\session_manager.py:163 [Session(]
+  backend_v2\broker\zerodha\session_manager.py:85 [DELETE ]
+  backend_v2\core\current_decision_service.py:120 [UPDATE ]
+  backend_v2\core\current_decision_service.py:529 [UPDATE ]
+  backend_v2\core\current_decision_service.py:538 [UPDATE ]
+  backend_v2\core\current_decision_service.py:870 [UPDATE ]
+  backend_v2\core\dependencies.py:46 [Session(]
+  backend_v2\core\dependencies.py:73 [Session(]
+  backend_v2\core\nse_holidays.py:4 [UPDATE ]
+  backend_v2\core\runtime_mode.py:16 [DELETE ]
+  backend_v2\core\underlying_registry.py:123 [UPDATE ]
+  backend_v2\core\underlying_registry.py:132 [UPDATE ]
+  backend_v2\core\underlying_registry.py:289 [UPDATE ]
+  backend_v2\data\feature_store.py:6 [sqlite3]
+  backend_v2\data\feature_store.py:13 [sqlite3]
+  backend_v2\data\feature_store.py:19 [sqlite3]
+  backend_v2\data\feature_store.py:22 [sqlite3]
+  backend_v2\data\feature_store.py:27 [sqlite3]
+  backend_v2\data\feature_store.py:28 [sqlite3]
+  backend_v2\data\feature_store.py:32 [sqlite3]
+  backend_v2\data\feature_store.py:33 [sqlite3]
+  backend_v2\data\feature_store.py:13 [database]
+  backend_v2\data\feature_store.py:11 [db_path]
+  backend_v2\data\feature_store.py:17 [db_path]
+  backend_v2\data\feature_store.py:22 [db_path]
+  backend_v2\data\feature_store.py:24 [db_path]
+  backend_v2\data\feature_store.py:24 [db_path]
+  backend_v2\data\feature_store.py:25 [db_path]
+  backend_v2\data\feature_store.py:25 [db_path]
+  backend_v2\data\feature_store.py:25 [db_path]
+  backend_v2\data\instrument_service.py:334 [UPDATE ]
+  backend_v2\data\instrument_service.py:425 [UPDATE ]
+  backend_v2\layer0\database_monitor.py:3 [sqlite3]
+  backend_v2\layer0\database_monitor.py:31 [sqlite3]
+  backend_v2\layer0\database_monitor.py:33 [sqlite3]
+  backend_v2\layer0\database_monitor.py:1 [database]
+  backend_v2\layer0\database_monitor.py:14 [database]
+  backend_v2\layer0\database_monitor.py:15 [database]
+  backend_v2\layer0\database_monitor.py:25 [database]
+  backend_v2\layer0\database_monitor.py:27 [database]
+  backend_v2\layer0\database_monitor.py:45 [database]
+  backend_v2\layer0\database_monitor.py:17 [db_path]
+  backend_v2\layer0\database_monitor.py:18 [db_path]
+  backend_v2\layer0\database_monitor.py:18 [db_path]
+  backend_v2\layer0\database_monitor.py:26 [db_path]
+  backend_v2\layer0\database_monitor.py:33 [db_path]
+  backend_v2\layer0\database_monitor.py:41 [db_path]
+  backend_v2\layer0\infrastructure_validator.py:9 [database]
+  backend_v2\layer0\infrastructure_validator.py:9 [database]
+  backend_v2\layer0\infrastructure_validator.py:23 [database]
+  backend_v2\layer0\infrastructure_validator.py:23 [database]
+  backend_v2\layer0\infrastructure_validator.py:31 [database]
+  backend_v2\layer0\infrastructure_validator.py:31 [database]
+  backend_v2\layer0\__init__.py:5 [database]
+  backend_v2\layer0\__init__.py:5 [database]
+  backend_v2\layer0\__init__.py:13 [database]
+  backend_v2\layer0_system\archive_manager.py:4 [sqlite3]
+  backend_v2\layer0_system\archive_manager.py:41 [sqlite3]
+  backend_v2\layer0_system\archive_manager.py:42 [sqlite3]
+  backend_v2\layer0_system\archive_manager.py:71 [sqlite3]
+  backend_v2\layer0_system\archive_manager.py:75 [CREATE TABLE]
+  backend_v2\layer0_system\archive_manager.py:94 [INSERT INTO]
+  backend_v2\layer0_system\archive_manager.py:57 [SELECT ]
+  backend_v2\layer0_system\archive_manager.py:87 [SELECT ]
+  backend_v2\layer0_system\archive_manager.py:101 [SELECT ]
+  backend_v2\layer0_system\archive_manager.py:107 [DELETE ]
+  backend_v2\layer0_system\archive_manager.py:109 [DELETE ]
+  backend_v2\layer0_system\archive_manager.py:19 [db_path]
+  backend_v2\layer0_system\archive_manager.py:24 [db_path]
+  backend_v2\layer0_system\archive_manager.py:24 [db_path]
+  backend_v2\layer0_system\archive_manager.py:33 [db_path]
+  backend_v2\layer0_system\archive_manager.py:34 [db_path]
+  backend_v2\layer0_system\archive_manager.py:41 [db_path]
+  backend_v2\layer0_system\archive_manager.py:68 [db_path]
+  backend_v2\layer0_system\archive_manager.py:69 [db_path]
+  backend_v2\layer0_system\archive_manager.py:71 [db_path]
+  backend_v2\layer0_system\compression_manager.py:59 [DELETE ]
+  backend_v2\layer0_system\database_optimizer.py:3 [sqlite3]
+  backend_v2\layer0_system\database_optimizer.py:21 [sqlite3]
+  backend_v2\layer0_system\database_optimizer.py:26 [sqlite3]
+  backend_v2\layer0_system\database_optimizer.py:10 [database]
+  backend_v2\layer0_system\database_optimizer.py:40 [database]
+  backend_v2\layer0_system\database_optimizer.py:11 [db_path]
+  backend_v2\layer0_system\database_optimizer.py:12 [db_path]
+  backend_v2\layer0_system\database_optimizer.py:12 [db_path]
+  backend_v2\layer0_system\database_optimizer.py:17 [db_path]
+  backend_v2\layer0_system\database_optimizer.py:18 [db_path]
+  backend_v2\layer0_system\database_optimizer.py:20 [db_path]
+  backend_v2\layer0_system\database_optimizer.py:21 [db_path]
+  backend_v2\layer0_system\database_optimizer.py:30 [db_path]
+  backend_v2\layer0_system\retention_manager.py:14 [DELETE ]
+  backend_v2\layer0_system\snapshot_manager.py:3 [sqlite3]
+  backend_v2\layer0_system\snapshot_manager.py:56 [sqlite3]
+  backend_v2\layer0_system\snapshot_manager.py:90 [sqlite3]
+  backend_v2\layer0_system\snapshot_manager.py:90 [sqlite3]
+  backend_v2\layer0_system\snapshot_manager.py:91 [sqlite3]
+  backend_v2\layer0_system\snapshot_manager.py:91 [sqlite3]
+  backend_v2\layer0_system\snapshot_manager.py:92 [sqlite3]
+  backend_v2\layer0_system\snapshot_manager.py:92 [sqlite3]
+  backend_v2\layer0_system\snapshot_manager.py:93 [sqlite3]
+  backend_v2\layer0_system\snapshot_manager.py:93 [sqlite3]
+  backend_v2\layer0_system\snapshot_manager.py:59 [CREATE TABLE]
+  backend_v2\layer0_system\snapshot_manager.py:75 [INSERT INTO]
+  backend_v2\layer0_system\snapshot_manager.py:54 [database]
+  backend_v2\layer0_system\snapshot_manager.py:16 [db_path]
+  backend_v2\layer0_system\snapshot_manager.py:17 [db_path]
+  backend_v2\layer0_system\snapshot_manager.py:17 [db_path]
+  backend_v2\layer0_system\snapshot_manager.py:50 [db_path]
+  backend_v2\layer0_system\snapshot_manager.py:51 [db_path]
+  backend_v2\layer0_system\snapshot_manager.py:54 [db_path]
+  backend_v2\layer0_system\snapshot_manager.py:56 [db_path]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:5 [sqlite3]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:243 [sqlite3]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:13 [database]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:13 [database]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:50 [database]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:50 [database]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:110 [database]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:112 [database]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:143 [database]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:237 [database]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:284 [database]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:285 [database]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:239 [db_path]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:240 [db_path]
+  backend_v2\layer0_system\storage_lifecycle_manager.py:243 [db_path]
+  backend_v2\layer10_outcomes\outcome_runtime.py:26 [UPDATE ]
+  backend_v2\layer10_outcomes\prediction_tracker.py:25 [UPDATE ]
+  backend_v2\layer15_governance\governance_runtime.py:10 [UPDATE ]
+  backend_v2\layer16_explainability\explainability_engine.py:14 [UPDATE ]
+  backend_v2\layer17_strategy\strategy_selector.py:7 [SELECT ]
+  backend_v2\layer19_capital\ev_repository.py:78 [SELECT ]
+  backend_v2\layer1_market\market_feed.py:175 [Session(]
+  backend_v2\layer1_market\market_feed.py:348 [Session(]
+  backend_v2\layer1_market\market_hours.py:18 [UPDATE ]
+  backend_v2\layer1_market\market_state.py:486 [UPDATE ]
+  backend_v2\layer1_market\market_state.py:491 [UPDATE ]
+  backend_v2\layer1_market\subscription_manager.py:58 [UPDATE ]
+  backend_v2\layer1_market\subscription_manager.py:83 [UPDATE ]
+  backend_v2\layer1_market\subscription_manager.py:120 [UPDATE ]
+  backend_v2\layer1_market\subscription_manager.py:146 [UPDATE ]
+  backend_v2\layer1_market\subscription_manager.py:185 [UPDATE ]
+  backend_v2\layer1_market\subscription_manager.py:196 [UPDATE ]
+  backend_v2\layer1_market\sub_clean.py:48 [UPDATE ]
+  backend_v2\layer1_market\sub_clean.py:74 [UPDATE ]
+  backend_v2\layer1_market\sub_clean.py:106 [UPDATE ]
+  backend_v2\layer1_market\sub_clean.py:165 [UPDATE ]
+  backend_v2\layer1_market\sub_clean.py:192 [UPDATE ]
+  backend_v2\layer1_market\sub_clean.py:202 [UPDATE ]
+  backend_v2\layer3_optionchain\analytics_service.py:158 [UPDATE ]
+  backend_v2\layer3_optionchain\analytics_service.py:254 [UPDATE ]
+  backend_v2\layer3_optionchain\chain_builder.py:87 [SELECT ]
+  backend_v2\layer3_optionchain\expiry_manager.py:10 [SELECT ]
+  backend_v2\layer3_optionchain\expiry_manager.py:30 [SELECT ]
+  backend_v2\layer3_optionchain\insights_runtime.py:49 [UPDATE ]
+  backend_v2\layer3_optionchain\intraday_runtime.py:49 [UPDATE ]
+  backend_v2\layer3_optionchain\option_chain_snapshot_service.py:86 [UPDATE ]
+  backend_v2\layer3_optionchain\strike_selector.py:5 [SELECT ]
+  backend_v2\layer4_features\feature_service.py:4 [sqlite3]
+  backend_v2\layer4_features\feature_service.py:549 [sqlite3]
+  backend_v2\layer4_features\feature_service.py:531 [CREATE TABLE]
+
+====================================================================================================
+6. P3-4 DESIGN COMPATIBILITY DECISION
+====================================================================================================
+[CONFIRMED] ProductionRepository currently uses process-local state.
+[CONFIRMED] MonitoringRepository currently uses process-local state.
+[CONFIRMED] Restart survivability is therefore not provided.
+
+[IMPORTANT] Persistence implementation must preserve existing
+repository method signatures:
+  ProductionRepository.save(namespace, payload)
+  ProductionRepository.list(namespace)
+  ProductionRepository.get_latest(namespace)
+  ProductionRepository.activate_model(model_id)
+  ProductionRepository.rollback(version_id)
+  MonitoringRepository.save(namespace, payload)
+  MonitoringRepository.list(namespace)
+  MonitoringRepository.get_latest(namespace)
+
+[GATE] Do not redesign callers until this compatibility audit is reviewed.
+[GATE] Do not modify Layer 5, Layer 6, Layer 7, or EventBus.
+[GATE] Do not run pytest from this script.
+
+P3-4 STATUS: OPEN — PERSISTENCE IMPLEMENTATION NOT YET AUTHORIZED.
+
+====================================================================================================
+7. COMPLETE SOURCE DUMP — P3-4 CORE TARGETS
+====================================================================================================
+
+====================================================================================================
+SOURCE DUMP: C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\production_repository.py
+SHA256: 6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa
+====================================================================================================
+0001: from __future__ import annotations
+0002: 
+0003: from threading import RLock
+0004: from typing import Any
+0005: 
+0006: 
+0007: class ProductionRepository:
+0008:     """Repository to store production promotion artifacts and history."""
+0009: 
+0010:     def __init__(self) -> None:
+0011:         self._lock = RLock()
+0012:         self._storage: dict[str, list[dict[str, Any]]] = {
+0013:             "PRODUCTION_MODELS": [],
+0014:             "ACTIVE_MODEL": [],
+0015:             "MODEL_HISTORY": [],
+0016:             "PROMOTION_HISTORY": [],
+0017:             "ROLLBACK_HISTORY": [],
+0018:             "CANARY_RESULTS": [],
+0019:             "VALIDATION_RESULTS": [],
+0020:             "PRODUCTION_EVENTS": [],
+0021:         }
+0022: 
+0023:     def save(self, namespace: str, payload: dict[str, Any]) -> dict[str, Any]:
+0024:         with self._lock:
+0025:             self._storage.setdefault(namespace, []).append(payload)
+0026:             return payload
+0027: 
+0028:     def list(self, namespace: str) -> list[dict[str, Any]]:
+0029:         with self._lock:
+0030:             return list(self._storage.get(namespace, []))
+0031: 
+0032:     def get_latest(self, namespace: str) -> dict[str, Any] | None:
+0033:         with self._lock:
+0034:             items = self._storage.get(namespace, [])
+0035:             return items[-1] if items else None
+0036: 
+0037:     def activate_model(self, model_id: str) -> dict[str, Any] | None:
+0038:         with self._lock:
+0039:             latest = self.get_latest("PRODUCTION_MODELS")
+0040:             if not latest or latest.get("model_id") != model_id:
+0041:                 # find model in stored models
+0042:                 for m in reversed(self._storage.get("PRODUCTION_MODELS", [])):
+0043:                     if m.get("model_id") == model_id:
+0044:                         self._storage.setdefault("ACTIVE_MODEL", []).append(m)
+0045:                         self._storage.setdefault("MODEL_HISTORY", []).append({"action": "activate", "model": m})
+0046:                         return m
+0047:             else:
+0048:                 self._storage.setdefault("ACTIVE_MODEL", []).append(latest)
+0049:                 self._storage.setdefault("MODEL_HISTORY", []).append({"action": "activate", "model": latest})
+0050:                 return latest
+0051:             return None
+0052: 
+0053:     def rollback(self, version_id: str) -> dict[str, Any] | None:
+0054:         with self._lock:
+0055:             history = self._storage.get("MODEL_HISTORY", [])
+0056:             for entry in reversed(history):
+0057:                 m = entry.get("model")
+0058:                 if m and m.get("version_id") == version_id:
+0059:                     self._storage.setdefault("ACTIVE_MODEL", []).append(m)
+0060:                     self._storage.setdefault("ROLLBACK_HISTORY", []).append({"action": "rollback", "version": version_id})
+0061:                     return m
+0062:             return None
+
+====================================================================================================
+SOURCE DUMP: C:\Users\Romala\algo_trading_v2\backend_v2\storage\monitoring_repository.py
+SHA256: c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b
+====================================================================================================
+0001: from __future__ import annotations
+0002: 
+0003: from threading import RLock
+0004: from typing import Any
+0005: 
+0006: 
+0007: class MonitoringRepository:
+0008:     """Repository for storing monitoring snapshots and metric summaries."""
+0009: 
+0010:     def __init__(self) -> None:
+0011:         self._lock = RLock()
+0012:         self._storage: dict[str, list[dict[str, Any]]] = {
+0013:             "MONITORING_SNAPSHOT": [],
+0014:             "LATENCY": [],
+0015:             "THROUGHPUT": [],
+0016:             "HEALTH": [],
+0017:         }
+0018: 
+0019:     def save(self, namespace: str, payload: dict[str, Any]) -> dict[str, Any]:
+0020:         with self._lock:
+0021:             self._storage.setdefault(namespace, []).append(payload)
+0022:             return payload
+0023: 
+0024:     def list(self, namespace: str) -> list[dict[str, Any]]:
+0025:         with self._lock:
+0026:             return list(self._storage.get(namespace, []))
+0027: 
+0028:     def get_latest(self, namespace: str) -> dict[str, Any] | None:
+0029:         with self._lock:
+0030:             items = self._storage.get(namespace, [])
+0031:             return items[-1] if items else None
+
+====================================================================================================
+SOURCE DUMP: C:\Users\Romala\algo_trading_v2\backend_v2\layer22_promotion\promotion_manager.py
+SHA256: 8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2
+====================================================================================================
+0001: from __future__ import annotations
+0002: import logging
+0003: 
+0004: from threading import RLock
+0005: from typing import Any
+0006: 
+0007: logger = logging.getLogger(__name__)
+0008: MODEL_PROMOTED_EVENT = "MODEL_PROMOTED_EVENT"
+0009: MODEL_ROLLBACK_EVENT = "MODEL_ROLLBACK_EVENT"
+0010: RESEARCH_COMPLETED_EVENT = "RESEARCH_COMPLETED_EVENT"
+0011: 
+0012: 
+0013: class PromotionManager:
+0014:     """Orchestrates validation, canary, activation and publishing of promotion events."""
+0015: 
+0016:     def __init__(self, repository, event_bus, engine, validator, canary) -> None:
+0017:         self._lock = RLock()
+0018:         self._repo = repository
+0019:         self._event_bus = event_bus
+0020:         self._engine = engine
+0021:         self._validator = validator
+0022:         self._canary = canary
+0023: 
+0024:     def handle_research_completed(self, event_payload: dict[str, Any]) -> None:
+0025:         candidate = event_payload.get("candidate")
+0026:         if not candidate:
+0027:             return
+0028:         # Persist raw event
+0029:         self._repo.save("PRODUCTION_EVENTS", {"event": RESEARCH_COMPLETED_EVENT, "payload": event_payload})
+0030:         # Run validation
+0031:         # require a minimal benchmark threshold for promotion (local policy)
+0032:         validation = self._validator.validate(candidate, threshold=0.5, required_schema={})
+0033:         self._repo.save("VALIDATION_RESULTS", {"model_id": candidate.get("model_id"), "result": validation})
+0034:         if not validation.get("ok"):
+0035:             # publish rejection as no-op (no external event besides logs)
+0036:             return
+0037:         # Run canary
+0038:         historical = event_payload.get("historical_dataset", [])
+0039:         canary_res = self._canary.run_replay(candidate, historical)
+0040:         active = self._repo.get_latest("ACTIVE_MODEL") or {"summary": {"samples": len(historical)}}
+0041:         compare = self._canary.compare_to_active(canary_res, active)
+0042:         self._repo.save("CANARY_RESULTS", {"model_id": candidate.get("model_id"), "canary": canary_res, "compare": compare})
+0043:         # Decision
+0044:         decision = self._engine.decide(candidate, validation, compare)
+0045:         if decision.get("approved"):
+0046:             # persist model
+0047:             self._repo.save("PRODUCTION_MODELS", candidate)
+0048:             activated = self._repo.activate_model(candidate.get("model_id"))
+0049:             self._repo.save("ACTIVE_MODEL", {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id"), "candidate": candidate})
+0050:             self._repo.save("PROMOTION_HISTORY", {"action": "promote", "model": candidate})
+0051:             self._repo.save("PRODUCTION_EVENTS", {"event": MODEL_PROMOTED_EVENT, "model_id": candidate.get("model_id")})
+0052:             # Publish thread-safe event for other local services (readonly)
+0053:             try:
+0054:                 self._event_bus.publish_threadsafe(MODEL_PROMOTED_EVENT, {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id")})
+0055:             except Exception:
+0056:                 logger.exception("P3-1: suppressed exception in promotion_manager.py:55 function=<module>")
+0057:         else:
+0058:             # Not approved, store decision
+0059:             self._repo.save("PROMOTION_HISTORY", {"action": "reject", "model": candidate, "decision": decision})
+0060: 
+0061:     def rollback(self, version_id: str) -> None:
+0062:         with self._lock:
+0063:             res = self._repo.rollback(version_id)
+0064:             if res:
+0065:                 self._repo.save("PRODUCTION_EVENTS", {"event": MODEL_ROLLBACK_EVENT, "version_id": version_id})
+0066:                 try:
+0067:                     self._event_bus.publish_threadsafe(MODEL_ROLLBACK_EVENT, {"version_id": version_id})
+0068:                 except Exception:
+0069:                     logger.exception("P3-1: suppressed exception in promotion_manager.py:68 function=<module>")
+
+====================================================================================================
+SOURCE DUMP: C:\Users\Romala\algo_trading_v2\backend_v2\layer23_monitoring\monitoring_manager.py
+SHA256: 6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896
+====================================================================================================
+0001: from __future__ import annotations
+0002: 
+0003: from threading import RLock
+0004: from typing import Any
+0005: 
+0006: from backend_v2.core.logger import get_logger
+0007: 
+0008: # Event names published by monitoring
+0009: SYSTEM_METRICS_UPDATED_EVENT = "SYSTEM_METRICS_UPDATED_EVENT"
+0010: AI_MONITORING_UPDATED_EVENT = "AI_MONITORING_UPDATED_EVENT"
+0011: DRIFT_DETECTED_EVENT = "DRIFT_DETECTED_EVENT"
+0012: MONITORING_SUMMARY_EVENT = "MONITORING_SUMMARY_EVENT"
+0013: 
+0014: logger = get_logger(__name__)
+0015: 
+0016: 
+0017: class MonitoringManager:
+0018:     """Orchestrates monitoring data collection, persistence and event publication."""
+0019: 
+0020:     def __init__(self, engine, repository, event_bus) -> None:
+0021:         self._lock = RLock()
+0022:         self._engine = engine
+0023:         self._repo = repository
+0024:         self._event_bus = event_bus
+0025: 
+0026:     def handle_event(self, event_type: str, payload: dict[str, Any]) -> None:
+0027:         """Process a read-only event: collect, persist and publish summaries.
+0028: 
+0029:         Args:
+0030:             event_type: Incoming event name.
+0031:             payload: Event payload.
+0032:         """
+0033:         with self._lock:
+0034:             # ── Step 1: Collect summary ──────────────────────────────
+0035:             try:
+0036:                 summary = self._engine.collect(event_type, payload)
+0037:             except Exception:
+0038:                 logger.exception("Failed to collect monitoring summary for %s", event_type)
+0039:                 return  # Stop processing this event
+0040: 
+0041:             # ── Step 2: Persist aggregated metrics ──────────────────
+0042:             ns = self._namespace_for(event_type)
+0043:             try:
+0044:                 self._repo.save(ns, summary)
+0045:             except Exception:
+0046:                 logger.exception("Failed to persist monitoring summary for %s", event_type)
+0047: 
+0048:             # ── Step 3: Detect drift ─────────────────────────────────
+0049:             try:
+0050:                 drift = self._engine.detect_drift()
+0051:             except Exception:
+0052:                 logger.exception("Failed to detect drift")
+0053:                 drift = {"drift": False}
+0054: 
+0055:             if drift.get("drift"):
+0056:                 try:
+0057:                     self._repo.save("DRIFT_METRICS", {"event_type": event_type, "drift": drift})
+0058:                     self._event_bus.publish_threadsafe(
+0059:                         DRIFT_DETECTED_EVENT,
+0060:                         {"event_type": event_type, "drift": drift},
+0061:                     )
+0062:                 except Exception:
+0063:                     logger.exception("Failed to publish drift metrics")
+0064: 
+0065:             # ── Step 4: Publish summary ──────────────────────────────
+0066:             try:
+0067:                 summary_data = self._engine.summarize()
+0068:                 self._event_bus.publish_threadsafe(
+0069:                     MONITORING_SUMMARY_EVENT,
+0070:                     {"summary": summary_data},
+0071:                 )
+0072:             except Exception:
+0073:                 logger.exception("Failed to publish monitoring summary")
+0074: 
+0075:     def _namespace_for(self, event_type: str) -> str:
+0076:         # map allowed events into namespaces
+0077:         if event_type.startswith("SYSTEM_"):
+0078:             return "SYSTEM_METRICS"
+0079:         if event_type.startswith("AI_") or event_type in ("MODEL_PROMOTED_EVENT", "MODEL_ROLLBACK_EVENT", "RESEARCH_COMPLETED_EVENT"):
+0080:             return "AI_METRICS"
+0081:         if event_type.startswith("MARKET_"):
+0082:             return "LAYER_METRICS"
+0083:         return "MONITORING_EVENTS"
+
+====================================================================================================
+8. FINAL PRODUCTION INTEGRITY
+====================================================================================================
+ProductionRepository FINAL SHA256=6c0e68ea17bafbaaacb2982e764b21a8c15aea00f7fad717a37b416328634daa
+MonitoringRepository FINAL SHA256=c9a5ee35173038b21c142a4c9c7ac6f7db04187c9b9fe9a2c7811014fc856b5b
+PromotionManager FINAL SHA256=8d5e60aa3cbc4e2ce1d429571ad8af2ceda3665487bf8ee9b555ca514d15ecf2
+MonitoringManager FINAL SHA256=6b76074658c2c05f30a591befd9f97f1ba3c3f51705847984274b0dd17a80896
+
+[PASS] No production files modified.
+[PASS] No test files modified.
+[PASS] No repository methods executed.
+[PASS] No pytest execution.
+[PASS] No broker connection.
+[PASS] EventBus not used.
+
+REPORT: C:\Users\Romala\algo_trading_v2\forensic_reports\P3_4_DURABLE_STORAGE_COMPATIBILITY_AUDIT_20260814_190055.txt

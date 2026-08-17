@@ -1,0 +1,38 @@
+
+====================================================================================================
+ROMALA AI TRADING — P3-5.3B-R2
+====================================================================================================
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[PASS] Project root exists: C:\Users\Romala\algo_trading_v2
+[PASS] .env exists: C:\Users\Romala\algo_trading_v2\.env
+
+====================================================================================================
+2. TOKEN CONFIGURATION
+====================================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN loaded from .env.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = 6d95327c0029
+
+====================================================================================================
+3. JWT EXPIRY FORENSICS
+====================================================================================================
+iss = indmoney
+iat = 1786718274
+exp = 1786757400
+clientID = 64JDB
+partnerID = 18362
+tokenID = PRESENT
+CURRENT_EPOCH = 1786776263
+TOKEN_EXPIRY_UTC = 2026-08-15T01:30:00+00:00
+SECONDS_UNTIL_EXPIRY = -18863
+[FAIL] TOKEN_EXPIRED
+[ACTION] Generate a fresh INDstocks token.
+[ACTION] Update .env and rerun this script.
+
+====================================================================================================
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3b_r2_indstocks_auth_refresh\P3_5_3B_R2_INDSTOCKS_AUTH_REFRESH_20260815_064423.txt
+====================================================================================================

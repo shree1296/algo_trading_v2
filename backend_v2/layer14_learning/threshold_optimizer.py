@@ -1,8 +1,10 @@
+import logging
 from __future__ import annotations
 
 from typing import Any
 
 
+logger = logging.getLogger(__name__)
 class ThresholdOptimizer:
     """Recommend new thresholds without applying them directly."""
 
@@ -39,14 +41,14 @@ class ThresholdOptimizer:
                 try:
                     support_values.append(float(support))
                 except Exception:
-                    pass
+                    logger.exception("P3-1: suppressed exception in threshold_optimizer.py:43 function=<module>")
 
             pnl = p.get("average_pnl", p.get("avg_pnl"))
             if pnl is not None:
                 try:
                     pnl_values.append(float(pnl))
                 except Exception:
-                    pass
+                    logger.exception("P3-1: suppressed exception in threshold_optimizer.py:50 function=<module>")
 
         avg_support = (
             sum(support_values) / len(support_values)

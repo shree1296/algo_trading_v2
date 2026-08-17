@@ -1,0 +1,128 @@
+====================================================================================================
+ROMALA AI TRADING — P1-3 CLOSURE
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 20260814_033503
+
+MODE: TARGETED TEST-FIXTURE ISOLATION
+
+Production modification: NONE
+EventBus modification: NONE
+Layer 4 modification: NONE
+Layer 5 modification: NONE
+Layer 8 modification: NONE
+Layer 9 modification: NONE
+
+PRE-FIX TEST SHA256:
+265f53467122837317987f593a1bd35e6e3915fe5df82d564e4386232478be8f
+
+[PASS] P1-3 feature fixture contract verified.
+
+BACKUP CREATED:
+C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_eventbus_integrity.py.p1_3_close_backup_20260814_033503
+BACKUP SHA256: 265f53467122837317987f593a1bd35e6e3915fe5df82d564e4386232478be8f
+
+[PASS] Test-only fixture isolation applied.
+Synthetic symbol: P1_3_TEST_SYMBOL
+
+[PASS] Production unchanged: C:\Users\Romala\algo_trading_v2\backend_v2\core\event_bus.py
+[PASS] Production unchanged: C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+[PASS] Production unchanged: C:\Users\Romala\algo_trading_v2\backend_v2\layer5_scanners\scanner_manager.py
+[PASS] Production unchanged: C:\Users\Romala\algo_trading_v2\backend_v2\layer8_risk\risk_manager.py
+[PASS] Production unchanged: C:\Users\Romala\algo_trading_v2\backend_v2\layer9_execution\execution_manager.py
+
+====================================================================================================
+TEST-ONLY DIFF
+====================================================================================================
+
+--- C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_eventbus_integrity.py.p1_3_close_backup_20260814_033503
++++ C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_eventbus_integrity.py
+@@ -7,7 +7,7 @@
+ from backend_v2.core.lifecycle import LifecycleManager
+ 
+ 
+-def _build_feature_vector_payload(symbol: str = "NIFTY") -> dict:
++def _build_feature_vector_payload(symbol: str = "P1_3_TEST_SYMBOL") -> dict:
+     return {
+ 
+         "feature_state": "READY",
+@@ -144,7 +144,7 @@
+ 
+         # --- Force scanner outputs (deterministic single candidate) ---
+         forced_candidate = {
+-            "symbol": "NIFTY",
++            "symbol": "P1_3_TEST_SYMBOL",
+             "scanner": "momentum_burst",
+             "score": 95,
+             "metadata": {},
+@@ -184,7 +184,7 @@
+         )
+ 
+         # Candidate payload must include our forced symbol.
+-        assert received_candidates[0].get("symbol") == "NIFTY"
++        assert received_candidates[0].get("symbol") == "P1_3_TEST_SYMBOL"
+     finally:
+         event_bus.unsubscribe("SCANNER_CANDIDATE_EVENT", c1)
+         event_bus.unsubscribe("SIGNAL_GENERATED_EVENT", s1)
+
+====================================================================================================
+POST-FIX TEST HASH
+====================================================================================================
+cd2bf292c101f45de02c44eb3c269a507d2b9bcf9567557454f0963974d07572
+
+====================================================================================================
+P1-3 DEDICATED VALIDATION
+====================================================================================================
+
+COMMAND:
+C:\Users\Romala\algo_trading_v2\venv\Scripts\python.exe -m pytest backend_v2/tests/test_eventbus_integrity.py -v --tb=short
+
+STDOUT:
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.0, pluggy-1.6.0 -- C:\Users\Romala\algo_trading_v2\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Romala\algo_trading_v2
+configfile: pytest.ini
+plugins: anyio-4.13.0
+collecting ... collected 4 items
+
+backend_v2/tests/test_eventbus_integrity.py::test_eventbus_bootstrap_subscriber_integrity_baseline PASSED [ 25%]
+backend_v2/tests/test_eventbus_integrity.py::test_eventbus_force_scanner_publish_feature_vector_verify_counts FAILED [ 50%]
+backend_v2/tests/test_eventbus_integrity.py::test_eventbus_duplicate_bootstrap_prevents_extra_subscriptions PASSED [ 75%]
+backend_v2/tests/test_eventbus_integrity.py::test_eventbus_unsubscribe_removes_temporary_subscribers PASSED [100%]
+
+================================== FAILURES ===================================
+______ test_eventbus_force_scanner_publish_feature_vector_verify_counts _______
+backend_v2\tests\test_eventbus_integrity.py:182: in test_eventbus_force_scanner_publish_feature_vector_verify_counts
+    assert len(received_executions) == 1, (
+E   AssertionError: Expected 1 execution event, got 0
+E   assert 0 == 1
+E    +  where 0 = len([])
+---------------------------- Captured stdout call -----------------------------
+TRACE stage=layer8.risk_evaluated count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-08-13T22:05:15.370664+00:00
+TRACE stage=layer8.risk_blocked count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-08-13T22:05:15.370664
+---------------------------- Captured stderr call -----------------------------
+2026-08-14 03:35:14,964 INFO [backend_v2.core.lifecycle] \u2705 Layer layer0 bootstrapped\n2026-08-14 03:35:15,362 INFO [backend_v2.core.lifecycle] \u2705 Token symbol mapping initialized: 118664 instruments\n2026-08-14 03:35:15,362 INFO [backend_v2.core.lifecycle] \u2705 Layer layer1 bootstrapped\n2026-08-14 03:35:15,363 INFO [backend_v2.core.lifecycle] \u2705 Layer layer2 bootstrapped\n2026-08-14 03:35:15,363 INFO [backend_v2.core.lifecycle] \u2705 Layer layer3 bootstrapped\n2026-08-14 03:35:15,365 INFO [backend_v2.core.lifecycle] \u2705 Layer layer4 bootstrapped\n2026-08-14 03:35:15,365 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5 bootstrapped\n2026-08-14 03:35:15,365 INFO [backend_v2.core.lifecycle] \u2705 Layer layer6 bootstrapped\n2026-08-14 03:35:15,365 INFO [backend_v2.core.lifecycle] \u2705 Layer layer7 bootstrapped\n2026-08-14 03:35:15,365 INFO [backend_v2.core.lifecycle] \u2705 Layer layer8 bootstrapped\n2026-08-14 03:35:15,365 INFO [backend_v2.core.lifecycle] \u2705 Layer layer9 bootstrapped\n2026-08-14 03:35:15,365 INFO [backend_v2.core.lifecycle] \u2705 Layer ev bootstrapped\n2026-08-14 03:35:15,365 INFO [backend_v2.layer5_scanners.scanner_manager] ScannerManager.initialize() activated Layer 5 runtime\n2026-08-14 03:35:15,365 INFO [backend_v2.layer6_probability.probability_manager] ProbabilityManager initialized (engine_id=1383693379472, subscriber_count=1)\n2026-08-14 03:35:15,365 INFO [backend_v2.layer7_signals.signal_manager] SignalManager initialized (engine_id=1383693379728, ev_engine=True, subscriber_count=1)\n2026-08-14 03:35:15,366 INFO [backend_v2.core.lifecycle] \u2705 Layer layer5_wire bootstrapped\n2026-08-14 03:35:15,366 INFO [backend_v2.storage.prediction_repository] PredictionRepository loaded 30 predictions.\n2026-08-14 03:35:15,367 INFO [backend_v2.layer10_outcomes.outcome_manager] OutcomeManager initialized (prediction_repo=1383693336720 outcome_repo=1383693371920)\n2026-08-14 03:35:15,367 INFO [backend_v2.layer10_outcomes.outcome_runtime] Initializing OutcomeRuntime.\n2026-08-14 03:35:15,367 INFO [backend_v2.layer10_outcomes.outcome_runtime] OutcomeRuntime ready.\n2026-08-14 03:35:15,367 INFO [backend_v2.core.lifecycle] \u2705 Layer layer10 bootstrapped\n2026-08-14 03:35:15,367 INFO [backend_v2.core.lifecycle] \u2705 Layer layer11 bootstrapped\n2026-08-14 03:35:15,367 INFO [backend_v2.core.lifecycle] \u2705 Layer layer12 bootstrapped\n2026-08-14 03:35:15,367 INFO [backend_v2.core.lifecycle] \u2705 Layer layer13 bootstrapped\n2026-08-14 03:35:15,368 INFO [backend_v2.core.lifecycle] \u2705 Layer layer14 bootstrapped\n2026-08-14 03:35:15,368 INFO [backend_v2.core.lifecycle] \u2705 Layer layer15 bootstrapped\n2026-08-14 03:35:15,368 INFO [backend_v2.core.lifecycle] \u2705 Layer layer16 bootstrapped\n2026-08-14 03:35:15,368 INFO [backend_v2.core.lifecycle] \u2705 Layer layer17 bootstrapped\n2026-08-14 03:35:15,368 INFO [backend_v2.core.lifecycle] \u2705 Layer layer18 bootstrapped\n2026-08-14 03:35:15,368 INFO [backend_v2.core.lifecycle] \u2705 Layer layer19 bootstrapped\n2026-08-14 03:35:15,368 INFO [backend_v2.core.lifecycle] \u2705 Layer layer20 bootstrapped\n2026-08-14 03:35:15,368 INFO [backend_v2.core.lifecycle] \u2705 Layer layer21 bootstrapped\n2026-08-14 03:35:15,369 INFO [backend_v2.core.lifecycle] \u2705 Layer layer22 bootstrapped\n2026-08-14 03:35:15,369 INFO [backend_v2.core.lifecycle] \u2705 Layer layer23 bootstrapped\n2026-08-14 03:35:15,369 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: CapitalManager\n2026-08-14 03:35:15,369 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: MarketMemoryManager\n2026-08-14 03:35:15,369 INFO [backend_v2.core.lifecycle] \u2705 Started deferred runtime: ResearchManager\n2026-08-14 03:35:15,369 INFO [backend_v2.layer5_scanners.scanner_manager] TRACE stage=layer5.events_received count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-07-10T12:00:00\n2026-08-14 03:35:15,369 INFO [backend_v2.layer5_scanners.scanner_manager] FEATURE_VECTOR_UPDATED_EVENT received: P1_3_TEST_SYMBOL\n2026-08-14 03:35:15,369 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: momentum_burst\n2026-08-14 03:35:15,369 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner momentum_burst produced score=95 reason=None\n2026-08-14 03:35:15,369 INFO [backend_v2.layer5_scanners.scanner_manager] CANDIDATE_ENHANCED scanner=momentum_burst symbol=P1_3_TEST_SYMBOL original_score=95 adjusted_score=95.0 pattern_boost=0.0 risk_reduction=0.0 contribution_weight=1.0 detected_risks=[] filter_decision=None filter_reason=None\n2026-08-14 03:35:15,369 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: gamma_squeeze\n2026-08-14 03:35:15,369 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner gamma_squeeze produced no candidate\n2026-08-14 03:35:15,369 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: mean_reversion\n2026-08-14 03:35:15,370 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner mean_reversion produced no candidate\n2026-08-14 03:35:15,370 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: expiry_anomaly\n2026-08-14 03:35:15,370 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner expiry_anomaly produced no candidate\n2026-08-14 03:35:15,370 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: smart_positioning\n2026-08-14 03:35:15,370 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner smart_positioning produced no candidate\n2026-08-14 03:35:15,370 INFO [backend_v2.layer5_scanners.scanner_manager] Executing scanner: fair_value_gap\n2026-08-14 03:35:15,370 INFO [backend_v2.layer5_scanners.scanner_manager] Scanner fair_value_gap produced no candidate\n2026-08-14 03:35:15,370 INFO [backend_v2.layer6_probability.probability_manager] TRACE stage=layer6.candidate_received count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-08-13T22:05:15.370664+00:00\n2026-08-14 03:35:15,370 INFO [backend_v2.layer6_probability.probability_manager] Layer 6 received SCANNER_CANDIDATE_EVENT for P1_3_TEST_SYMBOL (candidate=2ff683fe-48c9-491b-b3a5-205cb5eeb17b, trace=20260813-220515-000001, score=95.0)\n2026-08-14 03:35:15,370 INFO [backend_v2.layer6_probability.probability_manager] TRACE stage=layer6.probability_generated count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-08-13T22:05:15.370664+00:00\n2026-08-14 03:35:15,370 INFO [backend_v2.layer7_signals.signal_manager] TRACE stage=layer7.probability_received count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-08-13T22:05:15.370664+00:00\n2026-08-14 03:35:15,370 INFO [backend_v2.layer7_signals.signal_manager] TRACE stage=layer7.signal_generated count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-08-13T22:05:15.370664+00:00\n2026-08-14 03:35:15,371 INFO [backend_v2.layer7_signals.signal_manager] TRACE stage=layer7.SIGNAL_GENERATED_EVENT_published count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-08-13T22:05:15.371664+00:00\n2026-08-14 03:35:15,371 INFO [backend_v2.layer6_probability.probability_manager] TRACE stage=layer6.PROBABILITY_UPDATED_EVENT_published count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-08-13T22:05:15.371664+00:00
+------------------------------ Captured log call ------------------------------
+INFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer0 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:343 \u2705 Token symbol mapping initialized: 118664 instruments\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer1 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer2 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer3 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer4 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer5 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer6 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer7 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer8 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer9 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer ev bootstrapped\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:124 ScannerManager.initialize() activated Layer 5 runtime\nINFO     backend_v2.layer6_probability.probability_manager:probability_manager.py:68 ProbabilityManager initialized (engine_id=1383693379472, subscriber_count=1)\nINFO     backend_v2.layer7_signals.signal_manager:signal_manager.py:86 SignalManager initialized (engine_id=1383693379728, ev_engine=True, subscriber_count=1)\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer5_wire bootstrapped\nINFO     backend_v2.storage.prediction_repository:prediction_repository.py:45 PredictionRepository loaded 30 predictions.\nINFO     backend_v2.layer10_outcomes.outcome_manager:outcome_manager.py:46 OutcomeManager initialized (prediction_repo=1383693336720 outcome_repo=1383693371920)\nINFO     backend_v2.layer10_outcomes.outcome_runtime:outcome_runtime.py:90 Initializing OutcomeRuntime.\nINFO     backend_v2.layer10_outcomes.outcome_runtime:outcome_runtime.py:121 OutcomeRuntime ready.\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer10 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer11 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer12 bootstrapped\nWARNING  backend_v2.core.dependency_container:dependency_container.py:38 Duplicate registration attempt for service 'pattern_repository' (overwrite=False).\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer13 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer14 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer15 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer16 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer17 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer18 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer19 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer20 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer21 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer22 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:210 \u2705 Layer layer23 bootstrapped\nINFO     backend_v2.core.lifecycle:lifecycle.py:38 \u2705 Started deferred runtime: CapitalManager\nINFO     backend_v2.core.lifecycle:lifecycle.py:38 \u2705 Started deferred runtime: MarketMemoryManager\nINFO     backend_v2.core.lifecycle:lifecycle.py:38 \u2705 Started deferred runtime: ResearchManager\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:201 TRACE stage=layer5.events_received count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-07-10T12:00:00\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:540 FEATURE_VECTOR_UPDATED_EVENT received: P1_3_TEST_SYMBOL\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:663 Executing scanner: momentum_burst\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:666 Scanner momentum_burst produced score=95 reason=None\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:678 CANDIDATE_ENHANCED scanner=momentum_burst symbol=P1_3_TEST_SYMBOL original_score=95 adjusted_score=95.0 pattern_boost=0.0 risk_reduction=0.0 contribution_weight=1.0 detected_risks=[] filter_decision=None filter_reason=None\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:663 Executing scanner: gamma_squeeze\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:721 Scanner gamma_squeeze produced no candidate\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:663 Executing scanner: mean_reversion\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:721 Scanner mean_reversion produced no candidate\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:663 Executing scanner: expiry_anomaly\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:721 Scanner expiry_anomaly produced no candidate\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:663 Executing scanner: smart_positioning\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:721 Scanner smart_positioning produced no candidate\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:663 Executing scanner: fair_value_gap\nINFO     backend_v2.layer5_scanners.scanner_manager:scanner_manager.py:721 Scanner fair_value_gap produced no candidate\nINFO     backend_v2.layer6_probability.probability_manager:probability_manager.py:55 TRACE stage=layer6.candidate_received count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-08-13T22:05:15.370664+00:00\nINFO     backend_v2.layer6_probability.probability_manager:probability_manager.py:97 Layer 6 received SCANNER_CANDIDATE_EVENT for P1_3_TEST_SYMBOL (candidate=2ff683fe-48c9-491b-b3a5-205cb5eeb17b, trace=20260813-220515-000001, score=95.0)\nINFO     backend_v2.layer6_probability.probability_manager:probability_manager.py:55 TRACE stage=layer6.probability_generated count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-08-13T22:05:15.370664+00:00\nINFO     backend_v2.layer7_signals.signal_manager:signal_manager.py:73 TRACE stage=layer7.probability_received count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-08-13T22:05:15.370664+00:00\nINFO     backend_v2.layer7_signals.signal_manager:signal_manager.py:73 TRACE stage=layer7.signal_generated count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-08-13T22:05:15.370664+00:00\nINFO     backend_v2.layer7_signals.signal_manager:signal_manager.py:73 TRACE stage=layer7.SIGNAL_GENERATED_EVENT_published count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-08-13T22:05:15.371664+00:00\nINFO     backend_v2.layer6_probability.probability_manager:probability_manager.py:55 TRACE stage=layer6.PROBABILITY_UPDATED_EVENT_published count=1 last_symbol=P1_3_TEST_SYMBOL timestamp=2026-08-13T22:05:15.371664+00:00
+=========================== short test summary info ===========================
+FAILED backend_v2/tests/test_eventbus_integrity.py::test_eventbus_force_scanner_publish_feature_vector_verify_counts
+======================== 1 failed, 3 passed in 11.33s =========================
+
+
+STDERR:
+
+
+PYTEST RETURN CODE: 1
+
+====================================================================================================
+P1-3 CLOSURE DETERMINATION
+====================================================================================================
+
+[FAIL] P1-3 REMAINS OPEN.
+
+The test-only isolation did not produce a passing pipeline.
+
+DO NOT modify production code.
+DO NOT weaken the assertion.
+Further Layer 8/9 investigation is required.

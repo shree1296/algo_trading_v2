@@ -1,0 +1,52 @@
+====================================================================================================
+ROMALA AI TRADING — P1-2 PHASE 12
+FAILURE-DRIVEN TEST COMPLETION
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+P1-2 ONLY
+P1-3 excluded.
+Production modification: NONE
+[FOUND] backend_v2\tests\test_layer6_probability.py
+[FOUND] backend_v2\tests\test_layer7_signals.py
+[PROTECTED] backend_v2\tests\test_eventbus_integrity.py
+
+[READ] Previous pytest output: C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE11_AST_FUNCTION_MIGRATION_20260814_024942\PYTEST\test_layer6_probability.txt
+
+[READ] Previous pytest output: C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE11_AST_FUNCTION_MIGRATION_20260814_024942\PYTEST\test_layer7_signals.txt
+
+[LAYER 6] FAILURE CLASSIFICATION
+  FAILED backend_v2/tests/test_layer6_probability.py::test_probability_engine_calculates_probability - AttributeError: 'ProbabilityEngine' object has no attribute 'calculate_probability'
+  E       AttributeError: 'ProbabilityEngine' object has no attribute 'calculate_probability'
+
+[LAYER 7] FAILURE CLASSIFICATION
+  FAILED backend_v2/tests/test_layer7_signals.py::test_entry_signal_generates_buy - AssertionError: assert 'NEUTRAL' == 'BUY'
+  FAILED backend_v2/tests/test_layer7_signals.py::test_entry_signal_generates_sell - AssertionError: assert 'NEUTRAL' == 'SELL'
+  E       AssertionError: assert 'NEUTRAL' == 'BUY'
+  E       AssertionError: assert 'NEUTRAL' == 'SELL'
+[BACKUP] backend_v2\tests\test_layer6_probability.py
+[BACKUP] backend_v2\tests\test_layer7_signals.py
+
+====================================================================================================
+RUNNING backend_v2\tests\test_layer6_probability.py
+====================================================================================================
+pytest exit code: 1
+output saved: C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE12_FAILURE_DRIVEN_20260814_025139\PYTEST\test_layer6_probability.txt
+
+====================================================================================================
+RUNNING backend_v2\tests\test_layer7_signals.py
+====================================================================================================
+pytest exit code: 1
+output saved: C:\Users\Romala\algo_trading_v2\forensic_reports\P1_2_PHASE12_FAILURE_DRIVEN_20260814_025139\PYTEST\test_layer7_signals.txt
+[PASS] Production source unchanged.
+[PASS] Layer 5 and P1-3 unchanged.
+[AST PASS] backend_v2\tests\test_layer6_probability.py
+[AST PASS] backend_v2\tests\test_layer7_signals.py
+[PASS] No direct Layer 6/7 constructors.
+
+====================================================================================================
+P1-2 PHASE 12 FINAL CLASSIFICATION
+====================================================================================================
+P1-2 RESULT: DI MIGRATION COMPLETE; NON-DI TEST FAILURES REMAIN
+Do not weaken production DI guards.
+Do not modify unrelated business logic.
+Review the saved pytest failure reports individually.

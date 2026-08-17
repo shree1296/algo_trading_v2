@@ -1,8 +1,10 @@
 from __future__ import annotations
+import logging
 
 from threading import RLock
 from typing import Any
 
+logger = logging.getLogger(__name__)
 MODEL_PROMOTED_EVENT = "MODEL_PROMOTED_EVENT"
 MODEL_ROLLBACK_EVENT = "MODEL_ROLLBACK_EVENT"
 RESEARCH_COMPLETED_EVENT = "RESEARCH_COMPLETED_EVENT"
@@ -51,7 +53,7 @@ class PromotionManager:
             try:
                 self._event_bus.publish_threadsafe(MODEL_PROMOTED_EVENT, {"model_id": candidate.get("model_id"), "version_id": candidate.get("version_id")})
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in promotion_manager.py:55 function=<module>")
         else:
             # Not approved, store decision
             self._repo.save("PROMOTION_HISTORY", {"action": "reject", "model": candidate, "decision": decision})
@@ -64,4 +66,4 @@ class PromotionManager:
                 try:
                     self._event_bus.publish_threadsafe(MODEL_ROLLBACK_EVENT, {"version_id": version_id})
                 except Exception:
-                    pass
+                    logger.exception("P3-1: suppressed exception in promotion_manager.py:68 function=<module>")

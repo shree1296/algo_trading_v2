@@ -1,0 +1,171 @@
+
+==========================================================================================
+ROMALA AI TRADING — P3-5.4A-R8 INDSTOCKS RAW WEBSOCKET MESSAGE FORENSICS
+==========================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment : C:\Users\Romala\algo_trading_v2\.env
+Price WS URL : wss://ws-prices.indstocks.com/api/v1/ws/prices
+Started UTC : 2026-08-17T04:43:14.838172+00:00
+
+==========================================================================================
+1. TARGET VALIDATION
+==========================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+
+==========================================================================================
+2. TOKEN CONFIGURATION
+==========================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN loaded from .env.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = 9cec5c2ccf58
+
+==========================================================================================
+3. MARKET SESSION
+==========================================================================================
+CURRENT_IST = 2026-08-17T10:13:14.839174+05:30
+MARKET_SESSION = OPEN
+[PASS] Live market session confirmed.
+
+==========================================================================================
+4. READ-ONLY SAFETY BOUNDARY
+==========================================================================================
+[PASS] GET REST control only.
+[PASS] Price WebSocket only.
+[PASS] No order WebSocket.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No order payload.
+[PASS] No order operation.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] No broker adapter.
+[PASS] Zerodha untouched.
+[PASS] Production source untouched.
+
+==========================================================================================
+5. REST LTP AUTHORIZATION CONTROL
+==========================================================================================
+HTTP_STATUS = 200
+LATENCY_MS = 472.51
+[PASS] REST LTP control succeeded.
+REST_TOP_LEVEL_KEYS = ['status', 'data']
+REST_DATA_KEYS = ['NSE_2885']
+
+==========================================================================================
+6. OFFICIAL DOCUMENTED EXPECTATION
+==========================================================================================
+EXPECTED_LTP_SCHEMA:
+{
+  "mode": "ltp",
+  "instrument": "2885",
+  "timestamp": 1750138351089,
+  "data": {
+    "ltp": 1426
+  }
+}
+[INFO] This script will compare actual server frames against the documented schema.
+
+==========================================================================================
+TEST — NSE_RELIANCE — LTP
+==========================================================================================
+INSTRUMENT = NSE:2885
+MODE = ltp
+HANDSHAKE_LATENCY_MS = 309.52
+[PASS] Price WebSocket connection established.
+SUBSCRIBE_REQUEST = {"action":"subscribe","mode":"ltp","instruments":["NSE:2885"]}
+[PASS] Subscription message sent.
+
+MESSAGE CLASSIFICATION
+DOCUMENTED_LTP = 32
+TOTAL_MESSAGES = 32
+
+TOP OBSERVED KEYS
+mode = 32
+instrument = 32
+timestamp = 32
+data = 32
+ltp = 32
+
+RAW MESSAGE SAMPLES
+SAMPLE_1
+RAW_TYPE = str
+CLASSIFICATION = DOCUMENTED_LTP
+FORENSIC_DESCRIPTION = {"raw_type": "str", "json_layers": 3, "final_type": "dict", "top_level_keys": ["mode", "instrument", "timestamp", "data"], "data_type": "dict", "data_keys": ["ltp"], "documented_schema": true, "instrument": "2885", "timestamp": 1786941954480, "ltp": 1305.3}
+RAW = '"{\\"mode\\":\\"ltp\\",\\"instrument\\":\\"2885\\",\\"timestamp\\":1786941954480,\\"data\\":{\\"ltp\\":1305.3}}"\n'
+----------------------------------------------------------------------
+SAMPLE_2
+RAW_TYPE = str
+CLASSIFICATION = DOCUMENTED_LTP
+FORENSIC_DESCRIPTION = {"raw_type": "str", "json_layers": 3, "final_type": "dict", "top_level_keys": ["mode", "instrument", "timestamp", "data"], "data_type": "dict", "data_keys": ["ltp"], "documented_schema": true, "instrument": "2885", "timestamp": 1786941954548, "ltp": 1305.3}
+RAW = '"{\\"mode\\":\\"ltp\\",\\"instrument\\":\\"2885\\",\\"timestamp\\":1786941954548,\\"data\\":{\\"ltp\\":1305.3}}"\n'
+----------------------------------------------------------------------
+SAMPLE_3
+RAW_TYPE = str
+CLASSIFICATION = DOCUMENTED_LTP
+FORENSIC_DESCRIPTION = {"raw_type": "str", "json_layers": 3, "final_type": "dict", "top_level_keys": ["mode", "instrument", "timestamp", "data"], "data_type": "dict", "data_keys": ["ltp"], "documented_schema": true, "instrument": "2885", "timestamp": 1786941955451, "ltp": 1305.3}
+RAW = '"{\\"mode\\":\\"ltp\\",\\"instrument\\":\\"2885\\",\\"timestamp\\":1786941955451,\\"data\\":{\\"ltp\\":1305.3}}"\n'
+----------------------------------------------------------------------
+SAMPLE_4
+RAW_TYPE = str
+CLASSIFICATION = DOCUMENTED_LTP
+FORENSIC_DESCRIPTION = {"raw_type": "str", "json_layers": 3, "final_type": "dict", "top_level_keys": ["mode", "instrument", "timestamp", "data"], "data_type": "dict", "data_keys": ["ltp"], "documented_schema": true, "instrument": "2885", "timestamp": 1786941955482, "ltp": 1305.3}
+RAW = '"{\\"mode\\":\\"ltp\\",\\"instrument\\":\\"2885\\",\\"timestamp\\":1786941955482,\\"data\\":{\\"ltp\\":1305.3}}"\n'
+----------------------------------------------------------------------
+SAMPLE_5
+RAW_TYPE = str
+CLASSIFICATION = DOCUMENTED_LTP
+FORENSIC_DESCRIPTION = {"raw_type": "str", "json_layers": 3, "final_type": "dict", "top_level_keys": ["mode", "instrument", "timestamp", "data"], "data_type": "dict", "data_keys": ["ltp"], "documented_schema": true, "instrument": "2885", "timestamp": 1786941956354, "ltp": 1305.1}
+RAW = '"{\\"mode\\":\\"ltp\\",\\"instrument\\":\\"2885\\",\\"timestamp\\":1786941956354,\\"data\\":{\\"ltp\\":1305.1}}"\n'
+----------------------------------------------------------------------
+SAMPLE_6
+RAW_TYPE = str
+CLASSIFICATION = DOCUMENTED_LTP
+FORENSIC_DESCRIPTION = {"raw_type": "str", "json_layers": 3, "final_type": "dict", "top_level_keys": ["mode", "instrument", "timestamp", "data"], "data_type": "dict", "data_keys": ["ltp"], "documented_schema": true, "instrument": "2885", "timestamp": 1786941956477, "ltp": 1305.1}
+RAW = '"{\\"mode\\":\\"ltp\\",\\"instrument\\":\\"2885\\",\\"timestamp\\":1786941956477,\\"data\\":{\\"ltp\\":1305.1}}"\n'
+----------------------------------------------------------------------
+SAMPLE_7
+RAW_TYPE = str
+CLASSIFICATION = DOCUMENTED_LTP
+FORENSIC_DESCRIPTION = {"raw_type": "str", "json_layers": 3, "final_type": "dict", "top_level_keys": ["mode", "instrument", "timestamp", "data"], "data_type": "dict", "data_keys": ["ltp"], "documented_schema": true, "instrument": "2885", "timestamp": 1786941957255, "ltp": 1305.1}
+RAW = '"{\\"mode\\":\\"ltp\\",\\"instrument\\":\\"2885\\",\\"timestamp\\":1786941957255,\\"data\\":{\\"ltp\\":1305.1}}"\n'
+----------------------------------------------------------------------
+SAMPLE_8
+RAW_TYPE = str
+CLASSIFICATION = DOCUMENTED_LTP
+FORENSIC_DESCRIPTION = {"raw_type": "str", "json_layers": 3, "final_type": "dict", "top_level_keys": ["mode", "instrument", "timestamp", "data"], "data_type": "dict", "data_keys": ["ltp"], "documented_schema": true, "instrument": "2885", "timestamp": 1786941957483, "ltp": 1305.4}
+RAW = '"{\\"mode\\":\\"ltp\\",\\"instrument\\":\\"2885\\",\\"timestamp\\":1786941957483,\\"data\\":{\\"ltp\\":1305.4}}"\n'
+----------------------------------------------------------------------
+SAMPLE_9
+RAW_TYPE = str
+CLASSIFICATION = DOCUMENTED_LTP
+FORENSIC_DESCRIPTION = {"raw_type": "str", "json_layers": 3, "final_type": "dict", "top_level_keys": ["mode", "instrument", "timestamp", "data"], "data_type": "dict", "data_keys": ["ltp"], "documented_schema": true, "instrument": "2885", "timestamp": 1786941958155, "ltp": 1305.4}
+RAW = '"{\\"mode\\":\\"ltp\\",\\"instrument\\":\\"2885\\",\\"timestamp\\":1786941958155,\\"data\\":{\\"ltp\\":1305.4}}"\n'
+----------------------------------------------------------------------
+SAMPLE_10
+RAW_TYPE = str
+CLASSIFICATION = DOCUMENTED_LTP
+FORENSIC_DESCRIPTION = {"raw_type": "str", "json_layers": 3, "final_type": "dict", "top_level_keys": ["mode", "instrument", "timestamp", "data"], "data_type": "dict", "data_keys": ["ltp"], "documented_schema": true, "instrument": "2885", "timestamp": 1786941958494, "ltp": 1305.4}
+RAW = '"{\\"mode\\":\\"ltp\\",\\"instrument\\":\\"2885\\",\\"timestamp\\":1786941958494,\\"data\\":{\\"ltp\\":1305.4}}"\n'
+----------------------------------------------------------------------
+[PASS] Documented INDstocks LTP schema observed.
+[PASS] Unsubscribe message sent.
+[PASS] WebSocket closed.
+
+==========================================================================================
+TEST — STOCK_OPTION_CE — LTP
+==========================================================================================
+INSTRUMENT = NFO:146023
+MODE = ltp
+HANDSHAKE_LATENCY_MS = 335.22
+[PASS] Price WebSocket connection established.
+SUBSCRIBE_REQUEST = {"action":"subscribe","mode":"ltp","instruments":["NFO:146023"]}
+[PASS] Subscription message sent.
+[PASS] Unsubscribe message sent.
+[PASS] WebSocket closed.
+[STOPPED] User interrupted execution.

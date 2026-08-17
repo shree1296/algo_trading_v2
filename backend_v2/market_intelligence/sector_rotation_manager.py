@@ -211,7 +211,7 @@ class SectorRotationManager:
         try:
             registry_runtime = sector_index_registry.get_runtime()
         except Exception:
-            pass
+            logger.exception("P3-1: suppressed exception in sector_rotation_manager.py:213 function=<module>")
         return {
             "initialized": self._initialized,
             "event_count": self._event_count,

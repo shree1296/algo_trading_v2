@@ -1,0 +1,43 @@
+-- =============================================================================================
+-- ROMALA AI TRADING — P3-4.4 MIGRATION DESIGN
+-- DESIGN ONLY — NOT EXECUTED
+-- =============================================================================================
+
+-- This file describes the migration sequence.
+-- No SQL statement in this file is executed by P3-4.4.
+
+-- REQUIRED SEQUENCE:
+--
+-- 1. Verify canonical DB:
+--      backend_v2/storage/predictions.db
+--
+-- 2. Open DB in READ-ONLY mode.
+--
+-- 3. Verify existing schema.
+--
+-- 4. Confirm repository_records does not already exist.
+--
+-- 5. Verify no namespace collision.
+--
+-- 6. Create repository_records.
+--
+-- 7. Create namespace + sequence index.
+--
+-- 8. Create namespace + created_at index.
+--
+-- 9. Create model_id index.
+--
+-- 10. Create version_id index.
+--
+-- 11. Verify PRAGMA table_info(repository_records).
+--
+-- 12. Verify PRAGMA index_list(repository_records).
+--
+-- 13. Perform controlled persistence dry-run.
+--
+-- 14. Perform fresh-process restart verification.
+--
+-- 15. Only after successful evidence may repository implementation
+--     be changed to use the durable table.
+--
+-- P3-4.4 DOES NOT AUTHORIZE STEPS 6-15.

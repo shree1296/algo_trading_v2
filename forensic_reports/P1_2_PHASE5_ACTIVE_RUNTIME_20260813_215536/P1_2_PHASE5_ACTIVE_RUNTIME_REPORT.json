@@ -1,0 +1,1315 @@
+{
+  "phase": "P1-2",
+  "step": "PHASE_5_ACTIVE_RUNTIME_IDENTIFICATION",
+  "status": "READY_FOR_P1_2_RUNTIME_BRIDGE",
+  "repository": "C:\\Users\\Romala\\algo_trading_v2",
+  "active_sources": {
+    "application": {
+      "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\core\\application.py",
+      "exists": true,
+      "excluded": false
+    },
+    "lifecycle": {
+      "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\core\\lifecycle.py",
+      "exists": true,
+      "excluded": false
+    },
+    "dependencies": {
+      "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\core\\dependencies.py",
+      "exists": true,
+      "excluded": false
+    },
+    "layer5_scanner_manager": {
+      "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer5_scanners\\scanner_manager.py",
+      "exists": true,
+      "excluded": false
+    },
+    "layer5_runtime": {
+      "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer5_scanners\\scanner_runtime.py",
+      "exists": true,
+      "excluded": false
+    },
+    "layer6_probability_engine": {
+      "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer6_probability\\probability_engine.py",
+      "exists": true,
+      "excluded": false
+    },
+    "layer6_probability_runtime": {
+      "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer6_probability\\probability_runtime.py",
+      "exists": true,
+      "excluded": false
+    },
+    "layer6_scoring_engine": {
+      "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer6_probability\\scoring_engine.py",
+      "exists": true,
+      "excluded": false
+    },
+    "layer7_signal_runtime": {
+      "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer7_signals\\signal_runtime.py",
+      "exists": true,
+      "excluded": false
+    },
+    "layer7_signal_registry": {
+      "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer7_signals\\signal_registry.py",
+      "exists": true,
+      "excluded": false
+    },
+    "layer6_test": {
+      "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\tests\\test_layer6_probability.py",
+      "exists": true,
+      "excluded": false
+    },
+    "layer7_test": {
+      "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\tests\\test_layer7_signals.py",
+      "exists": true,
+      "excluded": false
+    },
+    "layer5_test": {
+      "path": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\tests\\test_layer5_scanners.py",
+      "exists": true,
+      "excluded": false
+    }
+  },
+  "lifecycle": {
+    "path": "backend_v2\\core\\lifecycle.py",
+    "classes": [
+      {
+        "name": "LifecycleManager",
+        "line": 14
+      }
+    ],
+    "target_classes": [
+      "LifecycleManager"
+    ],
+    "target_methods": [
+      {
+        "file": "backend_v2\\core\\lifecycle.py",
+        "line": 21,
+        "function": "__init__",
+        "async": false,
+        "source": "def __init__(self, validator=None, health_manager=None, service_registry=None, dependency_container=None) -> None:\n        self.validator = validator\n        self.health_manager = health_manager\n        self.service_registry = service_registry\n        self.dependency_container = dependency_container\n        self._layer1_tasks = []\n        self._deferred_runtimes: list[object] = []\n        self._canonical_ev_engine = None\n        self._canonical_ev_repository = None"
+      },
+      {
+        "file": "backend_v2\\core\\lifecycle.py",
+        "line": 140,
+        "function": "bootstrap",
+        "async": false,
+        "source": "def bootstrap(self) -> dict[str, object]:\n        \"\"\"Bootstrap Layer 0 and register all layers.\"\"\"\n        from backend_v2.core.registry import ServiceRegistry\n        from backend_v2.core.dependency_container import DependencyContainer\n\n        if self.service_registry is None:\n            self.service_registry = ServiceRegistry()\n        if self.dependency_container is None:\n            self.dependency_container = DependencyContainer()\n        if self.health_manager is None:\n            existing_health_manager = self.service_registry.get(\"health_manager\")\n            if existing_health_manager is not None:\n                self.health_manager = existing_health_manager\n            else:\n                from backend_v2.layer0.health_manager import HealthManager\n                self.health_manager = HealthManager()\n                self.service_registry.register(\"health_manager\", self.health_manager)\n                self.dependency_container.register(\"health_manager\", self.health_manager)\n\n        if LifecycleManager._bootstrapped:\n            logger.info(\"Lifecycle already bootstrapped. Reusing existing services.\")\n            return LifecycleManager._bootstrap_result or {}\n\n        # Health components initialization (simplified)\n        self._init_health_components()\n\n        # Bootstrap each layer in order\n        layer_order = [\n            (\"layer0\", self._bootstrap_layer0),\n            (\"layer1\", self._bootstrap_layer1),\n            (\"layer2\", self._bootstrap_layer2),\n            (\"layer3\", self._bootstrap_layer3),\n            (\"layer4\", self._bootstrap_layer4),\n            (\"layer5\", self._bootstrap_layer5),\n            (\"layer6\", self._bootstrap_layer6),\n            (\"layer7\", self._bootstrap_layer7),\n            (\"layer8\", self._bootstrap_layer8),\n            (\"layer9\", self._bootstrap_layer9),\n            # B5: construct the canonical EVRepository + EVEngine BEFORE the\n            # layer5 pipeline wiring so Layer 7 (SignalManager / SignalRuntime)\n            # receives the SAME canonical instance as Layer 19. Layer 19 reuses\n            # it during its own bootstrap (no duplicate construction).\n            (\"ev\", self._bootstrap_ev),\n            # After all downstream engines (probability/signal/execution/risk) are\n            # bootstrapped, wire Layer 5 to create the real ScannerManager and\n            # subscribe it to FEATURE_VECTOR_UPDATED_EVENT so SCANNER_CANDIDATE_EVENT\n            # flows to the leaderboard. Without this, the leaderboard stays empty.\n            (\"layer5_wire\", lambda: self._wire_layer5_pipeline()),\n            (\"layer10\", self._bootstrap_layer10),\n            (\"layer11\", self._bootstrap_layer11),\n            (\"layer12\", self._bootstrap_layer12),\n            (\"layer13\", self._bootstrap_layer13),\n            (\"layer14\", self._bootstrap_layer14),\n            (\"layer15\", self._bootstrap_layer15),\n            (\"layer16\", self._bootstrap_layer16),\n            (\"layer17\", self._bootstrap_layer17),\n            (\"layer18\", self._bootstrap_layer18),\n            (\"layer19\", self._bootstrap_layer19),\n            (\"layer20\", self._bootstrap_layer20),\n            (\"layer21\", self._bootstrap_layer21),\n            (\"layer22\", self._bootstrap_layer22),\n            (\"layer23\", self._bootstrap_layer23),\n        ]\n\n        initialized_layers: List[str] = []\n        try:\n            for layer_name, init_func in layer_order:\n                try:\n                    init_func()\n                    initialized_layers.append(layer_name)\n                    logger.info(f\"\u2705 Layer {layer_name} bootstrapped\")\n                except Exception as e:\n                    logger.exception(f\"\u274c Layer {layer_name} bootstrap failed: {e}\")\n                    # Rollback all layers that were successfully initialized\n                    self._rollback_layers(initialized_layers)\n                    raise\n        except Exception as e:\n            logger.exception(\"Bootstrap failed; rolling back initialized layers\")\n            raise\n\n        # Start deferred runtimes\n        if getattr(self, \"_deferred_runtimes\", None):\n            self._start_deferred_runtimes()\n\n        LifecycleManager._bootstrapped = True\n        LifecycleManager._bootstrap_complete = True\n        return self._collect_bootstrap_result()"
+      },
+      {
+        "file": "backend_v2\\core\\lifecycle.py",
+        "line": 1731,
+        "function": "shutdown",
+        "async": true,
+        "source": "async def shutdown(self) -> None:\n        logger.info(\"Lifecycle shutdown requested\")\n        shutdown_order = [\n            (\"layer23\", self._shutdown_layer23),\n            (\"layer22\", self._shutdown_layer22),\n            (\"layer21\", self._shutdown_layer21),\n            (\"layer20\", self._shutdown_layer20),\n            (\"layer19\", self._shutdown_layer19),\n            (\"layer18\", self._shutdown_layer18),\n            (\"layer17\", self._shutdown_layer17),\n            (\"layer16\", self._shutdown_layer16),\n            (\"layer15\", self._shutdown_layer15),\n            (\"layer14\", self._shutdown_layer14),\n            (\"layer13\", self._shutdown_layer13),\n            (\"layer12\", self._shutdown_layer12),\n            (\"layer11\", self._shutdown_layer11),\n            (\"layer10\", self._shutdown_layer10),\n            (\"layer9\", self._shutdown_layer9),\n            (\"layer8\", self._shutdown_layer8),\n            (\"layer7\", self._shutdown_layer7),\n            (\"layer6\", self._shutdown_layer6),\n            (\"layer5\", self._shutdown_layer5),\n            (\"layer4\", self._shutdown_layer4),\n            (\"layer3\", self._shutdown_layer3),\n            (\"layer2\", self._shutdown_layer2),\n            (\"layer1\", self._shutdown_layer1),\n            (\"layer0\", lambda: None),\n        ]\n        for name, shutdown_func in shutdown_order:\n            try:\n                shutdown_func()\n                logger.info(f\"Shutdown {name} completed\")\n            except Exception:\n                logger.exception(f\"Error shutting down {name}\")\n\n        self._stop_deferred_runtimes()\n\n        event_bus = self.service_registry.get(\"event_bus\")\n        if event_bus:\n            try:\n                await event_bus.shutdown()\n            except Exception:\n                logger.exception(\"EventBus shutdown failed\")\n\n        self.service_registry.clear()\n        self.dependency_container.clear()\n        self._deferred_runtimes = []\n        LifecycleManager._bootstrapped = False\n        LifecycleManager._bootstrap_complete = False"
+      }
+    ]
+  },
+  "application": {
+    "path": "backend_v2\\core\\application.py",
+    "lifecycle_calls": [
+      {
+        "line": 144,
+        "name": "LifecycleManager",
+        "source": "LifecycleManager(\n        service_registry=ServiceRegistry(),\n        dependency_container=DependencyContainer()\n    )"
+      }
+    ],
+    "bootstrap_calls": [
+      {
+        "line": 151,
+        "source": "lifecycle_manager.bootstrap()"
+      }
+    ],
+    "initialize_calls": [
+      {
+        "line": 102,
+        "source": "runtime_manager.initialize()"
+      },
+      {
+        "line": 235,
+        "source": "liquidity_filter.initialize()"
+      },
+      {
+        "line": 252,
+        "source": "outcome_runtime.initialize()"
+      }
+    ]
+  },
+  "layer5": {
+    "directory": "backend_v2\\layer5_scanners",
+    "files": [
+      {
+        "file": "backend_v2\\layer5_scanners\\__init__.py",
+        "classes": [],
+        "functions": []
+      },
+      {
+        "file": "backend_v2\\layer5_scanners\\candidate_ranker.py",
+        "classes": [
+          {
+            "name": "CandidateRanker",
+            "line": 6
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 21
+          },
+          {
+            "name": "_safe_float",
+            "line": 41
+          },
+          {
+            "name": "_extract_score",
+            "line": 47
+          },
+          {
+            "name": "_compute_pattern_score",
+            "line": 69
+          },
+          {
+            "name": "_compute_composite_score",
+            "line": 77
+          },
+          {
+            "name": "rank",
+            "line": 98
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer5_scanners\\scanner_enhancer.py",
+        "classes": [
+          {
+            "name": "ScannerEnhancer",
+            "line": 12
+          },
+          {
+            "name": "PatternMatcher",
+            "line": 306
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 23
+          },
+          {
+            "name": "enhance_candidate",
+            "line": 30
+          },
+          {
+            "name": "_calculate_pattern_boost",
+            "line": 121
+          },
+          {
+            "name": "_calculate_risk_reduction",
+            "line": 165
+          },
+          {
+            "name": "_calculate_contribution_weight",
+            "line": 186
+          },
+          {
+            "name": "_calculate_adjusted_score",
+            "line": 229
+          },
+          {
+            "name": "_should_filter_candidate",
+            "line": 245
+          },
+          {
+            "name": "_get_filter_reason",
+            "line": 254
+          },
+          {
+            "name": "_build_enhancement_explanation",
+            "line": 268
+          },
+          {
+            "name": "get_pattern_matches",
+            "line": 310
+          },
+          {
+            "name": "has_multi_pattern_confirmation",
+            "line": 324
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer5_scanners\\scanner_manager.py",
+        "classes": [
+          {
+            "name": "ScannerManager",
+            "line": 27
+          }
+        ],
+        "functions": [
+          {
+            "name": "_to_float",
+            "line": 40
+          },
+          {
+            "name": "_serialize_execution_result",
+            "line": 47
+          },
+          {
+            "name": "__init__",
+            "line": 56
+          },
+          {
+            "name": "initialize",
+            "line": 116
+          },
+          {
+            "name": "start",
+            "line": 126
+          },
+          {
+            "name": "stop",
+            "line": 136
+          },
+          {
+            "name": "get_status",
+            "line": 145
+          },
+          {
+            "name": "get_history",
+            "line": 166
+          },
+          {
+            "name": "get_results",
+            "line": 169
+          },
+          {
+            "name": "get_candidates",
+            "line": 172
+          },
+          {
+            "name": "get_config",
+            "line": 175
+          },
+          {
+            "name": "get_runtime",
+            "line": 178
+          },
+          {
+            "name": "get_debug_diagnostics",
+            "line": 188
+          },
+          {
+            "name": "_trace_pipeline_event",
+            "line": 200
+          },
+          {
+            "name": "_record_stage",
+            "line": 209
+          },
+          {
+            "name": "_trace_stage",
+            "line": 216
+          },
+          {
+            "name": "_record_rejection",
+            "line": 239
+          },
+          {
+            "name": "_diagnose_scanner_rejection",
+            "line": 248
+          },
+          {
+            "name": "_build_instrument",
+            "line": 257
+          },
+          {
+            "name": "_candidate_store_key",
+            "line": 277
+          },
+          {
+            "name": "_publish_candidate_event",
+            "line": 292
+          },
+          {
+            "name": "handle_feature_vector",
+            "line": 451
+          },
+          {
+            "name": "_publish_scanner_event",
+            "line": 554
+          },
+          {
+            "name": "publish_progress",
+            "line": 567
+          },
+          {
+            "name": "publish_stage",
+            "line": 580
+          },
+          {
+            "name": "publish_reject",
+            "line": 591
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer5_scanners\\scanner_registry.py",
+        "classes": [
+          {
+            "name": "ScannerRegistry",
+            "line": 6
+          }
+        ],
+        "functions": [
+          {
+            "name": "_ds",
+            "line": 17
+          },
+          {
+            "name": "__init__",
+            "line": 29
+          },
+          {
+            "name": "register",
+            "line": 33
+          },
+          {
+            "name": "get",
+            "line": 36
+          },
+          {
+            "name": "list_scanners",
+            "line": 39
+          },
+          {
+            "name": "initialize",
+            "line": 42
+          },
+          {
+            "name": "_momentum_burst",
+            "line": 53
+          },
+          {
+            "name": "_gamma_squeeze",
+            "line": 69
+          },
+          {
+            "name": "_mean_reversion",
+            "line": 85
+          },
+          {
+            "name": "_expiry_anomaly",
+            "line": 100
+          },
+          {
+            "name": "_smart_positioning",
+            "line": 114
+          },
+          {
+            "name": "_fair_value_gap",
+            "line": 136
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer5_scanners\\scanner_runtime.py",
+        "classes": [
+          {
+            "name": "ScannerRuntime",
+            "line": 10
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 13
+          },
+          {
+            "name": "initialize",
+            "line": 19
+          }
+        ]
+      }
+    ]
+  },
+  "layer6": {
+    "directory": "backend_v2\\layer6_probability",
+    "files": [
+      {
+        "file": "backend_v2\\layer6_probability\\__init__.py",
+        "classes": [],
+        "functions": []
+      },
+      {
+        "file": "backend_v2\\layer6_probability\\brain_score_engine.py",
+        "classes": [
+          {
+            "name": "BrainScoreEngine",
+            "line": 25
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 47
+          },
+          {
+            "name": "get_last_diagnostics",
+            "line": 85
+          },
+          {
+            "name": "_to_100",
+            "line": 90
+          },
+          {
+            "name": "compute",
+            "line": 97
+          },
+          {
+            "name": "_score_risks",
+            "line": 220
+          },
+          {
+            "name": "get_runtime",
+            "line": 236
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer6_probability\\confidence_engine.py",
+        "classes": [
+          {
+            "name": "ConfidenceEngine",
+            "line": 6
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 27
+          },
+          {
+            "name": "_clip",
+            "line": 52
+          },
+          {
+            "name": "compute_confidence",
+            "line": 62
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer6_probability\\probability_engine.py",
+        "classes": [
+          {
+            "name": "ProbabilityEngine",
+            "line": 21
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 45
+          },
+          {
+            "name": "_apply_risk_adjustment",
+            "line": 78
+          },
+          {
+            "name": "_apply_regime_adjustment",
+            "line": 83
+          },
+          {
+            "name": "_apply_pattern_boost",
+            "line": 90
+          },
+          {
+            "name": "_apply_edge_cases",
+            "line": 97
+          },
+          {
+            "name": "score_candidate",
+            "line": 106
+          },
+          {
+            "name": "get_runtime",
+            "line": 249
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer6_probability\\probability_enhancers.py",
+        "classes": [
+          {
+            "name": "RiskAdjustmentEngine",
+            "line": 31
+          },
+          {
+            "name": "RegimeAnalyzer",
+            "line": 82
+          },
+          {
+            "name": "PatternConfidenceBooster",
+            "line": 174
+          },
+          {
+            "name": "EdgeCaseHandler",
+            "line": 242
+          }
+        ],
+        "functions": [
+          {
+            "name": "_normalize_patterns",
+            "line": 8
+          },
+          {
+            "name": "__init__",
+            "line": 34
+          },
+          {
+            "name": "adjust_probability",
+            "line": 39
+          },
+          {
+            "name": "_calculate_risk_discount",
+            "line": 57
+          },
+          {
+            "name": "__init__",
+            "line": 85
+          },
+          {
+            "name": "analyze_and_adjust",
+            "line": 92
+          },
+          {
+            "name": "_infer_regime_from_pattern",
+            "line": 113
+          },
+          {
+            "name": "_get_regime_adjustment",
+            "line": 129
+          },
+          {
+            "name": "_calculate_time_decay_adjustment",
+            "line": 142
+          },
+          {
+            "name": "__init__",
+            "line": 177
+          },
+          {
+            "name": "boost_confidence",
+            "line": 181
+          },
+          {
+            "name": "_categorize_patterns",
+            "line": 221
+          },
+          {
+            "name": "__init__",
+            "line": 245
+          },
+          {
+            "name": "handle_edge_cases",
+            "line": 250
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer6_probability\\probability_manager.py",
+        "classes": [
+          {
+            "name": "ProbabilityManager",
+            "line": 17
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 28
+          },
+          {
+            "name": "_trace_pipeline_event",
+            "line": 54
+          },
+          {
+            "name": "initialize",
+            "line": 63
+          },
+          {
+            "name": "handle_candidate",
+            "line": 73
+          },
+          {
+            "name": "get_runtime",
+            "line": 145
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer6_probability\\probability_registry.py",
+        "classes": [
+          {
+            "name": "ProbabilityRegistry",
+            "line": 13
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 21
+          },
+          {
+            "name": "register",
+            "line": 26
+          },
+          {
+            "name": "get",
+            "line": 30
+          },
+          {
+            "name": "register_specialist",
+            "line": 34
+          },
+          {
+            "name": "get_specialist",
+            "line": 38
+          },
+          {
+            "name": "get_count",
+            "line": 45
+          },
+          {
+            "name": "initialize",
+            "line": 53
+          },
+          {
+            "name": "_weighted_score",
+            "line": 70
+          },
+          {
+            "name": "_confidence_weighted",
+            "line": 82
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer6_probability\\probability_runtime.py",
+        "classes": [
+          {
+            "name": "ProbabilityRuntime",
+            "line": 11
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 19
+          },
+          {
+            "name": "initialize",
+            "line": 38
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer6_probability\\probability_specialists.py",
+        "classes": [
+          {
+            "name": "SpecialistProbability",
+            "line": 136
+          },
+          {
+            "name": "MomentumProbability",
+            "line": 152
+          },
+          {
+            "name": "ReversionProbability",
+            "line": 241
+          },
+          {
+            "name": "VolatilityProbability",
+            "line": 331
+          },
+          {
+            "name": "BaselineProbability",
+            "line": 427
+          }
+        ],
+        "functions": [
+          {
+            "name": "_normalize_patterns",
+            "line": 14
+          },
+          {
+            "name": "_calculate_specialist_weight",
+            "line": 43
+          },
+          {
+            "name": "_blend_with_baseline",
+            "line": 99
+          },
+          {
+            "name": "get_specialist_model",
+            "line": 463
+          },
+          {
+            "name": "detect_pattern_type",
+            "line": 473
+          },
+          {
+            "name": "compute",
+            "line": 139
+          },
+          {
+            "name": "compute",
+            "line": 155
+          },
+          {
+            "name": "_calculate_pattern_boost",
+            "line": 205
+          },
+          {
+            "name": "_calculate_multi_pattern_bonus",
+            "line": 221
+          },
+          {
+            "name": "compute",
+            "line": 244
+          },
+          {
+            "name": "_calculate_pattern_boost",
+            "line": 294
+          },
+          {
+            "name": "_calculate_multi_pattern_bonus",
+            "line": 311
+          },
+          {
+            "name": "compute",
+            "line": 334
+          },
+          {
+            "name": "_calculate_pattern_boost",
+            "line": 388
+          },
+          {
+            "name": "_detect_regime",
+            "line": 405
+          },
+          {
+            "name": "_calculate_regime_adjustment",
+            "line": 416
+          },
+          {
+            "name": "compute",
+            "line": 430
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer6_probability\\scoring_engine.py",
+        "classes": [
+          {
+            "name": "ScoringEngine",
+            "line": 8
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 29
+          },
+          {
+            "name": "initialize",
+            "line": 34
+          },
+          {
+            "name": "_clip",
+            "line": 41
+          },
+          {
+            "name": "_extract_feature_scores",
+            "line": 45
+          },
+          {
+            "name": "_feature_probability",
+            "line": 65
+          },
+          {
+            "name": "score",
+            "line": 77
+          }
+        ]
+      }
+    ]
+  },
+  "layer7": {
+    "directory": "backend_v2\\layer7_signals",
+    "files": [
+      {
+        "file": "backend_v2\\layer7_signals\\__init__.py",
+        "classes": [],
+        "functions": []
+      },
+      {
+        "file": "backend_v2\\layer7_signals\\confirmation_engine.py",
+        "classes": [
+          {
+            "name": "ConfirmationEngine",
+            "line": 8
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 15
+          },
+          {
+            "name": "evaluate",
+            "line": 24
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer7_signals\\entry_signal.py",
+        "classes": [
+          {
+            "name": "EntrySignal",
+            "line": 11
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 25
+          },
+          {
+            "name": "_build_success_metadata",
+            "line": 35
+          },
+          {
+            "name": "_reject",
+            "line": 67
+          },
+          {
+            "name": "evaluate",
+            "line": 82
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer7_signals\\exit_signal.py",
+        "classes": [
+          {
+            "name": "ExitSignal",
+            "line": 8
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 11
+          },
+          {
+            "name": "evaluate",
+            "line": 17
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer7_signals\\risk_filter.py",
+        "classes": [
+          {
+            "name": "RiskFilter",
+            "line": 8
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 14
+          },
+          {
+            "name": "evaluate",
+            "line": 22
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer7_signals\\signal_engine.py",
+        "classes": [
+          {
+            "name": "SignalEngine",
+            "line": 18
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 31
+          },
+          {
+            "name": "_run_risk_filter",
+            "line": 60
+          },
+          {
+            "name": "_run_confirmation",
+            "line": 67
+          },
+          {
+            "name": "_generate_trade_signal",
+            "line": 74
+          },
+          {
+            "name": "_extract_context",
+            "line": 103
+          },
+          {
+            "name": "_attach_observability_metadata",
+            "line": 111
+          },
+          {
+            "name": "generate_signal",
+            "line": 149
+          },
+          {
+            "name": "get_runtime",
+            "line": 209
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer7_signals\\signal_manager.py",
+        "classes": [
+          {
+            "name": "SignalManager",
+            "line": 20
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 44
+          },
+          {
+            "name": "_trace_pipeline_event",
+            "line": 72
+          },
+          {
+            "name": "initialize",
+            "line": 81
+          },
+          {
+            "name": "handle_probability",
+            "line": 92
+          },
+          {
+            "name": "get_latest",
+            "line": 307
+          },
+          {
+            "name": "get_signals_for_symbol",
+            "line": 312
+          },
+          {
+            "name": "get_runtime",
+            "line": 325
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer7_signals\\signal_registry.py",
+        "classes": [
+          {
+            "name": "SignalRegistry",
+            "line": 12
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 20
+          },
+          {
+            "name": "initialize",
+            "line": 23
+          },
+          {
+            "name": "register",
+            "line": 47
+          },
+          {
+            "name": "get",
+            "line": 50
+          }
+        ]
+      },
+      {
+        "file": "backend_v2\\layer7_signals\\signal_runtime.py",
+        "classes": [
+          {
+            "name": "SignalRuntime",
+            "line": 10
+          }
+        ],
+        "functions": [
+          {
+            "name": "__init__",
+            "line": 20
+          },
+          {
+            "name": "initialize",
+            "line": 38
+          }
+        ]
+      }
+    ]
+  },
+  "tests": {
+    "backend_v2\\tests\\test_layer5_scanners.py": {
+      "direct_constructors": [
+        {
+          "line": 50,
+          "pattern": "ScannerManager(",
+          "source": "manager = ScannerManager(bus=bus, registry=registry)"
+        },
+        {
+          "line": 127,
+          "pattern": "ScannerManager(",
+          "source": "manager = ScannerManager(bus=bus, registry=registry)"
+        },
+        {
+          "line": 151,
+          "pattern": "ScannerManager(",
+          "source": "manager = ScannerManager(bus=EventBus(), registry=ScannerRegistry())"
+        },
+        {
+          "line": 196,
+          "pattern": "ScannerManager(",
+          "source": "container.register(\"scanner_manager\", ScannerManager())"
+        }
+      ],
+      "lifecycle_calls": [
+        {
+          "line": 181,
+          "source": "LifecycleManager(\n        health_manager=HealthManager(),\n        service_registry=ServiceRegistry(),\n        dependency_container=DependencyContainer(),\n    )"
+        }
+      ],
+      "bootstrap_calls": [
+        {
+          "line": 186,
+          "source": "lifecycle.bootstrap()"
+        }
+      ],
+      "fixtures": [
+        {
+          "name": "feature_vector_payload",
+          "line": 15
+        }
+      ]
+    },
+    "backend_v2\\tests\\test_layer6_probability.py": {
+      "direct_constructors": [
+        {
+          "line": 38,
+          "pattern": "ProbabilityEngine(",
+          "source": "engine = ProbabilityEngine()"
+        },
+        {
+          "line": 54,
+          "pattern": "ProbabilityManager(",
+          "source": "manager = ProbabilityManager(bus=bus)"
+        },
+        {
+          "line": 84,
+          "pattern": "ProbabilityManager(",
+          "source": "container.register(\"probability_manager\", ProbabilityManager())"
+        },
+        {
+          "line": 85,
+          "pattern": "ProbabilityEngine(",
+          "source": "container.register(\"probability_engine\", ProbabilityEngine())"
+        }
+      ],
+      "lifecycle_calls": [
+        {
+          "line": 67,
+          "source": "LifecycleManager(\n        health_manager=HealthManager(),\n        service_registry=ServiceRegistry(),\n        dependency_container=DependencyContainer(),\n    )"
+        }
+      ],
+      "bootstrap_calls": [
+        {
+          "line": 72,
+          "source": "lifecycle.bootstrap()"
+        }
+      ],
+      "fixtures": [
+        {
+          "name": "scanner_payload",
+          "line": 17
+        }
+      ]
+    },
+    "backend_v2\\tests\\test_layer7_signals.py": {
+      "direct_constructors": [
+        {
+          "line": 116,
+          "pattern": "SignalEngine(",
+          "source": "engine = SignalEngine()"
+        },
+        {
+          "line": 124,
+          "pattern": "SignalManager(",
+          "source": "manager = SignalManager(bus=bus)"
+        },
+        {
+          "line": 155,
+          "pattern": "SignalManager(",
+          "source": "container.register(\"signal_manager\", SignalManager())"
+        },
+        {
+          "line": 156,
+          "pattern": "SignalEngine(",
+          "source": "container.register(\"signal_engine\", SignalEngine())"
+        }
+      ],
+      "lifecycle_calls": [
+        {
+          "line": 137,
+          "source": "LifecycleManager(\n        health_manager=HealthManager(),\n        service_registry=ServiceRegistry(),\n        dependency_container=DependencyContainer(),\n    )"
+        }
+      ],
+      "bootstrap_calls": [
+        {
+          "line": 142,
+          "source": "lifecycle.bootstrap()"
+        }
+      ],
+      "fixtures": [
+        {
+          "name": "probability_payload",
+          "line": 21
+        }
+      ]
+    }
+  },
+  "service_registration": {
+    "scanner_manager": [
+      {
+        "line": 1453,
+        "source": "self.service_registry.register(\"scanner_manager\", scanner_manager, overwrite=True)"
+      },
+      {
+        "line": 1454,
+        "source": "self.dependency_container.register(\"scanner_manager\", scanner_manager, overwrite=True)"
+      },
+      {
+        "line": 1577,
+        "source": "svc = self.service_registry.get(\"scanner_manager\")"
+      }
+    ],
+    "probability_engine": [
+      {
+        "line": 588,
+        "source": "probability_engine = self.dependency_container.resolve(\"probability_engine\")"
+      },
+      {
+        "line": 595,
+        "source": "self.dependency_container.register(\"probability_engine\", probability_engine)"
+      },
+      {
+        "line": 596,
+        "source": "self.service_registry.register(\"probability_engine\", probability_engine)"
+      },
+      {
+        "line": 1440,
+        "source": "probability_engine = self.service_registry.get(\"probability_engine\")"
+      }
+    ],
+    "probability_manager": [
+      {
+        "line": 1466,
+        "source": "prob_manager = self.dependency_container.resolve(\"probability_manager\")"
+      },
+      {
+        "line": 1469,
+        "source": "self.dependency_container.register(\"probability_manager\", prob_manager)"
+      },
+      {
+        "line": 1470,
+        "source": "self.service_registry.register(\"probability_manager\", prob_manager)"
+      },
+      {
+        "line": 1584,
+        "source": "svc = self.service_registry.get(\"probability_manager\")"
+      }
+    ],
+    "signal_engine": [
+      {
+        "line": 639,
+        "source": "signal_engine = self.dependency_container.resolve(\"signal_engine\")"
+      },
+      {
+        "line": 647,
+        "source": "self.dependency_container.register(\"signal_engine\", signal_engine)"
+      },
+      {
+        "line": 648,
+        "source": "self.service_registry.register(\"signal_engine\", signal_engine)"
+      },
+      {
+        "line": 1441,
+        "source": "signal_engine = self.service_registry.get(\"signal_engine\")"
+      }
+    ],
+    "signal_manager": [
+      {
+        "line": 1488,
+        "source": "signal_manager = self.dependency_container.resolve(\"signal_manager\")"
+      },
+      {
+        "line": 1491,
+        "source": "self.dependency_container.register(\"signal_manager\", signal_manager)"
+      },
+      {
+        "line": 1492,
+        "source": "self.service_registry.register(\"signal_manager\", signal_manager)"
+      },
+      {
+        "line": 1591,
+        "source": "svc = self.service_registry.get(\"signal_manager\")"
+      }
+    ]
+  },
+  "canonical_runtime": {
+    "status": "PROVEN",
+    "entrypoint": {
+      "file": "backend_v2\\core\\application.py",
+      "source": "LifecycleManager(\n        service_registry=ServiceRegistry(),\n        dependency_container=DependencyContainer()\n    )",
+      "line": 144
+    },
+    "startup": [
+      {
+        "line": 151,
+        "source": "lifecycle_manager.bootstrap()"
+      }
+    ],
+    "layer_chain": [
+      "Layer 5 Scanner Manager",
+      "Layer 6 Probability Engine",
+      "Layer 6 Probability Manager",
+      "Layer 7 Signal Engine",
+      "Layer 7 Signal Manager"
+    ],
+    "services": [
+      "scanner_manager",
+      "probability_engine",
+      "probability_manager",
+      "signal_engine",
+      "signal_manager"
+    ]
+  },
+  "blocking_reasons": []
+}

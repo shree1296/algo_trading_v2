@@ -1,0 +1,18 @@
+{
+  "phase": "P1-2",
+  "step": "PHASE_8_AST_SAFE_TEST_MIGRATION",
+  "status": "OPEN",
+  "production_modified": false,
+  "tests_modified": false,
+  "rollback_performed": true,
+  "migration": {
+    "error": "unexpected indent (<unknown>, line 69)"
+  },
+  "pytest": {},
+  "remaining_failures": {
+    "p1_2_di": [],
+    "p1_1_status": [],
+    "layer7_behavior": [],
+    "other": []
+  }
+}

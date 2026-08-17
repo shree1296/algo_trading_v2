@@ -1,0 +1,302 @@
+====================================================================================================
+ROMALA AI TRADING — P1-3 LAYER 8 RISK BLOCK FORENSIC
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 20260814_092539
+
+MODE: READ-ONLY RUNTIME FORENSICS
+
+Production modification: NONE
+Test modification: NONE
+EventBus modification: NONE
+RiskManager modification: NONE
+RiskEngine modification: NONE
+ExecutionManager modification: NONE
+Pytest execution: NONE
+
+====================================================================================================
+1. LIFECYCLE
+====================================================================================================
+[PASS] LifecycleManager.bootstrap() completed.
+
+====================================================================================================
+2. LIVE EVENTBUS
+====================================================================================================
+EventBus type: <class 'backend_v2.core.event_bus.EventBus'>
+EventBus object id: 1741750497296
+
+[PASS] Temporary downstream collectors subscribed.
+
+====================================================================================================
+3. SYNTHETIC FEATURE VECTOR
+====================================================================================================
+{
+  "feature_metadata": {
+    "completeness_score": 100.0,
+    "feature_available": true,
+    "feature_state": "READY",
+    "feature_strength": 0.85,
+    "history_status": "READY"
+  },
+  "feature_state": "READY",
+  "features": {
+    "completeness_score": 100.0,
+    "feature_state": "READY",
+    "feature_strength": 0.85,
+    "gamma_proxy": 1.1,
+    "market_regime": "TRENDING",
+    "oi_acceleration": 1.3,
+    "pcr": 0.92,
+    "price_acceleration": 1.2,
+    "symbol": "P1_3_TEST_SYMBOL",
+    "volume_acceleration": 1.1
+  },
+  "market_data": {
+    "iv": 15,
+    "oi": 250000,
+    "volume": 120000
+  },
+  "normalized_features": {
+    "CONFIDENCE": 1.0,
+    "GAMMA_PROXY": 1.1,
+    "LIQUIDITY_SCORE": 1.0,
+    "MAX_PAIN_DISTANCE": 1.0,
+    "OI_ACCELERATION": 1.3,
+    "PCR": 0.92,
+    "PRICE_ACCELERATION": 1.2,
+    "SPREAD_PCT": 0.5,
+    "VOLUME_ACCELERATION": 1.1
+  },
+  "symbol": "P1_3_TEST_SYMBOL",
+  "timestamp": "2026-07-10T12:00:00",
+  "underlying": "NIFTY"
+}
+
+====================================================================================================
+4. PUBLISH FEATURE_VECTOR_UPDATED_EVENT
+====================================================================================================
+publish_threadsafe result: None
+
+====================================================================================================
+5. EVENT COUNTS
+====================================================================================================
+{
+  "AUTO_TRADING_BLOCKED_EVENT": 0,
+  "EXECUTION_CREATED_EVENT": 0,
+  "PROBABILITY_UPDATED_EVENT": 1,
+  "RISK_APPROVED_EVENT": 0,
+  "RISK_BLOCKED_EVENT": 1,
+  "SCANNER_CANDIDATE_EVENT": 1,
+  "SIGNAL_GENERATED_EVENT": 1
+}
+
+====================================================================================================
+6. SIGNAL_GENERATED_EVENT PAYLOAD
+====================================================================================================
+[
+  {
+    "args": [
+      {
+        "action": "NEUTRAL",
+        "brain_score": 40.75,
+        "candidate_id": "10d8c7e3-353b-4fa1-96ec-05331fd35960",
+        "confidence": 34.88,
+        "confirmed": false,
+        "intelligence": {
+          "brain_score": 40.75,
+          "confidence": 34.88,
+          "pattern": "none",
+          "probability": 19.6,
+          "regime": 0.0,
+          "scanner": "shadow",
+          "scanner_score": null,
+          "scoring_models": [
+            "weighted_score",
+            "confidence_weighted"
+          ],
+          "specialist_model": "baseline_ensemble",
+          "strategy": null
+        },
+        "latency_ms": 0.028,
+        "metadata": {
+          "candidate_id": "10d8c7e3-353b-4fa1-96ec-05331fd35960",
+          "rejection": {
+            "reason": "confidence too low; probability below gate; brain_score too low (40.8 < 45.0)",
+            "rule": "RISK_FILTER_FAILED",
+            "stage": "Risk Filter"
+          },
+          "risk_filter_latency_ms": 0.012,
+          "trace_id": "20260814-035550-000001"
+        },
+        "pattern": "none",
+        "probability": 19.6,
+        "regime": 0.0,
+        "rejected": true,
+        "rejection": {
+          "reason": "confidence too low; probability below gate; brain_score too low (40.8 < 45.0)",
+          "rule": "RISK_FILTER_FAILED",
+          "stage": "Risk Filter"
+        },
+        "risk_filter_latency_ms": 0.012,
+        "scanner": "shadow",
+        "scanner_score": null,
+        "score": null,
+        "scoring_models": [
+          "weighted_score",
+          "confidence_weighted"
+        ],
+        "signal_version": "1.0",
+        "specialist_model": "baseline_ensemble",
+        "strength": 0.0,
+        "symbol": "P1_3_TEST_SYMBOL",
+        "timestamp": null,
+        "trace_id": "20260814-035550-000001"
+      }
+    ],
+    "captured_at": "2026-08-14T09:25:50.968176",
+    "kwargs": {}
+  }
+]
+
+====================================================================================================
+7. RISK_APPROVED_EVENT PAYLOAD
+====================================================================================================
+[NONE] No RISK_APPROVED_EVENT captured.
+
+====================================================================================================
+8. RISK_BLOCKED_EVENT PAYLOAD — PRIMARY EVIDENCE
+====================================================================================================
+[
+  {
+    "args": [
+      {
+        "action": "NEUTRAL",
+        "allocated_capital": null,
+        "approval_reason": null,
+        "approved": false,
+        "available_capital": null,
+        "brain_score": 40.75,
+        "brain_score_ok": false,
+        "calculation_status": "NO_LIVE_PRICE",
+        "capital_allocation_percent": null,
+        "capital_deployed": null,
+        "capital_ok": false,
+        "capital_status": "NO_LIVE_PRICE",
+        "confidence": 34.88,
+        "data_source": "layer19",
+        "freshness_ok": true,
+        "intelligence": {
+          "brain_score": 40.75,
+          "confidence": 34.88,
+          "pattern": "none",
+          "probability": 19.6,
+          "regime": 0.0,
+          "scanner": "shadow",
+          "scanner_score": null,
+          "scoring_models": [
+            "weighted_score",
+            "confidence_weighted"
+          ],
+          "specialist_model": "baseline_ensemble",
+          "strategy": null
+        },
+        "latency_ms": 0.066,
+        "liquidity_checks": {
+          "bid_ask_imbalance": 0.0,
+          "days_to_expiry": 0.0,
+          "gamma": 0.0,
+          "iv": 0.0,
+          "oi": 0.0,
+          "oi_change_pct": 0.0,
+          "slippage": 0.0,
+          "spread_pct": 0.0,
+          "volume": 0.0
+        },
+        "liquidity_ok": true,
+        "market_session": "UNKNOWN",
+        "max_exposure": null,
+        "max_risk": null,
+        "metadata": {
+          "candidate_id": "10d8c7e3-353b-4fa1-96ec-05331fd35960",
+          "rejection": {
+            "reason": "confidence too low; probability below gate; brain_score too low (40.8 < 45.0)",
+            "rule": "RISK_FILTER_FAILED",
+            "stage": "Risk Filter"
+          },
+          "risk_filter_latency_ms": 0.012,
+          "trace_id": "20260814-035550-000001"
+        },
+        "pattern": "none",
+        "position_size": null,
+        "probability": 19.6,
+        "reason": "no live price available",
+        "reasons": [
+          "invalid action 'NEUTRAL' \u2014 only BUY/SELL allowed",
+          "brain_score 40.8 below 55 minimum",
+          "signal neutral or zero strength",
+          "no live price available"
+        ],
+        "regime": 0.0,
+        "rejected_by": "Risk Engine",
+        "rejected_rules": [
+          "INVALID_ACTION",
+          "BRAIN_SCORE_TOO_LOW",
+          "NEUTRAL_SIGNAL",
+          "CAPITAL_ALLOCATION"
+        ],
+        "rejection": {
+          "reason": "invalid action 'NEUTRAL' \u2014 only BUY/SELL allowed; brain_score 40.8 below 55 minimum; signal neutral or zero strength; no live price available",
+          "rule": "INVALID_ACTION;BRAIN_SCORE_TOO_LOW;NEUTRAL_SIGNAL;CAPITAL_ALLOCATION",
+          "stage": "Risk Engine"
+        },
+        "risk_filter_latency_ms": 0.012,
+        "risk_latency_ms": 0.091,
+        "risk_reward_ratio": null,
+        "risk_score": 0.0,
+        "scanner": "shadow",
+        "scanner_score": null,
+        "signal_latency_ms": 0.028,
+        "spread_ok": true,
+        "stoploss": null,
+        "symbol": "P1_3_TEST_SYMBOL",
+        "timestamp": "2026-08-14T03:55:50.968176+00:00",
+        "trace_id": "20260814-035550-000001",
+        "version": "1.0"
+      }
+    ],
+    "captured_at": "2026-08-14T09:25:50.968176",
+    "kwargs": {}
+  }
+]
+
+====================================================================================================
+9. AUTO_TRADING_BLOCKED_EVENT PAYLOAD
+====================================================================================================
+[NONE] No AUTO_TRADING_BLOCKED_EVENT captured.
+
+====================================================================================================
+10. EXECUTION_CREATED_EVENT PAYLOAD
+====================================================================================================
+[NONE] No EXECUTION_CREATED_EVENT captured.
+
+====================================================================================================
+11. P1-3 CLASSIFICATION
+====================================================================================================
+[CONFIRMED] Layer 8 produced RISK_BLOCKED_EVENT.
+[CONFIRMED] No RISK_APPROVED_EVENT was produced.
+[CONFIRMED] No EXECUTION_CREATED_EVENT was produced.
+
+NEXT DECISION:
+Inspect the exact RISK_BLOCKED_EVENT payload above.
+Identify the specific risk rule / field / threshold responsible.
+Do NOT modify production code or weaken the execution assertion yet.
+
+====================================================================================================
+12. CLEANUP
+====================================================================================================
+[PASS] Temporary downstream collectors unsubscribed.
+
+====================================================================================================
+FORENSIC REPORT SAVED
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\forensic_reports\P1_3_LAYER8_RISK_BLOCK_FORENSIC_20260814_092539.txt

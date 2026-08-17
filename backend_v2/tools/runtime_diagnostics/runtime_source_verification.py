@@ -1,3 +1,4 @@
+import logging
 from __future__ import annotations
 
 import importlib
@@ -11,6 +12,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 
+logger = logging.getLogger(__name__)
 REPORT_PATH = "backend_v2/debug_reports/runtime_source_verification.json"
 
 TARGET_MODULES = {
@@ -122,7 +124,7 @@ def _resolve_classes_from_module(mod: Any) -> list[type[Any]]:
             if isinstance(attr, type):
                 out.append(attr)
     except Exception:
-        pass
+        logger.exception("P3-1: suppressed exception in runtime_source_verification.py:126 function=<module>")
     return out
 
 

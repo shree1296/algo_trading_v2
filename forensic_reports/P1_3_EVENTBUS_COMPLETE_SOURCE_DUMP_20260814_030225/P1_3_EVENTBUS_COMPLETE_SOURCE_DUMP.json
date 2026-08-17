@@ -1,0 +1,1387 @@
+{
+  "task": "P1-3 eventbus_integrity fixture canonical contract alignment",
+  "repository": "C:\\Users\\Romala\\algo_trading_v2",
+  "backend": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2",
+  "target_test": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\tests\\test_eventbus_integrity.py",
+  "timestamp": "20260814_030225",
+  "mode": "READ_ONLY",
+  "production_modified": false,
+  "test_modified": false,
+  "pytest_executed": false,
+  "files_scanned": 623,
+  "files_dumped": 53,
+  "files_selected": [
+    "backend_v2/api/bot_log_service.py",
+    "backend_v2/core/bot_log_events.py",
+    "backend_v2/core/engine_trace.py",
+    "backend_v2/core/event_bus.py",
+    "backend_v2/core/event_presentation.py",
+    "backend_v2/core/lifecycle.py",
+    "backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py",
+    "backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py",
+    "backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py",
+    "backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py",
+    "backend_v2/core/pipeline_events.py",
+    "backend_v2/core/pipeline_logger.py",
+    "backend_v2/layer4_features/__init__.py",
+    "backend_v2/layer4_features/chain_aggregate.py",
+    "backend_v2/layer4_features/feature_contract.py",
+    "backend_v2/layer4_features/feature_engine.py",
+    "backend_v2/layer4_features/feature_manager.py",
+    "backend_v2/layer4_features/feature_service.py",
+    "backend_v2/layer4_features/market_state_store.py",
+    "backend_v2/layer5_scanners/__init__.py",
+    "backend_v2/layer5_scanners/candidate_ranker.py",
+    "backend_v2/layer5_scanners/scanner_enhancer.py",
+    "backend_v2/layer5_scanners/scanner_manager.py",
+    "backend_v2/layer5_scanners/scanner_registry.py",
+    "backend_v2/layer5_scanners/scanner_runtime.py",
+    "backend_v2/layer6_probability/brain_score_engine.py",
+    "backend_v2/layer6_probability/confidence_engine.py",
+    "backend_v2/layer6_probability/scoring_engine.py",
+    "backend_v2/tests/debug/debug_inject.py",
+    "backend_v2/tests/debug_eventbus_subscriptions.py",
+    "backend_v2/tests/priority8_logging/log_assertions.py",
+    "backend_v2/tests/priority8_logging/test_duplicate_logs.py",
+    "backend_v2/tests/priority8_logging/test_execution_trace.py",
+    "backend_v2/tests/priority8_logging/test_missing_logs.py",
+    "backend_v2/tests/priority8_logging/test_pipeline_logging.py",
+    "backend_v2/tests/priority9_cleanup/test_shutdown_cleanup.py",
+    "backend_v2/tests/production/production_pipeline_validator.py",
+    "backend_v2/tests/test_debug_scanner_router.py",
+    "backend_v2/tests/test_deterministic_replay.py",
+    "backend_v2/tests/test_eventbus_integrity.py",
+    "backend_v2/tests/test_execution_metadata_integrity.py",
+    "backend_v2/tests/test_layer4_features.py",
+    "backend_v2/tests/test_layer5_scanners.py",
+    "backend_v2/tests/test_learning_runtime_validation.py",
+    "backend_v2/tests/test_live_engine_verification.py",
+    "backend_v2/tests/test_pipeline.py",
+    "backend_v2/tests/test_pipeline_data_consistency.py",
+    "backend_v2/tests/test_production_readiness.py",
+    "backend_v2/tests/test_runtime_object_graph.py",
+    "backend_v2/tests/test_shadow_prediction_validation.py",
+    "backend_v2/tools/live_engine_verification.py",
+    "backend_v2/tools/runtime_pipeline_diagnostic.py",
+    "backend_v2/validation/validation_models.py"
+  ],
+  "missing_priority_files": [],
+  "search_counts": {
+    "FEATURE_VECTOR_UPDATED_EVENT": 102,
+    "feature_strength": 67,
+    "feature_state": 40,
+    "completeness_score": 25,
+    "\"features\"": 392,
+    "feature_metadata": 51,
+    "normalized_features": 13,
+    "publish_threadsafe": 18,
+    "publish_sync": 15,
+    "event_bus.publish": 12,
+    "bus.publish": 29,
+    "subscribe": 174,
+    "unsubscribe": 19,
+    "Layer 4": 53,
+    "Layer4": 115,
+    "Layer 5": 46,
+    "Layer5": 154,
+    "handle_feature_vector": 8,
+    "scanner_manager": 152
+  },
+  "field_occurrences": {
+    "feature_strength": [
+      {
+        "file": "backend_v2/tests/test_layer5_scanners.py",
+        "line": 17,
+        "term": "feature_strength",
+        "excerpt": "    12: \n    13: \n    14: @pytest.fixture()\n    15: def feature_vector_payload():\n    16:     features = {\n    17:         \"feature_strength\": 0.85,\n    18:         \"completeness_score\": 100.0,\n    19:         \"symbol\": \"NIFTYCE22000\",\n    20:         \"underlying\": \"NIFTY\",\n    21:         \"spot\": 22000.0,\n    22:         \"max_pain\": 21950.0,"
+      },
+      {
+        "file": "backend_v2/tests/test_layer5_scanners.py",
+        "line": 106,
+        "term": "feature_strength",
+        "excerpt": "   101:         \"fvg_direction\": \"bullish\",\n   102:         \"fvg_timeframe\": \"15m\",\n   103:         \"price_acceleration\": 90.0,\n   104:         \"volume_acceleration\": 2.8,\n   105:         \"oi_acceleration\": 0.12,\n   106:         \"feature_strength\": 0.85,\n   107:         \"regime\": \"TREND\",\n   108:         \"scanner_config\": {\n   109:             \"fvg_min_gap_pct\": 0.8,\n   110:             \"fvg_min_volume_accel\": 1.5,\n   111:             \"fvg_min_oi_accel\": 0.05,"
+      },
+      {
+        "file": "backend_v2/tests/test_layer5_scanners.py",
+        "line": 112,
+        "term": "feature_strength",
+        "excerpt": "   107:         \"regime\": \"TREND\",\n   108:         \"scanner_config\": {\n   109:             \"fvg_min_gap_pct\": 0.8,\n   110:             \"fvg_min_volume_accel\": 1.5,\n   111:             \"fvg_min_oi_accel\": 0.05,\n   112:             \"fvg_min_feature_strength\": 0.5,\n   113:             \"fvg_min_score\": 70.0,\n   114:         },\n   115:     }\n   116: \n   117:     candidate = scanner(payload)"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 313,
+        "term": "feature_strength",
+        "excerpt": "   308:         scanner_name = metadata.get(\"scanner_name\")\n   309: \n   310:         score = float(candidate.get(\"score\", 0.0) or 0.0)\n   311: \n   312:         # ---- FIX 4: Add candidate feature strength/completeness ----\n   313:         candidate[\"feature_strength\"] = vector.get(\"feature_strength\")\n   314:         candidate[\"feature_completeness\"] = vector.get(\"completeness_score\")\n   315: \n   316:         # ---- FIX 1: Build complete feature vector for downstream ----\n   317:         feature_vector = dict(vector)\n   318:         feature_vector.setdefault(\"feature_strength\", feature_metadata.get(\"feature_strength\"))"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 318,
+        "term": "feature_strength",
+        "excerpt": "   313:         candidate[\"feature_strength\"] = vector.get(\"feature_strength\")\n   314:         candidate[\"feature_completeness\"] = vector.get(\"completeness_score\")\n   315: \n   316:         # ---- FIX 1: Build complete feature vector for downstream ----\n   317:         feature_vector = dict(vector)\n   318:         feature_vector.setdefault(\"feature_strength\", feature_metadata.get(\"feature_strength\"))\n   319:         feature_vector.setdefault(\"completeness_score\", feature_metadata.get(\"completeness_score\"))\n   320:         feature_vector.setdefault(\"market_regime\", feature_metadata.get(\"market_regime\"))\n   321:         feature_vector.setdefault(\"_availability\", feature_metadata.get(\"availability\", feature_metadata.get(\"_availability\", {})))\n   322: \n   323:         # ---- FIX 3: Warm-up state fields ----"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 362,
+        "term": "feature_strength",
+        "excerpt": "   357:             \"pattern_boost\": candidate.get(\"pattern_boost\", 0.0),\n   358:             \"risk_reduction\": candidate.get(\"risk_reduction\", 0.0),\n   359:             \"contribution_weight\": candidate.get(\"contribution_weight\", 1.0),\n   360:             \"patterns\": candidate.get(\"patterns\", []),\n   361:             \"risks\": candidate.get(\"risks\", []),\n   362:             \"feature_strength\": feature_vector.get(\"feature_strength\"),\n   363:             \"completeness_score\": feature_vector.get(\"completeness_score\"),\n   364:             \"market_regime\": feature_vector.get(\"market_regime\"),\n   365:             \"pcr\": feature_vector.get(\"pcr\"),\n   366:             \"gamma\": feature_vector.get(\"gamma\"),\n   367:             \"iv\": feature_vector.get(\"iv\"),"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 380,
+        "term": "feature_strength",
+        "excerpt": "   375:             \"side\": instrument.get(\"option_type\"),\n   376:             \"expiry\": instrument.get(\"expiry\"),\n   377:             \"instrumentId\": instrument.get(\"trading_symbol\") or instrument.get(\"token\"),\n   378:             \"instrument_id\": instrument.get(\"trading_symbol\") or instrument.get(\"token\"),\n   379:             \"brain_inputs\": {\n   380:                 \"feature_strength\": feature_vector.get(\"feature_strength\"),\n   381:                 \"feature_completeness\": feature_vector.get(\"completeness_score\"),\n   382:                 \"market_structure\": {\n   383:                     \"max_pain_distance\": feature_vector.get(\"max_pain_distance\"),\n   384:                     \"max_pain_distance_pct\": feature_vector.get(\"max_pain_distance_pct\"),\n   385:                     \"magnet_strength\": feature_vector.get(\"magnet_strength\"),"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 509,
+        "term": "feature_strength",
+        "excerpt": "   504:                             vector[dst_key] = normalized_value\n   505: \n   506:             trace_symbol = top_level_symbol or vector.get(\"symbol\") or \"UNKNOWN\"\n   507: \n   508:             # ---- FIX 7: Add fallback fields from feature_metadata ----\n   509:             vector.setdefault(\"feature_strength\", feature_metadata.get(\"feature_strength\"))\n   510:             vector.setdefault(\"completeness_score\", feature_metadata.get(\"completeness_score\"))\n   511:             vector.setdefault(\"feature_state\", feature_metadata.get(\"feature_state\"))\n   512: \n   513:             # ---- Warm-up guard: consume feature_metadata.feature_state ----\n   514:             # INITIALIZING means insufficient data for any meaningful scan."
+      },
+      {
+        "file": "backend_v2/layer6_probability/brain_score_engine.py",
+        "line": 52,
+        "term": "feature_strength",
+        "excerpt": "    47:     def __init__(self) -> None:\n    48:         # \u2500\u2500 Positive component weights (sum = 100) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    49:         self.probability_weight = 0.20\n    50:         self.scanner_weight = 0.10\n    51:         self.confidence_weight = 0.10\n    52:         self.feature_strength_weight = 0.05\n    53:         self.feature_completeness_weight = 0.10\n    54:         self.oi_weight = 0.10\n    55:         self.momentum_weight = 0.10\n    56:         self.market_structure_weight = 0.05\n    57:         self.greeks_weight = 0.05"
+      },
+      {
+        "file": "backend_v2/layer6_probability/brain_score_engine.py",
+        "line": 71,
+        "term": "feature_strength",
+        "excerpt": "    66:         self._positive_total = sum(\n    67:             w for w in [\n    68:                 self.probability_weight,\n    69:                 self.scanner_weight,\n    70:                 self.confidence_weight,\n    71:                 self.feature_strength_weight,\n    72:                 self.feature_completeness_weight,\n    73:                 self.oi_weight,\n    74:                 self.momentum_weight,\n    75:                 self.market_structure_weight,\n    76:                 self.greeks_weight,"
+      },
+      {
+        "file": "backend_v2/layer6_probability/brain_score_engine.py",
+        "line": 144,
+        "term": "feature_strength",
+        "excerpt": "   139: \n   140:         # \u2500\u2500 3. Confidence \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   141:         confidence_score = min(100.0, max(0.0, float(confidence)))\n   142: \n   143:         # \u2500\u2500 4. Feature strength (from features, fallback metadata) \u2500\u2500\n   144:         feature_strength_raw = float(\n   145:             features.get(\"feature_strength\", metadata.get(\"feature_strength\", 0.0))\n   146:         )\n   147:         feature_strength_score = min(100.0, max(0.0, feature_strength_raw * 100.0))\n   148: \n   149:         # \u2500\u2500 5. Feature completeness \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+      },
+      {
+        "file": "backend_v2/layer6_probability/brain_score_engine.py",
+        "line": 145,
+        "term": "feature_strength",
+        "excerpt": "   140:         # \u2500\u2500 3. Confidence \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   141:         confidence_score = min(100.0, max(0.0, float(confidence)))\n   142: \n   143:         # \u2500\u2500 4. Feature strength (from features, fallback metadata) \u2500\u2500\n   144:         feature_strength_raw = float(\n   145:             features.get(\"feature_strength\", metadata.get(\"feature_strength\", 0.0))\n   146:         )\n   147:         feature_strength_score = min(100.0, max(0.0, feature_strength_raw * 100.0))\n   148: \n   149:         # \u2500\u2500 5. Feature completeness \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   150:         completeness_raw = float(features.get(\"completeness_score\", 100.0) or 100.0)"
+      },
+      {
+        "file": "backend_v2/layer6_probability/brain_score_engine.py",
+        "line": 147,
+        "term": "feature_strength",
+        "excerpt": "   142: \n   143:         # \u2500\u2500 4. Feature strength (from features, fallback metadata) \u2500\u2500\n   144:         feature_strength_raw = float(\n   145:             features.get(\"feature_strength\", metadata.get(\"feature_strength\", 0.0))\n   146:         )\n   147:         feature_strength_score = min(100.0, max(0.0, feature_strength_raw * 100.0))\n   148: \n   149:         # \u2500\u2500 5. Feature completeness \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   150:         completeness_raw = float(features.get(\"completeness_score\", 100.0) or 100.0)\n   151:         feature_completeness = min(100.0, max(0.0, completeness_raw))\n   152: "
+      },
+      {
+        "file": "backend_v2/layer6_probability/brain_score_engine.py",
+        "line": 171,
+        "term": "feature_strength",
+        "excerpt": "   166:         # \u2500\u2500 Weighted fusion (subtractive risk) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   167:         weighted_sum = (\n   168:             self.probability_weight * prob_score\n   169:             + self.scanner_weight * scanner_score_val\n   170:             + self.confidence_weight * confidence_score\n   171:             + self.feature_strength_weight * feature_strength_score\n   172:             + self.feature_completeness_weight * feature_completeness\n   173:             + self.oi_weight * oi_score\n   174:             + self.momentum_weight * momentum_score\n   175:             + self.market_structure_weight * market_structure_score\n   176:             + self.greeks_weight * greeks_score"
+      },
+      {
+        "file": "backend_v2/layer6_probability/brain_score_engine.py",
+        "line": 196,
+        "term": "feature_strength",
+        "excerpt": "   191:         # \u2500\u2500 Store diagnostics (including raw components) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   192:         self._last_diagnostics = {\n   193:             \"probability\": prob_score,\n   194:             \"scanner\": scanner_score_val,\n   195:             \"confidence\": confidence_score,\n   196:             \"feature_strength\": feature_strength_score,\n   197:             \"feature_completeness\": feature_completeness,\n   198:             \"oi\": oi_score,\n   199:             \"momentum\": momentum_score,\n   200:             \"market_structure\": market_structure_score,\n   201:             \"greeks\": greeks_score,"
+      },
+      {
+        "file": "backend_v2/tests/test_eventbus_integrity.py",
+        "line": 12,
+        "term": "feature_strength",
+        "excerpt": "     7: from backend_v2.core.lifecycle import LifecycleManager\n     8: \n     9: \n    10: def _build_feature_vector_payload(symbol: str = \"NIFTY\") -> dict:\n    11:     return {\n    12:         \"feature_strength\": 0.5,\n    13:         \"feature_metadata\": {\"feature_state\": \"READY\"},\n    14:         \"symbol\": symbol,\n    15:         \"timestamp\": \"2026-07-10T12:00:00\",\n    16:         \"features\": {\n    17:             \"feature_strength\": 0.85,"
+      },
+      {
+        "file": "backend_v2/tests/test_eventbus_integrity.py",
+        "line": 17,
+        "term": "feature_strength",
+        "excerpt": "    12:         \"feature_strength\": 0.5,\n    13:         \"feature_metadata\": {\"feature_state\": \"READY\"},\n    14:         \"symbol\": symbol,\n    15:         \"timestamp\": \"2026-07-10T12:00:00\",\n    16:         \"features\": {\n    17:             \"feature_strength\": 0.85,\n    18:             \"completeness_score\": 100.0,\n    19:             \"symbol\": symbol,\n    20:             \"price_acceleration\": 1.2,\n    21:             \"volume_acceleration\": 1.1,\n    22:             \"oi_acceleration\": 1.3,"
+      },
+      {
+        "file": "backend_v2/tests/test_layer4_features.py",
+        "line": 84,
+        "term": "feature_strength",
+        "excerpt": "    79: \n    80: \n    81: def test_feature_engine_exposes_parity_features_and_explanations(sample_chain_payload):\n    82:     vector = FeatureEngine.build_feature_vector(\"NIFTY\", sample_chain_payload[\"strikes\"], sample_chain_payload, {\"market_regime\": \"MOMENTUM_BULL\"})\n    83: \n    84:     assert vector[\"feature_strength\"] >= 0.0\n    85:     assert vector[\"feature_strength\"] <= 1.0\n    86:     assert vector[\"max_pain_distance_pct\"] >= 0.0\n    87:     assert vector[\"sentiment_score\"] >= 0.0\n    88:     assert vector[\"regime_adjusted_score\"] >= 0.0\n    89:     assert vector[\"feature_explanation\"][\"summary\"]"
+      },
+      {
+        "file": "backend_v2/tests/test_layer4_features.py",
+        "line": 85,
+        "term": "feature_strength",
+        "excerpt": "    80: \n    81: def test_feature_engine_exposes_parity_features_and_explanations(sample_chain_payload):\n    82:     vector = FeatureEngine.build_feature_vector(\"NIFTY\", sample_chain_payload[\"strikes\"], sample_chain_payload, {\"market_regime\": \"MOMENTUM_BULL\"})\n    83: \n    84:     assert vector[\"feature_strength\"] >= 0.0\n    85:     assert vector[\"feature_strength\"] <= 1.0\n    86:     assert vector[\"max_pain_distance_pct\"] >= 0.0\n    87:     assert vector[\"sentiment_score\"] >= 0.0\n    88:     assert vector[\"regime_adjusted_score\"] >= 0.0\n    89:     assert vector[\"feature_explanation\"][\"summary\"]\n    90:     assert vector[\"feature_explanation\"][\"drivers\"]"
+      },
+      {
+        "file": "backend_v2/tests/debug/debug_inject.py",
+        "line": 30,
+        "term": "feature_strength",
+        "excerpt": "    25:             \"volume_acceleration\": 3.4,\n    26:             \"oi_acceleration\": 2.8,\n    27:             \"pcr\": 1.6,\n    28:             \"gamma_proxy\": 1_500_000.0,\n    29:             \"market_regime\": \"TRENDING\",\n    30:             \"feature_strength\": 3.0,\n    31:             \"sentiment_score\": 3.0,\n    32:             \"max_pain_distance\": 150.0,\n    33:             \"spread_pct\": 0.8,\n    34:             \"liquidity_score\": 2.0,\n    35:             \"completeness_score\": 1.0,"
+      },
+      {
+        "file": "backend_v2/tests/debug/debug_inject.py",
+        "line": 49,
+        "term": "feature_strength",
+        "excerpt": "    44:             \"GAMMA_PROXY\": 1_500_000.0,\n    45:             \"MAX_PAIN_DISTANCE\": 150.0,\n    46:             \"SPREAD_PCT\": 0.8,\n    47:             \"LIQUIDITY_SCORE\": 2.0,\n    48:             \"CONFIDENCE\": 1.0,\n    49:             \"FEATURE_STRENGTH\": 3.0,\n    50:             \"SENTIMENT_SCORE\": 3.0,\n    51:             \"FLOW_BIAS\": \"BULLISH\",\n    52:             \"VOLATILITY_REGIME\": \"HIGH\",\n    53:         },\n    54:         \"market_data\": {"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_registry.py",
+        "line": 56,
+        "term": "feature_strength",
+        "excerpt": "    51:         self._initialized = True\n    52: \n    53:     def _momentum_burst(self, vector: dict[str, Any]) -> dict[str, Any]:\n    54:         # Authoritative Layer 4 sub-scores (evidence fusion only; never re-derive).\n    55:         momentum_score = self._ds(vector, \"momentum_score\")\n    56:         feature_strength = float(vector.get(\"feature_strength\", 0.0) or 0.0)\n    57:         sentiment = float(vector.get(\"sentiment_score\", 0.0) or 0.0)\n    58:         oi_score = self._ds(vector, \"oi_score\")\n    59:         score = min(100.0, (momentum_score * 60.0) + (feature_strength * 20.0) + (sentiment * 10.0) + (oi_score * 10.0))\n    60:         if score < 70.0:\n    61:             return {}"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_registry.py",
+        "line": 59,
+        "term": "feature_strength",
+        "excerpt": "    54:         # Authoritative Layer 4 sub-scores (evidence fusion only; never re-derive).\n    55:         momentum_score = self._ds(vector, \"momentum_score\")\n    56:         feature_strength = float(vector.get(\"feature_strength\", 0.0) or 0.0)\n    57:         sentiment = float(vector.get(\"sentiment_score\", 0.0) or 0.0)\n    58:         oi_score = self._ds(vector, \"oi_score\")\n    59:         score = min(100.0, (momentum_score * 60.0) + (feature_strength * 20.0) + (sentiment * 10.0) + (oi_score * 10.0))\n    60:         if score < 70.0:\n    61:             return {}\n    62:         return {\n    63:             \"symbol\": vector.get(\"symbol\"),\n    64:             \"score\": round(score, 2),"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_registry.py",
+        "line": 66,
+        "term": "feature_strength",
+        "excerpt": "    61:             return {}\n    62:         return {\n    63:             \"symbol\": vector.get(\"symbol\"),\n    64:             \"score\": round(score, 2),\n    65:             \"reason\": \"Momentum burst detected\",\n    66:             \"metadata\": {\"scanner_name\": \"momentum_burst\", \"regime\": vector.get(\"regime\"), \"feature_strength\": feature_strength, \"sentiment_score\": sentiment, \"momentum_score\": momentum_score},\n    67:         }\n    68: \n    69:     def _gamma_squeeze(self, vector: dict[str, Any]) -> dict[str, Any]:\n    70:         # Authoritative Layer 4 sub-scores (evidence fusion only).\n    71:         greeks_score = self._ds(vector, \"greeks_score\")"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_registry.py",
+        "line": 89,
+        "term": "feature_strength",
+        "excerpt": "    84: \n    85:     def _mean_reversion(self, vector: dict[str, Any]) -> dict[str, Any]:\n    86:         # Authoritative Layer 4 sub-scores (evidence fusion only).\n    87:         market_structure_score = self._ds(vector, \"market_structure_score\")\n    88:         pcr_score = self._ds(vector, \"pcr_score\")\n    89:         feature_strength = float(vector.get(\"feature_strength\", 0.0) or 0.0)\n    90:         score = min(100.0, (market_structure_score * 50.0) + (pcr_score * 30.0) + (feature_strength * 20.0))\n    91:         if score < 65.0:\n    92:             return {}\n    93:         return {\n    94:             \"symbol\": vector.get(\"symbol\"),"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_registry.py",
+        "line": 90,
+        "term": "feature_strength",
+        "excerpt": "    85:     def _mean_reversion(self, vector: dict[str, Any]) -> dict[str, Any]:\n    86:         # Authoritative Layer 4 sub-scores (evidence fusion only).\n    87:         market_structure_score = self._ds(vector, \"market_structure_score\")\n    88:         pcr_score = self._ds(vector, \"pcr_score\")\n    89:         feature_strength = float(vector.get(\"feature_strength\", 0.0) or 0.0)\n    90:         score = min(100.0, (market_structure_score * 50.0) + (pcr_score * 30.0) + (feature_strength * 20.0))\n    91:         if score < 65.0:\n    92:             return {}\n    93:         return {\n    94:             \"symbol\": vector.get(\"symbol\"),\n    95:             \"score\": round(score, 2),"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_registry.py",
+        "line": 119,
+        "term": "feature_strength",
+        "excerpt": "   114:     def _smart_positioning(self, vector: dict[str, Any]) -> dict[str, Any]:\n   115:         flow_bias = str(vector.get(\"flow_bias\", \"NEUTRAL\")).upper()\n   116:         oi_score = self._ds(vector, \"oi_score\")\n   117:         pcr_score = self._ds(vector, \"pcr_score\")\n   118:         market_structure_score = self._ds(vector, \"market_structure_score\")\n   119:         feature_strength = float(vector.get(\"feature_strength\", 0.0) or 0.0)\n   120:         score = 0.0\n   121:         if flow_bias in {\"BULLISH\", \"BEARISH\"}:\n   122:             score += 25.0\n   123:         score += oi_score * 20.0\n   124:         score += pcr_score * 15.0"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_registry.py",
+        "line": 126,
+        "term": "feature_strength",
+        "excerpt": "   121:         if flow_bias in {\"BULLISH\", \"BEARISH\"}:\n   122:             score += 25.0\n   123:         score += oi_score * 20.0\n   124:         score += pcr_score * 15.0\n   125:         score += market_structure_score * 20.0\n   126:         score += feature_strength * 20.0\n   127:         if score >= 70.0:\n   128:             return {\n   129:                 \"symbol\": vector.get(\"symbol\"),\n   130:                 \"score\": round(score, 2),\n   131:                 \"reason\": \"Institutional positioning signal\","
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_registry.py",
+        "line": 132,
+        "term": "feature_strength",
+        "excerpt": "   127:         if score >= 70.0:\n   128:             return {\n   129:                 \"symbol\": vector.get(\"symbol\"),\n   130:                 \"score\": round(score, 2),\n   131:                 \"reason\": \"Institutional positioning signal\",\n   132:                 \"metadata\": {\"scanner_name\": \"smart_positioning\", \"flow_bias\": flow_bias, \"pcr_score\": pcr_score, \"feature_strength\": feature_strength},\n   133:             }\n   134:         return {}\n   135: \n   136:     def _fair_value_gap(self, vector: dict[str, Any]) -> dict[str, Any]:\n   137:         config = vector.get(\"scanner_config\") or {}"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_registry.py",
+        "line": 141,
+        "term": "feature_strength",
+        "excerpt": "   136:     def _fair_value_gap(self, vector: dict[str, Any]) -> dict[str, Any]:\n   137:         config = vector.get(\"scanner_config\") or {}\n   138:         min_gap_pct = float(config.get(\"fvg_min_gap_pct\", 0.8) or 0.8)\n   139:         min_volume_accel = float(config.get(\"fvg_min_volume_accel\", 1.5) or 1.5)\n   140:         min_oi_accel = float(config.get(\"fvg_min_oi_accel\", 0.05) or 0.05)\n   141:         min_feature_strength = float(config.get(\"fvg_min_feature_strength\", 0.5) or 0.5)\n   142:         min_score = float(config.get(\"fvg_min_score\", 70.0) or 70.0)\n   143: \n   144:         gap_pct = float(vector.get(\"fvg_gap_pct\", 0.0) or 0.0)\n   145:         direction = str(vector.get(\"fvg_direction\") or \"\").lower()\n   146:         timeframe = str(vector.get(\"fvg_timeframe\") or \"15m\")"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_registry.py",
+        "line": 149,
+        "term": "feature_strength",
+        "excerpt": "   144:         gap_pct = float(vector.get(\"fvg_gap_pct\", 0.0) or 0.0)\n   145:         direction = str(vector.get(\"fvg_direction\") or \"\").lower()\n   146:         timeframe = str(vector.get(\"fvg_timeframe\") or \"15m\")\n   147:         volume_accel = float(vector.get(\"volume_acceleration\", 0.0) or 0.0)\n   148:         oi_accel = float(vector.get(\"oi_acceleration\", 0.0) or 0.0)\n   149:         feature_strength = float(vector.get(\"feature_strength\", 0.0) or 0.0)\n   150: \n   151:         if gap_pct < min_gap_pct:\n   152:             return {}\n   153:         if volume_accel < min_volume_accel:\n   154:             return {}"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_registry.py",
+        "line": 157,
+        "term": "feature_strength",
+        "excerpt": "   152:             return {}\n   153:         if volume_accel < min_volume_accel:\n   154:             return {}\n   155:         if oi_accel < min_oi_accel:\n   156:             return {}\n   157:         if feature_strength < min_feature_strength:\n   158:             return {}\n   159:         if direction not in {\"bullish\", \"bearish\"}:\n   160:             return {}\n   161: \n   162:         score = min(100.0, 55.0 + (gap_pct * 8.0) + (volume_accel * 4.0) + (oi_accel * 20.0) + (feature_strength * 12.0))"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_registry.py",
+        "line": 162,
+        "term": "feature_strength",
+        "excerpt": "   157:         if feature_strength < min_feature_strength:\n   158:             return {}\n   159:         if direction not in {\"bullish\", \"bearish\"}:\n   160:             return {}\n   161: \n   162:         score = min(100.0, 55.0 + (gap_pct * 8.0) + (volume_accel * 4.0) + (oi_accel * 20.0) + (feature_strength * 12.0))\n   163:         if score < min_score:\n   164:             return {}\n   165: \n   166:         return {\n   167:             \"symbol\": vector.get(\"symbol\"),"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_registry.py",
+        "line": 177,
+        "term": "feature_strength",
+        "excerpt": "   172:                 \"direction\": direction,\n   173:                 \"timeframe\": timeframe,\n   174:                 \"gap_pct\": gap_pct,\n   175:                 \"volume_acceleration\": volume_accel,\n   176:                 \"oi_acceleration\": oi_accel,\n   177:                 \"feature_strength\": feature_strength,\n   178:             },\n   179:         }"
+      },
+      {
+        "file": "backend_v2/tests/production/production_pipeline_validator.py",
+        "line": 616,
+        "term": "feature_strength",
+        "excerpt": "   611:                 \"scanner_score\": 60.0,\n   612:                 \"metadata\": {\n   613:                     \"scanner_name\": \"test\",\n   614:                     \"pcr\": vector.get(\"pcr\", 1.0),\n   615:                     \"regime\": vector.get(\"regime\", \"UNKNOWN\"),\n   616:                     \"feature_strength\": vector.get(\"feature_strength\", 0.0),\n   617:                     \"gamma\": vector.get(\"gamma\", 0.0),\n   618:                     \"magnet_score\": vector.get(\"magnet_strength\", 0.0),\n   619:                     \"patterns\": [],\n   620:                     \"risks\": [],\n   621:                 },"
+      },
+      {
+        "file": "backend_v2/tests/production/production_pipeline_validator.py",
+        "line": 691,
+        "term": "feature_strength",
+        "excerpt": "   686:                 \"scanner_score\": 60.0,\n   687:                 \"metadata\": {\n   688:                     \"scanner_name\": \"test\",\n   689:                     \"pcr\": vector.get(\"pcr\", 1.0),\n   690:                     \"regime\": vector.get(\"regime\", \"UNKNOWN\"),\n   691:                     \"feature_strength\": vector.get(\"feature_strength\", 0.0),\n   692:                     \"gamma\": vector.get(\"gamma\", 0.0),\n   693:                     \"magnet_score\": vector.get(\"magnet_strength\", 0.0),\n   694:                     \"patterns\": [],\n   695:                     \"risks\": [],\n   696:                 },"
+      },
+      {
+        "file": "backend_v2/tests/production/production_pipeline_validator.py",
+        "line": 785,
+        "term": "feature_strength",
+        "excerpt": "   780:                 \"scanner_score\": 60.0,\n   781:                 \"metadata\": {\n   782:                     \"scanner_name\": \"test\",\n   783:                     \"pcr\": vector.get(\"pcr\", 1.0),\n   784:                     \"regime\": vector.get(\"regime\", \"UNKNOWN\"),\n   785:                     \"feature_strength\": vector.get(\"feature_strength\", 0.0),\n   786:                     \"gamma\": vector.get(\"gamma\", 0.0),\n   787:                     \"magnet_score\": vector.get(\"magnet_strength\", 0.0),\n   788:                     \"patterns\": [],\n   789:                     \"risks\": [],\n   790:                 },"
+      },
+      {
+        "file": "backend_v2/tests/production/production_pipeline_validator.py",
+        "line": 816,
+        "term": "feature_strength",
+        "excerpt": "   811:                 \"strength\": signal.strength,\n   812:                 \"brain_score\": brain_score,\n   813:                 \"metadata\": {\n   814:                     \"pcr\": vector.get(\"pcr\", 1.0),\n   815:                     \"regime\": vector.get(\"regime\", \"UNKNOWN\"),\n   816:                     \"feature_strength\": vector.get(\"feature_strength\", 0.0),\n   817:                     \"iv\": vector.get(\"iv_proxy\", 0.0),\n   818:                     \"gamma\": vector.get(\"gamma\", 0.0),\n   819:                     \"spread_pct\": vector.get(\"spread_pct\", 0.0),\n   820:                     \"volume\": vector.get(\"volume\", 0.0),\n   821:                     \"oi\": vector.get(\"oi\", 0.0),"
+      },
+      {
+        "file": "backend_v2/layer6_probability/confidence_engine.py",
+        "line": 35,
+        "term": "feature_strength",
+        "excerpt": "    30: \n    31:             \"probability\": 0.30,\n    32: \n    33:             \"scanner\": 0.15,\n    34: \n    35:             \"feature_strength\": 0.15,\n    36: \n    37:             \"sentiment\": 0.10,\n    38: \n    39:             \"market_structure\": 0.10,\n    40: "
+      },
+      {
+        "file": "backend_v2/layer6_probability/confidence_engine.py",
+        "line": 134,
+        "term": "feature_strength",
+        "excerpt": "   129:         # momentum / OI / market structure / liquidity / greeks.\n   130:         # Fallbacks preserve backward compatibility when a pre-Phase-2\n   131:         # feature vector is supplied.\n   132:         #\n   133: \n   134:         feature_strength = self._clip(\n   135:             features.get(\n   136:                 \"feature_strength\",\n   137:                 metadata.get(\n   138:                     \"feature_strength\",\n   139:                     0.50,"
+      },
+      {
+        "file": "backend_v2/layer6_probability/confidence_engine.py",
+        "line": 136,
+        "term": "feature_strength",
+        "excerpt": "   131:         # feature vector is supplied.\n   132:         #\n   133: \n   134:         feature_strength = self._clip(\n   135:             features.get(\n   136:                 \"feature_strength\",\n   137:                 metadata.get(\n   138:                     \"feature_strength\",\n   139:                     0.50,\n   140:                 ),\n   141:             )"
+      },
+      {
+        "file": "backend_v2/layer6_probability/confidence_engine.py",
+        "line": 138,
+        "term": "feature_strength",
+        "excerpt": "   133: \n   134:         feature_strength = self._clip(\n   135:             features.get(\n   136:                 \"feature_strength\",\n   137:                 metadata.get(\n   138:                     \"feature_strength\",\n   139:                     0.50,\n   140:                 ),\n   141:             )\n   142:         )\n   143: "
+      },
+      {
+        "file": "backend_v2/layer6_probability/confidence_engine.py",
+        "line": 199,
+        "term": "feature_strength",
+        "excerpt": "   194:             scanner_score\n   195:             * self.weights[\"scanner\"]\n   196: \n   197:             +\n   198: \n   199:             feature_strength\n   200:             * self.weights[\"feature_strength\"]\n   201: \n   202:             +\n   203: \n   204:             sentiment"
+      },
+      {
+        "file": "backend_v2/layer6_probability/confidence_engine.py",
+        "line": 200,
+        "term": "feature_strength",
+        "excerpt": "   195:             * self.weights[\"scanner\"]\n   196: \n   197:             +\n   198: \n   199:             feature_strength\n   200:             * self.weights[\"feature_strength\"]\n   201: \n   202:             +\n   203: \n   204:             sentiment\n   205:             * self.weights[\"sentiment\"]"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 58,
+        "term": "feature_strength",
+        "excerpt": "    53:         \"atm_concentration\": {\"range\": [0.0, 1.0], \"units\": \"ratio\", \"norm\": \"min(1, raw/0.5)\"},\n    54:         \"magnet_strength\": {\"range\": [0.0, 1.0], \"units\": \"ratio\", \"norm\": \"0-1\"},\n    55:         \"max_pain_drift_pct\": {\"range\": [None, None], \"units\": \"ratio\", \"norm\": \"raw\"},\n    56:         \"iv_rank\": {\"range\": [0.0, 1.0], \"units\": \"ratio\", \"norm\": \"0-1\"},\n    57:         \"sentiment_score\": {\"range\": [0.0, 1.0], \"units\": \"score\", \"norm\": \"0-1\"},\n    58:         \"feature_strength\": {\"range\": [0.0, 1.0], \"units\": \"score\", \"norm\": \"0-1\"},\n    59:         \"regime_adjusted_score\": {\"range\": [0.0, 1.0], \"units\": \"score\", \"norm\": \"0-1\"},\n    60:         \"completeness_score\": {\"range\": [0.0, 100.0], \"units\": \"pct\", \"norm\": \"0-100\"},\n    61:         \"utilization_score\": {\"range\": [0.0, 100.0], \"units\": \"pct\", \"norm\": \"0-100\"},\n    62:     }\n    63: "
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 190,
+        "term": "feature_strength",
+        "excerpt": "   185:         }\n   186: \n   187:         # ---- Derived scores ----\n   188:         vector[\"max_pain_distance_pct\"] = FeatureEngine._compute_max_pain_distance_pct(spot_value, max_pain)\n   189:         vector[\"sentiment_score\"] = FeatureEngine._compute_sentiment_score(vector, market_data, regime_data)\n   190:         vector[\"feature_strength\"] = FeatureEngine._compute_feature_strength(vector, market_data, regime_data)\n   191:         vector[\"regime_adjusted_score\"] = FeatureEngine._compute_regime_adjusted_score(\n   192:             vector[\"feature_strength\"], vector[\"sentiment_score\"], regime_data\n   193:         )\n   194: \n   195:         vector[\"derived_scores\"] = FeatureEngine.compute_derived_scores(vector, market_data, regime_data)"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 192,
+        "term": "feature_strength",
+        "excerpt": "   187:         # ---- Derived scores ----\n   188:         vector[\"max_pain_distance_pct\"] = FeatureEngine._compute_max_pain_distance_pct(spot_value, max_pain)\n   189:         vector[\"sentiment_score\"] = FeatureEngine._compute_sentiment_score(vector, market_data, regime_data)\n   190:         vector[\"feature_strength\"] = FeatureEngine._compute_feature_strength(vector, market_data, regime_data)\n   191:         vector[\"regime_adjusted_score\"] = FeatureEngine._compute_regime_adjusted_score(\n   192:             vector[\"feature_strength\"], vector[\"sentiment_score\"], regime_data\n   193:         )\n   194: \n   195:         vector[\"derived_scores\"] = FeatureEngine.compute_derived_scores(vector, market_data, regime_data)\n   196: \n   197: "
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 856,
+        "term": "feature_strength",
+        "excerpt": "   851:         risk_penalty = sum(15.0 if r.get(\"severity\") == \"HIGH\" else 8.0 for r in risks)\n   852:         risk_score = min(1.0, max(0.0, 1.0 - (risk_penalty / 100.0)))\n   853: \n   854:         completeness = FeatureEngine._safe_float(vector.get(\"completeness_score\"), 100.0) / 100.0\n   855:         feature_quality_score = min(1.0, (0.5 * completeness)\n   856:                                     + (0.5 * FeatureEngine._safe_float(vector.get(\"feature_strength\"))))\n   857: \n   858:         return {\n   859:             \"momentum_score\": round(momentum_score, 4),\n   860:             \"oi_score\": round(oi_score, 4),\n   861:             \"greeks_score\": round(greeks_score, 4),"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 1016,
+        "term": "feature_strength",
+        "excerpt": "  1011:             0.10 * gamma_component\n  1012:         )\n  1013:         return round(min(1.0, max(0.0, score)), 4)\n  1014: \n  1015:     @staticmethod\n  1016:     def _compute_feature_strength(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> float:\n  1017:         market_data = FeatureEngine._safe_dict(market_data)\n  1018:         regime_data = FeatureEngine._safe_dict(regime_data)\n  1019:         sentiment_score = FeatureEngine._safe_float(vector.get(\"sentiment_score\"), 0.5)\n  1020:         momentum_strength = min(1.0, abs(FeatureEngine._safe_float(vector.get(\"price_acceleration\"), 0.0)) / 120.0)\n  1021:         liquidity_strength = max(0.0, 1.0 - min(1.0, FeatureEngine._safe_float(vector.get(\"spread_pct\"), 0.0) / 3.0))"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 1039,
+        "term": "feature_strength",
+        "excerpt": "  1034:             FeatureEngine.SCORING_WEIGHTS[\"iv\"] * iv_rank\n  1035:         )\n  1036:         return round(min(1.0, max(0.0, score)), 4)\n  1037: \n  1038:     @staticmethod\n  1039:     def _compute_regime_adjusted_score(feature_strength: float, sentiment_score: float, regime_data: dict[str, Any] | None) -> float:\n  1040:         regime_data = FeatureEngine._safe_dict(regime_data)\n  1041:         regime = str(regime_data.get(\"market_regime\") or regime_data.get(\"regime\") or \"UNKNOWN\")\n  1042:         regime_bonus = 0.08 if \"MOMENTUM_BULL\" in regime else -0.08 if \"MOMENTUM_BEAR\" in regime else 0.0\n  1043:         volatility_penalty = 0.05 if str(regime_data.get(\"volatility_regime\") or \"NORMAL\").upper() == \"HIGH\" else 0.0\n  1044:         score = feature_strength + regime_bonus - volatility_penalty"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 1044,
+        "term": "feature_strength",
+        "excerpt": "  1039:     def _compute_regime_adjusted_score(feature_strength: float, sentiment_score: float, regime_data: dict[str, Any] | None) -> float:\n  1040:         regime_data = FeatureEngine._safe_dict(regime_data)\n  1041:         regime = str(regime_data.get(\"market_regime\") or regime_data.get(\"regime\") or \"UNKNOWN\")\n  1042:         regime_bonus = 0.08 if \"MOMENTUM_BULL\" in regime else -0.08 if \"MOMENTUM_BEAR\" in regime else 0.0\n  1043:         volatility_penalty = 0.05 if str(regime_data.get(\"volatility_regime\") or \"NORMAL\").upper() == \"HIGH\" else 0.0\n  1044:         score = feature_strength + regime_bonus - volatility_penalty\n  1045:         return round(min(1.0, max(0.0, score + (0.05 * sentiment_score))), 4)\n  1046: \n  1047:     @staticmethod\n  1048:     def _build_feature_explanation(vector: dict[str, Any], market_data: dict[str, Any] | None, regime_data: dict[str, Any] | None) -> dict[str, Any]:\n  1049:         market_data = FeatureEngine._safe_dict(market_data)"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 1063,
+        "term": "feature_strength",
+        "excerpt": "  1058:         if FeatureEngine._safe_float(vector.get(\"spread_pct\"), 0.0) <= 1.5:\n  1059:             drivers.append(\"Liquidity is healthy for the contract\")\n  1060:         if not drivers:\n  1061:             drivers = [\"Baseline market context remains neutral\"]\n  1062:         summary = (\n  1063:             f\"Feature strength is {FeatureEngine._safe_float(vector.get('feature_strength'), 0.0):.0%} with {drivers[0].lower()}\"\n  1064:             if drivers\n  1065:             else \"Feature strength is neutral\"\n  1066:         )\n  1067:         return {\"summary\": summary, \"drivers\": drivers}\n  1068: "
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 1158,
+        "term": "feature_strength",
+        "excerpt": "  1153:             \"top_positive_drivers\": [{\"component\": c, \"contribution\": round(w, 4)} for c, w in top_positive[:3]],\n  1154:             \"top_negative_drivers\": [{\"component\": c, \"contribution\": round(w, 4)} for c, w in top_negative[:3]],\n  1155:             \"matched_patterns\": patterns,\n  1156:             \"identified_risks\": risks,\n  1157:             \"overall_contribution\": round(total_weighted, 4),\n  1158:             \"feature_strength\": FeatureEngine._safe_float(vector.get(\"feature_strength\"), 0.0),\n  1159:             \"regime_adjusted_score\": FeatureEngine._safe_float(vector.get(\"regime_adjusted_score\"), 0.0)\n  1160:         }\n  1161: \n  1162:     @staticmethod\n  1163:     def _detect_patterns(vector: dict[str, Any], market_data: dict[str, Any]) -> list[dict[str, Any]]:"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 1329,
+        "term": "feature_strength",
+        "excerpt": "  1324: \n  1325:         patterns_text = \", \".join([p[\"pattern\"] for p in breakdown[\"matched_patterns\"]]) if breakdown[\"matched_patterns\"] else \"No patterns detected\"\n  1326:         risks_text = \"; \".join([f\"{r['type']}: {r['reason']}\" for r in breakdown[\"identified_risks\"][:2]]) if breakdown[\"identified_risks\"] else \"No risks detected\"\n  1327: \n  1328:         detailed_summary = (\n  1329:             f\"Strength {breakdown['feature_strength']:.0%} ({breakdown['regime_adjusted_score']:.0%} regime-adjusted). \"\n  1330:             f\"Top drivers: {', '.join(positive_drivers) if positive_drivers else 'balanced'}. \"\n  1331:             f\"Patterns: {patterns_text}. Risks: {risks_text}.\"\n  1332:         )\n  1333: \n  1334:         return {"
+      },
+      {
+        "file": "backend_v2/layer6_probability/scoring_engine.py",
+        "line": 20,
+        "term": "feature_strength",
+        "excerpt": "    15:     \"\"\"\n    16: \n    17:     # \u2500\u2500 Feature weights \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    18:     FEATURE_WEIGHTS = {\n    19:         \"scanner\": 0.20,\n    20:         \"feature_strength\": 0.20,\n    21:         \"sentiment\": 0.15,\n    22:         \"momentum\": 0.15,\n    23:         \"oi\": 0.10,\n    24:         \"market_structure\": 0.10,\n    25:         \"greeks\": 0.05,"
+      },
+      {
+        "file": "backend_v2/layer6_probability/scoring_engine.py",
+        "line": 55,
+        "term": "feature_strength",
+        "excerpt": "    50:         market_structure_score, liquidity_score) and never re-derives them.\n    51:         Fallbacks preserve backward compatibility with pre-Phase-2 vectors.\n    52:         \"\"\"\n    53:         features = payload.get(\"features\") or {}\n    54:         return {\n    55:             \"feature_strength\": self._clip(features.get(\"feature_strength\", 0.5)),\n    56:             \"sentiment\": self._clip(features.get(\"sentiment_score\", 0.5)),\n    57:             # Authoritative Layer 4 sub-scores (evidence fusion inputs).\n    58:             \"momentum\": self._clip(features.get(\"momentum_score\", 0.5)),\n    59:             \"oi\": self._clip(features.get(\"oi_score\", 0.5)),\n    60:             \"market_structure\": self._clip(features.get(\"market_structure_score\", 0.5)),"
+      },
+      {
+        "file": "backend_v2/layer6_probability/scoring_engine.py",
+        "line": 68,
+        "term": "feature_strength",
+        "excerpt": "    63:         }\n    64: \n    65:     def _feature_probability(self, payload: dict[str, Any]) -> float:\n    66:         scores = self._extract_feature_scores(payload)\n    67:         prob = 0.0\n    68:         prob += scores[\"feature_strength\"] * self.FEATURE_WEIGHTS[\"feature_strength\"]\n    69:         prob += scores[\"sentiment\"] * self.FEATURE_WEIGHTS[\"sentiment\"]\n    70:         prob += scores[\"momentum\"] * self.FEATURE_WEIGHTS[\"momentum\"]\n    71:         prob += scores[\"oi\"] * self.FEATURE_WEIGHTS[\"oi\"]\n    72:         prob += scores[\"market_structure\"] * self.FEATURE_WEIGHTS[\"market_structure\"]\n    73:         prob += scores[\"greeks\"] * self.FEATURE_WEIGHTS[\"greeks\"]"
+      },
+      {
+        "file": "backend_v2/tests/test_debug_scanner_router.py",
+        "line": 29,
+        "term": "feature_strength",
+        "excerpt": "    24:                 \"features\": {\n    25:                     \"symbol\": \"NIFTY26JUL24500CE\",\n    26:                     \"volume_acceleration\": 10.0,\n    27:                     \"price_acceleration\": 10.0,\n    28:                     \"oi_acceleration\": 10.0,\n    29:                     \"feature_strength\": 1.0,\n    30:                     \"sentiment_score\": 1.0,\n    31:                     \"gamma_proxy\": 1_000_000.0,\n    32:                     \"spread_pct\": 0.5,\n    33:                     \"pcr\": 1.4,\n    34:                     \"max_pain_distance\": 150.0,"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_contract.py",
+        "line": 229,
+        "term": "feature_strength",
+        "excerpt": "   224: PRODUCER_FEATURE_ENGINE_GREEKS = Producer(layer=Layer.LAYER4, module=\"feature_engine\", method=\"_compute_greek_features\")\n   225: PRODUCER_FEATURE_ENGINE_VOLATILITY = Producer(layer=Layer.LAYER4, module=\"feature_engine\", method=\"_compute_volatility_features\")\n   226: PRODUCER_FEATURE_ENGINE_STATE = Producer(layer=Layer.LAYER4, module=\"feature_engine\", method=\"_compute_state_features\")\n   227: PRODUCER_FEATURE_ENGINE_MAX_PAIN = Producer(layer=Layer.LAYER4, module=\"feature_engine\", method=\"_compute_max_pain_distance_pct\")\n   228: PRODUCER_FEATURE_ENGINE_SENTIMENT = Producer(layer=Layer.LAYER4, module=\"feature_engine\", method=\"_compute_sentiment_score\")\n   229: PRODUCER_FEATURE_ENGINE_FEATURE_STRENGTH = Producer(layer=Layer.LAYER4, module=\"feature_engine\", method=\"_compute_feature_strength\")\n   230: PRODUCER_FEATURE_ENGINE_REGIME_ADJUSTED = Producer(layer=Layer.LAYER4, module=\"feature_engine\", method=\"_compute_regime_adjusted_score\")\n   231: PRODUCER_FEATURE_ENGINE_COMPLETENESS = Producer(layer=Layer.LAYER4, module=\"feature_engine\", method=\"calculate_completeness\")\n   232: PRODUCER_FEATURE_ENGINE_BUILD = Producer(layer=Layer.LAYER4, module=\"feature_engine\", method=\"build_feature_vector\")\n   233: PRODUCER_FEATURE_ENGINE_DERIVED = Producer(layer=Layer.LAYER4, module=\"feature_engine\", method=\"compute_derived_scores\")\n   234: PRODUCER_FEATURE_ENGINE_FUTURE = Producer(layer=Layer.LAYER4, module=\"feature_engine\", method=\"future\")"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_contract.py",
+        "line": 1356,
+        "term": "feature_strength",
+        "excerpt": "  1351:     producer=PRODUCER_FEATURE_ENGINE_SENTIMENT,\n  1352:     consumers=CONSUMERS_ALL,\n  1353:     description=\"Aggregate sentiment score (0\u20111).\"\n  1354: ))\n  1355: _add_feature(FeatureDefinition(\n  1356:     name=\"feature_strength\",\n  1357:     group=FeatureGroup.DERIVED,\n  1358:     units=\"%\",\n  1359:     min=0,\n  1360:     max=1,\n  1361:     inclusive=True,"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_contract.py",
+        "line": 1370,
+        "term": "feature_strength",
+        "excerpt": "  1365:     required=False,\n  1366:     nullable=False,\n  1367:     availability=FeatureAvailability.AVAILABLE,\n  1368:     scope=FeatureScope.CONTRACT,\n  1369:     status=FeatureStatus.ACTIVE,\n  1370:     producer=PRODUCER_FEATURE_ENGINE_FEATURE_STRENGTH,\n  1371:     consumers=CONSUMERS_ALL,\n  1372:     description=\"Overall feature strength (0\u20111).\"\n  1373: ))\n  1374: _add_feature(FeatureDefinition(\n  1375:     name=\"regime_adjusted_score\","
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_enhancer.py",
+        "line": 190,
+        "term": "feature_strength",
+        "excerpt": "   185:     @staticmethod\n   186:     def _calculate_contribution_weight(breakdown: dict[str, Any], scanner_name: str) -> float:\n   187:         \"\"\"Calculate weighting factor based on contribution breakdown.\n   188: \n   189:         Scanner types use different components:\n   190:         - momentum_burst: momentum_component (weight 0.14) + feature_strength\n   191:         - gamma_squeeze: gamma_component (weight 0.25) + sentiment\n   192:         - mean_reversion: max_pain_component (weight 0.23) + feature_strength\n   193:         - smart_positioning: flow_component (weight 0.17)\n   194:         - expiry_anomaly: sentiment + volatility components\n   195:         \"\"\""
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_enhancer.py",
+        "line": 192,
+        "term": "feature_strength",
+        "excerpt": "   187:         \"\"\"Calculate weighting factor based on contribution breakdown.\n   188: \n   189:         Scanner types use different components:\n   190:         - momentum_burst: momentum_component (weight 0.14) + feature_strength\n   191:         - gamma_squeeze: gamma_component (weight 0.25) + sentiment\n   192:         - mean_reversion: max_pain_component (weight 0.23) + feature_strength\n   193:         - smart_positioning: flow_component (weight 0.17)\n   194:         - expiry_anomaly: sentiment + volatility components\n   195:         \"\"\"\n   196:         if not breakdown or \"contributions\" not in breakdown:\n   197:             return 1.0  # No adjustment if no breakdown"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_enhancer.py",
+        "line": 200,
+        "term": "feature_strength",
+        "excerpt": "   195:         \"\"\"\n   196:         if not breakdown or \"contributions\" not in breakdown:\n   197:             return 1.0  # No adjustment if no breakdown\n   198: \n   199:         contributions = breakdown[\"contributions\"]\n   200:         feature_strength = breakdown.get(\"feature_strength\", 0.5)\n   201: \n   202:         weights = {\n   203:             \"momentum_burst\": (\n   204:                 contributions.get(\"momentum_component\", {}).get(\"value\", 0.5) * 0.5 +\n   205:                 feature_strength * 0.5"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_enhancer.py",
+        "line": 205,
+        "term": "feature_strength",
+        "excerpt": "   200:         feature_strength = breakdown.get(\"feature_strength\", 0.5)\n   201: \n   202:         weights = {\n   203:             \"momentum_burst\": (\n   204:                 contributions.get(\"momentum_component\", {}).get(\"value\", 0.5) * 0.5 +\n   205:                 feature_strength * 0.5\n   206:             ),\n   207:             \"gamma_squeeze\": (\n   208:                 contributions.get(\"gamma_component\", {}).get(\"value\", 0.5) * 0.5 +\n   209:                 contributions.get(\"sentiment_component\", {}).get(\"value\", 0.5) * 0.5\n   210:             ),"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_enhancer.py",
+        "line": 213,
+        "term": "feature_strength",
+        "excerpt": "   208:                 contributions.get(\"gamma_component\", {}).get(\"value\", 0.5) * 0.5 +\n   209:                 contributions.get(\"sentiment_component\", {}).get(\"value\", 0.5) * 0.5\n   210:             ),\n   211:             \"mean_reversion\": (\n   212:                 contributions.get(\"max_pain_component\", {}).get(\"value\", 0.5) * 0.6 +\n   213:                 feature_strength * 0.4\n   214:             ),\n   215:             \"smart_positioning\": (\n   216:                 contributions.get(\"flow_component\", {}).get(\"value\", 0.5)\n   217:             ),\n   218:             \"expiry_anomaly\": ("
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_enhancer.py",
+        "line": 220,
+        "term": "feature_strength",
+        "excerpt": "   215:             \"smart_positioning\": (\n   216:                 contributions.get(\"flow_component\", {}).get(\"value\", 0.5)\n   217:             ),\n   218:             \"expiry_anomaly\": (\n   219:                 contributions.get(\"sentiment_component\", {}).get(\"value\", 0.5) * 0.5 +\n   220:                 (1.0 - feature_strength) * 0.5  # Inverse: lower strength = more anomaly\n   221:             ),\n   222:         }\n   223: \n   224:         base_weight = weights.get(scanner_name, 0.7)\n   225:         # Convert 0-1 weight to multiplier (0.8x to 1.2x)"
+      }
+    ],
+    "feature_state": [
+      {
+        "file": "backend_v2/tests/test_layer5_scanners.py",
+        "line": 37,
+        "term": "feature_state",
+        "excerpt": "    32:         \"regime\": \"MOMENTUM_BULL\",\n    33:         \"timestamp\": \"2026-07-01T10:00:00\",\n    34:     }\n    35:     return {\n    36:         \"feature_metadata\": {\n    37:             \"feature_state\": \"READY\",\n    38:         },\n    39:         \"event_type\": \"FEATURE_VECTOR_UPDATED_EVENT\",\n    40:         \"symbol\": \"NIFTYCE22000\",\n    41:         \"underlying\": \"NIFTY\",\n    42:         \"timestamp\": \"2026-07-01T10:00:00\","
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 325,
+        "term": "feature_state",
+        "excerpt": "   320:         feature_vector.setdefault(\"market_regime\", feature_metadata.get(\"market_regime\"))\n   321:         feature_vector.setdefault(\"_availability\", feature_metadata.get(\"availability\", feature_metadata.get(\"_availability\", {})))\n   322: \n   323:         # ---- FIX 3: Warm-up state fields ----\n   324:         feature_metadata = dict(feature_metadata)\n   325:         feature_metadata.setdefault(\"feature_state\", feature_vector.get(\"feature_state\"))\n   326:         feature_metadata.setdefault(\"history_status\", feature_vector.get(\"history_status\"))\n   327:         feature_metadata.setdefault(\"feature_available\", feature_vector.get(\"feature_available\"))\n   328: \n   329:         # \u2500\u2500 Live market context from Layer 1 LIVE_QUOTES (real-time WebSocket ticks) \u2500\u2500\n   330:         trading_symbol = instrument.get(\"trading_symbol\") or instrument.get(\"symbol\") or \"UNKNOWN\""
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 511,
+        "term": "feature_state",
+        "excerpt": "   506:             trace_symbol = top_level_symbol or vector.get(\"symbol\") or \"UNKNOWN\"\n   507: \n   508:             # ---- FIX 7: Add fallback fields from feature_metadata ----\n   509:             vector.setdefault(\"feature_strength\", feature_metadata.get(\"feature_strength\"))\n   510:             vector.setdefault(\"completeness_score\", feature_metadata.get(\"completeness_score\"))\n   511:             vector.setdefault(\"feature_state\", feature_metadata.get(\"feature_state\"))\n   512: \n   513:             # ---- Warm-up guard: consume feature_metadata.feature_state ----\n   514:             # INITIALIZING means insufficient data for any meaningful scan.\n   515:             # WARMING_UP and READY both produce valid (if lower-confidence)\n   516:             # feature vectors, so we let them through and tag the candidate"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 513,
+        "term": "feature_state",
+        "excerpt": "   508:             # ---- FIX 7: Add fallback fields from feature_metadata ----\n   509:             vector.setdefault(\"feature_strength\", feature_metadata.get(\"feature_strength\"))\n   510:             vector.setdefault(\"completeness_score\", feature_metadata.get(\"completeness_score\"))\n   511:             vector.setdefault(\"feature_state\", feature_metadata.get(\"feature_state\"))\n   512: \n   513:             # ---- Warm-up guard: consume feature_metadata.feature_state ----\n   514:             # INITIALIZING means insufficient data for any meaningful scan.\n   515:             # WARMING_UP and READY both produce valid (if lower-confidence)\n   516:             # feature vectors, so we let them through and tag the candidate\n   517:             # so downstream layers can adjust confidence.\n   518:             feature_state = feature_metadata.get(\"feature_state\") or vector.get(\"feature_state\")"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 518,
+        "term": "feature_state",
+        "excerpt": "   513:             # ---- Warm-up guard: consume feature_metadata.feature_state ----\n   514:             # INITIALIZING means insufficient data for any meaningful scan.\n   515:             # WARMING_UP and READY both produce valid (if lower-confidence)\n   516:             # feature vectors, so we let them through and tag the candidate\n   517:             # so downstream layers can adjust confidence.\n   518:             feature_state = feature_metadata.get(\"feature_state\") or vector.get(\"feature_state\")\n   519:             if feature_state is None or feature_state == \"INITIALIZING\":\n   520:                 logger.info(\"Skipping scanners: feature_state=%s for symbol %s\", feature_state, trace_symbol)\n   521:                 return\n   522: \n   523:             # Tag every candidate with its warm-up status so downstream layers"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 519,
+        "term": "feature_state",
+        "excerpt": "   514:             # INITIALIZING means insufficient data for any meaningful scan.\n   515:             # WARMING_UP and READY both produce valid (if lower-confidence)\n   516:             # feature vectors, so we let them through and tag the candidate\n   517:             # so downstream layers can adjust confidence.\n   518:             feature_state = feature_metadata.get(\"feature_state\") or vector.get(\"feature_state\")\n   519:             if feature_state is None or feature_state == \"INITIALIZING\":\n   520:                 logger.info(\"Skipping scanners: feature_state=%s for symbol %s\", feature_state, trace_symbol)\n   521:                 return\n   522: \n   523:             # Tag every candidate with its warm-up status so downstream layers\n   524:             # (probability, risk, execution) can scale confidence accordingly."
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 520,
+        "term": "feature_state",
+        "excerpt": "   515:             # WARMING_UP and READY both produce valid (if lower-confidence)\n   516:             # feature vectors, so we let them through and tag the candidate\n   517:             # so downstream layers can adjust confidence.\n   518:             feature_state = feature_metadata.get(\"feature_state\") or vector.get(\"feature_state\")\n   519:             if feature_state is None or feature_state == \"INITIALIZING\":\n   520:                 logger.info(\"Skipping scanners: feature_state=%s for symbol %s\", feature_state, trace_symbol)\n   521:                 return\n   522: \n   523:             # Tag every candidate with its warm-up status so downstream layers\n   524:             # (probability, risk, execution) can scale confidence accordingly.\n   525:             _is_warming = (feature_state == \"WARMING_UP\")"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 525,
+        "term": "feature_state",
+        "excerpt": "   520:                 logger.info(\"Skipping scanners: feature_state=%s for symbol %s\", feature_state, trace_symbol)\n   521:                 return\n   522: \n   523:             # Tag every candidate with its warm-up status so downstream layers\n   524:             # (probability, risk, execution) can scale confidence accordingly.\n   525:             _is_warming = (feature_state == \"WARMING_UP\")\n   526: \n   527:             decision_tree: list[dict[str, Any]] = []\n   528:             pipeline_trace_id = trace_id_service.next_id()\n   529: \n   530:             self._event_count += 1"
+      },
+      {
+        "file": "backend_v2/layer6_probability/brain_score_engine.py",
+        "line": 120,
+        "term": "feature_state",
+        "excerpt": "   115:         metadata = payload.get(\"metadata\") or {}\n   116:         features = payload.get(\"features\") or {}\n   117:         feature_metadata = payload.get(\"feature_metadata\") or {}\n   118: \n   119:         # \u2500\u2500 Warm-up protection \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   120:         feature_state = feature_metadata.get(\"feature_state\", \"READY\")\n   121:         if feature_state != \"READY\":\n   122:             self._last_diagnostics = {\n   123:                 \"status\": \"WARMING_UP\",\n   124:                 \"brain_score\": 0.0,\n   125:                 \"feature_state\": feature_state,"
+      },
+      {
+        "file": "backend_v2/layer6_probability/brain_score_engine.py",
+        "line": 121,
+        "term": "feature_state",
+        "excerpt": "   116:         features = payload.get(\"features\") or {}\n   117:         feature_metadata = payload.get(\"feature_metadata\") or {}\n   118: \n   119:         # \u2500\u2500 Warm-up protection \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   120:         feature_state = feature_metadata.get(\"feature_state\", \"READY\")\n   121:         if feature_state != \"READY\":\n   122:             self._last_diagnostics = {\n   123:                 \"status\": \"WARMING_UP\",\n   124:                 \"brain_score\": 0.0,\n   125:                 \"feature_state\": feature_state,\n   126:                 \"feature_history\": feature_metadata.get(\"history_status\"),"
+      },
+      {
+        "file": "backend_v2/layer6_probability/brain_score_engine.py",
+        "line": 125,
+        "term": "feature_state",
+        "excerpt": "   120:         feature_state = feature_metadata.get(\"feature_state\", \"READY\")\n   121:         if feature_state != \"READY\":\n   122:             self._last_diagnostics = {\n   123:                 \"status\": \"WARMING_UP\",\n   124:                 \"brain_score\": 0.0,\n   125:                 \"feature_state\": feature_state,\n   126:                 \"feature_history\": feature_metadata.get(\"history_status\"),\n   127:                 \"feature_available\": feature_metadata.get(\"feature_available\"),\n   128:             }\n   129:             return 0.0\n   130: "
+      },
+      {
+        "file": "backend_v2/layer6_probability/brain_score_engine.py",
+        "line": 210,
+        "term": "feature_state",
+        "excerpt": "   205:             \"risk_penalty\": risk_penalty,\n   206:             \"weighted_sum\": weighted_sum,\n   207:             \"normalized_score\": normalized_score,\n   208:             \"risk_deduction\": risk_deduction,\n   209:             \"brain_score\": final_score,\n   210:             \"feature_state\": feature_state,\n   211:         }\n   212: \n   213:         return final_score\n   214: \n   215:     # ------------------------------------------------------------------"
+      },
+      {
+        "file": "backend_v2/tests/test_eventbus_integrity.py",
+        "line": 13,
+        "term": "feature_state",
+        "excerpt": "     8: \n     9: \n    10: def _build_feature_vector_payload(symbol: str = \"NIFTY\") -> dict:\n    11:     return {\n    12:         \"feature_strength\": 0.5,\n    13:         \"feature_metadata\": {\"feature_state\": \"READY\"},\n    14:         \"symbol\": symbol,\n    15:         \"timestamp\": \"2026-07-10T12:00:00\",\n    16:         \"features\": {\n    17:             \"feature_strength\": 0.85,\n    18:             \"completeness_score\": 100.0,"
+      },
+      {
+        "file": "backend_v2/layer4_features/market_state_store.py",
+        "line": 126,
+        "term": "feature_state",
+        "excerpt": "   121:                 \"timestamp\": timestamp or \"\",\n   122:             }\n   123:             if raw_max_pain is not None:\n   124:                 self.raw_max_pain_history.append(float(raw_max_pain))\n   125: \n   126:             self._update_feature_state()\n   127:             self._trim_history()\n   128: \n   129:     def record_price(self, spot: float) -> None:\n   130:         \"\"\"Append a spot to close_history only (no OHLCV/OI companion writes).\n   131: "
+      },
+      {
+        "file": "backend_v2/layer4_features/market_state_store.py",
+        "line": 144,
+        "term": "feature_state",
+        "excerpt": "   139:         except (TypeError, ValueError):\n   140:             return\n   141:         with self._lock:\n   142:             self.close_history.append(spot_value)\n   143:             self.spot_history.append(spot_value)\n   144:             self._update_feature_state()\n   145:             self._trim_history()\n   146: \n   147:     def _trim_history(self) -> None:\n   148:         for history in (\n   149:             self.max_pain_history,"
+      },
+      {
+        "file": "backend_v2/layer4_features/market_state_store.py",
+        "line": 162,
+        "term": "feature_state",
+        "excerpt": "   157:             self.raw_max_pain_history,\n   158:         ):\n   159:             if len(history) > self.max_history:\n   160:                 history[:] = history[-self.max_history:]\n   161: \n   162:     def _update_feature_state(self) -> None:\n   163:         history = len(self.close_history)\n   164:         if history < 5:\n   165:             self.state = FeatureState.INITIALIZING\n   166:         else:\n   167:             required = max(self.minimum_history.values())"
+      },
+      {
+        "file": "backend_v2/layer4_features/market_state_store.py",
+        "line": 216,
+        "term": "feature_state",
+        "excerpt": "   211:         with self._lock:\n   212:             if not self.max_pain_history:\n   213:                 return None, None\n   214:             return self.max_pain_history[-1], self.spot_history[-1]\n   215: \n   216:     def get_feature_state(self) -> FeatureState:\n   217:         with self._lock:\n   218:             return self.state\n   219: \n   220:     def is_ready(self, feature: str) -> bool:\n   221:         with self._lock:"
+      },
+      {
+        "file": "backend_v2/layer4_features/market_state_store.py",
+        "line": 276,
+        "term": "feature_state",
+        "excerpt": "   271:                     \"oi\": self.oi_history[-1] if self.oi_history else 0.0,\n   272:                     \"timestamp\": self.timestamp_history[-1] if self.timestamp_history else \"\",\n   273:                 }\n   274: \n   275:             self._trim_history()\n   276:             self._update_feature_state()\n   277: \n   278:     def reset(self) -> None:\n   279:         with self._lock:\n   280:             self.raw_max_pain_history.clear()\n   281:             self.max_pain_history.clear()"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_service.py",
+        "line": 212,
+        "term": "feature_state",
+        "excerpt": "   207:                 low=chain.get(\"low\"),\n   208:                 volume=total_volume if total_volume > 0 else 0.0,\n   209:                 oi=total_oi if total_oi > 0 else 0.0,\n   210:                 timestamp=chain.get(\"timestamp\") or chain.get(\"generated_at\"),\n   211:             )\n   212:             # Also seed price-history buffer so feature_state reaches READY\n   213:             # faster \u2014 without this, volume/OI histories grow but price\n   214:             # history lags, keeping the store in WARMING_UP longer.\n   215:             state_store.record_price(spot)\n   216:         except Exception:\n   217:             logger.exception(\"Error seeding state_store from chain\")"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_service.py",
+        "line": 347,
+        "term": "feature_state",
+        "excerpt": "   342:         else:\n   343:             volatility_regime = market_regime.get(\"volatility\", chain_snapshot.get(\"expiry_state\", \"NORMAL\")) if isinstance(market_regime, dict) else chain_snapshot.get(\"expiry_state\", \"NORMAL\")\n   344: \n   345:         option_symbol = contract.get(\"tradingsymbol\") or f\"{underlying}{option_type}{int(strike)}\"\n   346: \n   347:         feature_state = state_store.get_feature_state()\n   348:         history_status = state_store.get_history_status()\n   349:         feature_available = (feature_state == FeatureState.READY)\n   350: \n   351:         # ---- Defensively normalise flow_bias ----\n   352:         raw_flow_bias = market_data.get(\"flow_bias\", \"NEUTRAL\")"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_service.py",
+        "line": 349,
+        "term": "feature_state",
+        "excerpt": "   344: \n   345:         option_symbol = contract.get(\"tradingsymbol\") or f\"{underlying}{option_type}{int(strike)}\"\n   346: \n   347:         feature_state = state_store.get_feature_state()\n   348:         history_status = state_store.get_history_status()\n   349:         feature_available = (feature_state == FeatureState.READY)\n   350: \n   351:         # ---- Defensively normalise flow_bias ----\n   352:         raw_flow_bias = market_data.get(\"flow_bias\", \"NEUTRAL\")\n   353:         if isinstance(raw_flow_bias, int):\n   354:             if raw_flow_bias == 1:"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_service.py",
+        "line": 413,
+        "term": "feature_state",
+        "excerpt": "   408:             )\n   409:             return None\n   410: \n   411:         # ---- 3. Metadata ----\n   412:         feature_metadata = self.feature_engine.build_feature_metadata(feature_vector)\n   413:         feature_metadata[\"feature_state\"] = feature_state.value\n   414:         feature_metadata[\"history_status\"] = history_status\n   415:         feature_metadata[\"feature_available\"] = feature_available\n   416: \n   417:         # ---- 4. Normalize, validate quality, detect drift ----\n   418:         if feature_available:"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_service.py",
+        "line": 653,
+        "term": "feature_state",
+        "excerpt": "   648:             \"top_feature\": (\n   649:                 max(self.feature_importance, key=self.feature_importance.get)\n   650:                 if self.feature_importance\n   651:                 else None\n   652:             ),\n   653:             \"feature_state\": state_store.get_feature_state().value,\n   654:             \"history\": state_store.get_history_status(),\n   655:         }\n   656: \n   657:     def _detect_drift(self, symbol: str, normalized: dict[str, float]) -> dict[str, Any]:\n   658:         previous = self.previous_feature_scores.get(symbol)"
+      },
+      {
+        "file": "backend_v2/tests/production/production_pipeline_validator.py",
+        "line": 381,
+        "term": "feature_state",
+        "excerpt": "   376:             if not norm_meta:\n   377:                 errors.append(\"Normalization metadata missing\")\n   378: \n   379:             # 8. Metadata\n   380:             meta = vector.get(\"feature_metadata\") or self.feature_service.feature_engine.build_feature_metadata(vector)\n   381:             if not meta.get(\"feature_state\"):\n   382:                 errors.append(\"Feature state missing in metadata\")\n   383: \n   384:             # 9. Persistence - store the vector and verify it was stored\n   385:             try:\n   386:                 self.feature_service._store_feature_vector({"
+      },
+      {
+        "file": "backend_v2/tests/production/production_pipeline_validator.py",
+        "line": 523,
+        "term": "feature_state",
+        "excerpt": "   518:             state_store.reset()\n   519:             self.scanner_manager._event_count = 0\n   520:             self.scanner_manager._scan_count = 0\n   521:             self.scanner_manager._candidate_count = 0\n   522: \n   523:             start_state = state_store.get_feature_state().value\n   524:             result.details[\"start_state\"] = start_state\n   525: \n   526:             # Feed enough distinct chains so spot_history accumulates to READY.\n   527:             n_chains = 40\n   528:             for i in range(n_chains):"
+      },
+      {
+        "file": "backend_v2/tests/production/production_pipeline_validator.py",
+        "line": 544,
+        "term": "feature_state",
+        "excerpt": "   539:                 # publishes FEATURE_VECTOR_UPDATED_EVENT through feature_manager.\n   540:                 vectors = self.feature_service.process_chain(chain_payload)\n   541:                 for vector in vectors:\n   542:                     self.scanner_manager.handle_feature_vector(vector)\n   543: \n   544:             end_state = state_store.get_feature_state().value\n   545:             result.details[\"end_state\"] = end_state\n   546:             result.details[\"events_received\"] = self.scanner_manager._event_count\n   547:             result.details[\"scans_executed\"] = self.scanner_manager._scan_count\n   548:             result.details[\"candidates_generated\"] = self.scanner_manager._candidate_count\n   549: "
+      },
+      {
+        "file": "backend_v2/layer6_probability/confidence_engine.py",
+        "line": 73,
+        "term": "feature_state",
+        "excerpt": "    68:         feature_metadata = payload.get(\n    69:             \"feature_metadata\",\n    70:             {},\n    71:         )\n    72: \n    73:         feature_state = feature_metadata.get(\n    74:             \"feature_state\",\n    75:             \"READY\",\n    76:         )\n    77: \n    78:         #"
+      },
+      {
+        "file": "backend_v2/layer6_probability/confidence_engine.py",
+        "line": 74,
+        "term": "feature_state",
+        "excerpt": "    69:             \"feature_metadata\",\n    70:             {},\n    71:         )\n    72: \n    73:         feature_state = feature_metadata.get(\n    74:             \"feature_state\",\n    75:             \"READY\",\n    76:         )\n    77: \n    78:         #\n    79:         # Never generate confidence during warm-up"
+      },
+      {
+        "file": "backend_v2/layer6_probability/confidence_engine.py",
+        "line": 82,
+        "term": "feature_state",
+        "excerpt": "    77: \n    78:         #\n    79:         # Never generate confidence during warm-up\n    80:         #\n    81: \n    82:         if feature_state != \"READY\":\n    83: \n    84:             return 0.0\n    85: \n    86:         #\n    87:         # Features"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 89,
+        "term": "feature_state",
+        "excerpt": "    84:         if chain_aggregate is None:\n    85:             chain_aggregate = ChainAggregator.compute(chain, market_data, spot_value).get(\"chain_aggregate\")\n    86:         else:\n    87:             chain_aggregate = chain_aggregate.get(\"chain_aggregate\") if isinstance(chain_aggregate, dict) and \"chain_aggregate\" in chain_aggregate else chain_aggregate\n    88:         chain_aggregate = FeatureEngine._safe_dict(chain_aggregate)\n    89:         feature_state, history_depth, history_ready, warmup_progress = FeatureEngine._determine_feature_state()\n    90: \n    91:         # ---- Core features ----\n    92:         momentum = FeatureEngine._compute_momentum_features(spot_value)\n    93:         technicals = FeatureEngine._compute_technicals(spot_value)\n    94:         market = FeatureEngine._compute_market_features(market_data, regime_data)"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 179,
+        "term": "feature_state",
+        "excerpt": "   174:             \"macd\": close_len >= 26,\n   175:             \"vwap\": close_len >= 2,\n   176:             \"market\": bool(market_data.get(\"pcr\") is not None or market_data.get(\"flow_bias\")),\n   177:             \"oi\": oi_len >= 5,\n   178:             \"pcr\": market_data.get(\"pcr\") is not None,\n   179:             \"feature_available\": feature_state == \"READY\",\n   180:             \"greeks\": any(FeatureEngine._get_contract(r, s).get(\"delta\") is not None for r in chain for s in (\"ce\", \"pe\")),\n   181:             \"iv\": (market_data.get(\"iv_proxy\") or market_data.get(\"vix\")) is not None,\n   182:             \"state\": True,\n   183:             \"ltp\": market_data.get(\"ltp\") is not None,\n   184:             \"market_structure\": True,"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 212,
+        "term": "feature_state",
+        "excerpt": "   207:         # ---- Metadata ----\n   208:         vector[\"feature_version\"] = \"2.0\"\n   209:         vector[\"engine\"] = \"FeatureEngine\"\n   210:         vector[\"generated_at\"] = datetime.utcnow().isoformat()\n   211:         vector[\"symbol\"] = symbol\n   212:         vector[\"feature_state\"] = feature_state\n   213:         vector[\"history_depth\"] = history_depth\n   214:         vector[\"history_ready\"] = history_ready\n   215:         vector[\"warmup_progress\"] = warmup_progress\n   216:         vector[\"feature_available\"] = (feature_state == \"READY\")\n   217: "
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 216,
+        "term": "feature_state",
+        "excerpt": "   211:         vector[\"symbol\"] = symbol\n   212:         vector[\"feature_state\"] = feature_state\n   213:         vector[\"history_depth\"] = history_depth\n   214:         vector[\"history_ready\"] = history_ready\n   215:         vector[\"warmup_progress\"] = warmup_progress\n   216:         vector[\"feature_available\"] = (feature_state == \"READY\")\n   217: \n   218:         return vector\n   219: \n   220:     # ------------------------------------------------------------------\n   221:     # Normalization metadata"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 229,
+        "term": "feature_state",
+        "excerpt": "   224:     def _normalization_metadata() -> dict[str, dict[str, Any]]:\n   225:         return dict(FeatureEngine.NORMALIZATION_DEFAULTS)\n   226: \n   227:     @staticmethod\n   228:     def _feature_availability_meta(vector: dict[str, Any]) -> dict[str, str]:\n   229:         state = str(vector.get(\"feature_state\", \"INITIALIZING\"))\n   230:         avail = vector.get(\"_availability\") or {}\n   231:         out: dict[str, str] = {}\n   232:         for key, ok in avail.items():\n   233:             if ok:\n   234:                 out[key] = \"AVAILABLE\" if state == \"READY\" else state"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 246,
+        "term": "feature_state",
+        "excerpt": "   241:     # ------------------------------------------------------------------\n   242:     @staticmethod\n   243:     def build_feature_metadata(vector: dict[str, Any]) -> dict[str, Any]:\n   244:         availability = vector.get(\"_availability\") or {}\n   245:         return {\n   246:             \"feature_state\": vector.get(\"feature_state\", \"INITIALIZING\"),\n   247:             \"history_status\": vector.get(\"history_status\"),\n   248:             \"history_depth\": vector.get(\"history_depth\"),\n   249:             \"history_ready\": vector.get(\"history_ready\"),\n   250:             \"warmup_progress\": vector.get(\"warmup_progress\"),\n   251:             \"feature_available\": vector.get(\"feature_available\", False),"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 263,
+        "term": "feature_state",
+        "excerpt": "   258: \n   259:     # ------------------------------------------------------------------\n   260:     # Warm\u2011up state\n   261:     # ------------------------------------------------------------------\n   262:     @staticmethod\n   263:     def _determine_feature_state() -> tuple[str, dict[str, int], bool, float]:\n   264:         close_len = len(state_store.close_history)\n   265:         high_len = len(state_store.high_history)\n   266:         low_len = len(state_store.low_history)\n   267:         volume_len = len(state_store.volume_history)\n   268:         oi_len = len(state_store.oi_history)"
+      },
+      {
+        "file": "backend_v2/layer6_probability/scoring_engine.py",
+        "line": 83,
+        "term": "feature_state",
+        "excerpt": "    78:         \"\"\"Compute baseline probability from scanner + features + ensemble.\"\"\"\n    79:         self.initialize()\n    80: \n    81:         # \u2500\u2500 Warm\u2011up guard with default \"READY\" \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    82:         feature_metadata = payload.get(\"feature_metadata\", {})\n    83:         feature_state = feature_metadata.get(\"feature_state\", \"READY\")\n    84:         if feature_state != \"READY\":\n    85:             return {\n    86:                 \"probability\": 0.0,\n    87:                 \"confidence\": 0.0,\n    88:                 \"models\": [],"
+      },
+      {
+        "file": "backend_v2/layer6_probability/scoring_engine.py",
+        "line": 84,
+        "term": "feature_state",
+        "excerpt": "    79:         self.initialize()\n    80: \n    81:         # \u2500\u2500 Warm\u2011up guard with default \"READY\" \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    82:         feature_metadata = payload.get(\"feature_metadata\", {})\n    83:         feature_state = feature_metadata.get(\"feature_state\", \"READY\")\n    84:         if feature_state != \"READY\":\n    85:             return {\n    86:                 \"probability\": 0.0,\n    87:                 \"confidence\": 0.0,\n    88:                 \"models\": [],\n    89:                 \"status\": \"WARMING_UP\","
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_contract.py",
+        "line": 1553,
+        "term": "feature_state",
+        "excerpt": "  1548: # ------------------------------------------------------------------\n  1549: # Metadata (split into PUBLIC and INTERNAL)\n  1550: # ------------------------------------------------------------------\n  1551: \n  1552: PUBLIC_METADATA: Dict[str, MetadataDefinition] = {\n  1553:     \"feature_state\": MetadataDefinition(\n  1554:         name=\"feature_state\",\n  1555:         python_type=str,\n  1556:         required=True,\n  1557:         public=True,\n  1558:         description=\"Layer 4 warm\u2011up state (INITIALIZING, WARMING_UP, READY).\""
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_contract.py",
+        "line": 1554,
+        "term": "feature_state",
+        "excerpt": "  1549: # Metadata (split into PUBLIC and INTERNAL)\n  1550: # ------------------------------------------------------------------\n  1551: \n  1552: PUBLIC_METADATA: Dict[str, MetadataDefinition] = {\n  1553:     \"feature_state\": MetadataDefinition(\n  1554:         name=\"feature_state\",\n  1555:         python_type=str,\n  1556:         required=True,\n  1557:         public=True,\n  1558:         description=\"Layer 4 warm\u2011up state (INITIALIZING, WARMING_UP, READY).\"\n  1559:     ),"
+      }
+    ],
+    "completeness_score": [
+      {
+        "file": "backend_v2/tests/test_layer5_scanners.py",
+        "line": 18,
+        "term": "completeness_score",
+        "excerpt": "    13: \n    14: @pytest.fixture()\n    15: def feature_vector_payload():\n    16:     features = {\n    17:         \"feature_strength\": 0.85,\n    18:         \"completeness_score\": 100.0,\n    19:         \"symbol\": \"NIFTYCE22000\",\n    20:         \"underlying\": \"NIFTY\",\n    21:         \"spot\": 22000.0,\n    22:         \"max_pain\": 21950.0,\n    23:         \"pcr\": 1.45,"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 314,
+        "term": "completeness_score",
+        "excerpt": "   309: \n   310:         score = float(candidate.get(\"score\", 0.0) or 0.0)\n   311: \n   312:         # ---- FIX 4: Add candidate feature strength/completeness ----\n   313:         candidate[\"feature_strength\"] = vector.get(\"feature_strength\")\n   314:         candidate[\"feature_completeness\"] = vector.get(\"completeness_score\")\n   315: \n   316:         # ---- FIX 1: Build complete feature vector for downstream ----\n   317:         feature_vector = dict(vector)\n   318:         feature_vector.setdefault(\"feature_strength\", feature_metadata.get(\"feature_strength\"))\n   319:         feature_vector.setdefault(\"completeness_score\", feature_metadata.get(\"completeness_score\"))"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 319,
+        "term": "completeness_score",
+        "excerpt": "   314:         candidate[\"feature_completeness\"] = vector.get(\"completeness_score\")\n   315: \n   316:         # ---- FIX 1: Build complete feature vector for downstream ----\n   317:         feature_vector = dict(vector)\n   318:         feature_vector.setdefault(\"feature_strength\", feature_metadata.get(\"feature_strength\"))\n   319:         feature_vector.setdefault(\"completeness_score\", feature_metadata.get(\"completeness_score\"))\n   320:         feature_vector.setdefault(\"market_regime\", feature_metadata.get(\"market_regime\"))\n   321:         feature_vector.setdefault(\"_availability\", feature_metadata.get(\"availability\", feature_metadata.get(\"_availability\", {})))\n   322: \n   323:         # ---- FIX 3: Warm-up state fields ----\n   324:         feature_metadata = dict(feature_metadata)"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 363,
+        "term": "completeness_score",
+        "excerpt": "   358:             \"risk_reduction\": candidate.get(\"risk_reduction\", 0.0),\n   359:             \"contribution_weight\": candidate.get(\"contribution_weight\", 1.0),\n   360:             \"patterns\": candidate.get(\"patterns\", []),\n   361:             \"risks\": candidate.get(\"risks\", []),\n   362:             \"feature_strength\": feature_vector.get(\"feature_strength\"),\n   363:             \"completeness_score\": feature_vector.get(\"completeness_score\"),\n   364:             \"market_regime\": feature_vector.get(\"market_regime\"),\n   365:             \"pcr\": feature_vector.get(\"pcr\"),\n   366:             \"gamma\": feature_vector.get(\"gamma\"),\n   367:             \"iv\": feature_vector.get(\"iv\"),\n   368:             \"brain_score\": score,"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 381,
+        "term": "completeness_score",
+        "excerpt": "   376:             \"expiry\": instrument.get(\"expiry\"),\n   377:             \"instrumentId\": instrument.get(\"trading_symbol\") or instrument.get(\"token\"),\n   378:             \"instrument_id\": instrument.get(\"trading_symbol\") or instrument.get(\"token\"),\n   379:             \"brain_inputs\": {\n   380:                 \"feature_strength\": feature_vector.get(\"feature_strength\"),\n   381:                 \"feature_completeness\": feature_vector.get(\"completeness_score\"),\n   382:                 \"market_structure\": {\n   383:                     \"max_pain_distance\": feature_vector.get(\"max_pain_distance\"),\n   384:                     \"max_pain_distance_pct\": feature_vector.get(\"max_pain_distance_pct\"),\n   385:                     \"magnet_strength\": feature_vector.get(\"magnet_strength\"),\n   386:                     \"spread_pct\": feature_vector.get(\"spread_pct\"),"
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 481,
+        "term": "completeness_score",
+        "excerpt": "   476:                     \"PCR\": \"pcr\",\n   477:                     \"GAMMA_PROXY\": \"gamma_proxy\",\n   478:                     \"MAX_PAIN_DISTANCE\": \"max_pain_distance\",\n   479:                     \"SPREAD_PCT\": \"spread_pct\",\n   480:                     \"LIQUIDITY_SCORE\": \"liquidity_score\",\n   481:                     \"CONFIDENCE\": \"completeness_score\",\n   482:                     # ---- FIX 6: Expanded mapping ----\n   483:                     \"OI_BUILDUP\": \"oi_buildup\",\n   484:                     \"LONG_BUILDUP\": \"long_buildup\",\n   485:                     \"SHORT_BUILDUP\": \"short_buildup\",\n   486:                     \"LONG_UNWINDING\": \"long_unwinding\","
+      },
+      {
+        "file": "backend_v2/layer5_scanners/scanner_manager.py",
+        "line": 510,
+        "term": "completeness_score",
+        "excerpt": "   505: \n   506:             trace_symbol = top_level_symbol or vector.get(\"symbol\") or \"UNKNOWN\"\n   507: \n   508:             # ---- FIX 7: Add fallback fields from feature_metadata ----\n   509:             vector.setdefault(\"feature_strength\", feature_metadata.get(\"feature_strength\"))\n   510:             vector.setdefault(\"completeness_score\", feature_metadata.get(\"completeness_score\"))\n   511:             vector.setdefault(\"feature_state\", feature_metadata.get(\"feature_state\"))\n   512: \n   513:             # ---- Warm-up guard: consume feature_metadata.feature_state ----\n   514:             # INITIALIZING means insufficient data for any meaningful scan.\n   515:             # WARMING_UP and READY both produce valid (if lower-confidence)"
+      },
+      {
+        "file": "backend_v2/layer6_probability/brain_score_engine.py",
+        "line": 150,
+        "term": "completeness_score",
+        "excerpt": "   145:             features.get(\"feature_strength\", metadata.get(\"feature_strength\", 0.0))\n   146:         )\n   147:         feature_strength_score = min(100.0, max(0.0, feature_strength_raw * 100.0))\n   148: \n   149:         # \u2500\u2500 5. Feature completeness \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   150:         completeness_raw = float(features.get(\"completeness_score\", 100.0) or 100.0)\n   151:         feature_completeness = min(100.0, max(0.0, completeness_raw))\n   152: \n   153:         # \u2500\u2500 6-12. Layer 4 authoritative sub-scores (evidence fusion) \u2500\u2500\n   154:         oi_score = self._to_100(features.get(\"oi_score\"))\n   155:         momentum_score = self._to_100(features.get(\"momentum_score\"))"
+      },
+      {
+        "file": "backend_v2/tests/test_eventbus_integrity.py",
+        "line": 18,
+        "term": "completeness_score",
+        "excerpt": "    13:         \"feature_metadata\": {\"feature_state\": \"READY\"},\n    14:         \"symbol\": symbol,\n    15:         \"timestamp\": \"2026-07-10T12:00:00\",\n    16:         \"features\": {\n    17:             \"feature_strength\": 0.85,\n    18:             \"completeness_score\": 100.0,\n    19:             \"symbol\": symbol,\n    20:             \"price_acceleration\": 1.2,\n    21:             \"volume_acceleration\": 1.1,\n    22:             \"oi_acceleration\": 1.3,\n    23:             \"pcr\": 0.92,"
+      },
+      {
+        "file": "backend_v2/tests/test_layer4_features.py",
+        "line": 73,
+        "term": "completeness_score",
+        "excerpt": "    68:     }\n    69: \n    70: \n    71: def test_feature_engine_generates_indicator_features(sample_chain_payload):\n    72:     vector = FeatureEngine.build_feature_vector(\"NIFTY\", sample_chain_payload[\"strikes\"], sample_chain_payload, {\"market_regime\": \"MOMENTUM_BULL\"})\n    73:     assert vector[\"completeness_score\"] >= 0\n    74:     assert vector[\"ema_9\"] >= 0\n    75:     assert vector[\"vwap\"] >= 0\n    76:     assert vector[\"rsi_14\"] >= 0\n    77:     assert vector[\"atr_14\"] >= 0\n    78:     assert \"macd_line\" in vector"
+      },
+      {
+        "file": "backend_v2/tests/debug/debug_inject.py",
+        "line": 35,
+        "term": "completeness_score",
+        "excerpt": "    30:             \"feature_strength\": 3.0,\n    31:             \"sentiment_score\": 3.0,\n    32:             \"max_pain_distance\": 150.0,\n    33:             \"spread_pct\": 0.8,\n    34:             \"liquidity_score\": 2.0,\n    35:             \"completeness_score\": 1.0,\n    36:             \"flow_bias\": \"BULLISH\",\n    37:             \"volatility_regime\": \"HIGH\",\n    38:         },\n    39:         \"normalized_features\": {\n    40:             \"PRICE_ACCELERATION\": 2.4,"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_service.py",
+        "line": 454,
+        "term": "completeness_score",
+        "excerpt": "   449:             }\n   450:             quality = {\n   451:                 \"valid\": True,\n   452:                 \"status\": \"WARMING_UP\",\n   453:                 \"issues\": [],\n   454:                 \"completeness_score\": feature_vector.get(\"completeness_score\", 0.0),\n   455:             }\n   456:             drift = {\n   457:                 \"status\": \"WARMING_UP\",\n   458:                 \"drift_score\": 0.0,\n   459:                 \"drifted_features\": [],"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_service.py",
+        "line": 694,
+        "term": "completeness_score",
+        "excerpt": "   689:             issues.append(\"timestamp_missing\")\n   690:         if features.get(\"spread_pct\") is None or self._safe_float(features.get(\"spread_pct\")) < 0:\n   691:             issues.append(\"spread_invalid\")\n   692:         if math.isnan(self._safe_float(features.get(\"pcr\"), 1.0)):\n   693:             issues.append(\"pcr_invalid\")\n   694:         if self._safe_float(features.get(\"completeness_score\")) < 70:\n   695:             issues.append(\"feature_completeness_low\")\n   696:         return {\"valid\": not issues, \"status\": \"HEALTHY\" if not issues else \"FEATURE_VECTOR_INVALID\", \"issues\": issues, \"completeness_score\": features.get(\"completeness_score\", 0.0)}\n   697: \n   698:     def _normalize_features(self, features: dict[str, Any]) -> dict[str, float]:\n   699:         availability = features.get(\"_availability\", {})"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_service.py",
+        "line": 696,
+        "term": "completeness_score",
+        "excerpt": "   691:             issues.append(\"spread_invalid\")\n   692:         if math.isnan(self._safe_float(features.get(\"pcr\"), 1.0)):\n   693:             issues.append(\"pcr_invalid\")\n   694:         if self._safe_float(features.get(\"completeness_score\")) < 70:\n   695:             issues.append(\"feature_completeness_low\")\n   696:         return {\"valid\": not issues, \"status\": \"HEALTHY\" if not issues else \"FEATURE_VECTOR_INVALID\", \"issues\": issues, \"completeness_score\": features.get(\"completeness_score\", 0.0)}\n   697: \n   698:     def _normalize_features(self, features: dict[str, Any]) -> dict[str, float]:\n   699:         availability = features.get(\"_availability\", {})\n   700:         normalized = {}\n   701: "
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_service.py",
+        "line": 740,
+        "term": "completeness_score",
+        "excerpt": "   735:             normalized[\"LIQUIDITY_SCORE\"] = min(1.0, self._safe_float(features.get(\"liquidity_score\")) / NORMALIZATION_RULES[\"LIQUIDITY_SCORE\"])\n   736:         else:\n   737:             normalized[\"SPREAD_PCT\"] = None\n   738:             normalized[\"LIQUIDITY_SCORE\"] = None\n   739: \n   740:         normalized[\"CONFIDENCE\"] = min(1.0, self._safe_float(features.get(\"completeness_score\")) / NORMALIZATION_RULES[\"CONFIDENCE\"])\n   741: \n   742:         return normalized\n   743: \n   744:     def _liquidity_score(self, spread_pct: float, volume: float, depth: dict[str, Any]) -> float:\n   745:         spread_score = max(0.0, 100.0 - (spread_pct * 10.0))"
+      },
+      {
+        "file": "backend_v2/tests/production/production_pipeline_validator.py",
+        "line": 359,
+        "term": "completeness_score",
+        "excerpt": "   354:                 regime_data,\n   355:                 chain_aggregate=None,\n   356:             )\n   357: \n   358:             # 4. Feature completeness\n   359:             completeness = vector.get(\"completeness_score\", 0.0)\n   360:             if completeness < 90.0:\n   361:                 errors.append(f\"Feature completeness {completeness:.1f}% < 90%\")\n   362: \n   363:             # 5. Missing features (contract validation)\n   364:             contract_validation = contract_registry.validate_vector(vector)"
+      },
+      {
+        "file": "backend_v2/layer6_probability/confidence_engine.py",
+        "line": 175,
+        "term": "completeness_score",
+        "excerpt": "   170:         #\n   171: \n   172:         completeness = self._clip(\n   173: \n   174:             features.get(\n   175:                 \"completeness_score\",\n   176:                 100.0,\n   177:             )\n   178: \n   179:             / 100.0\n   180: "
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 60,
+        "term": "completeness_score",
+        "excerpt": "    55:         \"max_pain_drift_pct\": {\"range\": [None, None], \"units\": \"ratio\", \"norm\": \"raw\"},\n    56:         \"iv_rank\": {\"range\": [0.0, 1.0], \"units\": \"ratio\", \"norm\": \"0-1\"},\n    57:         \"sentiment_score\": {\"range\": [0.0, 1.0], \"units\": \"score\", \"norm\": \"0-1\"},\n    58:         \"feature_strength\": {\"range\": [0.0, 1.0], \"units\": \"score\", \"norm\": \"0-1\"},\n    59:         \"regime_adjusted_score\": {\"range\": [0.0, 1.0], \"units\": \"score\", \"norm\": \"0-1\"},\n    60:         \"completeness_score\": {\"range\": [0.0, 100.0], \"units\": \"pct\", \"norm\": \"0-100\"},\n    61:         \"utilization_score\": {\"range\": [0.0, 100.0], \"units\": \"pct\", \"norm\": \"0-100\"},\n    62:     }\n    63: \n    64:     @staticmethod\n    65:     def build_feature_vector("
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 203,
+        "term": "completeness_score",
+        "excerpt": "   198:         vector[\"contribution_breakdown\"] = FeatureEngine.get_contribution_breakdown(vector, market_data)\n   199:         vector[\"feature_explanation\"] = FeatureEngine.get_explanation_with_breakdown(vector, market_data)\n   200: \n   201:         # ---- Completeness & Utilization ----\n   202:         completeness, available_count, total_availability = FeatureEngine.calculate_completeness(vector)\n   203:         vector[\"completeness_score\"] = completeness\n   204:         utilization = FeatureEngine.calculate_utilization(vector, available_count, total_availability)\n   205:         vector[\"utilization_score\"] = utilization\n   206: \n   207:         # ---- Metadata ----\n   208:         vector[\"feature_version\"] = \"2.0\""
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 252,
+        "term": "completeness_score",
+        "excerpt": "   247:             \"history_status\": vector.get(\"history_status\"),\n   248:             \"history_depth\": vector.get(\"history_depth\"),\n   249:             \"history_ready\": vector.get(\"history_ready\"),\n   250:             \"warmup_progress\": vector.get(\"warmup_progress\"),\n   251:             \"feature_available\": vector.get(\"feature_available\", False),\n   252:             \"completeness_score\": vector.get(\"completeness_score\", 0.0),\n   253:             \"utilization_score\": vector.get(\"utilization_score\", 0.0),\n   254:             \"availability\": dict(availability),\n   255:             \"feature_availability\": FeatureEngine._feature_availability_meta(vector),\n   256:             \"normalization\": FeatureEngine._normalization_metadata(),\n   257:         }"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 854,
+        "term": "completeness_score",
+        "excerpt": "   849: \n   850:         risks = FeatureEngine._detect_risks(vector, market_data)\n   851:         risk_penalty = sum(15.0 if r.get(\"severity\") == \"HIGH\" else 8.0 for r in risks)\n   852:         risk_score = min(1.0, max(0.0, 1.0 - (risk_penalty / 100.0)))\n   853: \n   854:         completeness = FeatureEngine._safe_float(vector.get(\"completeness_score\"), 100.0) / 100.0\n   855:         feature_quality_score = min(1.0, (0.5 * completeness)\n   856:                                     + (0.5 * FeatureEngine._safe_float(vector.get(\"feature_strength\"))))\n   857: \n   858:         return {\n   859:             \"momentum_score\": round(momentum_score, 4),"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_engine.py",
+        "line": 1305,
+        "term": "completeness_score",
+        "excerpt": "  1300: \n  1301:         atm_concentration = FeatureEngine._safe_float(vector.get(\"atm_concentration_normalized\", vector.get(\"atm_concentration\", 0.0)), 0.0)\n  1302:         if atm_concentration > 0.8:\n  1303:             risks.append({\"type\": \"CONCENTRATION_RISK\", \"severity\": \"MEDIUM\", \"reason\": \"Open interest heavily concentrated at ATM\"})\n  1304: \n  1305:         completeness = FeatureEngine._safe_float(vector.get(\"completeness_score\"), 100.0)\n  1306:         if completeness < 70.0:\n  1307:             risks.append({\"type\": \"DATA_QUALITY_RISK\", \"severity\": \"MEDIUM\", \"reason\": f\"Low feature completeness: {completeness:.1f}%\"})\n  1308: \n  1309:         gamma_exposure = FeatureEngine._safe_float(vector.get(\"gamma_exposure_pct\"), 0.0)\n  1310:         if gamma_exposure > 0.8:"
+      },
+      {
+        "file": "backend_v2/layer6_probability/scoring_engine.py",
+        "line": 99,
+        "term": "completeness_score",
+        "excerpt": "    94:             }\n    95: \n    96:         # \u2500\u2500 Feature\u2011based probability with completeness weighting \u2500\u2500\n    97:         feature_probability = self._feature_probability(payload)\n    98:         completeness = self._clip(\n    99:             payload.get(\"features\", {}).get(\"completeness_score\", 100.0) / 100.0\n   100:         )\n   101:         feature_probability *= completeness\n   102: \n   103:         # \u2500\u2500 Ensemble models \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   104:         models = []"
+      },
+      {
+        "file": "backend_v2/layer6_probability/scoring_engine.py",
+        "line": 144,
+        "term": "completeness_score",
+        "excerpt": "   139:             \"confidence\": round(confidence, 2),\n   140:             \"models\": [m.get(\"model\") for m in models],\n   141:             \"feature_probability\": round(feature_probability * 100.0, 2),\n   142:             \"scanner_probability\": round(scanner_probability * 100.0, 2),\n   143:             \"model_probability\": round(model_probability * 100.0, 2),\n   144:             \"feature_completeness\": payload.get(\"features\", {}).get(\"completeness_score\"),\n   145:         }"
+      },
+      {
+        "file": "backend_v2/layer4_features/feature_contract.py",
+        "line": 1394,
+        "term": "completeness_score",
+        "excerpt": "  1389:     producer=PRODUCER_FEATURE_ENGINE_REGIME_ADJUSTED,\n  1390:     consumers=CONSUMERS_ALL,\n  1391:     description=\"Regime\u2011adjusted feature score (0\u20111).\"\n  1392: ))\n  1393: _add_feature(FeatureDefinition(\n  1394:     name=\"completeness_score\",\n  1395:     group=FeatureGroup.DERIVED,\n  1396:     units=\"%\",\n  1397:     min=0,\n  1398:     max=100,\n  1399:     inclusive=True,"
+      }
+    ]
+  },
+  "event_occurrences": [
+    {
+      "file": "backend_v2/tests/priority8_logging/log_assertions.py",
+      "line": 7,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "     2: \n     3: from backend_v2.core import pipeline_events as events\n     4: \n     5: \n     6: REQUIRED_SEQUENCE = [\n     7:     events.FEATURE_VECTOR_UPDATED_EVENT,\n     8:     events.SCANNER_EXECUTED,\n     9:     events.CANDIDATE_ENHANCED,\n    10:     events.CANDIDATE_RANKED,\n    11:     events.PROBABILITY_ENGINE_INVOKED,\n    12:     events.SIGNAL_ENGINE_INVOKED,"
+    },
+    {
+      "file": "backend_v2/tests/test_layer5_scanners.py",
+      "line": 39,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    34:     }\n    35:     return {\n    36:         \"feature_metadata\": {\n    37:             \"feature_state\": \"READY\",\n    38:         },\n    39:         \"event_type\": \"FEATURE_VECTOR_UPDATED_EVENT\",\n    40:         \"symbol\": \"NIFTYCE22000\",\n    41:         \"underlying\": \"NIFTY\",\n    42:         \"timestamp\": \"2026-07-01T10:00:00\",\n    43:         \"features\": features,\n    44:     }"
+    },
+    {
+      "file": "backend_v2/tests/test_layer5_scanners.py",
+      "line": 56,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    51:     manager.initialize()\n    52: \n    53:     published = []\n    54:     bus.subscribe(\"SCANNER_CANDIDATE_EVENT\", lambda payload: published.append(payload))\n    55: \n    56:     bus.publish_sync(\"FEATURE_VECTOR_UPDATED_EVENT\", feature_vector_payload)\n    57: \n    58:     assert published\n    59:     candidate = published[0]\n    60:     assert candidate[\"symbol\"] == \"NIFTYCE22000\"\n    61:     assert candidate[\"score\"] >= 0"
+    },
+    {
+      "file": "backend_v2/tests/test_layer5_scanners.py",
+      "line": 136,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   131:     assert manager.get_status()[\"status\"] == \"RUNNING\"\n   132: \n   133:     published = []\n   134:     bus.subscribe(\"SCANNER_CANDIDATE_EVENT\", lambda payload: published.append(payload))\n   135: \n   136:     bus.publish_sync(\"FEATURE_VECTOR_UPDATED_EVENT\", feature_vector_payload)\n   137: \n   138:     status = manager.get_status()\n   139:     assert published\n   140:     assert status[\"runtime\"][\"events_received\"] >= 1\n   141:     assert status[\"runtime\"][\"scans_executed\"] >= 1"
+    },
+    {
+      "file": "backend_v2/layer5_scanners/scanner_manager.py",
+      "line": 120,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   115: \n   116:     def initialize(self) -> None:\n   117:         if self._initialized:\n   118:             return\n   119:         self.registry.initialize()\n   120:         self.bus.subscribe(\"FEATURE_VECTOR_UPDATED_EVENT\", self.handle_feature_vector)\n   121:         self._initialized = True\n   122:         if not self._running:\n   123:             self._running = True\n   124:             logger.info(\"ScannerManager.initialize() activated Layer 5 runtime\")\n   125: "
+    },
+    {
+      "file": "backend_v2/layer5_scanners/scanner_manager.py",
+      "line": 540,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   535:             self._diagnostic_rejections = []\n   536:             self._scanner_rejections = []\n   537:             self._diagnostic_watchlist = []\n   538:             self._diagnostic_tradeable = []\n   539: \n   540:             logger.info(\"FEATURE_VECTOR_UPDATED_EVENT received: %s\", trace_symbol)\n   541:             try:\n   542:                 PipelineLogger.log_event(event=events.SCANNER_EXECUTED, stage=\"Layer5\", payload={\"symbol\": trace_symbol})\n   543:             except Exception:\n   544:                 pass\n   545: "
+    },
+    {
+      "file": "backend_v2/tests/priority8_logging/test_missing_logs.py",
+      "line": 33,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    28:     # ensure ranker passes through candidates so downstream engines run\n    29:     scanner_manager.ranker.rank = lambda candidates: candidates\n    30: \n    31:     payload = _load_vector(\"bullish\")\n    32:     with capture_pipeline_logs() as logs:\n    33:         event_bus.publish_threadsafe(\"FEATURE_VECTOR_UPDATED_EVENT\", payload)\n    34:         time.sleep(1)\n    35: \n    36:     recs = get_captured()\n    37:     assert recs\n    38:     assert_all_present(recs)"
+    },
+    {
+      "file": "backend_v2/tests/test_eventbus_integrity.py",
+      "line": 64,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    59:     return _collector\n    60: \n    61: \n    62: def test_eventbus_bootstrap_subscriber_integrity_baseline() -> None:\n    63:     # NOTE: LifecycleManager.bootstrap() is not fully idempotent for some event\n    64:     # types (notably FEATURE_VECTOR_UPDATED_EVENT) in the current architecture.\n    65:     # This test is therefore limited to ensuring subscriber fanout doesn't\n    66:     # *multiply* for the downstream events we care about.\n    67:     \"\"\"Test 1 \u2014 Bootstrap subscriber integrity (baseline comparison).\n    68: \n    69:     NOTE: Layer5/6/7/9 wiring is active during bootstrap and may legitimately"
+    },
+    {
+      "file": "backend_v2/tests/test_eventbus_integrity.py",
+      "line": 82,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    77: \n    78:     lm = LifecycleManager()\n    79:     lm.bootstrap()\n    80: \n    81:     event_types = [\n    82:         \"FEATURE_VECTOR_UPDATED_EVENT\",\n    83:         \"SCANNER_CANDIDATE_EVENT\",\n    84:         \"SIGNAL_GENERATED_EVENT\",\n    85:         \"EXECUTION_CREATED_EVENT\",\n    86:     ]\n    87: "
+    },
+    {
+      "file": "backend_v2/tests/test_eventbus_integrity.py",
+      "line": 95,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    90:     lm2 = LifecycleManager()\n    91:     lm2.bootstrap()\n    92: \n    93:     # If counts grew, it means duplicate registrations happened.\n    94:     for evt in event_types:\n    95:         # FEATURE_VECTOR_UPDATED_EVENT may legitimately change subscriber\n    96:         # count during multiple bootstrap phases in this architecture.\n    97:         if evt == \"FEATURE_VECTOR_UPDATED_EVENT\":\n    98:             continue\n    99:         assert _get_subscriber_count(evt) <= baseline[evt], (\n   100:             f\"Duplicate registration detected for {evt}: \""
+    },
+    {
+      "file": "backend_v2/tests/test_eventbus_integrity.py",
+      "line": 97,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    92: \n    93:     # If counts grew, it means duplicate registrations happened.\n    94:     for evt in event_types:\n    95:         # FEATURE_VECTOR_UPDATED_EVENT may legitimately change subscriber\n    96:         # count during multiple bootstrap phases in this architecture.\n    97:         if evt == \"FEATURE_VECTOR_UPDATED_EVENT\":\n    98:             continue\n    99:         assert _get_subscriber_count(evt) <= baseline[evt], (\n   100:             f\"Duplicate registration detected for {evt}: \"\n   101:             f\"baseline={baseline[evt]} current={_get_subscriber_count(evt)}\"\n   102:         )"
+    },
+    {
+      "file": "backend_v2/tests/test_eventbus_integrity.py",
+      "line": 164,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   159:             else:\n   160:                 scanners[name] = _make_scanner_return(None)\n   161: \n   162:         # --- Publish feature vector ---\n   163:         payload = _build_feature_vector_payload()\n   164:         event_bus.publish_threadsafe(\"FEATURE_VECTOR_UPDATED_EVENT\", payload)\n   165:         time.sleep(1)\n   166: \n   167:         # --- Verify downstream fanout counts ---\n   168:         assert len(received_candidates) == 1, (\n   169:             f\"Expected 1 candidate event, got {len(received_candidates)}\""
+    },
+    {
+      "file": "backend_v2/tests/test_eventbus_integrity.py",
+      "line": 197,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   192: \n   193:     lm = LifecycleManager()\n   194:     lm.bootstrap()\n   195: \n   196:     event_types = [\n   197:         \"FEATURE_VECTOR_UPDATED_EVENT\",\n   198:         \"SCANNER_CANDIDATE_EVENT\",\n   199:         \"SIGNAL_GENERATED_EVENT\",\n   200:         \"EXECUTION_CREATED_EVENT\",\n   201:     ]\n   202: "
+    },
+    {
+      "file": "backend_v2/tests/test_eventbus_integrity.py",
+      "line": 209,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   204: \n   205:     # Duplicate bootstrap attempt.\n   206:     lm.bootstrap()\n   207: \n   208:     for evt in event_types:\n   209:         if evt == \"FEATURE_VECTOR_UPDATED_EVENT\":\n   210:             continue\n   211:         assert _get_subscriber_count(evt) == baseline[evt], (\n   212:             f\"Duplicate registration detected for {evt}: \"\n   213:             f\"baseline={baseline[evt]} current={_get_subscriber_count(evt)}\"\n   214:         )"
+    },
+    {
+      "file": "backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py",
+      "line": 185,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   180:             # receives the SAME canonical instance as Layer 19. Layer 19 reuses\n   181:             # it during its own bootstrap (no duplicate construction).\n   182:             (\"ev\", self._bootstrap_ev),\n   183:             # After all downstream engines (probability/signal/execution/risk) are\n   184:             # bootstrapped, wire Layer 5 to create the real ScannerManager and\n   185:             # subscribe it to FEATURE_VECTOR_UPDATED_EVENT so SCANNER_CANDIDATE_EVENT\n   186:             # flows to the leaderboard. Without this, the leaderboard stays empty.\n   187:             (\"layer5_wire\", lambda: self._wire_layer5_pipeline()),\n   188:             (\"layer10\", self._bootstrap_layer10),\n   189:             (\"layer11\", self._bootstrap_layer11),\n   190:             (\"layer12\", self._bootstrap_layer12),"
+    },
+    {
+      "file": "backend_v2/core/engine_trace.py",
+      "line": 52,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    47:     \"OPTION_CHAIN_UPDATED_EVENT\": \"Scanner\",\n    48:     \"SCANNER_CANDIDATE_EVENT\": \"Scanner\",\n    49:     \"SCANNER_PROGRESS_EVENT\": \"Scanner\",\n    50:     \"SCANNER_STAGE_EVENT\": \"Scanner\",\n    51:     \"SCANNER_REJECT_EVENT\": \"Scanner\",\n    52:     \"FEATURE_VECTOR_UPDATED_EVENT\": \"Feature Engineering\",\n    53:     \"PROBABILITY_UPDATED_EVENT\": \"Probability Engine\",\n    54:     \"PROBABILITY_ENGINE_FAILED\": \"Probability Engine\",\n    55:     \"SIGNAL_GENERATED_EVENT\": \"Brain Engine\",\n    56:     \"RISK_ENGINE_INVOKED\": \"Risk Engine\",\n    57:     \"RISK_APPROVED_EVENT\": \"Risk Engine\","
+    },
+    {
+      "file": "backend_v2/tools/runtime_pipeline_diagnostic.py",
+      "line": 640,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   635:                 out[\"subscribers\"] = {\"attr\": attr, \"keys\": list(v.keys())}\n   636:                 break\n   637: \n   638:     # specific events\n   639:     events = [\n   640:         \"FEATURE_VECTOR_UPDATED_EVENT\",\n   641:         \"SCANNER_CANDIDATE_EVENT\",\n   642:         \"PROBABILITY_EVENT\",\n   643:         \"BRAIN_EVENT\",\n   644:         \"SIGNAL_EVENT\",\n   645:         \"SHADOW_EVENT\","
+    },
+    {
+      "file": "backend_v2/tests/debug_eventbus_subscriptions.py",
+      "line": 10,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "     5: from backend_v2.core.event_bus import event_bus\n     6: from backend_v2.core.lifecycle import LifecycleManager\n     7: \n     8: \n     9: WATCH_EVENTS = [\n    10:     \"FEATURE_VECTOR_UPDATED_EVENT\",\n    11:     \"SCANNER_CANDIDATE_EVENT\",\n    12:     \"PROBABILITY_UPDATED_EVENT\",\n    13:     \"SIGNAL_GENERATED_EVENT\",\n    14:     \"RISK_APPROVED_EVENT\",\n    15:     \"EXECUTION_CREATED_EVENT\","
+    },
+    {
+      "file": "backend_v2/tests/test_execution_metadata_integrity.py",
+      "line": 108,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   103:         \"score\": 95,\n   104:         \"metadata\": {},\n   105:     }\n   106:     _force_single_candidate(scanner_manager, forced_candidate)\n   107: \n   108:     event_bus.publish_threadsafe(\"FEATURE_VECTOR_UPDATED_EVENT\", _build_feature_vector_payload(symbol))\n   109:     time.sleep(1)\n   110: \n   111:     stored_execution = _find_execution_result(scanner_manager.get_candidates(), symbol)\n   112:     _assert_required_execution_metadata(stored_execution)\n   113: "
+    },
+    {
+      "file": "backend_v2/tools/live_engine_verification.py",
+      "line": 229,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   224:             ]\n   225:             unavailable = [name for name in expected_services if not services.get(name, {}).get(\"available\")]\n   226:             event_health = payload.get(\"SECTION_10\", {}).get(\"health\", {})\n   227:             event_types = event_health.get(\"event_types\") or []\n   228:             expected_events = [\n   229:                 \"FEATURE_VECTOR_UPDATED_EVENT\",\n   230:                 \"SCANNER_CANDIDATE_EVENT\",\n   231:                 \"PROBABILITY_UPDATED_EVENT\",\n   232:                 \"SIGNAL_GENERATED_EVENT\",\n   233:                 \"RISK_APPROVED_EVENT\",\n   234:                 \"EXECUTION_CREATED_EVENT\","
+    },
+    {
+      "file": "backend_v2/tests/test_layer4_features.py",
+      "line": 114,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   109:     service = FeatureEngineeringService(bus=bus, db_path=None)\n   110:     manager = FeatureManager(bus=bus, feature_service=service)\n   111:     manager.initialize()\n   112: \n   113:     published = []\n   114:     bus.subscribe(\"FEATURE_VECTOR_UPDATED_EVENT\", lambda payload: published.append(payload))\n   115: \n   116:     bus.publish_sync(\"OPTION_CHAIN_UPDATED_EVENT\", sample_chain_payload)\n   117: \n   118:     assert manager.get_latest(\"NIFTY\") is not None\n   119:     assert published"
+    },
+    {
+      "file": "backend_v2/tests/debug/debug_inject.py",
+      "line": 87,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    82:     payload = _build_feature_vector_payload(request.symbol)\n    83: \n    84:     event_bus = get_event_bus() or default_event_bus\n    85:     print(f\"DEBUG_INJECT_EVENT_BUS id={id(event_bus)}\")\n    86:     event_bus.publish_threadsafe(\n    87:         \"FEATURE_VECTOR_UPDATED_EVENT\",\n    88:         payload,\n    89:     )\n    90: \n    91:     return {\n    92:         \"status\": \"published\","
+    },
+    {
+      "file": "backend_v2/tests/debug/debug_inject.py",
+      "line": 93,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    88:         payload,\n    89:     )\n    90: \n    91:     return {\n    92:         \"status\": \"published\",\n    93:         \"event\": \"FEATURE_VECTOR_UPDATED_EVENT\",\n    94:         \"symbol\": request.symbol,\n    95:     }"
+    },
+    {
+      "file": "backend_v2/tests/priority9_cleanup/test_shutdown_cleanup.py",
+      "line": 36,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    31:         service_registry=ServiceRegistry(),\n    32:         dependency_container=DependencyContainer(),\n    33:     )\n    34:     lifecycle_manager.bootstrap()\n    35: \n    36:     event_count_before = len(event_bus.subscribers.get(\"FEATURE_VECTOR_UPDATED_EVENT\", []))\n    37:     event_bus.subscribe(\"TEST_CLEANUP_EVENT\", lambda payload: None)\n    38:     assert len(event_bus.subscribers.get(\"TEST_CLEANUP_EVENT\", [])) == 1\n    39:     assert event_count_before >= 1\n    40: \n    41:     asyncio.run(lifecycle_manager.shutdown())"
+    },
+    {
+      "file": "backend_v2/tests/priority9_cleanup/test_shutdown_cleanup.py",
+      "line": 47,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    42: \n    43:     assert_service_registry_empty(ServiceRegistry())\n    44:     assert_dependency_container_empty(DependencyContainer())\n    45:     assert_event_bus_clean(\n    46:         event_bus,\n    47:         permitted_event_counts={\"FEATURE_VECTOR_UPDATED_EVENT\": 1},\n    48:     )\n    49:     assert LifecycleManager._bootstrapped is False\n    50:     assert lifecycle_manager.service_registry is None\n    51:     assert lifecycle_manager.dependency_container is None\n    52: "
+    },
+    {
+      "file": "backend_v2/core/pipeline_logger.py",
+      "line": 72,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    67: # This lets us capture observability without editing many modules.\n    68: _MAPPING = {\n    69:     # Only map feature vector updates automatically; other canonical events\n    70:     # are emitted explicitly by the pipeline instrumentation to guarantee\n    71:     # one-per-run semantics and avoid duplication.\n    72:     \"FEATURE_VECTOR_UPDATED_EVENT\": (events.FEATURE_VECTOR_UPDATED_EVENT, \"Layer4\"),\n    73: }\n    74: \n    75: _SUBSCRIPTIONS: dict[str, Callable[..., Any]] = {}\n    76: \n    77: "
+    },
+    {
+      "file": "backend_v2/tests/priority8_logging/test_execution_trace.py",
+      "line": 33,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    28:     # ensure ranker passes through candidates so downstream engines run\n    29:     scanner_manager.ranker.rank = lambda candidates: candidates\n    30: \n    31:     payload = _load_vector(\"bullish\")\n    32:     with capture_pipeline_logs() as logs:\n    33:         event_bus.publish_threadsafe(\"FEATURE_VECTOR_UPDATED_EVENT\", payload)\n    34:         time.sleep(1)\n    35: \n    36:     recs = get_captured()\n    37:     names = extract_event_names(recs)\n    38:     # ensure core ordering"
+    },
+    {
+      "file": "backend_v2/core/lifecycle.py",
+      "line": 185,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   180:             # receives the SAME canonical instance as Layer 19. Layer 19 reuses\n   181:             # it during its own bootstrap (no duplicate construction).\n   182:             (\"ev\", self._bootstrap_ev),\n   183:             # After all downstream engines (probability/signal/execution/risk) are\n   184:             # bootstrapped, wire Layer 5 to create the real ScannerManager and\n   185:             # subscribe it to FEATURE_VECTOR_UPDATED_EVENT so SCANNER_CANDIDATE_EVENT\n   186:             # flows to the leaderboard. Without this, the leaderboard stays empty.\n   187:             (\"layer5_wire\", lambda: self._wire_layer5_pipeline()),\n   188:             (\"layer10\", self._bootstrap_layer10),\n   189:             (\"layer11\", self._bootstrap_layer11),\n   190:             (\"layer12\", self._bootstrap_layer12),"
+    },
+    {
+      "file": "backend_v2/tests/priority8_logging/test_pipeline_logging.py",
+      "line": 37,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    32:     scanner_manager.ranker.rank = lambda candidates: candidates\n    33: \n    34:     payload = _load_vector(\"bullish\")\n    35: \n    36:     with capture_pipeline_logs() as logs:\n    37:         event_bus.publish_threadsafe(\"FEATURE_VECTOR_UPDATED_EVENT\", payload)\n    38:         time.sleep(1)\n    39: \n    40:     recs = get_captured()\n    41:     assert recs, \"No pipeline logs captured\"\n    42:     assert_all_present(recs)"
+    },
+    {
+      "file": "backend_v2/core/pipeline_events.py",
+      "line": 7,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "     2: \n     3: Use these constants everywhere to ensure consistent observability.\n     4: \"\"\"\n     5: \n     6: # Core pipeline lifecycle events\n     7: FEATURE_VECTOR_UPDATED_EVENT = \"FEATURE_VECTOR_UPDATED_EVENT\"\n     8: SCANNER_EXECUTED = \"SCANNER_EXECUTED\"\n     9: CANDIDATE_ENHANCED = \"CANDIDATE_ENHANCED\"\n    10: CANDIDATE_RANKED = \"CANDIDATE_RANKED\"\n    11: PROBABILITY_ENGINE_INVOKED = \"PROBABILITY_ENGINE_INVOKED\"\n    12: SIGNAL_ENGINE_INVOKED = \"SIGNAL_ENGINE_INVOKED\""
+    },
+    {
+      "file": "backend_v2/tests/test_deterministic_replay.py",
+      "line": 100,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    95: \n    96:     for evt in received.keys():\n    97:         event_bus.subscribe(evt, _collector(evt))\n    98: \n    99:     payload = _load_vector(\"bullish\")\n   100:     event_bus.publish_threadsafe(\"FEATURE_VECTOR_UPDATED_EVENT\", payload)\n   101: \n   102:     time.sleep(1)\n   103: \n   104:     # Assertions\n   105:     assert received[\"SCANNER_CANDIDATE_EVENT\"], \"No SCANNER_CANDIDATE_EVENT captured\""
+    },
+    {
+      "file": "backend_v2/tests/test_pipeline_data_consistency.py",
+      "line": 78,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    73: \n    74: def test_pipeline_data_consistency_event_chain() -> None:\n    75:     \"\"\"Validate field consistency across the pipeline stages.\n    76: \n    77:     Stages (published/captured):\n    78:       FEATURE_VECTOR_UPDATED_EVENT (trigger)\n    79:       SCANNER_CANDIDATE_EVENT\n    80:       PROBABILITY_UPDATED_EVENT\n    81:       SIGNAL_GENERATED_EVENT\n    82:       RISK_APPROVED_EVENT\n    83:       EXECUTION_CREATED_EVENT"
+    },
+    {
+      "file": "backend_v2/tests/test_pipeline_data_consistency.py",
+      "line": 149,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   144:                 scanners[name] = _make_scanner_return(forced_candidate)\n   145:             else:\n   146:                 scanners[name] = _make_scanner_return(None)\n   147: \n   148:         event_bus.publish_threadsafe(\n   149:             \"FEATURE_VECTOR_UPDATED_EVENT\",\n   150:             _build_feature_vector_payload(symbol=symbol),\n   151:         )\n   152: \n   153:         # Allow async/scheduled handlers to run.\n   154:         time.sleep(1)"
+    },
+    {
+      "file": "backend_v2/layer4_features/feature_service.py",
+      "line": 66,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    61:     \"contribution_breakdown_json\",\n    62:     \"detailed_explanation_json\",\n    63: ]\n    64: \n    65: # ---- Centralised event type constant ----\n    66: EVENT_TYPE_FEATURE_VECTOR_UPDATED = \"FEATURE_VECTOR_UPDATED_EVENT\"\n    67: \n    68: \n    69: class FeatureEngineeringService:\n    70:     \"\"\"Layer 4 feature-engineering service with persistence and validation.\"\"\"\n    71: "
+    },
+    {
+      "file": "backend_v2/tests/test_pipeline.py",
+      "line": 77,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    72: \n    73:     scanner_manager = lm.service_registry.get(\"scanner_manager\")\n    74:     assert scanner_manager is not None, \"scanner_manager not registered\"\n    75: \n    76:     payload = _build_feature_vector_payload()\n    77:     event_bus.publish_threadsafe(\"FEATURE_VECTOR_UPDATED_EVENT\", payload)\n    78: \n    79:     # Allow in-memory bus to dispatch handlers.\n    80:     time.sleep(1)\n    81: \n    82:     runtime = scanner_manager.get_runtime()"
+    },
+    {
+      "file": "backend_v2/tests/test_pipeline.py",
+      "line": 144,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   139:             scanners[name] = _make_scanner_return(forced_candidate)\n   140:         else:\n   141:             scanners[name] = _make_scanner_return(None)\n   142: \n   143:     payload = _build_feature_vector_payload()\n   144:     event_bus.publish_threadsafe(\"FEATURE_VECTOR_UPDATED_EVENT\", payload)\n   145:     time.sleep(1)\n   146: \n   147:     # Verify downstream pipeline steps were exercised.\n   148:     # We only assert observable downstream events and that the candidate flowed.\n   149:     assert len(received[\"SCANNER_CANDIDATE_EVENT\"]) >= 1"
+    },
+    {
+      "file": "backend_v2/tests/production/production_pipeline_validator.py",
+      "line": 539,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   534:                     \"max_pain\": spot,\n   535:                     \"timestamp\": datetime.now(timezone.utc).isoformat(),\n   536:                     \"strikes\": build_synthetic_chain(spot),\n   537:                 }\n   538:                 # process_chain seeds state_store via _seed_state_from_chain and\n   539:                 # publishes FEATURE_VECTOR_UPDATED_EVENT through feature_manager.\n   540:                 vectors = self.feature_service.process_chain(chain_payload)\n   541:                 for vector in vectors:\n   542:                     self.scanner_manager.handle_feature_vector(vector)\n   543: \n   544:             end_state = state_store.get_feature_state().value"
+    },
+    {
+      "file": "backend_v2/tests/priority8_logging/test_duplicate_logs.py",
+      "line": 33,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    28:     # ensure ranker passes through candidates so downstream engines run\n    29:     scanner_manager.ranker.rank = lambda candidates: candidates\n    30: \n    31:     payload = _load_vector(\"bullish\")\n    32:     with capture_pipeline_logs() as logs:\n    33:         event_bus.publish_threadsafe(\"FEATURE_VECTOR_UPDATED_EVENT\", payload)\n    34:         time.sleep(1)\n    35: \n    36:     recs = get_captured()\n    37:     assert recs\n    38:     assert_no_duplicates(recs)"
+    },
+    {
+      "file": "backend_v2/core/bot_log_events.py",
+      "line": 74,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    69: SCANNER_STAGE_EVENT = \"SCANNER_STAGE_EVENT\"\n    70: SCANNER_REJECT_EVENT = \"SCANNER_REJECT_EVENT\"\n    71: \n    72: # Feature Engineering\n    73: FEATURES_COMPUTED = \"FEATURES_COMPUTED\"\n    74: FEATURE_VECTOR_UPDATED_EVENT = \"FEATURE_VECTOR_UPDATED_EVENT\"\n    75: \n    76: # Institutional / Option-chain\n    77: PCR_COMPUTED = \"PCR_COMPUTED\"\n    78: MAX_PAIN_COMPUTED = \"MAX_PAIN_COMPUTED\"\n    79: GAMMA_COMPUTED = \"GAMMA_COMPUTED\""
+    },
+    {
+      "file": "backend_v2/layer4_features/feature_manager.py",
+      "line": 136,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   131: \n   132:                 # Enrich with registry metadata before publishing\n   133:                 self._enrich_vector(vector)\n   134: \n   135:                 self._publish_attempted += 1\n   136:                 self.bus.publish_threadsafe(\"FEATURE_VECTOR_UPDATED_EVENT\", vector)\n   137:                 self._publish_success += 1\n   138:                 self._events_published += 1\n   139:         except Exception as exc:\n   140:             self._last_error = \"feature_manager_event_handling_failed\"\n   141:             self.last_exception_type = type(exc).__name__"
+    },
+    {
+      "file": "backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py",
+      "line": 185,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   180:             # receives the SAME canonical instance as Layer 19. Layer 19 reuses\n   181:             # it during its own bootstrap (no duplicate construction).\n   182:             (\"ev\", self._bootstrap_ev),\n   183:             # After all downstream engines (probability/signal/execution/risk) are\n   184:             # bootstrapped, wire Layer 5 to create the real ScannerManager and\n   185:             # subscribe it to FEATURE_VECTOR_UPDATED_EVENT so SCANNER_CANDIDATE_EVENT\n   186:             # flows to the leaderboard. Without this, the leaderboard stays empty.\n   187:             (\"layer5_wire\", lambda: self._wire_layer5_pipeline()),\n   188:             (\"layer10\", self._bootstrap_layer10),\n   189:             (\"layer11\", self._bootstrap_layer11),\n   190:             (\"layer12\", self._bootstrap_layer12),"
+    },
+    {
+      "file": "backend_v2/api/bot_log_service.py",
+      "line": 88,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    83:     if event_type in {\"SCANNER_PROGRESS_EVENT\", \"SCANNER_STAGE_EVENT\"}:\n    84:         stage = _payload_value(payload, \"scanner_stage\", \"stage\")\n    85:         return f\"Scanner running{f' - {stage}' if stage else suffix}\"\n    86:     if event_type == \"SCANNER_REJECT_EVENT\":\n    87:         return f\"Scanner rejected candidate{suffix}{f': {reason}' if reason else ''}\"\n    88:     if event_type == \"FEATURE_VECTOR_UPDATED_EVENT\":\n    89:         return f\"Feature vector computed{suffix}\"\n    90:     if event_type == \"PROBABILITY_UPDATED_EVENT\":\n    91:         parts = [f\"Probability Engine scored candidate{suffix}\"]\n    92:         if probability is not None:\n    93:             parts.append(f\"probability={probability}\")"
+    },
+    {
+      "file": "backend_v2/api/bot_log_service.py",
+      "line": 362,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   357:             # Option Chain\n   358:             OPTION_CHAIN_UPDATED_EVENT,\n   359:             # Scanner\n   360:             SCANNER_CANDIDATE_EVENT, SCANNER_PROGRESS_EVENT, SCANNER_STAGE_EVENT, SCANNER_REJECT_EVENT,\n   361:             # Features\n   362:             FEATURE_VECTOR_UPDATED_EVENT,\n   363:             # Probability\n   364:             PROBABILITY_UPDATED_EVENT, PROBABILITY_ENGINE_FAILED,\n   365:             # Signal\n   366:             SIGNAL_GENERATED_EVENT,\n   367:             # Risk"
+    },
+    {
+      "file": "backend_v2/api/bot_log_service.py",
+      "line": 396,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   391:             SCANNER_CANDIDATE_EVENT: (\"Scanner\", LAYER_SCANNER),\n   392:             SCANNER_PROGRESS_EVENT: (\"Scanner\", LAYER_SCANNER),\n   393:             SCANNER_STAGE_EVENT: (\"Scanner\", LAYER_SCANNER),\n   394:             SCANNER_REJECT_EVENT: (\"Scanner\", LAYER_SCANNER),\n   395:             # Features\n   396:             FEATURE_VECTOR_UPDATED_EVENT: (\"Feature Engineering\", LAYER_FEATURES),\n   397:             # Probability\n   398:             PROBABILITY_UPDATED_EVENT: (\"Probability Engine\", LAYER_PROBABILITY),\n   399:             PROBABILITY_ENGINE_FAILED: (\"Probability Engine\", LAYER_PROBABILITY),\n   400:             # Signal\n   401:             SIGNAL_GENERATED_EVENT: (\"Brain Engine\", LAYER_BRAIN),"
+    },
+    {
+      "file": "backend_v2/tests/test_live_engine_verification.py",
+      "line": 29,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    24:     runtime = {\n    25:         \"SECTION_10\": {\n    26:             \"health\": {\n    27:                 \"subscriber_count\": 7,\n    28:                 \"event_types\": [\n    29:                     \"FEATURE_VECTOR_UPDATED_EVENT\",\n    30:                     \"SCANNER_CANDIDATE_EVENT\",\n    31:                     \"PROBABILITY_UPDATED_EVENT\",\n    32:                     \"SIGNAL_GENERATED_EVENT\",\n    33:                     \"RISK_APPROVED_EVENT\",\n    34:                     \"EXECUTION_CREATED_EVENT\","
+    },
+    {
+      "file": "backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py",
+      "line": 185,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   180:             # receives the SAME canonical instance as Layer 19. Layer 19 reuses\n   181:             # it during its own bootstrap (no duplicate construction).\n   182:             (\"ev\", self._bootstrap_ev),\n   183:             # After all downstream engines (probability/signal/execution/risk) are\n   184:             # bootstrapped, wire Layer 5 to create the real ScannerManager and\n   185:             # subscribe it to FEATURE_VECTOR_UPDATED_EVENT so SCANNER_CANDIDATE_EVENT\n   186:             # flows to the leaderboard. Without this, the leaderboard stays empty.\n   187:             (\"layer5_wire\", lambda: self._wire_layer5_pipeline()),\n   188:             (\"layer10\", self._bootstrap_layer10),\n   189:             (\"layer11\", self._bootstrap_layer11),\n   190:             (\"layer12\", self._bootstrap_layer12),"
+    },
+    {
+      "file": "backend_v2/validation/validation_models.py",
+      "line": 168,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   163:      \"events_subscribed\": [\"OPTION_CHAIN_UPDATED_EVENT\"],\n   164:      \"events_published\": [\"OPTION_CHAIN_UPDATED_EVENT\", \"PCR_COMPUTED\", \"MAX_PAIN_COMPUTED\",\n   165:                           \"GAMMA_COMPUTED\", \"OI_BUILDUP_COMPUTED\"]},\n   166:     {\"number\": \"Layer 4\", \"name\": \"Feature Engineering\", \"service_key\": \"feature_manager\",\n   167:      \"events_subscribed\": [\"TICK_UPDATE_EVENT\", \"OPTION_CHAIN_UPDATED_EVENT\"],\n   168:      \"events_published\": [\"FEATURE_VECTOR_UPDATED_EVENT\"]},\n   169:     {\"number\": \"Layer 5\", \"name\": \"Scanner\", \"service_key\": \"scanner_manager\",\n   170:      \"events_subscribed\": [\"FEATURE_VECTOR_UPDATED_EVENT\"],\n   171:      \"events_published\": [\"SCAN_STARTED\", \"SCANNER_CANDIDATE_EVENT\", \"SCAN_COMPLETED\",\n   172:                           \"SCANNER_PROGRESS_EVENT\", \"SCANNER_REJECT_EVENT\"]},\n   173:     {\"number\": \"Layer 6\", \"name\": \"Probability\", \"service_key\": \"probability_manager\","
+    },
+    {
+      "file": "backend_v2/validation/validation_models.py",
+      "line": 170,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   165:                           \"GAMMA_COMPUTED\", \"OI_BUILDUP_COMPUTED\"]},\n   166:     {\"number\": \"Layer 4\", \"name\": \"Feature Engineering\", \"service_key\": \"feature_manager\",\n   167:      \"events_subscribed\": [\"TICK_UPDATE_EVENT\", \"OPTION_CHAIN_UPDATED_EVENT\"],\n   168:      \"events_published\": [\"FEATURE_VECTOR_UPDATED_EVENT\"]},\n   169:     {\"number\": \"Layer 5\", \"name\": \"Scanner\", \"service_key\": \"scanner_manager\",\n   170:      \"events_subscribed\": [\"FEATURE_VECTOR_UPDATED_EVENT\"],\n   171:      \"events_published\": [\"SCAN_STARTED\", \"SCANNER_CANDIDATE_EVENT\", \"SCAN_COMPLETED\",\n   172:                           \"SCANNER_PROGRESS_EVENT\", \"SCANNER_REJECT_EVENT\"]},\n   173:     {\"number\": \"Layer 6\", \"name\": \"Probability\", \"service_key\": \"probability_manager\",\n   174:      \"events_subscribed\": [\"SCANNER_CANDIDATE_EVENT\"],\n   175:      \"events_published\": [\"PROBABILITY_UPDATED_EVENT\", \"PROBABILITY_ENGINE_FAILED\"]},"
+    },
+    {
+      "file": "backend_v2/tests/test_runtime_object_graph.py",
+      "line": 99,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    94:         \"normalized_features\": {},\n    95:         \"market_data\": {},\n    96:     }\n    97: \n    98:     for _ in range(3):\n    99:         event_bus.publish_threadsafe(\"FEATURE_VECTOR_UPDATED_EVENT\", payload)\n   100:         time.sleep(0.5)\n   101: \n   102:     ids_after = {\n   103:         name: id(registry.get(name))\n   104:         for name in ids_before"
+    },
+    {
+      "file": "backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py",
+      "line": 185,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "   180:             # receives the SAME canonical instance as Layer 19. Layer 19 reuses\n   181:             # it during its own bootstrap (no duplicate construction).\n   182:             (\"ev\", self._bootstrap_ev),\n   183:             # After all downstream engines (probability/signal/execution/risk) are\n   184:             # bootstrapped, wire Layer 5 to create the real ScannerManager and\n   185:             # subscribe it to FEATURE_VECTOR_UPDATED_EVENT so SCANNER_CANDIDATE_EVENT\n   186:             # flows to the leaderboard. Without this, the leaderboard stays empty.\n   187:             (\"layer5_wire\", lambda: self._wire_layer5_pipeline()),\n   188:             (\"layer10\", self._bootstrap_layer10),\n   189:             (\"layer11\", self._bootstrap_layer11),\n   190:             (\"layer12\", self._bootstrap_layer12),"
+    },
+    {
+      "file": "backend_v2/core/event_presentation.py",
+      "line": 65,
+      "term": "FEATURE_VECTOR_UPDATED_EVENT",
+      "excerpt": "    60:     if event_type in {\"SCANNER_PROGRESS_EVENT\", \"SCANNER_STAGE_EVENT\"}:\n    61:         stage = payload_value(payload, \"scanner_stage\", \"stage\")\n    62:         return f\"Scanner evaluating{f' - {stage}' if stage else suffix}\".strip()\n    63:     if event_type == \"SCANNER_REJECT_EVENT\":\n    64:         return f\"Scanner rejected{suffix}{f' - {reason}' if reason else ''}\".strip()\n    65:     if event_type == \"FEATURE_VECTOR_UPDATED_EVENT\":\n    66:         return f\"Feature vector updated{suffix}\".strip()\n    67:     if event_type == \"PROBABILITY_UPDATED_EVENT\":\n    68:         details = []\n    69:         if probability is not None:\n    70:             details.append(f\"probability {probability}\")"
+    }
+  ],
+  "fixture_occurrences": [
+    {
+      "file": "backend_v2/tests/test_layer5_scanners.py",
+      "reason": "pytest fixture contains canonical field(s)"
+    },
+    {
+      "file": "backend_v2/tests/test_layer4_features.py",
+      "reason": "pytest fixture contains canonical field(s)"
+    }
+  ],
+  "producer_occurrences": [
+    {
+      "file": "backend_v2/tests/test_layer4_features.py",
+      "reason": "Layer 4 source references FEATURE_VECTOR_UPDATED_EVENT"
+    },
+    {
+      "file": "backend_v2/layer4_features/feature_service.py",
+      "reason": "Layer 4 source references FEATURE_VECTOR_UPDATED_EVENT"
+    },
+    {
+      "file": "backend_v2/layer4_features/feature_manager.py",
+      "reason": "Layer 4 source references FEATURE_VECTOR_UPDATED_EVENT"
+    }
+  ],
+  "consumer_occurrences": [
+    {
+      "file": "backend_v2/tests/test_layer5_scanners.py",
+      "reason": "Layer 5 source references event/feature-vector consumer"
+    },
+    {
+      "file": "backend_v2/layer5_scanners/scanner_manager.py",
+      "reason": "Layer 5 source references event/feature-vector consumer"
+    }
+  ],
+  "ast": {},
+  "hashes": {
+    "backend_v2/api/bot_log_service.py": "c28365178eb4fb42335a4c1a28502e00699b11563d624fec575d3e00d961699d",
+    "backend_v2/core/bot_log_events.py": "c7dd99449ee63f874d9fcd20b494eb0326d4422dd24960754eb4c25aa5ddd5e3",
+    "backend_v2/core/engine_trace.py": "e0b134d83aaeaed0a5e066e7b7522a94a0a95791b63afa15284ba76277589938",
+    "backend_v2/core/event_bus.py": "b1b01adaf5908bdd71e5699394e68f1a18043eb2d1599f486c6b5026c71aa559",
+    "backend_v2/core/event_presentation.py": "64e630b8e1f5a743beb1589f998aac5cf46428fc1faac6d2e8358a7e0612b429",
+    "backend_v2/core/lifecycle.py": "6aaa43cb5c64d6f68a4996e40614857b801a6f93c623e334dffd71e7b49de28e",
+    "backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py": "1423240cd7c9323d305cceaba4ca02cc85ec8f81def57d7e337cbabc84d39283",
+    "backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py": "1423240cd7c9323d305cceaba4ca02cc85ec8f81def57d7e337cbabc84d39283",
+    "backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py": "1423240cd7c9323d305cceaba4ca02cc85ec8f81def57d7e337cbabc84d39283",
+    "backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py": "1423240cd7c9323d305cceaba4ca02cc85ec8f81def57d7e337cbabc84d39283",
+    "backend_v2/core/pipeline_events.py": "7b4f61308d2a4be7062aa11f25bb311c5f46263310ac097d39039207b593480c",
+    "backend_v2/core/pipeline_logger.py": "ca5cfd73ae21b4eb4374066f258175c9e99ba557db6de0a8cd79dd1e947923e7",
+    "backend_v2/layer4_features/__init__.py": "0ecce8f924ba47bb3c340ee221aafab5efc35531adcf28d9428d0df96fde9be2",
+    "backend_v2/layer4_features/chain_aggregate.py": "32036875b4ad40b9b970a7a67e41e035e82b9cb8e48c3aa3a70185fd852e82d2",
+    "backend_v2/layer4_features/feature_contract.py": "e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be",
+    "backend_v2/layer4_features/feature_engine.py": "d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d",
+    "backend_v2/layer4_features/feature_manager.py": "185ed343070904ef2f2aca132214a5e06724c1e4ddca3ff395656e699551edd9",
+    "backend_v2/layer4_features/feature_service.py": "6e20d78dbc77bdb2e8b0f69edd91432e4ef78169285903dc8dff05a79e72eed8",
+    "backend_v2/layer4_features/market_state_store.py": "e70835084cddc344152292d033e920312db1c021304cb5e1339ea89dbea610f3",
+    "backend_v2/layer5_scanners/__init__.py": "e2249fdee9630e7010cd60da6e593f66ca799785a7a38cdaa8e34b53d9123452",
+    "backend_v2/layer5_scanners/candidate_ranker.py": "c6d1cb6846cdd28a87839b3f5b319fca44074d366f0eac54ab6a03b04aa015b5",
+    "backend_v2/layer5_scanners/scanner_enhancer.py": "8d8bfc7e24003c0ce9c0b45f5f8c6e05c74573cf0d249115adc998e11af6a240",
+    "backend_v2/layer5_scanners/scanner_manager.py": "5b46c06a57d2165fc322073f25d9ae7554ebc2b495f20e867235d1729ff9d37e",
+    "backend_v2/layer5_scanners/scanner_registry.py": "d8ed9f26a4b6a786571ce13a7055ee812c83df535247b416c632533f8c90051f",
+    "backend_v2/layer5_scanners/scanner_runtime.py": "9abcc1e4632d644ae78a01102f5af64b4a29c988f34b2cbe89dfde7b5214d32a",
+    "backend_v2/layer6_probability/brain_score_engine.py": "f61ec2c4aaa853918b95574fa71fc00436a94e1f2103bedf807e1de4c3c68fc8",
+    "backend_v2/layer6_probability/confidence_engine.py": "fabfff579a7f6a2d128b96f15bd0ea44ec1a794b7ea0b21ef5b61a340f75b28a",
+    "backend_v2/layer6_probability/scoring_engine.py": "36303f6b07b1c93d025494fb1553f6be1a6c9912f2979a913557a321a994803c",
+    "backend_v2/tests/debug/debug_inject.py": "38eb1ac9df21623be0cf827c4f7ef08dc502c737694a1263b305323b1ea706c5",
+    "backend_v2/tests/debug_eventbus_subscriptions.py": "3b8c678af87c60d6c47fed05427a48d57a4e5134056a6d5c11ee9f778f40e157",
+    "backend_v2/tests/priority8_logging/log_assertions.py": "6580c9b5528a414102fec111b3244ad6c221af294a7a76b0a8c2e3546a2c4ea1",
+    "backend_v2/tests/priority8_logging/test_duplicate_logs.py": "6bc565f38e45f8b5f280d5918e5127ac73a16cca729b10e85fdc3d8ca984313e",
+    "backend_v2/tests/priority8_logging/test_execution_trace.py": "28a64854d732bf137f441b242c31158ce0a1148ed96f31de67cfd2ff33fe03a1",
+    "backend_v2/tests/priority8_logging/test_missing_logs.py": "3b9afc79cb8fb6e7805a72cd4d5875d4ad4de0743ac37d2a9157b55164a1910d",
+    "backend_v2/tests/priority8_logging/test_pipeline_logging.py": "6d95cd01ea6eb8b4d82e35b371fdc3c9f79d88b8c741d970637230ddc124e62b",
+    "backend_v2/tests/priority9_cleanup/test_shutdown_cleanup.py": "f3afa712a0850dcfc893da40d9392374e3d09b3f98e36faba9d2d6438999d2f2",
+    "backend_v2/tests/production/production_pipeline_validator.py": "5ebe0f9a9514ab086ce4f2e1ad99dd46a2ca22882df3b9f5f2e285baf991d6e1",
+    "backend_v2/tests/test_debug_scanner_router.py": "af550505120610ff614115c1856e2c2541b1af8b959d4b56279df231789917e3",
+    "backend_v2/tests/test_deterministic_replay.py": "a5665cb5809358520ceb72c7a80ede0696c3edb9b8c4577bf34299c82217dc65",
+    "backend_v2/tests/test_eventbus_integrity.py": "49eb7768f91a36ed619097b9617f75ee9062b517e51790e2fb2c9da18bc5117b",
+    "backend_v2/tests/test_execution_metadata_integrity.py": "e173aa65f824e162823910596e2a1ee3b725c43a690ec5d5f6d850a12e341cbb",
+    "backend_v2/tests/test_layer4_features.py": "76c8af7e539442a9e0a5d1c3f932c018c5875d726143790000a03c1be26cba37",
+    "backend_v2/tests/test_layer5_scanners.py": "40e3aa5f6026ad02e92ddee403e464c7f27226785010311dc2bcef8a0f44d4fa",
+    "backend_v2/tests/test_learning_runtime_validation.py": "90b4d98e47fa4dbf853652ae5bff2c567e1005c1ac00128ca8189e6b04a87469",
+    "backend_v2/tests/test_live_engine_verification.py": "aa58546d0bcfcced3e1e79dfbdeb524b7d720ee54e400d528b6a7bbc00136e68",
+    "backend_v2/tests/test_pipeline.py": "7d0742afb189d6c5c0056bfd6e56f8e255dcc120e41307a03a5f408c1259ca91",
+    "backend_v2/tests/test_pipeline_data_consistency.py": "617521f2a75108aa9623ecdbf244b754602eff1c7c011ff75aa30aa244f1c148",
+    "backend_v2/tests/test_production_readiness.py": "f484ca25f81ebf6c4aa11d9fc46c31e839f3c154cc534bd2f5a0761708042128",
+    "backend_v2/tests/test_runtime_object_graph.py": "88aa0c1559b328e6cf84d8d9266eb582534538f8218e0b42c5ae3b28cd82761f",
+    "backend_v2/tests/test_shadow_prediction_validation.py": "ac4b939d038acb4fb097b0c1c15a64392aa33d0c2d365df1c9173f8e7821e4ed",
+    "backend_v2/tools/live_engine_verification.py": "bdbec0a9f87e47e2c41c2c3fbd2147c01f84dedefd318309d8b3dd5a7dd4c3d3",
+    "backend_v2/tools/runtime_pipeline_diagnostic.py": "b3abd47a055ac0dec77f26dbc9d21a5f54a1a15b1aa80e7c1d3c5dbcbd0301d9",
+    "backend_v2/validation/validation_models.py": "b2700b7278a3a1dd1bb9612329ea03d83b716ba419dd9904c2736b4d434bb741"
+  },
+  "fixture_structure": {
+    "top_level_keys": [
+      "CONFIDENCE",
+      "GAMMA_PROXY",
+      "LIQUIDITY_SCORE",
+      "MAX_PAIN_DISTANCE",
+      "OI_ACCELERATION",
+      "PCR",
+      "PRICE_ACCELERATION",
+      "SPREAD_PCT",
+      "VOLUME_ACCELERATION",
+      "completeness_score",
+      "feature_state",
+      "feature_strength",
+      "gamma_proxy",
+      "iv",
+      "market_regime",
+      "oi",
+      "oi_acceleration",
+      "pcr",
+      "price_acceleration",
+      "symbol",
+      "volume",
+      "volume_acceleration"
+    ],
+    "features_keys": [
+      "feature_metadata",
+      "feature_strength",
+      "features",
+      "market_data",
+      "normalized_features",
+      "symbol",
+      "timestamp"
+    ],
+    "feature_metadata_keys": [],
+    "top_level_feature_strength": true,
+    "features_feature_strength": true,
+    "features_completeness_score": false,
+    "top_level_feature_state": true,
+    "feature_metadata_feature_state": false
+  },
+  "canonical_contract_matrix": [
+    {
+      "field": "feature_strength",
+      "expected_path": "payload.features.feature_strength",
+      "evidence_files": [
+        "backend_v2/layer4_features/feature_contract.py",
+        "backend_v2/layer4_features/feature_engine.py",
+        "backend_v2/layer5_scanners/scanner_enhancer.py",
+        "backend_v2/layer5_scanners/scanner_manager.py",
+        "backend_v2/layer5_scanners/scanner_registry.py",
+        "backend_v2/layer6_probability/brain_score_engine.py",
+        "backend_v2/layer6_probability/confidence_engine.py",
+        "backend_v2/layer6_probability/scoring_engine.py",
+        "backend_v2/tests/debug/debug_inject.py",
+        "backend_v2/tests/production/production_pipeline_validator.py",
+        "backend_v2/tests/test_debug_scanner_router.py",
+        "backend_v2/tests/test_eventbus_integrity.py",
+        "backend_v2/tests/test_layer4_features.py",
+        "backend_v2/tests/test_layer5_scanners.py"
+      ]
+    },
+    {
+      "field": "feature_state",
+      "expected_path": "payload.feature_state",
+      "evidence_files": [
+        "backend_v2/layer4_features/feature_contract.py",
+        "backend_v2/layer4_features/feature_engine.py",
+        "backend_v2/layer4_features/feature_service.py",
+        "backend_v2/layer4_features/market_state_store.py",
+        "backend_v2/layer5_scanners/scanner_manager.py",
+        "backend_v2/layer6_probability/brain_score_engine.py",
+        "backend_v2/layer6_probability/confidence_engine.py",
+        "backend_v2/layer6_probability/scoring_engine.py",
+        "backend_v2/tests/production/production_pipeline_validator.py",
+        "backend_v2/tests/test_eventbus_integrity.py",
+        "backend_v2/tests/test_layer5_scanners.py"
+      ]
+    },
+    {
+      "field": "completeness_score",
+      "expected_path": "payload.features.completeness_score",
+      "evidence_files": [
+        "backend_v2/layer4_features/feature_contract.py",
+        "backend_v2/layer4_features/feature_engine.py",
+        "backend_v2/layer4_features/feature_service.py",
+        "backend_v2/layer5_scanners/scanner_manager.py",
+        "backend_v2/layer6_probability/brain_score_engine.py",
+        "backend_v2/layer6_probability/confidence_engine.py",
+        "backend_v2/layer6_probability/scoring_engine.py",
+        "backend_v2/tests/debug/debug_inject.py",
+        "backend_v2/tests/production/production_pipeline_validator.py",
+        "backend_v2/tests/test_eventbus_integrity.py",
+        "backend_v2/tests/test_layer4_features.py",
+        "backend_v2/tests/test_layer5_scanners.py"
+      ]
+    }
+  ],
+  "ast_field_paths": {}
+}

@@ -279,4 +279,4 @@ class DynamicSubscriptionManager:
             try:
                 await self._monitor_task
             except Exception:
-                pass
+                logger.exception("P3-1: suppressed exception in sub_clean.py:281 function=<module>")

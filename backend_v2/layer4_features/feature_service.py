@@ -480,7 +480,7 @@ class FeatureEngineeringService:
         try:
             registry_metadata = underlying_registry.get_metadata(underlying)
         except Exception:
-            pass
+            logger.exception("P3-1: exception suppressed in _build_contract_vector")
 
         contract_metadata = {
             "expiry": contract.get("expiry"),
@@ -639,7 +639,7 @@ class FeatureEngineeringService:
                 if rows:
                     defaults.update({row["feature_name"]: float(row["weight"]) for row in rows})
         except Exception:
-            pass
+            logger.exception("P3-1: exception suppressed in _load_feature_importance")
         return defaults
 
     def _feature_importance_snapshot(self) -> dict[str, Any]:

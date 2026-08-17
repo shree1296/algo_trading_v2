@@ -531,7 +531,7 @@ def market_session_status(now: datetime | None = None) -> dict[str, Any]:
             is_open = market_open_flag.lower() in {"true", "1", "yes", "open"}
     except Exception:
         # Fall back to the calendar-only gate if the market-status service is unavailable.
-        pass
+        logger.exception("P3-1: suppressed exception in engine_trace.py:532 function=<module>")
 
     return {
         "status": "OPEN" if is_open else "CLOSED",

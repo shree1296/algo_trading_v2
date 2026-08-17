@@ -1,0 +1,155 @@
+
+====================================================================================================
+ROMALA AI TRADING — P2-3 FEATURE EXPLANATION PRODUCTION WIRING REPAIR
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 2026-08-14T11:35:11.728520
+
+MODE: EVIDENCE-GATED TARGETED PRODUCTION REPAIR
+Target: Layer 4 FeatureEngine only
+Layer 5 modification: NONE
+Layer 6 modification: NONE
+Layer 7 modification: NONE
+EventBus modification: NONE
+Pytest execution: NONE
+
+====================================================================================================
+1. TARGET VALIDATION
+====================================================================================================
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+[FOUND] C:\Users\Romala\algo_trading_v2\backend_v2\tests\test_layer4_features.py
+
+====================================================================================================
+2. PRE-FIX PRODUCTION HASHES
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py
+EXPECTED SHA256=d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+ACTUAL SHA256  =d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+[PASS] feature_engine.py baseline verified.
+C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_contract.py
+EXPECTED SHA256=e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+ACTUAL SHA256  =e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+[PASS] feature_contract.py baseline verified.
+C:\Users\Romala\algo_trading_v2\backend_v2\core\feature_state.py
+EXPECTED SHA256=dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+ACTUAL SHA256  =dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+[PASS] feature_state.py baseline verified.
+
+====================================================================================================
+3. LOAD AND PARSE PRODUCTION SOURCE
+====================================================================================================
+[PASS] feature_engine.py parses successfully before repair.
+
+====================================================================================================
+4. VERIFY EXISTING EXPLANATION IMPLEMENTATION
+====================================================================================================
+[FOUND] _build_feature_explanation() lines 1048-1067
+[FOUND] build_feature_vector() lines 65-218
+[FOUND] get_explanation_with_breakdown() lines 1316-1339
+[PASS] Existing production driver implementation verified.
+
+====================================================================================================
+5. VERIFY ZERO EXISTING INVOCATIONS
+====================================================================================================
+AST invocation count: 0
+[CONFIRMED] _build_feature_explanation() is not invoked.
+
+====================================================================================================
+6. VERIFY ACTIVE BUILD PATH
+====================================================================================================
+[CONFIRMED] build_feature_vector() assigns feature_explanation using get_explanation_with_breakdown().
+[CONFIRMED] Existing build path does not populate the base explanation before breakdown processing.
+
+====================================================================================================
+7. VERIFY DRIVER PROPAGATION CONTRACT
+====================================================================================================
+[CONFIRMED] get_explanation_with_breakdown() propagates base_explanation.get("drivers", []).
+
+====================================================================================================
+8. VERIFY EXACT PATCH LOCATION
+====================================================================================================
+Exact target block occurrences: 1
+[PASS] Exact one-location production patch identified.
+
+====================================================================================================
+9. BACKUP PRODUCTION FILE
+====================================================================================================
+Backup: C:\Users\Romala\algo_trading_v2\backend_v2\layer4_features\feature_engine.py.p2_3_production_repair_backup_20260814_113511
+Backup SHA256=d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+[PASS] Production backup created and verified.
+
+====================================================================================================
+10. APPLY MINIMAL PRODUCTION REPAIR
+====================================================================================================
+[APPLIED] One production assignment added.
+[APPLIED] Existing _build_feature_explanation() reused.
+[APPLIED] No driver strings added.
+[APPLIED] No test assertions modified.
+
+====================================================================================================
+11. POST-FIX SYNTAX VALIDATION
+====================================================================================================
+[PASS] Repaired feature_engine.py parses successfully.
+
+====================================================================================================
+12. PATCH VERIFICATION
+====================================================================================================
+[PASS] _build_feature_explanation() is now invoked before get_explanation_with_breakdown().
+[PASS] Driver generation occurs before breakdown wrapping.
+
+====================================================================================================
+13. PRODUCTION SCOPE INTEGRITY
+====================================================================================================
+feature_engine.py PRE  =d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+feature_engine.py POST =515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+[PASS] feature_engine.py changed as intended.
+[PASS] feature_contract.py unchanged.
+[PASS] feature_state.py unchanged.
+
+====================================================================================================
+14. TEST INTEGRITY
+====================================================================================================
+TEST SHA256=d0ede21d0ceacc15426b82a52c41248ea74efc9bd533abcb71f32ab06c130fa4
+[PASS] test_layer4_features.py was not modified.
+
+====================================================================================================
+15. PATCH CONTENT SUMMARY
+====================================================================================================
+OLD:
+        vector["contribution_breakdown"] = FeatureEngine.get_contribution_breakdown(vector, market_data)
+        vector["feature_explanation"] = FeatureEngine.get_explanation_with_breakdown(vector, market_data)
+
+NEW:
+        vector["contribution_breakdown"] = FeatureEngine.get_contribution_breakdown(vector, market_data)
+        vector["feature_explanation"] = FeatureEngine._build_feature_explanation(vector, market_data, regime_data)
+        vector["feature_explanation"] = FeatureEngine.get_explanation_with_breakdown(vector, market_data)
+
+====================================================================================================
+16. P2-3 DETERMINATION
+====================================================================================================
+[CONFIRMED] Existing driver-generation implementation was present but unreachable from build_feature_vector().
+[CONFIRMED] get_explanation_with_breakdown() preserves the base explanation drivers.
+[PASS] Existing driver implementation is now wired into the active Layer 4 build path.
+[PASS] No duplicate driver logic introduced.
+[PASS] No artificial driver inserted.
+[PASS] No test assertion weakened.
+[PASS] No Layer 5 modification.
+[PASS] No Layer 6 modification.
+[PASS] No Layer 7 modification.
+[PASS] No EventBus modification.
+[OPEN] Runtime pytest validation still required.
+[OPEN] P2-3 should NOT be declared fully closed until the dedicated Layer 4 pytest is executed.
+
+====================================================================================================
+17. FINAL HASHES
+====================================================================================================
+feature_engine.py PRE : d706bff76b75de27b4a9e9bdabefd6b6f1ac1f5642a09e36d48934b74e563b3d
+feature_engine.py POST: 515e393004bfb6db706eaed6da3498ef701c7862c6755c93f69e9782501c5f12
+feature_contract.py   : e65cac17b30f4031c9a15f26363233dc7297d45406805783d0175a08b23a58be
+feature_state.py      : dfea94967970c9f781a8fc1b357f010151c8ffb89ddf38a8859cb5ab1f64eb7d
+test_layer4_features.py: d0ede21d0ceacc15426b82a52c41248ea74efc9bd533abcb71f32ab06c130fa4
+
+Pytest: NOT EXECUTED
+Next action: run dedicated Layer 4 pytest validation.

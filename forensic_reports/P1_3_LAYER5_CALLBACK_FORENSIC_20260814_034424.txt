@@ -1,0 +1,159 @@
+====================================================================================================
+ROMALA AI TRADING — P1-3 LAYER 5 CALLBACK FORENSIC
+====================================================================================================
+Repository: C:\Users\Romala\algo_trading_v2
+Timestamp: 20260814_034424
+
+MODE: READ-ONLY RUNTIME FORENSICS
+
+Production modification: NONE
+Test modification: NONE
+EventBus modification: NONE
+Layer 4 modification: NONE
+Layer 5 modification: NONE
+Layer 8 modification: NONE
+Layer 9 modification: NONE
+Pytest execution: NONE
+
+MARKET STATUS:
+Indian market is currently CLOSED.
+This forensic test uses a deterministic synthetic feature vector.
+No live market data dependency is used.
+
+====================================================================================================
+1. LIFECYCLE BOOTSTRAP
+====================================================================================================
+[PASS] LifecycleManager.bootstrap() completed.
+
+====================================================================================================
+2. FEATURE_VECTOR_UPDATED_EVENT SUBSCRIBERS
+====================================================================================================
+Subscriber count: 2
+
+--- SUBSCRIBER 1 ---
+{
+  "type": "function",
+  "id": 2745452888928,
+  "repr": "<function _get_subscription_callback.<locals>._cb at 0x0000027F39BE8360>",
+  "callable": true,
+  "__module__": "backend_v2.core.pipeline_logger",
+  "__name__": "_cb",
+  "__qualname__": "_get_subscription_callback.<locals>._cb"
+}
+
+--- SUBSCRIBER 2 ---
+{
+  "type": "method",
+  "id": 2745785394688,
+  "repr": "<bound method ScannerManager.handle_feature_vector of <backend_v2.layer5_scanners.scanner_manager.ScannerManager object at 0x0000027F4D902710>>",
+  "callable": true,
+  "__module__": "backend_v2.layer5_scanners.scanner_manager",
+  "__name__": "handle_feature_vector",
+  "__qualname__": "ScannerManager.handle_feature_vector",
+  "bound_self_type": "ScannerManager",
+  "bound_self_id": 2745785394960
+}
+
+
+====================================================================================================
+3. RUNTIME OBJECT DISCOVERY
+====================================================================================================
+{}
+[INFO] No direct LifecycleManager attributes matched manager names.
+This does NOT prove the managers are absent.
+
+====================================================================================================
+4. DETERMINISTIC SYNTHETIC FEATURE VECTOR
+====================================================================================================
+{
+  "feature_state": "READY",
+  "symbol": "P1_3_TEST_SYMBOL",
+  "underlying": "NIFTY",
+  "timestamp": "2026-07-10T12:00:00",
+  "feature_metadata": {
+    "feature_state": "READY",
+    "feature_available": true,
+    "feature_strength": 0.85,
+    "completeness_score": 100.0,
+    "history_status": "READY"
+  },
+  "features": {
+    "feature_state": "READY",
+    "feature_strength": 0.85,
+    "completeness_score": 100.0,
+    "symbol": "P1_3_TEST_SYMBOL",
+    "price_acceleration": 1.2,
+    "volume_acceleration": 1.1,
+    "oi_acceleration": 1.3,
+    "pcr": 0.92,
+    "gamma_proxy": 1.1,
+    "market_regime": "TRENDING"
+  },
+  "normalized_features": {
+    "PRICE_ACCELERATION": 1.2,
+    "VOLUME_ACCELERATION": 1.1,
+    "OI_ACCELERATION": 1.3,
+    "PCR": 0.92,
+    "GAMMA_PROXY": 1.1,
+    "MAX_PAIN_DISTANCE": 1.0,
+    "SPREAD_PCT": 0.5,
+    "LIQUIDITY_SCORE": 1.0,
+    "CONFIDENCE": 1.0
+  },
+  "market_data": {
+    "volume": 120000,
+    "oi": 250000,
+    "iv": 15
+  }
+}
+
+====================================================================================================
+5. DOWNSTREAM EVENT CAPTURE
+====================================================================================================
+[PASS] Temporary downstream collectors subscribed.
+
+====================================================================================================
+6. PUBLISH FEATURE_VECTOR_UPDATED_EVENT
+====================================================================================================
+[CAPTURED] RISK_BLOCKED_EVENT args=1 kwargs=[]
+[CAPTURED] SIGNAL_GENERATED_EVENT args=1 kwargs=[]
+[CAPTURED] PROBABILITY_UPDATED_EVENT args=1 kwargs=[]
+[CAPTURED] SCANNER_CANDIDATE_EVENT args=1 kwargs=[]
+publish_threadsafe result: None
+
+====================================================================================================
+7. DOWNSTREAM EVENT COUNTS
+====================================================================================================
+{
+  "SCANNER_CANDIDATE_EVENT": 1,
+  "PROBABILITY_UPDATED_EVENT": 1,
+  "SIGNAL_GENERATED_EVENT": 1,
+  "RISK_APPROVED_EVENT": 0,
+  "RISK_BLOCKED_EVENT": 1,
+  "EXECUTION_CREATED_EVENT": 0,
+  "AUTO_TRADING_BLOCKED_EVENT": 0
+}
+
+====================================================================================================
+8. LAYER 5 CALLBACK DETERMINATION
+====================================================================================================
+[PASS] Layer 5 produced SCANNER_CANDIDATE_EVENT.
+P1-3 is downstream of Layer 5.
+
+====================================================================================================
+9. P1-3 FORENSIC CLASSIFICATION
+====================================================================================================
+CLASSIFICATION: LAYER 5 CANDIDATE PATH ACTIVE
+
+Layer 5 successfully generated a candidate.
+Continue investigation from Layer 6 onward.
+
+====================================================================================================
+10. CLEANUP
+====================================================================================================
+[PASS] Temporary downstream collectors unsubscribed.
+
+====================================================================================================
+FORENSIC REPORT SAVED
+====================================================================================================
+C:\Users\Romala\algo_trading_v2\forensic_reports\P1_3_LAYER5_CALLBACK_FORENSIC_20260814_034424.txt

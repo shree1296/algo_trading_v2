@@ -5,6 +5,7 @@ from typing import Any
 
 from .market_state_store import state_store
 from .chain_aggregate import ChainAggregator
+from backend_v2.layer12_patterns.feature_pattern_adapter import FeaturePatternAdapter
 
 logger = logging.getLogger(__name__)
 
@@ -196,6 +197,7 @@ class FeatureEngine:
 
 
         vector["contribution_breakdown"] = FeatureEngine.get_contribution_breakdown(vector, market_data)
+        vector["feature_explanation"] = FeatureEngine._build_feature_explanation(vector, market_data, regime_data)
         vector["feature_explanation"] = FeatureEngine.get_explanation_with_breakdown(vector, market_data)
 
         # ---- Completeness & Utilization ----
@@ -1143,7 +1145,7 @@ class FeatureEngine:
         top_negative.sort(key=lambda x: x[1], reverse=True)
 
         # TODO: Move pattern detection to Layer 13 PatternLibrary
-        patterns = FeatureEngine._detect_patterns(vector, market_data or {})
+        patterns = FeaturePatternAdapter.detect(vector, market_data or {})
         risks = FeatureEngine._detect_risks(vector, market_data or {})
 
         total_weighted = sum(c["weighted"] for c in contributions.values())

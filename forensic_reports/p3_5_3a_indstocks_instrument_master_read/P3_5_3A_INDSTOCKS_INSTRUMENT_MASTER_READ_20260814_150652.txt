@@ -1,0 +1,67 @@
+====================================================================================
+ROMALA AI TRADING — P3-5.3A CONTROLLED INDSTOCKS INSTRUMENT MASTER READ
+====================================================================================
+
+Project root : C:\Users\Romala\algo_trading_v2
+Environment  : C:\Users\Romala\algo_trading_v2\.env
+Report file  : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3a_indstocks_instrument_master_read\P3_5_3A_INDSTOCKS_INSTRUMENT_MASTER_READ_20260814_150652.txt
+API base URL : https://api.indstocks.com
+Generated UTC: 2026-08-14T15:06:52.329567+00:00
+
+====================================================================================
+1. TARGET VALIDATION
+====================================================================================
+[PASS] Project root exists: C:\Users\Romala\algo_trading_v2
+[PASS] .env exists: C:\Users\Romala\algo_trading_v2\.env
+
+====================================================================================
+2. TOKEN CONFIGURATION
+====================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN is configured.
+[PASS] Token value was NOT printed.
+[PASS] Token value will NOT be written to report.
+[INFO] Token fingerprint = 6d95327c0029
+
+====================================================================================
+3. READ-ONLY SAFETY BOUNDARY
+====================================================================================
+[PASS] Only GET /market/instruments will be called.
+[PASS] No POST endpoint will be called.
+[PASS] No order endpoint will be called.
+[PASS] No WebSocket connection will be opened.
+[PASS] No broker adapter will be instantiated.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] No predictions.db access.
+[PASS] No production database write.
+
+====================================================================================
+4. DISPOSABLE INSTRUMENT-MASTER WORKSPACE
+====================================================================================
+[PASS] Disposable workspace created: C:\Users\Romala\AppData\Local\Temp\romala_p3_5_3a_oiuju0gk
+
+====================================================================================
+5. GET /market/instruments
+====================================================================================
+[INFO] Calling authenticated read-only instrument-master endpoint.
+HTTP_STATUS = 403
+LATENCY_MS = 793.15
+CONTENT_TYPE = application/json; charset=utf-8
+[FAIL] GET /market/instruments did not return HTTP 200.
+RESPONSE_LENGTH = 141
+
+====================================================================================
+13. FINAL P3-5.3A STATUS
+====================================================================================
+[FAIL] P3-5.3A instrument-master read did not complete.
+
+P3-5.3A STATUS: FAILED
+
+====================================================================================
+FORENSIC REPORT
+====================================================================================
+Started UTC   : 2026-08-14T15:06:52.329567+00:00
+Completed UTC : 2026-08-14T15:06:53.127913+00:00
+Report        : C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_3a_indstocks_instrument_master_read\P3_5_3A_INDSTOCKS_INSTRUMENT_MASTER_READ_20260814_150652.txt

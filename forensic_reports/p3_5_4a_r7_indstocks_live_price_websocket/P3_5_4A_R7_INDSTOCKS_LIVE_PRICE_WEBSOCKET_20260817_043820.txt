@@ -1,0 +1,164 @@
+
+==========================================================================================
+ROMALA AI TRADING — P3-5.4A-R7 INDSTOCKS LIVE PRICE WEBSOCKET
+==========================================================================================
+Project root : C:\Users\Romala\algo_trading_v2
+Environment : C:\Users\Romala\algo_trading_v2\.env
+Price WS URL : wss://ws-prices.indstocks.com/api/v1/ws/prices
+Started UTC : 2026-08-17T04:38:20.415494+00:00
+
+==========================================================================================
+1. TARGET VALIDATION
+==========================================================================================
+[PASS] Project root exists.
+[PASS] .env exists.
+
+==========================================================================================
+2. TOKEN CONFIGURATION
+==========================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN loaded from .env.
+[PASS] Token value NOT printed.
+[PASS] Token value NOT written to report.
+[INFO] Token fingerprint = 9cec5c2ccf58
+
+==========================================================================================
+3. MARKET SESSION GATE
+==========================================================================================
+CURRENT_IST = 2026-08-17T10:08:20.416494+05:30
+MARKET_SESSION = OPEN
+[PASS] Live market session confirmed.
+
+==========================================================================================
+4. READ-ONLY SAFETY BOUNDARY
+==========================================================================================
+[PASS] Price WebSocket only.
+[PASS] No order WebSocket.
+[PASS] No POST.
+[PASS] No order endpoint.
+[PASS] No order payload.
+[PASS] No order submission.
+[PASS] No database.
+[PASS] No predictions.db.
+[PASS] No Layer 5.
+[PASS] No Layer 6.
+[PASS] No Layer 7.
+[PASS] No Layer 9.
+[PASS] No production broker adapter.
+[PASS] Zerodha untouched.
+[PASS] Production source untouched.
+
+==========================================================================================
+5. REST MARKET-DATA CONTROL
+==========================================================================================
+HTTP_STATUS = 200
+LATENCY_MS = 474.60
+[PASS] REST LTP control succeeded.
+
+==========================================================================================
+6. CONTROLLED LIVE MARKET-DATA BASKET
+==========================================================================================
+NSE_RELIANCE = NSE:2885 [EQUITY]
+BSE_RELIANCE = BSE:500325 [EQUITY]
+STOCK_OPTION_CE = NFO:146023 [STOCK_OPTION]
+STOCK_OPTION_PE = NFO:44640 [STOCK_OPTION]
+BANKNIFTY_OPTION_CE = NFO:59298 [INDEX_OPTION]
+NIFTY_OPTION_CE = NFO:61047 [INDEX_OPTION]
+NIFTY_OPTION_PE = NFO:46890 [INDEX_OPTION]
+BANKNIFTY_OPTION_PE = NFO:70540 [INDEX_OPTION]
+NIFTY_50_INDEX = NIDX:40000001 [INDEX]
+BANK_NIFTY_INDEX = NIDX:40000003 [INDEX]
+
+==========================================================================================
+7. LIVE LTP WEBSOCKET
+==========================================================================================
+WS_URL = wss://ws-prices.indstocks.com/api/v1/ws/prices
+MODE = ltp
+INSTRUMENT_COUNT = 10
+INSTRUMENTS = NSE:2885, BSE:500325, NFO:146023, NFO:44640, NFO:59298, NFO:61047, NFO:46890, NFO:70540, NIDX:40000001, NIDX:40000003
+HANDSHAKE_LATENCY_MS = 329.50
+[PASS] Price WebSocket connection established.
+SUBSCRIBE_REQUEST = {"action":"subscribe","mode":"ltp","instruments":["NSE:2885","BSE:500325","NFO:146023","NFO:44640","NFO:59298","NFO:61047","NFO:46890","NFO:70540","NIDX:40000001","NIDX:40000003"]}
+[PASS] Subscription message sent.
+TOTAL_MESSAGES_RECEIVED = 346
+MARKET_DATA_MESSAGES = 0
+CONTROL_MESSAGES = 0
+OTHER_MESSAGES = 346
+UNIQUE_STREAM_INSTRUMENTS = 0
+INSTRUMENTS_WITH_PRICE = 0
+MESSAGES_WITH_TIMESTAMP = 0
+[PASS] Unsubscribe message sent.
+[PASS] Price WebSocket closed.
+
+==========================================================================================
+8. LTP STREAM FORENSICS
+==========================================================================================
+[PASS] WebSocket handshake succeeded.
+[WARN] No LTP market-data messages received.
+[WARN] No LTP price could be extracted.
+
+==========================================================================================
+9. LIVE QUOTE WEBSOCKET
+==========================================================================================
+WS_URL = wss://ws-prices.indstocks.com/api/v1/ws/prices
+MODE = quote
+INSTRUMENT_COUNT = 2
+INSTRUMENTS = NSE:2885, NFO:146023
+HANDSHAKE_LATENCY_MS = 259.40
+[PASS] Price WebSocket connection established.
+SUBSCRIBE_REQUEST = {"action":"subscribe","mode":"quote","instruments":["NSE:2885","NFO:146023"]}
+[PASS] Subscription message sent.
+TOTAL_MESSAGES_RECEIVED = 60
+MARKET_DATA_MESSAGES = 0
+CONTROL_MESSAGES = 0
+OTHER_MESSAGES = 60
+UNIQUE_STREAM_INSTRUMENTS = 0
+INSTRUMENTS_WITH_PRICE = 0
+MESSAGES_WITH_TIMESTAMP = 0
+[PASS] Unsubscribe message sent.
+[PASS] Price WebSocket closed.
+[WARN] No quote market-data messages received.
+
+==========================================================================================
+10. CONTROLLED TARGET COVERAGE
+==========================================================================================
+[WARN] NSE_RELIANCE = NSE:2885 not individually observed
+[WARN] BSE_RELIANCE = BSE:500325 not individually observed
+[WARN] STOCK_OPTION_CE = NFO:146023 not individually observed
+[WARN] STOCK_OPTION_PE = NFO:44640 not individually observed
+[WARN] BANKNIFTY_OPTION_CE = NFO:59298 not individually observed
+[WARN] NIFTY_OPTION_CE = NFO:61047 not individually observed
+[WARN] NIFTY_OPTION_PE = NFO:46890 not individually observed
+[WARN] BANKNIFTY_OPTION_PE = NFO:70540 not individually observed
+[WARN] NIFTY_50_INDEX = NIDX:40000001 not individually observed
+[WARN] BANK_NIFTY_INDEX = NIDX:40000003 not individually observed
+
+==========================================================================================
+11. FINAL P3-5.4A-R7 GATE
+==========================================================================================
+[PASS] WebSocket handshake verified.
+[WARN] Live LTP payload not verified.
+P3-5.4A-R7 STATUS: TRANSPORT_ONLY
+NEXT: Investigate live subscription/message contract.
+
+==========================================================================================
+12. PRODUCTION ISOLATION
+==========================================================================================
+[PASS] No order operation.
+[PASS] No order endpoint.
+[PASS] No order WebSocket.
+[PASS] No database access.
+[PASS] No predictions.db.
+[PASS] No repository.
+[PASS] No Layer 5 execution.
+[PASS] No Layer 6 execution.
+[PASS] No Layer 7 execution.
+[PASS] No Layer 9 execution.
+[PASS] No broker adapter modification.
+[PASS] No production source modification.
+[PASS] Zerodha untouched.
+
+==========================================================================================
+13. REPORT
+==========================================================================================
+Completed UTC : 2026-08-17T04:39:22.267064+00:00
+FINAL REPORT FILE: C:\Users\Romala\algo_trading_v2\forensic_reports\p3_5_4a_r7_indstocks_live_price_websocket\P3_5_4A_R7_INDSTOCKS_LIVE_PRICE_WEBSOCKET_20260817_043820.txt
