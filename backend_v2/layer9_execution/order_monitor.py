@@ -33,6 +33,7 @@ from typing import Any
 from backend_v2.config import settings
 from backend_v2.core.event_bus import event_bus
 from backend_v2.storage.order_repository import OrderRepository
+from backend_v2.broker.registry import get_broker
 
 logger = logging.getLogger(__name__)
 
@@ -189,9 +190,9 @@ class OrderMonitor:
             return self._mock_orders()
 
         try:
-            from backend_v2.broker.zerodha.kite_client import KiteClient
+            
 
-            client = KiteClient()
+            client = get_broker()
             return client.orders()
         except Exception as exc:
             logger.warning("OrderMonitor: fetch error: %s", exc)

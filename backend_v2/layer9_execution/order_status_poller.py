@@ -13,6 +13,7 @@ from typing import Any
 
 from backend_v2.config import settings
 from backend_v2.core.event_bus import event_bus
+from backend_v2.broker.registry import get_broker
 
 logger = logging.getLogger(__name__)
 
@@ -162,9 +163,9 @@ class OrderStatusPoller:
         not crash the poller thread.
         """
         try:
-            from backend_v2.broker.zerodha.kite_client import KiteClient
+            
 
-            client = KiteClient()
+            client = get_broker()
             result = client.cancel_order(variety="regular", order_id=order_id)
             logger.info(
                 "OrderStatusPoller: cancel_order(%s) result=%s",
@@ -222,9 +223,9 @@ class OrderStatusPoller:
         ``KiteClient.order_history(order_id)`` or similar.
         """
         try:
-            from backend_v2.broker.zerodha.kite_client import KiteClient
+            
 
-            client = KiteClient()
+            client = get_broker()
             history = client.order_history(order_id)
             if history and isinstance(history, list):
                 latest = history[-1] if isinstance(history[-1], dict) else {}

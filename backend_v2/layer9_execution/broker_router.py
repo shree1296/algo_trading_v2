@@ -19,6 +19,7 @@ from typing import Any
 from backend_v2.config import settings
 from backend_v2.core.event_bus import event_bus
 from backend_v2.broker.zerodha.trace_context import TraceContext
+from backend_v2.broker.registry import get_broker
 
 logger = logging.getLogger(__name__)
 
@@ -47,9 +48,9 @@ class BrokerRouter:
             return self._client
         self._initialized = True
         try:
-            from backend_v2.broker.zerodha.kite_client import KiteClient
+            
 
-            self._client = KiteClient()
+            self._client = get_broker()
             logger.info("BrokerRouter: KiteClient initialised")
         except Exception as exc:
             logger.warning("BrokerRouter: KiteClient unavailable — %s", exc)

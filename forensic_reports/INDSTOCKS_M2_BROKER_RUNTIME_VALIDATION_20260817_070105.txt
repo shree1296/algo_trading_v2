@@ -1,0 +1,69 @@
+================================================================================
+INDSTOCKS M2 BROKER ABSTRACTION RUNTIME FORENSIC REPORT
+================================================================================
+UTC: 2026-08-17T07:01:06.220799+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+
+SAFETY BOUNDARY
+- No live API calls
+- No WebSocket calls
+- No order execution
+- No POST/PUT/PATCH/DELETE validation calls
+- No token printed
+- No password printed
+- No .env contents printed
+- No Authorization header printed
+
+VALIDATION RESULTS
+[PASS] Found: backend_v2\broker\adapter.py
+[PASS] Found: backend_v2\broker\zerodha_adapter.py
+[PASS] Found: backend_v2\broker\indstocks_adapter.py
+[PASS] Found: backend_v2\broker\registry.py
+[PASS] Found: backend_v2\broker\indstocks\orders.py
+[PASS] Found: backend_v2\layer9_execution\broker_router.py
+[PASS] Found: backend_v2\layer9_execution\order_router.py
+[PASS] Found: backend_v2\layer9_execution\order_status_poller.py
+[PASS] Found: backend_v2\layer9_execution\order_monitor.py
+[PASS] AST valid: backend_v2\broker\adapter.py
+[PASS] AST valid: backend_v2\broker\zerodha_adapter.py
+[PASS] AST valid: backend_v2\broker\indstocks_adapter.py
+[PASS] AST valid: backend_v2\broker\registry.py
+[PASS] AST valid: backend_v2\broker\indstocks\orders.py
+[PASS] AST valid: backend_v2\layer9_execution\broker_router.py
+[PASS] AST valid: backend_v2\layer9_execution\order_router.py
+[PASS] AST valid: backend_v2\layer9_execution\order_status_poller.py
+[PASS] AST valid: backend_v2\layer9_execution\order_monitor.py
+[PASS] Layer 9 uses broker abstraction: backend_v2\layer9_execution\broker_router.py
+[PASS] Layer 9 uses broker abstraction: backend_v2\layer9_execution\order_router.py
+[PASS] Layer 9 uses broker abstraction: backend_v2\layer9_execution\order_status_poller.py
+[PASS] Layer 9 uses broker abstraction: backend_v2\layer9_execution\order_monitor.py
+[PASS] Broker registry contains Zerodha, IndStocks, BrokerRegistry and get_broker()
+[PASS] INDSTOCKS_TRADING_ENABLED is not enabled
+[INFO] BROKER=zerodha resolved class: ZerodhaAdapter
+[PASS] BROKER=zerodha resolves to ZerodhaAdapter
+[INFO] BROKER=indstocks resolved class: IndStocksAdapter
+[PASS] BROKER=indstocks resolves to IndStocksAdapter
+[PASS] Unknown broker fails explicitly: UnknownBrokerError
+[PASS] No IndStocks -> Zerodha automatic fallback
+[PASS] IndStocks place_order remains blocked
+[PASS] IndStocks modify_order remains blocked
+[PASS] IndStocks cancel_order remains blocked
+[PASS] IndStocks orders.py retains order-execution safety guard
+[PASS] No REST API calls performed
+[PASS] No WebSocket calls performed
+[PASS] No POST/PUT/PATCH/DELETE validation calls performed
+[PASS] No live order endpoint called
+
+BROKER CONTRACT
+BROKER=zerodha -> ZerodhaAdapter
+BROKER=indstocks -> IndStocksAdapter
+Unknown broker -> explicit failure
+Automatic broker fallback -> prohibited
+IndStocks order execution -> blocked
+
+LIVE VALIDATION
+Not performed. This validation intentionally does not require live credentials.
+
+FINAL STATUS: PASS
+
+END OF REPORT
