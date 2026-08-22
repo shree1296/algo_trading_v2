@@ -1,0 +1,263 @@
+
+================================================================================
+M3-13K — INDSTOCKS MARKET-DATA ADAPTER READINESS + IMPLEMENTATION CONTRACT AUDIT
+================================================================================
+UTC: 2026-08-17T08:37:38.863346+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+MODE: STATIC / READ-ONLY
+
+================================================================================
+M3-13K — SAFETY GATE
+================================================================================
+[PASS] INDSTOCKS_TRADING_ENABLED is disabled
+[PASS] backend_v2 found: C:\Users\Romala\algo_trading_v2\backend_v2
+
+================================================================================
+M3-13K — REQUIRED CURRENT SOURCE VALIDATION
+================================================================================
+[PASS] indstocks_adapter: AST valid
+[INFO] indstocks_adapter SHA256 prefix: 17b2c0991ec05e32
+[PASS] broker_adapter: AST valid
+[INFO] broker_adapter SHA256 prefix: ff4584994471f4f2
+[PASS] indstocks_websocket: AST valid
+[INFO] indstocks_websocket SHA256 prefix: c64cb0f4bd10b891
+[PASS] indstocks_market_data: AST valid
+[INFO] indstocks_market_data SHA256 prefix: 1920afe7437bb8ce
+[PASS] indstocks_client: AST valid
+[INFO] indstocks_client SHA256 prefix: 895bbe862ca7c147
+[PASS] indstocks_instruments: AST valid
+[INFO] indstocks_instruments SHA256 prefix: 36ecc48beba44536
+[PASS] market_feed: AST valid
+[INFO] market_feed SHA256 prefix: f5af0728f59833ae
+[PASS] tick_normalizer: AST valid
+[INFO] tick_normalizer SHA256 prefix: b746089e549e3f6b
+[PASS] event_bus: AST valid
+[INFO] event_bus SHA256 prefix: b1b01adaf5908bdd
+[PASS] registry: AST valid
+[INFO] registry SHA256 prefix: 508e448377920e4d
+
+================================================================================
+M3-13K — INDSTOCKS ORDER ADAPTER BOUNDARY
+================================================================================
+[PASS] Order boundary preserved: place_order, modify_order, cancel_order
+[PASS] IndStocksAdapter does not own market-data lifecycle.
+
+================================================================================
+M3-13K — INDSTOCKS WEBSOCKET IMPLEMENTATION READINESS
+================================================================================
+[INFO] Current INDstocksWebSocket methods:
+[INFO]   - connect_price_feed
+[INFO]   - parse_price_message
+[PASS] connect_price_feed() boundary exists.
+[PASS] parse_price_message() boundary exists.
+[INFO] Currently missing transport lifecycle methods: close, disconnect, reconnect, subscribe, unsubscribe, receive, receive_loop, heartbeat
+[FINDING] Current connect_price_feed() remains a controlled stub.
+
+================================================================================
+M3-13K — INDSTOCKS MARKET-DATA BOUNDARY
+================================================================================
+[PASS] ltp() exists.
+[PASS] full_quotes() exists.
+[PASS] market_depth() exists.
+[PASS] Market-data field evidence: ltp
+[PASS] Market-data field evidence: instrument
+[PASS] Market-data field evidence: oi
+[WARN] Market-data field evidence not directly found: bid
+[WARN] Market-data field evidence not directly found: ask
+[PASS] Market-data field evidence: depth
+[PASS] Market-data field evidence: quote
+
+================================================================================
+M3-13K — INDSTOCKS INSTRUMENT IDENTITY READINESS
+================================================================================
+[PASS] Instrument download boundary exists.
+[PASS] Instrument identity evidence: SECURITY_ID
+[PASS] Instrument identity evidence: TRADING_SYMBOL
+[PASS] Instrument identity evidence: EXPIRY_DATE
+[PASS] Instrument identity evidence: STRIKE_PRICE
+[PASS] Instrument identity evidence: OPTION_TYPE
+
+================================================================================
+M3-13K — CANONICAL TICK NORMALIZER READINESS
+================================================================================
+[PASS] TickNormalizer.normalize() exists.
+[PASS] Canonical field supported: ltp
+[PASS] Canonical field supported: last_price
+[PASS] Canonical field supported: timestamp
+[PASS] Canonical field supported: volume
+[PASS] Canonical field supported: oi
+[PASS] Canonical field supported: bid
+[PASS] Canonical field supported: ask
+[PASS] Canonical normalization remains outside broker-specific wire parsing.
+
+================================================================================
+M3-13K — EVENT BUS READINESS
+================================================================================
+[PASS] EventBus.publish() available.
+[PASS] EventBus.publish_threadsafe() available.
+[PASS] EventBus.subscribe() available.
+[PASS] EventBus.unsubscribe() available.
+[PASS] Market-data adapter will not own EventBus.
+[PASS] Layer 1 remains responsible for event publication.
+
+================================================================================
+M3-13K — LAYER-1 CONSUMPTION BOUNDARY
+================================================================================
+[PASS] Layer 1 consumes TickNormalizer.
+[PASS] Layer 1 EventBus boundary present.
+[PASS] Layer 1 remains free of direct IndStocks coupling.
+[PASS] Existing Zerodha transport remains isolated in current Layer 1 implementation.
+[INFO] Zerodha evidence: KiteTicker, KiteClient, KITE_API_KEY
+
+================================================================================
+M3-13K — BROKER REGISTRY BOUNDARY
+================================================================================
+[PASS] Registry contains IndStocks broker evidence.
+[PASS] Registry is inspected only; no registration is modified.
+
+================================================================================
+M3-13K — WRITE-PATH SAFETY
+================================================================================
+[FINDING] IndStocks client contains HTTP write-capable method evidence.
+[PASS] Write-capable methods are inspected statically only.
+[PASS] M3-13K will not execute client methods.
+
+================================================================================
+M3-13K — IMPLEMENTATION CONTRACT
+================================================================================
+[INFO] The following is the controlled implementation boundary derived from M3-13J.
+
+TARGET 1
+backend_v2/broker/market_data_adapter.py
+Purpose:
+  Define the broker-neutral market-data lifecycle contract.
+  connect() -> Establish broker-specific market-data transport
+  close() -> Close broker-specific market-data transport
+  reconnect() -> Restart broker-specific market-data transport
+  subscribe() -> Subscribe using broker-specific instrument representation
+  unsubscribe() -> Remove broker-specific instrument subscriptions
+  is_connected() -> Report transport connection state
+  health() -> Return transport health information
+  on_tick() -> Register canonical tick callback
+  on_error() -> Register transport/error callback
+
+TARGET 2
+backend_v2/broker/indstocks/
+Purpose:
+  Implement IndStocks-specific market-data transport behind the broker-neutral boundary.
+Responsibilities:
+  - transport ownership
+  - authentication
+  - connection lifecycle
+  - subscription semantics
+  - payload parsing
+  - instrument mapping
+  - canonical tick preparation
+
+TARGET 3
+backend_v2/layer1_market/tick_normalizer.py
+Action:
+  NO redesign required by this gate.
+
+TARGET 4
+backend_v2/layer1_market/market_feed.py
+Action:
+  NO direct IndStocks coupling.
+  Preserve current Zerodha implementation.
+
+TARGET 5
+backend_v2/broker/indstocks_adapter.py
+Action:
+  NO WebSocket lifecycle addition.
+  Remains account/order scoped.
+
+TARGET 6
+Layer 9
+Action:
+  NO modification in this workstream.
+[PASS] Implementation contract keeps market-data and order execution boundaries separate.
+
+================================================================================
+M3-13K — IMPLEMENTATION READINESS DECISION
+================================================================================
+[PASS] All architectural prerequisites required for controlled adapter implementation are present.
+[INFO] Non-blocking warnings: 2
+
+================================================================================
+M3-13K — PRODUCTION SOURCE IMMUTABILITY
+================================================================================
+[PASS] backend_v2\broker\indstocks_adapter.py unchanged
+[PASS] backend_v2\broker\adapter.py unchanged
+[PASS] backend_v2\broker\indstocks\websocket.py unchanged
+[PASS] backend_v2\broker\indstocks\market_data.py unchanged
+[PASS] backend_v2\broker\indstocks\client.py unchanged
+[PASS] backend_v2\broker\indstocks\instruments.py unchanged
+[PASS] backend_v2\layer1_market\market_feed.py unchanged
+[PASS] backend_v2\layer1_market\tick_normalizer.py unchanged
+[PASS] backend_v2\core\event_bus.py unchanged
+[PASS] backend_v2\broker\registry.py unchanged
+
+================================================================================
+M3-13K — FINAL SAFETY CONCLUSION
+================================================================================
+[PASS] No live WebSocket connection performed
+[PASS] No REST request performed
+[PASS] No authentication performed
+[PASS] No token loaded
+[PASS] No subscription performed
+[PASS] No unsubscribe performed
+[PASS] No reconnect performed
+[PASS] No order operation performed
+[PASS] No Layer 9 modification
+[PASS] No Zerodha modification
+[PASS] No production source modification
+
+================================================================================
+M3-13K — FINAL RESULT
+================================================================================
+STATUS: READY_FOR_CONTROLLED_IMPLEMENTATION
+[PASS] Repository is architecturally ready for controlled IndStocks market-data adapter implementation.
+
+NEXT STEP:
+Implement the separate market-data adapter.
+Do NOT modify Layer 9.
+Do NOT modify Zerodha.
+Do NOT directly couple Layer 1 to IndStocks.
+Do NOT invent unsupported transport behavior.
+
+================================================================================
+M3-13K — FINAL IMPLEMENTATION READINESS
+================================================================================
+STATUS: READY_FOR_CONTROLLED_IMPLEMENTATION
+
+BLOCKERS
+--------
+- NONE
+
+IMPLEMENTATION TASKS
+--------------------
+- Establish actual IndStocks transport ownership and implement only the lifecycle operations supported by the real transport.
+- Replace the controlled connect_price_feed() stub only after the actual supported transport dependency has been verified.
+
+ARCHITECTURAL DECISIONS
+-----------------------
+- IndStocksAdapter remains account/order scoped.
+- Market-data transport gets a separate adapter boundary.
+- Layer 1 remains broker-neutral at the consumption boundary.
+- TickNormalizer remains the canonical normalization boundary.
+- EventBus remains outside broker transport ownership.
+- Layer 9 remains outside this workstream.
+- Zerodha implementation remains untouched.
+
+SAFETY
+- No live WebSocket.
+- No REST request.
+- No authentication.
+- No credentials/token loading.
+- No subscription.
+- No unsubscribe.
+- No reconnect.
+- No order execution.
+- No production source modification.
+- No Layer 9 modification.
+- No Zerodha modification.

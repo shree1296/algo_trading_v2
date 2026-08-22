@@ -1,0 +1,42 @@
+================================================================================
+INDSTOCKS M3-08 WEBSOCKET PARSER INTEGRATION VALIDATION
+================================================================================
+UTC: 2026-08-17T07:37:42.418113+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+STATUS: FAIL
+
+SAFETY
+- No live WebSocket connection
+- No REST calls
+- No authentication
+- No order execution
+- No trading activation
+- No credentials printed
+- No Layer 9 modifications
+- No Zerodha modifications
+
+VALIDATED
+- Production WebSocket AST
+- Price-feed endpoint
+- Order-update endpoint absence
+- connect_price_feed()
+- parse_price_message()
+- Direct parser ownership
+- Double JSON decoding
+- Bytes input
+- Single JSON object
+- Already-decoded dict
+- LTP payload
+- Quote payload
+- Heartbeat rejection
+- Malformed frame rejection
+- Scalar rejection
+- Missing-data rejection
+
+ERROR
+ValidationFailure: Could not import INDstocksWebSocket: SyntaxError: from __future__ imports must occur at the beginning of the file (websocket.py, line 18)
+
+LIVE VALIDATION
+NOT PERFORMED.
+
+END OF REPORT

@@ -1,23 +1,28 @@
 """
-ROMALA AI Trading — INDstocks Broker Adapter.
+Indstocks broker integration boundary.
 
-P3-5.2B foundation only.
+PHASE 1 STATUS:
+    Architecture and offline-safe lifecycle only.
 
-No Layer 9 integration is performed here.
+NOT ENABLED:
+    - REST requests
+    - WebSocket connections
+    - External subscriptions
+    - Order execution
 """
 
-from .client import INDstocksClient
-from .auth import INDstocksAuth
-from .market_data import INDstocksMarketData
-from .portfolio import INDstocksPortfolio
-from .instruments import INDstocksInstruments
-from .orders import INDstocksOrders
+from backend_v2.broker.indstocks.adapter import IndstocksBrokerAdapter
+from backend_v2.broker.indstocks.auth import IndstocksAuth
+from backend_v2.broker.indstocks.client import IndstocksClient
+from backend_v2.broker.indstocks.config import IndstocksConfig
+from backend_v2.broker.indstocks.market_data import IndstocksMarketData
+from backend_v2.broker.indstocks.websocket import IndstocksWebSocket
 
 __all__ = [
-    "INDstocksClient",
-    "INDstocksAuth",
-    "INDstocksMarketData",
-    "INDstocksPortfolio",
-    "INDstocksInstruments",
-    "INDstocksOrders",
+    "IndstocksBrokerAdapter",
+    "IndstocksAuth",
+    "IndstocksClient",
+    "IndstocksConfig",
+    "IndstocksMarketData",
+    "IndstocksWebSocket",
 ]

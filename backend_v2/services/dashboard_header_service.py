@@ -11,6 +11,7 @@ The router only calls:
 """
 
 from __future__ import annotations
+from backend_v2.broker.indstocks_resolver import get_indstocks_broker
 
 import logging
 import os

@@ -1,2 +1,0 @@
-﻿frontend/src\shared\components\widget\index.ts
-frontend/src\shared\components\StateOverlay.tsx

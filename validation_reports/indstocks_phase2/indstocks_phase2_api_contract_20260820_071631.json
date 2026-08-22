@@ -1,0 +1,43 @@
+{
+  "script": "M3_36R10A25_INDSTOCKS_PHASE2_API_CONTRACT_DIAGNOSTIC",
+  "generated_at_utc": "2026-08-20T07:16:31.590114+00:00",
+  "diagnostic": {
+    "request_method": "GET",
+    "request_count": 1,
+    "maximum_request_count": 1,
+    "endpoint": "https://api.indstocks.com/market/instruments",
+    "success": false,
+    "http_status": 400,
+    "response_headers": {
+      "Date": "Thu, 20 Aug 2026 07:19:11 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "Content-Length": "82",
+      "Connection": "keep-alive",
+      "Server": "cloudflare",
+      "x-kong-upstream-latency": "2",
+      "x-kong-proxy-latency": "0",
+      "via": "1.1 kong/3.9.3",
+      "x-kong-request-id": "80145b0340ae83202fb5ac6969368d08",
+      "cf-cache-status": "DYNAMIC",
+      "set-cookie": "__cf_bm=.ytk1Sl.BzF0sb9ulhCD.tkvn15dT6zG.9FiNI.IKbE-1787210351.7168937-1.0.1.1-ajtfotJPetxGE5RYyT5FJwf2qIGqzB7LHO88GuUE59fJOLT4.F9twU5gNptrFVjiElTTO3iWxwPB8.VTLY9IHRMwEKXv_vFuSvcJ3z2EwxOm6kw.r8CD0k5NWljJ7DmT; HttpOnly; SameSite=None; Secure; Path=/; Domain=indstocks.com; Expires=Thu, 20 Aug 2026 07:49:11 GMT",
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+      "X-Content-Type-Options": "nosniff",
+      "CF-RAY": "a2dfa0da3b65480b-BOM",
+      "alt-svc": "h3=\":443\"; ma=86400"
+    },
+    "payload": {
+      "content_type": "application/json; charset=utf-8",
+      "classification": "JSON",
+      "payload_bytes": 82,
+      "payload_preview": "{\"message\":\"authorization not sent in request. Please try again.\",\"success\":false}",
+      "json_analysis": {
+        "json_parse_success": true,
+        "top_level_type": "dict",
+        "top_level_keys": [
+          "message",
+          "success"
+        ]
+      }
+    }
+  }
+}

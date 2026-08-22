@@ -1,0 +1,80 @@
+================================================================================
+INDSTOCKS M3-03 REST MARKET DATA REPAIR REPORT
+================================================================================
+UTC: 2026-08-17T07:08:33.998105+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+
+OBJECTIVE
+Repair the M3 REST market-data implementation using AST-proven
+source locations without rewriting unknown repository code.
+
+SAFETY
+- No live API calls
+- No authentication
+- No WebSocket calls
+- No order execution
+- No POST/PUT/PATCH/DELETE
+- No Layer 9 modifications
+- No Zerodha modifications
+
+TARGET
+backend_v2/broker/indstocks/market_data.py
+
+CENTRAL CLIENT
+backend_v2/broker/indstocks/client.py
+
+METHODS INSPECTED
+- full_quotes()
+- ltp()
+- market_depth()
+
+IMPLEMENTATION
+- AST-based method discovery
+- AST-based _codes() discovery
+- Explicit scrip-code validation
+- Maximum batch size: 1000
+- Supported segments:
+  NSE
+  BSE
+  NFO
+  BFO
+  NIDX
+  BIDX
+- Existing market-data request structure preserved
+- Central API-Version/Authorization contract preserved
+
+VALIDATION
+- Initial AST: PASS
+- Method discovery: PASS
+- HTTP safety: PASS
+- Trading safety: PASS
+- Final AST: PASS
+- Post-write AST: PASS
+- Post-write HTTP safety: PASS
+
+BACKUP
+C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\market_data.py.m3_rest_repair_backup_20260817_123833
+
+LIVE VALIDATION
+NOT PERFORMED.
+
+TOKEN VALIDATION
+NOT PERFORMED.
+
+ORDER VALIDATION
+NOT PERFORMED.
+
+WEBSOCKET VALIDATION
+NOT PERFORMED.
+
+STATUS
+PATCHED — TARGETED TESTING REQUIRED
+
+NEXT
+Run the targeted M3 REST market-data test/validation script.
+Do not enable IndStocks trading.
+Do not make live API calls.
+Do not start WebSocket integration.
+Do not commit until targeted validation passes.
+
+END OF REPORT

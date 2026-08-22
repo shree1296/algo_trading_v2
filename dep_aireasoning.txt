@@ -1,2 +1,0 @@
-﻿backend_v2\api\ai_reasoning_router.py
-backend_v2\core\application.py

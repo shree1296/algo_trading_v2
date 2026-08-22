@@ -1,0 +1,33 @@
+================================================================================
+M3-13C — INDSTOCKS CURRENT WEBSOCKET TRANSPORT OWNERSHIP AUDIT
+================================================================================
+UTC: 2026-08-17T08:26:59.752074+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+
+STATUS: PASS
+
+CLASSIFICATION:
+TRANSPORT_REQUIRES_DEEPER_REVIEW
+
+SAFETY
+- No live WebSocket
+- No REST
+- No authentication
+- No token loading
+- No subscription
+- No unsubscribe
+- No order execution
+- No trading activation
+- No production source modification
+- No Layer 9 modification
+- No Zerodha modification
+
+PURPOSE
+Identify whether current backend_v2 contains a broker-neutral WebSocket
+transport that can safely support IndStocks.
+
+IMPORTANT
+Historical/source-dump transport was not treated as current implementation.
+
+NEXT
+Use the classification to determine whether M3-13D implementation may proceed.

@@ -1,3 +1,4 @@
+from __future__ import annotations
 import logging
 logger = logging.getLogger(__name__)
 """Live production-pipeline verifier for backend_v2.
@@ -7,7 +8,6 @@ running backend_v2 instance through the same runtime/debug/API/websocket surface
 used by Dashboard V2 and reports what is actually wired and live.
 """
 
-from __future__ import annotations
 
 import argparse
 import base64

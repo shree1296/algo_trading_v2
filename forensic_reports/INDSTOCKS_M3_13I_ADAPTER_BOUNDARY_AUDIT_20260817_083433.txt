@@ -1,0 +1,189 @@
+
+================================================================================
+M3-13I — INDSTOCKS ADAPTER BOUNDARY AUDIT
+================================================================================
+UTC: 2026-08-17T08:34:33.386497+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+
+================================================================================
+M3-13I — SAFETY
+================================================================================
+[PASS] INDSTOCKS_TRADING_ENABLED is disabled
+[PASS] Found: indstocks_adapter: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks_adapter.py
+[PASS] Found: broker_adapter: C:\Users\Romala\algo_trading_v2\backend_v2\broker\adapter.py
+[PASS] Found: indstocks_websocket: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\websocket.py
+[PASS] Found: indstocks_market_data: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\market_data.py
+[PASS] Found: indstocks_client: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\client.py
+[PASS] Found: indstocks_instruments: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\instruments.py
+[PASS] Found: market_feed: C:\Users\Romala\algo_trading_v2\backend_v2\layer1_market\market_feed.py
+[PASS] Found: tick_normalizer: C:\Users\Romala\algo_trading_v2\backend_v2\layer1_market\tick_normalizer.py
+[PASS] Found: event_bus: C:\Users\Romala\algo_trading_v2\backend_v2\core\event_bus.py
+[PASS] Found: registry: C:\Users\Romala\algo_trading_v2\backend_v2\broker\registry.py
+
+================================================================================
+M3-13I — EXISTING INDSTOCKS ADAPTER
+================================================================================
+[PASS] indstocks_adapter.py AST valid
+[INFO] SHA256 prefix: 17b2c0991ec05e32
+[INFO] Class discovered: IndStocksAdapter
+[INFO] IndStocksAdapter methods:
+[INFO]   - __init__
+[INFO]   - get_profile
+[INFO]   - get_margins
+[INFO]   - get_positions
+[INFO]   - get_holdings
+[INFO]   - get_orders
+[INFO]   - get_order_history
+[INFO]   - get_trades
+[INFO]   - place_order
+[INFO]   - modify_order
+[INFO]   - cancel_order
+[PASS] Order responsibility present: cancel_order, modify_order, place_order
+[PASS] Account/broker responsibility present: get_holdings, get_margins, get_order_history, get_orders, get_positions, get_profile, get_trades
+[PASS] Existing IndStocksAdapter does not directly own market-data/WebSocket lifecycle methods.
+[INFO] __init__() line 37
+[INFO]   relevant calls: INDstocksClient, INDstocksMarketData, INDstocksOrders
+[INFO] get_profile() line 67
+[INFO] get_margins() line 78
+[INFO] get_positions() line 90
+[INFO] get_holdings() line 102
+[INFO] get_orders() line 114
+[INFO] get_order_history() line 126
+[INFO] get_trades() line 141
+[INFO] place_order() line 153
+[INFO] modify_order() line 164
+[INFO] cancel_order() line 172
+
+================================================================================
+M3-13I — BROKER-NEUTRAL ADAPTER CONTRACT
+================================================================================
+[PASS] broker/adapter.py AST valid
+[INFO] Class: BrokerAdapter
+[INFO]   methods: get_profile, get_margins, get_positions, get_holdings, get_orders, get_order_history, get_trades, place_order, modify_order, cancel_order, orders, positions, holdings, margins, profile, order_history, trades, broker_name
+
+================================================================================
+M3-13I — INDSTOCKS MARKET-DATA BOUNDARY
+================================================================================
+[PASS] market_data.py AST valid
+[PASS] ltp() exists
+[INFO]   line: 195
+[INFO]   calls: self._codes, self.client.get
+[PASS] full_quotes() exists
+[INFO]   line: 182
+[INFO]   calls: self._codes, self.client.get
+[PASS] market_depth() exists
+[INFO]   line: 208
+[INFO]   calls: self._codes, self.client.get
+
+================================================================================
+M3-13I — INDSTOCKS WEBSOCKET BOUNDARY
+================================================================================
+[PASS] websocket.py AST valid
+[INFO] Methods: connect_price_feed, parse_price_message
+[PASS] connect_price_feed() exists
+[PASS] parse_price_message() exists
+[INFO] Missing direct lifecycle methods: connect, close, disconnect, reconnect, subscribe, unsubscribe, receive, receive_loop, heartbeat
+
+================================================================================
+M3-13I — LAYER-1 BOUNDARY PROTECTION
+================================================================================
+[PASS] market_feed.py AST valid
+[PASS] Layer-1 market_feed.py has no explicit IndStocks coupling.
+[PASS] Existing Zerodha transport ownership preserved: KiteTicker, KiteClient, KITE_API_KEY
+
+================================================================================
+M3-13I — CANONICAL MARKET-DATA BOUNDARIES
+================================================================================
+[PASS] TickNormalizer AST valid
+[PASS] Canonical field evidence: ltp
+[PASS] Canonical field evidence: last_price
+[PASS] Canonical field evidence: timestamp
+[PASS] Canonical field evidence: volume
+[PASS] Canonical field evidence: oi
+[PASS] Canonical field evidence: bid
+[PASS] Canonical field evidence: ask
+[PASS] EventBus AST valid
+[PASS] EventBus method evidence: publish
+[PASS] EventBus method evidence: publish_threadsafe
+[PASS] EventBus method evidence: subscribe
+[PASS] EventBus method evidence: unsubscribe
+
+================================================================================
+M3-13I — WRITE-PATH SAFETY AUDIT
+================================================================================
+[PASS] client.py AST valid
+[FINDING] HTTP write-capable client methods exist: requests.post
+[INFO] These methods were inspected statically only.
+
+================================================================================
+M3-13I — ADAPTER BOUNDARY DECISION
+================================================================================
+[PASS] Existing IndStocksAdapter remains primarily broker/account/order scoped.
+[FINDING] IndStocksWebSocket still lacks direct transport lifecycle ownership: connect, close, disconnect, reconnect, subscribe, unsubscribe, receive, receive_loop, heartbeat
+[PASS] Layer-1 remains isolated from direct IndStocks implementation.
+
+================================================================================
+M3-13I — PRODUCTION SOURCE IMMUTABILITY
+================================================================================
+[PASS] backend_v2/broker/indstocks_adapter.py unchanged
+[PASS] backend_v2/broker/adapter.py unchanged
+[PASS] backend_v2/broker/indstocks/websocket.py unchanged
+[PASS] backend_v2/broker/indstocks/market_data.py unchanged
+[PASS] backend_v2/broker/indstocks/client.py unchanged
+[PASS] backend_v2/broker/indstocks/instruments.py unchanged
+[PASS] backend_v2/layer1_market/market_feed.py unchanged
+[PASS] backend_v2/layer1_market/tick_normalizer.py unchanged
+[PASS] backend_v2/core/event_bus.py unchanged
+[PASS] backend_v2/broker/registry.py unchanged
+
+================================================================================
+M3-13I — SAFETY CONCLUSION
+================================================================================
+[PASS] No live WebSocket connection performed
+[PASS] No REST request performed
+[PASS] No authentication performed
+[PASS] No token loaded
+[PASS] No subscription performed
+[PASS] No unsubscribe performed
+[PASS] No reconnect performed
+[PASS] No order operation performed
+[PASS] No Layer 9 modification
+[PASS] No Zerodha modification
+[PASS] No production source modification
+
+================================================================================
+M3-13I — FINAL ARCHITECTURAL CONCLUSION
+================================================================================
+STATUS: SEPARATE_MARKET_DATA_ADAPTER_BOUNDARY_REQUIRED
+[PASS] Existing IndStocksAdapter is not being misused as the WebSocket transport owner.
+[PASS] Layer-1 broker boundary remains protected.
+
+NEXT SCRIPT:
+b5_m3_13j_market_data_adapter_interface_design_audit.py
+
+IMPORTANT:
+M3-13J must be design/static validation only.
+
+================================================================================
+M3-13I — FINAL RESULT
+================================================================================
+STATUS: SEPARATE_MARKET_DATA_ADAPTER_BOUNDARY_REQUIRED
+
+SAFETY
+- No live WebSocket
+- No REST request
+- No authentication
+- No token loading
+- No subscription
+- No unsubscribe
+- No reconnect
+- No order execution
+- No production source modification
+- No Layer 9 modification
+- No Zerodha modification
+
+IMPLEMENTATION GATE
+[DECISION] Existing IndStocksAdapter should remain broker/order/account scoped.
+[DECISION] Do not add WebSocket lifecycle directly to IndStocksAdapter.
+[DECISION] A separate market-data transport adapter boundary should be designed.
+[NEXT] Perform non-network adapter interface design review before implementation.

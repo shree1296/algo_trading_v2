@@ -1,109 +1,197 @@
-"""
-INDstocks authenticated REST client.
-
-P3-5.2B:
-- Defines the HTTP boundary.
-- Reads token only when instantiated.
-- No API request is performed during import.
-"""
-
 from __future__ import annotations
 
-import os
-from typing import Any
+import threading
+from typing import Any, Dict, Iterable, Optional, Set
 
-import requests
+from backend_v2.broker.indstocks.auth import IndstocksAuth
+from backend_v2.broker.indstocks.config import IndstocksConfig
 
 
-class INDstocksClient:
+class IndstocksClient:
     """
-    Shared authenticated HTTP client for INDstocks.
+    Offline-safe Indstocks client boundary.
 
     IMPORTANT:
-    This class does not perform network I/O during construction.
-    """
+    Phase 1 deliberately performs NO external operations.
 
-    BASE_URL = "https://api.indstocks.com"
+    No REST transport is created.
+    No HTTP request is sent.
+    No WebSocket is opened.
+    No provider subscription is created.
+    No order execution is possible.
+    """
 
     def __init__(
         self,
-        access_token: str | None = None,
-        timeout: float = 15.0,
+        config: Optional[IndstocksConfig] = None,
     ) -> None:
 
-        self.access_token = (
-            access_token
-            or os.getenv("INDSTOCKS_ACCESS_TOKEN")
+        self.config = (
+            config
+            if config is not None
+            else IndstocksConfig()
         )
 
-        self.timeout = timeout
+        self.auth = IndstocksAuth(
+            self.config
+        )
 
-        if not self.access_token:
-            raise RuntimeError(
-                "INDSTOCKS_ACCESS_TOKEN is not configured."
-            )
+        self._state_lock = threading.RLock()
+
+        self._connected = False
+        self._running = False
+
+        self._subscriptions: Set[Any] = set()
 
     @property
-    def headers(self) -> dict[str, str]:
+    def broker_name(self) -> str:
 
-        return {
-            "Authorization": self.access_token,
-            "Accept": "application/json",
-        }
+        return self.config.broker_name
 
-    def get(
+    @property
+    def connected(self) -> bool:
+
+        with self._state_lock:
+            return self._connected
+
+    @property
+    def running(self) -> bool:
+
+        with self._state_lock:
+            return self._running
+
+    @property
+    def subscriptions(self) -> Set[Any]:
+
+        with self._state_lock:
+            return set(
+                self._subscriptions
+            )
+
+    def connect(self) -> bool:
+        """
+        Local lifecycle transition only.
+
+        This method intentionally does not contact
+        the Indstocks API.
+        """
+
+        with self._state_lock:
+
+            if self._connected:
+                return True
+
+            self._connected = True
+
+            return True
+
+    def disconnect(self) -> bool:
+        """
+        Local lifecycle transition only.
+
+        Idempotent.
+        """
+
+        with self._state_lock:
+
+            self._running = False
+            self._connected = False
+
+            return True
+
+    def start(self) -> bool:
+        """
+        Local lifecycle transition only.
+
+        Idempotent.
+        """
+
+        with self._state_lock:
+
+            if not self._connected:
+                self._connected = True
+
+            self._running = True
+
+            return True
+
+    def stop(self) -> bool:
+        """
+        Local lifecycle transition only.
+
+        Idempotent.
+        """
+
+        with self._state_lock:
+
+            self._running = False
+
+            return True
+
+    def subscribe(
         self,
-        path: str,
-        *,
-        params: dict[str, Any] | None = None,
-    ) -> Any:
+        instruments: Iterable[Any],
+    ) -> bool:
+        """
+        Store local subscription intent only.
 
-        response = requests.get(
-            f"{self.BASE_URL}{path}",
-            headers=self.headers,
-            params=params,
-            timeout=self.timeout,
-        )
+        No external subscription request occurs.
+        """
 
-        response.raise_for_status()
+        with self._state_lock:
 
-        return response.json()
+            for instrument in instruments:
+                self._subscriptions.add(
+                    instrument
+                )
 
-    def get_raw(
+            return True
+
+    def unsubscribe(
         self,
-        path: str,
-        *,
-        params: dict[str, Any] | None = None,
-    ) -> bytes:
+        instruments: Iterable[Any],
+    ) -> bool:
+        """
+        Remove local subscription intent only.
 
-        response = requests.get(
-            f"{self.BASE_URL}{path}",
-            headers=self.headers,
-            params=params,
-            timeout=self.timeout,
-        )
+        No external unsubscribe request occurs.
+        """
 
-        response.raise_for_status()
+        with self._state_lock:
 
-        return response.content
+            for instrument in instruments:
+                self._subscriptions.discard(
+                    instrument
+                )
 
-    def post(
-        self,
-        path: str,
-        *,
-        payload: dict[str, Any],
-    ) -> Any:
+            return True
 
-        response = requests.post(
-            f"{self.BASE_URL}{path}",
-            headers={
-                **self.headers,
-                "Content-Type": "application/json",
-            },
-            json=payload,
-            timeout=self.timeout,
-        )
+    def clear_subscriptions(self) -> bool:
 
-        response.raise_for_status()
+        with self._state_lock:
 
-        return response.json()
+            self._subscriptions.clear()
+
+            return True
+
+    def get_health(self) -> Dict[str, Any]:
+
+        with self._state_lock:
+
+            return {
+                "broker_name": self.broker_name,
+                "phase": 1,
+                "connected": self._connected,
+                "running": self._running,
+                "subscription_count": len(
+                    self._subscriptions
+                ),
+                "network_enabled": False,
+                "websocket_enabled": False,
+                "orders_enabled": False,
+                "external_requests": 0,
+            }
+
+# Compatibility alias for existing broker integration imports.
+# Do not instantiate a second client implementation here.
+INDstocksClient = IndstocksClient

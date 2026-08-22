@@ -1,0 +1,33 @@
+INDSTOCKS M3-06 WEBSOCKET MOCK/STATIC VALIDATION
+================================================================================
+ROOT: C:\Users\Romala\algo_trading_v2
+STATUS: PASS
+
+SAFETY
+- No live WebSocket connection
+- No REST calls
+- No authentication
+- No order execution
+- No POST/PUT/PATCH/DELETE
+- No credentials printed
+- No tokens printed
+- No Layer 9 modifications
+- No Zerodha modifications
+
+VALIDATION
+- Trading disabled
+- Required files present
+- AST validation PASS
+- Price WebSocket implementation present
+- Price endpoint preserved
+- Order-update endpoint absent
+- HTTP/trading safety PASS
+- Security-ID token contract validated
+- Response handling statically validated
+- connect_price_feed() safely scoped
+- No network activity performed
+
+LIVE VALIDATION
+NOT PERFORMED.
+
+END OF REPORT

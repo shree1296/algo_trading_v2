@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 logger = logging.getLogger(__name__)
 """Broker connection status endpoint for the dashboard.
@@ -16,7 +18,6 @@ Aggregates:
 - Rate Limiter metrics
 """
 
-from __future__ import annotations
 
 from datetime import datetime, timezone
 from typing import Any

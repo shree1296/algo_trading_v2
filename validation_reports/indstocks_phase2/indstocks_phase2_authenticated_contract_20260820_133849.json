@@ -1,0 +1,43 @@
+{
+  "script": "M3_37R10A25_INDSTOCKS_PHASE2_AUTHENTICATED_CONTRACT_CONFIRMATION",
+  "timestamp_utc": "2026-08-20T08:08:49.142189Z",
+  "safety": {
+    "production_modification": false,
+    "websocket": false,
+    "subscriptions": false,
+    "orders": false,
+    "layer1_import": false,
+    "layer9_import": false,
+    "max_http_requests": 1,
+    "http_method": "GET"
+  },
+  "request": {
+    "configured": {
+      "instruments_url": "https://api.indstocks.com/market/instruments",
+      "source": "",
+      "auth_header_name": "Authorization",
+      "auth_prefix_configured": false,
+      "access_token_configured": false
+    }
+  },
+  "response": {},
+  "payload_analysis": {},
+  "integrity": {
+    "before": {
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c268c276937ba32267c9cf70abc3e680eba22c33e04e261805a",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833aed4e4cd9d31cf431e2a6e6ce167621e069e0103e7f34bef16",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e93961b883daa5336b4f9217d4a7069b65aaef3d3f9c7a927d",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b3d4b359af19e9d6f020724d36108f284b29d2c36f42a50bd",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "61acfed56b4341ddb487e15d47536f72a6c0108f8fb396e6a8d80b728c19aadc",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "cd9458938200e1567e17f6f64b2a5486b43fcc7a07db208320c75672f93f2d05",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd531f55b9ba21abb035704f37199a15ced8175149ae1355653",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks": "7e425b7528c968f532e7812819fdf3f3810491b3d8da5a825914e0afbd308f13"
+    }
+  },
+  "final_status": "FAILED_CONFIGURATION",
+  "summary": {
+    "passes": 21,
+    "warnings": 0,
+    "failures": 2
+  }
+}

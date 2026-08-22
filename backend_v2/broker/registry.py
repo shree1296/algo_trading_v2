@@ -1,117 +1,94 @@
-
 """
-M2 Broker Registry / Factory.
+Central Broker Registry.
 
-Broker resolution is explicit.
+RUNTIME POLICY
+==============
 
-Rules:
-    BROKER=zerodha   -> ZerodhaAdapter
-    BROKER=indstocks -> IndStocksAdapter
-    unknown value   -> explicit failure
+This runtime is currently IndStocks-only.
 
-There is NO automatic fallback.
+Allowed runtime broker:
+
+    indstocks
+
+Zerodha implementations may remain in the repository for
+historical/testing purposes, but they MUST NOT be resolved
+through this registry.
+
+Architecture:
+
+    Market Data  -> IndStocks
+    Execution    -> IndStocks
+    Portfolio    -> IndStocks
+    Capital      -> IndStocks
 """
 
 from __future__ import annotations
 
 import os
-from typing import Any, Callable
+from typing import Any
 
-from backend_v2.broker.adapter import BrokerAdapter
-from backend_v2.broker.zerodha_adapter import ZerodhaAdapter
 from backend_v2.broker.indstocks_adapter import IndStocksAdapter
 
 
-class UnknownBrokerError(ValueError):
-    """Raised when BROKER is not registered."""
+class UnknownBrokerError(RuntimeError):
+    """Raised when an unsupported broker is requested."""
 
 
 class BrokerRegistry:
     """
-    Explicit broker registry.
+    Central runtime broker registry.
 
-    No automatic fallback is performed.
+    Only IndStocks is available at runtime.
     """
 
-    _factories: dict[str, Callable[..., BrokerAdapter]] = {
-        "zerodha": ZerodhaAdapter,
+    _BROKERS = {
         "indstocks": IndStocksAdapter,
     }
 
     @classmethod
-    def register(
+    def get(
         cls,
-        name: str,
-        factory: Callable[..., BrokerAdapter],
-    ) -> None:
-        normalized = str(name).strip().lower()
+        broker_name: str | None = None,
+    ) -> Any:
 
-        if not normalized:
-            raise ValueError(
-                "Broker name cannot be empty."
-            )
-
-        if normalized in cls._factories:
-            raise ValueError(
-                f"Broker '{normalized}' is already registered."
-            )
-
-        cls._factories[normalized] = factory
-
-    @classmethod
-    def supported_brokers(cls) -> tuple[str, ...]:
-        return tuple(sorted(cls._factories))
-
-    @classmethod
-    def resolve_name(
-        cls,
-        value: str | None = None,
-    ) -> str:
-        broker = (
-            value
-            if value is not None
-            else os.getenv("BROKER", "zerodha")
+        requested = (
+            broker_name
+            or os.getenv("ACTIVE_BROKER")
+            or os.getenv("BROKER")
+            or os.getenv("DEFAULT_BROKER")
+            or "indstocks"
         )
 
-        broker = str(broker).strip().lower()
+        normalized = str(
+            requested
+        ).strip().lower()
 
-        if broker not in cls._factories:
+        # ---------------------------------------------------------------------
+        # HARD RUNTIME POLICY
+        # ---------------------------------------------------------------------
+
+        if normalized != "indstocks":
+
             raise UnknownBrokerError(
-                f"Unknown broker '{broker}'. "
-                f"Supported brokers: "
-                f"{', '.join(cls.supported_brokers())}. "
-                f"No broker fallback is performed."
+                "Broker runtime policy violation: "
+                f"requested={normalized!r}. "
+                "Only 'indstocks' is enabled."
             )
 
-        return broker
+        adapter_class = cls._BROKERS["indstocks"]
 
-    @classmethod
-    def create(
-        cls,
-        broker: str | None = None,
-        **kwargs: Any,
-    ) -> BrokerAdapter:
-        name = cls.resolve_name(broker)
-
-        adapter = cls._factories[name](**kwargs)
-
-        if not isinstance(adapter, BrokerAdapter):
-            raise TypeError(
-                f"Broker factory '{name}' returned "
-                f"{type(adapter).__name__}, not BrokerAdapter."
-            )
-
-        return adapter
+        return adapter_class()
 
 
 def get_broker(
-    broker: str | None = None,
-    **kwargs: Any,
-) -> BrokerAdapter:
+    broker_name: str | None = None,
+) -> Any:
     """
-    Canonical application-level broker factory.
+    Resolve the active runtime broker.
+
+    The runtime policy permits IndStocks only.
     """
-    return BrokerRegistry.create(
-        broker=broker,
-        **kwargs,
+
+    return BrokerRegistry.get(
+        broker_name
     )

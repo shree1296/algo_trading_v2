@@ -1,8 +1,0 @@
-﻿frontend/src\shared\services\dashboardApi.ts
-frontend/src\shared\providers\MarketStreamProvider.tsx
-frontend/src\shared\hooks\useStaleDetection.ts
-frontend/src\shared\hooks\useMarketStream.ts
-frontend/src\shared\hooks\useConnectionState.ts
-frontend/src\shared\components\widget\WidgetContainer.tsx
-frontend/src\shared\components\widget\WidgetBody.tsx
-frontend/src\shared\components\widget\ConnectionStateOverlay.tsx

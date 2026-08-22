@@ -1,0 +1,32 @@
+{
+  "validator": "INDSTOCKS_PHASE_B_FINAL",
+  "timestamp": "2026-08-21T12:13:53.978630",
+  "project_root": "C:\\Users\\Romala\\algo_trading_v2",
+  "api_base_url": "https://api.indstocks.com",
+  "endpoint": "/user/profile",
+  "http_requests": 1,
+  "http_status": 200,
+  "probe_attempted": true,
+  "probe_success": true,
+  "passes": 45,
+  "warnings": 0,
+  "failures": 0,
+  "pre_validation_hashes": {
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c26",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833ae",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e9",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "b8be51ae85f83503",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "3948573bfa41eabb",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd5"
+  },
+  "post_validation_hashes": {
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c26",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833ae",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e9",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "b8be51ae85f83503",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "3948573bfa41eabb",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd5"
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "script": "INDSTOCKS_PHASE_B_FINAL_COMPLETE",
+  "timestamp": "2026-08-21T11:29:53.616679",
+  "project_root": "C:\\Users\\Romala\\algo_trading_v2",
+  "backend_root": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2",
+  "official_api": {
+    "base_url": "https://api.indstocks.com",
+    "readonly_endpoint": "/funds",
+    "final_probe_url": "https://api.indstocks.com/funds"
+  },
+  "configuration": {
+    "configuration_imported": true,
+    "access_token_present": true,
+    "access_token_length": 264,
+    "auth_header_name": "Authorization",
+    "auth_prefix": ""
+  },
+  "readonly_probe": {
+    "enabled": true,
+    "executed": true,
+    "url": "https://api.indstocks.com/funds",
+    "method": "GET",
+    "status": 401,
+    "response_bytes": 90,
+    "error": null
+  },
+  "execution_safety": {
+    "actual_http_requests": 1,
+    "http_methods_used": [
+      "GET"
+    ],
+    "http_within_limit": true,
+    "only_allowed_methods": true
+  },
+  "integrity": {
+    "before": {
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c26",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833ae",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e9",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "2d3043dfa5211082",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "d4856d4c6b91e88b",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd5"
+    },
+    "after": {
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c26",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833ae",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e9",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "2d3043dfa5211082",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "d4856d4c6b91e88b",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd5"
+    },
+    "unchanged": true
+  },
+  "phase_b": {
+    "fully_completed": false,
+    "completion_requirements": {
+      "no_failures": false,
+      "probe_enabled": true,
+      "probe_executed": true,
+      "method_is_get": true,
+      "probe_successful": false,
+      "exactly_one_http_request": true,
+      "integrity_unchanged": true
+    }
+  },
+  "summary": {
+    "passes": 53,
+    "warnings": 0,
+    "failures": 1
+  },
+  "results": [
+    {
+      "status": "INFO",
+      "message": "PROJECT_ROOT: C:\\Users\\Romala\\algo_trading_v2"
+    },
+    {
+      "status": "INFO",
+      "message": "BACKEND_ROOT: C:\\Users\\Romala\\algo_trading_v2\\backend_v2"
+    },
+    {
+      "status": "INFO",
+      "message": "Checking required path: C:\\Users\\Romala\\algo_trading_v2"
+    },
+    {
+      "status": "PASS",
+      "message": "Required path found: C:\\Users\\Romala\\algo_trading_v2"
+    },
+    {
+      "status": "INFO",
+      "message": "Checking required path: C:\\Users\\Romala\\algo_trading_v2\\backend_v2"
+    },
+    {
+      "status": "PASS",
+      "message": "Required path found: C:\\Users\\Romala\\algo_trading_v2\\backend_v2"
+    },
+    {
+      "status": "INFO",
+      "message": "Checking required path: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker"
+    },
+    {
+      "status": "PASS",
+      "message": "Required path found: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker"
+    },
+    {
+      "status": "INFO",
+      "message": "Checking required path: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks"
+    },
+    {
+      "status": "PASS",
+      "message": "Required path found: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks"
+    },
+    {
+      "status": "PASS",
+      "message": "Production source modification disabled by validator design"
+    },
+    {
+      "status": "PASS",
+      "message": "Layer 1 import disabled by validator design"
+    },
+    {
+      "status": "PASS",
+      "message": "Layer 9 execution import disabled by validator design"
+    },
+    {
+      "status": "PASS",
+      "message": "WebSocket operations disabled by validator design"
+    },
+    {
+      "status": "PASS",
+      "message": "Subscription operations disabled by validator design"
+    },
+    {
+      "status": "PASS",
+      "message": "Order operations disabled by validator design"
+    },
+    {
+      "status": "INFO",
+      "message": "Maximum HTTP requests: 1"
+    },
+    {
+      "status": "INFO",
+      "message": "Allowed HTTP method: GET"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py = 16f624489e190c26"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: __init__.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py = f5af0728f59833ae"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: market_feed.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py = 49633536a527a6e9"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: market_state.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py = b746089e549e3f6b"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: tick_normalizer.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha = 2d3043dfa5211082"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: zerodha"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution = d4856d4c6b91e88b"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: layer9_execution"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py = f9afb837d445ddd5"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: config.py"
+    },
+    {
+      "status": "PASS",
+      "message": "INDstocks Python files discovered: 17"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\__init__.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\adapter.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\auth.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\client.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\config.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\error_mapper.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\instruments.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\local_settings.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\market_data.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\orders.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\portfolio.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\rate_limiter.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\readonly_capabilities.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\readonly_normalizer.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\retry_policy.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\session_manager.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Static source analyzed: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks\\websocket.py"
+    },
+    {
+      "status": "INFO",
+      "message": "Runtime-sensitive references discovered: 106"
+    },
+    {
+      "status": "PASS",
+      "message": "Order execution remains runtime-isolated from the controlled read-only probe"
+    },
+    {
+      "status": "PASS",
+      "message": "WebSocket runtime execution remains disabled"
+    },
+    {
+      "status": "PASS",
+      "message": "Subscription runtime execution remains disabled"
+    },
+    {
+      "status": "PASS",
+      "message": "Layer 1 production runtime was not imported"
+    },
+    {
+      "status": "PASS",
+      "message": "Layer 9 execution runtime was not imported"
+    },
+    {
+      "status": "PASS",
+      "message": "INDstocks configuration boundary imported successfully: backend_v2.broker.indstocks.config"
+    },
+    {
+      "status": "PASS",
+      "message": "Access token dynamically discovered"
+    },
+    {
+      "status": "INFO",
+      "message": "Token metadata: configured=True, length=264"
+    },
+    {
+      "status": "INFO",
+      "message": "Auth header name: Authorization"
+    },
+    {
+      "status": "INFO",
+      "message": "Auth prefix: <empty>"
+    },
+    {
+      "status": "INFO",
+      "message": "Official INDstocks base URL: https://api.indstocks.com"
+    },
+    {
+      "status": "INFO",
+      "message": "Controlled read-only endpoint: /funds"
+    },
+    {
+      "status": "PASS",
+      "message": "INDstocks official API base URL configured"
+    },
+    {
+      "status": "PASS",
+      "message": "Read-only GET /funds endpoint configured"
+    },
+    {
+      "status": "INFO",
+      "message": "Final controlled probe URL: https://api.indstocks.com/funds"
+    },
+    {
+      "status": "PASS",
+      "message": "Selected endpoint passed read-only safety inspection"
+    },
+    {
+      "status": "PASS",
+      "message": "Explicit live probe opt-in confirmed"
+    },
+    {
+      "status": "INFO",
+      "message": "Executing exactly one controlled GET request"
+    },
+    {
+      "status": "INFO",
+      "message": "Request URL: https://api.indstocks.com/funds"
+    },
+    {
+      "status": "INFO",
+      "message": "HTTP status: 401"
+    },
+    {
+      "status": "INFO",
+      "message": "Response bytes: 90"
+    },
+    {
+      "status": "FAIL",
+      "message": "Live read-only GET probe completed but returned HTTP 401"
+    },
+    {
+      "status": "PASS",
+      "message": "HTTP request count remained within safety limit"
+    },
+    {
+      "status": "PASS",
+      "message": "Only allowed HTTP methods were used"
+    },
+    {
+      "status": "INFO",
+      "message": "HTTP requests executed safely: 1"
+    },
+    {
+      "status": "PASS",
+      "message": "Phase B requirement satisfied: exactly one HTTP request executed"
+    },
+    {
+      "status": "PASS",
+      "message": "No WebSocket operation executed"
+    },
+    {
+      "status": "PASS",
+      "message": "No subscription operation executed"
+    },
+    {
+      "status": "PASS",
+      "message": "No order operation executed"
+    },
+    {
+      "status": "PASS",
+      "message": "Layer 1 production runtime was not imported"
+    },
+    {
+      "status": "PASS",
+      "message": "Layer 9 execution runtime was not imported"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py = 16f624489e190c26"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: __init__.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py = f5af0728f59833ae"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: market_feed.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py = 49633536a527a6e9"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: market_state.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py = b746089e549e3f6b"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: tick_normalizer.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha = 2d3043dfa5211082"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: zerodha"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution = d4856d4c6b91e88b"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: layer9_execution"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py = f9afb837d445ddd5"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: config.py"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path unchanged: __init__.py"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path unchanged: market_feed.py"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path unchanged: market_state.py"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path unchanged: tick_normalizer.py"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path unchanged: zerodha"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path unchanged: layer9_execution"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path unchanged: config.py"
+    },
+    {
+      "status": "PASS",
+      "message": "All protected production paths remained unchanged"
+    },
+    {
+      "status": "PASS",
+      "message": "Diagnostic report written: C:\\Users\\Romala\\algo_trading_v2\\validation_reports\\indstocks\\phase_b\\indstocks_phase_b_final_complete_20260821_112953.json"
+    }
+  ]
+}

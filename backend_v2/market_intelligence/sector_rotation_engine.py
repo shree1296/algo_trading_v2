@@ -1,3 +1,4 @@
+from __future__ import annotations
 import logging
 logger = logging.getLogger(__name__)
 """SectorRotationEngine — single owner of sector rotation calculations.
@@ -31,7 +32,6 @@ engine only reads an optional per-sector money flow map supplied by the
 manager (projection of the authoritative MoneyFlowEngine output).
 """
 
-from __future__ import annotations
 
 import time
 import uuid

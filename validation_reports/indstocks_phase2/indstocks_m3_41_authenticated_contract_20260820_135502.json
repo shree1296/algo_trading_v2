@@ -1,0 +1,78 @@
+{
+  "script": "M3_41R10A25_INDSTOCKS_AUTHENTICATED_CONTRACT_CONFIRMATION",
+  "timestamp": "2026-08-20T13:55:01.562478",
+  "project_root": "C:\\Users\\Romala\\algo_trading_v2",
+  "backend_root": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2",
+  "safety": {
+    "production_source_modification": false,
+    "layer1_import": false,
+    "layer9_execution_import": false,
+    "websocket": false,
+    "subscriptions": false,
+    "orders": false,
+    "max_http_requests": 1,
+    "allowed_http_method": "GET",
+    "allow_redirects": false
+  },
+  "configuration": {
+    "token_available": true,
+    "token_length": 264,
+    "endpoint": "https://api.indstocks.com/market/instruments",
+    "auth_header_name": "Authorization",
+    "auth_prefix": "",
+    "request_headers": {
+      "header_names": [
+        "Authorization"
+      ],
+      "header_count": 1
+    }
+  },
+  "http": {
+    "request_count": 1,
+    "maximum_request_count": 1,
+    "status_code": 400,
+    "content_type": "application/json; charset=utf-8",
+    "final_url": "https://api.indstocks.com/market/instruments",
+    "redirected": false
+  },
+  "payload": {
+    "content_type": "application/json; charset=utf-8",
+    "payload_bytes": 71,
+    "classification": "JSON",
+    "json_valid": true,
+    "top_level_type": "object",
+    "top_level_keys": [
+      "debug_info",
+      "message"
+    ],
+    "list_length": null,
+    "preview": null
+  },
+  "integrity": {
+    "before": {
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c26",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833ae",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e9",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "2d3043dfa5211082",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "d4856d4c6b91e88b",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd5"
+    },
+    "after": {
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c26",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833ae",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e9",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "2d3043dfa5211082",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "d4856d4c6b91e88b",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd5"
+    }
+  },
+  "result": {
+    "status": "INDSTOCKS_AUTHENTICATED_CONTRACT_CONFIRMATION_PASSED",
+    "passes": 42,
+    "warnings": 1,
+    "failures": 0,
+    "http_request_count": 1
+  }
+}

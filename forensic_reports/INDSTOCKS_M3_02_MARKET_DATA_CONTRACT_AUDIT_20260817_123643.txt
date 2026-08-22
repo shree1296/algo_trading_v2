@@ -1,0 +1,95 @@
+================================================================================
+M3-02 MARKET DATA CONTRACT FORENSIC REPORT
+================================================================================
+ROOT: C:\Users\Romala\algo_trading_v2
+
+[1] AST VALIDATION
+[PASS] backend_v2\broker\indstocks\market_data.py
+[PASS] backend_v2\broker\indstocks\client.py
+[PASS] backend_v2\broker\indstocks\instruments.py
+
+[2] MARKET DATA METHODS
+[FOUND] __init__
+[FOUND] _codes
+[FOUND] full_quotes
+[FOUND] ltp
+[FOUND] market_depth
+
+[3] REST ENDPOINT CONTRACTS
+[PENDING] instruments: /market/instruments not found in implementation
+[PASS] full_quotes: /market/quotes/full present in market_data.py
+[PASS] ltp: /market/quotes/ltp present in market_data.py
+[PASS] market: /market/quotes/mkt present in market_data.py
+
+[4] REQUEST HEADER CONTRACT
+[PASS] API-Version: v1
+[PASS] Authorization handling exists
+[PASS] No Bearer token construction detected
+
+[5] SCRIP-CODE SUPPORT
+[PASS] scrip-codes
+[PASS] security_id
+[PENDING] NSE
+[PENDING] BSE
+[PENDING] NFO
+[PENDING] BFO
+[PENDING] NIDX
+[PENDING] BIDX
+
+[6] QUERY PARAMETER CONTRACT
+[PENDING] source
+[FOUND] scrip-codes
+[PENDING] exchange
+[PENDING] segment
+[PENDING] instrument
+
+[7] RESPONSE HANDLING
+[FOUND] json
+[PENDING] text
+[PENDING] csv
+[PENDING] status_code
+[FOUND] raise_for_status
+[PENDING] response validation
+
+[8] RESPONSE NORMALIZATION
+[FOUND] ltp
+[PENDING] last_price
+[PENDING] open
+[PENDING] high
+[PENDING] low
+[PENDING] close
+[PENDING] volume
+[PENDING] oi
+[PENDING] bid
+[PENDING] ask
+
+[9] RESILIENCE CONTRACT
+[PENDING] retry
+[PENDING] backoff
+[PENDING] rate limiter
+[PENDING] 429
+[FOUND] timeout
+[PENDING] connection error
+[PENDING] HTTP error
+
+[10] TRADING SAFETY
+[PASS] POST absent
+[PASS] PUT absent
+[PASS] PATCH absent
+[PASS] DELETE absent
+[PASS] place_order absent
+[PASS] modify_order absent
+[PASS] cancel_order absent
+
+[11] INSTRUMENT RESOLVER
+[PENDING] resolver
+[PASS] security ID
+[PENDING] active universe
+[PASS] instrument mapping
+
+[12] MODIFICATION SAFETY
+[PASS] No source files modified
+[PASS] No backups created
+[PASS] No broker calls
+[PASS] No network calls
+

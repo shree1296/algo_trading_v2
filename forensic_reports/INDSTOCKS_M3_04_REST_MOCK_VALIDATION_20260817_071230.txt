@@ -1,0 +1,61 @@
+================================================================================
+INDSTOCKS M3-04 REST MARKET DATA MOCK VALIDATION
+================================================================================
+UTC: 2026-08-17T07:12:30.137197+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+
+STATUS: PASS
+
+SAFETY
+- Market treated as potentially LIVE.
+- No live API calls.
+- No WebSocket calls.
+- No order execution.
+- No POST/PUT/PATCH/DELETE.
+- No credentials exposed.
+- No production Layer 9 modifications.
+
+VALIDATION
+- AST PASS
+- Market-data methods PASS
+- REST endpoint evidence PASS
+- Mock GET execution PASS
+- Trading safety PASS
+
+LAYER 9 VALIDATION METHOD
+AST-based dependency inspection was used.
+
+A naive:
+    "KiteClient" in source
+
+check was deliberately NOT used because text inside comments,
+docstrings, or compatibility documentation does not constitute a
+runtime dependency.
+
+The validator requires:
+- no actual KiteClient import/reference in AST
+- get_broker() reference in each Layer 9 target
+
+INPUT/BATCH
+Empty-input and >1000 behavior are observations only.
+No production code was modified based on these observations.
+
+LIVE VALIDATION
+NOT PERFORMED.
+
+NEXT
+M3-05 controlled live read-only REST validation.
+
+Because the Indian market may be live, M3-05 must:
+- use GET only
+- use a strict endpoint allowlist
+- never call order endpoints
+- never enable INDSTOCKS_TRADING_ENABLED
+- never print tokens
+- never print Authorization headers
+- capture only safe response metadata
+- abort on unexpected HTTP methods/endpoints
+
+Do not start WebSocket integration until M3 REST validation passes.
+
+END OF REPORT

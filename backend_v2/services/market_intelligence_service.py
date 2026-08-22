@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 logger = logging.getLogger(__name__)
 """MarketIntelligenceService — projection-only read-model for Market Intelligence page.
@@ -20,7 +22,6 @@ It ONLY reads from authoritative engines and assembles API responses.
 Single ownership: MarketIntelligenceService owns the PROJECTION — not the data.
 """
 
-from __future__ import annotations
 
 import logging
 import threading

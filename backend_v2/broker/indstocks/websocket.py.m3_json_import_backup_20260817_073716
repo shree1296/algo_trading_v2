@@ -1,0 +1,136 @@
+"""
+INDstocks WebSocket boundary.
+
+P3-5.2B intentionally contains only the contract.
+
+INDstocks documents:
+
+Price feed:
+    wss://ws-prices.indstocks.com/api/v1/ws/prices
+
+Order updates:
+    
+
+NO WebSocket connection is opened in P3-5.2B.
+"""
+
+from __future__ import annotations
+
+
+class INDstocksWebSocket:
+
+    PRICE_URL = (
+        "wss://ws-prices.indstocks.com/"
+        "api/v1/ws/prices"
+    )
+
+
+    def connect_price_feed(self):
+        raise NotImplementedError(
+            "Price WebSocket is deferred to P3-5.4."
+        )
+
+    @staticmethod
+    def parse_price_message(message):
+        """
+        Parse an INDstocks price-feed WebSocket frame.
+
+        M3-06 forensic evidence established:
+
+            WebSocket frame
+                -> JSON string
+                -> JSON string
+                -> dict
+
+        Terminal structure:
+
+            {
+                "mode": "ltp",
+                "instrument": "NSE:2885",
+                "timestamp": "...",
+                "data": {
+                    "ltp": ...
+                }
+            }
+
+        Safety:
+        - no network activity
+        - no authentication
+        - no trading
+        - no REST calls
+        - malformed frames return None
+        """
+
+        if isinstance(message, bytes):
+            try:
+                message = message.decode("utf-8")
+            except UnicodeDecodeError:
+                return None
+
+        if isinstance(message, dict):
+            value = message
+
+        elif isinstance(message, str):
+
+            try:
+                value = json.loads(message)
+            except (TypeError, ValueError, json.JSONDecodeError):
+                return None
+
+            # M3-06 established that the first decode produces
+            # another JSON string.
+            if isinstance(value, str):
+                try:
+                    value = json.loads(value)
+                except (
+                    TypeError,
+                    ValueError,
+                    json.JSONDecodeError,
+                ):
+                    return None
+
+        else:
+            return None
+
+        if not isinstance(value, dict):
+            return None
+
+        mode = value.get("mode")
+
+        if mode not in {"ltp", "quote"}:
+            return None
+
+        instrument = value.get("instrument")
+
+        if not isinstance(instrument, str):
+            return None
+
+        if not instrument:
+            return None
+
+        data = value.get("data")
+
+        if not isinstance(data, dict):
+            return None
+
+        if mode == "ltp":
+
+            if "ltp" not in data:
+                return None
+
+            return {
+                "mode": "ltp",
+                "instrument": instrument,
+                "timestamp": value.get("timestamp"),
+                "data": {
+                    "ltp": data.get("ltp"),
+                },
+            }
+
+        return {
+            "mode": "quote",
+            "instrument": instrument,
+            "timestamp": value.get("timestamp"),
+            "data": dict(data),
+        }
+

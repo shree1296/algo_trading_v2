@@ -1,7 +1,7 @@
 # Enterprise Startup Report
 
 - Status: READY
-- Timestamp: 2026-08-13 10:41:29
+- Timestamp: 2026-08-21 14:58:07
 
 ## Initialization order
 
@@ -22,9 +22,9 @@
 
 ## Startup timings
 
-- lifecycle_ready_seconds: 9.546
-- health_check_seconds: 9.546
-- startup_complete_seconds: 26.359
+- lifecycle_ready_seconds: 10.094
+- health_check_seconds: 10.094
+- startup_complete_seconds: 27.14
 - server_thread_started: True
 
 ## Registered services
@@ -204,6 +204,7 @@
 - research_manager
 - research_registry
 - research_repository
+- research_runtime
 - risk_engine
 - risk_filter
 - risk_manager
@@ -370,6 +371,7 @@
 - Layer21 research_manager
 - Layer21 research_registry
 - Layer21 research_repository
+- Layer21 research_runtime
 - Layer22
 - Layer23
 - Layer3
@@ -425,6 +427,7 @@
 - FEATURE_VECTOR_UPDATED_EVENT
 - SCANNER_CANDIDATE_EVENT
 - PROBABILITY_UPDATED_EVENT
+- SIGNAL_GENERATED_EVENT
 - RISK_APPROVED_EVENT
 - ORDER_FILLED_EVENT
 - ORDER_REJECTED_EVENT
@@ -452,7 +455,6 @@
 - SCANNER_STAGE_EVENT
 - SCANNER_REJECT_EVENT
 - PROBABILITY_ENGINE_FAILED
-- SIGNAL_GENERATED_EVENT
 - RISK_ENGINE_INVOKED
 - RISK_BLOCKED_EVENT
 - AUTO_TRADING_APPROVED_EVENT
@@ -706,6 +708,7 @@
     "Layer21 research_repository": "READY",
     "Layer21 research_engine": "READY",
     "Layer21 research_manager": "READY",
+    "Layer21 research_runtime": "READY",
     "Layer21 research_registry": "READY"
   }
 }
@@ -717,7 +720,7 @@
   "reason": "Frontend started successfully",
   "url": "http://127.0.0.1:5173",
   "process": null,
-  "process_pid": 14648
+  "process_pid": 11652
 }
 
 ## Route checks
@@ -725,7 +728,7 @@
 - /docs: FAILED (None)
 - /openapi.json: FAILED (None)
 - /health: FAILED (None)
-- /api/v1/system/health: PASS (200)
+- /api/v1/system/health: FAILED (None)
 - /api/v1/shadow/dashboard: FAILED (404)
 
 ## FastAPI routes
@@ -876,9 +879,11 @@
 
 ## Warnings
 
+- [FAIL] MarketFeed not connected (status=DISCONNECTED)
 - Route check failed for /docs: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
 - Route check failed for /openapi.json: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
 - Route check failed for /health: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+- Route check failed for /api/v1/system/health: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
 - Route check failed for /api/v1/shadow/dashboard: HTTP Error 404: Not Found
 
 ## Errors

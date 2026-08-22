@@ -1,5 +1,0 @@
-﻿backend_v2\core\current_decision_service.py
-backend_v2\layer8_risk\risk_manager.py
-backend_v2\layer8_risk\liquidity_filter.py
-backend_v2\api\bot_log_service.py
-backend_v2\layer19_capital\capital_orchestrator.py

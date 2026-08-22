@@ -1,5 +1,5 @@
-import logging
 from __future__ import annotations
+import logging
 
 from backend_v2.core.dependency_container import DependencyContainer
 

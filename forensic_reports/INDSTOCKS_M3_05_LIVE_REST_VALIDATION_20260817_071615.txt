@@ -1,0 +1,27 @@
+================================================================================
+INDSTOCKS M3-05 LIVE READ-ONLY REST VALIDATION
+================================================================================
+UTC: 2026-08-17T07:16:15.429684+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+
+FINAL STATUS: PASS
+
+SAFETY
+- Token loaded from .env.
+- Token value not recorded.
+- Authorization header not recorded.
+- GET-only validation.
+- No POST/PUT/PATCH/DELETE.
+- No order endpoint.
+- No WebSocket.
+- IndStocks trading remained disabled.
+
+ENDPOINT RESULTS
+- /market/quotes/ltp: PASS; HTTP 200; records=1
+- /market/quotes/full: PASS; HTTP 200; records=1
+- /market/quotes/mkt: PASS; HTTP 200; records=1
+
+LIVE VALIDATION
+Controlled read-only validation only.
+
+END OF REPORT

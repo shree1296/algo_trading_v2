@@ -1,0 +1,25 @@
+INDSTOCKS M3-06 LIVE PRICE WEBSOCKET VALIDATION
+================================================================================
+UTC: 2026-08-17T07:23:55.364399+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+STATUS: FAIL
+
+SAFETY
+- Price WebSocket only
+- No order-update WebSocket
+- No order placement
+- No order modification
+- No order cancellation
+- No trading activation
+- Authorization value not recorded
+- Response bodies not recorded
+- No reconnect loop
+- One instrument only
+
+ENDPOINT
+- wss://ws-prices.indstocks.com/api/v1/ws/prices
+
+VALIDATION RESULT
+- Error: RuntimeError: Connected successfully but no valid LTP message was received within the controlled validation window.
+
+END OF REPORT

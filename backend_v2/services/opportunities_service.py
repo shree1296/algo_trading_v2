@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import logging
 logger = logging.getLogger(__name__)
 """OpportunitiesService — authoritative read-model for the Opportunities page.
@@ -31,7 +33,6 @@ This service stores the LAST-KNOWN authoritative payload per opportunity and
 projects it into the exact frontend contract consumed by the Opportunities page.
 """
 
-from __future__ import annotations
 
 import threading
 import time

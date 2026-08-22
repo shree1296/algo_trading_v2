@@ -1,0 +1,4054 @@
+{
+  "summary": {
+    "timestamp_utc": "20260817_064146",
+    "root": "C:\\Users\\Romala\\algo_trading_v2",
+    "broker_files": 25,
+    "layer9_files": 20,
+    "direct_kiteclient_files": 26,
+    "configuration_reference_files": 114,
+    "syntax_failures": 0,
+    "orders_file_exists": true,
+    "git": {
+      "status": {
+        "returncode": 0,
+        "stdout": "D b2_runtime_identity_propagation_audit.py\n D b3_broker_order_identity_audit.py\n D b3_broker_order_identity_audit_output.txt\n D b4_learning_dataset_runtime_audit.py\n M b5_learning_consumption_runtime_audit.py\n D b5_learning_test_forensics.py\n D b5_test_path_reconciliation_output.txt\n D b7_1_layer13_lifecycle_registry_audit_output.txt\n D b7_2_layer13_lifecycle_service_completeness_audit_output.txt\n D b9_2_10_registry_manager_resolution_proof_report.txt\n D b9_2_11_canonical_runtime_manager_dataflow_proof_report.txt\n D b9_2_12_canonical_runtime_initialization_dataflow_proof_report.txt\n D b9_2_13_canonical_runtime_wiring_repair_plan_report.txt\n D b9_2_14_controlled_layer14_15_runtime_wiring_patch_report.txt\n D b9_2_14s_offset_safe_layer14_15_runtime_wiring_patch_report.txt\n D b9_2_14t_corrected_ast_offset_layer14_15_patch_report.txt\n D b9_2_14u_ast_get_source_segment_safe_patch_report.txt\n D b9_2_15_post_patch_canonical_layer14_15_validation_report.txt\n D b9_2_16_isolated_post_patch_layer14_15_runtime_initialization_report.txt\n D b9_2_6_corrected_isolated_runtime_validation_report.txt\n D b9_2_7r_corrected_layer14_15_runtime_validation_report.txt\n D b9_2_8_layer14_15_dependency_complete_runtime_validation_report.txt\n D b9_2_9_canonical_layer14_15_manager_runtime_wiring_proof_report.txt\n D b9_3_10_layer23_dynamic_event_registration_audit_report.txt\n D b9_3_11_model_promoted_monitoring_semantic_audit_report.txt\n D b9_3_12r_monitoring_output_consumer_reachability_audit_report.txt\n D b9_3_13_monitoring_consumer_downstream_event_fanout_audit_report.txt\n D b9_3_14_dynamic_monitoring_subscription_binding_audit_report.txt\n D b9_3_15_monitoring_runtime_event_registration_dataflow_audit_report.txt\n D b9_3_16_monitoring_event_collection_interprocedural_audit_report.txt\n D b9_3_17_monitoring_runtime_actual_subscription_registration_audit_report.txt\n D b9_3_18_model_promoted_loop_variable_binding_audit_report.txt\n D b9_3_19_model_promoted_payload_semantic_consumption_audit_report.txt\n D b9_3_1_layer14_consumption_model_update_layer15_governance_report.txt\n D b9_3_20_model_promoted_monitoring_engine_output_schema_audit_report.txt\n D b9_3_21_model_promoted_ai_metrics_persistence_identity_audit_report.txt\n D b9_3_22_monitoring_repository_dependency_resolution_audit_report.txt\n D b9_3_23_monitoring_repo_dependency_wiring_audit_report.txt\n D b9_3_25_authoritative_promotion_store_model_promoted_event_forensic_audit_report.txt\n D b9_3_26_complete_upstream_promotion_contract_source.txt\n D b9_3_2_layer15_output_downstream_consumer_reachability_report.txt\n D b9_3_3_research_to_meta_downstream_reachability_report.txt\n D b9_3_4_research_completed_downstream_reachability_report.txt\n D b9_3_5_research_completed_event_contract_audit_report.txt\n D b9_3_6_research_completed_to_promotion_audit_report.txt\n D b9_3_7_promotion_manager_internal_dataflow_audit_report.txt\n D b9_3_8_model_promoted_downstream_reachability_audit_report.txt\n D b9_3_9_model_promoted_monitoring_internal_dataflow_audit_report.txt\n D b9_3_canonical_layer13_14_15_event_dataflow_reachability_report.txt\n D b9_7_1i_layer22_promotion_output_report.txt\n D b9_7_1l_layer22_to_layer23_monitoring_flow_report.txt\n D b9_7_1n_layer23_downstream_output_audit_report.txt\n D b9_7_1o_layer23_production_consumer_audit_report.txt\n D b9_7_1p_layer23_monitoring_to_scheduler_consumption_report.txt\n D b9_7_1q_layer23_monitoring_repository_production_read_consumption_report.txt\n D b9_7_1r_layer23_monitoring_true_production_consumer_trace_report.txt\n D b9_7_1s_layer23_monitoring_consumer_to_artifact_dataflow_report.txt\n D b9_7_1t_exact_next_lifecycle_boundary_report.txt\n D b9_7_1u_lifecycle_terminal_state_report.txt\n D b9_7_1w_exact_bootstrap_dispatch_trace_report.txt\n D b9_7_1x_layer23_bootstrap_terminal_path_report.txt\n D b9_7_1y_post_bootstrap_result_deferred_runtime_trace_report.txt\n D b9_7_1z_lifecycle_terminal_shutdown_symmetry_audit_report.txt\n D b9_7_2a_application_lifespan_ownership_trace_report.txt\n D b9_7_2b_application_service_lifecycle_ownership_trace_report.txt\n D b9_7_2c_exact_constructor_registration_start_ownership_trace_report.txt\n D b9_7_2d_exact_start_runtime_services_boundary_trace_report.txt\n D b9_7_2e_runtime_service_constructor_registration_start_trace_report.txt\n D b9_7_2f_exact_runtime_implementation_internal_start_trace_report.txt\n D b9_7_2g_runtime_startup_ownership_duplicate_side_effect_trace_report.txt\n D b9_7_2h_exact_scheduler_lifecycle_reentry_trace_report.txt\n D b9_7_2i_exact_market_open_execution_side_effect_trace_report.txt\n D b9_7_2j_exact_scheduled_job_duplicate_side_effect_trace_report.txt\n D b9_7_2k_exact_guard_effectiveness_duplicate_side_effect_trace_report.txt\n D b9_7_2l_exact_activation_state_transition_cross_entry_guard_trace_report.txt\n D b9_7_2m_exact_active_binding_state_mutation_second_entry_trace_report.txt\n D b9_7_2n_exact_active_service_construction_registration_provenance_report.txt\n D b9_7_2o_canonical_active_binding_resolution_report.txt\n D b9_7_2p_exact_import_provenance_canonical_constructor_resolution_report.txt\n D b9_7_2q_exact_alternate_consumer_instance_reachability_trace_report.txt\n D b9_7_2r_exact_canonical_instance_startup_consumer_reachability_report.txt\n D b9_7_2s_exact_invoke_canonical_instance_dispatch_proof_report.txt\n D b9_p0_1_related_sources.txt\n D b9_p0_1_risk_manager_source_collection.txt\n D b9_p0_2_feature_contract_sources.txt\n D b9_p0_3_promotion_contract_source_audit.txt\n D b9_p1_1_patch2_report.txt\n D b9_p1_1_status_reporting_forensic_report.txt\n D b9_phase2_baseline_report.txt\n D b9_phase2_change_layer21_lifecycle.txt\n D b9_phase2_di_lifecycle_audit.txt\n D b9_phase2_environment_report.txt\n D b9_phase2_event_bus_audit.txt\n D b9_phase2_eventbus_scanner_contract_audit.txt\n D b9_phase2_feature_state_contract_audit.txt\n D b9_phase2_layer21_lifecycle_contract_audit.txt\n D b9_phase2_promotion_contract_audit.txt\n D b9_phase2_promotion_validation_report.txt\n D b9_phase2_source_eventbus_scanner_contract.txt\n D b9_phase2_source_feature_state_contract.txt\n D b9_phase2_source_layer21_lifecycle.txt\n D b9_phase2_source_promotion_pipeline.txt\n D b9_phase2_static_architecture_validation.txt\n D b9_phase2_test_report.txt\n D backend_router_imports.txt\n?? indstocks-integration-1.bundle",
+        "stderr": ""
+      },
+      "head": {
+        "returncode": 0,
+        "stdout": "6c4e8f29ba575cebe45ee9fff02828a662c1183b",
+        "stderr": ""
+      },
+      "branch": {
+        "returncode": 0,
+        "stdout": "main",
+        "stderr": ""
+      }
+    }
+  },
+  "direct_kiteclient": [
+    {
+      "path": "backend_v2\\debug_market_pipeline.py",
+      "matches": [
+        {
+          "line": 239,
+          "pattern": "\\bKiteClient\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 239,
+          "pattern": "kite_client",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 240,
+          "pattern": "\\bKiteClient\\b",
+          "text": "kc = KiteClient()"
+        },
+        {
+          "line": 248,
+          "pattern": "\\bKiteClient\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 248,
+          "pattern": "kite_client",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 249,
+          "pattern": "\\bKiteClient\\b",
+          "text": "kc = KiteClient()"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\api\\broker_status_router.py",
+      "matches": [
+        {
+          "line": 27,
+          "pattern": "\\bKiteClient\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 27,
+          "pattern": "kite_client",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 39,
+          "pattern": "\\bKiteClient\\b",
+          "text": "_kite_client: KiteClient | None = None"
+        },
+        {
+          "line": 39,
+          "pattern": "kite_client",
+          "text": "_kite_client: KiteClient | None = None"
+        },
+        {
+          "line": 42,
+          "pattern": "\\bKiteClient\\b",
+          "text": "def set_kite_client(client: KiteClient) -> None:"
+        },
+        {
+          "line": 42,
+          "pattern": "kite_client",
+          "text": "def set_kite_client(client: KiteClient) -> None:"
+        },
+        {
+          "line": 43,
+          "pattern": "\\bKiteClient\\b",
+          "text": "\"\"\"Register the global KiteClient instance so the status router can"
+        },
+        {
+          "line": 45,
+          "pattern": "kite_client",
+          "text": "global _kite_client"
+        },
+        {
+          "line": 46,
+          "pattern": "kite_client",
+          "text": "_kite_client = client"
+        },
+        {
+          "line": 59,
+          "pattern": "\\bKiteClient\\b",
+          "text": "\"\"\"Called by KiteClient wrappers when an API call fails.\"\"\""
+        },
+        {
+          "line": 66,
+          "pattern": "\\bKiteClient\\b",
+          "text": "\"\"\"Called by KiteClient wrappers after a successful API call.\"\"\""
+        },
+        {
+          "line": 79,
+          "pattern": "kite_client",
+          "text": "if _kite_client is None:"
+        },
+        {
+          "line": 80,
+          "pattern": "\\bKiteClient\\b",
+          "text": "return {\"status\": \"UNAVAILABLE\", \"reason\": \"KiteClient not initialised\"}"
+        },
+        {
+          "line": 82,
+          "pattern": "kite_client",
+          "text": "return _kite_client.circuit_breaker.get_metrics()"
+        },
+        {
+          "line": 89,
+          "pattern": "kite_client",
+          "text": "if _kite_client is None:"
+        },
+        {
+          "line": 90,
+          "pattern": "\\bKiteClient\\b",
+          "text": "return {\"status\": \"UNAVAILABLE\", \"reason\": \"KiteClient not initialised\"}"
+        },
+        {
+          "line": 92,
+          "pattern": "kite_client",
+          "text": "return _kite_client.rate_limiter.get_metrics()"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\zerodha\\kite_client.py",
+      "matches": [
+        {
+          "line": 45,
+          "pattern": "\\bKiteClient\\b",
+          "text": "\"\"\"Base exception for KiteClient wrapper failures.\"\"\""
+        },
+        {
+          "line": 56,
+          "pattern": "\\bKiteClient\\b",
+          "text": "class KiteClient:"
+        },
+        {
+          "line": 81,
+          "pattern": "kite_client",
+          "text": "method=\"kite_client\","
+        },
+        {
+          "line": 205,
+          "pattern": "\\bKiteClient\\b",
+          "text": "\"service\": \"KiteClient\","
+        },
+        {
+          "line": 221,
+          "pattern": "\\bKiteClient\\b",
+          "text": "\"service\": \"KiteClient\","
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.B9_2_14R_pre_patch_20260812_190021.py",
+      "matches": [
+        {
+          "line": 387,
+          "pattern": "kite_client",
+          "text": "kite_client=getattr(market_feed, \"kite\", None),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.B9_2_14S_pre_patch_20260812_190156.py",
+      "matches": [
+        {
+          "line": 387,
+          "pattern": "kite_client",
+          "text": "kite_client=getattr(market_feed, \"kite\", None),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.B9_2_14T_pre_patch_20260812_190335.py",
+      "matches": [
+        {
+          "line": 387,
+          "pattern": "kite_client",
+          "text": "kite_client=getattr(market_feed, \"kite\", None),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.B9_2_14U_pre_patch_20260812_190516.py",
+      "matches": [
+        {
+          "line": 387,
+          "pattern": "kite_client",
+          "text": "kite_client=getattr(market_feed, \"kite\", None),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.B9_2_14_pre_patch_20260812_185755.py",
+      "matches": [
+        {
+          "line": 387,
+          "pattern": "kite_client",
+          "text": "kite_client=getattr(market_feed, \"kite\", None),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.B9_7_1D_backup_20260812_143035.py",
+      "matches": [
+        {
+          "line": 387,
+          "pattern": "kite_client",
+          "text": "kite_client=getattr(market_feed, \"kite\", None),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.py",
+      "matches": [
+        {
+          "line": 387,
+          "pattern": "kite_client",
+          "text": "kite_client=getattr(market_feed, \"kite\", None),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.py.b9_2_1_backup_20260812_115510\\lifecycle.py",
+      "matches": [
+        {
+          "line": 387,
+          "pattern": "kite_client",
+          "text": "kite_client=getattr(market_feed, \"kite\", None),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.py.b9_2_2_backup_20260812_115808\\lifecycle.py",
+      "matches": [
+        {
+          "line": 387,
+          "pattern": "kite_client",
+          "text": "kite_client=getattr(market_feed, \"kite\", None),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.py.b9_2_4_backup_20260812_120319\\lifecycle.py",
+      "matches": [
+        {
+          "line": 387,
+          "pattern": "kite_client",
+          "text": "kite_client=getattr(market_feed, \"kite\", None),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.py.b9_2_backup_20260812_115346\\lifecycle.py",
+      "matches": [
+        {
+          "line": 387,
+          "pattern": "kite_client",
+          "text": "kite_client=getattr(market_feed, \"kite\", None),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\data\\instrument_service.py",
+      "matches": [
+        {
+          "line": 15,
+          "pattern": "\\bKiteClient\\b",
+          "text": "- Refresh support (download from the native broker KiteClient)"
+        },
+        {
+          "line": 78,
+          "pattern": "\\bKiteClient\\b",
+          "text": "Uses the backend_v2 native KiteClient (``backend_v2.broker.zerodha.kite_client``)."
+        },
+        {
+          "line": 78,
+          "pattern": "kite_client",
+          "text": "Uses the backend_v2 native KiteClient (``backend_v2.broker.zerodha.kite_client``)."
+        },
+        {
+          "line": 83,
+          "pattern": "\\bKiteClient\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 83,
+          "pattern": "kite_client",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 87,
+          "pattern": "\\bKiteClient\\b",
+          "text": "client = KiteClient()"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer0\\broker_validator.py",
+      "matches": [
+        {
+          "line": 26,
+          "pattern": "\\bKiteClient\\b",
+          "text": "\"client\": \"KiteClient\","
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer0\\startup_validator.py",
+      "matches": [
+        {
+          "line": 40,
+          "pattern": "kite_client",
+          "text": "\"backend/broker/zerodha/kite_client.py\","
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer1_market\\market_feed.py",
+      "matches": [
+        {
+          "line": 26,
+          "pattern": "\\bKiteClient\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 26,
+          "pattern": "kite_client",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 104,
+          "pattern": "\\bKiteClient\\b",
+          "text": "self.kite_client: Optional[KiteClient] = None"
+        },
+        {
+          "line": 104,
+          "pattern": "kite_client",
+          "text": "self.kite_client: Optional[KiteClient] = None"
+        },
+        {
+          "line": 178,
+          "pattern": "\\bKiteClient\\b",
+          "text": "self.kite_client = KiteClient()"
+        },
+        {
+          "line": 178,
+          "pattern": "kite_client",
+          "text": "self.kite_client = KiteClient()"
+        },
+        {
+          "line": 185,
+          "pattern": "kite_client",
+          "text": "profile = self.kite_client.get_profile()"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer1_market\\market_status_service.py",
+      "matches": [
+        {
+          "line": 57,
+          "pattern": "kite_client",
+          "text": "self._kite_client: Any = None  # Injected authenticated client"
+        },
+        {
+          "line": 68,
+          "pattern": "kite_client",
+          "text": "def initialize(self, kite_client: Any = None, snapshot_service: Any = None) -> None:"
+        },
+        {
+          "line": 74,
+          "pattern": "kite_client",
+          "text": "if kite_client is not None:"
+        },
+        {
+          "line": 75,
+          "pattern": "kite_client",
+          "text": "self._kite_client = kite_client"
+        },
+        {
+          "line": 309,
+          "pattern": "kite_client",
+          "text": "if self._kite_client is not None:"
+        },
+        {
+          "line": 310,
+          "pattern": "kite_client",
+          "text": "client = self._kite_client"
+        },
+        {
+          "line": 312,
+          "pattern": "\\bKiteClient\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 312,
+          "pattern": "kite_client",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 313,
+          "pattern": "\\bKiteClient\\b",
+          "text": "client = KiteClient()"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\broker_router.py",
+      "matches": [
+        {
+          "line": 4,
+          "pattern": "\\bKiteClient\\b",
+          "text": "via ``KiteClient``, and returns a structured response."
+        },
+        {
+          "line": 7,
+          "pattern": "\\bKiteClient\\b",
+          "text": "Trace IDs are propagated from the caller context into KiteClient calls"
+        },
+        {
+          "line": 45,
+          "pattern": "\\bKiteClient\\b",
+          "text": "\"\"\"Lazy-load ``KiteClient`` only when needed.\"\"\""
+        },
+        {
+          "line": 50,
+          "pattern": "\\bKiteClient\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 50,
+          "pattern": "kite_client",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 52,
+          "pattern": "\\bKiteClient\\b",
+          "text": "self._client = KiteClient()"
+        },
+        {
+          "line": 53,
+          "pattern": "\\bKiteClient\\b",
+          "text": "logger.info(\"BrokerRouter: KiteClient initialised\")"
+        },
+        {
+          "line": 55,
+          "pattern": "\\bKiteClient\\b",
+          "text": "logger.warning(\"BrokerRouter: KiteClient unavailable \u2014 %s\", exc)"
+        },
+        {
+          "line": 212,
+          "pattern": "\\bKiteClient\\b",
+          "text": "- ``raw_response``     \u2014 full KiteClient response (or error details)"
+        },
+        {
+          "line": 239,
+          "pattern": "\\bKiteClient\\b",
+          "text": "error_msg = \"KiteClient unavailable \u2014 no broker session or API key\""
+        },
+        {
+          "line": 259,
+          "pattern": "\\bKiteClient\\b",
+          "text": "# --- Place the order via KiteClient (with retry) ---"
+        },
+        {
+          "line": 276,
+          "pattern": "\\bKiteClient\\b",
+          "text": "# --- Parse KiteClient response ---"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\order_builder.py",
+      "matches": [
+        {
+          "line": 261,
+          "pattern": "\\bKiteClient\\b",
+          "text": "# payload is a validated dict ready for KiteClient.place_order(**payload)"
+        },
+        {
+          "line": 292,
+          "pattern": "\\bKiteClient\\b",
+          "text": "Returns a validated ``dict`` ready for ``KiteClient.place_order(**payload)``."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\order_manager.py",
+      "matches": [
+        {
+          "line": 4,
+          "pattern": "\\bKiteClient\\b",
+          "text": "with lookup, search, and delegation to KiteClient for cancel/modify."
+        },
+        {
+          "line": 145,
+          "pattern": "kite_client",
+          "text": "def _get_kite_client(self) -> Any | None:"
+        },
+        {
+          "line": 146,
+          "pattern": "\\bKiteClient\\b",
+          "text": "\"\"\"Lazy-load KiteClient for LIVE mode cancel/modify.\"\"\""
+        },
+        {
+          "line": 148,
+          "pattern": "\\bKiteClient\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 148,
+          "pattern": "kite_client",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 149,
+          "pattern": "\\bKiteClient\\b",
+          "text": "return KiteClient()"
+        },
+        {
+          "line": 151,
+          "pattern": "\\bKiteClient\\b",
+          "text": "logger.warning(\"OrderManager: KiteClient unavailable \u2014 %s\", exc)"
+        },
+        {
+          "line": 166,
+          "pattern": "kite_client",
+          "text": "client = self._get_kite_client()"
+        },
+        {
+          "line": 168,
+          "pattern": "\\bKiteClient\\b",
+          "text": "return {\"order_id\": order_id, \"status\": \"ERROR\", \"error\": \"KiteClient unavailable\"}"
+        },
+        {
+          "line": 211,
+          "pattern": "kite_client",
+          "text": "client = self._get_kite_client()"
+        },
+        {
+          "line": 213,
+          "pattern": "\\bKiteClient\\b",
+          "text": "return {\"order_id\": order_id, \"status\": \"ERROR\", \"error\": \"KiteClient unavailable\"}"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\order_monitor.py",
+      "matches": [
+        {
+          "line": 22,
+          "pattern": "\\bKiteClient\\b",
+          "text": "Uses ``KiteClient.orders()`` in LIVE mode, mock data in MOCK mode."
+        },
+        {
+          "line": 192,
+          "pattern": "\\bKiteClient\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 192,
+          "pattern": "kite_client",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 194,
+          "pattern": "\\bKiteClient\\b",
+          "text": "client = KiteClient()"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\order_router.py",
+      "matches": [
+        {
+          "line": 5,
+          "pattern": "\\bKiteClient\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 5,
+          "pattern": "kite_client",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 12,
+          "pattern": "\\bKiteClient\\b",
+          "text": "self.broker_client = broker_client or KiteClient.get_client()"
+        },
+        {
+          "line": 12,
+          "pattern": "KiteClient\\.get_client",
+          "text": "self.broker_client = broker_client or KiteClient.get_client()"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\order_status_poller.py",
+      "matches": [
+        {
+          "line": 165,
+          "pattern": "\\bKiteClient\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 165,
+          "pattern": "kite_client",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 167,
+          "pattern": "\\bKiteClient\\b",
+          "text": "client = KiteClient()"
+        },
+        {
+          "line": 222,
+          "pattern": "\\bKiteClient\\b",
+          "text": "``KiteClient.order_history(order_id)`` or similar."
+        },
+        {
+          "line": 225,
+          "pattern": "\\bKiteClient\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 225,
+          "pattern": "kite_client",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 227,
+          "pattern": "\\bKiteClient\\b",
+          "text": "client = KiteClient()"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\position_synchronizer.py",
+      "matches": [
+        {
+          "line": 199,
+          "pattern": "\\bKiteClient\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 199,
+          "pattern": "kite_client",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 201,
+          "pattern": "\\bKiteClient\\b",
+          "text": "client = KiteClient()"
+        }
+      ]
+    }
+  ],
+  "configuration_references": [
+    {
+      "path": "backend_v2\\config.py",
+      "matches": [
+        {
+          "line": 44,
+          "pattern": "KITE_API_KEY",
+          "text": "KITE_API_KEY = os.getenv(\"KITE_API_KEY\")"
+        },
+        {
+          "line": 51,
+          "pattern": "MARKET_MODE",
+          "text": "def MARKET_MODE(self) -> str:"
+        },
+        {
+          "line": 52,
+          "pattern": "MARKET_MODE",
+          "text": "value = os.getenv(\"MARKET_MODE\", \"LIVE\").strip().upper()"
+        },
+        {
+          "line": 54,
+          "pattern": "MARKET_MODE",
+          "text": "print(f\"\u26a0\ufe0f WARNING: MARKET_MODE={value} is invalid. Falling back to LIVE.\")"
+        },
+        {
+          "line": 68,
+          "pattern": "KITE_API_KEY",
+          "text": "if KITE_API_KEY is None:"
+        },
+        {
+          "line": 69,
+          "pattern": "KITE_API_KEY",
+          "text": "print(\"\u26a0\ufe0f WARNING: KITE_API_KEY is None. WebSocket connection will fail.\")"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\debug_market_pipeline.py",
+      "matches": [
+        {
+          "line": 181,
+          "pattern": "KITE_API_KEY",
+          "text": "_val(\"KITE_API_KEY\", f\"{settings.KITE_API_KEY[:6]}...{settings.KITE_API_KEY[-4:]}\" if settings.KITE_API_KEY else None)"
+        },
+        {
+          "line": 183,
+          "pattern": "MARKET_MODE",
+          "text": "_val(\"MARKET_MODE\", settings.MARKET_MODE)"
+        },
+        {
+          "line": 192,
+          "pattern": "MARKET_MODE",
+          "text": "for var in [\"KITE_API_KEY\", \"KITE_API_SECRET\", \"MARKET_MODE\"]:"
+        },
+        {
+          "line": 192,
+          "pattern": "KITE_API_KEY",
+          "text": "for var in [\"KITE_API_KEY\", \"KITE_API_SECRET\", \"MARKET_MODE\"]:"
+        },
+        {
+          "line": 195,
+          "pattern": "MARKET_MODE",
+          "text": "_ok(f\"{var} = {'*' * len(val)}\" if var != \"MARKET_MODE\" else f\"{var} = {val}\")"
+        },
+        {
+          "line": 209,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.session_manager import SessionManager as SM"
+        },
+        {
+          "line": 239,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 248,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 899,
+          "pattern": "\\bBROKER\\b",
+          "text": "_subsection(\"GET /api/v1/broker/connection-status\")"
+        },
+        {
+          "line": 901,
+          "pattern": "\\bBROKER\\b",
+          "text": "resp = httpx.get(f\"{base_url}/api/v1/broker/connection-status\", timeout=5)"
+        },
+        {
+          "line": 905,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker = data.get(\"broker\", {})"
+        },
+        {
+          "line": 907,
+          "pattern": "\\bBROKER\\b",
+          "text": "_val(\"broker.connected\", broker.get(\"connected\"))"
+        },
+        {
+          "line": 908,
+          "pattern": "\\bBROKER\\b",
+          "text": "_val(\"broker.status\", broker.get(\"status\"))"
+        },
+        {
+          "line": 911,
+          "pattern": "\\bBROKER\\b",
+          "text": "_fail(f\"Broker status returned {resp.status_code}\")"
+        },
+        {
+          "line": 913,
+          "pattern": "\\bBROKER\\b",
+          "text": "_warn(f\"Cannot reach /api/v1/broker/connection-status: {e}\")"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\launch.py",
+      "matches": [
+        {
+          "line": 251,
+          "pattern": "\\bBROKER\\b",
+          "text": "# --- Broker readiness validation ---"
+        },
+        {
+          "line": 252,
+          "pattern": "\\bBROKER\\b",
+          "text": "# NOTE: Broker readiness issues are always warnings, never fatal errors."
+        },
+        {
+          "line": 255,
+          "pattern": "\\bBROKER\\b",
+          "text": "# broker credentials are missing or the session is expired."
+        },
+        {
+          "line": 264,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Validate broker readiness checks."
+        },
+        {
+          "line": 270,
+          "pattern": "MARKET_MODE",
+          "text": "market_mode = settings.MARKET_MODE"
+        },
+        {
+          "line": 271,
+          "pattern": "MARKET_MODE",
+          "text": "is_live = market_mode == \"LIVE\""
+        },
+        {
+          "line": 283,
+          "pattern": "KITE_API_KEY",
+          "text": "if not settings.KITE_API_KEY:"
+        },
+        {
+          "line": 284,
+          "pattern": "KITE_API_KEY",
+          "text": "emit.append(f\"[{label}] KITE_API_KEY is not set\")"
+        },
+        {
+          "line": 292,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.session_manager import SessionManager"
+        },
+        {
+          "line": 294,
+          "pattern": "\\bBROKER\\b",
+          "text": "emit.append(f\"[{label}] Broker session is invalid or expired\")"
+        },
+        {
+          "line": 298,
+          "pattern": "\\bBROKER\\b",
+          "text": "# 5-7. API checks via broker service"
+        },
+        {
+          "line": 315,
+          "pattern": "\\bBROKER\\b",
+          "text": "emit.append(f\"[{label}] Broker get_profile() failed: {exc}\")"
+        },
+        {
+          "line": 317,
+          "pattern": "\\bBROKER\\b",
+          "text": "emit.append(f\"[{label}] Broker service has no get_profile()\")"
+        },
+        {
+          "line": 325,
+          "pattern": "\\bBROKER\\b",
+          "text": "emit.append(f\"[{label}] Broker get_margins() failed: {exc}\")"
+        },
+        {
+          "line": 327,
+          "pattern": "\\bBROKER\\b",
+          "text": "emit.append(f\"[{label}] Broker service has no get_margins()\")"
+        },
+        {
+          "line": 335,
+          "pattern": "\\bBROKER\\b",
+          "text": "emit.append(f\"[{label}] Broker get_positions() failed: {exc}\")"
+        },
+        {
+          "line": 337,
+          "pattern": "\\bBROKER\\b",
+          "text": "emit.append(f\"[{label}] Broker service has no get_positions()\")"
+        },
+        {
+          "line": 339,
+          "pattern": "\\bBROKER\\b",
+          "text": "emit.append(f\"[{label}] Broker auth service is unavailable\")"
+        },
+        {
+          "line": 349,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker_info = services_status.get(\"Broker\", {})"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\api\\bot_log_service.py",
+      "matches": [
+        {
+          "line": 117,
+          "pattern": "\\bBROKER\\b",
+          "text": "return f\"Broker order submitted{suffix}\""
+        },
+        {
+          "line": 119,
+          "pattern": "\\bBROKER\\b",
+          "text": "return f\"Broker rejected order{suffix}{f': {reason}' if reason else ''}\""
+        },
+        {
+          "line": 123,
+          "pattern": "\\bBROKER\\b",
+          "text": "return f\"Broker execution received{suffix}\""
+        },
+        {
+          "line": 412,
+          "pattern": "\\bBROKER\\b",
+          "text": "ORDER_SUBMITTED: (\"Broker\", LAYER_EXECUTION),"
+        },
+        {
+          "line": 413,
+          "pattern": "\\bBROKER\\b",
+          "text": "ORDER_REJECTED: (\"Broker\", LAYER_EXECUTION),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\api\\broker_router.py",
+      "matches": [
+        {
+          "line": 16,
+          "pattern": "MARKET_MODE",
+          "text": "if str(settings.MARKET_MODE).upper() == \"LIVE\":"
+        },
+        {
+          "line": 18,
+          "pattern": "\\bBROKER\\b",
+          "text": "f\"Broker service is None in LIVE mode. Cannot call {method_name}. \""
+        },
+        {
+          "line": 27,
+          "pattern": "MARKET_MODE",
+          "text": "if str(settings.MARKET_MODE).upper() == \"LIVE\":"
+        },
+        {
+          "line": 29,
+          "pattern": "\\bBROKER\\b",
+          "text": "f\"Broker service does not provide {method_name} in LIVE mode. \""
+        },
+        {
+          "line": 30,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"Ensure the broker adapter is fully initialized.\""
+        },
+        {
+          "line": 41,
+          "pattern": "\\bBROKER\\b",
+          "text": "raise AttributeError(f\"Broker service does not provide {method_name}\")"
+        },
+        {
+          "line": 45,
+          "pattern": "MARKET_MODE",
+          "text": "if str(settings.MARKET_MODE).upper() == \"LIVE\":"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\api\\broker_status_router.py",
+      "matches": [
+        {
+          "line": 3,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Broker connection status endpoint for the dashboard."
+        },
+        {
+          "line": 7,
+          "pattern": "\\bBROKER\\b",
+          "text": "- Broker Connected (KiteConnect client initialised)"
+        },
+        {
+          "line": 13,
+          "pattern": "\\bBROKER\\b",
+          "text": "- Broker Latency"
+        },
+        {
+          "line": 26,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.session_manager import SessionManager"
+        },
+        {
+          "line": 27,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 28,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.circuit_breaker import CircuitBreaker"
+        },
+        {
+          "line": 29,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.rate_limiter import RateLimiter"
+        },
+        {
+          "line": 50,
+          "pattern": "\\bBROKER\\b",
+          "text": "# In-memory broker latency / error tracker"
+        },
+        {
+          "line": 102,
+          "pattern": "\\bBROKER\\b",
+          "text": "@router.get(\"/broker/connection-status\")"
+        },
+        {
+          "line": 107,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Return a comprehensive broker connection status payload.\"\"\""
+        },
+        {
+          "line": 110,
+          "pattern": "\\bBROKER\\b",
+          "text": "# --- Broker Connected ---"
+        },
+        {
+          "line": 208,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": {"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\api\\compat_router.py",
+      "matches": [
+        {
+          "line": 296,
+          "pattern": "\\bBROKER\\b",
+          "text": "@router.get(\"/broker/profile\", response_model=models.BrokerProfileResponse)"
+        },
+        {
+          "line": 302,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"broker profile failed\")"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\api\\dashboard_router.py",
+      "matches": [
+        {
+          "line": 29,
+          "pattern": "\\bBROKER\\b",
+          "text": "Returns market status, index quotes, broker account summary,"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\api\\models.py",
+      "matches": [
+        {
+          "line": 101,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Broker (network) latency statistics from tick ring buffer.\"\"\""
+        },
+        {
+          "line": 119,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker: PipelineBrokerLatency"
+        },
+        {
+          "line": 146,
+          "pattern": "\\bBROKER\\b",
+          "text": "including market status, index quotes, broker account summary,"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\api\\monitoring_router.py",
+      "matches": [
+        {
+          "line": 201,
+          "pattern": "\\bBROKER\\b",
+          "text": "buffer (processor/broker latency samples), never frontend-derived."
+        },
+        {
+          "line": 244,
+          "pattern": "\\bBROKER\\b",
+          "text": "if \"broker\" in name.lower() or \"auth\" in name.lower():"
+        },
+        {
+          "line": 290,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": {\"status\": broker_status, \"color\": _traffic_light(broker_status)},"
+        },
+        {
+          "line": 388,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker = broker_connectivity()"
+        },
+        {
+          "line": 397,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": broker,"
+        },
+        {
+          "line": 466,
+          "pattern": "\\bBROKER\\b",
+          "text": "# \u2500\u2500 Widget 6: Broker Connectivity \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+        },
+        {
+          "line": 468,
+          "pattern": "\\bBROKER\\b",
+          "text": "@router.get(\"/broker\")"
+        },
+        {
+          "line": 470,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Broker integration status.\"\"\""
+        },
+        {
+          "line": 471,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker = _get_broker_service()"
+        },
+        {
+          "line": 483,
+          "pattern": "\\bBROKER\\b",
+          "text": "if broker is not None:"
+        },
+        {
+          "line": 484,
+          "pattern": "\\bBROKER\\b",
+          "text": "session_valid = bool(getattr(broker, \"is_authenticated\", lambda: False)())"
+        },
+        {
+          "line": 486,
+          "pattern": "\\bBROKER\\b",
+          "text": "margins = getattr(broker, \"get_margins\", lambda: {})()"
+        },
+        {
+          "line": 508,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": \"Zerodha\","
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\api\\opportunities_router.py",
+      "matches": [
+        {
+          "line": 122,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Return execution readiness (broker, risk, margin, order type).\"\"\""
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\api\\portfolio_mapper.py",
+      "matches": [
+        {
+          "line": 282,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker contract."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\api\\portfolio_router.py",
+      "matches": [
+        {
+          "line": 23,
+          "pattern": "\\bBROKER\\b",
+          "text": "- ExecutionManager / PositionManager (Layer 9): open positions, broker orders"
+        },
+        {
+          "line": 110,
+          "pattern": "\\bBROKER\\b",
+          "text": "positions from authoritative broker/runtime state; the mapper converts"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\api\\websocket_compat.py",
+      "matches": [
+        {
+          "line": 21,
+          "pattern": "\\bBROKER\\b",
+          "text": "# \u2500\u2500 Symbol normalisation: broker symbols \u2192 canonical names \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+        },
+        {
+          "line": 61,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Ticks arrive at ~50-100ms from broker; we flush to frontend at this rate."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\__init__.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Broker adapters for backend_v2.\"\"\""
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\indstocks\\auth.py",
+      "matches": [
+        {
+          "line": 2,
+          "pattern": "INDSTOCKS",
+          "text": "INDstocks authentication/account boundary."
+        },
+        {
+          "line": 13,
+          "pattern": "INDSTOCKS",
+          "text": "from .client import INDstocksClient"
+        },
+        {
+          "line": 16,
+          "pattern": "INDSTOCKS",
+          "text": "class INDstocksAuth:"
+        },
+        {
+          "line": 20,
+          "pattern": "INDSTOCKS",
+          "text": "client: INDstocksClient | None = None,"
+        },
+        {
+          "line": 23,
+          "pattern": "INDSTOCKS",
+          "text": "self.client = client or INDstocksClient()"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\indstocks\\client.py",
+      "matches": [
+        {
+          "line": 2,
+          "pattern": "INDSTOCKS",
+          "text": "INDstocks authenticated REST client."
+        },
+        {
+          "line": 18,
+          "pattern": "INDSTOCKS",
+          "text": "class INDstocksClient:"
+        },
+        {
+          "line": 20,
+          "pattern": "INDSTOCKS",
+          "text": "Shared authenticated HTTP client for INDstocks."
+        },
+        {
+          "line": 26,
+          "pattern": "INDSTOCKS",
+          "text": "BASE_URL = \"https://api.indstocks.com\""
+        },
+        {
+          "line": 36,
+          "pattern": "INDSTOCKS",
+          "text": "or os.getenv(\"INDSTOCKS_ACCESS_TOKEN\")"
+        },
+        {
+          "line": 43,
+          "pattern": "INDSTOCKS",
+          "text": "\"INDSTOCKS_ACCESS_TOKEN is not configured.\""
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\indstocks\\error_mapper.py",
+      "matches": [
+        {
+          "line": 2,
+          "pattern": "\\bBROKER\\b",
+          "text": "INDstocks \u2192 internal broker error normalization."
+        },
+        {
+          "line": 2,
+          "pattern": "INDSTOCKS",
+          "text": "INDstocks \u2192 internal broker error normalization."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\indstocks\\instruments.py",
+      "matches": [
+        {
+          "line": 2,
+          "pattern": "INDSTOCKS",
+          "text": "INDstocks instrument-master adapter."
+        },
+        {
+          "line": 4,
+          "pattern": "INDSTOCKS",
+          "text": "INDstocks returns a CSV from:"
+        },
+        {
+          "line": 8,
+          "pattern": "INDSTOCKS",
+          "text": "Sources documented by INDstocks:"
+        },
+        {
+          "line": 23,
+          "pattern": "INDSTOCKS",
+          "text": "from .client import INDstocksClient"
+        },
+        {
+          "line": 26,
+          "pattern": "INDSTOCKS",
+          "text": "class INDstocksInstruments:"
+        },
+        {
+          "line": 30,
+          "pattern": "INDSTOCKS",
+          "text": "client: INDstocksClient | None = None,"
+        },
+        {
+          "line": 33,
+          "pattern": "INDSTOCKS",
+          "text": "self.client = client or INDstocksClient()"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\indstocks\\market_data.py",
+      "matches": [
+        {
+          "line": 2,
+          "pattern": "INDSTOCKS",
+          "text": "INDstocks market-data adapter."
+        },
+        {
+          "line": 4,
+          "pattern": "INDSTOCKS",
+          "text": "REST capabilities documented by INDstocks:"
+        },
+        {
+          "line": 17,
+          "pattern": "INDSTOCKS",
+          "text": "from .client import INDstocksClient"
+        },
+        {
+          "line": 20,
+          "pattern": "INDSTOCKS",
+          "text": "class INDstocksMarketData:"
+        },
+        {
+          "line": 24,
+          "pattern": "INDSTOCKS",
+          "text": "client: INDstocksClient | None = None,"
+        },
+        {
+          "line": 27,
+          "pattern": "INDSTOCKS",
+          "text": "self.client = client or INDstocksClient()"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\indstocks\\orders.py",
+      "matches": [
+        {
+          "line": 2,
+          "pattern": "INDSTOCKS",
+          "text": "INDstocks order adapter."
+        },
+        {
+          "line": 26,
+          "pattern": "INDSTOCKS",
+          "text": "class INDstocksOrders:"
+        },
+        {
+          "line": 34,
+          "pattern": "INDSTOCKS",
+          "text": "\"LIVE INDstocks order placement is intentionally \""
+        },
+        {
+          "line": 49,
+          "pattern": "INDSTOCKS",
+          "text": "\"LIVE INDstocks order modification is blocked \""
+        },
+        {
+          "line": 60,
+          "pattern": "INDSTOCKS",
+          "text": "\"LIVE INDstocks order cancellation is blocked \""
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\indstocks\\portfolio.py",
+      "matches": [
+        {
+          "line": 2,
+          "pattern": "INDSTOCKS",
+          "text": "INDstocks portfolio and account data adapter."
+        },
+        {
+          "line": 13,
+          "pattern": "INDSTOCKS",
+          "text": "from .client import INDstocksClient"
+        },
+        {
+          "line": 16,
+          "pattern": "INDSTOCKS",
+          "text": "class INDstocksPortfolio:"
+        },
+        {
+          "line": 20,
+          "pattern": "INDSTOCKS",
+          "text": "client: INDstocksClient | None = None,"
+        },
+        {
+          "line": 23,
+          "pattern": "INDSTOCKS",
+          "text": "self.client = client or INDstocksClient()"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\indstocks\\rate_limiter.py",
+      "matches": [
+        {
+          "line": 2,
+          "pattern": "INDSTOCKS",
+          "text": "INDstocks rate limiter foundation."
+        },
+        {
+          "line": 4,
+          "pattern": "\\bBROKER\\b",
+          "text": "No broker request is performed here."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\indstocks\\retry_policy.py",
+      "matches": [
+        {
+          "line": 2,
+          "pattern": "INDSTOCKS",
+          "text": "INDstocks retry policy foundation."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\indstocks\\session_manager.py",
+      "matches": [
+        {
+          "line": 2,
+          "pattern": "INDSTOCKS",
+          "text": "INDstocks session/token lifecycle foundation."
+        },
+        {
+          "line": 4,
+          "pattern": "INDSTOCKS",
+          "text": "INDstocks access tokens are supplied through the environment."
+        },
+        {
+          "line": 22,
+          "pattern": "INDSTOCKS",
+          "text": "\"INDSTOCKS_ACCESS_TOKEN\""
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\indstocks\\websocket.py",
+      "matches": [
+        {
+          "line": 2,
+          "pattern": "INDSTOCKS",
+          "text": "INDstocks WebSocket boundary."
+        },
+        {
+          "line": 6,
+          "pattern": "INDSTOCKS",
+          "text": "INDstocks documents:"
+        },
+        {
+          "line": 9,
+          "pattern": "INDSTOCKS",
+          "text": "wss://ws-prices.indstocks.com/api/v1/ws/prices"
+        },
+        {
+          "line": 12,
+          "pattern": "INDSTOCKS",
+          "text": "wss://ws-order-updates.indstocks.com/api/v1/ws/trades"
+        },
+        {
+          "line": 20,
+          "pattern": "INDSTOCKS",
+          "text": "class INDstocksWebSocket:"
+        },
+        {
+          "line": 23,
+          "pattern": "INDSTOCKS",
+          "text": "\"wss://ws-prices.indstocks.com/\""
+        },
+        {
+          "line": 28,
+          "pattern": "INDSTOCKS",
+          "text": "\"wss://ws-order-updates.indstocks.com/\""
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\indstocks\\__init__.py",
+      "matches": [
+        {
+          "line": 2,
+          "pattern": "\\bBROKER\\b",
+          "text": "ROMALA AI Trading \u2014 INDstocks Broker Adapter."
+        },
+        {
+          "line": 2,
+          "pattern": "INDSTOCKS",
+          "text": "ROMALA AI Trading \u2014 INDstocks Broker Adapter."
+        },
+        {
+          "line": 9,
+          "pattern": "INDSTOCKS",
+          "text": "from .client import INDstocksClient"
+        },
+        {
+          "line": 10,
+          "pattern": "INDSTOCKS",
+          "text": "from .auth import INDstocksAuth"
+        },
+        {
+          "line": 11,
+          "pattern": "INDSTOCKS",
+          "text": "from .market_data import INDstocksMarketData"
+        },
+        {
+          "line": 12,
+          "pattern": "INDSTOCKS",
+          "text": "from .portfolio import INDstocksPortfolio"
+        },
+        {
+          "line": 13,
+          "pattern": "INDSTOCKS",
+          "text": "from .instruments import INDstocksInstruments"
+        },
+        {
+          "line": 14,
+          "pattern": "INDSTOCKS",
+          "text": "from .orders import INDstocksOrders"
+        },
+        {
+          "line": 17,
+          "pattern": "INDSTOCKS",
+          "text": "\"INDstocksClient\","
+        },
+        {
+          "line": 18,
+          "pattern": "INDSTOCKS",
+          "text": "\"INDstocksAuth\","
+        },
+        {
+          "line": 19,
+          "pattern": "INDSTOCKS",
+          "text": "\"INDstocksMarketData\","
+        },
+        {
+          "line": 20,
+          "pattern": "INDSTOCKS",
+          "text": "\"INDstocksPortfolio\","
+        },
+        {
+          "line": 21,
+          "pattern": "INDSTOCKS",
+          "text": "\"INDstocksInstruments\","
+        },
+        {
+          "line": 22,
+          "pattern": "INDSTOCKS",
+          "text": "\"INDstocksOrders\","
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\zerodha\\auth.py",
+      "matches": [
+        {
+          "line": 3,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Zerodha auth adapter for backend_v2 broker compatibility endpoints.\"\"\""
+        },
+        {
+          "line": 9,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.session_manager import SessionManager"
+        },
+        {
+          "line": 32,
+          "pattern": "KITE_API_KEY",
+          "text": "if KiteConnect is not None and settings.KITE_API_KEY:"
+        },
+        {
+          "line": 33,
+          "pattern": "KITE_API_KEY",
+          "text": "self.kite = KiteConnect(api_key=settings.KITE_API_KEY)"
+        },
+        {
+          "line": 61,
+          "pattern": "KITE_API_KEY",
+          "text": "f\"?api_key={settings.KITE_API_KEY}&v=3\""
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\zerodha\\circuit_breaker.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Self-persisting circuit breaker for broker API calls."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\zerodha\\error_mapper.py",
+      "matches": [
+        {
+          "line": 8,
+          "pattern": "\\bBROKER\\b",
+          "text": "- ``BrokerUnavailable`` \u2014 broker API is unreachable / timeout"
+        },
+        {
+          "line": 9,
+          "pattern": "\\bBROKER\\b",
+          "text": "- ``OrderRejected`` \u2014 broker rejected the order"
+        },
+        {
+          "line": 26,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Base for all broker-mapped exceptions.\"\"\""
+        },
+        {
+          "line": 39,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Broker API unreachable, timed out, or returned a network error.\"\"\""
+        },
+        {
+          "line": 43,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Broker rejected the order (insufficient margin, bad price, etc.).\"\"\""
+        },
+        {
+          "line": 64,
+          "pattern": "\\bBROKER\\b",
+          "text": "({\"OrderException\"}, OrderRejected, \"Order rejected by broker\"),"
+        },
+        {
+          "line": 72,
+          "pattern": "\\bBROKER\\b",
+          "text": "({\"NetworkException\", \"DataException\"}, BrokerUnavailable, \"Broker unavailable or timeout\"),"
+        },
+        {
+          "line": 74,
+          "pattern": "\\bBROKER\\b",
+          "text": "({\"GeneralException\"}, BrokerInternalError, \"Broker internal error\"),"
+        },
+        {
+          "line": 96,
+          "pattern": "\\bBROKER\\b",
+          "text": "f\"Unhandled broker exception ({exc_name}): {exc}\","
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\zerodha\\execution_audit.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Audit trail for broker API calls."
+        },
+        {
+          "line": 3,
+          "pattern": "\\bBROKER\\b",
+          "text": "Records every broker call (method, params hash, status, latency, error)"
+        },
+        {
+          "line": 50,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Record one broker API call to the audit trail."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\zerodha\\kite_client.py",
+      "matches": [
+        {
+          "line": 30,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.session_manager import SessionManager"
+        },
+        {
+          "line": 31,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.trace_context import TraceContext"
+        },
+        {
+          "line": 32,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.structured_logger import get_broker_logger"
+        },
+        {
+          "line": 33,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha import execution_audit"
+        },
+        {
+          "line": 34,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.retry_policy import RetryPolicy, MaxRetriesExceededError"
+        },
+        {
+          "line": 35,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.error_mapper import map_exception, BrokerError"
+        },
+        {
+          "line": 36,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.order_deduplicator import OrderDeduplicator"
+        },
+        {
+          "line": 37,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.circuit_breaker import CircuitBreaker"
+        },
+        {
+          "line": 38,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.rate_limiter import RateLimiter, RateLimitExceeded"
+        },
+        {
+          "line": 90,
+          "pattern": "KITE_API_KEY",
+          "text": "if not settings.KITE_API_KEY:"
+        },
+        {
+          "line": 92,
+          "pattern": "KITE_API_KEY",
+          "text": "\"KITE_API_KEY environment variable is not configured\","
+        },
+        {
+          "line": 94,
+          "pattern": "KITE_API_KEY",
+          "text": "self.kite = KiteConnect(api_key=settings.KITE_API_KEY)"
+        },
+        {
+          "line": 157,
+          "pattern": "\\bBROKER\\b",
+          "text": "Must be called before every broker API round-trip."
+        },
+        {
+          "line": 161,
+          "pattern": "KITE_API_KEY",
+          "text": "\"KiteConnect client was never initialised \u2014 KITE_API_KEY missing?\""
+        },
+        {
+          "line": 182,
+          "pattern": "\\bBROKER\\b",
+          "text": "before any broker API call reaches the network."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\zerodha\\order_deduplicator.py",
+      "matches": [
+        {
+          "line": 32,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Submit to broker"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\zerodha\\rate_limiter.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Token-bucket rate limiter for broker API calls."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\zerodha\\structured_logger.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Broker-specific structured JSON logger."
+        },
+        {
+          "line": 4,
+          "pattern": "\\bBROKER\\b",
+          "text": "a standalone logger that emits JSON lines for broker operations."
+        },
+        {
+          "line": 20,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.trace_context import TraceContext"
+        },
+        {
+          "line": 22,
+          "pattern": "\\bBROKER\\b",
+          "text": "_BROKER_LOGGER_NAME = \"broker.zerodha\""
+        },
+        {
+          "line": 26,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Return a broker-specific JSON logger."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\broker\\zerodha\\trace_context.py",
+      "matches": [
+        {
+          "line": 5,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.trace_context import TraceContext"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\application.py",
+      "matches": [
+        {
+          "line": 105,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Broker connectivity is optional. Startup must continue with AUTH_REQUIRED/"
+        },
+        {
+          "line": 111,
+          "pattern": "\\bBROKER\\b",
+          "text": "service_monitor.update_status(\"Broker\", \"CONNECTED\" if market_feed_running else \"AUTH_REQUIRED\")"
+        },
+        {
+          "line": 112,
+          "pattern": "\\bBROKER\\b",
+          "text": "service_monitor.services.setdefault(\"Broker\", {}).update("
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\current_decision_service.py",
+      "matches": [
+        {
+          "line": 66,
+          "pattern": "\\bBROKER\\b",
+          "text": "{\"id\": \"broker\", \"label\": \"Broker\", \"source\": \"Broker\"},"
+        },
+        {
+          "line": 317,
+          "pattern": "\\bBROKER\\b",
+          "text": "# \u2500\u2500 Broker \u2014 broker connection status is the ONE metric \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+        },
+        {
+          "line": 364,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": raw.get(\"broker\"),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\dependencies.py",
+      "matches": [
+        {
+          "line": 26,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Offline broker compatibility service used when the real broker adapter is unavailable.\"\"\""
+        },
+        {
+          "line": 40,
+          "pattern": "KITE_API_KEY",
+          "text": "if settings.KITE_API_KEY:"
+        },
+        {
+          "line": 41,
+          "pattern": "KITE_API_KEY",
+          "text": "return f\"https://kite.zerodha.com/connect/login?api_key={settings.KITE_API_KEY}&v=3\""
+        },
+        {
+          "line": 418,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Get broker auth/session compatibility service from the container.\"\"\""
+        },
+        {
+          "line": 423,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.auth import ZerodhaAuth"
+        },
+        {
+          "line": 432,
+          "pattern": "MARKET_MODE",
+          "text": "market_mode = settings.MARKET_MODE"
+        },
+        {
+          "line": 434,
+          "pattern": "MARKET_MODE",
+          "text": "market_mode = \"MOCK\""
+        },
+        {
+          "line": 435,
+          "pattern": "MARKET_MODE",
+          "text": "if market_mode == \"LIVE\":"
+        },
+        {
+          "line": 437,
+          "pattern": "\\bBROKER\\b",
+          "text": "f\"Broker auth DI broken in LIVE mode. ZerodhaAuth() failed: \""
+        },
+        {
+          "line": 468,
+          "pattern": "\\bBROKER\\b",
+          "text": "BrokerAccountService provides cached broker account information"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\engine_trace.py",
+      "matches": [
+        {
+          "line": 36,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"Broker\","
+        },
+        {
+          "line": 65,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"ORDER_SUBMITTED\": \"Broker\","
+        },
+        {
+          "line": 66,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"ORDER_REJECTED\": \"Broker\","
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\event_presentation.py",
+      "matches": [
+        {
+          "line": 103,
+          "pattern": "\\bBROKER\\b",
+          "text": "return f\"Broker execution received{suffix}\".strip()"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\latency_utils.py",
+      "matches": [
+        {
+          "line": 9,
+          "pattern": "\\bBROKER\\b",
+          "text": "(EventBus latency, broker latency, execution latency,"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.B9_2_14R_pre_patch_20260812_190021.py",
+      "matches": [
+        {
+          "line": 350,
+          "pattern": "MARKET_MODE",
+          "text": "if settings.MARKET_MODE == \"MOCK\":"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.B9_2_14S_pre_patch_20260812_190156.py",
+      "matches": [
+        {
+          "line": 350,
+          "pattern": "MARKET_MODE",
+          "text": "if settings.MARKET_MODE == \"MOCK\":"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.B9_2_14T_pre_patch_20260812_190335.py",
+      "matches": [
+        {
+          "line": 350,
+          "pattern": "MARKET_MODE",
+          "text": "if settings.MARKET_MODE == \"MOCK\":"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.B9_2_14U_pre_patch_20260812_190516.py",
+      "matches": [
+        {
+          "line": 350,
+          "pattern": "MARKET_MODE",
+          "text": "if settings.MARKET_MODE == \"MOCK\":"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.B9_2_14_pre_patch_20260812_185755.py",
+      "matches": [
+        {
+          "line": 350,
+          "pattern": "MARKET_MODE",
+          "text": "if settings.MARKET_MODE == \"MOCK\":"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.B9_7_1D_backup_20260812_143035.py",
+      "matches": [
+        {
+          "line": 350,
+          "pattern": "MARKET_MODE",
+          "text": "if settings.MARKET_MODE == \"MOCK\":"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.py",
+      "matches": [
+        {
+          "line": 350,
+          "pattern": "MARKET_MODE",
+          "text": "if settings.MARKET_MODE == \"MOCK\":"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\underlying_registry.py",
+      "matches": [
+        {
+          "line": 402,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Return the broker\u2011side exchange symbol (tradingsymbol) for a symbol.\"\"\""
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\contracts\\execution.py",
+      "matches": [
+        {
+          "line": 17,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker: str | None = None"
+        },
+        {
+          "line": 34,
+          "pattern": "\\bBROKER\\b",
+          "text": "# remain broker-native order identities. Optional/defaulted (backward"
+        },
+        {
+          "line": 42,
+          "pattern": "\\bBROKER\\b",
+          "text": "# attempt, INCLUDING rejected executions where broker order IDs may be None."
+        },
+        {
+          "line": 47,
+          "pattern": "\\bBROKER\\b",
+          "text": "#   broker_order_id    = broker-native order identity (may be None on reject)"
+        },
+        {
+          "line": 50,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Engine always populates it. Not a broker order id, not a timestamp."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\contracts\\instrument.py",
+      "matches": [
+        {
+          "line": 11,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Broker-neutral instrument identity.\"\"\""
+        },
+        {
+          "line": 28,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker: str | None = None"
+        },
+        {
+          "line": 68,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker=existing.get(\"broker\") or metadata.get(\"broker\"),"
+        },
+        {
+          "line": 89,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": self.broker,"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.py.b9_2_1_backup_20260812_115510\\lifecycle.py",
+      "matches": [
+        {
+          "line": 350,
+          "pattern": "MARKET_MODE",
+          "text": "if settings.MARKET_MODE == \"MOCK\":"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.py.b9_2_2_backup_20260812_115808\\lifecycle.py",
+      "matches": [
+        {
+          "line": 350,
+          "pattern": "MARKET_MODE",
+          "text": "if settings.MARKET_MODE == \"MOCK\":"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.py.b9_2_4_backup_20260812_120319\\lifecycle.py",
+      "matches": [
+        {
+          "line": 350,
+          "pattern": "MARKET_MODE",
+          "text": "if settings.MARKET_MODE == \"MOCK\":"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\core\\lifecycle.py.b9_2_backup_20260812_115346\\lifecycle.py",
+      "matches": [
+        {
+          "line": 350,
+          "pattern": "MARKET_MODE",
+          "text": "if settings.MARKET_MODE == \"MOCK\":"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\data\\instrument_service.py",
+      "matches": [
+        {
+          "line": 15,
+          "pattern": "\\bBROKER\\b",
+          "text": "- Refresh support (download from the native broker KiteClient)"
+        },
+        {
+          "line": 76,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Download the latest instrument master from Zerodha via the native broker."
+        },
+        {
+          "line": 78,
+          "pattern": "\\bBROKER\\b",
+          "text": "Uses the backend_v2 native KiteClient (``backend_v2.broker.zerodha.kite_client``)."
+        },
+        {
+          "line": 83,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 89,
+          "pattern": "\\bBROKER\\b",
+          "text": "except Exception as exc:  # pragma: no cover - depends on broker session"
+        },
+        {
+          "line": 95,
+          "pattern": "\\bBROKER\\b",
+          "text": "return {\"status\": \"error\", \"message\": \"Empty response from broker.\", \"count\": 0}"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\engines\\adapters\\execution_adapter.py",
+      "matches": [
+        {
+          "line": 21,
+          "pattern": "\\bBROKER\\b",
+          "text": "kwargs.setdefault(\"runtime_class\", \"broker\")"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer0\\broker_validator.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Broker infrastructure validation for Layer 0.\"\"\""
+        },
+        {
+          "line": 14,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Validate the broker integration surface without importing higher layers.\"\"\""
+        },
+        {
+          "line": 19,
+          "pattern": "KITE_API_KEY",
+          "text": "critical_env = (\"KITE_API_KEY\", \"KITE_API_SECRET\")"
+        },
+        {
+          "line": 24,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"service\": \"broker\","
+        },
+        {
+          "line": 30,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Broker validation failed\")"
+        },
+        {
+          "line": 31,
+          "pattern": "\\bBROKER\\b",
+          "text": "return {\"service\": \"broker\", \"status\": LayerStatus.FAIL.value, \"error\": str(exc)}"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer0\\configuration_validator.py",
+      "matches": [
+        {
+          "line": 33,
+          "pattern": "KITE_API_KEY",
+          "text": "critical_env = (\"KITE_API_KEY\", \"KITE_API_SECRET\")"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer0\\infrastructure_validator.py",
+      "matches": [
+        {
+          "line": 30,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": self.broker_validator.check(),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer0\\startup_validator.py",
+      "matches": [
+        {
+          "line": 28,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"backend/broker\": False,"
+        },
+        {
+          "line": 40,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"backend/broker/zerodha/kite_client.py\","
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer15_governance\\engine_contract.py",
+      "matches": [
+        {
+          "line": 55,
+          "pattern": "\\bBROKER\\b",
+          "text": "#: runtime_class from engine_runtime_spec (ingest|compute|decision|broker)."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer1_market\\market_feed.py",
+      "matches": [
+        {
+          "line": 4,
+          "pattern": "\\bBROKER\\b",
+          "text": "Provides a reliable WebSocket connection to the broker's tick feed with:"
+        },
+        {
+          "line": 26,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 27,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.session_manager import SessionManager"
+        },
+        {
+          "line": 98,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Manages a reliable KiteTicker WebSocket connection to the broker.\"\"\""
+        },
+        {
+          "line": 103,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Broker state"
+        },
+        {
+          "line": 212,
+          "pattern": "KITE_API_KEY",
+          "text": "api_key=settings.KITE_API_KEY,"
+        },
+        {
+          "line": 299,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"Manual restart required to re-establish broker connection.\","
+        },
+        {
+          "line": 338,
+          "pattern": "KITE_API_KEY",
+          "text": "print(f\"\\n[DIAG:ws.start] CALLED running={self.running} api_key_set={settings.KITE_API_KEY is not None} thread={threading.current_thread().name}\")"
+        },
+        {
+          "line": 502,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Apply normalisation (broker symbol \u2192 canonical name)"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer1_market\\market_state.py",
+      "matches": [
+        {
+          "line": 343,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Record broker latency and processing latency for a tick.\"\"\""
+        },
+        {
+          "line": 364,
+          "pattern": "\\bBROKER\\b",
+          "text": "Returns dict with avg/max/min broker and processing latency in seconds,"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer1_market\\market_status_service.py",
+      "matches": [
+        {
+          "line": 69,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Initialize with the authenticated broker client from lifecycle."
+        },
+        {
+          "line": 312,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer1_market\\tick_normalizer.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Broker-specific tick normalization to canonical schema."
+        },
+        {
+          "line": 3,
+          "pattern": "\\bBROKER\\b",
+          "text": "Converts Zerodha broker ticks into a normalized internal format"
+        },
+        {
+          "line": 12,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Broker-specific tick \u2192 internal canonical tick schema."
+        },
+        {
+          "line": 43,
+          "pattern": "\\bBROKER\\b",
+          "text": "- timestamp (broker timestamp preferred)"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer1_market\\__init__.py",
+      "matches": [
+        {
+          "line": 4,
+          "pattern": "\\bBROKER\\b",
+          "text": "via WebSocket connections to broker and frontend clients."
+        },
+        {
+          "line": 7,
+          "pattern": "\\bBROKER\\b",
+          "text": "- market_feed: Broker WebSocket connection and tick ingestion"
+        },
+        {
+          "line": 9,
+          "pattern": "\\bBROKER\\b",
+          "text": "- tick_normalizer: Broker tick to canonical schema conversion"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer8_risk\\liquidity_filter.py",
+      "matches": [
+        {
+          "line": 6,
+          "pattern": "\\bBROKER\\b",
+          "text": "Pipeline: Risk Engine (Layer 8) \u2192 LiquidityFilter (Layer 8.5) \u2192 CapitalOrchestrator (Layer 19) \u2192 AutoTradingGate \u2192 Broker"
+        },
+        {
+          "line": 9,
+          "pattern": "\\bBROKER\\b",
+          "text": "- No order should pass to broker if Liquidity fails."
+        },
+        {
+          "line": 36,
+          "pattern": "\\bBROKER\\b",
+          "text": "allocation or broker execution can proceed."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\broker_router.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Production-grade broker router for Zerodha order execution."
+        },
+        {
+          "line": 5,
+          "pattern": "MARKET_MODE",
+          "text": "No simulation unless ``MARKET_MODE == MOCK``."
+        },
+        {
+          "line": 21,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.trace_context import TraceContext"
+        },
+        {
+          "line": 27,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Route a validated order payload to the Zerodha broker adapter."
+        },
+        {
+          "line": 33,
+          "pattern": "\\bBROKER\\b",
+          "text": "# result contains order_id, exchange_order_id, status, broker, etc."
+        },
+        {
+          "line": 50,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 111,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": \"zerodha_simulator\","
+        },
+        {
+          "line": 123,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Publish a broker error event so downstream layers can react.\"\"\""
+        },
+        {
+          "line": 203,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Route a validated order payload to the broker (or simulator)."
+        },
+        {
+          "line": 206,
+          "pattern": "\\bBROKER\\b",
+          "text": "- ``order_id``         \u2014 broker order ID"
+        },
+        {
+          "line": 209,
+          "pattern": "\\bBROKER\\b",
+          "text": "- ``broker``           \u2014 ``\"zerodha\"`` or ``\"zerodha_simulator\"``"
+        },
+        {
+          "line": 223,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": \"none\","
+        },
+        {
+          "line": 230,
+          "pattern": "MARKET_MODE",
+          "text": "market_mode = settings.MARKET_MODE  # \"LIVE\" or \"MOCK\""
+        },
+        {
+          "line": 232,
+          "pattern": "MARKET_MODE",
+          "text": "if market_mode == \"MOCK\":"
+        },
+        {
+          "line": 236,
+          "pattern": "\\bBROKER\\b",
+          "text": "# --- LIVE mode: attempt real broker call ---"
+        },
+        {
+          "line": 239,
+          "pattern": "\\bBROKER\\b",
+          "text": "error_msg = \"KiteClient unavailable \u2014 no broker session or API key\""
+        },
+        {
+          "line": 246,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": \"zerodha\","
+        },
+        {
+          "line": 270,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": \"zerodha\","
+        },
+        {
+          "line": 287,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": \"zerodha\","
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\execution_engine.py",
+      "matches": [
+        {
+          "line": 7,
+          "pattern": "\\bBROKER\\b",
+          "text": "4. Measuring latency of the broker round-trip."
+        },
+        {
+          "line": 8,
+          "pattern": "\\bBROKER\\b",
+          "text": "5. Populating ``Execution`` with the real broker response."
+        },
+        {
+          "line": 10,
+          "pattern": "\\bBROKER\\b",
+          "text": "If the broker rejects the order, ``Execution.status`` is ``\"REJECTED\"``"
+        },
+        {
+          "line": 12,
+          "pattern": "\\bBROKER\\b",
+          "text": "If the broker accepts it, ``Execution.status`` is ``\"SUBMITTED\"``"
+        },
+        {
+          "line": 35,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Convert a signal into a broker-executable order payload.\"\"\""
+        },
+        {
+          "line": 71,
+          "pattern": "\\bBROKER\\b",
+          "text": "``Execution`` populated with the real broker response."
+        },
+        {
+          "line": 84,
+          "pattern": "\\bBROKER\\b",
+          "text": "# from trace_id (lifecycle) and broker order ids. It is present even"
+        },
+        {
+          "line": 85,
+          "pattern": "\\bBROKER\\b",
+          "text": "# for rejected executions where broker order IDs may be None."
+        },
+        {
+          "line": 140,
+          "pattern": "\\bBROKER\\b",
+          "text": "# --- Broker round-trip with latency measurement ---"
+        },
+        {
+          "line": 163,
+          "pattern": "\\bBROKER\\b",
+          "text": "# --- Map broker response to Execution ---"
+        },
+        {
+          "line": 274,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker=routed.get(\"broker\"),"
+        },
+        {
+          "line": 281,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": routed.get(\"broker\"),"
+        },
+        {
+          "line": 309,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker=None,"
+        },
+        {
+          "line": 316,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": None,"
+        },
+        {
+          "line": 331,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Extract a human-readable error from a failed broker response.\"\"\""
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\execution_manager.py",
+      "matches": [
+        {
+          "line": 15,
+          "pattern": "\\bBROKER\\b",
+          "text": "OrderStatusPoller polls broker \u2192 status transitions:"
+        },
+        {
+          "line": 57,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker-level order states.  Positions are NOT marked OPEN until the"
+        },
+        {
+          "line": 58,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker confirms a fill."
+        },
+        {
+          "line": 128,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker confirms a fill via ``ORDER_FILLED_EVENT``."
+        },
+        {
+          "line": 177,
+          "pattern": "\\bBROKER\\b",
+          "text": "# from trace_id (lifecycle) and broker order ids. Forward it through"
+        },
+        {
+          "line": 284,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": getattr(execution, \"broker\", \"zerodha\"),"
+        },
+        {
+          "line": 317,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": getattr(execution, \"broker\", \"zerodha\"),"
+        },
+        {
+          "line": 336,
+          "pattern": "\\bBROKER\\b",
+          "text": "Idempotent \u2014 if the position is already OPEN (e.g. broker resends"
+        },
+        {
+          "line": 425,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": position.get(\"broker\") if position else None,"
+        },
+        {
+          "line": 504,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Broker info helpers (using the BrokerAccountService)"
+        },
+        {
+          "line": 518,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Get the broker profile via BrokerAccountService.\"\"\""
+        },
+        {
+          "line": 520,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker = deps.get_broker_account_service()"
+        },
+        {
+          "line": 521,
+          "pattern": "\\bBROKER\\b",
+          "text": "return broker.get_profile() or {}"
+        },
+        {
+          "line": 523,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Failed to get broker profile\")"
+        },
+        {
+          "line": 527,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Get current broker positions via BrokerAccountService.\"\"\""
+        },
+        {
+          "line": 529,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker = deps.get_broker_account_service()"
+        },
+        {
+          "line": 530,
+          "pattern": "\\bBROKER\\b",
+          "text": "return broker.get_positions() or []"
+        },
+        {
+          "line": 532,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Failed to get broker positions\")"
+        },
+        {
+          "line": 538,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker = deps.get_broker_account_service()"
+        },
+        {
+          "line": 539,
+          "pattern": "\\bBROKER\\b",
+          "text": "return broker.get_holdings() or []"
+        },
+        {
+          "line": 541,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Failed to get broker holdings\")"
+        },
+        {
+          "line": 545,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Get order history via legacy broker service (kept for compat).\"\"\""
+        },
+        {
+          "line": 555,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Failed to get broker orders\")"
+        },
+        {
+          "line": 561,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker = deps.get_broker_account_service()"
+        },
+        {
+          "line": 562,
+          "pattern": "\\bBROKER\\b",
+          "text": "return broker.get_margins() or {}"
+        },
+        {
+          "line": 564,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Failed to get broker margins\")"
+        },
+        {
+          "line": 568,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Get funds via legacy broker service (kept for compat).\"\"\""
+        },
+        {
+          "line": 578,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Failed to get broker funds\")"
+        },
+        {
+          "line": 582,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Get session via legacy broker service (kept for compat).\"\"\""
+        },
+        {
+          "line": 592,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Failed to get broker session\")"
+        },
+        {
+          "line": 618,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Get broker connectivity status.\"\"\""
+        },
+        {
+          "line": 627,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Failed to get broker status\")"
+        },
+        {
+          "line": 634,
+          "pattern": "\\bBROKER\\b",
+          "text": "This replaces direct Kite calls with the cached broker service."
+        },
+        {
+          "line": 641,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker = deps.get_broker_account_service()"
+        },
+        {
+          "line": 642,
+          "pattern": "\\bBROKER\\b",
+          "text": "margins = broker.get_margins() or {}"
+        },
+        {
+          "line": 649,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Fallback to legacy method if the broker service fails"
+        },
+        {
+          "line": 661,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Failed to get margins from legacy broker service\")"
+        },
+        {
+          "line": 664,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker = deps.get_broker_account_service()"
+        },
+        {
+          "line": 665,
+          "pattern": "\\bBROKER\\b",
+          "text": "positions_data = broker.get_positions() or {}"
+        },
+        {
+          "line": 682,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Failed to get positions from legacy broker service\")"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\execution_result.py",
+      "matches": [
+        {
+          "line": 33,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Optional/defaulted (backward compatible). Not a broker order id."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\order_builder.py",
+      "matches": [
+        {
+          "line": 392,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker: str = \"zerodha\","
+        },
+        {
+          "line": 401,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker=broker,"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\order_manager.py",
+      "matches": [
+        {
+          "line": 6,
+          "pattern": "\\bBROKER\\b",
+          "text": "In MOCK mode, cancel/modify return immediately without a broker round-trip."
+        },
+        {
+          "line": 28,
+          "pattern": "\\bBROKER\\b",
+          "text": "- cancel_order()     \u2014 cancel on broker + update ledger"
+        },
+        {
+          "line": 29,
+          "pattern": "\\bBROKER\\b",
+          "text": "- modify_order()     \u2014 modify on broker + update ledger"
+        },
+        {
+          "line": 44,
+          "pattern": "\\bBROKER\\b",
+          "text": "order_id: Unique broker order ID."
+        },
+        {
+          "line": 46,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker, exchange, etc."
+        },
+        {
+          "line": 142,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Cancel / Modify (broker-aware)"
+        },
+        {
+          "line": 148,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 155,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Cancel an order on the broker and update the local ledger."
+        },
+        {
+          "line": 159,
+          "pattern": "MARKET_MODE",
+          "text": "market_mode = settings.MARKET_MODE.upper() if hasattr(settings, \"MARKET_MODE\") else \"MOCK\""
+        },
+        {
+          "line": 161,
+          "pattern": "MARKET_MODE",
+          "text": "if market_mode == \"MOCK\":"
+        },
+        {
+          "line": 189,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Modify an existing order on the broker and update the ledger."
+        },
+        {
+          "line": 193,
+          "pattern": "MARKET_MODE",
+          "text": "market_mode = settings.MARKET_MODE.upper() if hasattr(settings, \"MARKET_MODE\") else \"MOCK\""
+        },
+        {
+          "line": 195,
+          "pattern": "MARKET_MODE",
+          "text": "if market_mode == \"MOCK\":"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\order_monitor.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"OrderMonitor \u2014 periodic broker sync for all open orders."
+        },
+        {
+          "line": 41,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Background service that syncs broker order status into the local"
+        },
+        {
+          "line": 108,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Fetch current broker orders and reconcile with local storage.\"\"\""
+        },
+        {
+          "line": 118,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Normalise broker status"
+        },
+        {
+          "line": 182,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Fetch current orders from the broker (or mock).\"\"\""
+        },
+        {
+          "line": 183,
+          "pattern": "MARKET_MODE",
+          "text": "market_mode = ("
+        },
+        {
+          "line": 184,
+          "pattern": "MARKET_MODE",
+          "text": "settings.MARKET_MODE.upper()"
+        },
+        {
+          "line": 185,
+          "pattern": "MARKET_MODE",
+          "text": "if hasattr(settings, \"MARKET_MODE\")"
+        },
+        {
+          "line": 188,
+          "pattern": "MARKET_MODE",
+          "text": "if market_mode == \"MOCK\":"
+        },
+        {
+          "line": 192,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 272,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Normalise broker status strings to canonical values.\"\"\""
+        },
+        {
+          "line": 318,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": order.get(\"broker\", \"zerodha\"),"
+        },
+        {
+          "line": 336,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Update PositionManager to reflect broker status."
+        },
+        {
+          "line": 401,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": order.get(\"broker\", \"zerodha\"),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\order_router.py",
+      "matches": [
+        {
+          "line": 5,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 9,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Route a validated order through the broker adapter layer.\"\"\""
+        },
+        {
+          "line": 19,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": \"zerodha\","
+        },
+        {
+          "line": 21,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"route\": \"broker\","
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\order_status_poller.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Order status poller \u2014 periodically checks broker for order status updates."
+        },
+        {
+          "line": 4,
+          "pattern": "\\bBROKER\\b",
+          "text": "so the lifecycle can be tested end-to-end without a live broker."
+        },
+        {
+          "line": 21,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Background poller that checks broker order status at intervals."
+        },
+        {
+          "line": 35,
+          "pattern": "\\bBROKER\\b",
+          "text": "MAX_LIVE_FAILURES = 5  # consecutive broker failures before considering order stale"
+        },
+        {
+          "line": 103,
+          "pattern": "MARKET_MODE",
+          "text": "market_mode = ("
+        },
+        {
+          "line": 104,
+          "pattern": "MARKET_MODE",
+          "text": "settings.MARKET_MODE.upper()"
+        },
+        {
+          "line": 105,
+          "pattern": "MARKET_MODE",
+          "text": "if hasattr(settings, \"MARKET_MODE\")"
+        },
+        {
+          "line": 147,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Also cancel the order on the broker in LIVE mode"
+        },
+        {
+          "line": 148,
+          "pattern": "MARKET_MODE",
+          "text": "if market_mode != \"MOCK\":"
+        },
+        {
+          "line": 153,
+          "pattern": "MARKET_MODE",
+          "text": "if market_mode == \"MOCK\":"
+        },
+        {
+          "line": 159,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Attempt to cancel the order on the broker after a timeout."
+        },
+        {
+          "line": 161,
+          "pattern": "\\bBROKER\\b",
+          "text": "Catches all exceptions so a broker cancellation failure does"
+        },
+        {
+          "line": 165,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 180,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Simulate broker status updates for MOCK mode.\"\"\""
+        },
+        {
+          "line": 215,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Query live broker for order status and feed to tracker."
+        },
+        {
+          "line": 218,
+          "pattern": "\\bBROKER\\b",
+          "text": "consecutive broker errors the order is considered stale and an"
+        },
+        {
+          "line": 225,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 259,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"reason\": f\"Broker poll failed {failures} consecutive \""
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\order_status_tracker.py",
+      "matches": [
+        {
+          "line": 71,
+          "pattern": "\\bBROKER\\b",
+          "text": "# When broker reports status update:"
+        },
+        {
+          "line": 91,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Process a status update from the broker poller."
+        },
+        {
+          "line": 93,
+          "pattern": "\\bBROKER\\b",
+          "text": "Maps broker status strings to internal OrderState and transitions"
+        },
+        {
+          "line": 152,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Force-mark an order as REJECTED (used when broker returns error).\"\"\""
+        },
+        {
+          "line": 171,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Map broker status string to internal OrderState."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\order_validator.py",
+      "matches": [
+        {
+          "line": 9,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Validate draft orders before routing them to the broker."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\layer9_execution\\position_synchronizer.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"PositionSynchronizer \u2014 periodic broker-to-local position reconciliation."
+        },
+        {
+          "line": 13,
+          "pattern": "\\bBROKER\\b",
+          "text": "The synchronizer treats the broker as the source of truth."
+        },
+        {
+          "line": 14,
+          "pattern": "\\bBROKER\\b",
+          "text": "If a position exists locally but not on the broker it is marked CLOSED."
+        },
+        {
+          "line": 15,
+          "pattern": "\\bBROKER\\b",
+          "text": "If a position exists on the broker but not locally it is stored."
+        },
+        {
+          "line": 16,
+          "pattern": "\\bBROKER\\b",
+          "text": "Never rely solely on local memory \u2014 always reconcile with broker data."
+        },
+        {
+          "line": 35,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Background daemon that reconciles PositionManager with broker positions."
+        },
+        {
+          "line": 99,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Fetch broker positions and reconcile with PositionManager."
+        },
+        {
+          "line": 103,
+          "pattern": "\\bBROKER\\b",
+          "text": "1. Positions that exist on broker and locally \u2192 update fields"
+        },
+        {
+          "line": 104,
+          "pattern": "\\bBROKER\\b",
+          "text": "(price, quantity, P&L, etc.) so local always reflects broker."
+        },
+        {
+          "line": 105,
+          "pattern": "\\bBROKER\\b",
+          "text": "2. Positions that exist on broker but NOT locally \u2192 store them."
+        },
+        {
+          "line": 106,
+          "pattern": "\\bBROKER\\b",
+          "text": "3. Positions that exist locally but NOT on broker \u2192 mark CLOSED."
+        },
+        {
+          "line": 112,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Build a set of symbol names seen on the broker"
+        },
+        {
+          "line": 124,
+          "pattern": "\\bBROKER\\b",
+          "text": "# New position from broker \u2014 store it"
+        },
+        {
+          "line": 138,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Existing position \u2014 refresh fields from broker"
+        },
+        {
+          "line": 162,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Detect positions that exist locally but are gone from broker"
+        },
+        {
+          "line": 169,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"PositionSynchronizer: %s closed (not on broker)\","
+        },
+        {
+          "line": 181,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Broker data source"
+        },
+        {
+          "line": 185,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Fetch current positions from the broker (or mock)."
+        },
+        {
+          "line": 190,
+          "pattern": "MARKET_MODE",
+          "text": "market_mode = ("
+        },
+        {
+          "line": 191,
+          "pattern": "MARKET_MODE",
+          "text": "settings.MARKET_MODE.upper()"
+        },
+        {
+          "line": 192,
+          "pattern": "MARKET_MODE",
+          "text": "if hasattr(settings, \"MARKET_MODE\")"
+        },
+        {
+          "line": 195,
+          "pattern": "MARKET_MODE",
+          "text": "if market_mode == \"MOCK\":"
+        },
+        {
+          "line": 199,
+          "pattern": "\\bBROKER\\b",
+          "text": "from backend_v2.broker.zerodha.kite_client import KiteClient"
+        },
+        {
+          "line": 257,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Build a full position dict from a broker position record.\"\"\""
+        },
+        {
+          "line": 306,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Derived status from broker data"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\market_intelligence\\sector_rotation_engine.py",
+      "matches": [
+        {
+          "line": 272,
+          "pattern": "\\bBROKER\\b",
+          "text": "1. Broker OHLC close from the raw tick (_raw.ohlc.close)."
+        },
+        {
+          "line": 273,
+          "pattern": "\\bBROKER\\b",
+          "text": "2. PriceHistoryStore.set_prev_close (seeded from broker data)."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\mock_market\\market_feed.py",
+      "matches": [
+        {
+          "line": 10,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"A lightweight market feed that simulates broker connectivity without external dependencies.\"\"\""
+        },
+        {
+          "line": 50,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Simulate receiving a tick payload from a broker feed.\"\"\""
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\qa\\trading_harness.py",
+      "matches": [
+        {
+          "line": 76,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"reason\": \"broker rejected deterministic QA order\","
+        },
+        {
+          "line": 77,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": \"qa_broker\","
+        },
+        {
+          "line": 84,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": \"qa_broker\","
+        },
+        {
+          "line": 91,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": \"qa_broker\","
+        },
+        {
+          "line": 190,
+          "pattern": "\\bBROKER\\b",
+          "text": "return self._result(scenario, events, \"BROKER_REJECT\", \"Broker\", \"Broker Reject\")"
+        },
+        {
+          "line": 192,
+          "pattern": "\\bBROKER\\b",
+          "text": "record(\"Broker\", \"Broker ACK\")"
+        },
+        {
+          "line": 195,
+          "pattern": "\\bBROKER\\b",
+          "text": "record(\"Broker\", \"Broker ACK\")"
+        },
+        {
+          "line": 326,
+          "pattern": "\\bBROKER\\b",
+          "text": "TradingScenario(\"Broker Reject\", \"BANKNIFTY\", \"BUY\", \"CE\", \"57900\", 92, 95, 90, broker_status=\"REJECT\", expected_result=\"BROKER_REJECT\"),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\services\\broker_account_service.py",
+      "matches": [
+        {
+          "line": 2,
+          "pattern": "\\bBROKER\\b",
+          "text": "Broker Account Service"
+        },
+        {
+          "line": 4,
+          "pattern": "\\bBROKER\\b",
+          "text": "Single source of truth for broker account information."
+        },
+        {
+          "line": 7,
+          "pattern": "\\bBROKER\\b",
+          "text": "- Fetch broker account information"
+        },
+        {
+          "line": 8,
+          "pattern": "\\bBROKER\\b",
+          "text": "- Cache broker responses for a short duration"
+        },
+        {
+          "line": 34,
+          "pattern": "\\bBROKER\\b",
+          "text": "Read-only broker account service."
+        },
+        {
+          "line": 42,
+          "pattern": "\\bBROKER\\b",
+          "text": "All broker communication is centralized here."
+        },
+        {
+          "line": 65,
+          "pattern": "\\bBROKER\\b",
+          "text": "Returns the broker authentication service."
+        },
+        {
+          "line": 83,
+          "pattern": "\\bBROKER\\b",
+          "text": "Refresh broker account data."
+        },
+        {
+          "line": 86,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker APIs during dashboard refreshes."
+        },
+        {
+          "line": 96,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker = self._broker()"
+        },
+        {
+          "line": 99,
+          "pattern": "\\bBROKER\\b",
+          "text": "profile = broker.get_profile() or {}"
+        },
+        {
+          "line": 101,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Failed to fetch broker profile\")"
+        },
+        {
+          "line": 105,
+          "pattern": "\\bBROKER\\b",
+          "text": "margins = broker.get_margins() or {}"
+        },
+        {
+          "line": 107,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Failed to fetch broker margins\")"
+        },
+        {
+          "line": 111,
+          "pattern": "\\bBROKER\\b",
+          "text": "positions = broker.get_positions() or []"
+        },
+        {
+          "line": 113,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Failed to fetch broker positions\")"
+        },
+        {
+          "line": 117,
+          "pattern": "\\bBROKER\\b",
+          "text": "holdings = broker.get_holdings() or []"
+        },
+        {
+          "line": 119,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"Failed to fetch broker holdings\")"
+        },
+        {
+          "line": 132,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"Broker account cache refreshed successfully\""
+        },
+        {
+          "line": 141,
+          "pattern": "\\bBROKER\\b",
+          "text": "Force next request to hit the broker."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\services\\broker_status_service.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"BrokerStatusService \u2014 single source of truth for broker connection status."
+        },
+        {
+          "line": 3,
+          "pattern": "\\bBROKER\\b",
+          "text": "Both the dashboard header and the broker status endpoint consume this"
+        },
+        {
+          "line": 4,
+          "pattern": "\\bBROKER\\b",
+          "text": "service, eliminating duplication of broker status logic."
+        },
+        {
+          "line": 8,
+          "pattern": "\\bBROKER\\b",
+          "text": "- broker_status_router.broker_connection_status() \u2192 broker.connected / broker.status"
+        },
+        {
+          "line": 22,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Provide broker connection status via BrokerAuthService."
+        },
+        {
+          "line": 25,
+          "pattern": "\\bBROKER\\b",
+          "text": "status flag. Detailed broker diagnostics (margins, positions, orders,"
+        },
+        {
+          "line": 30,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Return True if the broker is connected and authenticated.\"\"\""
+        },
+        {
+          "line": 50,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"CONNECTED\"      \u2014 broker is authenticated and reachable"
+        },
+        {
+          "line": 51,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"AUTH_REQUIRED\"  \u2014 broker not yet authenticated"
+        },
+        {
+          "line": 52,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"DISCONNECTED\"   \u2014 broker is disconnected or errored"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\services\\dashboard_header_service.py",
+      "matches": [
+        {
+          "line": 6,
+          "pattern": "\\bBROKER\\b",
+          "text": "- ExecutionManager     \u2192  capital / margin / daily PnL / broker status"
+        },
+        {
+          "line": 60,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Return the first numeric value from a broker payload field list.\"\"\""
+        },
+        {
+          "line": 105,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Orchestrate market status + broker account data for the header endpoint."
+        },
+        {
+          "line": 138,
+          "pattern": "\\bBROKER\\b",
+          "text": "2. ExecutionManager     \u2192 broker account, PnL"
+        },
+        {
+          "line": 179,
+          "pattern": "\\bBROKER\\b",
+          "text": "# \u2500\u2500 Broker status via BrokerStatusService (single source of truth) \u2500\u2500"
+        },
+        {
+          "line": 299,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": {"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\services\\portfolio_service.py",
+      "matches": [
+        {
+          "line": 37,
+          "pattern": "\\bBROKER\\b",
+          "text": "- Broker funds/margins/account                           -> BrokerAccountService (via ExecutionManager)"
+        },
+        {
+          "line": 309,
+          "pattern": "\\bBROKER\\b",
+          "text": "Prefers the live ExecutionManager broker positions (Zerodha) so the"
+        },
+        {
+          "line": 310,
+          "pattern": "\\bBROKER\\b",
+          "text": "Open Positions panel always reflects real broker state. The EventBus"
+        },
+        {
+          "line": 311,
+          "pattern": "\\bBROKER\\b",
+          "text": "projection is a fallback when broker is not connected."
+        },
+        {
+          "line": 322,
+          "pattern": "\\bBROKER\\b",
+          "text": "logger.exception(\"PortfolioService failed to resolve broker positions\")"
+        },
+        {
+          "line": 327,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Return authoritative broker account summary (capital/margin/PnL).\"\"\""
+        },
+        {
+          "line": 345,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker-sourced payload through and projects the typed"
+        },
+        {
+          "line": 353,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Build engine-ready payload \u2014 all scalar inputs are broker-owned."
+        },
+        {
+          "line": 423,
+          "pattern": "\\bBROKER\\b",
+          "text": "Every scalar originates from the broker account summary (Zerodha) or"
+        },
+        {
+          "line": 438,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Open-count overrides broker-derived count (authoritative broker state)"
+        },
+        {
+          "line": 442,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Realized / unrealized (from broker positions \u2014 broker owns the split)"
+        },
+        {
+          "line": 474,
+          "pattern": "\\bBROKER\\b",
+          "text": "Every scalar originates from the broker account summary (Zerodha) or"
+        },
+        {
+          "line": 486,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Broker-sourced scalars (broker owns the split)"
+        },
+        {
+          "line": 520,
+          "pattern": "\\bBROKER\\b",
+          "text": "Status, Entry Time. All fields read from broker positions via"
+        },
+        {
+          "line": 800,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Position Greeks \u2014 broker positions carry delta/gamma/theta/vega"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\storage\\order_repository.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Persistent repository for submitted broker orders."
+        },
+        {
+          "line": 3,
+          "pattern": "\\bBROKER\\b",
+          "text": "Prevents loss of broker response data (exchange_order_id, status,"
+        },
+        {
+          "line": 24,
+          "pattern": "\\bBROKER\\b",
+          "text": "``exchange_order_id``  \u2014 broker-assigned exchange order ID"
+        },
+        {
+          "line": 33,
+          "pattern": "\\bBROKER\\b",
+          "text": "``broker_response``    \u2014 full broker API response dict"
+        },
+        {
+          "line": 34,
+          "pattern": "\\bBROKER\\b",
+          "text": "``broker``             \u2014 broker name (e.g. \"zerodha\")"
+        },
+        {
+          "line": 104,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\": record.get(\"broker\", \"zerodha\"),"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\test_compat_adapter.py",
+      "matches": [
+        {
+          "line": 41,
+          "pattern": "\\bBROKER\\b",
+          "text": "return {\"name\": \"stub-broker\"}"
+        },
+        {
+          "line": 99,
+          "pattern": "\\bBROKER\\b",
+          "text": "r = client.get(\"/api/v1/broker/profile\")"
+        },
+        {
+          "line": 101,
+          "pattern": "\\bBROKER\\b",
+          "text": "assert r.json()[\"profile\"][\"name\"] == \"stub-broker\""
+        },
+        {
+          "line": 107,
+          "pattern": "\\bBROKER\\b",
+          "text": "return {\"name\": \"broker\"}"
+        },
+        {
+          "line": 119,
+          "pattern": "\\bBROKER\\b",
+          "text": "assert manager.get_broker_profile()[\"name\"] == \"broker\""
+        },
+        {
+          "line": 143,
+          "pattern": "\\bBROKER\\b",
+          "text": "from archive.backend_legacy.broker.zerodha import auth as zerodha_auth"
+        },
+        {
+          "line": 247,
+          "pattern": "\\bBROKER\\b",
+          "text": "from archive.backend_legacy.broker.zerodha import auth as zerodha_auth"
+        },
+        {
+          "line": 262,
+          "pattern": "KITE_API_KEY",
+          "text": "monkeypatch.setattr(zerodha_auth.settings, \"KITE_API_KEY\", \"demo-key\")"
+        },
+        {
+          "line": 309,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"/api/v1/broker/profile\","
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\test_deterministic_replay.py",
+      "matches": [
+        {
+          "line": 48,
+          "pattern": "MARKET_MODE",
+          "text": "monkeypatch.setenv(\"MARKET_MODE\", \"MOCK\")"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\test_engine_trace_report.py",
+      "matches": [
+        {
+          "line": 123,
+          "pattern": "\\bBROKER\\b",
+          "text": "ws_messages=[{\"type\": \"replay\", \"events\": [{\"event\": \"ORDER_EXECUTED_EVENT\", \"message\": \"Broker execution received for NIFTY\"}]}],"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\test_execution_metadata_integrity.py",
+      "matches": [
+        {
+          "line": 76,
+          "pattern": "\\bBROKER\\b",
+          "text": "assert \"broker\" in execution_result"
+        },
+        {
+          "line": 93,
+          "pattern": "\\bBROKER\\b",
+          "text": "assert direct_execution.broker is not None"
+        },
+        {
+          "line": 125,
+          "pattern": "\\bBROKER\\b",
+          "text": "assert stored_execution[\"broker\"] == api_execution[\"broker\"]"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\test_layer0_foundation.py",
+      "matches": [
+        {
+          "line": 29,
+          "pattern": "\\bBROKER\\b",
+          "text": "mock_broker.return_value.check.return_value = {\"status\": \"READY\", \"service\": \"broker\"}"
+        },
+        {
+          "line": 38,
+          "pattern": "\\bBROKER\\b",
+          "text": "assert {\"startup\", \"configuration\", \"broker\", \"database\"}.issubset(result[\"components\"].keys())"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\test_mock_market_mode.py",
+      "matches": [
+        {
+          "line": 12,
+          "pattern": "MARKET_MODE",
+          "text": "def test_market_mode_defaults_to_live():"
+        },
+        {
+          "line": 13,
+          "pattern": "MARKET_MODE",
+          "text": "os.environ.pop(\"MARKET_MODE\", None)"
+        },
+        {
+          "line": 14,
+          "pattern": "MARKET_MODE",
+          "text": "assert settings.MARKET_MODE == \"LIVE\""
+        },
+        {
+          "line": 17,
+          "pattern": "MARKET_MODE",
+          "text": "def test_market_mode_invalid_values_fall_back_to_live(monkeypatch):"
+        },
+        {
+          "line": 18,
+          "pattern": "MARKET_MODE",
+          "text": "monkeypatch.setenv(\"MARKET_MODE\", \"unsupported\")"
+        },
+        {
+          "line": 19,
+          "pattern": "MARKET_MODE",
+          "text": "assert settings.MARKET_MODE == \"LIVE\""
+        },
+        {
+          "line": 22,
+          "pattern": "MARKET_MODE",
+          "text": "def test_lifecycle_uses_mock_market_feed_when_market_mode_is_mock(monkeypatch):"
+        },
+        {
+          "line": 23,
+          "pattern": "MARKET_MODE",
+          "text": "monkeypatch.setenv(\"MARKET_MODE\", \"MOCK\")"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\test_phase2c_b1_full_chain.py",
+      "matches": [
+        {
+          "line": 23,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker order_id             = broker-native order identity"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\test_qa_trading_harness.py",
+      "matches": [
+        {
+          "line": 33,
+          "pattern": "\\bBROKER\\b",
+          "text": "assert by_name[\"Broker Reject\"].actual == \"BROKER_REJECT\""
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\test_shadow_trading.py",
+      "matches": [
+        {
+          "line": 15,
+          "pattern": "\\bBROKER\\b",
+          "text": "return {\"status\": \"SHADOW_SUBMITTED\", \"broker\": \"shadow\", \"order_id\": \"shadow-order\", \"route\": \"shadow\"}"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\engines\\test_specialized_adapters.py",
+      "matches": [
+        {
+          "line": 66,
+          "pattern": "\\bBROKER\\b",
+          "text": "assert a.runtime_class == \"broker\""
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\priority6_failure\\mock_broker.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"A mock broker to replace networked broker interactions during tests.\"\"\""
+        },
+        {
+          "line": 16,
+          "pattern": "\\bBROKER\\b",
+          "text": "raise ConnectionError(\"Simulated broker connection error\")"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\priority6_failure\\test_broker_isolation.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Tests that broker interactions are isolated behind mocks and do not require live broker connectivity.\"\"\""
+        },
+        {
+          "line": 22,
+          "pattern": "\\bBROKER\\b",
+          "text": "assert result[\"broker\"] == \"zerodha_simulator\""
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\priority6_failure\\test_execution_failures.py",
+      "matches": [
+        {
+          "line": 1,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"\"\"Failure tests for execution layer behavior and broker isolation.\"\"\""
+        },
+        {
+          "line": 15,
+          "pattern": "\\bBROKER\\b",
+          "text": "raise ConnectionError(\"Simulated broker failure\")"
+        },
+        {
+          "line": 29,
+          "pattern": "\\bBROKER\\b",
+          "text": "assert execution.broker in {\"zerodha_simulator\", \"zerodha\"}"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\priority6_failure\\test_probability_failures.py",
+      "matches": [
+        {
+          "line": 20,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Replace broker with mock to avoid network calls"
+        },
+        {
+          "line": 21,
+          "pattern": "\\bBROKER\\b",
+          "text": "broker = MockBroker()"
+        },
+        {
+          "line": 23,
+          "pattern": "\\bBROKER\\b",
+          "text": "self.lifecycle.dependency_container.register(\"broker\", broker, overwrite=True)"
+        },
+        {
+          "line": 26,
+          "pattern": "\\bBROKER\\b",
+          "text": "self.lifecycle.service_registry.register(\"broker\", broker, overwrite=True)"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\priority8_logging\\test_duplicate_logs.py",
+      "matches": [
+        {
+          "line": 13,
+          "pattern": "MARKET_MODE",
+          "text": "monkeypatch.setenv(\"MARKET_MODE\", \"MOCK\")"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\priority8_logging\\test_execution_trace.py",
+      "matches": [
+        {
+          "line": 13,
+          "pattern": "MARKET_MODE",
+          "text": "monkeypatch.setenv(\"MARKET_MODE\", \"MOCK\")"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\priority8_logging\\test_missing_logs.py",
+      "matches": [
+        {
+          "line": 13,
+          "pattern": "MARKET_MODE",
+          "text": "monkeypatch.setenv(\"MARKET_MODE\", \"MOCK\")"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\priority8_logging\\test_pipeline_logging.py",
+      "matches": [
+        {
+          "line": 13,
+          "pattern": "MARKET_MODE",
+          "text": "monkeypatch.setenv(\"MARKET_MODE\", \"MOCK\")"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\priority9_cleanup\\test_shutdown_cleanup.py",
+      "matches": [
+        {
+          "line": 27,
+          "pattern": "MARKET_MODE",
+          "text": "monkeypatch.setenv(\"MARKET_MODE\", \"MOCK\")"
+        },
+        {
+          "line": 55,
+          "pattern": "MARKET_MODE",
+          "text": "monkeypatch.setenv(\"MARKET_MODE\", \"MOCK\")"
+        },
+        {
+          "line": 78,
+          "pattern": "MARKET_MODE",
+          "text": "monkeypatch.setenv(\"MARKET_MODE\", \"MOCK\")"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tests\\production\\production_pipeline_validator.py",
+      "matches": [
+        {
+          "line": 822,
+          "pattern": "\\bBROKER\\b",
+          "text": "# Layer 19 allocation inputs (broker/price owned)."
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tools\\engine_trace_report.py",
+      "matches": [
+        {
+          "line": 306,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"Completed broker execution evidence observed\" if execution_events else \"WAITING_FOR_FIRST_EXECUTION\","
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tools\\live_engine_verification.py",
+      "matches": [
+        {
+          "line": 208,
+          "pattern": "\\bBROKER\\b",
+          "text": "name=\"Header live market/broker metrics\","
+        },
+        {
+          "line": 213,
+          "pattern": "\\bBROKER\\b",
+          "text": "return self._safe_check(\"Header live market/broker metrics\", run)"
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\tools\\zerodha_auth_audit.py",
+      "matches": [
+        {
+          "line": 57,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"broker\","
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\validation\\api_validator.py",
+      "matches": [
+        {
+          "line": 179,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"/api/v1/broker/connection-status\": ["
+        }
+      ]
+    },
+    {
+      "path": "backend_v2\\validation\\validation_models.py",
+      "matches": [
+        {
+          "line": 223,
+          "pattern": "\\bBROKER\\b",
+          "text": "{\"endpoint\": \"/api/v1/broker/connection-status\", \"method\": \"GET\","
+        },
+        {
+          "line": 629,
+          "pattern": "\\bBROKER\\b",
+          "text": "{\"widget\": \"ExecutionStatus\", \"field\": \"broker\", \"hook\": \"useBrokerStatus\","
+        },
+        {
+          "line": 630,
+          "pattern": "\\bBROKER\\b",
+          "text": "\"api\": \"/api/v1/broker/connection-status\", \"service\": \"broker_status_service\","
+        }
+      ]
+    }
+  ],
+  "syntax_failures": []
+}

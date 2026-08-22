@@ -1,3 +1,4 @@
+from __future__ import annotations
 import logging
 logger = logging.getLogger(__name__)
 """LearningService — authoritative read-model for the AI Learning page.
@@ -42,7 +43,6 @@ If an authoritative runtime event has never been received, the service returns
 No fabricated data, no sample values, no placeholder metrics.
 """
 
-from __future__ import annotations
 
 import threading
 import time

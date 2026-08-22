@@ -1,5 +1,5 @@
-import logging
 from __future__ import annotations
+import logging
 
 logger = logging.getLogger(__name__)
 """Standalone runtime pipeline diagnostic (backend_v2).

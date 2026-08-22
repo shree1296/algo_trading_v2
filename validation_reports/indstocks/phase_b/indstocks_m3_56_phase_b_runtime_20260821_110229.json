@@ -1,0 +1,127 @@
+{
+  "script": "M3_56R10A25_INDSTOCKS_PHASE_B_CONTROLLED_READONLY_RUNTIME_VALIDATOR",
+  "timestamp": "2026-08-21T11:02:29.527554",
+  "project_root": "C:\\Users\\Romala\\algo_trading_v2",
+  "backend_root": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2",
+  "configuration": {
+    "configuration_imported": true,
+    "access_token_present": true,
+    "access_token_length": 264,
+    "auth_header_name": "Authorization",
+    "auth_prefix": ""
+  },
+  "static_analysis": {
+    "python_file_count": 17,
+    "runtime_sensitive_references": [
+      {
+        "file": "backend_v2\\broker\\indstocks\\adapter.py",
+        "pattern": "connect("
+      },
+      {
+        "file": "backend_v2\\broker\\indstocks\\adapter.py",
+        "pattern": "subscribe("
+      },
+      {
+        "file": "backend_v2\\broker\\indstocks\\adapter.py",
+        "pattern": "unsubscribe("
+      },
+      {
+        "file": "backend_v2\\broker\\indstocks\\client.py",
+        "pattern": "connect("
+      },
+      {
+        "file": "backend_v2\\broker\\indstocks\\client.py",
+        "pattern": "subscribe("
+      },
+      {
+        "file": "backend_v2\\broker\\indstocks\\client.py",
+        "pattern": "unsubscribe("
+      },
+      {
+        "file": "backend_v2\\broker\\indstocks\\orders.py",
+        "pattern": "place_order("
+      },
+      {
+        "file": "backend_v2\\broker\\indstocks\\orders.py",
+        "pattern": "cancel_order("
+      },
+      {
+        "file": "backend_v2\\broker\\indstocks\\orders.py",
+        "pattern": "modify_order("
+      },
+      {
+        "file": "backend_v2\\broker\\indstocks\\websocket.py",
+        "pattern": "subscribe("
+      },
+      {
+        "file": "backend_v2\\broker\\indstocks\\websocket.py",
+        "pattern": "unsubscribe("
+      }
+    ]
+  },
+  "readonly_probe": {
+    "enabled": false,
+    "executed": false,
+    "endpoint": null,
+    "method": null,
+    "status": null,
+    "error": null
+  },
+  "error_mapper": {
+    "imported": true,
+    "callable_exports": [
+      "AuthenticationExpired",
+      "BrokerError",
+      "BrokerInternalError",
+      "BrokerUnavailable",
+      "InvalidOrder",
+      "OrderRejected",
+      "PermissionDenied",
+      "map_exception"
+    ]
+  },
+  "rate_limiter": {
+    "instantiated": true,
+    "metrics_available": true
+  },
+  "execution_safety": {
+    "actual_http_requests": 0,
+    "http_methods_used": [],
+    "http_within_limit": true,
+    "only_allowed_methods": true
+  },
+  "safety": {
+    "max_http_requests": 1,
+    "actual_http_requests": 0,
+    "allowed_http_methods": [
+      "GET"
+    ],
+    "websocket_enabled": false,
+    "subscriptions_enabled": false,
+    "orders_enabled": false,
+    "layer1_import_enabled": false,
+    "layer9_import_enabled": false,
+    "production_source_modification": false
+  },
+  "integrity": {
+    "before": {
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c26",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833ae",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e9",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "08212bcf0386fa86",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "e3f1e3990e84cec2",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd5"
+    },
+    "after": {
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c26",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833ae",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e9",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "08212bcf0386fa86",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "e3f1e3990e84cec2",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd5"
+    },
+    "unchanged": true
+  }
+}

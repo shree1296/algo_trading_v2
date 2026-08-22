@@ -1,0 +1,30 @@
+================================================================================
+M3-13B — INDSTOCKS WEBSOCKET TARGETED TRANSPORT LINEAGE DISCOVERY
+================================================================================
+UTC: 2026-08-17T08:26:05.003880+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+
+STATUS: PASS
+
+CLASSIFICATION:
+CURRENT_TRANSPORT_FOUND
+
+SAFETY
+- No live WebSocket connection
+- No REST calls
+- No authentication
+- No subscriptions
+- No unsubscribe
+- No order execution
+- No trading activation
+- No production source modification
+- No Layer 9 modification
+- No Zerodha modification
+
+PURPOSE
+- Determine current WebSocket transport ownership
+- Distinguish current infrastructure from historical source dump
+- Avoid inventing a transport dependency
+
+NEXT
+Use the classification above to determine the next controlled task.

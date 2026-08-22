@@ -1,0 +1,127 @@
+
+================================================================================
+M3-12 — INDSTOCKS WEBSOCKET PRODUCTION LIFECYCLE AUDIT
+================================================================================
+ROOT: C:\Users\Romala\algo_trading_v2
+UTC : 2026-08-17T08:22:02.061066+00:00
+
+================================================================================
+TRADING SAFETY
+================================================================================
+[PASS] INDSTOCKS_TRADING_ENABLED is disabled
+
+================================================================================
+PRODUCTION SOURCE VALIDATION
+================================================================================
+[PASS] websocket.py AST valid
+[INFO] Production source SHA256 prefix: 2c8f821a74afa9e8
+[PASS] Exact price-feed endpoint present
+[PASS] Order-update endpoint absent
+[PASS] connect_order_updates() absent
+[PASS] INDstocksWebSocket class found
+[INFO] Direct class methods:
+  - connect_price_feed
+  - parse_price_message
+
+================================================================================
+CORE PRODUCTION CONTRACT
+================================================================================
+[PASS] connect_price_feed() exists
+[PASS] parse_price_message() exists
+
+================================================================================
+LIFECYCLE CAPABILITY DISCOVERY
+================================================================================
+[PASS] connect: connect_price_feed
+[WARN] disconnect_or_close: not directly implemented/discovered
+[WARN] subscribe: not directly implemented/discovered
+[WARN] unsubscribe: not directly implemented/discovered
+[WARN] receive_loop: not directly implemented/discovered
+[WARN] reconnect: not directly implemented/discovered
+[WARN] heartbeat: not directly implemented/discovered
+
+================================================================================
+CONNECT_PRICE_FEED STATIC INSPECTION
+================================================================================
+[PASS] connect_price_feed() source segment obtained
+[INFO] Price endpoint is stored outside connect_price_feed() or inherited indirectly
+[WARN] connect_price_feed() contains NotImplementedError
+[INFO] Calls inside connect_price_feed():
+  - NotImplementedError
+[FINDING] connect_price_feed() is currently an explicit stub.
+
+================================================================================
+TRANSPORT / INSTANCE OWNERSHIP
+================================================================================
+[INFO] self.* attributes discovered:
+  <none>
+[WARN] No obvious socket/connection instance attribute discovered
+[INFO] Transport-related AST references:
+  <none>
+
+================================================================================
+SUBSCRIPTION CONTRACT STATIC INSPECTION
+================================================================================
+[WARN] subscribe action evidence not found
+[WARN] unsubscribe action evidence not found
+[PASS] ltp mode evidence present
+[PASS] quote mode evidence present
+[PASS] instrument evidence present
+
+================================================================================
+RESILIENCE CONTRACT STATIC INSPECTION
+================================================================================
+[WARN] reconnect source evidence absent
+[WARN] retry source evidence absent
+[WARN] backoff source evidence absent
+[WARN] heartbeat source evidence absent
+[WARN] close source evidence absent
+[WARN] disconnect source evidence absent
+
+================================================================================
+SAFE MODULE IMPORT / PARSER REGRESSION
+================================================================================
+[PASS] INDstocksWebSocket imported successfully
+[PASS] INDstocksWebSocket constructed
+[PASS] parse_price_message() callable
+[PASS] Production parser local regression remains PASS
+
+================================================================================
+PRODUCTION SOURCE IMMUTABILITY
+================================================================================
+[PASS] Production source unchanged
+
+================================================================================
+M3-12 FORENSIC DECISION
+================================================================================
+[FINDING] Missing lifecycle capabilities:
+  - disconnect_or_close
+  - subscribe
+  - unsubscribe
+  - receive_loop
+  - reconnect
+  - heartbeat
+
+[DECISION] Lifecycle implementation remains a separate controlled task.
+[DECISION] No automatic production patch will be performed.
+
+[PASS] M3-12 forensic audit completed without modifying production source.
+
+================================================================================
+M3-12 FINAL FORENSIC CONCLUSION
+================================================================================
+STATUS: PASS
+
+SAFETY
+- No live WebSocket connection
+- No REST calls
+- No authentication
+- No subscription sent
+- No unsubscribe sent
+- No order execution
+- No trading activation
+- No production source modification
+- No Layer 9 modification
+- No Zerodha modification
+
+END OF REPORT

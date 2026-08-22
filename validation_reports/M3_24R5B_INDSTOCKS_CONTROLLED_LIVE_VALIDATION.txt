@@ -1,0 +1,96 @@
+
+================================================================================
+M3-24R5B — INDSTOCKS CONTROLLED LIVE MARKET-DATA VALIDATION
+================================================================================
+PROJECT_ROOT: C:\Users\Romala\algo_trading_v2
+BACKEND_ROOT: C:\Users\Romala\algo_trading_v2\backend_v2
+MODE: CONTROLLED LIVE READ-ONLY REST VALIDATION
+WEBSOCKET: DISABLED
+ORDERS: DISABLED
+PRODUCTION MODIFICATION: DISABLED
+
+================================================================================
+M3-24R5B — SAFETY GATE
+================================================================================
+[PASS] Controlled read-only REST validation mode
+[PASS] WebSocket operations are prohibited
+[PASS] Subscription operations are prohibited
+[PASS] Order operations are prohibited
+[PASS] Layer 1 modification is prohibited
+[PASS] Layer 9 modification is prohibited
+[PASS] Zerodha modification is prohibited
+[PASS] Production source modification is prohibited
+
+================================================================================
+M3-24R5B — PROJECT VALIDATION
+================================================================================
+[PASS] Project root found
+[PASS] backend_v2 found
+[PASS] Production market_data.py found
+[PASS] Production client.py found
+[PASS] Production websocket.py found (inspection only; never executed)
+[PASS] INDstocks token file found
+
+================================================================================
+M3-24R5B — TOKEN VALIDATION
+================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN loaded successfully without displaying its value
+[PASS] Runtime token established without printing
+
+================================================================================
+M3-24R5B — TEST SCRIP CODE RESOLUTION
+================================================================================
+[INFO] Valid local test scrip-code configuration candidate discovered
+[INFO] Candidate source: b5_m2_finalize_commit.py
+[PASS] Test scrip code resolved from existing local repository configuration
+[PASS] Valid non-token test scrip code resolved
+
+================================================================================
+M3-24R5B — STATIC SOURCE VALIDATION
+================================================================================
+[PASS] market_data.py AST valid
+[INFO] market_data.py SHA256 prefix: 1920afe7437bb8ce
+[PASS] client.py AST valid
+[INFO] client.py SHA256 prefix: 895bbe862ca7c147
+[PASS] websocket.py AST valid
+[INFO] websocket.py SHA256 prefix: c5b04f13cac048c4
+
+================================================================================
+M3-24R5B — MARKET DATA RUNTIME IMPORT
+================================================================================
+[PASS] Module import succeeded: backend_v2.broker.indstocks.market_data
+[PASS] INDstocksMarketData class exported
+
+================================================================================
+M3-24R5B — CONTROLLED LIVE LTP VALIDATION
+================================================================================
+[INFO] Creating INDstocksMarketData instance
+[PASS] INDstocksMarketData instance created
+[INFO] Executing exactly one controlled read-only INDstocks LTP request
+[FAIL] Controlled LTP validation failed: 400 Client Error: Bad Request for url: https://api.indstocks.com/market/quotes/ltp?scrip-codes=VALID_SCRIP_CODE
+[INFO] Sensitive token values are redacted from output
+
+================================================================================
+M3-24R5B — FINAL RESULT
+================================================================================
+STATUS: INDSTOCKS_CONTROLLED_LIVE_LTP_VALIDATION_FAILED
+Passes   : 24
+Warnings : 0
+Failures : 1
+
+================================================================================
+M3-24R5B — SAFETY
+================================================================================
+  WebSocket connection not performed.
+  Subscription not performed.
+  Order operation not performed.
+  Layer 1 modification not performed.
+  Layer 9 modification not performed.
+  Zerodha modification not performed.
+  Production source modification not performed.
+  Access token not printed.
+  Access token never used as a scrip code.
+
+================================================================================
+M3-24R5B — REPORT OUTPUT
+================================================================================

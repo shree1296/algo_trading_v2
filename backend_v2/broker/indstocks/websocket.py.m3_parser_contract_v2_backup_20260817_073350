@@ -1,0 +1,32 @@
+"""
+INDstocks WebSocket boundary.
+
+P3-5.2B intentionally contains only the contract.
+
+INDstocks documents:
+
+Price feed:
+    wss://ws-prices.indstocks.com/api/v1/ws/prices
+
+Order updates:
+    
+
+NO WebSocket connection is opened in P3-5.2B.
+"""
+
+from __future__ import annotations
+
+
+class INDstocksWebSocket:
+
+    PRICE_URL = (
+        "wss://ws-prices.indstocks.com/"
+        "api/v1/ws/prices"
+    )
+
+
+    def connect_price_feed(self):
+        raise NotImplementedError(
+            "Price WebSocket is deferred to P3-5.4."
+        )
+

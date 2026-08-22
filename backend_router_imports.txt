@@ -1,4 +1,0 @@
-﻿backend_v2\core\application.py
-backend_v2\tests\test_compat_adapter.py
-backend_v2\tests\test_shadow_prediction_validation.py
-backend_v2\tests\test_signal_compat.py

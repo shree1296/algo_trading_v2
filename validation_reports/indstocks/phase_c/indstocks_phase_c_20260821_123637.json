@@ -1,0 +1,375 @@
+{
+  "validator": "INDSTOCKS_PHASE_C",
+  "generated_at": "2026-08-21T12:36:37.612327",
+  "STATUS": "INDSTOCKS_PHASE_C_NOT_COMPLETED",
+  "PHASE_C_COMPLETION": "NOT_COMPLETED",
+  "summary": {
+    "passes": 46,
+    "warnings": 0,
+    "failures": 3,
+    "http_requests": 0
+  },
+  "phase_b_completed": false,
+  "phase_c_probe_success": false,
+  "http": {
+    "maximum_requests": 1,
+    "actual_requests": 0,
+    "allowed_method": "GET",
+    "methods_used": []
+  },
+  "pre_validation_integrity": {
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c26",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833ae",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e9",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "08212bcf0386fa86",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "e3f1e3990e84cec2",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd5"
+  },
+  "post_validation_integrity": {
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c26",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833ae",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e9",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "08212bcf0386fa86",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "e3f1e3990e84cec2",
+    "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd5"
+  },
+  "events": [
+    {
+      "timestamp": "2026-08-21T12:36:37.445872",
+      "level": "INFO",
+      "message": "Checking required path: C:\\Users\\Romala\\algo_trading_v2"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.445872",
+      "level": "PASS",
+      "message": "Required path found: C:\\Users\\Romala\\algo_trading_v2"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.445872",
+      "level": "INFO",
+      "message": "Checking required path: C:\\Users\\Romala\\algo_trading_v2\\backend_v2"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.445872",
+      "level": "PASS",
+      "message": "Required path found: C:\\Users\\Romala\\algo_trading_v2\\backend_v2"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.445872",
+      "level": "INFO",
+      "message": "Checking required path: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.445872",
+      "level": "PASS",
+      "message": "Required path found: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.445872",
+      "level": "INFO",
+      "message": "Checking required path: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.446873",
+      "level": "PASS",
+      "message": "Required path found: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.446873",
+      "level": "PASS",
+      "message": "Production source modification disabled by validator design"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.446873",
+      "level": "PASS",
+      "message": "Layer 1 import disabled by validator design"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.446873",
+      "level": "PASS",
+      "message": "Layer 9 execution import disabled by validator design"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.446873",
+      "level": "PASS",
+      "message": "WebSocket operations disabled by validator design"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.446873",
+      "level": "PASS",
+      "message": "Subscription operations disabled by validator design"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.446873",
+      "level": "PASS",
+      "message": "Order operations disabled by validator design"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.446873",
+      "level": "PASS",
+      "message": "Zerodha modification disabled by validator design"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.447874",
+      "level": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py = 16f624489e190c26"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.447874",
+      "level": "PASS",
+      "message": "Protected path snapshot captured: __init__.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.448873",
+      "level": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py = f5af0728f59833ae"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.448873",
+      "level": "PASS",
+      "message": "Protected path snapshot captured: market_feed.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.449873",
+      "level": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py = 49633536a527a6e9"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.449873",
+      "level": "PASS",
+      "message": "Protected path snapshot captured: market_state.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.449873",
+      "level": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py = b746089e549e3f6b"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.449873",
+      "level": "PASS",
+      "message": "Protected path snapshot captured: tick_normalizer.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.478891",
+      "level": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha = 08212bcf0386fa86"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.478891",
+      "level": "PASS",
+      "message": "Protected path snapshot captured: zerodha"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.524325",
+      "level": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution = e3f1e3990e84cec2"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.524325",
+      "level": "PASS",
+      "message": "Protected path snapshot captured: layer9_execution"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.525326",
+      "level": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py = f9afb837d445ddd5"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.525326",
+      "level": "PASS",
+      "message": "Protected path snapshot captured: config.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.531326",
+      "level": "FAIL",
+      "message": "Phase B is not confirmed as COMPLETED. Phase C cannot execute."
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.533327",
+      "level": "PASS",
+      "message": "Access token available for controlled Phase C probe"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.534326",
+      "level": "PASS",
+      "message": "Official INDstocks API base URL configured"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.534326",
+      "level": "PASS",
+      "message": "Read-only GET /market/instruments endpoint configured"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.534326",
+      "level": "PASS",
+      "message": "Phase C instrument source restricted to index"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.534326",
+      "level": "PASS",
+      "message": "Selected endpoint passed read-only safety inspection"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.534326",
+      "level": "FAIL",
+      "message": "Live probe prerequisites are not satisfied"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.534326",
+      "level": "PASS",
+      "message": "HTTP request count remained within safety limit"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.534326",
+      "level": "PASS",
+      "message": "Only allowed HTTP methods were used"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.534326",
+      "level": "FAIL",
+      "message": "Phase C requires exactly one successful controlled HTTP request; actual=0"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.535332",
+      "level": "PASS",
+      "message": "No WebSocket operation executed"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.535332",
+      "level": "PASS",
+      "message": "No subscription operation executed"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.535332",
+      "level": "PASS",
+      "message": "No order operation executed"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.535332",
+      "level": "PASS",
+      "message": "No Layer 1 production runtime imported"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.535332",
+      "level": "PASS",
+      "message": "No Layer 9 execution runtime imported"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.535332",
+      "level": "PASS",
+      "message": "No Zerodha runtime modified"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.536326",
+      "level": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py = 16f624489e190c26"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.536326",
+      "level": "PASS",
+      "message": "Protected path snapshot captured: __init__.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.537326",
+      "level": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py = f5af0728f59833ae"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.537326",
+      "level": "PASS",
+      "message": "Protected path snapshot captured: market_feed.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.537326",
+      "level": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py = 49633536a527a6e9"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.538326",
+      "level": "PASS",
+      "message": "Protected path snapshot captured: market_state.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.538326",
+      "level": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py = b746089e549e3f6b"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.538326",
+      "level": "PASS",
+      "message": "Protected path snapshot captured: tick_normalizer.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.566327",
+      "level": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha = 08212bcf0386fa86"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.566327",
+      "level": "PASS",
+      "message": "Protected path snapshot captured: zerodha"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.611327",
+      "level": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution = e3f1e3990e84cec2"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.611327",
+      "level": "PASS",
+      "message": "Protected path snapshot captured: layer9_execution"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.612327",
+      "level": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py = f9afb837d445ddd5"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.612327",
+      "level": "PASS",
+      "message": "Protected path snapshot captured: config.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.612327",
+      "level": "PASS",
+      "message": "Protected path unchanged: zerodha"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.612327",
+      "level": "PASS",
+      "message": "Protected path unchanged: config.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.612327",
+      "level": "PASS",
+      "message": "Protected path unchanged: __init__.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.612327",
+      "level": "PASS",
+      "message": "Protected path unchanged: market_feed.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.612327",
+      "level": "PASS",
+      "message": "Protected path unchanged: market_state.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.612327",
+      "level": "PASS",
+      "message": "Protected path unchanged: tick_normalizer.py"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.612327",
+      "level": "PASS",
+      "message": "Protected path unchanged: layer9_execution"
+    },
+    {
+      "timestamp": "2026-08-21T12:36:37.612327",
+      "level": "PASS",
+      "message": "All protected production paths remained unchanged"
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+
+================================================================================
+M3-13G — INDSTOCKS ADAPTER CONTRACT REFINEMENT AUDIT
+================================================================================
+UTC: 2026-08-17T08:32:26.047020+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+
+================================================================================
+M3-13G — SAFETY
+================================================================================
+[PASS] INDSTOCKS_TRADING_ENABLED is disabled
+[PASS] websocket: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\websocket.py
+[PASS] instruments: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\instruments.py
+[PASS] client: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\client.py
+[PASS] market_data: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\market_data.py
+[PASS] market_feed: C:\Users\Romala\algo_trading_v2\backend_v2\layer1_market\market_feed.py
+[PASS] tick_normalizer: C:\Users\Romala\algo_trading_v2\backend_v2\layer1_market\tick_normalizer.py
+[PASS] event_bus: C:\Users\Romala\algo_trading_v2\backend_v2\core\event_bus.py
+
+================================================================================
+M3-13G — INDSTOCKS WEBSOCKET CONTRACT
+================================================================================
+[PASS] websocket.py AST valid
+[INFO] Direct methods:
+[INFO]   connect_price_feed, parse_price_message
+[PASS] connect_price_feed() directly implemented
+[PASS] parse_price_message() directly implemented
+[INFO] subscribe() not directly implemented
+[INFO] unsubscribe() not directly implemented
+[INFO] close() not directly implemented
+[INFO] disconnect() not directly implemented
+[INFO] reconnect() not directly implemented
+[INFO] receive() not directly implemented
+[INFO] receive_loop() not directly implemented
+[INFO] heartbeat() not directly implemented
+
+================================================================================
+M3-13G — INDSTOCKS WEBSOCKET SEMANTIC EVIDENCE
+================================================================================
+[INFO] subscribe: source evidence absent
+[INFO] unsubscribe: source evidence absent
+[INFO] close: source evidence absent
+[INFO] disconnect: source evidence absent
+[INFO] reconnect: source evidence absent
+[INFO] receive: source evidence absent
+[INFO] heartbeat: source evidence absent
+[INFO] ltp: source evidence present
+[INFO] quote: source evidence present
+[INFO] instrument: source evidence present
+[INFO] timestamp: source evidence present
+[INFO] data: source evidence present
+
+================================================================================
+M3-13G — INDSTOCKS INSTRUMENT IDENTITY CONTRACT
+================================================================================
+[PASS] instruments.py AST valid
+[INFO] Classes:
+[INFO]   INDstocksInstruments
+[INFO] Functions:
+[INFO]   __init__() line 28
+[INFO]   download() line 35
+[WARN] NSE_ contract not directly present
+[WARN] BSE_ contract not directly present
+[WARN] NFO_ contract not directly present
+[WARN] NIDX_ contract not directly present
+[WARN] BFO_ contract not directly present
+[WARN] BIDX_ contract not directly present
+[INFO] Instrument field evidence: instrument
+[INFO] Instrument field evidence: security_id
+[INFO] Instrument field evidence: symbol
+[INFO] Instrument field evidence: expiry
+[INFO] Instrument field evidence: strike
+[INFO] Instrument field evidence: option_type
+
+================================================================================
+M3-13G — INDSTOCKS MARKET-DATA CONTRACT
+================================================================================
+[PASS] market_data.py AST valid
+[INFO] Classes:
+[INFO]   INDstocksMarketData
+[INFO] Functions:
+[INFO]   _m3_validate_scrip_codes() line 38
+[INFO]   _m3_extract_quote_data() line 112
+[INFO]   __init__() line 158
+[INFO]   _codes() line 166
+[INFO]   full_quotes() line 182
+[INFO]   ltp() line 195
+[INFO]   market_depth() line 208
+[PASS] ltp() exists
+[PASS] full_quotes() exists
+[PASS] market_depth() exists
+[INFO] Market-data evidence: ltp
+[INFO] Market-data evidence: instrument
+[INFO] Market-data evidence: oi
+[INFO] Market-data evidence: bid
+[INFO] Market-data evidence: depth
+[INFO] Market-data evidence: quote
+
+================================================================================
+M3-13G — INDSTOCKS CLIENT BOUNDARY
+================================================================================
+[PASS] client.py AST valid
+[INFO] Client classes:
+[INFO]   INDstocksClient
+[INFO] Client functions:
+[INFO]   __init__() line 28
+[INFO]   headers() line 47
+[INFO]   get() line 55
+[INFO]   get_raw() line 73
+[INFO]   post() line 91
+[INFO] Client evidence: get
+[INFO] Client evidence: request
+[INFO] Client evidence: headers
+[INFO] Client evidence: authorization
+[INFO] Client evidence: access_token
+[INFO] Client evidence: base_url
+[FINDING] Potential HTTP write operation evidence found in IndStocks client: ['.post(', 'requests.post']
+
+================================================================================
+M3-13G — CANONICAL TICK NORMALIZER CONTRACT
+================================================================================
+[PASS] tick_normalizer.py AST valid
+[INFO] Classes:
+[INFO]   TickNormalizer
+[INFO] Functions:
+[INFO]   _best_bid_ask_from_depth()
+[INFO]   normalize()
+[INFO] Canonical field not proven: symbol
+[INFO] Canonical field not proven: instrument_token
+[INFO] Canonical field not proven: token
+[INFO] Canonical field not proven: exchange
+[PASS] Canonical field evidence: ltp
+[PASS] Canonical field evidence: last_price
+[PASS] Canonical field evidence: timestamp
+[PASS] Canonical field evidence: volume
+[INFO] Canonical field not proven: open_interest
+[PASS] Canonical field evidence: oi
+[PASS] Canonical field evidence: bid
+[PASS] Canonical field evidence: ask
+
+================================================================================
+M3-13G — EVENT BUS PUBLICATION CONTRACT
+================================================================================
+[PASS] event_bus.py AST valid
+[INFO] Classes:
+[INFO]   EventBus
+[INFO] Functions:
+[INFO]   __init__()
+[INFO]   set_loop()
+[INFO]   get_loop()
+[INFO]   shutdown()
+[INFO]   begin_shutdown()
+[INFO]   clear()
+[INFO]   _record_publish_attempt()
+[INFO]   publish_threadsafe()
+[INFO]   subscribe()
+[INFO]   unsubscribe()
+[INFO]   publish_sync()
+[INFO]   publish()
+[INFO]   _on_task_done()
+[INFO]   health_check()
+[INFO]   _key()
+[PASS] EventBus evidence: publish
+[PASS] EventBus evidence: publish_threadsafe
+[PASS] EventBus evidence: subscribe
+[PASS] EventBus evidence: unsubscribe
+[INFO] EventBus evidence absent: market
+[INFO] EventBus evidence absent: tick
+[INFO] EventBus evidence absent: quote
+[INFO] EventBus evidence absent: live
+
+================================================================================
+M3-13G — LAYER-1 CONSUMPTION BOUNDARY
+================================================================================
+[PASS] market_feed.py AST valid
+[PASS] Layer-1 evidence: TickNormalizer
+[PASS] Layer-1 evidence: event_bus
+[PASS] Layer-1 evidence: publish_threadsafe
+[PASS] Layer-1 evidence: LIVE_QUOTES
+[PASS] Layer-1 evidence: TOKEN_SYMBOL_MAP
+[PASS] Layer-1 evidence: SYMBOL_NORMALIZATION
+[PASS] Layer-1 evidence: _on_ticks
+[PASS] Layer-1 evidence: subscribe
+[PASS] Layer-1 evidence: unsubscribe
+
+================================================================================
+M3-13G — INSTRUMENT IDENTITY COMPATIBILITY
+================================================================================
+[PASS] instrument_identity: evidence present
+[WARN] exchange_identity: evidence not established
+[PASS] ltp: evidence present
+[WARN] timestamp: evidence not established
+[WARN] volume: evidence not established
+[PASS] open_interest: evidence present
+[PASS] bid: evidence present
+[WARN] ask: evidence not established
+[WARN] normalizer_identity_support: evidence not established
+
+================================================================================
+M3-13G — LIFECYCLE REFINEMENT DECISION
+================================================================================
+[PASS] connect_price_feed: direct implementation
+[WARN] subscribe: not directly proven
+[WARN] unsubscribe: not directly proven
+[WARN] close: not directly proven
+[WARN] disconnect: not directly proven
+[WARN] reconnect: not directly proven
+[WARN] receive: not directly proven
+[WARN] receive_loop: not directly proven
+[WARN] heartbeat: not directly proven
+
+================================================================================
+M3-13G — ADAPTER RESPONSIBILITY BOUNDARY
+================================================================================
+[PASS] Broker authentication remains broker-specific.
+[PASS] Broker transport remains broker-specific.
+[PASS] Broker subscription semantics remain broker-specific.
+[PASS] Broker payload parsing remains broker-specific.
+[PASS] Canonical tick normalization remains outside broker-specific wire parsing.
+[PASS] EventBus publication remains outside broker authentication and transport ownership.
+[PASS] Layer 9 execution remains outside market-data adapter scope.
+
+================================================================================
+M3-13G — CRITICAL BOUNDARY FINDINGS
+================================================================================
+[FINDING] The adapter must not expose or reuse KiteTicker objects for IndStocks.
+[FINDING] The adapter must not make Layer-1 market_feed.py depend directly on IndStocks.
+[FINDING] IndStocks lifecycle capabilities must be derived from actual current transport ownership.
+[FINDING] Instrument identity must be resolved through the existing IndStocks instrument/resolver boundary.
+[FINDING] Canonical ticks must be produced before EventBus publication.
+
+================================================================================
+M3-13G — REFINEMENT GATE
+================================================================================
+[FINDING] IndStocks lifecycle operations remain unproven in current production source.
+[INFO]   not proven: subscribe
+[INFO]   not proven: unsubscribe
+[INFO]   not proven: close
+[INFO]   not proven: disconnect
+[INFO]   not proven: reconnect
+
+================================================================================
+M3-13G — PRODUCTION SOURCE IMMUTABILITY
+================================================================================
+[PASS] backend_v2/broker/indstocks/websocket.py unchanged
+[PASS] backend_v2/broker/indstocks/instruments.py unchanged
+[PASS] backend_v2/broker/indstocks/client.py unchanged
+[PASS] backend_v2/broker/indstocks/market_data.py unchanged
+[PASS] backend_v2/layer1_market/market_feed.py unchanged
+[PASS] backend_v2/layer1_market/tick_normalizer.py unchanged
+[PASS] backend_v2/core/event_bus.py unchanged
+
+================================================================================
+M3-13G — SAFETY CONCLUSION
+================================================================================
+[PASS] No live WebSocket connection performed
+[PASS] No REST request performed
+[PASS] No authentication performed
+[PASS] No token loading performed
+[PASS] No subscription performed
+[PASS] No unsubscribe performed
+[PASS] No reconnect loop started
+[PASS] No order operation performed
+[PASS] No Layer 9 modification
+[PASS] No Zerodha modification
+[PASS] No IndStocks production modification
+
+================================================================================
+M3-13G — FINAL REFINEMENT SUMMARY
+================================================================================
+STATUS: REFINEMENT_REQUIRED
+
+LIFECYCLE EVIDENCE
+- connect_price_feed: DIRECT_IMPLEMENTATION
+- subscribe: NOT_PROVEN
+- unsubscribe: NOT_PROVEN
+- close: NOT_PROVEN
+- disconnect: NOT_PROVEN
+- reconnect: NOT_PROVEN
+- receive: NOT_PROVEN
+- receive_loop: NOT_PROVEN
+- heartbeat: NOT_PROVEN
+
+CANONICAL DATA EVIDENCE
+- instrument_identity: True
+- exchange_identity: False
+- ltp: True
+- timestamp: False
+- volume: False
+- open_interest: True
+- bid: True
+- ask: False
+- normalizer_identity_support: False
+
+SAFETY
+- Read-only forensic audit
+- No live WebSocket
+- No REST calls
+- No authentication
+- No token loading
+- No subscriptions
+- No unsubscribe
+- No reconnect loop
+- No order execution
+- No production source modification
+- No Layer 9 modification
+- No Zerodha modification
+
+IMPLEMENTATION GATE
+Do NOT implement the adapter yet.
+Perform targeted evidence refinement for the remaining findings.

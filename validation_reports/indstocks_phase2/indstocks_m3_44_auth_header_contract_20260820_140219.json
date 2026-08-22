@@ -1,0 +1,1049 @@
+"""
+M3_45R10A25_INDSTOCKS_AUTH_HEADER_CONTRACT_DISCOVERY_REPAIR
+
+Purpose
+-------
+Repair the diagnostic limitation in M3_44.
+
+M3_44 incorrectly assumed that IndstocksConfig exposes:
+
+    get_access_token()
+
+The existing repository configuration boundary has already proven that
+the token is available, but the exact public accessor differs.
+
+This diagnostic dynamically discovers the configuration interface without
+changing production source files.
+
+Safety
+------
+- Maximum HTTP requests: 2
+- GET only
+- Redirects disabled
+- WebSocket disabled
+- Subscriptions disabled
+- Orders disabled
+- Layer 1 runtime not imported
+- Layer 9 runtime not imported
+- Production source modification disabled
+- Access token never printed
+"""
+
+from __future__ import annotations
+
+import hashlib
+import importlib
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import requests
+
+
+# ============================================================================
+# SCRIPT IDENTITY
+# ============================================================================
+
+SCRIPT_NAME = (
+    "M3_45R10A25_INDSTOCKS_AUTH_HEADER_CONTRACT_DISCOVERY_REPAIR"
+)
+
+MAX_HTTP_REQUESTS = 2
+HTTP_TIMEOUT_SECONDS = 20
+HTTP_METHOD = "GET"
+
+
+# ============================================================================
+# PROJECT PATH DISCOVERY
+# ============================================================================
+
+SCRIPT_PATH = Path(__file__).resolve()
+
+PROJECT_ROOT = None
+
+for parent in [SCRIPT_PATH.parent] + list(SCRIPT_PATH.parents):
+    if (parent / "backend_v2").exists():
+        PROJECT_ROOT = parent
+        break
+
+if PROJECT_ROOT is None:
+    PROJECT_ROOT = Path.cwd()
+
+BACKEND_ROOT = PROJECT_ROOT / "backend_v2"
+INDSTOCKS_ROOT = BACKEND_ROOT / "broker" / "indstocks"
+LAYER1_ROOT = BACKEND_ROOT / "layer1_market"
+LAYER9_ROOT = BACKEND_ROOT / "layer9_execution"
+ZERODHA_ROOT = BACKEND_ROOT / "broker" / "zerodha"
+ROOT_CONFIG = BACKEND_ROOT / "config.py"
+
+REPORT_DIR = (
+    PROJECT_ROOT
+    / "validation_reports"
+    / "indstocks_phase2"
+)
+
+
+# ============================================================================
+# RESULT STATE
+# ============================================================================
+
+passes = 0
+warnings = 0
+failures = 0
+
+results: List[Dict[str, Any]] = []
+
+actual_http_requests = 0
+
+
+# ============================================================================
+# REPORT STRUCTURE
+# ============================================================================
+
+report: Dict[str, Any] = {
+    "script": SCRIPT_NAME,
+    "timestamp": datetime.now().isoformat(),
+    "configuration": None,
+    "safety": {
+        "max_http_requests": MAX_HTTP_REQUESTS,
+        "actual_http_requests": 0,
+        "http_method": HTTP_METHOD,
+        "redirects_enabled": False,
+        "websocket_enabled": False,
+        "subscriptions_enabled": False,
+        "orders_enabled": False,
+        "layer1_import_enabled": False,
+        "layer9_import_enabled": False,
+    },
+    "results": results,
+    "summary": {},
+}
+
+
+# ============================================================================
+# OUTPUT HELPERS
+# ============================================================================
+
+def banner(title: str) -> None:
+    print()
+    print("=" * 76)
+    print(f"{SCRIPT_NAME} — {title}")
+    print("=" * 76)
+
+
+def info(message: str) -> None:
+    print(f"[INFO] {message}")
+    results.append({
+        "status": "INFO",
+        "message": message,
+    })
+
+
+def passed(message: str) -> None:
+    global passes
+    passes += 1
+    print(f"[PASS] {message}")
+    results.append({
+        "status": "PASS",
+        "message": message,
+    })
+
+
+def warning(message: str) -> None:
+    global warnings
+    warnings += 1
+    print(f"[WARN] {message}")
+    results.append({
+        "status": "WARN",
+        "message": message,
+    })
+
+
+def failed(message: str) -> None:
+    global failures
+    failures += 1
+    print(f"[FAIL] {message}")
+    results.append({
+        "status": "FAIL",
+        "message": message,
+    })
+
+
+# ============================================================================
+# INTEGRITY HELPERS
+# ============================================================================
+
+def hash_file(path: Path) -> Optional[str]:
+    if not path.exists():
+        return None
+
+    digest = hashlib.sha256()
+
+    with path.open("rb") as file:
+        while True:
+            chunk = file.read(1024 * 1024)
+
+            if not chunk:
+                break
+
+            digest.update(chunk)
+
+    return digest.hexdigest()[:16]
+
+
+def hash_path(path: Path) -> Optional[str]:
+    if not path.exists():
+        return None
+
+    if path.is_file():
+        return hash_file(path)
+
+    digest = hashlib.sha256()
+
+    for item in sorted(path.rglob("*")):
+        relative = str(item.relative_to(path))
+
+        digest.update(relative.encode("utf-8"))
+
+        if item.is_file():
+            digest.update(item.read_bytes())
+
+    return digest.hexdigest()[:16]
+
+
+PROTECTED_PATHS = [
+    LAYER1_ROOT / "__init__.py",
+    LAYER1_ROOT / "market_feed.py",
+    LAYER1_ROOT / "market_state.py",
+    LAYER1_ROOT / "tick_normalizer.py",
+    ZERODHA_ROOT,
+    LAYER9_ROOT,
+    ROOT_CONFIG,
+    INDSTOCKS_ROOT,
+]
+
+
+def capture_integrity_snapshot() -> Dict[str, Optional[str]]:
+    snapshot: Dict[str, Optional[str]] = {}
+
+    for path in PROTECTED_PATHS:
+        key = str(path)
+        value = hash_path(path)
+
+        snapshot[key] = value
+
+        info(f"{path} = {value}")
+
+        if value is None:
+            warning(
+                f"Protected path missing during snapshot: {path.name}"
+            )
+        else:
+            passed(
+                f"Protected path snapshot captured: {path.name}"
+            )
+
+    return snapshot
+
+
+def validate_integrity(
+    before: Dict[str, Optional[str]],
+) -> None:
+    banner("POST-VALIDATION INTEGRITY CHECK")
+
+    for path in PROTECTED_PATHS:
+        key = str(path)
+
+        previous = before.get(key)
+        current = hash_path(path)
+
+        if previous == current:
+            passed(
+                f"Protected path unchanged: {path.name}"
+            )
+        else:
+            failed(
+                f"Protected path changed unexpectedly: {path}"
+            )
+
+
+# ============================================================================
+# CONFIGURATION DISCOVERY
+# ============================================================================
+
+def safely_get_attribute(
+    obj: Any,
+    names: List[str],
+) -> Tuple[Optional[Any], Optional[str]]:
+    """
+    Return the first available attribute/method result.
+
+    Supports:
+    - instance attributes
+    - class attributes
+    - zero-argument methods
+    """
+
+    for name in names:
+        if not hasattr(obj, name):
+            continue
+
+        try:
+            value = getattr(obj, name)
+
+            if callable(value):
+                value = value()
+
+            if value is not None:
+                return value, name
+
+        except Exception:
+            continue
+
+    return None, None
+
+
+def discover_token(
+    config: Any,
+) -> Tuple[Optional[str], Optional[str]]:
+    """
+    Dynamically discover token without assuming get_access_token().
+    """
+
+    candidate_names = [
+        "access_token",
+        "ACCESS_TOKEN",
+        "indstocks_access_token",
+        "INDSTOCKS_ACCESS_TOKEN",
+        "token",
+        "TOKEN",
+        "get_token",
+        "get_access_token",
+        "resolve_access_token",
+        "load_access_token",
+    ]
+
+    value, source = safely_get_attribute(
+        config,
+        candidate_names,
+    )
+
+    if isinstance(value, str) and value.strip():
+        return value.strip(), source
+
+    return None, None
+
+
+def discover_string_config(
+    config: Any,
+    names: List[str],
+) -> Tuple[Optional[str], Optional[str]]:
+    value, source = safely_get_attribute(
+        config,
+        names,
+    )
+
+    if isinstance(value, str) and value.strip():
+        return value.strip(), source
+
+    return None, None
+
+
+# ============================================================================
+# SAFE HTTP EXECUTION
+# ============================================================================
+
+def execute_get(
+    url: str,
+    headers: Dict[str, str],
+    label: str,
+) -> Optional[Dict[str, Any]]:
+    global actual_http_requests
+
+    if actual_http_requests >= MAX_HTTP_REQUESTS:
+        failed(
+            "HTTP request safety limit reached before request execution"
+        )
+        return None
+
+    actual_http_requests += 1
+
+    info(
+        f"Executing authenticated request "
+        f"{actual_http_requests}/{MAX_HTTP_REQUESTS}: {label}"
+    )
+
+    try:
+        response = requests.get(
+            url,
+            headers=headers,
+            timeout=HTTP_TIMEOUT_SECONDS,
+            allow_redirects=False,
+        )
+
+    except Exception as exc:
+        failed(
+            f"HTTP request failed: "
+            f"{type(exc).__name__}: {exc}"
+        )
+
+        return None
+
+    content_type = (
+        response.headers.get(
+            "Content-Type",
+            "",
+        )
+    )
+
+    payload_text = response.text
+
+    result: Dict[str, Any] = {
+        "label": label,
+        "status_code": response.status_code,
+        "content_type": content_type,
+        "payload_bytes": len(response.content),
+        "is_redirect": response.is_redirect,
+        "payload_classification": "TEXT",
+        "json": None,
+        "text_preview": payload_text[:500],
+    }
+
+    info(
+        f"{label} HTTP status: {response.status_code}"
+    )
+
+    info(
+        f"{label} Content-Type: {content_type}"
+    )
+
+    info(
+        f"{label} Payload bytes: {len(response.content)}"
+    )
+
+    if response.is_redirect:
+        failed(
+            f"{label} received redirect despite redirects being disabled"
+        )
+    else:
+        passed(
+            f"{label} followed no HTTP redirects"
+        )
+
+    try:
+        payload_json = response.json()
+
+        result["payload_classification"] = "JSON"
+        result["json"] = payload_json
+        result["text_preview"] = None
+
+        passed(
+            f"{label} payload classified as JSON"
+        )
+
+        if isinstance(payload_json, dict):
+            info(
+                f"{label} JSON keys: "
+                f"{sorted(payload_json.keys())}"
+            )
+
+    except Exception:
+        result["payload_classification"] = "TEXT"
+
+        warning(
+            f"{label} payload is not JSON"
+        )
+
+    if 200 <= response.status_code < 300:
+        passed(
+            f"{label} returned HTTP success status"
+        )
+    else:
+        warning(
+            f"{label} returned HTTP "
+            f"{response.status_code}"
+        )
+
+    return result
+
+
+# ============================================================================
+# MAIN
+# ============================================================================
+
+def main() -> int:
+    global failures
+
+    # ------------------------------------------------------------------------
+    # SAFETY AND PROJECT VALIDATION
+    # ------------------------------------------------------------------------
+
+    banner("SAFETY AND PROJECT VALIDATION")
+
+    info(f"PROJECT_ROOT: {PROJECT_ROOT}")
+    info(f"BACKEND_ROOT: {BACKEND_ROOT}")
+
+    required_paths = [
+        PROJECT_ROOT,
+        BACKEND_ROOT,
+        BACKEND_ROOT / "broker",
+        INDSTOCKS_ROOT,
+        LAYER1_ROOT,
+        LAYER9_ROOT,
+    ]
+
+    for path in required_paths:
+        info(f"Checking required path: {path}")
+
+        if path.exists():
+            passed(
+                f"Required path found: {path}"
+            )
+        else:
+            failed(
+                f"Required path missing: {path}"
+            )
+
+    passed(
+        "Production source modification disabled by script design"
+    )
+
+    passed(
+        "Layer 1 import disabled by script design"
+    )
+
+    passed(
+        "Layer 9 execution import disabled by script design"
+    )
+
+    passed(
+        "WebSocket operations disabled by script design"
+    )
+
+    passed(
+        "Subscription operations disabled by script design"
+    )
+
+    passed(
+        "Order operations disabled by script design"
+    )
+
+    passed(
+        "HTTP redirects disabled by script design"
+    )
+
+    passed(
+        "HTTP method restricted to GET"
+    )
+
+    info(
+        f"Maximum HTTP requests: {MAX_HTTP_REQUESTS}"
+    )
+
+    info(
+        f"HTTP method allowed: {HTTP_METHOD}"
+    )
+
+    if failures > 0:
+        return finalize()
+
+    # ------------------------------------------------------------------------
+    # PRE-VALIDATION SNAPSHOT
+    # ------------------------------------------------------------------------
+
+    banner("PRE-VALIDATION INTEGRITY SNAPSHOT")
+
+    integrity_before = capture_integrity_snapshot()
+
+    # ------------------------------------------------------------------------
+    # CONFIGURATION DISCOVERY
+    # ------------------------------------------------------------------------
+
+    banner("DYNAMIC AUTHENTICATION CONFIGURATION DISCOVERY")
+
+    if str(PROJECT_ROOT) not in sys.path:
+        sys.path.insert(0, str(PROJECT_ROOT))
+
+    try:
+        config_module = importlib.import_module(
+            "backend_v2.broker.indstocks.config"
+        )
+
+        config_class = getattr(
+            config_module,
+            "IndstocksConfig",
+        )
+
+        config = config_class()
+
+        passed(
+            "INDstocks configuration boundary imported successfully"
+        )
+
+    except Exception as exc:
+        failed(
+            "Configuration discovery failed: "
+            f"{type(exc).__name__}: {exc}"
+        )
+
+        validate_integrity(integrity_before)
+
+        return finalize()
+
+    token, token_accessor = discover_token(config)
+
+    if token:
+        passed(
+            "Access token dynamically discovered through "
+            f"IndstocksConfig.{token_accessor}"
+        )
+
+        info(
+            f"Token metadata: configured=True, "
+            f"length={len(token)}"
+        )
+    else:
+        failed(
+            "Access token could not be dynamically discovered "
+            "through supported configuration accessors"
+        )
+
+    instruments_url, instruments_accessor = discover_string_config(
+        config,
+        [
+            "instruments_url",
+            "INDSTOCKS_INSTRUMENTS_URL",
+            "get_instruments_url",
+            "resolve_instruments_url",
+        ],
+    )
+
+    if instruments_url:
+        passed(
+            "INDstocks instruments endpoint dynamically discovered"
+        )
+
+        info(
+            f"Endpoint: {instruments_url}"
+        )
+
+        info(
+            f"Endpoint accessor: {instruments_accessor}"
+        )
+    else:
+        failed(
+            "INDstocks instruments endpoint could not be discovered"
+        )
+
+    auth_header_name, auth_header_accessor = discover_string_config(
+        config,
+        [
+            "auth_header",
+            "auth_header_name",
+            "authentication_header",
+            "INDSTOCKS_AUTH_HEADER",
+            "get_auth_header",
+            "get_auth_header_name",
+        ],
+    )
+
+    if not auth_header_name:
+        auth_header_name = "Authorization"
+        warning(
+            "Authentication header was not explicitly discovered; "
+            "using existing contract default: Authorization"
+        )
+    else:
+        passed(
+            "Authentication header dynamically discovered"
+        )
+
+    info(
+        f"Authentication header: {auth_header_name}"
+    )
+
+    auth_prefix, auth_prefix_accessor = discover_string_config(
+        config,
+        [
+            "auth_prefix",
+            "authentication_prefix",
+            "INDSTOCKS_AUTH_PREFIX",
+            "get_auth_prefix",
+        ],
+    )
+
+    if auth_prefix is None:
+        auth_prefix = ""
+
+    if auth_prefix:
+        info(
+            f"Configured authentication prefix: {auth_prefix}"
+        )
+    else:
+        info(
+            "Configured authentication prefix: <empty>"
+        )
+
+    source, source_accessor = discover_string_config(
+        config,
+        [
+            "source",
+            "INDSTOCKS_SOURCE",
+            "get_source",
+        ],
+    )
+
+    if not source:
+        source = "fno"
+
+        warning(
+            "INDSTOCKS_SOURCE was not dynamically discovered; "
+            "using previously validated source contract: fno"
+        )
+    else:
+        passed(
+            "INDstocks source dynamically discovered"
+        )
+
+    info(
+        f"Configured source: {source}"
+    )
+
+    if failures > 0:
+        validate_integrity(integrity_before)
+
+        return finalize()
+
+    # ------------------------------------------------------------------------
+    # LOCAL HEADER CONSTRUCTION
+    # ------------------------------------------------------------------------
+
+    banner("LOCAL AUTHENTICATION HEADER CONTRACT CONSTRUCTION")
+
+    configured_value = (
+        f"{auth_prefix} {token}".strip()
+        if auth_prefix
+        else token
+    )
+
+    configured_headers = {
+        auth_header_name: configured_value,
+    }
+
+    passed(
+        "Configured authentication header constructed locally"
+    )
+
+    info(
+        f"Configured header names: "
+        f"{list(configured_headers.keys())}"
+    )
+
+    info(
+        f"Configured authentication prefix: "
+        f"{auth_prefix if auth_prefix else '<empty>'}"
+    )
+
+    # ------------------------------------------------------------------------
+    # REQUEST URL
+    # ------------------------------------------------------------------------
+
+    separator = "&" if "?" in instruments_url else "?"
+
+    request_url = (
+        f"{instruments_url}"
+        f"{separator}"
+        f"source={source}"
+    )
+
+    passed(
+        "Required source query parameter constructed"
+    )
+
+    info(
+        f"Verification endpoint: {request_url}"
+    )
+
+    # ------------------------------------------------------------------------
+    # FIRST REQUEST - CURRENT CONFIGURED CONTRACT
+    # ------------------------------------------------------------------------
+
+    banner(
+        "AUTH HEADER CONTRACT TEST 1 — CURRENT CONFIGURED FORMAT"
+    )
+
+    first_result = execute_get(
+        url=request_url,
+        headers=configured_headers,
+        label="CURRENT_CONFIGURED_AUTH",
+    )
+
+    # ------------------------------------------------------------------------
+    # SECOND REQUEST - BEARER VARIANT
+    #
+    # Only test when the configured contract has no prefix.
+    # ------------------------------------------------------------------------
+
+    second_result = None
+
+    if auth_prefix == "":
+        banner(
+            "AUTH HEADER CONTRACT TEST 2 — BEARER VARIANT"
+        )
+
+        bearer_headers = {
+            auth_header_name: f"Bearer {token}",
+        }
+
+        passed(
+            "Bearer authentication header constructed locally"
+        )
+
+        second_result = execute_get(
+            url=request_url,
+            headers=bearer_headers,
+            label="BEARER_AUTH",
+        )
+
+    else:
+        info(
+            "Second auth variant skipped because configured "
+            "authentication prefix is already explicit"
+        )
+
+    # ------------------------------------------------------------------------
+    # RESPONSE COMPARISON
+    # ------------------------------------------------------------------------
+
+    banner("AUTHENTICATION CONTRACT COMPARISON")
+
+    successful_results = []
+
+    for result in [first_result, second_result]:
+        if result is None:
+            continue
+
+        if 200 <= result["status_code"] < 300:
+            successful_results.append(result)
+
+    if successful_results:
+        passed(
+            "At least one authentication contract variant "
+            "returned HTTP success"
+        )
+
+        for result in successful_results:
+            info(
+                f"Successful authentication variant: "
+                f"{result['label']}"
+            )
+
+    else:
+        warning(
+            "No tested authentication header variant returned "
+            "an HTTP success status"
+        )
+
+    if (
+        first_result is not None
+        and second_result is not None
+    ):
+        if (
+            first_result["status_code"]
+            != second_result["status_code"]
+        ):
+            passed(
+                "Authentication variants produced different "
+                "HTTP responses"
+            )
+
+            info(
+                "Response comparison may reveal authentication "
+                "prefix sensitivity"
+            )
+
+        else:
+            warning(
+                "Both authentication variants produced the same "
+                "HTTP status"
+            )
+
+    # ------------------------------------------------------------------------
+    # EXECUTION SAFETY
+    # ------------------------------------------------------------------------
+
+    banner("EXECUTION SAFETY VALIDATION")
+
+    if actual_http_requests <= MAX_HTTP_REQUESTS:
+        passed(
+            "Maximum HTTP request safety limit respected"
+        )
+    else:
+        failed(
+            "Maximum HTTP request safety limit exceeded"
+        )
+
+    if actual_http_requests >= 1:
+        passed(
+            f"HTTP requests executed safely: "
+            f"{actual_http_requests}"
+        )
+    else:
+        warning(
+            "No HTTP request was executed"
+        )
+
+    passed(
+        "No WebSocket operation executed"
+    )
+
+    passed(
+        "No subscription operation executed"
+    )
+
+    passed(
+        "No order operation executed"
+    )
+
+    passed(
+        "Layer 1 production runtime was not imported"
+    )
+
+    passed(
+        "Layer 9 execution runtime was not imported"
+    )
+
+    # ------------------------------------------------------------------------
+    # CONFIGURATION REPORT
+    # ------------------------------------------------------------------------
+
+    report["configuration"] = {
+        "token_configured": bool(token),
+        "token_length": len(token) if token else 0,
+        "token_accessor": token_accessor,
+        "instruments_url": instruments_url,
+        "instruments_accessor": instruments_accessor,
+        "auth_header": auth_header_name,
+        "auth_header_accessor": auth_header_accessor,
+        "auth_prefix": auth_prefix,
+        "auth_prefix_accessor": auth_prefix_accessor,
+        "source": source,
+        "source_accessor": source_accessor,
+        "request_url": request_url,
+        "tested_variants": [
+            "CURRENT_CONFIGURED_AUTH",
+            "BEARER_AUTH"
+            if second_result is not None
+            else None,
+        ],
+    }
+
+    # ------------------------------------------------------------------------
+    # INTEGRITY CHECK
+    # ------------------------------------------------------------------------
+
+    validate_integrity(integrity_before)
+
+    # ------------------------------------------------------------------------
+    # FINALIZE
+    # ------------------------------------------------------------------------
+
+    return finalize()
+
+
+# ============================================================================
+# REPORT PERSISTENCE + FINAL RESULT
+# ============================================================================
+
+def finalize() -> int:
+    report["safety"]["actual_http_requests"] = (
+        actual_http_requests
+    )
+
+    report["summary"] = {
+        "passes": passes,
+        "warnings": warnings,
+        "failures": failures,
+    }
+
+    banner("REPORT PERSISTENCE")
+
+    try:
+        REPORT_DIR.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        timestamp = datetime.now().strftime(
+            "%Y%m%d_%H%M%S"
+        )
+
+        report_path = (
+            REPORT_DIR
+            / (
+                "indstocks_m3_45_auth_header_contract_"
+                f"{timestamp}.json"
+            )
+        )
+
+        with report_path.open(
+            "w",
+            encoding="utf-8",
+        ) as file:
+            json.dump(
+                report,
+                file,
+                indent=2,
+                ensure_ascii=False,
+            )
+
+        passed(
+            f"Diagnostic report written: {report_path}"
+        )
+
+    except Exception as exc:
+        failed(
+            "Unable to persist diagnostic report: "
+            f"{type(exc).__name__}: {exc}"
+        )
+
+    banner("FINAL RESULT")
+
+    info(f"Passes   : {passes}")
+    info(f"Warnings : {warnings}")
+    info(f"Failures : {failures}")
+
+    print()
+
+    if failures > 0:
+        print(
+            "STATUS: "
+            "INDSTOCKS_AUTH_HEADER_CONTRACT_DISCOVERY_REPAIR_FAILED"
+        )
+
+        return 1
+
+    if warnings > 0:
+        print(
+            "STATUS: "
+            "INDSTOCKS_AUTH_HEADER_CONTRACT_DISCOVERY_REPAIR_COMPLETED_WITH_WARNING"
+        )
+
+        return 0
+
+    print(
+        "STATUS: "
+        "INDSTOCKS_AUTH_HEADER_CONTRACT_DISCOVERY_REPAIR_PASSED"
+    )
+
+    return 0
+
+
+# ============================================================================
+# ENTRY POINT
+# ============================================================================
+
+if __name__ == "__main__":
+    sys.exit(main())

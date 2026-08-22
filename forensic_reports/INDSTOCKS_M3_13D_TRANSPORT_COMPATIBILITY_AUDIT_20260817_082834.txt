@@ -1,0 +1,2199 @@
+
+================================================================================
+M3-13D — INDSTOCKS WEBSOCKET TRANSPORT COMPATIBILITY AUDIT
+================================================================================
+UTC : 2026-08-17T08:28:32.213707+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+
+================================================================================
+M3-13D — SAFETY
+================================================================================
+[PASS] INDSTOCKS_TRADING_ENABLED is disabled
+[PASS] Current backend root found: C:\Users\Romala\algo_trading_v2\backend_v2
+[PASS] Found: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\websocket.py
+
+================================================================================
+M3-13D — CURRENT PYTHON SOURCE DISCOVERY
+================================================================================
+[PASS] Current backend_v2 Python files discovered: 647
+
+================================================================================
+M3-13D — INDSTOCKS WEBSOCKET TARGET
+================================================================================
+[PASS] websocket.py AST valid
+[INFO] Production source SHA256 prefix: 2c8f821a74afa9e8
+[PASS] Exact price-feed endpoint present
+[PASS] Order-update WebSocket endpoint absent
+[PASS] INDstocksWebSocket class found
+[INFO] Direct class methods: connect_price_feed, parse_price_message
+[PASS] connect_price_feed() exists
+[PASS] parse_price_message() exists
+[PASS] connect_order_updates() absent
+[WARN] No self.* instance attributes discovered in IndStocks WebSocket module
+
+================================================================================
+M3-13D — CURRENT TRANSPORT DEPENDENCY IMPORTS
+================================================================================
+[FOUND] backend_v2/layer1_market/__init__.py:17 module=websocket
+[INFO] Current files importing recognized transport modules: 1
+
+================================================================================
+M3-13D — CURRENT TRANSPORT CLASS CANDIDATES
+================================================================================
+
+[CANDIDATE] backend_v2/api/bot_log_service.py:BotLogService
+[INFO]   line=223
+[INFO]   methods=__init__, _append_event, get_recent_events, handle_connection, _broadcast_event, _schedule_broadcast, _get_send_lock, _send_json, _make_callback, _subscribe, _heartbeat_loop, start, stop
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/api/websocket_compat.py:IndexWebSocketHandler
+[INFO]   line=148
+[INFO]   methods=__init__, start, _get_send_lock, _send_json, stop, _flush_loop, _flush_coalesced, handle_connection, _send_snapshot, _extract_tick, _broadcast_tick, _on_tick, _on_option_chain_update, _heartbeat_loop
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/api/websocket_compat.py:OptionChainWebSocketHandler
+[INFO]   line=572
+[INFO]   methods=__init__, start, _get_send_lock, _send_json, stop, handle_connection, _send_snapshot, _extract_chain, _broadcast_chain, _on_option_chain_update, _heartbeat_loop
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/api/websocket_compat.py:LegacyWebSocketCompatibilityAdapter
+[INFO]   line=728
+[INFO]   methods=__init__, start, _get_send_lock, _send_json, stop, handle_connection, _build_callback, _send_payload, _heartbeat_loop
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/broker/indstocks/websocket.py:INDstocksWebSocket
+[INFO]   line=21
+[INFO]   methods=connect_price_feed, parse_price_message
+[INFO]   lifecycle=connect
+
+[CANDIDATE] backend_v2/core/application_lifecycle.py:ApplicationLifecycle
+[INFO]   line=12
+[INFO]   methods=__init__, prepare_for_startup, register, shutdown
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/core/current_decision_service.py:CurrentDecisionService
+[INFO]   line=70
+[INFO]   methods=__init__, _touch, _set_state, _derive_status, _sync_with_market_state, _build_pipeline, _normalize_instrument, get_current, reset, _on_probability_updated, _on_signal_generated, _on_risk_running, _on_risk_approved, _on_risk_blocked, _on_liquidity_approved, _on_liquidity_rejected, _on_adaptive_pass, _on_adaptive_fail, _on_auto_trading_approved, _on_auto_trading_blocked, _on_capital_allocated, _on_capital_rejected, _on_order_executed, _on_execution_created, _on_position_closed, _on_market_close, _on_market_open, _on_scan_started, _make_callback, _subscribe, _signal_expiry_loop, start, stop
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/core/engine_trace.py:EngineTraceRecorder
+[INFO]   line=231
+[INFO]   methods=__init__, start, stop, clear, _make_callback, _next_trace_id, _resolve_trace, record_event, snapshot, runtime_status, health_check, _service_health, _stage_latency_status, _trace_to_dict, _event_to_dict, _missing_observability_gaps
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/core/event_bus.py:EventBus
+[INFO]   line=18
+[INFO]   methods=__init__, set_loop, get_loop, shutdown, begin_shutdown, clear, _record_publish_attempt, publish_threadsafe, subscribe, unsubscribe, publish_sync, publish, _on_task_done, health_check
+[INFO]   lifecycle=close, subscribe, unsubscribe
+
+[CANDIDATE] backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:LifecycleManager
+[INFO]   line=16
+[INFO]   methods=__init__, _start_deferred_runtimes, _stop_deferred_runtimes, initialize_backtest_runtime, initialize_replay_runtime, bootstrap, _init_health_components, _rollback_layers, _bootstrap_layer0, _bootstrap_layer1, _bootstrap_layer2, _bootstrap_layer3, _bootstrap_layer4, _bootstrap_layer5, _bootstrap_layer6, _bootstrap_layer7, _bootstrap_layer8, _bootstrap_layer9, _bootstrap_layer10, _bootstrap_layer11, _bootstrap_layer12, _bootstrap_layer13, _bootstrap_layer14, _bootstrap_layer15, _bootstrap_layer16, _bootstrap_layer17, _bootstrap_layer18, _bootstrap_ev, _bootstrap_layer19, _bootstrap_layer20, _bootstrap_layer21, _bootstrap_layer22, _bootstrap_layer23, _wire_layer5_pipeline, _collect_bootstrap_result, _shutdown_layer1, _shutdown_layer2, _shutdown_layer3, _shutdown_layer4, _shutdown_layer5, _shutdown_layer6, _shutdown_layer7, _shutdown_layer8, _shutdown_layer9, _shutdown_layer10, _shutdown_layer11, _shutdown_layer12, _shutdown_layer13, _shutdown_layer14, _shutdown_layer15, _shutdown_layer16, _shutdown_layer17, _shutdown_layer18, _shutdown_layer19, _shutdown_layer20, _shutdown_layer21, _shutdown_layer22, _shutdown_layer23, set_event_loop, get_or_initialize_layer1, shutdown, is_live_trading_mode, get_runtime_mode_name, runtime_mode_report
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:LifecycleManager
+[INFO]   line=16
+[INFO]   methods=__init__, _start_deferred_runtimes, _stop_deferred_runtimes, initialize_backtest_runtime, initialize_replay_runtime, bootstrap, _init_health_components, _rollback_layers, _bootstrap_layer0, _bootstrap_layer1, _bootstrap_layer2, _bootstrap_layer3, _bootstrap_layer4, _bootstrap_layer5, _bootstrap_layer6, _bootstrap_layer7, _bootstrap_layer8, _bootstrap_layer9, _bootstrap_layer10, _bootstrap_layer11, _bootstrap_layer12, _bootstrap_layer13, _bootstrap_layer14, _bootstrap_layer15, _bootstrap_layer16, _bootstrap_layer17, _bootstrap_layer18, _bootstrap_ev, _bootstrap_layer19, _bootstrap_layer20, _bootstrap_layer21, _bootstrap_layer22, _bootstrap_layer23, _wire_layer5_pipeline, _collect_bootstrap_result, _shutdown_layer1, _shutdown_layer2, _shutdown_layer3, _shutdown_layer4, _shutdown_layer5, _shutdown_layer6, _shutdown_layer7, _shutdown_layer8, _shutdown_layer9, _shutdown_layer10, _shutdown_layer11, _shutdown_layer12, _shutdown_layer13, _shutdown_layer14, _shutdown_layer15, _shutdown_layer16, _shutdown_layer17, _shutdown_layer18, _shutdown_layer19, _shutdown_layer20, _shutdown_layer21, _shutdown_layer22, _shutdown_layer23, set_event_loop, get_or_initialize_layer1, shutdown, is_live_trading_mode, get_runtime_mode_name, runtime_mode_report
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:LifecycleManager
+[INFO]   line=16
+[INFO]   methods=__init__, _start_deferred_runtimes, _stop_deferred_runtimes, initialize_backtest_runtime, initialize_replay_runtime, bootstrap, _init_health_components, _rollback_layers, _bootstrap_layer0, _bootstrap_layer1, _bootstrap_layer2, _bootstrap_layer3, _bootstrap_layer4, _bootstrap_layer5, _bootstrap_layer6, _bootstrap_layer7, _bootstrap_layer8, _bootstrap_layer9, _bootstrap_layer10, _bootstrap_layer11, _bootstrap_layer12, _bootstrap_layer13, _bootstrap_layer14, _bootstrap_layer15, _bootstrap_layer16, _bootstrap_layer17, _bootstrap_layer18, _bootstrap_ev, _bootstrap_layer19, _bootstrap_layer20, _bootstrap_layer21, _bootstrap_layer22, _bootstrap_layer23, _wire_layer5_pipeline, _collect_bootstrap_result, _shutdown_layer1, _shutdown_layer2, _shutdown_layer3, _shutdown_layer4, _shutdown_layer5, _shutdown_layer6, _shutdown_layer7, _shutdown_layer8, _shutdown_layer9, _shutdown_layer10, _shutdown_layer11, _shutdown_layer12, _shutdown_layer13, _shutdown_layer14, _shutdown_layer15, _shutdown_layer16, _shutdown_layer17, _shutdown_layer18, _shutdown_layer19, _shutdown_layer20, _shutdown_layer21, _shutdown_layer22, _shutdown_layer23, set_event_loop, get_or_initialize_layer1, shutdown, is_live_trading_mode, get_runtime_mode_name, runtime_mode_report
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:LifecycleManager
+[INFO]   line=16
+[INFO]   methods=__init__, _start_deferred_runtimes, _stop_deferred_runtimes, initialize_backtest_runtime, initialize_replay_runtime, bootstrap, _init_health_components, _rollback_layers, _bootstrap_layer0, _bootstrap_layer1, _bootstrap_layer2, _bootstrap_layer3, _bootstrap_layer4, _bootstrap_layer5, _bootstrap_layer6, _bootstrap_layer7, _bootstrap_layer8, _bootstrap_layer9, _bootstrap_layer10, _bootstrap_layer11, _bootstrap_layer12, _bootstrap_layer13, _bootstrap_layer14, _bootstrap_layer15, _bootstrap_layer16, _bootstrap_layer17, _bootstrap_layer18, _bootstrap_ev, _bootstrap_layer19, _bootstrap_layer20, _bootstrap_layer21, _bootstrap_layer22, _bootstrap_layer23, _wire_layer5_pipeline, _collect_bootstrap_result, _shutdown_layer1, _shutdown_layer2, _shutdown_layer3, _shutdown_layer4, _shutdown_layer5, _shutdown_layer6, _shutdown_layer7, _shutdown_layer8, _shutdown_layer9, _shutdown_layer10, _shutdown_layer11, _shutdown_layer12, _shutdown_layer13, _shutdown_layer14, _shutdown_layer15, _shutdown_layer16, _shutdown_layer17, _shutdown_layer18, _shutdown_layer19, _shutdown_layer20, _shutdown_layer21, _shutdown_layer22, _shutdown_layer23, set_event_loop, get_or_initialize_layer1, shutdown, is_live_trading_mode, get_runtime_mode_name, runtime_mode_report
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:LifecycleManager
+[INFO]   line=16
+[INFO]   methods=__init__, _start_deferred_runtimes, _stop_deferred_runtimes, initialize_backtest_runtime, initialize_replay_runtime, bootstrap, _init_health_components, _rollback_layers, _bootstrap_layer0, _bootstrap_layer1, _bootstrap_layer2, _bootstrap_layer3, _bootstrap_layer4, _bootstrap_layer5, _bootstrap_layer6, _bootstrap_layer7, _bootstrap_layer8, _bootstrap_layer9, _bootstrap_layer10, _bootstrap_layer11, _bootstrap_layer12, _bootstrap_layer13, _bootstrap_layer14, _bootstrap_layer15, _bootstrap_layer16, _bootstrap_layer17, _bootstrap_layer18, _bootstrap_ev, _bootstrap_layer19, _bootstrap_layer20, _bootstrap_layer21, _bootstrap_layer22, _bootstrap_layer23, _wire_layer5_pipeline, _collect_bootstrap_result, _shutdown_layer1, _shutdown_layer2, _shutdown_layer3, _shutdown_layer4, _shutdown_layer5, _shutdown_layer6, _shutdown_layer7, _shutdown_layer8, _shutdown_layer9, _shutdown_layer10, _shutdown_layer11, _shutdown_layer12, _shutdown_layer13, _shutdown_layer14, _shutdown_layer15, _shutdown_layer16, _shutdown_layer17, _shutdown_layer18, _shutdown_layer19, _shutdown_layer20, _shutdown_layer21, _shutdown_layer22, _shutdown_layer23, set_event_loop, get_or_initialize_layer1, shutdown, is_live_trading_mode, get_runtime_mode_name, runtime_mode_report
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:LifecycleManager
+[INFO]   line=16
+[INFO]   methods=__init__, _start_deferred_runtimes, _stop_deferred_runtimes, initialize_backtest_runtime, initialize_replay_runtime, bootstrap, _init_health_components, _rollback_layers, _bootstrap_layer0, _bootstrap_layer1, _bootstrap_layer2, _bootstrap_layer3, _bootstrap_layer4, _bootstrap_layer5, _bootstrap_layer6, _bootstrap_layer7, _bootstrap_layer8, _bootstrap_layer9, _bootstrap_layer10, _bootstrap_layer11, _bootstrap_layer12, _bootstrap_layer13, _bootstrap_layer14, _bootstrap_layer15, _bootstrap_layer16, _bootstrap_layer17, _bootstrap_layer18, _bootstrap_ev, _bootstrap_layer19, _bootstrap_layer20, _bootstrap_layer21, _bootstrap_layer22, _bootstrap_layer23, _wire_layer5_pipeline, _collect_bootstrap_result, _shutdown_layer1, _shutdown_layer2, _shutdown_layer3, _shutdown_layer4, _shutdown_layer5, _shutdown_layer6, _shutdown_layer7, _shutdown_layer8, _shutdown_layer9, _shutdown_layer10, _shutdown_layer11, _shutdown_layer12, _shutdown_layer13, _shutdown_layer14, _shutdown_layer15, _shutdown_layer16, _shutdown_layer17, _shutdown_layer18, _shutdown_layer19, _shutdown_layer20, _shutdown_layer21, _shutdown_layer22, _shutdown_layer23, set_event_loop, get_or_initialize_layer1, shutdown, is_live_trading_mode, get_runtime_mode_name, runtime_mode_report
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/core/lifecycle.py:LifecycleManager
+[INFO]   line=16
+[INFO]   methods=__init__, _start_deferred_runtimes, _stop_deferred_runtimes, initialize_backtest_runtime, initialize_replay_runtime, bootstrap, _init_health_components, _rollback_layers, _bootstrap_layer0, _bootstrap_layer1, _bootstrap_layer2, _bootstrap_layer3, _bootstrap_layer4, _bootstrap_layer5, _bootstrap_layer6, _bootstrap_layer7, _bootstrap_layer8, _bootstrap_layer9, _bootstrap_layer10, _bootstrap_layer11, _bootstrap_layer12, _bootstrap_layer13, _bootstrap_layer14, _bootstrap_layer15, _bootstrap_layer16, _bootstrap_layer17, _bootstrap_layer18, _bootstrap_ev, _bootstrap_layer19, _bootstrap_layer20, _bootstrap_layer21, _bootstrap_layer22, _bootstrap_layer23, _wire_layer5_pipeline, _collect_bootstrap_result, _shutdown_layer1, _shutdown_layer2, _shutdown_layer3, _shutdown_layer4, _shutdown_layer5, _shutdown_layer6, _shutdown_layer7, _shutdown_layer8, _shutdown_layer9, _shutdown_layer10, _shutdown_layer11, _shutdown_layer12, _shutdown_layer13, _shutdown_layer14, _shutdown_layer15, _shutdown_layer16, _shutdown_layer17, _shutdown_layer18, _shutdown_layer19, _shutdown_layer20, _shutdown_layer21, _shutdown_layer22, _shutdown_layer23, set_event_loop, get_or_initialize_layer1, shutdown, is_live_trading_mode, get_runtime_mode_name, runtime_mode_report
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:LifecycleManager
+[INFO]   line=16
+[INFO]   methods=__init__, _start_deferred_runtimes, _stop_deferred_runtimes, initialize_backtest_runtime, initialize_replay_runtime, bootstrap, _init_health_components, _rollback_layers, _bootstrap_layer0, _bootstrap_layer1, _bootstrap_layer2, _bootstrap_layer3, _bootstrap_layer4, _bootstrap_layer5, _bootstrap_layer6, _bootstrap_layer7, _bootstrap_layer8, _bootstrap_layer9, _bootstrap_layer10, _bootstrap_layer11, _bootstrap_layer12, _bootstrap_layer13, _bootstrap_layer14, _bootstrap_layer15, _bootstrap_layer16, _bootstrap_layer17, _bootstrap_layer18, _bootstrap_ev, _bootstrap_layer19, _bootstrap_layer20, _bootstrap_layer21, _bootstrap_layer22, _bootstrap_layer23, _wire_layer5_pipeline, _collect_bootstrap_result, _shutdown_layer1, _shutdown_layer2, _shutdown_layer3, _shutdown_layer4, _shutdown_layer5, _shutdown_layer6, _shutdown_layer7, _shutdown_layer8, _shutdown_layer9, _shutdown_layer10, _shutdown_layer11, _shutdown_layer12, _shutdown_layer13, _shutdown_layer14, _shutdown_layer15, _shutdown_layer16, _shutdown_layer17, _shutdown_layer18, _shutdown_layer19, _shutdown_layer20, _shutdown_layer21, _shutdown_layer22, _shutdown_layer23, set_event_loop, get_or_initialize_layer1, shutdown, is_live_trading_mode, get_runtime_mode_name, runtime_mode_report
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:LifecycleManager
+[INFO]   line=16
+[INFO]   methods=__init__, _start_deferred_runtimes, _stop_deferred_runtimes, initialize_backtest_runtime, initialize_replay_runtime, bootstrap, _init_health_components, _rollback_layers, _bootstrap_layer0, _bootstrap_layer1, _bootstrap_layer2, _bootstrap_layer3, _bootstrap_layer4, _bootstrap_layer5, _bootstrap_layer6, _bootstrap_layer7, _bootstrap_layer8, _bootstrap_layer9, _bootstrap_layer10, _bootstrap_layer11, _bootstrap_layer12, _bootstrap_layer13, _bootstrap_layer14, _bootstrap_layer15, _bootstrap_layer16, _bootstrap_layer17, _bootstrap_layer18, _bootstrap_ev, _bootstrap_layer19, _bootstrap_layer20, _bootstrap_layer21, _bootstrap_layer22, _bootstrap_layer23, _wire_layer5_pipeline, _collect_bootstrap_result, _shutdown_layer1, _shutdown_layer2, _shutdown_layer3, _shutdown_layer4, _shutdown_layer5, _shutdown_layer6, _shutdown_layer7, _shutdown_layer8, _shutdown_layer9, _shutdown_layer10, _shutdown_layer11, _shutdown_layer12, _shutdown_layer13, _shutdown_layer14, _shutdown_layer15, _shutdown_layer16, _shutdown_layer17, _shutdown_layer18, _shutdown_layer19, _shutdown_layer20, _shutdown_layer21, _shutdown_layer22, _shutdown_layer23, set_event_loop, get_or_initialize_layer1, shutdown, is_live_trading_mode, get_runtime_mode_name, runtime_mode_report
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:LifecycleManager
+[INFO]   line=16
+[INFO]   methods=__init__, _start_deferred_runtimes, _stop_deferred_runtimes, initialize_backtest_runtime, initialize_replay_runtime, bootstrap, _init_health_components, _rollback_layers, _bootstrap_layer0, _bootstrap_layer1, _bootstrap_layer2, _bootstrap_layer3, _bootstrap_layer4, _bootstrap_layer5, _bootstrap_layer6, _bootstrap_layer7, _bootstrap_layer8, _bootstrap_layer9, _bootstrap_layer10, _bootstrap_layer11, _bootstrap_layer12, _bootstrap_layer13, _bootstrap_layer14, _bootstrap_layer15, _bootstrap_layer16, _bootstrap_layer17, _bootstrap_layer18, _bootstrap_ev, _bootstrap_layer19, _bootstrap_layer20, _bootstrap_layer21, _bootstrap_layer22, _bootstrap_layer23, _wire_layer5_pipeline, _collect_bootstrap_result, _shutdown_layer1, _shutdown_layer2, _shutdown_layer3, _shutdown_layer4, _shutdown_layer5, _shutdown_layer6, _shutdown_layer7, _shutdown_layer8, _shutdown_layer9, _shutdown_layer10, _shutdown_layer11, _shutdown_layer12, _shutdown_layer13, _shutdown_layer14, _shutdown_layer15, _shutdown_layer16, _shutdown_layer17, _shutdown_layer18, _shutdown_layer19, _shutdown_layer20, _shutdown_layer21, _shutdown_layer22, _shutdown_layer23, set_event_loop, get_or_initialize_layer1, shutdown, is_live_trading_mode, get_runtime_mode_name, runtime_mode_report
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:LifecycleManager
+[INFO]   line=16
+[INFO]   methods=__init__, _start_deferred_runtimes, _stop_deferred_runtimes, initialize_backtest_runtime, initialize_replay_runtime, bootstrap, _init_health_components, _rollback_layers, _bootstrap_layer0, _bootstrap_layer1, _bootstrap_layer2, _bootstrap_layer3, _bootstrap_layer4, _bootstrap_layer5, _bootstrap_layer6, _bootstrap_layer7, _bootstrap_layer8, _bootstrap_layer9, _bootstrap_layer10, _bootstrap_layer11, _bootstrap_layer12, _bootstrap_layer13, _bootstrap_layer14, _bootstrap_layer15, _bootstrap_layer16, _bootstrap_layer17, _bootstrap_layer18, _bootstrap_ev, _bootstrap_layer19, _bootstrap_layer20, _bootstrap_layer21, _bootstrap_layer22, _bootstrap_layer23, _wire_layer5_pipeline, _collect_bootstrap_result, _shutdown_layer1, _shutdown_layer2, _shutdown_layer3, _shutdown_layer4, _shutdown_layer5, _shutdown_layer6, _shutdown_layer7, _shutdown_layer8, _shutdown_layer9, _shutdown_layer10, _shutdown_layer11, _shutdown_layer12, _shutdown_layer13, _shutdown_layer14, _shutdown_layer15, _shutdown_layer16, _shutdown_layer17, _shutdown_layer18, _shutdown_layer19, _shutdown_layer20, _shutdown_layer21, _shutdown_layer22, _shutdown_layer23, set_event_loop, get_or_initialize_layer1, shutdown, is_live_trading_mode, get_runtime_mode_name, runtime_mode_report
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/engines/scheduler.py:Scheduler
+[INFO]   line=55
+[INFO]   methods=__init__, add_engine, remove_engine, scheduled_ids, _tick, start, _loop, stop, snapshot
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/eventbus/bus.py:EnterpriseEventBus
+[INFO]   line=35
+[INFO]   methods=__init__, subscribe, unsubscribe, validate_envelope, _handle_validation, publish_envelope, _deliver_with_retry, emit, replay, health_check, shutdown
+[INFO]   lifecycle=close, subscribe, unsubscribe
+
+[CANDIDATE] backend_v2/eventbus/subscriptions.py:SubscriptionRegistry
+[INFO]   line=16
+[INFO]   methods=__init__, _key, subscribe, unsubscribe, subscribers, labels, topics, total_subscribers, topic_health, clear
+[INFO]   lifecycle=subscribe, unsubscribe
+
+[CANDIDATE] backend_v2/layer15_governance/engine_contract.py:EngineContract
+[INFO]   line=48
+[INFO]   methods=__init__, _transition, state, initialize, start, stop, dispose, health, process, describe
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/layer17_strategy/strategy_sandbox_runtime.py:StrategySandboxRuntime
+[INFO]   line=25
+[INFO]   methods=__init__, start, stop, get_state, _subscribe, handle_event, execute_registered_strategies, execute_strategy, _invoke_handler, _registered_strategy_names, _registered_strategy_entries
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/layer19_capital/capital_runtime.py:CapitalRuntime
+[INFO]   line=8
+[INFO]   methods=__init__, start, _handle_portfolio_summary
+[INFO]   lifecycle=connect
+
+[CANDIDATE] backend_v2/layer1_market/market_feed.py:WebsocketManager
+[INFO]   line=97
+[INFO]   methods=__init__, is_running, connection_state, _set_connection_state, _get_connection_state, health_check, _validate_session, _cleanup_ticker, _create_ticker, _connect_with_timeout, _start_health_monitor, _health_check_internal, _trigger_reconnect, start, startup, stop, disconnect, connect, reconnect, _on_connect, _on_close, _on_error, _on_ticks, subscribe, unsubscribe
+[INFO]   lifecycle=close, connect, reconnect, subscribe, unsubscribe
+
+[CANDIDATE] backend_v2/layer1_market/market_snapshot_service.py:MarketSnapshotService
+[INFO]   line=35
+[INFO]   methods=__init__, start, stop, startup, disconnect, save, load, _persist_now
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/layer1_market/sub_clean.py:DynamicSubscriptionManager
+[INFO]   line=24
+[INFO]   methods=__init__, _handle_tick_update, _maybe_schedule_fast_refresh, monitor_and_update, _update_subscriptions, startup, _compute_required_tokens, start, stop, disconnect
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/layer1_market/subscription_manager.py:DynamicSubscriptionManager
+[INFO]   line=27
+[INFO]   methods=__init__, _handle_tick_update, _maybe_schedule_fast_refresh, _do_fast_refresh, monitor_and_update, _update_subscriptions, startup, _compute_required_tokens, start, stop, disconnect
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/layer1_market/websocket.py:ClientWebsocketManager
+[INFO]   line=13
+[INFO]   methods=__init__, get_count, broadcast
+[INFO]   lifecycle=<none>
+
+[CANDIDATE] backend_v2/layer20_market_memory/market_memory_runtime.py:MarketMemoryRuntime
+[INFO]   line=8
+[INFO]   methods=__init__, start
+[INFO]   lifecycle=connect
+
+[CANDIDATE] backend_v2/layer21_research/research_runtime.py:ResearchRuntime
+[INFO]   line=6
+[INFO]   methods=__init__, start
+[INFO]   lifecycle=connect
+
+[CANDIDATE] backend_v2/layer22_promotion/promotion_runtime.py:PromotionRuntime
+[INFO]   line=11
+[INFO]   methods=__init__, start, _on_event
+[INFO]   lifecycle=connect
+
+[CANDIDATE] backend_v2/layer23_monitoring/monitoring_runtime.py:MonitoringRuntime
+[INFO]   line=21
+[INFO]   methods=__init__, start, _on_event
+[INFO]   lifecycle=connect
+
+[CANDIDATE] backend_v2/layer2_runtime/heartbeat.py:Heartbeat
+[INFO]   line=13
+[INFO]   methods=__init__, start, _run, _publish, stop, stop_async, is_running, get_status
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/layer2_runtime/runtime_manager.py:RuntimeManager
+[INFO]   line=10
+[INFO]   methods=__init__, initialize, start, pause, resume, stop, restart, is_running, status
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/layer2_runtime/scheduler.py:Scheduler
+[INFO]   line=66
+[INFO]   methods=__init__, register_job, register_task, start, _start_job, _register_task, _run_once, run_job, run_every, remove_task, cancel, cancel_all, pause, resume, _update_status, stop, is_running, get_status, add_engine, remove_engine, scheduled_ids, _tick, _loop, start_tickers, snapshot
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/layer3_optionchain/insights_runtime.py:InsightsRuntime
+[INFO]   line=13
+[INFO]   methods=__init__, initialize, shutdown, _on_option_chain_updated, _build_snapshot, get_latest_snapshot, get_runtime
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/layer3_optionchain/intraday_runtime.py:IntradayAnalyticsRuntime
+[INFO]   line=13
+[INFO]   methods=__init__, initialize, shutdown, _on_option_chain_updated, _build_snapshot, _append_point, get_latest_snapshot, get_runtime
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/layer5_scanners/scanner_manager.py:ScannerManager
+[INFO]   line=29
+[INFO]   methods=_to_float, _serialize_execution_result, __init__, initialize, start, stop, get_status, get_history, get_results, get_candidates, get_config, get_runtime, get_debug_diagnostics, _trace_pipeline_event, _record_stage, _trace_stage, _record_rejection, _diagnose_scanner_rejection, _build_instrument, _candidate_store_key, _publish_candidate_event, handle_feature_vector
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/layer9_execution/order_monitor.py:OrderMonitor
+[INFO]   line=41
+[INFO]   methods=__init__, start, stop, _poll_loop, _sync_orders, _fetch_orders, _mock_orders, _resolve_order_id, _normalise_status, _status_to_event, _to_record, _update_position, _publish_event
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/layer9_execution/order_status_poller.py:OrderStatusPoller
+[INFO]   line=21
+[INFO]   methods=__init__, register_poll, unregister_poll, start, stop, _poll_loop, _poll_once, _cancel_order_on_broker, _mock_poll, _live_poll
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/layer9_execution/position_synchronizer.py:PositionSynchronizer
+[INFO]   line=34
+[INFO]   methods=__init__, start, stop, _poll_loop, _sync_positions, _fetch_positions, _mock_positions, _broker_to_local, _broker_updates, _publish_event
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/market_intelligence/breadth_manager.py:BreadthManager
+[INFO]   line=29
+[INFO]   methods=__init__, initialize, shutdown, _on_tick, _on_market_open, _on_market_close, _compute_and_publish, get_latest_snapshot, get_runtime
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/market_intelligence/breadth_runtime.py:BreadthRuntime
+[INFO]   line=19
+[INFO]   methods=__init__, start, stop, get_runtime, get_latest_snapshot, get_event_types
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/market_intelligence/composite_manager.py:CompositeManager
+[INFO]   line=27
+[INFO]   methods=__init__, initialize, shutdown, _on_breadth_update, _on_regime_update, _on_market_open, _compute_and_publish, get_latest_snapshot, get_runtime
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/market_intelligence/composite_runtime.py:CompositeRuntime
+[INFO]   line=16
+[INFO]   methods=__init__, start, stop, get_runtime, get_latest_snapshot, get_event_types
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/market_intelligence/heatmap_manager.py:HeatmapManager
+[INFO]   line=30
+[INFO]   methods=__init__, initialize, shutdown, _on_tick, _on_downstream_update, _on_market_open, _conditionally_compute, _compute_and_publish, get_latest_snapshot, get_runtime
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/market_intelligence/heatmap_runtime.py:HeatmapRuntime
+[INFO]   line=16
+[INFO]   methods=__init__, start, stop, get_runtime, get_latest_snapshot, get_event_types
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/market_intelligence/industry_ranking_manager.py:IndustryRankingManager
+[INFO]   line=31
+[INFO]   methods=__init__, initialize, shutdown, _on_sector_rotation_update, _on_relative_strength_update, _on_money_flow_update, _on_breadth_update, _on_market_open, _conditionally_compute, _compute_and_publish, get_latest_snapshot, get_runtime
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/market_intelligence/industry_ranking_runtime.py:IndustryRankingRuntime
+[INFO]   line=16
+[INFO]   methods=__init__, start, stop, get_runtime, get_latest_snapshot, get_event_types
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/market_intelligence/market_commentary_manager.py:MarketCommentaryManager
+[INFO]   line=32
+[INFO]   methods=__init__, initialize, shutdown, _on_downstream_update, _on_market_open, _conditionally_generate, _generate_and_publish, get_latest_snapshot, get_runtime
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/market_intelligence/market_commentary_runtime.py:MarketCommentaryRuntime
+[INFO]   line=16
+[INFO]   methods=__init__, start, stop, get_runtime, get_latest_snapshot, get_event_types
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/market_intelligence/market_leaders_manager.py:MarketLeadersManager
+[INFO]   line=25
+[INFO]   methods=__init__, initialize, shutdown, _on_tick, _on_market_open, _conditionally_compute, _compute_and_publish, get_latest_snapshot, get_runtime
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/market_intelligence/market_leaders_runtime.py:MarketLeadersRuntime
+[INFO]   line=16
+[INFO]   methods=__init__, start, stop, get_runtime, get_latest_snapshot, get_event_types
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/market_intelligence/money_flow_manager.py:MoneyFlowManager
+[INFO]   line=29
+[INFO]   methods=__init__, initialize, shutdown, _on_tick, _on_sector_rotation_update, _on_relative_strength_update, _on_market_open, _conditionally_compute, _compute_and_publish, get_latest_snapshot, get_runtime
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/market_intelligence/money_flow_runtime.py:MoneyFlowRuntime
+[INFO]   line=16
+[INFO]   methods=__init__, start, stop, get_runtime, get_latest_snapshot, get_event_types
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/market_intelligence/regime_manager.py:RegimeManager
+[INFO]   line=27
+[INFO]   methods=__init__, initialize, shutdown, _on_tick, _on_breadth_update, _on_market_open, _compute_and_publish, get_latest_snapshot, get_runtime
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/market_intelligence/regime_runtime.py:RegimeRuntime
+[INFO]   line=13
+[INFO]   methods=__init__, start, stop, get_runtime, get_latest_snapshot, get_event_types
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/market_intelligence/relative_strength_manager.py:RelativeStrengthManager
+[INFO]   line=30
+[INFO]   methods=__init__, initialize, shutdown, _on_tick, _on_breadth_update, _on_composite_update, _on_market_open, _conditionally_compute, _compute_and_publish, get_latest_snapshot, get_runtime
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/market_intelligence/relative_strength_runtime.py:RelativeStrengthRuntime
+[INFO]   line=16
+[INFO]   methods=__init__, start, stop, get_runtime, get_latest_snapshot, get_event_types
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/market_intelligence/sector_rotation_manager.py:SectorRotationManager
+[INFO]   line=37
+[INFO]   methods=__init__, initialize, shutdown, _subscribe_sector_tokens, _on_tick, _on_breadth_update, _on_regime_update, _on_money_flow_update, _on_market_open, _conditionally_compute, _compute_and_publish, get_latest_snapshot, get_runtime
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/market_intelligence/sector_rotation_runtime.py:SectorRotationRuntime
+[INFO]   line=16
+[INFO]   methods=__init__, start, stop, get_runtime, get_latest_snapshot, get_event_types
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/mock_market/market_feed.py:MockMarketFeed
+[INFO]   line=9
+[INFO]   methods=__init__, startup, stop, disconnect, subscribe, unsubscribe, is_running, publish_tick, health_check
+[INFO]   lifecycle=close, subscribe, unsubscribe
+
+[CANDIDATE] backend_v2/services/dashboard_header_service.py:DashboardHeaderService
+[INFO]   line=104
+[INFO]   methods=__init__, start, stop, get_dashboard_header
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/services/learning_service.py:LearningService
+[INFO]   line=99
+[INFO]   methods=__init__, start, stop, _handle_event, _handle_session_event, _reset_state, _project, get_summary, get_pattern_discovery, get_learning_queue, get_promotion_queue, get_model_accuracy, get_confidence_calibration, get_feature_importance, get_pattern_library, get_insights, get_timeline, get_runtime
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/services/market_intelligence_service.py:MarketIntelligenceService
+[INFO]   line=54
+[INFO]   methods=__init__, start, stop, _handle_event, get_summary, get_breadth, get_regime, get_sector_rotation, get_money_flow, get_relative_strength, get_industry_ranking, get_heatmap, get_leaders, get_commentary, get_runtime
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/services/opportunities_service.py:OpportunitiesService
+[INFO]   line=107
+[INFO]   methods=__init__, start, stop, _handle_event, _handle_session_event, _reset_universe, _opportunity_id, _deep_merge, _project, _project_row, get_opportunities, get_summary, get_detail, get_risk, get_technical, get_history, get_execution, get_runtime
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/services/portfolio_service.py:PortfolioService
+[INFO]   line=105
+[INFO]   methods=__init__, start, stop, _handle_event, _handle_session_event, _reset, _project, _resolve_outcomes, _resolve_positions, _resolve_account_summary, _resolve_capital, _analyze_portfolio, get_summary, get_unified, get_open_positions, get_closed_trades, get_profit_loss, get_capital, get_drawdown, get_performance, get_equity_curve, get_risk, get_ai_insights, get_runtime
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/services/replay_runtime.py:ReplayClock
+[INFO]   line=12
+[INFO]   methods=__init__, start, pause, stop, advance, current_timestamp, get_state
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/services/replay_runtime.py:HistoricalReplayRuntime
+[INFO]   line=91
+[INFO]   methods=__init__, start, next_tick, stop, get_state
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/tests/eventbus/conftest.py:FakeLegacyBus
+[INFO]   line=18
+[INFO]   methods=__init__, subscribe, unsubscribe, publish, publish_sync, shutdown
+[INFO]   lifecycle=close, subscribe, unsubscribe
+
+[CANDIDATE] backend_v2/tests/eventbus/test_bus.py:FailingBus
+[INFO]   line=89
+[INFO]   methods=subscribe, unsubscribe, publish_sync
+[INFO]   lifecycle=subscribe, unsubscribe
+
+[CANDIDATE] backend_v2/tests/test_application_lifecycle.py:DummyComponent
+[INFO]   line=4
+[INFO]   methods=__init__, start, stop
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/tests/test_application_streaming_startup.py:DummyRuntimeManager
+[INFO]   line=6
+[INFO]   methods=__init__, initialize, start
+[INFO]   lifecycle=connect
+
+[CANDIDATE] backend_v2/tests/test_compat_adapter.py:StubScannerManager
+[INFO]   line=31
+[INFO]   methods=start, stop
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/tests/test_layer22_promotion.py:DummyEventBus
+[INFO]   line=13
+[INFO]   methods=__init__, subscribe, publish_threadsafe, publish
+[INFO]   lifecycle=subscribe
+
+[CANDIDATE] backend_v2/tests/test_layer23_monitoring.py:DummyEventBus
+[INFO]   line=9
+[INFO]   methods=__init__, subscribe, publish_threadsafe, publish
+[INFO]   lifecycle=subscribe
+
+[CANDIDATE] backend_v2/tests/test_monitoring_compat.py:StubMonitoringRuntime
+[INFO]   line=32
+[INFO]   methods=start
+[INFO]   lifecycle=connect
+
+[CANDIDATE] backend_v2/tests/test_scanner_compat.py:StubScannerManager
+[INFO]   line=20
+[INFO]   methods=__init__, start, stop, get_status, get_history, get_results, get_candidates, get_config, get_runtime, pause, resume
+[INFO]   lifecycle=close, connect
+
+[CANDIDATE] backend_v2/tests/test_scheduler_runtime.py:FakeService
+[INFO]   line=158
+[INFO]   methods=__init__, startup, verify, initialize, warmup, check_health, disconnect
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/tests/test_shutdown_lifecycle.py:DummyService
+[INFO]   line=13
+[INFO]   methods=__init__, stop
+[INFO]   lifecycle=close
+
+[CANDIDATE] backend_v2/tests/test_shutdown_lifecycle.py:AsyncDummyService
+[INFO]   line=23
+[INFO]   methods=stop
+[INFO]   lifecycle=close
+
+================================================================================
+M3-13D — CURRENT TRANSPORT CALL LINEAGE
+================================================================================
+[FILE] backend_v2/api/bot_log_service.py
+  line 425: event_bus.subscribe [subscribe]
+  line 327: websocket.send_json [send]
+  line 475: event_bus.unsubscribe [unsubscribe]
+  line 487: ws.close [close]
+  line 277: websocket.receive_text [receive]
+[FILE] backend_v2/api/compat_router.py
+  line 269: scanner_manager.start [connect]
+  line 279: scanner_manager.stop [close]
+[FILE] backend_v2/api/debug_router.py
+  line 342: feed.connect [connect]
+  line 344: feed.start [connect]
+[FILE] backend_v2/api/websocket_compat.py
+  line 281: self.event_bus.subscribe [subscribe]
+  line 285: self.event_bus.subscribe [subscribe]
+  line 611: self.event_bus.subscribe [subscribe]
+  line 772: self.event_bus.subscribe [subscribe]
+  line 192: websocket.send_json [send]
+  line 197: ws.close [close]
+  line 205: self.event_bus.unsubscribe [unsubscribe]
+  line 308: self.event_bus.unsubscribe [unsubscribe]
+  line 595: websocket.send_json [send]
+  line 600: ws.close [close]
+  line 637: self.event_bus.unsubscribe [unsubscribe]
+  line 751: websocket.send_json [send]
+  line 312: self.event_bus.unsubscribe [unsubscribe]
+  line 795: self.event_bus.unsubscribe [unsubscribe]
+  line 758: websocket.close [close]
+  line 296: websocket.receive_text [receive]
+  line 619: websocket.receive_text [receive]
+  line 781: websocket.receive_text [receive]
+[FILE] backend_v2/broker/zerodha/circuit_breaker.py
+  line 210: open [connect]
+  line 220: open [connect]
+[FILE] backend_v2/broker/zerodha/execution_audit.py
+  line 80: path.open [connect]
+  line 81: fh.write [send]
+  line 94: path.open [connect]
+[FILE] backend_v2/broker/zerodha/retry_policy.py
+  line 193: thread.start [connect]
+[FILE] backend_v2/core/application.py
+  line 134: runtime_manager.start [connect]
+  line 257: bot_log_service.start [connect]
+  line 258: engine_trace_recorder.start [connect]
+  line 260: current_decision_service.start [connect]
+  line 262: dashboard_header_service.start [connect]
+  line 265: opportunities_service.start [connect]
+  line 268: portfolio_service.start [connect]
+  line 270: breadth_runtime.start [connect]
+  line 272: regime_runtime.start [connect]
+  line 274: composite_runtime.start [connect]
+  line 276: sector_rotation_runtime.start [connect]
+  line 278: relative_strength_runtime.start [connect]
+  line 280: money_flow_runtime.start [connect]
+  line 282: industry_ranking_runtime.start [connect]
+  line 284: heatmap_runtime.start [connect]
+  line 286: market_leaders_runtime.start [connect]
+  line 288: market_commentary_runtime.start [connect]
+  line 291: market_intelligence_service.start [connect]
+  line 302: market_commentary_runtime.stop [close]
+  line 303: market_leaders_runtime.stop [close]
+  line 304: heatmap_runtime.stop [close]
+  line 305: industry_ranking_runtime.stop [close]
+  line 306: money_flow_runtime.stop [close]
+  line 307: relative_strength_runtime.stop [close]
+  line 308: composite_runtime.stop [close]
+  line 309: sector_rotation_runtime.stop [close]
+  line 310: breadth_runtime.stop [close]
+  line 311: regime_runtime.stop [close]
+  line 312: market_intelligence_service.stop [close]
+  line 313: portfolio_service.stop [close]
+  line 314: opportunities_service.stop [close]
+  line 319: dashboard_header_service.stop [close]
+  line 320: current_decision_service.stop [close]
+  line 321: engine_trace_recorder.stop [close]
+  line 322: bot_log_service.stop [close]
+  line 323: app_lifecycle.shutdown [close]
+  line 297: learning_service.start [connect]
+  line 317: learning_service.stop [close]
+  line 324: lifecycle_manager.shutdown [close]
+[FILE] backend_v2/core/application_lifecycle.py
+  line 36: stop [close]
+[FILE] backend_v2/core/current_decision_service.py
+  line 956: event_bus.subscribe [subscribe]
+  line 1006: event_bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/core/engine_trace.py
+  line 259: event_bus.subscribe [subscribe]
+  line 267: event_bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/core/event_bus.py
+  line 67: self.shutdown [close]
+[FILE] backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py
+  line 411: Heartbeat [heartbeat]
+  line 1397: promotion_runtime.start [connect]
+  line 1420: monitoring_runtime.start [connect]
+  line 379: market_snapshot_service.start [connect]
+  line 1562: svc.stop [close]
+  line 1569: svc.stop [close]
+  line 1576: svc.stop [close]
+  line 1583: svc.stop [close]
+  line 1590: svc.stop [close]
+  line 1597: svc.stop [close]
+  line 1604: svc.stop [close]
+  line 1611: svc.stop [close]
+  line 1618: svc.stop [close]
+  line 1625: svc.stop [close]
+  line 1632: svc.stop [close]
+  line 1639: svc.stop [close]
+  line 1646: svc.stop [close]
+  line 1653: svc.stop [close]
+  line 1660: svc.stop [close]
+  line 1667: svc.stop [close]
+  line 1674: svc.stop [close]
+  line 1681: svc.stop [close]
+  line 1688: svc.stop [close]
+  line 1695: svc.stop [close]
+  line 38: runtime.start [connect]
+  line 62: runtime.stop [close]
+  line 1539: svc.stop [close]
+  line 1547: svc.stop [close]
+  line 1555: svc.stop [close]
+  line 1760: event_bus.shutdown [close]
+  line 46: rollback_runtime.stop [close]
+[FILE] backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py
+  line 411: Heartbeat [heartbeat]
+  line 1397: promotion_runtime.start [connect]
+  line 1420: monitoring_runtime.start [connect]
+  line 379: market_snapshot_service.start [connect]
+  line 1562: svc.stop [close]
+  line 1569: svc.stop [close]
+  line 1576: svc.stop [close]
+  line 1583: svc.stop [close]
+  line 1590: svc.stop [close]
+  line 1597: svc.stop [close]
+  line 1604: svc.stop [close]
+  line 1611: svc.stop [close]
+  line 1618: svc.stop [close]
+  line 1625: svc.stop [close]
+  line 1632: svc.stop [close]
+  line 1639: svc.stop [close]
+  line 1646: svc.stop [close]
+  line 1653: svc.stop [close]
+  line 1660: svc.stop [close]
+  line 1667: svc.stop [close]
+  line 1674: svc.stop [close]
+  line 1681: svc.stop [close]
+  line 1688: svc.stop [close]
+  line 1695: svc.stop [close]
+  line 38: runtime.start [connect]
+  line 62: runtime.stop [close]
+  line 1539: svc.stop [close]
+  line 1547: svc.stop [close]
+  line 1555: svc.stop [close]
+  line 1760: event_bus.shutdown [close]
+  line 46: rollback_runtime.stop [close]
+[FILE] backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py
+  line 411: Heartbeat [heartbeat]
+  line 1397: promotion_runtime.start [connect]
+  line 1420: monitoring_runtime.start [connect]
+  line 379: market_snapshot_service.start [connect]
+  line 1562: svc.stop [close]
+  line 1569: svc.stop [close]
+  line 1576: svc.stop [close]
+  line 1583: svc.stop [close]
+  line 1590: svc.stop [close]
+  line 1597: svc.stop [close]
+  line 1604: svc.stop [close]
+  line 1611: svc.stop [close]
+  line 1618: svc.stop [close]
+  line 1625: svc.stop [close]
+  line 1632: svc.stop [close]
+  line 1639: svc.stop [close]
+  line 1646: svc.stop [close]
+  line 1653: svc.stop [close]
+  line 1660: svc.stop [close]
+  line 1667: svc.stop [close]
+  line 1674: svc.stop [close]
+  line 1681: svc.stop [close]
+  line 1688: svc.stop [close]
+  line 1695: svc.stop [close]
+  line 38: runtime.start [connect]
+  line 62: runtime.stop [close]
+  line 1539: svc.stop [close]
+  line 1547: svc.stop [close]
+  line 1555: svc.stop [close]
+  line 1760: event_bus.shutdown [close]
+  line 46: rollback_runtime.stop [close]
+[FILE] backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py
+  line 411: Heartbeat [heartbeat]
+  line 1397: promotion_runtime.start [connect]
+  line 1420: monitoring_runtime.start [connect]
+  line 379: market_snapshot_service.start [connect]
+  line 1562: svc.stop [close]
+  line 1569: svc.stop [close]
+  line 1576: svc.stop [close]
+  line 1583: svc.stop [close]
+  line 1590: svc.stop [close]
+  line 1597: svc.stop [close]
+  line 1604: svc.stop [close]
+  line 1611: svc.stop [close]
+  line 1618: svc.stop [close]
+  line 1625: svc.stop [close]
+  line 1632: svc.stop [close]
+  line 1639: svc.stop [close]
+  line 1646: svc.stop [close]
+  line 1653: svc.stop [close]
+  line 1660: svc.stop [close]
+  line 1667: svc.stop [close]
+  line 1674: svc.stop [close]
+  line 1681: svc.stop [close]
+  line 1688: svc.stop [close]
+  line 1695: svc.stop [close]
+  line 38: runtime.start [connect]
+  line 62: runtime.stop [close]
+  line 1539: svc.stop [close]
+  line 1547: svc.stop [close]
+  line 1555: svc.stop [close]
+  line 1760: event_bus.shutdown [close]
+  line 46: rollback_runtime.stop [close]
+[FILE] backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py
+  line 411: Heartbeat [heartbeat]
+  line 1397: promotion_runtime.start [connect]
+  line 1420: monitoring_runtime.start [connect]
+  line 379: market_snapshot_service.start [connect]
+  line 1562: svc.stop [close]
+  line 1569: svc.stop [close]
+  line 1576: svc.stop [close]
+  line 1583: svc.stop [close]
+  line 1590: svc.stop [close]
+  line 1597: svc.stop [close]
+  line 1604: svc.stop [close]
+  line 1611: svc.stop [close]
+  line 1618: svc.stop [close]
+  line 1625: svc.stop [close]
+  line 1632: svc.stop [close]
+  line 1639: svc.stop [close]
+  line 1646: svc.stop [close]
+  line 1653: svc.stop [close]
+  line 1660: svc.stop [close]
+  line 1667: svc.stop [close]
+  line 1674: svc.stop [close]
+  line 1681: svc.stop [close]
+  line 1688: svc.stop [close]
+  line 1695: svc.stop [close]
+  line 38: runtime.start [connect]
+  line 62: runtime.stop [close]
+  line 1539: svc.stop [close]
+  line 1547: svc.stop [close]
+  line 1555: svc.stop [close]
+  line 1760: event_bus.shutdown [close]
+  line 46: rollback_runtime.stop [close]
+[FILE] backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py
+  line 411: Heartbeat [heartbeat]
+  line 1394: promotion_runtime.start [connect]
+  line 1417: monitoring_runtime.start [connect]
+  line 379: market_snapshot_service.start [connect]
+  line 1559: svc.stop [close]
+  line 1566: svc.stop [close]
+  line 1573: svc.stop [close]
+  line 1580: svc.stop [close]
+  line 1587: svc.stop [close]
+  line 1594: svc.stop [close]
+  line 1601: svc.stop [close]
+  line 1608: svc.stop [close]
+  line 1615: svc.stop [close]
+  line 1622: svc.stop [close]
+  line 1629: svc.stop [close]
+  line 1636: svc.stop [close]
+  line 1643: svc.stop [close]
+  line 1650: svc.stop [close]
+  line 1657: svc.stop [close]
+  line 1664: svc.stop [close]
+  line 1671: svc.stop [close]
+  line 1678: svc.stop [close]
+  line 1685: svc.stop [close]
+  line 1692: svc.stop [close]
+  line 38: runtime.start [connect]
+  line 62: runtime.stop [close]
+  line 1536: svc.stop [close]
+  line 1544: svc.stop [close]
+  line 1552: svc.stop [close]
+  line 1757: event_bus.shutdown [close]
+  line 46: rollback_runtime.stop [close]
+[FILE] backend_v2/core/lifecycle.py
+  line 411: Heartbeat [heartbeat]
+  line 1403: promotion_runtime.start [connect]
+  line 1426: monitoring_runtime.start [connect]
+  line 379: market_snapshot_service.start [connect]
+  line 1575: svc.stop [close]
+  line 1582: svc.stop [close]
+  line 1589: svc.stop [close]
+  line 1596: svc.stop [close]
+  line 1603: svc.stop [close]
+  line 1610: svc.stop [close]
+  line 1617: svc.stop [close]
+  line 1624: svc.stop [close]
+  line 1631: svc.stop [close]
+  line 1638: svc.stop [close]
+  line 1645: svc.stop [close]
+  line 1652: svc.stop [close]
+  line 1659: svc.stop [close]
+  line 1666: svc.stop [close]
+  line 1673: svc.stop [close]
+  line 1680: svc.stop [close]
+  line 1687: svc.stop [close]
+  line 1694: svc.stop [close]
+  line 1701: svc.stop [close]
+  line 1708: svc.stop [close]
+  line 38: runtime.start [connect]
+  line 62: runtime.stop [close]
+  line 1552: svc.stop [close]
+  line 1560: svc.stop [close]
+  line 1568: svc.stop [close]
+  line 1773: event_bus.shutdown [close]
+  line 46: rollback_runtime.stop [close]
+[FILE] backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py
+  line 411: Heartbeat [heartbeat]
+  line 1385: promotion_runtime.start [connect]
+  line 1408: monitoring_runtime.start [connect]
+  line 379: market_snapshot_service.start [connect]
+  line 1550: svc.stop [close]
+  line 1557: svc.stop [close]
+  line 1564: svc.stop [close]
+  line 1571: svc.stop [close]
+  line 1578: svc.stop [close]
+  line 1585: svc.stop [close]
+  line 1592: svc.stop [close]
+  line 1599: svc.stop [close]
+  line 1606: svc.stop [close]
+  line 1613: svc.stop [close]
+  line 1620: svc.stop [close]
+  line 1627: svc.stop [close]
+  line 1634: svc.stop [close]
+  line 1641: svc.stop [close]
+  line 1648: svc.stop [close]
+  line 1655: svc.stop [close]
+  line 1662: svc.stop [close]
+  line 1669: svc.stop [close]
+  line 1676: svc.stop [close]
+  line 1683: svc.stop [close]
+  line 38: runtime.start [connect]
+  line 62: runtime.stop [close]
+  line 1527: svc.stop [close]
+  line 1535: svc.stop [close]
+  line 1543: svc.stop [close]
+  line 1748: event_bus.shutdown [close]
+  line 46: rollback_runtime.stop [close]
+[FILE] backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py
+  line 411: Heartbeat [heartbeat]
+  line 1385: promotion_runtime.start [connect]
+  line 1408: monitoring_runtime.start [connect]
+  line 379: market_snapshot_service.start [connect]
+  line 1550: svc.stop [close]
+  line 1557: svc.stop [close]
+  line 1564: svc.stop [close]
+  line 1571: svc.stop [close]
+  line 1578: svc.stop [close]
+  line 1585: svc.stop [close]
+  line 1592: svc.stop [close]
+  line 1599: svc.stop [close]
+  line 1606: svc.stop [close]
+  line 1613: svc.stop [close]
+  line 1620: svc.stop [close]
+  line 1627: svc.stop [close]
+  line 1634: svc.stop [close]
+  line 1641: svc.stop [close]
+  line 1648: svc.stop [close]
+  line 1655: svc.stop [close]
+  line 1662: svc.stop [close]
+  line 1669: svc.stop [close]
+  line 1676: svc.stop [close]
+  line 1683: svc.stop [close]
+  line 38: runtime.start [connect]
+  line 62: runtime.stop [close]
+  line 1527: svc.stop [close]
+  line 1535: svc.stop [close]
+  line 1543: svc.stop [close]
+  line 1748: event_bus.shutdown [close]
+  line 46: rollback_runtime.stop [close]
+[FILE] backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py
+  line 411: Heartbeat [heartbeat]
+  line 1385: promotion_runtime.start [connect]
+  line 1408: monitoring_runtime.start [connect]
+  line 379: market_snapshot_service.start [connect]
+  line 1550: svc.stop [close]
+  line 1557: svc.stop [close]
+  line 1564: svc.stop [close]
+  line 1571: svc.stop [close]
+  line 1578: svc.stop [close]
+  line 1585: svc.stop [close]
+  line 1592: svc.stop [close]
+  line 1599: svc.stop [close]
+  line 1606: svc.stop [close]
+  line 1613: svc.stop [close]
+  line 1620: svc.stop [close]
+  line 1627: svc.stop [close]
+  line 1634: svc.stop [close]
+  line 1641: svc.stop [close]
+  line 1648: svc.stop [close]
+  line 1655: svc.stop [close]
+  line 1662: svc.stop [close]
+  line 1669: svc.stop [close]
+  line 1676: svc.stop [close]
+  line 1683: svc.stop [close]
+  line 38: runtime.start [connect]
+  line 62: runtime.stop [close]
+  line 1527: svc.stop [close]
+  line 1535: svc.stop [close]
+  line 1543: svc.stop [close]
+  line 1748: event_bus.shutdown [close]
+  line 46: rollback_runtime.stop [close]
+[FILE] backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py
+  line 411: Heartbeat [heartbeat]
+  line 1385: promotion_runtime.start [connect]
+  line 1408: monitoring_runtime.start [connect]
+  line 379: market_snapshot_service.start [connect]
+  line 1550: svc.stop [close]
+  line 1557: svc.stop [close]
+  line 1564: svc.stop [close]
+  line 1571: svc.stop [close]
+  line 1578: svc.stop [close]
+  line 1585: svc.stop [close]
+  line 1592: svc.stop [close]
+  line 1599: svc.stop [close]
+  line 1606: svc.stop [close]
+  line 1613: svc.stop [close]
+  line 1620: svc.stop [close]
+  line 1627: svc.stop [close]
+  line 1634: svc.stop [close]
+  line 1641: svc.stop [close]
+  line 1648: svc.stop [close]
+  line 1655: svc.stop [close]
+  line 1662: svc.stop [close]
+  line 1669: svc.stop [close]
+  line 1676: svc.stop [close]
+  line 1683: svc.stop [close]
+  line 38: runtime.start [connect]
+  line 62: runtime.stop [close]
+  line 1527: svc.stop [close]
+  line 1535: svc.stop [close]
+  line 1543: svc.stop [close]
+  line 1748: event_bus.shutdown [close]
+  line 46: rollback_runtime.stop [close]
+[FILE] backend_v2/core/pipeline_logger.py
+  line 107: event_bus.subscribe [subscribe]
+[FILE] backend_v2/data/feature_store.py
+  line 27: sqlite3.connect [connect]
+  line 32: sqlite3.connect [connect]
+[FILE] backend_v2/debug_market_pipeline.py
+  line 1071: open [connect]
+[FILE] backend_v2/engines/scheduler.py
+  line 90: self._thread.start [connect]
+[FILE] backend_v2/eventbus/bus.py
+  line 82: self.subscriptions.subscribe [subscribe]
+  line 83: self._legacy.subscribe [subscribe]
+  line 86: self.subscriptions.unsubscribe [unsubscribe]
+  line 87: self._legacy.unsubscribe [unsubscribe]
+  line 228: self._legacy.shutdown [close]
+[FILE] backend_v2/eventbus/event_contract_registry.py
+  line 41: open [connect]
+[FILE] backend_v2/eventbus/event_store.py
+  line 47: open [connect]
+  line 49: fh.write [send]
+[FILE] backend_v2/launch.py
+  line 198: thread.start [connect]
+  line 163: webbrowser.open [connect]
+  line 172: app_lifecycle.shutdown [close]
+  line 165: webbrowser.open [connect]
+[FILE] backend_v2/layer0/configuration_validator.py
+  line 30: config_path.open [connect]
+[FILE] backend_v2/layer0/database_monitor.py
+  line 33: sqlite3.connect [connect]
+  line 51: conn.close [close]
+[FILE] backend_v2/layer0_system/archive_manager.py
+  line 41: sqlite3.connect [connect]
+  line 71: sqlite3.connect [connect]
+[FILE] backend_v2/layer0_system/compression_manager.py
+  line 45: f.open [connect]
+  line 45: gzip.open [connect]
+  line 50: gzip.open [connect]
+  line 52: test.read [receive]
+[FILE] backend_v2/layer0_system/database_optimizer.py
+  line 21: sqlite3.connect [connect]
+[FILE] backend_v2/layer0_system/snapshot_manager.py
+  line 56: sqlite3.connect [connect]
+[FILE] backend_v2/layer0_system/storage_lifecycle_manager.py
+  line 243: sqlite3.connect [connect]
+[FILE] backend_v2/layer10_outcomes/outcome_runtime.py
+  line 93: self.bus.subscribe [subscribe]
+  line 98: self.bus.subscribe [subscribe]
+  line 103: self.bus.subscribe [subscribe]
+  line 108: self.bus.subscribe [subscribe]
+  line 114: start [connect]
+[FILE] backend_v2/layer10_outcomes/prediction_lifecycle_manager.py
+  line 59: self.event_bus.subscribe [subscribe]
+[FILE] backend_v2/layer10_outcomes/shadow_report_generator.py
+  line 79: json_path.open [connect]
+  line 82: csv_path.open [connect]
+  line 89: markdown_path.open [connect]
+  line 90: handle.write [send]
+  line 91: handle.write [send]
+  line 92: handle.write [send]
+  line 93: handle.write [send]
+[FILE] backend_v2/layer11_analytics/analytics_manager.py
+  line 109: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer12_patterns/pattern_manager.py
+  line 30: self.bus.subscribe [subscribe]
+  line 31: self.bus.subscribe [subscribe]
+  line 33: self.bus.subscribe [subscribe]
+  line 34: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer13_library/library_runtime.py
+  line 30: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer14_learning/learning_runtime.py
+  line 21: self.bus.subscribe [subscribe]
+  line 22: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer15_governance/dependency_graph.py
+  line 40: open [connect]
+[FILE] backend_v2/layer15_governance/engine_registry.py
+  line 39: open [connect]
+[FILE] backend_v2/layer15_governance/governance_runtime.py
+  line 18: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer16_explainability/explanation_runtime.py
+  line 18: self.bus.subscribe [subscribe]
+  line 19: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer17_strategy/strategy_runtime.py
+  line 18: self.bus.subscribe [subscribe]
+  line 19: self.bus.subscribe [subscribe]
+  line 20: self.bus.subscribe [subscribe]
+  line 21: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer17_strategy/strategy_sandbox_runtime.py
+  line 77: self.bus.subscribe [subscribe]
+  line 78: self.bus.subscribe [subscribe]
+  line 79: self.bus.subscribe [subscribe]
+  line 92: self.start [connect]
+[FILE] backend_v2/layer18_portfolio/portfolio_runtime.py
+  line 21: self.bus.subscribe [subscribe]
+  line 22: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer19_capital/capital_orchestrator.py
+  line 79: event_bus.subscribe [subscribe]
+[FILE] backend_v2/layer19_capital/capital_runtime.py
+  line 16: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer1_market/market_feed.py
+  line 269: self._health_monitor_thread.start [connect]
+  line 374: self.start [connect]
+  line 403: self.stop [close]
+  line 413: self.stop [close]
+  line 414: self.start [connect]
+  line 428: self.subscribe [subscribe]
+  line 241: self.ticker.connect [connect]
+  line 332: self._reconnect_worker_thread.start [connect]
+  line 408: self.start [connect]
+  line 442: self.subscribe [subscribe]
+  line 200: self.ticker.close [close]
+  line 586: self.ticker.subscribe [subscribe]
+  line 633: self.ticker.unsubscribe [unsubscribe]
+[FILE] backend_v2/layer1_market/market_snapshot_service.py
+  line 64: self.start [connect]
+  line 68: self.stop [close]
+[FILE] backend_v2/layer1_market/market_state.py
+  line 615: open [connect]
+[FILE] backend_v2/layer1_market/sub_clean.py
+  line 40: self.event_bus.subscribe [subscribe]
+  line 95: start [connect]
+  line 264: self.disconnect [close]
+  line 156: self.ws_manager.subscribe [subscribe]
+  line 161: self.ws_manager.unsubscribe [unsubscribe]
+  line 91: loop.close [close]
+  line 198: self.ws_manager.subscribe [subscribe]
+  line 224: self._monitor_thread.start [connect]
+[FILE] backend_v2/layer1_market/subscription_manager.py
+  line 50: self.event_bus.subscribe [subscribe]
+  line 277: self.disconnect [close]
+  line 107: loop.close [close]
+  line 137: self.ws_manager.subscribe [subscribe]
+  line 142: self.ws_manager.unsubscribe [unsubscribe]
+  line 294: self._executor.shutdown [close]
+  line 192: self.ws_manager.subscribe [subscribe]
+  line 217: self._monitor_thread.start [connect]
+[FILE] backend_v2/layer1_market/websocket.py
+  line 26: client.send_json [send]
+[FILE] backend_v2/layer20_market_memory/market_memory_runtime.py
+  line 22: self.bus.subscribe [subscribe]
+  line 23: self.bus.subscribe [subscribe]
+  line 24: self.bus.subscribe [subscribe]
+  line 25: self.bus.subscribe [subscribe]
+  line 26: self.bus.subscribe [subscribe]
+  line 27: self.bus.subscribe [subscribe]
+  line 28: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer21_research/research_runtime.py
+  line 17: self.bus.subscribe [subscribe]
+  line 18: self.bus.subscribe [subscribe]
+  line 19: self.bus.subscribe [subscribe]
+  line 20: self.bus.subscribe [subscribe]
+  line 21: self.bus.subscribe [subscribe]
+  line 22: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer22_promotion/production_repository.py
+  line 26: sqlite3.connect [connect]
+  line 141: connection.close [close]
+  line 170: connection.close [close]
+  line 200: connection.close [close]
+[FILE] backend_v2/layer22_promotion/promotion_runtime.py
+  line 26: self._event_bus.subscribe [subscribe]
+[FILE] backend_v2/layer23_monitoring/monitoring_runtime.py
+  line 34: self._event_bus.subscribe [subscribe]
+[FILE] backend_v2/layer2_runtime/heartbeat.py
+  line 83: self.stop [close]
+[FILE] backend_v2/layer2_runtime/runtime_manager.py
+  line 88: self.stop [close]
+  line 89: self.start [connect]
+  line 39: self.heartbeat.start [connect]
+  line 64: self.heartbeat.start [connect]
+  line 74: self.heartbeat.stop [close]
+[FILE] backend_v2/layer2_runtime/scheduler.py
+  line 293: self._thread.start [connect]
+  line 228: self.start [connect]
+[FILE] backend_v2/layer3_optionchain/insights_runtime.py
+  line 25: self._bus.subscribe [subscribe]
+  line 33: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/layer3_optionchain/intraday_runtime.py
+  line 25: self._bus.subscribe [subscribe]
+  line 33: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/layer3_optionchain/option_chain_manager.py
+  line 24: self.event_bus.subscribe [subscribe]
+[FILE] backend_v2/layer4_features/feature_manager.py
+  line 74: self.bus.subscribe [subscribe]
+  line 75: self.bus.subscribe [subscribe]
+  line 76: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer4_features/feature_service.py
+  line 527: connect [connect]
+  line 567: connect [connect]
+  line 594: connect [connect]
+  line 637: connect [connect]
+[FILE] backend_v2/layer5_scanners/scanner_manager.py
+  line 122: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer6_probability/probability_manager.py
+  line 66: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer7_signals/signal_manager.py
+  line 84: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer8_risk/liquidity_filter.py
+  line 77: event_bus.subscribe [subscribe]
+[FILE] backend_v2/layer8_risk/risk_manager.py
+  line 76: self.bus.subscribe [subscribe]
+[FILE] backend_v2/layer9_execution/execution_manager.py
+  line 113: self.bus.subscribe [subscribe]
+  line 114: self.bus.subscribe [subscribe]
+  line 115: self.bus.subscribe [subscribe]
+  line 116: self.bus.subscribe [subscribe]
+  line 117: self.order_status_poller.start [connect]
+[FILE] backend_v2/layer9_execution/order_monitor.py
+  line 79: self._thread.start [connect]
+[FILE] backend_v2/layer9_execution/order_status_poller.py
+  line 79: self._thread.start [connect]
+[FILE] backend_v2/layer9_execution/position_synchronizer.py
+  line 69: self._thread.start [connect]
+[FILE] backend_v2/market_intelligence/breadth_manager.py
+  line 53: self._bus.subscribe [subscribe]
+  line 54: self._bus.subscribe [subscribe]
+  line 55: self._bus.subscribe [subscribe]
+  line 64: self._bus.unsubscribe [unsubscribe]
+  line 65: self._bus.unsubscribe [unsubscribe]
+  line 66: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/market_intelligence/breadth_runtime.py
+  line 47: breadth_manager.shutdown [close]
+[FILE] backend_v2/market_intelligence/composite_manager.py
+  line 50: self._bus.subscribe [subscribe]
+  line 51: self._bus.subscribe [subscribe]
+  line 52: self._bus.subscribe [subscribe]
+  line 60: self._bus.unsubscribe [unsubscribe]
+  line 61: self._bus.unsubscribe [unsubscribe]
+  line 62: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/market_intelligence/composite_runtime.py
+  line 32: composite_manager.shutdown [close]
+[FILE] backend_v2/market_intelligence/heatmap_manager.py
+  line 59: self._bus.subscribe [subscribe]
+  line 60: self._bus.subscribe [subscribe]
+  line 61: self._bus.subscribe [subscribe]
+  line 62: self._bus.subscribe [subscribe]
+  line 63: self._bus.subscribe [subscribe]
+  line 64: self._bus.subscribe [subscribe]
+  line 72: self._bus.unsubscribe [unsubscribe]
+  line 73: self._bus.unsubscribe [unsubscribe]
+  line 74: self._bus.unsubscribe [unsubscribe]
+  line 75: self._bus.unsubscribe [unsubscribe]
+  line 76: self._bus.unsubscribe [unsubscribe]
+  line 77: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/market_intelligence/heatmap_runtime.py
+  line 32: heatmap_manager.shutdown [close]
+[FILE] backend_v2/market_intelligence/industry_ranking_manager.py
+  line 60: self._bus.subscribe [subscribe]
+  line 61: self._bus.subscribe [subscribe]
+  line 62: self._bus.subscribe [subscribe]
+  line 63: self._bus.subscribe [subscribe]
+  line 64: self._bus.subscribe [subscribe]
+  line 72: self._bus.unsubscribe [unsubscribe]
+  line 73: self._bus.unsubscribe [unsubscribe]
+  line 74: self._bus.unsubscribe [unsubscribe]
+  line 75: self._bus.unsubscribe [unsubscribe]
+  line 76: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/market_intelligence/industry_ranking_runtime.py
+  line 32: industry_ranking_manager.shutdown [close]
+[FILE] backend_v2/market_intelligence/market_commentary_manager.py
+  line 55: self._bus.subscribe [subscribe]
+  line 56: self._bus.subscribe [subscribe]
+  line 57: self._bus.subscribe [subscribe]
+  line 58: self._bus.subscribe [subscribe]
+  line 59: self._bus.subscribe [subscribe]
+  line 60: self._bus.subscribe [subscribe]
+  line 61: self._bus.subscribe [subscribe]
+  line 62: self._bus.subscribe [subscribe]
+  line 63: self._bus.subscribe [subscribe]
+  line 71: self._bus.unsubscribe [unsubscribe]
+  line 72: self._bus.unsubscribe [unsubscribe]
+  line 73: self._bus.unsubscribe [unsubscribe]
+  line 74: self._bus.unsubscribe [unsubscribe]
+  line 75: self._bus.unsubscribe [unsubscribe]
+  line 76: self._bus.unsubscribe [unsubscribe]
+  line 77: self._bus.unsubscribe [unsubscribe]
+  line 78: self._bus.unsubscribe [unsubscribe]
+  line 79: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/market_intelligence/market_commentary_runtime.py
+  line 32: market_commentary_manager.shutdown [close]
+[FILE] backend_v2/market_intelligence/market_leaders_manager.py
+  line 48: self._bus.subscribe [subscribe]
+  line 49: self._bus.subscribe [subscribe]
+  line 57: self._bus.unsubscribe [unsubscribe]
+  line 58: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/market_intelligence/market_leaders_runtime.py
+  line 32: market_leaders_manager.shutdown [close]
+[FILE] backend_v2/market_intelligence/money_flow_manager.py
+  line 58: self._bus.subscribe [subscribe]
+  line 59: self._bus.subscribe [subscribe]
+  line 60: self._bus.subscribe [subscribe]
+  line 61: self._bus.subscribe [subscribe]
+  line 69: self._bus.unsubscribe [unsubscribe]
+  line 70: self._bus.unsubscribe [unsubscribe]
+  line 71: self._bus.unsubscribe [unsubscribe]
+  line 72: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/market_intelligence/money_flow_runtime.py
+  line 32: money_flow_manager.shutdown [close]
+[FILE] backend_v2/market_intelligence/regime_manager.py
+  line 43: self._bus.subscribe [subscribe]
+  line 44: self._bus.subscribe [subscribe]
+  line 45: self._bus.subscribe [subscribe]
+  line 53: self._bus.unsubscribe [unsubscribe]
+  line 54: self._bus.unsubscribe [unsubscribe]
+  line 55: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/market_intelligence/regime_runtime.py
+  line 29: regime_manager.shutdown [close]
+[FILE] backend_v2/market_intelligence/relative_strength_manager.py
+  line 59: self._bus.subscribe [subscribe]
+  line 60: self._bus.subscribe [subscribe]
+  line 61: self._bus.subscribe [subscribe]
+  line 62: self._bus.subscribe [subscribe]
+  line 70: self._bus.unsubscribe [unsubscribe]
+  line 71: self._bus.unsubscribe [unsubscribe]
+  line 72: self._bus.unsubscribe [unsubscribe]
+  line 73: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/market_intelligence/relative_strength_runtime.py
+  line 32: relative_strength_manager.shutdown [close]
+[FILE] backend_v2/market_intelligence/sector_index_registry.py
+  line 146: open [connect]
+[FILE] backend_v2/market_intelligence/sector_rotation_manager.py
+  line 75: self._bus.subscribe [subscribe]
+  line 76: self._bus.subscribe [subscribe]
+  line 77: self._bus.subscribe [subscribe]
+  line 78: self._bus.subscribe [subscribe]
+  line 79: self._bus.subscribe [subscribe]
+  line 89: self._bus.unsubscribe [unsubscribe]
+  line 90: self._bus.unsubscribe [unsubscribe]
+  line 91: self._bus.unsubscribe [unsubscribe]
+  line 92: self._bus.unsubscribe [unsubscribe]
+  line 93: self._bus.unsubscribe [unsubscribe]
+  line 116: websocket_manager.subscribe [subscribe]
+[FILE] backend_v2/market_intelligence/sector_rotation_runtime.py
+  line 32: sector_rotation_manager.shutdown [close]
+[FILE] backend_v2/mock_market/market_feed.py
+  line 29: self.stop [close]
+[FILE] backend_v2/services/backtest_orchestrator.py
+  line 32: thread.start [connect]
+[FILE] backend_v2/services/learning_service.py
+  line 153: self._bus.subscribe [subscribe]
+  line 155: self._bus.subscribe [subscribe]
+  line 172: self._bus.unsubscribe [unsubscribe]
+  line 177: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/services/market_intelligence_service.py
+  line 90: self._bus.subscribe [subscribe]
+  line 102: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/services/opportunities_service.py
+  line 136: self._bus.subscribe [subscribe]
+  line 138: self._bus.subscribe [subscribe]
+  line 151: self._bus.unsubscribe [unsubscribe]
+  line 156: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/services/portfolio_service.py
+  line 152: self._bus.subscribe [subscribe]
+  line 154: self._bus.subscribe [subscribe]
+  line 167: self._bus.unsubscribe [unsubscribe]
+  line 172: self._bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/services/replay_runtime.py
+  line 109: self.replay_clock.start [connect]
+  line 34: self.start [connect]
+[FILE] backend_v2/storage/monitoring_repository.py
+  line 25: sqlite3.connect [connect]
+  line 169: connection.close [close]
+  line 201: connection.close [close]
+  line 234: connection.close [close]
+[FILE] backend_v2/storage/order_repository.py
+  line 73: self._storage_path.open [connect]
+  line 62: self._storage_path.open [connect]
+[FILE] backend_v2/storage/prediction_repository.py
+  line 52: self._storage_path.open [connect]
+  line 33: self._storage_path.open [connect]
+[FILE] backend_v2/tests/engines/test_engine_contract.py
+  line 46: eng.start [connect]
+  line 53: eng.start [connect]
+  line 54: eng.stop [close]
+  line 61: eng.start [connect]
+[FILE] backend_v2/tests/engines/test_scheduler.py
+  line 72: s.start [connect]
+  line 73: s.stop [close]
+[FILE] backend_v2/tests/eventbus/test_bus.py
+  line 48: bus.subscribe [subscribe]
+  line 127: bus.subscribe [subscribe]
+  line 156: bus.subscribe [subscribe]
+  line 170: bus.subscribe [subscribe]
+  line 180: legacy_bus.subscribe [subscribe]
+  line 192: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/eventbus/test_event_store.py
+  line 55: open [connect]
+[FILE] backend_v2/tests/eventbus/test_stress_benchmark.py
+  line 111: tracemalloc.start [connect]
+  line 115: tracemalloc.stop [close]
+[FILE] backend_v2/tests/priority6_failure/test_risk_failures.py
+  line 21: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/priority9_cleanup/test_shutdown_cleanup.py
+  line 37: event_bus.subscribe [subscribe]
+  line 95: manager.disconnect [close]
+  line 41: lifecycle_manager.shutdown [close]
+  line 60: first_lifecycle.shutdown [close]
+  line 73: second_lifecycle.shutdown [close]
+[FILE] backend_v2/tests/production/production_pipeline_validator.py
+  line 965: open [connect]
+  line 971: open [connect]
+  line 972: f.write [send]
+  line 973: f.write [send]
+  line 974: f.write [send]
+  line 975: f.write [send]
+  line 976: f.write [send]
+  line 977: f.write [send]
+  line 992: f.write [send]
+  line 993: f.write [send]
+  line 979: f.write [send]
+  line 980: f.write [send]
+  line 991: f.write [send]
+  line 401: connect [connect]
+  line 982: f.write [send]
+  line 984: f.write [send]
+  line 988: f.write [send]
+  line 295: connect [connect]
+  line 986: f.write [send]
+  line 990: f.write [send]
+[FILE] backend_v2/tests/test_application_lifecycle.py
+  line 23: lifecycle.shutdown [close]
+  line 24: lifecycle.shutdown [close]
+[FILE] backend_v2/tests/test_backtest_phase2.py
+  line 46: event_bus.subscribe [subscribe]
+  line 48: runtime.start [connect]
+  line 73: service.start [connect]
+  line 79: service.stop [close]
+[FILE] backend_v2/tests/test_backtest_phase3.py
+  line 53: runtime.start [connect]
+  line 91: sandbox_runtime.start [connect]
+  line 100: replay_runtime.start [connect]
+[FILE] backend_v2/tests/test_bot_log_service.py
+  line 20: thread.start [connect]
+[FILE] backend_v2/tests/test_deterministic_replay.py
+  line 97: event_bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_eventbus_integrity.py
+  line 66: event_bus.subscribe [subscribe]
+  line 242: event_bus.subscribe [subscribe]
+  line 243: event_bus.subscribe [subscribe]
+  line 247: event_bus.unsubscribe [unsubscribe]
+  line 248: event_bus.unsubscribe [unsubscribe]
+  line 190: event_bus.unsubscribe [unsubscribe]
+  line 191: event_bus.unsubscribe [unsubscribe]
+  line 192: event_bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/tests/test_frontend_contracts.py
+  line 73: websocket.receive_json [receive]
+[FILE] backend_v2/tests/test_layer11_analytics.py
+  line 74: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_layer12_patterns.py
+  line 66: bus.subscribe [subscribe]
+  line 103: thread.start [connect]
+[FILE] backend_v2/tests/test_layer13_library.py
+  line 22: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_layer14_learning.py
+  line 40: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_layer16_explainability.py
+  line 77: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_layer17_strategy.py
+  line 86: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_layer18_portfolio.py
+  line 98: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_layer19_capital.py
+  line 97: runtime.start [connect]
+  line 100: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_layer1_runtime.py
+  line 422: bus.subscribe [subscribe]
+  line 458: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_layer20_market_memory.py
+  line 63: runtime.start [connect]
+[FILE] backend_v2/tests/test_layer21_research.py
+  line 64: runtime.start [connect]
+  line 67: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_layer22_promotion.py
+  line 39: runtime.start [connect]
+  line 66: runtime.start [connect]
+[FILE] backend_v2/tests/test_layer23_monitoring.py
+  line 47: runtime.start [connect]
+  line 58: bus.subscribe [subscribe]
+  line 59: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_layer2_runtime.py
+  line 72: manager.start [connect]
+  line 85: manager.stop [close]
+[FILE] backend_v2/tests/test_layer3_optionchain.py
+  line 69: event_bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_layer4_features.py
+  line 130: bus.subscribe [subscribe]
+  line 116: sqlite3.connect [connect]
+[FILE] backend_v2/tests/test_layer5_scanners.py
+  line 54: bus.subscribe [subscribe]
+  line 134: bus.subscribe [subscribe]
+  line 129: manager.start [connect]
+  line 145: manager.stop [close]
+[FILE] backend_v2/tests/test_layer8_execution.py
+  line 64: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_layer8_risk.py
+  line 49: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_learning_replay_and_resilience.py
+  line 17: service.start [connect]
+  line 22: service.stop [close]
+  line 28: service.start [connect]
+  line 41: service.start [connect]
+  line 54: service.start [connect]
+  line 83: service.start [connect]
+  line 94: t.start [connect]
+  line 98: service.stop [close]
+[FILE] backend_v2/tests/test_learning_runtime_e2e.py
+  line 22: service.stop [close]
+  line 23: service.start [connect]
+  line 114: service.start [connect]
+  line 134: service.stop [close]
+  line 136: service.start [connect]
+  line 107: service.start [connect]
+  line 108: service.stop [close]
+  line 126: t.start [connect]
+[FILE] backend_v2/tests/test_learning_runtime_validation.py
+  line 17: service.stop [close]
+  line 30: service.start [connect]
+  line 95: service.start [connect]
+  line 122: service.start [connect]
+  line 126: service.stop [close]
+  line 130: service.start [connect]
+  line 139: service.start [connect]
+  line 165: service.start [connect]
+  line 111: thread.start [connect]
+[FILE] backend_v2/tests/test_mock_market_mode.py
+  line 38: feed.subscribe [subscribe]
+  line 41: feed.unsubscribe [unsubscribe]
+  line 45: feed.disconnect [close]
+[FILE] backend_v2/tests/test_phase2c_b4_learning_dataset_runtime.py
+  line 159: bus.subscribe [subscribe]
+  line 193: bus.subscribe [subscribe]
+  line 240: bus.subscribe [subscribe]
+  line 285: bus.subscribe [subscribe]
+  line 331: bus.subscribe [subscribe]
+  line 349: bus2.subscribe [subscribe]
+  line 382: bus.subscribe [subscribe]
+  line 393: bus2.subscribe [subscribe]
+  line 419: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_phase2c_b5_entry_contract.py
+  line 219: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_pipeline.py
+  line 54: event_bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_pipeline_data_consistency.py
+  line 62: event_bus.subscribe [subscribe]
+  line 250: event_bus.unsubscribe [unsubscribe]
+  line 251: event_bus.unsubscribe [unsubscribe]
+  line 252: event_bus.unsubscribe [unsubscribe]
+  line 253: event_bus.unsubscribe [unsubscribe]
+  line 254: event_bus.unsubscribe [unsubscribe]
+  line 255: event_bus.unsubscribe [unsubscribe]
+[FILE] backend_v2/tests/test_pipeline_trace_debug_route.py
+  line 43: artifact_path.open [connect]
+[FILE] backend_v2/tests/test_production_readiness.py
+  line 55: bus.subscribe [subscribe]
+  line 109: manager.start [connect]
+  line 118: manager.stop [close]
+  line 44: websocket.receive_json [receive]
+[FILE] backend_v2/tests/test_shadow_prediction_validation.py
+  line 16: bus.subscribe [subscribe]
+  line 17: bus.subscribe [subscribe]
+  line 18: bus.subscribe [subscribe]
+[FILE] backend_v2/tests/test_shutdown_lifecycle.py
+  line 61: scheduler.start [connect]
+  line 62: scheduler.stop [close]
+  line 50: lifecycle_manager.shutdown [close]
+[FILE] backend_v2/tests/test_websocket_compatibility.py
+  line 22: websocket.receive_json [receive]
+  line 27: websocket.receive_json [receive]
+[FILE] backend_v2/tools/find_prediction_boundaries.py
+  line 43: open [connect]
+  line 74: read [receive]
+  line 44: fh.read [receive]
+  line 74: open [connect]
+[FILE] backend_v2/tools/live_engine_verification.py
+  line 146: sock.recv [receive]
+  line 168: sock.recv [receive]
+  line 78: response.read [receive]
+  line 113: sock.recv [receive]
+  line 140: sock.close [close]
+[FILE] backend_v2/tools/runtime_diagnostics/runtime_candidate_trace.py
+  line 80: out.open [connect]
+  line 81: f.write [send]
+[FILE] backend_v2/tools/runtime_diagnostics/runtime_environment_snapshot.py
+  line 74: p.open [connect]
+  line 188: open [connect]
+  line 75: f.read [receive]
+[FILE] backend_v2/tools/runtime_diagnostics/runtime_source_verification.py
+  line 69: p.open [connect]
+  line 70: f.read [receive]
+[FILE] backend_v2/tools/runtime_pipeline_diagnostic.py
+  line 776: sqlite3.connect [connect]
+  line 825: conn.close [close]
+  line 78: open [connect]
+  line 79: f.read [receive]
+[FILE] backend_v2/tools/zerodha_auth_audit.py
+  line 278: open [connect]
+[FILE] backend_v2/utils/index_tick_logger.py
+  line 12: LOG_FILE.open [connect]
+  line 13: f.write [send]
+
+================================================================================
+M3-13D — PRIORITY BROKER / DATA TRANSPORT LINEAGE
+================================================================================
+[WARN] No recognized transport imports found inside priority current backend areas.
+[PASS] Lifecycle transport calls exist inside current backend priority areas
+[INFO]   backend_v2/broker/zerodha/circuit_breaker.py:210 -> open [connect]
+[INFO]   backend_v2/broker/zerodha/circuit_breaker.py:220 -> open [connect]
+[INFO]   backend_v2/broker/zerodha/execution_audit.py:80 -> path.open [connect]
+[INFO]   backend_v2/broker/zerodha/execution_audit.py:81 -> fh.write [send]
+[INFO]   backend_v2/broker/zerodha/execution_audit.py:94 -> path.open [connect]
+[INFO]   backend_v2/broker/zerodha/retry_policy.py:193 -> thread.start [connect]
+[INFO]   backend_v2/core/application.py:134 -> runtime_manager.start [connect]
+[INFO]   backend_v2/core/application.py:257 -> bot_log_service.start [connect]
+[INFO]   backend_v2/core/application.py:258 -> engine_trace_recorder.start [connect]
+[INFO]   backend_v2/core/application.py:260 -> current_decision_service.start [connect]
+[INFO]   backend_v2/core/application.py:262 -> dashboard_header_service.start [connect]
+[INFO]   backend_v2/core/application.py:265 -> opportunities_service.start [connect]
+[INFO]   backend_v2/core/application.py:268 -> portfolio_service.start [connect]
+[INFO]   backend_v2/core/application.py:270 -> breadth_runtime.start [connect]
+[INFO]   backend_v2/core/application.py:272 -> regime_runtime.start [connect]
+[INFO]   backend_v2/core/application.py:274 -> composite_runtime.start [connect]
+[INFO]   backend_v2/core/application.py:276 -> sector_rotation_runtime.start [connect]
+[INFO]   backend_v2/core/application.py:278 -> relative_strength_runtime.start [connect]
+[INFO]   backend_v2/core/application.py:280 -> money_flow_runtime.start [connect]
+[INFO]   backend_v2/core/application.py:282 -> industry_ranking_runtime.start [connect]
+[INFO]   backend_v2/core/application.py:284 -> heatmap_runtime.start [connect]
+[INFO]   backend_v2/core/application.py:286 -> market_leaders_runtime.start [connect]
+[INFO]   backend_v2/core/application.py:288 -> market_commentary_runtime.start [connect]
+[INFO]   backend_v2/core/application.py:291 -> market_intelligence_service.start [connect]
+[INFO]   backend_v2/core/application.py:302 -> market_commentary_runtime.stop [close]
+[INFO]   backend_v2/core/application.py:303 -> market_leaders_runtime.stop [close]
+[INFO]   backend_v2/core/application.py:304 -> heatmap_runtime.stop [close]
+[INFO]   backend_v2/core/application.py:305 -> industry_ranking_runtime.stop [close]
+[INFO]   backend_v2/core/application.py:306 -> money_flow_runtime.stop [close]
+[INFO]   backend_v2/core/application.py:307 -> relative_strength_runtime.stop [close]
+[INFO]   backend_v2/core/application.py:308 -> composite_runtime.stop [close]
+[INFO]   backend_v2/core/application.py:309 -> sector_rotation_runtime.stop [close]
+[INFO]   backend_v2/core/application.py:310 -> breadth_runtime.stop [close]
+[INFO]   backend_v2/core/application.py:311 -> regime_runtime.stop [close]
+[INFO]   backend_v2/core/application.py:312 -> market_intelligence_service.stop [close]
+[INFO]   backend_v2/core/application.py:313 -> portfolio_service.stop [close]
+[INFO]   backend_v2/core/application.py:314 -> opportunities_service.stop [close]
+[INFO]   backend_v2/core/application.py:319 -> dashboard_header_service.stop [close]
+[INFO]   backend_v2/core/application.py:320 -> current_decision_service.stop [close]
+[INFO]   backend_v2/core/application.py:321 -> engine_trace_recorder.stop [close]
+[INFO]   backend_v2/core/application.py:322 -> bot_log_service.stop [close]
+[INFO]   backend_v2/core/application.py:323 -> app_lifecycle.shutdown [close]
+[INFO]   backend_v2/core/application.py:297 -> learning_service.start [connect]
+[INFO]   backend_v2/core/application.py:317 -> learning_service.stop [close]
+[INFO]   backend_v2/core/application.py:324 -> lifecycle_manager.shutdown [close]
+[INFO]   backend_v2/core/application_lifecycle.py:36 -> stop [close]
+[INFO]   backend_v2/core/current_decision_service.py:956 -> event_bus.subscribe [subscribe]
+[INFO]   backend_v2/core/current_decision_service.py:1006 -> event_bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/core/engine_trace.py:259 -> event_bus.subscribe [subscribe]
+[INFO]   backend_v2/core/engine_trace.py:267 -> event_bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/core/event_bus.py:67 -> self.shutdown [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:411 -> Heartbeat [heartbeat]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1397 -> promotion_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1420 -> monitoring_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:379 -> market_snapshot_service.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1562 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1569 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1576 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1583 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1590 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1597 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1604 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1611 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1618 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1625 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1632 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1639 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1646 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1653 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1660 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1667 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1674 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1681 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1688 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1695 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:38 -> runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:62 -> runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1539 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1547 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1555 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:1760 -> event_bus.shutdown [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py:46 -> rollback_runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:411 -> Heartbeat [heartbeat]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1397 -> promotion_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1420 -> monitoring_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:379 -> market_snapshot_service.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1562 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1569 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1576 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1583 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1590 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1597 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1604 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1611 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1618 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1625 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1632 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1639 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1646 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1653 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1660 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1667 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1674 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1681 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1688 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1695 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:38 -> runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:62 -> runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1539 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1547 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1555 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:1760 -> event_bus.shutdown [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py:46 -> rollback_runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:411 -> Heartbeat [heartbeat]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1397 -> promotion_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1420 -> monitoring_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:379 -> market_snapshot_service.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1562 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1569 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1576 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1583 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1590 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1597 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1604 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1611 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1618 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1625 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1632 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1639 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1646 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1653 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1660 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1667 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1674 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1681 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1688 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1695 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:38 -> runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:62 -> runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1539 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1547 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1555 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:1760 -> event_bus.shutdown [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py:46 -> rollback_runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:411 -> Heartbeat [heartbeat]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1397 -> promotion_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1420 -> monitoring_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:379 -> market_snapshot_service.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1562 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1569 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1576 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1583 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1590 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1597 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1604 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1611 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1618 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1625 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1632 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1639 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1646 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1653 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1660 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1667 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1674 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1681 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1688 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1695 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:38 -> runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:62 -> runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1539 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1547 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1555 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:1760 -> event_bus.shutdown [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py:46 -> rollback_runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:411 -> Heartbeat [heartbeat]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1397 -> promotion_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1420 -> monitoring_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:379 -> market_snapshot_service.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1562 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1569 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1576 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1583 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1590 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1597 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1604 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1611 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1618 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1625 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1632 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1639 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1646 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1653 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1660 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1667 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1674 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1681 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1688 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1695 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:38 -> runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:62 -> runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1539 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1547 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1555 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:1760 -> event_bus.shutdown [close]
+[INFO]   backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py:46 -> rollback_runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:411 -> Heartbeat [heartbeat]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1394 -> promotion_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1417 -> monitoring_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:379 -> market_snapshot_service.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1559 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1566 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1573 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1580 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1587 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1594 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1601 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1608 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1615 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1622 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1629 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1636 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1643 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1650 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1657 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1664 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1671 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1678 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1685 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1692 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:38 -> runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:62 -> runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1536 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1544 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1552 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:1757 -> event_bus.shutdown [close]
+[INFO]   backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py:46 -> rollback_runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:411 -> Heartbeat [heartbeat]
+[INFO]   backend_v2/core/lifecycle.py:1403 -> promotion_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py:1426 -> monitoring_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py:379 -> market_snapshot_service.start [connect]
+[INFO]   backend_v2/core/lifecycle.py:1575 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1582 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1589 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1596 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1603 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1610 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1617 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1624 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1631 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1638 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1645 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1652 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1659 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1666 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1673 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1680 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1687 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1694 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1701 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1708 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:38 -> runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py:62 -> runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1552 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1560 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1568 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py:1773 -> event_bus.shutdown [close]
+[INFO]   backend_v2/core/lifecycle.py:46 -> rollback_runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:411 -> Heartbeat [heartbeat]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1385 -> promotion_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1408 -> monitoring_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:379 -> market_snapshot_service.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1550 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1557 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1564 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1571 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1578 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1585 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1592 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1599 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1606 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1613 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1620 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1627 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1634 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1641 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1648 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1655 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1662 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1669 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1676 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1683 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:38 -> runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:62 -> runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1527 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1535 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1543 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:1748 -> event_bus.shutdown [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py:46 -> rollback_runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:411 -> Heartbeat [heartbeat]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1385 -> promotion_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1408 -> monitoring_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:379 -> market_snapshot_service.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1550 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1557 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1564 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1571 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1578 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1585 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1592 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1599 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1606 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1613 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1620 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1627 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1634 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1641 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1648 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1655 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1662 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1669 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1676 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1683 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:38 -> runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:62 -> runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1527 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1535 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1543 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:1748 -> event_bus.shutdown [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py:46 -> rollback_runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:411 -> Heartbeat [heartbeat]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1385 -> promotion_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1408 -> monitoring_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:379 -> market_snapshot_service.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1550 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1557 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1564 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1571 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1578 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1585 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1592 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1599 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1606 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1613 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1620 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1627 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1634 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1641 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1648 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1655 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1662 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1669 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1676 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1683 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:38 -> runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:62 -> runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1527 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1535 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1543 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:1748 -> event_bus.shutdown [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py:46 -> rollback_runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:411 -> Heartbeat [heartbeat]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1385 -> promotion_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1408 -> monitoring_runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:379 -> market_snapshot_service.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1550 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1557 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1564 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1571 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1578 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1585 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1592 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1599 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1606 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1613 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1620 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1627 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1634 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1641 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1648 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1655 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1662 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1669 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1676 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1683 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:38 -> runtime.start [connect]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:62 -> runtime.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1527 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1535 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1543 -> svc.stop [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:1748 -> event_bus.shutdown [close]
+[INFO]   backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py:46 -> rollback_runtime.stop [close]
+[INFO]   backend_v2/core/pipeline_logger.py:107 -> event_bus.subscribe [subscribe]
+[INFO]   backend_v2/data/feature_store.py:27 -> sqlite3.connect [connect]
+[INFO]   backend_v2/data/feature_store.py:32 -> sqlite3.connect [connect]
+[INFO]   backend_v2/market_intelligence/breadth_manager.py:53 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/breadth_manager.py:54 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/breadth_manager.py:55 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/breadth_manager.py:64 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/breadth_manager.py:65 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/breadth_manager.py:66 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/breadth_runtime.py:47 -> breadth_manager.shutdown [close]
+[INFO]   backend_v2/market_intelligence/composite_manager.py:50 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/composite_manager.py:51 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/composite_manager.py:52 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/composite_manager.py:60 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/composite_manager.py:61 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/composite_manager.py:62 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/composite_runtime.py:32 -> composite_manager.shutdown [close]
+[INFO]   backend_v2/market_intelligence/heatmap_manager.py:59 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/heatmap_manager.py:60 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/heatmap_manager.py:61 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/heatmap_manager.py:62 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/heatmap_manager.py:63 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/heatmap_manager.py:64 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/heatmap_manager.py:72 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/heatmap_manager.py:73 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/heatmap_manager.py:74 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/heatmap_manager.py:75 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/heatmap_manager.py:76 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/heatmap_manager.py:77 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/heatmap_runtime.py:32 -> heatmap_manager.shutdown [close]
+[INFO]   backend_v2/market_intelligence/industry_ranking_manager.py:60 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/industry_ranking_manager.py:61 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/industry_ranking_manager.py:62 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/industry_ranking_manager.py:63 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/industry_ranking_manager.py:64 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/industry_ranking_manager.py:72 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/industry_ranking_manager.py:73 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/industry_ranking_manager.py:74 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/industry_ranking_manager.py:75 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/industry_ranking_manager.py:76 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/industry_ranking_runtime.py:32 -> industry_ranking_manager.shutdown [close]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:55 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:56 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:57 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:58 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:59 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:60 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:61 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:62 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:63 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:71 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:72 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:73 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:74 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:75 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:76 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:77 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:78 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_manager.py:79 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/market_commentary_runtime.py:32 -> market_commentary_manager.shutdown [close]
+[INFO]   backend_v2/market_intelligence/market_leaders_manager.py:48 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/market_leaders_manager.py:49 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/market_leaders_manager.py:57 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/market_leaders_manager.py:58 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/market_leaders_runtime.py:32 -> market_leaders_manager.shutdown [close]
+[INFO]   backend_v2/market_intelligence/money_flow_manager.py:58 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/money_flow_manager.py:59 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/money_flow_manager.py:60 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/money_flow_manager.py:61 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/money_flow_manager.py:69 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/money_flow_manager.py:70 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/money_flow_manager.py:71 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/money_flow_manager.py:72 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/money_flow_runtime.py:32 -> money_flow_manager.shutdown [close]
+[INFO]   backend_v2/market_intelligence/regime_manager.py:43 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/regime_manager.py:44 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/regime_manager.py:45 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/regime_manager.py:53 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/regime_manager.py:54 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/regime_manager.py:55 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/regime_runtime.py:29 -> regime_manager.shutdown [close]
+[INFO]   backend_v2/market_intelligence/relative_strength_manager.py:59 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/relative_strength_manager.py:60 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/relative_strength_manager.py:61 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/relative_strength_manager.py:62 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/relative_strength_manager.py:70 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/relative_strength_manager.py:71 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/relative_strength_manager.py:72 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/relative_strength_manager.py:73 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/relative_strength_runtime.py:32 -> relative_strength_manager.shutdown [close]
+[INFO]   backend_v2/market_intelligence/sector_index_registry.py:146 -> open [connect]
+[INFO]   backend_v2/market_intelligence/sector_rotation_manager.py:75 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/sector_rotation_manager.py:76 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/sector_rotation_manager.py:77 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/sector_rotation_manager.py:78 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/sector_rotation_manager.py:79 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/sector_rotation_manager.py:89 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/sector_rotation_manager.py:90 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/sector_rotation_manager.py:91 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/sector_rotation_manager.py:92 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/sector_rotation_manager.py:93 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/market_intelligence/sector_rotation_manager.py:116 -> websocket_manager.subscribe [subscribe]
+[INFO]   backend_v2/market_intelligence/sector_rotation_runtime.py:32 -> sector_rotation_manager.shutdown [close]
+[INFO]   backend_v2/services/backtest_orchestrator.py:32 -> thread.start [connect]
+[INFO]   backend_v2/services/learning_service.py:153 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/services/learning_service.py:155 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/services/learning_service.py:172 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/services/learning_service.py:177 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/services/market_intelligence_service.py:90 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/services/market_intelligence_service.py:102 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/services/opportunities_service.py:136 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/services/opportunities_service.py:138 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/services/opportunities_service.py:151 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/services/opportunities_service.py:156 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/services/portfolio_service.py:152 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/services/portfolio_service.py:154 -> self._bus.subscribe [subscribe]
+[INFO]   backend_v2/services/portfolio_service.py:167 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/services/portfolio_service.py:172 -> self._bus.unsubscribe [unsubscribe]
+[INFO]   backend_v2/services/replay_runtime.py:109 -> self.replay_clock.start [connect]
+[INFO]   backend_v2/services/replay_runtime.py:34 -> self.start [connect]
+
+================================================================================
+M3-13D — TRANSPORT COMPATIBILITY MATRIX
+================================================================================
+[PASS] connect: current repository evidence found
+[PASS] send: current repository evidence found
+[PASS] receive: current repository evidence found
+[PASS] close: current repository evidence found
+[PASS] subscribe: current repository evidence found
+[PASS] unsubscribe: current repository evidence found
+[PASS] reconnect: current repository evidence found
+[PASS] heartbeat: current repository evidence found
+
+================================================================================
+M3-13D — BROKER-NEUTRAL TRANSPORT ASSESSMENT
+================================================================================
+[PASS] Current repository evidence supports a reusable transport lifecycle.
+
+================================================================================
+M3-13D — INDSTOCKS COMPATIBILITY DECISION
+================================================================================
+[PASS] Current transport evidence is sufficient for a controlled lifecycle implementation review.
+
+================================================================================
+M3-13D — HISTORICAL SOURCE-DUMP EXCLUSION
+================================================================================
+[PASS] Historical/source-dump artifacts were excluded from current transport compatibility classification
+[PASS] No source-dump transport implementation was treated as current production infrastructure
+
+================================================================================
+M3-13D — PRODUCTION SOURCE IMMUTABILITY
+================================================================================
+[PASS] websocket.py production source unchanged
+
+================================================================================
+M3-13D — FINAL FORENSIC DECISION
+================================================================================
+[RESULT] CLASSIFICATION: COMPATIBLE_TRANSPORT_PROVEN
+[RESULT] COMPATIBILITY: READY_FOR_IMPLEMENTATION_REVIEW
+[PASS] Current transport lifecycle evidence is sufficient for controlled implementation review.
+
+================================================================================
+M3-13D — SAFETY CONCLUSION
+================================================================================
+[PASS] No live WebSocket connection performed
+[PASS] No REST request performed
+[PASS] No authentication performed
+[PASS] No subscription sent
+[PASS] No unsubscribe sent
+[PASS] No order operation performed
+[PASS] No trading activation performed
+[PASS] No production source modified
+[PASS] No Layer 9 source modified
+[PASS] No Zerodha source modified
+
+================================================================================
+M3-13D — TRANSPORT COMPATIBILITY AUDIT SUMMARY
+================================================================================
+UTC: 2026-08-17T08:28:34.625706+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+
+CLASSIFICATION: COMPATIBLE_TRANSPORT_PROVEN
+COMPATIBILITY: READY_FOR_IMPLEMENTATION_REVIEW
+
+CAPABILITY MATRIX
+- connect: FOUND
+- send: FOUND
+- receive: FOUND
+- close: FOUND
+- subscribe: FOUND
+- unsubscribe: FOUND
+- reconnect: FOUND
+- heartbeat: FOUND
+
+SAFETY
+- No live WebSocket connection
+- No REST calls
+- No authentication
+- No subscription
+- No unsubscribe
+- No order execution
+- No trading activation
+- No production source modification
+- No Layer 9 modification
+- No Zerodha modification
+
+TRANSPORT CANDIDATES
+- backend_v2/api/bot_log_service.py :: BotLogService :: capabilities=close,connect
+- backend_v2/api/websocket_compat.py :: IndexWebSocketHandler :: capabilities=close,connect
+- backend_v2/api/websocket_compat.py :: OptionChainWebSocketHandler :: capabilities=close,connect
+- backend_v2/api/websocket_compat.py :: LegacyWebSocketCompatibilityAdapter :: capabilities=close,connect
+- backend_v2/broker/indstocks/websocket.py :: INDstocksWebSocket :: capabilities=connect
+- backend_v2/core/application_lifecycle.py :: ApplicationLifecycle :: capabilities=close
+- backend_v2/core/current_decision_service.py :: CurrentDecisionService :: capabilities=close,connect
+- backend_v2/core/engine_trace.py :: EngineTraceRecorder :: capabilities=close,connect
+- backend_v2/core/event_bus.py :: EventBus :: capabilities=close,subscribe,unsubscribe
+- backend_v2/core/lifecycle.B9_2_14_pre_patch_20260812_185755.py :: LifecycleManager :: capabilities=close
+- backend_v2/core/lifecycle.B9_2_14R_pre_patch_20260812_190021.py :: LifecycleManager :: capabilities=close
+- backend_v2/core/lifecycle.B9_2_14S_pre_patch_20260812_190156.py :: LifecycleManager :: capabilities=close
+- backend_v2/core/lifecycle.B9_2_14T_pre_patch_20260812_190335.py :: LifecycleManager :: capabilities=close
+- backend_v2/core/lifecycle.B9_2_14U_pre_patch_20260812_190516.py :: LifecycleManager :: capabilities=close
+- backend_v2/core/lifecycle.B9_7_1D_backup_20260812_143035.py :: LifecycleManager :: capabilities=close
+- backend_v2/core/lifecycle.py :: LifecycleManager :: capabilities=close
+- backend_v2/core/lifecycle.py.b9_2_1_backup_20260812_115510/lifecycle.py :: LifecycleManager :: capabilities=close
+- backend_v2/core/lifecycle.py.b9_2_2_backup_20260812_115808/lifecycle.py :: LifecycleManager :: capabilities=close
+- backend_v2/core/lifecycle.py.b9_2_4_backup_20260812_120319/lifecycle.py :: LifecycleManager :: capabilities=close
+- backend_v2/core/lifecycle.py.b9_2_backup_20260812_115346/lifecycle.py :: LifecycleManager :: capabilities=close
+- backend_v2/engines/scheduler.py :: Scheduler :: capabilities=close,connect
+- backend_v2/eventbus/bus.py :: EnterpriseEventBus :: capabilities=close,subscribe,unsubscribe
+- backend_v2/eventbus/subscriptions.py :: SubscriptionRegistry :: capabilities=subscribe,unsubscribe
+- backend_v2/layer15_governance/engine_contract.py :: EngineContract :: capabilities=close,connect
+- backend_v2/layer17_strategy/strategy_sandbox_runtime.py :: StrategySandboxRuntime :: capabilities=close,connect
+- backend_v2/layer19_capital/capital_runtime.py :: CapitalRuntime :: capabilities=connect
+- backend_v2/layer1_market/market_feed.py :: WebsocketManager :: capabilities=close,connect,reconnect,subscribe,unsubscribe
+- backend_v2/layer1_market/market_snapshot_service.py :: MarketSnapshotService :: capabilities=close,connect
+- backend_v2/layer1_market/sub_clean.py :: DynamicSubscriptionManager :: capabilities=close,connect
+- backend_v2/layer1_market/subscription_manager.py :: DynamicSubscriptionManager :: capabilities=close,connect
+- backend_v2/layer1_market/websocket.py :: ClientWebsocketManager :: capabilities=none
+- backend_v2/layer20_market_memory/market_memory_runtime.py :: MarketMemoryRuntime :: capabilities=connect
+- backend_v2/layer21_research/research_runtime.py :: ResearchRuntime :: capabilities=connect
+- backend_v2/layer22_promotion/promotion_runtime.py :: PromotionRuntime :: capabilities=connect
+- backend_v2/layer23_monitoring/monitoring_runtime.py :: MonitoringRuntime :: capabilities=connect
+- backend_v2/layer2_runtime/heartbeat.py :: Heartbeat :: capabilities=close,connect
+- backend_v2/layer2_runtime/runtime_manager.py :: RuntimeManager :: capabilities=close,connect
+- backend_v2/layer2_runtime/scheduler.py :: Scheduler :: capabilities=close,connect
+- backend_v2/layer3_optionchain/insights_runtime.py :: InsightsRuntime :: capabilities=close
+- backend_v2/layer3_optionchain/intraday_runtime.py :: IntradayAnalyticsRuntime :: capabilities=close
+- backend_v2/layer5_scanners/scanner_manager.py :: ScannerManager :: capabilities=close,connect
+- backend_v2/layer9_execution/order_monitor.py :: OrderMonitor :: capabilities=close,connect
+- backend_v2/layer9_execution/order_status_poller.py :: OrderStatusPoller :: capabilities=close,connect
+- backend_v2/layer9_execution/position_synchronizer.py :: PositionSynchronizer :: capabilities=close,connect
+- backend_v2/market_intelligence/breadth_manager.py :: BreadthManager :: capabilities=close
+- backend_v2/market_intelligence/breadth_runtime.py :: BreadthRuntime :: capabilities=close,connect
+- backend_v2/market_intelligence/composite_manager.py :: CompositeManager :: capabilities=close
+- backend_v2/market_intelligence/composite_runtime.py :: CompositeRuntime :: capabilities=close,connect
+- backend_v2/market_intelligence/heatmap_manager.py :: HeatmapManager :: capabilities=close
+- backend_v2/market_intelligence/heatmap_runtime.py :: HeatmapRuntime :: capabilities=close,connect
+- backend_v2/market_intelligence/industry_ranking_manager.py :: IndustryRankingManager :: capabilities=close
+- backend_v2/market_intelligence/industry_ranking_runtime.py :: IndustryRankingRuntime :: capabilities=close,connect
+- backend_v2/market_intelligence/market_commentary_manager.py :: MarketCommentaryManager :: capabilities=close
+- backend_v2/market_intelligence/market_commentary_runtime.py :: MarketCommentaryRuntime :: capabilities=close,connect
+- backend_v2/market_intelligence/market_leaders_manager.py :: MarketLeadersManager :: capabilities=close
+- backend_v2/market_intelligence/market_leaders_runtime.py :: MarketLeadersRuntime :: capabilities=close,connect
+- backend_v2/market_intelligence/money_flow_manager.py :: MoneyFlowManager :: capabilities=close
+- backend_v2/market_intelligence/money_flow_runtime.py :: MoneyFlowRuntime :: capabilities=close,connect
+- backend_v2/market_intelligence/regime_manager.py :: RegimeManager :: capabilities=close
+- backend_v2/market_intelligence/regime_runtime.py :: RegimeRuntime :: capabilities=close,connect
+- backend_v2/market_intelligence/relative_strength_manager.py :: RelativeStrengthManager :: capabilities=close
+- backend_v2/market_intelligence/relative_strength_runtime.py :: RelativeStrengthRuntime :: capabilities=close,connect
+- backend_v2/market_intelligence/sector_rotation_manager.py :: SectorRotationManager :: capabilities=close
+- backend_v2/market_intelligence/sector_rotation_runtime.py :: SectorRotationRuntime :: capabilities=close,connect
+- backend_v2/mock_market/market_feed.py :: MockMarketFeed :: capabilities=close,subscribe,unsubscribe
+- backend_v2/services/dashboard_header_service.py :: DashboardHeaderService :: capabilities=close,connect
+- backend_v2/services/learning_service.py :: LearningService :: capabilities=close,connect
+- backend_v2/services/market_intelligence_service.py :: MarketIntelligenceService :: capabilities=close,connect
+- backend_v2/services/opportunities_service.py :: OpportunitiesService :: capabilities=close,connect
+- backend_v2/services/portfolio_service.py :: PortfolioService :: capabilities=close,connect
+- backend_v2/services/replay_runtime.py :: ReplayClock :: capabilities=close,connect
+- backend_v2/services/replay_runtime.py :: HistoricalReplayRuntime :: capabilities=close,connect
+- backend_v2/tests/eventbus/conftest.py :: FakeLegacyBus :: capabilities=close,subscribe,unsubscribe
+- backend_v2/tests/eventbus/test_bus.py :: FailingBus :: capabilities=subscribe,unsubscribe
+- backend_v2/tests/test_application_lifecycle.py :: DummyComponent :: capabilities=close,connect
+- backend_v2/tests/test_application_streaming_startup.py :: DummyRuntimeManager :: capabilities=connect
+- backend_v2/tests/test_compat_adapter.py :: StubScannerManager :: capabilities=close,connect
+- backend_v2/tests/test_layer22_promotion.py :: DummyEventBus :: capabilities=subscribe
+- backend_v2/tests/test_layer23_monitoring.py :: DummyEventBus :: capabilities=subscribe
+- backend_v2/tests/test_monitoring_compat.py :: StubMonitoringRuntime :: capabilities=connect
+- backend_v2/tests/test_scanner_compat.py :: StubScannerManager :: capabilities=close,connect
+- backend_v2/tests/test_scheduler_runtime.py :: FakeService :: capabilities=close
+- backend_v2/tests/test_shutdown_lifecycle.py :: DummyService :: capabilities=close
+- backend_v2/tests/test_shutdown_lifecycle.py :: AsyncDummyService :: capabilities=close
+
+DECISION
+A current transport implementation was proven sufficient for controlled lifecycle implementation review.
+
+DO NOT invent a new transport dependency from this audit.

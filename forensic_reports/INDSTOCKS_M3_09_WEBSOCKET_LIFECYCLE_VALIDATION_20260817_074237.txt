@@ -1,0 +1,192 @@
+================================================================================
+INDSTOCKS M3-09 WEBSOCKET LIFECYCLE / RESILIENCE VALIDATION
+================================================================================
+UTC: 2026-08-17T07:42:37.688957+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+STATUS: PASS
+
+SAFETY
+- No live WebSocket connection
+- No REST calls
+- No authentication
+- No order execution
+- No trading activation
+- No credentials printed
+- No tokens printed
+- No production source modification
+- No Layer 9 modification
+- No Zerodha modification
+
+VALIDATION OUTPUT
+================================================================================
+M3-09 — INDSTOCKS WEBSOCKET LIFECYCLE / RESILIENCE VALIDATION
+================================================================================
+ROOT: C:\Users\Romala\algo_trading_v2
+UTC : 2026-08-17T07:42:37.489956+00:00
+
+================================================================================
+M3-09 — TRADING SAFETY
+================================================================================
+[PASS] INDSTOCKS_TRADING_ENABLED is disabled
+
+================================================================================
+M3-09 — FILE VALIDATION
+================================================================================
+[PASS] Found: backend_v2\broker\indstocks\websocket.py
+[PASS] Found: backend_v2\broker\indstocks\instruments.py
+[PASS] Found: backend_v2\broker\indstocks\client.py
+
+================================================================================
+M3-09 — AST VALIDATION
+================================================================================
+[PASS] AST valid: backend_v2\broker\indstocks\websocket.py
+[PASS] AST valid: backend_v2\broker\indstocks\instruments.py
+[PASS] AST valid: backend_v2\broker\indstocks\client.py
+
+================================================================================
+M3-09 — PRODUCTION WEBSOCKET CONTRACT
+================================================================================
+[PASS] Price WebSocket endpoint/host preserved
+[PASS] Order-update WebSocket endpoint/path absent
+[PASS] INDstocksWebSocket class found
+[PASS] connect_price_feed() exists
+[PASS] parse_price_message() exists
+[PASS] connect_order_updates() absent
+
+================================================================================
+M3-09 — METHOD OWNERSHIP
+================================================================================
+[PASS] connect_price_feed() directly belongs to INDstocksWebSocket
+[PASS] parse_price_message() directly belongs to INDstocksWebSocket
+[PASS] No order-update method owned by INDstocksWebSocket
+
+================================================================================
+M3-09 — SOURCE SAFETY
+================================================================================
+[PASS] No POST/PUT/PATCH/DELETE HTTP operations found
+[PASS] No trading methods found
+[PASS] AST contains no HTTP write calls
+
+================================================================================
+M3-09 — LIFECYCLE CAPABILITY DISCOVERY
+================================================================================
+[INFO] Direct class methods: connect_price_feed, parse_price_message
+[PASS] Lifecycle capability discovered: connect_price_feed
+[WARN] Lifecycle capability not currently implemented/discovered: disconnect_or_close
+[WARN] Lifecycle capability not currently implemented/discovered: subscribe
+[WARN] Lifecycle capability not currently implemented/discovered: unsubscribe
+[WARN] Lifecycle capability not currently implemented/discovered: receive_loop
+[WARN] Lifecycle capability not currently implemented/discovered: reconnect
+[WARN] Lifecycle capability not currently implemented/discovered: heartbeat
+[PASS] Lifecycle capabilities were discovered without inventing missing production behavior
+
+================================================================================
+M3-09 — CONNECT_PRICE_FEED STATIC INSPECTION
+================================================================================
+[PASS] connect_price_feed() source segment obtained
+[PASS] connect_price_feed() is price-feed scoped
+[INFO] Price WebSocket host may be stored in an instance/class attribute rather than directly inside connect_price_feed()
+[INFO] Call references inside connect_price_feed():
+[INFO]   - NotImplementedError
+[PASS] connect_price_feed() inspected without executing it
+
+================================================================================
+M3-09 — SUBSCRIPTION / MODE CONTRACT
+================================================================================
+[WARN] subscribe contract not directly present in connect_price_feed()
+[WARN] unsubscribe contract not directly present in connect_price_feed()
+[WARN] LTP mode not directly referenced by connect_price_feed()
+[INFO] Quote mode not directly referenced by connect_price_feed(); parser support will be validated separately
+
+================================================================================
+M3-09 — RESILIENCE CONTRACT DISCOVERY
+================================================================================
+[WARN] No explicit reconnect/heartbeat/backoff/close resilience logic discovered in connect_price_feed()
+[INFO] This is an observation only. M3-09 will not modify production code.
+
+================================================================================
+M3-09 — MODULE IMPORT
+================================================================================
+[PASS] INDstocksWebSocket imported successfully
+
+================================================================================
+M3-09 — SAFE PARSER INSTANCE
+================================================================================
+[INFO] Constructor signature: ()
+[PASS] INDstocksWebSocket constructed
+[PASS] parse_price_message() callable
+[PASS] connect_price_feed() deliberately not executed
+
+================================================================================
+M3-09 — PARSER REGRESSION VALIDATION
+================================================================================
+[PASS] Double-encoded LTP frame parsed
+[PASS] LTP instrument preserved
+[PASS] LTP value preserved/normalized
+[PASS] Double-encoded quote frame parsed
+[PASS] Bytes frame parsed
+[PASS] Single JSON object parsed
+[PASS] Already-decoded dict accepted
+[INFO] Safe mock payload digest: facec981eb8e00fd
+
+================================================================================
+M3-09 — INVALID / HEARTBEAT FRAME HANDLING
+================================================================================
+[PASS] Malformed/scalar/heartbeat frames rejected safely
+[PASS] Missing-data frame rejected safely
+
+================================================================================
+M3-09 — NETWORK / EXECUTION SAFETY
+================================================================================
+[PASS] No live WebSocket connection performed
+[PASS] No REST request performed
+[PASS] No authentication performed
+[PASS] No subscription sent to live service
+[PASS] No unsubscribe sent to live service
+[PASS] No reconnect loop started
+[PASS] No order operation performed
+
+================================================================================
+M3-09 — LIFECYCLE FORENSIC CONCLUSION
+================================================================================
+[INFO] Lifecycle capabilities currently discovered: connect_price_feed
+[INFO] Lifecycle capabilities not currently discovered: disconnect_or_close, subscribe, unsubscribe, receive_loop, reconnect, heartbeat
+[WARN] Explicit unsubscribe behavior was not discovered. Do NOT patch automatically; treat as an M3-09 finding.
+[WARN] Explicit disconnect/close lifecycle behavior was not discovered.
+[WARN] Explicit reconnect lifecycle behavior was not discovered.
+[WARN] Explicit heartbeat lifecycle behavior was not discovered.
+[WARN] No explicit resilience implementation was discovered.
+[PASS] M3-09 completed as forensic validation; missing lifecycle capabilities remain findings rather than invented requirements
+
+================================================================================
+M3-09 WEBSOCKET LIFECYCLE VALIDATION PASS
+================================================================================
+[PASS] Production WebSocket module imports successfully
+[PASS] Price-feed endpoint preserved
+[PASS] Order-update endpoint remains absent
+[PASS] Parser regression remains PASS
+[PASS] Lifecycle capabilities inspected
+[PASS] Resilience capabilities inspected
+[PASS] No live network activity performed
+[PASS] No production source modified
+
+[REPORT] C:\Users\Romala\algo_trading_v2\forensic_reports\INDSTOCKS_M3_09_WEBSOCKET_LIFECYCLE_VALIDATION_20260817_074237.txt
+
+STATUS: PASS
+
+IMPORTANT:
+Warnings are forensic lifecycle findings.
+Do not automatically patch warning items.
+
+STOP.
+Do not connect live WebSocket yet.
+Do not enable IndStocks trading.
+Do not modify Layer 9.
+Do not modify Zerodha.
+Do not start M4.
+Do not commit yet.
+
+LIVE VALIDATION
+NOT PERFORMED.
+
+END OF REPORT

@@ -1,0 +1,882 @@
+{
+  "script": "M3_48R10A25_INDSTOCKS_INSTRUMENTS_FIELD_SEMANTIC_AND_TYPE_DISCOVERY",
+  "timestamp": "2026-08-20T14:14:56.938243",
+  "configuration": {
+    "token_configured": true,
+    "token_length": 264,
+    "instruments_url": "https://api.indstocks.com/market/instruments",
+    "auth_header": "Authorization",
+    "auth_prefix": "",
+    "source": "fno",
+    "request_url": "https://api.indstocks.com/market/instruments?source=fno"
+  },
+  "response": {
+    "http_status": 200,
+    "content_type": "text/csv",
+    "payload_bytes": 10471029,
+    "redirect_count": 0
+  },
+  "csv_contract": {
+    "expected_columns": [
+      "EXCH",
+      "SEGMENT",
+      "SECURITY_ID",
+      "INSTRUMENT_NAME",
+      "EXPIRY_CODE",
+      "TRADING_SYMBOL",
+      "LOT_UNITS",
+      "CUSTOM_SYMBOL",
+      "EXPIRY_DATE",
+      "STRIKE_PRICE",
+      "OPTION_TYPE",
+      "TICK_SIZE",
+      "EXPIRY_FLAG",
+      "SEM_EXCH_INSTRUMENT_TYPE",
+      "SERIES",
+      "SYMBOL_NAME"
+    ],
+    "column_count": 16,
+    "field_analysis": {
+      "EXCH": {
+        "observed_classifications": {
+          "string": 2000
+        },
+        "blank_count": 0,
+        "sample_count": 2000,
+        "unique_sample_count": 2,
+        "sample_values": [
+          "NSE",
+          "BSE"
+        ],
+        "max_length": 3
+      },
+      "SEGMENT": {
+        "observed_classifications": {
+          "string": 2000
+        },
+        "blank_count": 0,
+        "sample_count": 2000,
+        "unique_sample_count": 1,
+        "sample_values": [
+          "D"
+        ],
+        "max_length": 1
+      },
+      "SECURITY_ID": {
+        "observed_classifications": {
+          "integer": 2000
+        },
+        "blank_count": 0,
+        "sample_count": 2000,
+        "unique_sample_count": 2000,
+        "sample_values": [
+          "117451",
+          "143468",
+          "103016",
+          "58896",
+          "134139",
+          "112537",
+          "77827",
+          "81350",
+          "74046",
+          "93137"
+        ],
+        "max_length": 6
+      },
+      "INSTRUMENT_NAME": {
+        "observed_classifications": {
+          "string": 2000
+        },
+        "blank_count": 0,
+        "sample_count": 2000,
+        "unique_sample_count": 3,
+        "sample_values": [
+          "OPTSTK",
+          "OPTIDX",
+          "FUTSTK"
+        ],
+        "max_length": 6
+      },
+      "EXPIRY_CODE": {
+        "observed_classifications": {
+          "string": 2000
+        },
+        "blank_count": 0,
+        "sample_count": 2000,
+        "unique_sample_count": 15,
+        "sample_values": [
+          "27 Oct 2026",
+          "25 Aug 2026",
+          "29 Sep 2026",
+          "29 Oct 2026",
+          "17 Sep 2026",
+          "24 Sep 2026",
+          "08 Sep 2026",
+          "27 Aug 2026",
+          "22 Sep 2026",
+          "15 Sep 2026"
+        ],
+        "max_length": 11
+      },
+      "TRADING_SYMBOL": {
+        "observed_classifications": {
+          "string": 2000
+        },
+        "blank_count": 0,
+        "sample_count": 2000,
+        "unique_sample_count": 1999,
+        "sample_values": [
+          "VBL-Oct2026-360-CE",
+          "RECLTD-Aug2026-315-PE",
+          "PNB-Oct2026-98-CE",
+          "CDSL-Aug2026-1840-CE",
+          "OIL-Aug2026-335-PE",
+          "ICICIPRULI-Sep2026-340-PE",
+          "HAVELLS-Oct2026-1600-CE",
+          "ADANIPORTS-Sep2026-1560-CE",
+          "NIFTY-Sep2026-23800-PE",
+          "MARUTI-Oct2026-12800-PE"
+        ],
+        "max_length": 28
+      },
+      "LOT_UNITS": {
+        "observed_classifications": {
+          "integer": 2000
+        },
+        "blank_count": 0,
+        "sample_count": 2000,
+        "unique_sample_count": 105,
+        "sample_values": [
+          "1275",
+          "1575",
+          "8000",
+          "475",
+          "1400",
+          "925",
+          "500",
+          "65",
+          "50",
+          "1350"
+        ],
+        "max_length": 5
+      },
+      "CUSTOM_SYMBOL": {
+        "observed_classifications": {
+          "string": 2000
+        },
+        "blank_count": 0,
+        "sample_count": 2000,
+        "unique_sample_count": 2000,
+        "sample_values": [
+          "VBL 27 OCT 360 CE",
+          "RECLTD 25 AUG 315 PE",
+          "PNB 27 OCT 98 CE",
+          "CDSL 25 AUG 1840 CE",
+          "OIL 25 AUG 335 PE",
+          "ICICIPRULI 29 SEP 340 PE",
+          "HAVELLS 27 OCT 1600 CE",
+          "ADANIPORTS 29 SEP 1560 CE",
+          "NIFTY 29 SEP 23800 PE",
+          "MARUTI 27 OCT 12800 PE"
+        ],
+        "max_length": 27
+      },
+      "EXPIRY_DATE": {
+        "observed_classifications": {
+          "string": 2000
+        },
+        "blank_count": 0,
+        "sample_count": 2000,
+        "unique_sample_count": 15,
+        "sample_values": [
+          "10/27/2026 14:00",
+          "08/25/2026 14:00",
+          "09/29/2026 14:00",
+          "10/29/2026 14:00",
+          "09/17/2026 14:00",
+          "09/24/2026 14:00",
+          "09/08/2026 14:00",
+          "08/27/2026 14:00",
+          "09/22/2026 14:00",
+          "09/15/2026 14:00"
+        ],
+        "max_length": 16
+      },
+      "STRIKE_PRICE": {
+        "observed_classifications": {
+          "numeric": 2000
+        },
+        "blank_count": 0,
+        "sample_count": 2000,
+        "unique_sample_count": 833,
+        "sample_values": [
+          "360.00000",
+          "315.00000",
+          "98.00000",
+          "1840.00000",
+          "335.00000",
+          "340.00000",
+          "1600.00000",
+          "1560.00000",
+          "23800.00000",
+          "12800.00000"
+        ],
+        "max_length": 12
+      },
+      "OPTION_TYPE": {
+        "observed_classifications": {
+          "string": 2000
+        },
+        "blank_count": 0,
+        "sample_count": 2000,
+        "unique_sample_count": 3,
+        "sample_values": [
+          "CE",
+          "PE",
+          "XX"
+        ],
+        "max_length": 2
+      },
+      "TICK_SIZE": {
+        "observed_classifications": {
+          "integer": 2000
+        },
+        "blank_count": 0,
+        "sample_count": 2000,
+        "unique_sample_count": 4,
+        "sample_values": [
+          "5",
+          "1",
+          "10",
+          "100"
+        ],
+        "max_length": 3
+      },
+      "EXPIRY_FLAG": {
+        "observed_classifications": {
+          "string": 2000
+        },
+        "blank_count": 0,
+        "sample_count": 2000,
+        "unique_sample_count": 3,
+        "sample_values": [
+          "M",
+          "W",
+          "Q"
+        ],
+        "max_length": 1
+      },
+      "SEM_EXCH_INSTRUMENT_TYPE": {
+        "observed_classifications": {
+          "string": 2000
+        },
+        "blank_count": 0,
+        "sample_count": 2000,
+        "unique_sample_count": 3,
+        "sample_values": [
+          "OPTSTK",
+          "OPTIDX",
+          "FUTSTK"
+        ],
+        "max_length": 6
+      },
+      "SERIES": {
+        "observed_classifications": {
+          "blank": 2000
+        },
+        "blank_count": 2000,
+        "sample_count": 2000,
+        "unique_sample_count": 0,
+        "sample_values": [],
+        "max_length": 0
+      },
+      "SYMBOL_NAME": {
+        "observed_classifications": {
+          "blank": 1886,
+          "string": 114
+        },
+        "blank_count": 1886,
+        "sample_count": 2000,
+        "unique_sample_count": 3,
+        "sample_values": [
+          "BSXOPT",
+          "BKXOPT",
+          "BITOPT"
+        ],
+        "max_length": 6
+      }
+    }
+  },
+  "safety": {
+    "max_http_requests": 2,
+    "actual_http_requests": 2,
+    "http_method": "GET",
+    "redirects_enabled": false,
+    "websocket_enabled": false,
+    "subscriptions_enabled": false,
+    "orders_enabled": false,
+    "layer1_import_enabled": false,
+    "layer9_import_enabled": false,
+    "production_source_modification": false
+  },
+  "integrity": {
+    "before": {
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c26",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833ae",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e9",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "42b27b36154c2ab7",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "32db2326442087b5",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd5"
+    },
+    "after": {
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c26",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833ae",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e9",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "42b27b36154c2ab7",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "32db2326442087b5",
+      "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd5"
+    },
+    "unchanged": true
+  },
+  "summary": {
+    "passes": 83,
+    "warnings": 2,
+    "failures": 0
+  },
+  "results": [
+    {
+      "status": "INFO",
+      "message": "PROJECT_ROOT: C:\\Users\\Romala\\algo_trading_v2"
+    },
+    {
+      "status": "INFO",
+      "message": "BACKEND_ROOT: C:\\Users\\Romala\\algo_trading_v2\\backend_v2"
+    },
+    {
+      "status": "INFO",
+      "message": "Checking required path: C:\\Users\\Romala\\algo_trading_v2"
+    },
+    {
+      "status": "PASS",
+      "message": "Required path found: C:\\Users\\Romala\\algo_trading_v2"
+    },
+    {
+      "status": "INFO",
+      "message": "Checking required path: C:\\Users\\Romala\\algo_trading_v2\\backend_v2"
+    },
+    {
+      "status": "PASS",
+      "message": "Required path found: C:\\Users\\Romala\\algo_trading_v2\\backend_v2"
+    },
+    {
+      "status": "INFO",
+      "message": "Checking required path: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker"
+    },
+    {
+      "status": "PASS",
+      "message": "Required path found: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker"
+    },
+    {
+      "status": "INFO",
+      "message": "Checking required path: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks"
+    },
+    {
+      "status": "PASS",
+      "message": "Required path found: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks"
+    },
+    {
+      "status": "INFO",
+      "message": "Checking required path: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market"
+    },
+    {
+      "status": "PASS",
+      "message": "Required path found: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market"
+    },
+    {
+      "status": "INFO",
+      "message": "Checking required path: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution"
+    },
+    {
+      "status": "PASS",
+      "message": "Required path found: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution"
+    },
+    {
+      "status": "PASS",
+      "message": "Production source modification disabled by script design"
+    },
+    {
+      "status": "PASS",
+      "message": "Layer 1 import disabled by script design"
+    },
+    {
+      "status": "PASS",
+      "message": "Layer 9 execution import disabled by script design"
+    },
+    {
+      "status": "PASS",
+      "message": "WebSocket operations disabled by script design"
+    },
+    {
+      "status": "PASS",
+      "message": "Subscription operations disabled by script design"
+    },
+    {
+      "status": "PASS",
+      "message": "Order operations disabled by script design"
+    },
+    {
+      "status": "PASS",
+      "message": "HTTP redirects disabled by script design"
+    },
+    {
+      "status": "PASS",
+      "message": "HTTP method restricted to GET"
+    },
+    {
+      "status": "INFO",
+      "message": "Maximum HTTP requests: 2"
+    },
+    {
+      "status": "INFO",
+      "message": "HTTP method allowed: GET"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py = 16f624489e190c26"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: __init__.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py = f5af0728f59833ae"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: market_feed.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py = 49633536a527a6e9"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: market_state.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py = b746089e549e3f6b"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: tick_normalizer.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha = 42b27b36154c2ab7"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: zerodha"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution = 32db2326442087b5"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: layer9_execution"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py = f9afb837d445ddd5"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: config.py"
+    },
+    {
+      "status": "PASS",
+      "message": "INDstocks configuration boundary imported successfully"
+    },
+    {
+      "status": "PASS",
+      "message": "Access token dynamically discovered through IndstocksConfig.access_token"
+    },
+    {
+      "status": "INFO",
+      "message": "Token metadata: configured=True, length=264"
+    },
+    {
+      "status": "PASS",
+      "message": "INDstocks instruments endpoint dynamically discovered"
+    },
+    {
+      "status": "INFO",
+      "message": "Endpoint: https://api.indstocks.com/market/instruments"
+    },
+    {
+      "status": "PASS",
+      "message": "Authentication header dynamically discovered"
+    },
+    {
+      "status": "INFO",
+      "message": "Authentication header: Authorization"
+    },
+    {
+      "status": "INFO",
+      "message": "Authentication prefix: <empty>"
+    },
+    {
+      "status": "PASS",
+      "message": "INDstocks source dynamically discovered"
+    },
+    {
+      "status": "INFO",
+      "message": "Configured source: fno"
+    },
+    {
+      "status": "INFO",
+      "message": "Verification endpoint: https://api.indstocks.com/market/instruments?source=fno"
+    },
+    {
+      "status": "INFO",
+      "message": "Timeout: 30 seconds"
+    },
+    {
+      "status": "INFO",
+      "message": "Redirects: disabled"
+    },
+    {
+      "status": "INFO",
+      "message": "WebSocket: disabled"
+    },
+    {
+      "status": "INFO",
+      "message": "Subscriptions: disabled"
+    },
+    {
+      "status": "INFO",
+      "message": "Orders: disabled"
+    },
+    {
+      "status": "INFO",
+      "message": "HTTP method: GET"
+    },
+    {
+      "status": "INFO",
+      "message": "Maximum HTTP requests: 2"
+    },
+    {
+      "status": "INFO",
+      "message": "Executing authenticated request 1/2"
+    },
+    {
+      "status": "INFO",
+      "message": "Attempt 1 HTTP status: 200"
+    },
+    {
+      "status": "INFO",
+      "message": "Attempt 1 Content-Type: text/csv"
+    },
+    {
+      "status": "INFO",
+      "message": "Attempt 1 Payload bytes: 10471029"
+    },
+    {
+      "status": "PASS",
+      "message": "Attempt 1 followed no HTTP redirects"
+    },
+    {
+      "status": "PASS",
+      "message": "Attempt 1 returned HTTP 200"
+    },
+    {
+      "status": "INFO",
+      "message": "Executing authenticated request 2/2"
+    },
+    {
+      "status": "INFO",
+      "message": "Attempt 2 HTTP status: 200"
+    },
+    {
+      "status": "INFO",
+      "message": "Attempt 2 Content-Type: text/csv"
+    },
+    {
+      "status": "INFO",
+      "message": "Attempt 2 Payload bytes: 10471029"
+    },
+    {
+      "status": "PASS",
+      "message": "Attempt 2 followed no HTTP redirects"
+    },
+    {
+      "status": "PASS",
+      "message": "Attempt 2 returned HTTP 200"
+    },
+    {
+      "status": "PASS",
+      "message": "Maximum HTTP request safety limit respected"
+    },
+    {
+      "status": "INFO",
+      "message": "HTTP requests executed safely: 2"
+    },
+    {
+      "status": "PASS",
+      "message": "No WebSocket operation executed"
+    },
+    {
+      "status": "PASS",
+      "message": "No subscription operation executed"
+    },
+    {
+      "status": "PASS",
+      "message": "No order operation executed"
+    },
+    {
+      "status": "PASS",
+      "message": "Layer 1 production runtime was not imported"
+    },
+    {
+      "status": "PASS",
+      "message": "Layer 9 execution runtime was not imported"
+    },
+    {
+      "status": "PASS",
+      "message": "CSV header exactly matches confirmed M3_47 16-column contract"
+    },
+    {
+      "status": "PASS",
+      "message": "CSV diagnostic sample discovered: 2000 rows"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: EXCH"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: SEGMENT"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: SECURITY_ID"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: INSTRUMENT_NAME"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: EXPIRY_CODE"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: TRADING_SYMBOL"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: LOT_UNITS"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: CUSTOM_SYMBOL"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: EXPIRY_DATE"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: STRIKE_PRICE"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: OPTION_TYPE"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: TICK_SIZE"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: EXPIRY_FLAG"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: SEM_EXCH_INSTRUMENT_TYPE"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: SERIES"
+    },
+    {
+      "status": "PASS",
+      "message": "Field analyzed: SYMBOL_NAME"
+    },
+    {
+      "status": "PASS",
+      "message": "Categorical/sample contract observed for EXCH"
+    },
+    {
+      "status": "PASS",
+      "message": "Categorical/sample contract observed for SEGMENT"
+    },
+    {
+      "status": "PASS",
+      "message": "Categorical/sample contract observed for INSTRUMENT_NAME"
+    },
+    {
+      "status": "PASS",
+      "message": "Categorical/sample contract observed for TRADING_SYMBOL"
+    },
+    {
+      "status": "PASS",
+      "message": "Categorical/sample contract observed for CUSTOM_SYMBOL"
+    },
+    {
+      "status": "PASS",
+      "message": "Categorical/sample contract observed for OPTION_TYPE"
+    },
+    {
+      "status": "PASS",
+      "message": "Categorical/sample contract observed for EXPIRY_FLAG"
+    },
+    {
+      "status": "PASS",
+      "message": "Categorical/sample contract observed for SEM_EXCH_INSTRUMENT_TYPE"
+    },
+    {
+      "status": "PASS",
+      "message": "Categorical/sample contract observed for SERIES"
+    },
+    {
+      "status": "PASS",
+      "message": "Categorical/sample contract observed for SYMBOL_NAME"
+    },
+    {
+      "status": "PASS",
+      "message": "Numeric representation observed for SECURITY_ID"
+    },
+    {
+      "status": "PASS",
+      "message": "Numeric representation observed for LOT_UNITS"
+    },
+    {
+      "status": "PASS",
+      "message": "Numeric representation observed for STRIKE_PRICE"
+    },
+    {
+      "status": "PASS",
+      "message": "Numeric representation observed for TICK_SIZE"
+    },
+    {
+      "status": "WARN",
+      "message": "Date representation requires further semantic confirmation for EXPIRY_DATE"
+    },
+    {
+      "status": "WARN",
+      "message": "Date representation requires further semantic confirmation for EXPIRY_CODE"
+    },
+    {
+      "status": "INFO",
+      "message": "No leading-zero SECURITY_ID observed in diagnostic sample"
+    },
+    {
+      "status": "PASS",
+      "message": "No leading/trailing whitespace observed in diagnostic sample"
+    },
+    {
+      "status": "INFO",
+      "message": "Blank values observed in fields: [('SERIES', 2000), ('SYMBOL_NAME', 1886)]"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py = 16f624489e190c26"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: __init__.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py = f5af0728f59833ae"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: market_feed.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py = 49633536a527a6e9"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: market_state.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py = b746089e549e3f6b"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: tick_normalizer.py"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha = 42b27b36154c2ab7"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: zerodha"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution = 32db2326442087b5"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: layer9_execution"
+    },
+    {
+      "status": "INFO",
+      "message": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py = f9afb837d445ddd5"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path snapshot captured: config.py"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path unchanged: __init__.py"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path unchanged: market_feed.py"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path unchanged: market_state.py"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path unchanged: tick_normalizer.py"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path unchanged: zerodha"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path unchanged: layer9_execution"
+    },
+    {
+      "status": "PASS",
+      "message": "Protected path unchanged: config.py"
+    }
+  ]
+}

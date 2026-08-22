@@ -1,0 +1,172 @@
+
+================================================================================
+M3-14 — INDSTOCKS MARKET-DATA ADAPTER IMPLEMENTATION
+================================================================================
+UTC: 2026-08-17T08:39:16.829270+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+MODE: CONTROLLED PRODUCTION IMPLEMENTATION
+
+================================================================================
+M3-14 — IMPLEMENTATION SAFETY
+================================================================================
+[PASS] INDSTOCKS_TRADING_ENABLED is disabled
+[PASS] No live WebSocket will be opened by M3-14
+[PASS] No REST request will be performed by M3-14
+[PASS] No authentication will be performed by M3-14
+[PASS] No subscription will be performed by M3-14
+[PASS] No order operation will be performed by M3-14
+
+================================================================================
+M3-14 — PRE-IMPLEMENTATION SOURCE VALIDATION
+================================================================================
+[PASS] websocket.py AST valid
+[INFO] websocket.py SHA256 prefix: c64cb0f4bd10b891
+[PASS] indstocks_adapter.py AST valid
+[INFO] indstocks_adapter.py SHA256 prefix: 17b2c0991ec05e32
+[PASS] market_feed.py AST valid
+[INFO] market_feed.py SHA256 prefix: f5af0728f59833ae
+[PASS] tick_normalizer.py AST valid
+[INFO] tick_normalizer.py SHA256 prefix: b746089e549e3f6b
+[PASS] event_bus.py AST valid
+[INFO] event_bus.py SHA256 prefix: b1b01adaf5908bdd
+[PASS] registry.py AST valid
+[INFO] registry.py SHA256 prefix: 508e448377920e4d
+
+================================================================================
+M3-14 — WEBSOCKET TRANSPORT DEPENDENCY VALIDATION
+================================================================================
+[PASS] Existing websocket transport dependency is importable
+[PASS] websocket.create_connection() available
+
+================================================================================
+M3-14 — PRODUCTION BACKUP
+================================================================================
+[PASS] websocket.py backup created: C:\Users\Romala\algo_trading_v2\forensic_backups\websocket.py.pre_m3_14_20260817_083916.bak
+
+================================================================================
+M3-14 — IMPLEMENT INDSTOCKS PRICE WEBSOCKET
+================================================================================
+[PASS] INDstocks price WebSocket lifecycle implemented.
+[PASS] Price endpoint preserved.
+[PASS] Order-update WebSocket lifecycle not implemented.
+[PASS] Existing parse_price_message() contract preserved.
+
+================================================================================
+M3-14 — IMPLEMENT BROKER-NEUTRAL MARKET-DATA ADAPTER
+================================================================================
+[PASS] BrokerMarketDataAdapter created.
+[PASS] IndStocksMarketDataAdapter created.
+[PASS] No order methods added.
+[PASS] No EventBus ownership added.
+
+================================================================================
+M3-14 — POST-IMPLEMENTATION STATIC VALIDATION
+================================================================================
+[PASS] backend_v2\broker\indstocks\websocket.py AST valid
+[PASS] backend_v2\broker\market_data_adapter.py AST valid
+
+================================================================================
+M3-14 — LOCAL IMPORT / PARSER REGRESSION
+================================================================================
+[PASS] INDstocksWebSocket imported successfully.
+[PASS] INDstocksWebSocket constructed without network activity.
+[PASS] Production double-encoded LTP parser regression PASS.
+[PASS] Production bytes LTP parser regression PASS.
+[PASS] Construction performed no live network activity.
+
+================================================================================
+M3-14 — IMPLEMENTED CONTRACT INSPECTION
+================================================================================
+[PASS] INDstocksWebSocket.connect() present
+[PASS] INDstocksWebSocket.connect_price_feed() present
+[PASS] INDstocksWebSocket.close() present
+[PASS] INDstocksWebSocket.disconnect() present
+[PASS] INDstocksWebSocket.reconnect() present
+[PASS] INDstocksWebSocket.subscribe() present
+[PASS] INDstocksWebSocket.unsubscribe() present
+[PASS] INDstocksWebSocket.receive() present
+[PASS] INDstocksWebSocket.receive_loop() present
+[PASS] INDstocksWebSocket.is_connected() present
+[PASS] INDstocksWebSocket.health() present
+[PASS] INDstocksWebSocket.on_tick() present
+[PASS] INDstocksWebSocket.on_error() present
+[PASS] INDstocksWebSocket.parse_price_message() present
+[PASS] IndStocksMarketDataAdapter.connect() present
+[PASS] IndStocksMarketDataAdapter.close() present
+[PASS] IndStocksMarketDataAdapter.reconnect() present
+[PASS] IndStocksMarketDataAdapter.subscribe() present
+[PASS] IndStocksMarketDataAdapter.unsubscribe() present
+[PASS] IndStocksMarketDataAdapter.is_connected() present
+[PASS] IndStocksMarketDataAdapter.health() present
+[PASS] IndStocksMarketDataAdapter.on_tick() present
+[PASS] IndStocksMarketDataAdapter.on_error() present
+
+================================================================================
+M3-14 — ORDER-UPDATE WEBSOCKET SEPARATION
+================================================================================
+[PASS] No order-update WebSocket methods implemented.
+[PASS] Price transport remains separate from order-update transport.
+
+================================================================================
+M3-14 — LAYER-1 PROTECTION
+================================================================================
+[PASS] Layer 1 remains free of direct IndStocks coupling.
+[PASS] Existing Zerodha KiteTicker ownership preserved.
+
+================================================================================
+M3-14 — PROTECTED SOURCE IMMUTABILITY
+================================================================================
+[PASS] indstocks_adapter.py unchanged
+[PASS] market_feed.py unchanged
+[PASS] tick_normalizer.py unchanged
+[PASS] event_bus.py unchanged
+[PASS] registry.py unchanged
+
+================================================================================
+M3-14 — FINAL DECISION
+================================================================================
+[PASS] IndStocks market-data transport boundary implemented.
+[PASS] Broker-neutral adapter implemented.
+[PASS] Layer 1 remains protected.
+[PASS] Layer 9 remains protected.
+[PASS] Zerodha remains protected.
+[PASS] Existing IndStocks order adapter remains separate.
+
+================================================================================
+M3-14 — FINAL IMPLEMENTATION RESULT
+================================================================================
+STATUS: IMPLEMENTATION_COMPLETE_STATIC_VALIDATION_PASS
+
+SAFETY
+- No live WebSocket connection performed by implementation script.
+- No REST request performed.
+- No authentication performed.
+- No token value printed.
+- No subscription performed.
+- No unsubscribe performed.
+- No order execution.
+- No Layer 9 modification.
+- No Zerodha modification.
+
+IMPLEMENTED
+- BrokerMarketDataAdapter
+- IndStocksMarketDataAdapter
+- IndStocks price WebSocket lifecycle
+- connect / close / reconnect
+- subscribe / unsubscribe
+- receive / receive_loop
+- is_connected / health
+- on_tick / on_error
+
+PROTECTED
+- Layer 1 market_feed.py
+- TickNormalizer
+- EventBus
+- Layer 9
+- Zerodha
+- Existing IndStocks order adapter
+
+NEXT
+- Run controlled static/runtime lifecycle validation.
+- Then perform one controlled live price-feed validation.
+- Do NOT enable IndStocks trading.

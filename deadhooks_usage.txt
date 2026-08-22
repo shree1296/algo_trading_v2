@@ -1,6 +1,0 @@
-﻿frontend/src\shared\hooks\useStaleDetection.ts
-frontend/src\shared\hooks\useMarketStream.ts
-frontend/src\shared\hooks\useConnectionState.ts
-frontend/src\layouts\AppShell\Header\useHeaderMetrics.ts
-frontend/src\layouts\AppShell\Header\metrics.ts
-frontend/src\layouts\AppShell\Header\GlobalHeader.tsx

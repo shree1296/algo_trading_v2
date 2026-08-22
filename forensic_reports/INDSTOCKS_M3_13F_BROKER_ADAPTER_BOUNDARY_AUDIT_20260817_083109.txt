@@ -1,0 +1,251 @@
+
+================================================================================
+M3-13F — BROKER ADAPTER CONTRACT & BOUNDARY AUDIT
+================================================================================
+UTC: 2026-08-17T08:31:09.597818+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+
+================================================================================
+M3-13F — SAFETY
+================================================================================
+[PASS] INDSTOCKS_TRADING_ENABLED is disabled
+[PASS] Source found: C:\Users\Romala\algo_trading_v2\backend_v2\layer1_market\market_feed.py
+[PASS] Source found: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\websocket.py
+
+================================================================================
+M3-13F — EXISTING LAYER-1 CONTRACT
+================================================================================
+[PASS] WebsocketManager discovered
+[INFO] Methods:
+[INFO]   __init__, is_running, connection_state, _set_connection_state, _get_connection_state, health_check, _validate_session, _cleanup_ticker, _create_ticker, _connect_with_timeout, _start_health_monitor, _health_check_internal, _trigger_reconnect, start, startup, stop, disconnect, connect, reconnect, _on_connect, _on_close, _on_error, _on_ticks, subscribe, unsubscribe
+[PASS] connect: present
+[PASS] close: present
+[PASS] reconnect: present
+[PASS] subscribe: present
+[PASS] unsubscribe: present
+[PASS] callbacks: present
+
+================================================================================
+M3-13F — INDSTOCKS EXISTING CONTRACT
+================================================================================
+[PASS] INDstocksWebSocket discovered
+[INFO] Methods:
+[INFO]   connect_price_feed, parse_price_message
+[PASS] connect: present
+[INFO] close: not directly exposed
+[INFO] reconnect: not directly exposed
+[INFO] subscribe: not directly exposed
+[INFO] unsubscribe: not directly exposed
+[PASS] callbacks: present
+
+================================================================================
+M3-13F — EVENT BUS BOUNDARY
+================================================================================
+[PASS] EventBus source found: backend_v2/core/event_bus.py
+[PASS] publish: present
+[PASS] publish_threadsafe: present
+[PASS] subscribe: present
+[PASS] unsubscribe: present
+
+================================================================================
+M3-13F — TICK NORMALIZATION BOUNDARY
+================================================================================
+[PASS] TickNormalizer source found: backend_v2/layer1_market/tick_normalizer.py
+[INFO] Tick field evidence: ltp
+[INFO] Tick field evidence: last_price
+[INFO] Tick field evidence: timestamp
+[INFO] Tick field evidence: volume
+[INFO] Tick field evidence: bid
+[INFO] Tick field evidence: ask
+
+================================================================================
+M3-13F — PROPOSED BROKER-NEUTRAL INTERFACE
+================================================================================
+[CONTRACT] connect()
+[CONTRACT] close()
+[CONTRACT] reconnect()
+[CONTRACT] subscribe(instruments)
+[CONTRACT] unsubscribe(instruments)
+[CONTRACT] is_connected()
+[CONTRACT] health()
+[CONTRACT] on_tick(callback)
+[CONTRACT] on_error(callback)
+
+================================================================================
+M3-13F — LIFECYCLE COMPATIBILITY
+================================================================================
+[PASS] connect: compatible capability found
+[WARN] close: capability not directly symmetric
+[WARN] reconnect: capability not directly symmetric
+[WARN] subscribe: capability not directly symmetric
+[WARN] unsubscribe: capability not directly symmetric
+
+================================================================================
+M3-13F — CANONICAL TICK CONTRACT
+================================================================================
+[PASS] price: canonical representation supported
+[INFO] instrument_identity: not proven across both brokers
+[PASS] timestamp: canonical representation supported
+[INFO] exchange: not proven across both brokers
+[INFO] volume: not proven across both brokers
+[INFO] open_interest: not proven across both brokers
+[INFO] bid: not proven across both brokers
+[INFO] ask: not proven across both brokers
+
+================================================================================
+M3-13F — BROKER RESPONSIBILITY MATRIX
+================================================================================
+[BOUNDARY] Broker authentication
+  Zerodha : Broker-specific
+  IndStocks: Broker-specific
+  Adapter : YES
+  Layer 1 : NO
+[BOUNDARY] Broker WebSocket connection
+  Zerodha : KiteTicker
+  IndStocks: IndStocks price feed
+  Adapter : YES
+  Layer 1 : NO
+[BOUNDARY] Reconnect
+  Zerodha : Broker-specific implementation
+  IndStocks: Broker-specific implementation
+  Adapter : YES
+  Layer 1 : NO
+[BOUNDARY] Subscribe instruments
+  Zerodha : Instrument tokens
+  IndStocks: Broker-specific subscription
+  Adapter : YES
+  Layer 1 : NO
+[BOUNDARY] Unsubscribe instruments
+  Zerodha : Instrument tokens
+  IndStocks: Broker-specific subscription
+  Adapter : YES
+  Layer 1 : NO
+[BOUNDARY] Broker payload parsing
+  Zerodha : Kite tick format
+  IndStocks: IndStocks message format
+  Adapter : YES
+  Layer 1 : NO
+[BOUNDARY] Canonical tick normalization
+  Zerodha : Input
+  IndStocks: Input
+  Adapter : YES / NORMALIZER
+  Layer 1 : Consumes canonical tick
+[BOUNDARY] Market event publication
+  Zerodha : Output
+  IndStocks: Output
+  Adapter : NO
+  Layer 1 : YES
+[BOUNDARY] Market state
+  Zerodha : NO
+  IndStocks: NO
+  Adapter : NO
+  Layer 1 : YES
+[BOUNDARY] Trading decision
+  Zerodha : NO
+  IndStocks: NO
+  Adapter : NO
+  Layer 1 : NO
+[BOUNDARY] Order execution
+  Zerodha : Layer 9
+  IndStocks: Future Layer 9 adapter
+  Adapter : SEPARATE
+  Layer 1 : NO
+
+================================================================================
+M3-13F — ARCHITECTURAL BOUNDARY
+================================================================================
+[FINDING] Existing market_feed.py must remain broker-specific for Zerodha unless a future refactor explicitly extracts a generic transport.
+[FINDING] IndStocks should enter Layer 1 through a broker adapter boundary rather than by modifying the existing KiteTicker implementation.
+[FINDING] Broker-specific payload parsing must occur before canonical market-event publication.
+[PASS] Layer 9 order execution remains outside this audit.
+[PASS] No trading logic belongs in the market-data adapter.
+
+================================================================================
+M3-13F — ADAPTER BOUNDARY DECISION
+================================================================================
+[FINDING] Common broker-neutral lifecycle contract is not currently symmetric.
+[INFO] Missing:
+[INFO]   - subscribe
+[INFO]   - close
+[INFO]   - unsubscribe
+
+================================================================================
+M3-13F — SOURCE IMMUTABILITY
+================================================================================
+[PASS] market_feed.py unchanged
+[PASS] indstocks/websocket.py unchanged
+
+================================================================================
+M3-13F — SAFETY CONCLUSION
+================================================================================
+[PASS] No broker connection performed
+[PASS] No credentials loaded
+[PASS] No authentication performed
+[PASS] No subscription performed
+[PASS] No unsubscribe performed
+[PASS] No order execution
+[PASS] No Layer 9 modification
+[PASS] No Zerodha modification
+[PASS] No IndStocks modification
+[PASS] No production source modification
+
+================================================================================
+M3-13F — FINAL ADAPTER BOUNDARY SUMMARY
+================================================================================
+CLASSIFICATION: ADAPTER_BOUNDARY_REQUIRES_REFINEMENT
+
+PROPOSED BROKER-NEUTRAL INTERFACE
+- connect()
+- close()
+- reconnect()
+- subscribe(instruments)
+- unsubscribe(instruments)
+- is_connected()
+- health()
+- on_tick(callback)
+- on_error(callback)
+
+CONTRACT COMPATIBILITY
+- connect: True
+- close: False
+- reconnect: False
+- subscribe: False
+- unsubscribe: False
+
+CANONICAL TICK FIELDS
+- price: True
+- instrument_identity: False
+- timestamp: True
+- exchange: False
+- volume: False
+- open_interest: False
+- bid: False
+- ask: False
+
+RESPONSIBILITY MATRIX
+Broker authentication | Zerodha=Broker-specific | IndStocks=Broker-specific | Adapter=YES | Layer1=NO
+Broker WebSocket connection | Zerodha=KiteTicker | IndStocks=IndStocks price feed | Adapter=YES | Layer1=NO
+Reconnect | Zerodha=Broker-specific implementation | IndStocks=Broker-specific implementation | Adapter=YES | Layer1=NO
+Subscribe instruments | Zerodha=Instrument tokens | IndStocks=Broker-specific subscription | Adapter=YES | Layer1=NO
+Unsubscribe instruments | Zerodha=Instrument tokens | IndStocks=Broker-specific subscription | Adapter=YES | Layer1=NO
+Broker payload parsing | Zerodha=Kite tick format | IndStocks=IndStocks message format | Adapter=YES | Layer1=NO
+Canonical tick normalization | Zerodha=Input | IndStocks=Input | Adapter=YES / NORMALIZER | Layer1=Consumes canonical tick
+Market event publication | Zerodha=Output | IndStocks=Output | Adapter=NO | Layer1=YES
+Market state | Zerodha=NO | IndStocks=NO | Adapter=NO | Layer1=YES
+Trading decision | Zerodha=NO | IndStocks=NO | Adapter=NO | Layer1=NO
+Order execution | Zerodha=Layer 9 | IndStocks=Future Layer 9 adapter | Adapter=SEPARATE | Layer1=NO
+
+SAFETY
+- Read-only audit
+- No broker connection
+- No authentication
+- No credentials loaded
+- No subscriptions
+- No order execution
+- No Layer 9 modification
+- No Zerodha modification
+- No IndStocks modification
+
+IMPLEMENTATION GATE
+Do NOT implement broker adapter yet.
+Resolve missing lifecycle/data/event contract evidence first.

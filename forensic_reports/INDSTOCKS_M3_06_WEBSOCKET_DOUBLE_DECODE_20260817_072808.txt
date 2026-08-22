@@ -1,0 +1,238 @@
+INDSTOCKS M3-06 WEBSOCKET DOUBLE-DECODE FORENSICS
+================================================================================
+UTC: 2026-08-17T07:28:08.590750+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+STATUS: DIAGNOSTIC
+
+SAFETY
+- Price WebSocket only
+- One instrument only
+- No order-update endpoint
+- No order execution
+- No trading activation
+- Token not recorded
+- Raw frames not recorded
+- Only structural metadata recorded
+
+FRAME DECODING
+
+Frame 1
+  depth=0
+    type=str
+    sha256_prefix=72da79f3a53994b9
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=1
+    type=str
+    sha256_prefix=e15261a6734537bb
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=2
+    type=dict
+    sha256_prefix=5b19f02a79ff6337
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['data', 'instrument', 'mode', 'timestamp'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp'], 'data_length': None}
+  terminal_classification=market_data_object
+
+Frame 2
+  depth=0
+    type=str
+    sha256_prefix=c535dc190ed344e3
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=1
+    type=str
+    sha256_prefix=02027361514d03a4
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=2
+    type=dict
+    sha256_prefix=e520bccb250ac7fa
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['data', 'instrument', 'mode', 'timestamp'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp'], 'data_length': None}
+  terminal_classification=market_data_object
+
+Frame 3
+  depth=0
+    type=str
+    sha256_prefix=faba46a10b71193d
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=1
+    type=str
+    sha256_prefix=939f314437ac0c3b
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=2
+    type=dict
+    sha256_prefix=19bdbbff46cb7d1e
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['data', 'instrument', 'mode', 'timestamp'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp'], 'data_length': None}
+  terminal_classification=market_data_object
+
+Frame 4
+  depth=0
+    type=str
+    sha256_prefix=1ca3c44a69dda0be
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=1
+    type=str
+    sha256_prefix=3edce353a77ea4de
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=2
+    type=dict
+    sha256_prefix=a9cc8b78033e815b
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['data', 'instrument', 'mode', 'timestamp'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp'], 'data_length': None}
+  terminal_classification=market_data_object
+
+Frame 5
+  depth=0
+    type=str
+    sha256_prefix=b1929d9c4a34acc9
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=1
+    type=str
+    sha256_prefix=1265811fee19ca36
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=2
+    type=dict
+    sha256_prefix=ef5a35baef8aee63
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['data', 'instrument', 'mode', 'timestamp'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp'], 'data_length': None}
+  terminal_classification=market_data_object
+
+Frame 6
+  depth=0
+    type=str
+    sha256_prefix=cbf088d9a9a2b871
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=1
+    type=str
+    sha256_prefix=df41f2b74752e874
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=2
+    type=dict
+    sha256_prefix=d29cd5015377f716
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['data', 'instrument', 'mode', 'timestamp'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp'], 'data_length': None}
+  terminal_classification=market_data_object
+
+Frame 7
+  depth=0
+    type=str
+    sha256_prefix=3bbb6afa2a979240
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=1
+    type=str
+    sha256_prefix=f9365e2782cfe461
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=2
+    type=dict
+    sha256_prefix=443b7cf5e57395bb
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['data', 'instrument', 'mode', 'timestamp'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp'], 'data_length': None}
+  terminal_classification=market_data_object
+
+Frame 8
+  depth=0
+    type=str
+    sha256_prefix=ea94c2677a129767
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=1
+    type=str
+    sha256_prefix=5153923c7258c91c
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=2
+    type=dict
+    sha256_prefix=cee02a7d936db4d5
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['data', 'instrument', 'mode', 'timestamp'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp'], 'data_length': None}
+  terminal_classification=market_data_object
+
+Frame 9
+  depth=0
+    type=str
+    sha256_prefix=adfd63830b3cfb0c
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=1
+    type=str
+    sha256_prefix=5c9a5e34783141c2
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=2
+    type=dict
+    sha256_prefix=a2e8c670fb27dc58
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['data', 'instrument', 'mode', 'timestamp'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp'], 'data_length': None}
+  terminal_classification=market_data_object
+
+Frame 10
+  depth=0
+    type=str
+    sha256_prefix=5d1fcd3e07ac6978
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=1
+    type=str
+    sha256_prefix=9bd9e2f92abcfd54
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=2
+    type=dict
+    sha256_prefix=400ed2819b25b1e3
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['data', 'instrument', 'mode', 'timestamp'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp'], 'data_length': None}
+  terminal_classification=market_data_object
+
+Frame 11
+  depth=0
+    type=str
+    sha256_prefix=d5e6427dd8862f58
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=1
+    type=str
+    sha256_prefix=ab878144c5b4b5a0
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=2
+    type=dict
+    sha256_prefix=285bd0c80128c32e
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['data', 'instrument', 'mode', 'timestamp'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp'], 'data_length': None}
+  terminal_classification=market_data_object
+
+Frame 12
+  depth=0
+    type=str
+    sha256_prefix=9bb1ea58e4b3b355
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=1
+    type=str
+    sha256_prefix=091fa1a150a42756
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': None, 'first_type': None, 'data_type': None, 'data_keys': [], 'data_length': None}
+  depth=2
+    type=dict
+    sha256_prefix=06c29abbac8bf9d4
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['data', 'instrument', 'mode', 'timestamp'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp'], 'data_length': None}
+  terminal_classification=market_data_object
+
+RAW PAYLOAD POLICY
+Raw WebSocket payloads were intentionally not printed or stored.
+
+END OF REPORT

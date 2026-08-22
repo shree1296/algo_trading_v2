@@ -1,0 +1,205 @@
+
+================================================================================
+M3-11A — INDSTOCKS WEBSOCKET LIVE PARSER FORENSICS
+================================================================================
+ROOT: C:\Users\Romala\algo_trading_v2
+UTC : 2026-08-17T08:20:20.522839+00:00
+
+================================================================================
+TRADING SAFETY
+================================================================================
+[PASS] INDSTOCKS_TRADING_ENABLED is disabled
+[PASS] Token available
+[INFO] Token length: 264
+[PASS] Token value not displayed
+
+================================================================================
+PRODUCTION SOURCE VALIDATION
+================================================================================
+[PASS] websocket.py AST valid
+[PASS] Price WebSocket endpoint present
+[PASS] Order-update WebSocket endpoint absent
+[PASS] parse_price_message() source reference present
+
+================================================================================
+PRODUCTION PARSER
+================================================================================
+[PASS] INDstocksWebSocket imported
+[PASS] INDstocksWebSocket constructed
+[PASS] parse_price_message() callable
+[PASS] Local production parser baseline succeeds
+
+================================================================================
+CONTROLLED LIVE FRAME FORENSICS
+================================================================================
+[INFO] One connection only
+[INFO] One instrument: NSE:2885
+[INFO] Maximum frames: 5
+[INFO] Raw payloads will NOT be displayed
+[INFO] Connecting to price WebSocket...
+[PASS] Price WebSocket connected
+[PASS] LTP subscription sent
+
+FRAME 1
+  transport_type=str
+  transport_length=99
+  transport_digest=fffc873f9834dbdd
+  depth=0
+    type=str
+    digest=fffc873f9834dbdd
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': 99, 'first_type': None, 'data_type': None, 'data_keys': []}
+  depth=1
+    type=str
+    digest=8604c7b428037ea7
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': 82, 'first_type': None, 'data_type': None, 'data_keys': []}
+  depth=2
+    type=dict
+    digest=e3c95e9c0b8b231c
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['mode', 'instrument', 'timestamp', 'data'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp']}
+  terminal_keys=['mode', 'instrument', 'timestamp', 'data']
+  terminal_data_keys=['ltp']
+[FRAME 1] parser_result_type={type(result).__name__}
+[FRAME 1] parser_result_schema={'type': 'dict', 'keys': ['mode', 'instrument', 'timestamp', 'data'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp']}
+[FRAME 1] parser_data_keys=['ltp']
+[FRAME 1] parser_contains_ltp=True
+[PASS] Frame 1: production parser produced LTP
+
+FRAME 2
+  transport_type=str
+  transport_length=99
+  transport_digest=121ce79dedc4db80
+  depth=0
+    type=str
+    digest=121ce79dedc4db80
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': 99, 'first_type': None, 'data_type': None, 'data_keys': []}
+  depth=1
+    type=str
+    digest=2b95eb234efc5069
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': 82, 'first_type': None, 'data_type': None, 'data_keys': []}
+  depth=2
+    type=dict
+    digest=4202a928c1cde1a3
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['mode', 'instrument', 'timestamp', 'data'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp']}
+  terminal_keys=['mode', 'instrument', 'timestamp', 'data']
+  terminal_data_keys=['ltp']
+[FRAME 2] parser_result_type={type(result).__name__}
+[FRAME 2] parser_result_schema={'type': 'dict', 'keys': ['mode', 'instrument', 'timestamp', 'data'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp']}
+[FRAME 2] parser_data_keys=['ltp']
+[FRAME 2] parser_contains_ltp=True
+[PASS] Frame 2: production parser produced LTP
+
+FRAME 3
+  transport_type=str
+  transport_length=99
+  transport_digest=ba1aed69b04963f0
+  depth=0
+    type=str
+    digest=ba1aed69b04963f0
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': 99, 'first_type': None, 'data_type': None, 'data_keys': []}
+  depth=1
+    type=str
+    digest=09df41053b23a908
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': 82, 'first_type': None, 'data_type': None, 'data_keys': []}
+  depth=2
+    type=dict
+    digest=7a65b8f7c8557fd7
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['mode', 'instrument', 'timestamp', 'data'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp']}
+  terminal_keys=['mode', 'instrument', 'timestamp', 'data']
+  terminal_data_keys=['ltp']
+[FRAME 3] parser_result_type={type(result).__name__}
+[FRAME 3] parser_result_schema={'type': 'dict', 'keys': ['mode', 'instrument', 'timestamp', 'data'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp']}
+[FRAME 3] parser_data_keys=['ltp']
+[FRAME 3] parser_contains_ltp=True
+[PASS] Frame 3: production parser produced LTP
+
+FRAME 4
+  transport_type=str
+  transport_length=99
+  transport_digest=c23a716deb3e4e57
+  depth=0
+    type=str
+    digest=c23a716deb3e4e57
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': 99, 'first_type': None, 'data_type': None, 'data_keys': []}
+  depth=1
+    type=str
+    digest=d1f155e25caac7da
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': 82, 'first_type': None, 'data_type': None, 'data_keys': []}
+  depth=2
+    type=dict
+    digest=4d8d408c6d6e4964
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['mode', 'instrument', 'timestamp', 'data'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp']}
+  terminal_keys=['mode', 'instrument', 'timestamp', 'data']
+  terminal_data_keys=['ltp']
+[FRAME 4] parser_result_type={type(result).__name__}
+[FRAME 4] parser_result_schema={'type': 'dict', 'keys': ['mode', 'instrument', 'timestamp', 'data'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp']}
+[FRAME 4] parser_data_keys=['ltp']
+[FRAME 4] parser_contains_ltp=True
+[PASS] Frame 4: production parser produced LTP
+
+FRAME 5
+  transport_type=str
+  transport_length=99
+  transport_digest=3e7f5c791e728846
+  depth=0
+    type=str
+    digest=3e7f5c791e728846
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': 99, 'first_type': None, 'data_type': None, 'data_keys': []}
+  depth=1
+    type=str
+    digest=ee7ab44c292ba36e
+    json_decoded=True
+    schema={'type': 'str', 'keys': [], 'length': 82, 'first_type': None, 'data_type': None, 'data_keys': []}
+  depth=2
+    type=dict
+    digest=6bdeb8a48ede29b0
+    json_decoded=False
+    schema={'type': 'dict', 'keys': ['mode', 'instrument', 'timestamp', 'data'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp']}
+  terminal_keys=['mode', 'instrument', 'timestamp', 'data']
+  terminal_data_keys=['ltp']
+[FRAME 5] parser_result_type={type(result).__name__}
+[FRAME 5] parser_result_schema={'type': 'dict', 'keys': ['mode', 'instrument', 'timestamp', 'data'], 'length': None, 'first_type': None, 'data_type': 'dict', 'data_keys': ['ltp']}
+[FRAME 5] parser_data_keys=['ltp']
+[FRAME 5] parser_contains_ltp=True
+[PASS] Frame 5: production parser produced LTP
+[PASS] LTP unsubscribe sent
+[PASS] WebSocket closed safely
+
+================================================================================
+FORENSIC RESULT
+================================================================================
+[INFO] Frames received: 5
+[INFO] Frames producing parser LTP: 5
+[PASS] Production parser successfully parsed at least one live LTP frame.
+
+================================================================================
+M3-11A SUMMARY
+================================================================================
+STATUS: PASS
+
+SAFETY
+- Price WebSocket only
+- One instrument only
+- No order-update WebSocket
+- No order execution
+- No trading activation
+- No raw frames recorded
+- No token recorded
+- No Authorization header recorded
+- No production source modification
+- No Layer 9 modification
+- No Zerodha modification
+
+END OF REPORT

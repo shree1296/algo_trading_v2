@@ -9,6 +9,7 @@ Consumers:
 """
 
 from __future__ import annotations
+from backend_v2.broker.indstocks_resolver import get_indstocks_broker
 
 import logging
 from typing import Any

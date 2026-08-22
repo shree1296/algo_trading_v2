@@ -1,0 +1,313 @@
+
+================================================================================
+M3-13J — INDSTOCKS MARKET-DATA ADAPTER INTERFACE DESIGN AUDIT
+================================================================================
+UTC: 2026-08-17T08:35:32.310475+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+
+================================================================================
+M3-13J — SAFETY
+================================================================================
+[PASS] INDSTOCKS_TRADING_ENABLED is disabled
+[PASS] Current backend root found: C:\Users\Romala\algo_trading_v2\backend_v2
+[PASS] Found indstocks_adapter: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks_adapter.py
+[PASS] Found broker_adapter: C:\Users\Romala\algo_trading_v2\backend_v2\broker\adapter.py
+[PASS] Found indstocks_websocket: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\websocket.py
+[PASS] Found indstocks_market_data: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\market_data.py
+[PASS] Found indstocks_client: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\client.py
+[PASS] Found indstocks_instruments: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\instruments.py
+[PASS] Found market_feed: C:\Users\Romala\algo_trading_v2\backend_v2\layer1_market\market_feed.py
+[PASS] Found tick_normalizer: C:\Users\Romala\algo_trading_v2\backend_v2\layer1_market\tick_normalizer.py
+[PASS] Found event_bus: C:\Users\Romala\algo_trading_v2\backend_v2\core\event_bus.py
+[PASS] Found registry: C:\Users\Romala\algo_trading_v2\backend_v2\broker\registry.py
+
+================================================================================
+M3-13J — EXISTING INDSTOCKS ORDER ADAPTER BOUNDARY
+================================================================================
+[PASS] indstocks_adapter.py AST valid
+[INFO] Existing IndStocksAdapter methods:
+[INFO]   - __init__
+[INFO]   - get_profile
+[INFO]   - get_margins
+[INFO]   - get_positions
+[INFO]   - get_holdings
+[INFO]   - get_orders
+[INFO]   - get_order_history
+[INFO]   - get_trades
+[INFO]   - place_order
+[INFO]   - modify_order
+[INFO]   - cancel_order
+[PASS] Order methods present: cancel_order, modify_order, place_order
+[PASS] Account/broker methods present: get_holdings, get_margins, get_order_history, get_orders, get_positions, get_profile, get_trades
+[PASS] No market-data/WebSocket lifecycle methods are present in IndStocksAdapter.
+
+================================================================================
+M3-13J — PROPOSED MARKET-DATA ADAPTER INTERFACE
+================================================================================
+[INFO] Design-only interface. No production class is created.
+[PASS] Contract method defined: connect()
+[PASS] Contract method defined: close()
+[PASS] Contract method defined: reconnect()
+[PASS] Contract method defined: subscribe()
+[PASS] Contract method defined: unsubscribe()
+[PASS] Contract method defined: is_connected()
+[PASS] Contract method defined: health()
+[PASS] Contract method defined: on_tick()
+[PASS] Contract method defined: on_error()
+
+[INFO] Proposed broker-neutral responsibility:
+  BrokerMarketDataAdapter
+    +-- connect()
+    +-- close()
+    +-- reconnect()
+    +-- subscribe()
+    +-- unsubscribe()
+    +-- is_connected()
+    +-- health()
+    +-- on_tick()
+    +-- on_error()
+
+[PASS] Interface design does not expose KiteTicker.
+[PASS] Interface design does not expose IndStocks transport internals.
+[PASS] Interface design does not expose broker credentials.
+[PASS] Interface design does not contain order methods.
+
+================================================================================
+M3-13J — RESPONSIBILITY SEPARATION AUDIT
+================================================================================
+[INFO] authentication: broker=Broker-specific | adapter=Adapter | Layer 1: NO
+[INFO] WebSocket transport: broker=Broker-specific | adapter=Adapter | Layer 1: NO
+[INFO] subscription: broker=Broker-specific | adapter=Adapter | Layer 1: NO
+[INFO] unsubscription: broker=Broker-specific | adapter=Adapter | Layer 1: NO
+[INFO] payload parsing: broker=Broker-specific | adapter=Adapter | Layer 1: NO
+[INFO] canonical tick normalization: broker=Broker input | adapter=Normalizer | Layer 1 consumes
+[INFO] EventBus publication: broker=Broker-independent | adapter=Layer 1 | Layer 1: YES
+[INFO] market state: broker=No | adapter=No | Layer 1: YES
+[INFO] trading decision: broker=No | adapter=No | Layer 1: NO
+[INFO] order execution: broker=Separate | adapter=Layer 9 | Layer 1: NO
+[PASS] Authentication remains outside Layer 1.
+[PASS] Transport remains broker-specific.
+[PASS] Payload parsing remains broker-specific.
+[PASS] Canonical normalization remains a separate boundary.
+[PASS] Event publication remains outside broker transport.
+[PASS] Order execution remains outside market-data adapter scope.
+
+================================================================================
+M3-13J — INDSTOCKS WEBSOCKET CONTRACT MAPPING
+================================================================================
+[PASS] websocket.py AST valid
+[INFO] Current methods: connect_price_feed, parse_price_message
+[PASS] Current connect_price_feed() preserved.
+[PASS] Current parse_price_message() preserved.
+[INFO] Current transport lifecycle is not yet implemented: close, disconnect, reconnect, subscribe, unsubscribe, receive, receive_loop, heartbeat
+[FINDING] Broker adapter design must not invent these operations until the actual transport owner is established.
+
+================================================================================
+M3-13J — INDSTOCKS MARKET-DATA REST BOUNDARY
+================================================================================
+[PASS] market_data.py AST valid
+[WARN] ltp() evidence not found.
+[WARN] full_quotes() evidence not found.
+[WARN] market_depth() evidence not found.
+[PASS] Existing market_data.py remains a separate read-oriented market-data boundary.
+[PASS] M3-13J does not invoke any market-data API.
+
+================================================================================
+M3-13J — CANONICAL TICK CONTRACT DESIGN
+================================================================================
+[PASS] tick_normalizer.py AST valid
+[PASS] Canonical tick field evidence: ltp
+[PASS] Canonical tick field evidence: last_price
+[PASS] Canonical tick field evidence: timestamp
+[PASS] Canonical tick field evidence: event_timestamp
+[PASS] Canonical tick field evidence: received_timestamp
+[PASS] Canonical tick field evidence: volume
+[PASS] Canonical tick field evidence: oi
+[PASS] Canonical tick field evidence: bid
+[PASS] Canonical tick field evidence: ask
+
+[INFO] Proposed adapter output boundary:
+  broker payload
+       |
+       v
+  broker-specific parser
+       |
+       v
+  TickNormalizer
+       |
+       v
+  canonical tick
+[PASS] Broker-specific wire format is not exposed to Layer 1.
+
+================================================================================
+M3-13J — LAYER-1 PROTECTION
+================================================================================
+[PASS] market_feed.py AST valid
+[PASS] No direct IndStocks dependency in Layer 1.
+[PASS] Current Zerodha transport boundary remains intact: KiteTicker, KiteClient, KITE_API_KEY
+
+================================================================================
+M3-13J — EVENT BUS BOUNDARY
+================================================================================
+[PASS] event_bus.py AST valid
+[PASS] EventBus publish() available.
+[PASS] EventBus publish_threadsafe() available.
+[PASS] EventBus subscribe() available.
+[PASS] EventBus unsubscribe() available.
+[PASS] Market-data adapter design does not own EventBus.
+[PASS] Layer 1 remains responsible for canonical event publication.
+
+================================================================================
+M3-13J — ORDER / LAYER-9 BOUNDARY PROTECTION
+================================================================================
+[PASS] Existing order capability preserved: place_order()
+[PASS] Existing order capability preserved: modify_order()
+[PASS] Existing order capability preserved: cancel_order()
+[PASS] Existing IndStocksAdapter remains free of market-data lifecycle ownership.
+[PASS] No Layer 9 modification performed.
+
+================================================================================
+M3-13J — PROPOSED IMPLEMENTATION BOUNDARY
+================================================================================
+DESIGN ONLY — NO FILE WILL BE CREATED BY M3-13J
+
+PROPOSED STRUCTURE:
+
+backend_v2/broker/
+  adapter.py
+      -> existing account/order BrokerAdapter
+  indstocks_adapter.py
+      -> existing IndStocks account/order adapter
+  market_data_adapter.py
+      -> future broker-neutral market-data interface
+  indstocks/
+      websocket.py
+          -> broker-specific WebSocket parser/transport boundary
+      market_data.py
+          -> broker-specific REST/read market-data boundary
+      instruments.py
+          -> broker-specific instrument resolution
+
+FUTURE IMPLEMENTATION:
+IndStocksMarketDataAdapter
+      |
+      +-- transport ownership
+      +-- broker authentication
+      +-- broker subscription semantics
+      +-- parse_price_message()
+      +-- TickNormalizer
+      +-- callback/canonical tick output
+
+Layer 1
+      |
+      +-- canonical ticks
+      +-- EventBus
+      +-- market state
+
+Layer 9
+      |
+      +-- order execution
+[PASS] Proposed design keeps market-data and order adapters separate.
+[PASS] Proposed design does not require changing Layer 1.
+[PASS] Proposed design does not require changing Layer 9.
+[PASS] Proposed design does not require changing Zerodha.
+
+================================================================================
+M3-13J — IMPLEMENTATION GUARD
+================================================================================
+[INFO] The following remain prohibited in M3-13J:
+[INFO]   - create production adapter
+[INFO]   - modify websocket.py
+[INFO]   - modify market_feed.py
+[INFO]   - modify Layer 9
+[INFO]   - modify Zerodha
+[INFO]   - connect WebSocket
+[INFO]   - load token
+[INFO]   - authenticate
+[INFO]   - subscribe
+[INFO]   - unsubscribe
+[INFO]   - execute REST request
+[INFO]   - execute order
+[PASS] M3-13J is design/static only.
+[PASS] No implementation is performed.
+
+================================================================================
+M3-13J — PRODUCTION SOURCE IMMUTABILITY
+================================================================================
+[PASS] backend_v2/broker/indstocks_adapter.py unchanged
+[PASS] backend_v2/broker/adapter.py unchanged
+[PASS] backend_v2/broker/indstocks/websocket.py unchanged
+[PASS] backend_v2/broker/indstocks/market_data.py unchanged
+[PASS] backend_v2/broker/indstocks/client.py unchanged
+[PASS] backend_v2/broker/indstocks/instruments.py unchanged
+[PASS] backend_v2/layer1_market/market_feed.py unchanged
+[PASS] backend_v2/layer1_market/tick_normalizer.py unchanged
+[PASS] backend_v2/core/event_bus.py unchanged
+[PASS] backend_v2/broker/registry.py unchanged
+
+================================================================================
+M3-13J — FINAL SAFETY CONCLUSION
+================================================================================
+[PASS] No live WebSocket connection performed
+[PASS] No REST request performed
+[PASS] No authentication performed
+[PASS] No token loaded
+[PASS] No subscription performed
+[PASS] No unsubscribe performed
+[PASS] No reconnect performed
+[PASS] No order operation performed
+[PASS] No Layer 9 modification
+[PASS] No Zerodha modification
+[PASS] No production source modification
+
+================================================================================
+M3-13J — FINAL RESULT
+================================================================================
+STATUS: SEPARATE_MARKET_DATA_ADAPTER_DESIGN_VALIDATED
+[PASS] Broker-neutral market-data boundary is architecturally defined.
+[PASS] Existing IndStocksAdapter remains isolated from market-data transport lifecycle.
+[PASS] Layer-1 boundary remains protected.
+[PASS] Layer-9 boundary remains protected.
+
+NEXT SCRIPT:
+b5_m3_13k_market_data_adapter_implementation_readiness_audit.py
+
+IMPORTANT:
+M3-13K must remain static/read-only.
+
+================================================================================
+M3-13J — FINAL DESIGN DECISION
+================================================================================
+STATUS: SEPARATE_MARKET_DATA_ADAPTER_DESIGN_VALIDATED
+
+SAFETY
+- No live WebSocket
+- No REST request
+- No authentication
+- No token loading
+- No subscription
+- No unsubscribe
+- No reconnect
+- No order execution
+- No production source modification
+- No Layer 9 modification
+- No Zerodha modification
+
+DESIGN DECISION
+- Existing IndStocksAdapter remains account/order scoped.
+- WebSocket transport remains broker-specific.
+- Broker-specific payload parsing remains inside the broker boundary.
+- TickNormalizer remains the canonical normalization boundary.
+- EventBus remains outside broker transport ownership.
+- Layer 1 consumes canonical market data.
+- Layer 9 remains outside market-data adapter scope.
+
+IMPLEMENTATION GATE
+[DECISION] Do not implement transport yet.
+[DECISION] Do not modify websocket.py yet.
+[DECISION] Do not modify market_feed.py.
+[DECISION] Do not modify Layer 9.
+[DECISION] Do not modify Zerodha.
+
+NEXT:
+Proceed only to a static implementation-readiness audit.

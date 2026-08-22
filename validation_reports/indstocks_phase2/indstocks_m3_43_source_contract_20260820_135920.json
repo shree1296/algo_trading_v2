@@ -1,0 +1,17 @@
+{
+  "completed_at": "2026-08-20T13:59:20.876876",
+  "configured_source": "fno",
+  "failures": 0,
+  "http_requests": 1,
+  "passes": 51,
+  "response": {
+    "classification": "NON_JSON_ERROR",
+    "content_type": "text/plain; charset=UTF-8",
+    "payload_bytes": 17,
+    "status": 403
+  },
+  "script": "M3_43R10A25_INDSTOCKS_SOURCE_CONTRACT_AND_INSTRUMENTS_VALIDATION",
+  "started_at": "2026-08-20T13:59:20.501309",
+  "status": "RUNNING",
+  "warnings": 2
+}

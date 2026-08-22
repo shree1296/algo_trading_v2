@@ -1,0 +1,22 @@
+{
+  "script": "M3_44R10A25_INDSTOCKS_AUTH_HEADER_CONTRACT_DISCOVERY",
+  "timestamp": "2026-08-20T14:04:55.213876",
+  "configuration": null,
+  "safety": {
+    "max_http_requests": 2,
+    "actual_http_requests": 0,
+    "http_method": "GET",
+    "redirects_enabled": false,
+    "websocket_enabled": false,
+    "subscriptions_enabled": false,
+    "orders_enabled": false,
+    "layer1_import_enabled": false,
+    "layer9_import_enabled": false
+  },
+  "results": [],
+  "summary": {
+    "passes": 31,
+    "warnings": 0,
+    "failures": 1
+  }
+}

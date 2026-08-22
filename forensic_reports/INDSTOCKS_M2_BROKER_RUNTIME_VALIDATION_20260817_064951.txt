@@ -1,0 +1,5 @@
+M2 RUNTIME VALIDATION FAILED
+
+ERROR: TypeError: INDstocksOrders() takes no arguments
+
+No credentials or token values are included.

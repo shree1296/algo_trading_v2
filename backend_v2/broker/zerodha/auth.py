@@ -1,8 +1,8 @@
+from __future__ import annotations
 import logging
 logger = logging.getLogger(__name__)
 """Zerodha auth adapter for backend_v2 broker compatibility endpoints."""
 
-from __future__ import annotations
 
 from typing import Any
 

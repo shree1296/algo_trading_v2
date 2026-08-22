@@ -1,0 +1,113 @@
+
+================================================================================
+M3-11 — INDSTOCKS CONTROLLED LIVE PRICE WEBSOCKET RE-VALIDATION
+================================================================================
+ROOT: C:\Users\Romala\algo_trading_v2
+UTC : 2026-08-17T07:47:51.764570+00:00
+
+================================================================================
+M3-11 — TRADING SAFETY
+================================================================================
+[PASS] INDSTOCKS_TRADING_ENABLED is disabled
+
+================================================================================
+M3-11 — TOKEN VALIDATION
+================================================================================
+[PASS] INDSTOCKS_ACCESS_TOKEN available
+[INFO] Token length: 264
+[PASS] Token value not displayed
+
+================================================================================
+M3-11 — SOURCE SAFETY
+================================================================================
+[PASS] Found: backend_v2\broker\indstocks\websocket.py
+[PASS] websocket.py AST valid
+[PASS] Exact price-feed endpoint preserved
+[PASS] Order-update WebSocket endpoint absent
+[PASS] No trading/order WebSocket methods found
+[PASS] No POST/PUT/PATCH/DELETE operations found
+[PASS] INDstocksWebSocket class found
+[PASS] connect_price_feed() exists
+[PASS] parse_price_message() exists
+[PASS] connect_order_updates() absent
+
+================================================================================
+M3-11 — PRODUCTION PARSER
+================================================================================
+[PASS] INDstocksWebSocket imported successfully
+[PASS] INDstocksWebSocket constructed without live network activity
+[PASS] parse_price_message() callable
+[PASS] Production parser local double-decode regression
+
+================================================================================
+M3-11 — CONTROLLED LIVE PRICE WEBSOCKET
+================================================================================
+[INFO] Market treated as potentially LIVE.
+[INFO] One price instrument only.
+[INFO] No reconnect loop.
+[INFO] No order-update feed.
+[INFO] No trading activation.
+[PASS] Live endpoint safety verified
+[INFO] Connecting to IndStocks price WebSocket...
+[PASS] Price WebSocket connection established
+[PASS] Connected endpoint is price-feed only
+[PASS] LTP subscription sent for one instrument
+[INFO] Waiting up to 15.0s for a valid parsed LTP frame...
+[INFO] Frame 1: type=str digest=196394fcaa746ca5
+[INFO] Frame 2: type=str digest=1178a0fc3dc077bb
+[INFO] Frame 3: type=str digest=aa7c3ec618827bb7
+[INFO] Frame 4: type=str digest=46ad273d96dfa5ef
+[INFO] Frame 5: type=str digest=4e2199a2ea57b730
+[INFO] Frame 6: type=str digest=a9b7a5e968f1b5b3
+[INFO] Frame 7: type=str digest=1bfb06379336e576
+[INFO] Frame 8: type=str digest=1bd026ab70c8dfb9
+[INFO] Frame 9: type=str digest=b15d32a757d77b61
+[INFO] Frame 10: type=str digest=9e0b2df0691f6406
+[INFO] Frame 11: type=str digest=0a6eeca467d26ae2
+[INFO] Frame 12: type=str digest=ef44eab266e8483d
+[INFO] Frame 13: type=str digest=b6233987a4e6faf2
+[INFO] Frame 14: type=str digest=78dbb49a9753f2d7
+[INFO] Frame 15: type=str digest=623dae1c1dbab403
+[INFO] Frame 16: type=str digest=d66b91aefbdabb73
+[INFO] Frame 17: type=str digest=60a051b1a5c62cfe
+[INFO] Frame 18: type=str digest=4908f1b4e1d219af
+[INFO] Frame 19: type=str digest=41c575a6844cbf5f
+[INFO] Frame 20: type=str digest=64dddd99ed533dfa
+[PASS] LTP unsubscribe sent
+[PASS] WebSocket closed safely
+
+================================================================================
+M3-11 — LIVE VALIDATION RESULT
+================================================================================
+
+================================================================================
+M3-11 LIVE WEBSOCKET REVALIDATION FAILED
+================================================================================
+ERROR: RuntimeError: WebSocket connected and frames were received, but no valid LTP frame was parsed by INDstocksWebSocket.parse_price_message().
+
+================================================================================
+M3-11 LIVE WEBSOCKET REVALIDATION SUMMARY
+================================================================================
+STATUS: FAIL
+
+SAFETY
+- Price WebSocket only
+- One instrument only
+- No order-update WebSocket
+- No order execution
+- No trading activation
+- Token value not recorded
+- Authorization header not recorded
+- Raw frames not recorded
+- No reconnect loop
+- No production source modification
+- No Layer 9 modification
+- No Zerodha modification
+
+LIVE VALIDATION
+FAILED / NOT COMPLETED
+
+ERROR
+RuntimeError: WebSocket connected and frames were received, but no valid LTP frame was parsed by INDstocksWebSocket.parse_price_message().
+
+END OF REPORT

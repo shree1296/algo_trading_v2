@@ -1,0 +1,89 @@
+{
+  "validator": "M3_38R10A25_INDSTOCKS_PHASE2_CONTRACT_CONFIG_AND_TOKEN_INJECTION",
+  "timestamp": "2026-08-20T13:47:18.081169",
+  "status": "PASSED",
+  "passes": [
+    "Required path found: C:\\Users\\Romala\\algo_trading_v2",
+    "Required path found: C:\\Users\\Romala\\algo_trading_v2\\backend_v2",
+    "Required path found: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker",
+    "Required path found: C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\indstocks",
+    "Layer 1 production components are outside modification scope",
+    "Zerodha broker components are outside modification scope",
+    "Layer 9 execution components are outside modification scope",
+    "Root configuration is outside modification scope",
+    "WebSocket operations disabled by script design",
+    "Subscription operations disabled by script design",
+    "Order operations disabled by script design",
+    "Protected path snapshot captured: __init__.py",
+    "Protected path snapshot captured: market_feed.py",
+    "Protected path snapshot captured: market_state.py",
+    "Protected path snapshot captured: tick_normalizer.py",
+    "Protected path snapshot captured: zerodha",
+    "Protected path snapshot captured: layer9_execution",
+    "Protected path snapshot captured: config.py",
+    "Access token placeholder replaced (length=264)",
+    "Local INDstocks settings file injected into repository",
+    "Local INDstocks environment file created",
+    "INDstocks configuration boundary updated",
+    "Local INDstocks secret paths added to .gitignore",
+    "INDstocks configuration import succeeded",
+    "Base URL contract validated",
+    "Instruments endpoint contract validated",
+    "Authentication header contract validated",
+    "Authentication prefix contract validated: empty",
+    "Local access token injection validated through configuration boundary",
+    "INDSTOCKS_SOURCE intentionally empty; not required by configured API contract",
+    "Maximum HTTP request safety limit respected",
+    "Protected path unchanged: __init__.py",
+    "Protected path unchanged: market_feed.py",
+    "Protected path unchanged: market_state.py",
+    "Protected path unchanged: tick_normalizer.py",
+    "Protected path unchanged: zerodha",
+    "Protected path unchanged: layer9_execution",
+    "Protected path unchanged: config.py"
+  ],
+  "warnings": [
+    "Authenticated verification received HTTP error response",
+    "Access token may be expired, invalid, or not authorized"
+  ],
+  "failures": [],
+  "api_contract": {
+    "base_url": "https://api.indstocks.com",
+    "instruments_url": "https://api.indstocks.com/market/instruments",
+    "authentication_header": "Authorization",
+    "authentication_prefix": "",
+    "indstocks_source": "",
+    "verification_endpoint": "/user/profile"
+  },
+  "token_verification": {
+    "attempted": true,
+    "request_count": 1,
+    "method": "GET",
+    "endpoint": "/user/profile",
+    "status": 403,
+    "payload_bytes": 707
+  },
+  "integrity": {
+    "before": {
+      "layer1___init__": "16f624489e190c26",
+      "layer1_market_feed": "f5af0728f59833ae",
+      "layer1_market_state": "49633536a527a6e9",
+      "layer1_tick_normalizer": "b746089e549e3f6b",
+      "zerodha": "08212bcf0386fa86",
+      "layer9_execution": "e3f1e3990e84cec2",
+      "root_config": "f9afb837d445ddd5"
+    },
+    "after": {
+      "layer1___init__": "16f624489e190c26",
+      "layer1_market_feed": "f5af0728f59833ae",
+      "layer1_market_state": "49633536a527a6e9",
+      "layer1_tick_normalizer": "b746089e549e3f6b",
+      "zerodha": "08212bcf0386fa86",
+      "layer9_execution": "e3f1e3990e84cec2",
+      "root_config": "f9afb837d445ddd5"
+    }
+  },
+  "passes_count": 38,
+  "warnings_count": 2,
+  "failures_count": 0
+}

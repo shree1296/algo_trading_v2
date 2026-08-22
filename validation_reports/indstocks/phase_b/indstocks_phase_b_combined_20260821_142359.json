@@ -1,0 +1,11 @@
+{
+  "phase": "B",
+  "status": "INDSTOCKS_PHASE_B_COMPLETED",
+  "phase_b_completion": "COMPLETED",
+  "http_requests_total": 2,
+  "phase_b_http_status": 200,
+  "phase_b_error": null,
+  "timestamp": "2026-08-21T14:23:59.286860",
+  "execution_safety_ok": true,
+  "integrity_ok": true
+}

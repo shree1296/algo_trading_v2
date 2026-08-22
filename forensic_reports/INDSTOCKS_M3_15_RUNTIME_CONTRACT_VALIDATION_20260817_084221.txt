@@ -1,0 +1,184 @@
+
+================================================================================
+M3-15 — INDSTOCKS MARKET-DATA ADAPTER RUNTIME CONTRACT VALIDATION
+================================================================================
+ROOT: C:\Users\Romala\algo_trading_v2
+MODE: RUNTIME / NO-NETWORK / FAKE-TRANSPORT
+
+================================================================================
+M3-15 — SAFETY GATE
+================================================================================
+[PASS] INDSTOCKS_TRADING_ENABLED is disabled
+[PASS] M3-15 uses an in-memory fake transport
+[PASS] No live WebSocket will be opened
+[PASS] No REST request will be performed
+[PASS] No credentials will be loaded
+[PASS] No order operation will be performed
+
+================================================================================
+M3-15 — IMPLEMENTED SOURCE VALIDATION
+================================================================================
+[PASS] websocket.py AST valid
+[INFO] websocket.py SHA256 prefix: 57c2a945e1b13436
+[PASS] market_data_adapter.py AST valid
+[INFO] market_data_adapter.py SHA256 prefix: e4bbba304881c3ab
+[PASS] indstocks_adapter.py AST valid
+[INFO] indstocks_adapter.py SHA256 prefix: 17b2c0991ec05e32
+[PASS] market_feed.py AST valid
+[INFO] market_feed.py SHA256 prefix: f5af0728f59833ae
+[PASS] tick_normalizer.py AST valid
+[INFO] tick_normalizer.py SHA256 prefix: b746089e549e3f6b
+[PASS] event_bus.py AST valid
+[INFO] event_bus.py SHA256 prefix: b1b01adaf5908bdd
+
+================================================================================
+M3-15 — IMPLEMENTATION IMPORT VALIDATION
+================================================================================
+[PASS] INDstocksWebSocket import succeeded
+[PASS] Market-data adapter import succeeded
+
+================================================================================
+M3-15 — FAKE TRANSPORT CONSTRUCTION
+================================================================================
+[PASS] INDstocksWebSocket constructed
+[PASS] Transport starts disconnected
+
+================================================================================
+M3-15 — CONNECT CONTRACT
+================================================================================
+[INFO] Fake transport intercepted endpoint: wss://ws-prices.indstocks.com/api/v1/ws/prices
+[PASS] connect() returned transport socket
+[PASS] is_connected() reports CONNECTED
+[PASS] Fake socket remains open after connect()
+
+================================================================================
+M3-15 — SUBSCRIBE CONTRACT
+================================================================================
+[PASS] subscribe() produces subscribe action
+[PASS] subscribe() preserves ltp mode
+[PASS] subscribe() preserves instrument list
+[PASS] Subscription bookkeeping updated
+
+================================================================================
+M3-15 — UNSUBSCRIBE CONTRACT
+================================================================================
+[PASS] unsubscribe() produces unsubscribe action
+[PASS] Unsubscribe bookkeeping updated
+
+================================================================================
+M3-15 — RECEIVE / CALLBACK CONTRACT
+================================================================================
+[PASS] receive() returns transport frame
+[PASS] Price frame parsed successfully
+[PASS] on_tick() callback invoked
+[PASS] Tick callback receives parsed price data
+
+================================================================================
+M3-15 — BROKER MARKET-DATA ADAPTER CONTRACT
+================================================================================
+[PASS] Adapter reflects connected transport state
+[PASS] Adapter receives transport tick
+[PASS] Adapter canonical tick contains required fields
+[PASS] Canonical LTP preserved
+[PASS] Instrument identity preserved
+
+================================================================================
+M3-15 — RECONNECT CONTRACT
+================================================================================
+[INFO] Fake transport intercepted endpoint: wss://ws-prices.indstocks.com/api/v1/ws/prices
+[PASS] reconnect() restores connected state
+[PASS] Reconnect preserves subscription bookkeeping
+
+================================================================================
+M3-15 — CLOSE / DISCONNECT CONTRACT
+================================================================================
+[PASS] close() transitions transport to disconnected
+[PASS] close() closes underlying transport
+[PASS] disconnect() remains idempotent
+
+================================================================================
+M3-15 — HEALTH CONTRACT
+================================================================================
+[PASS] Health response contains required fields
+[PASS] Health correctly reports disconnected state
+
+================================================================================
+M3-15 — ERROR CALLBACK CONTRACT
+================================================================================
+[PASS] on_error() callback invoked
+
+================================================================================
+M3-15 — ORDER / LAYER-9 BOUNDARY
+================================================================================
+[PASS] Market-data adapter contains no order/account methods
+[PASS] Existing IndStocks account/order adapter remains isolated
+
+================================================================================
+M3-15 — LAYER-1 BOUNDARY
+================================================================================
+[PASS] Layer 1 remains free of direct IndStocks coupling
+[PASS] Existing Zerodha transport remains present
+[PASS] Layer 1 still owns canonical tick normalization boundary
+[PASS] Layer 1 still owns event publication boundary
+
+================================================================================
+M3-15 — NO-NETWORK ASSERTION
+================================================================================
+[PASS] All lifecycle tests use FakeSocket
+[PASS] No real websocket.create_connection() call executed
+[PASS] No REST client invoked
+[PASS] No broker authentication executed
+[PASS] No subscription sent to IndStocks
+[PASS] Real websocket.create_connection restored after test
+
+================================================================================
+M3-15 — FINAL DECISION
+================================================================================
+[PASS] IndStocks market-data transport lifecycle contract validated.
+[PASS] Broker-neutral adapter contract validated.
+[PASS] Canonical tick boundary validated.
+[PASS] Layer-1 isolation validated.
+[PASS] Order/Layer-9 isolation validated.
+[PASS] No-network safety validated.
+
+================================================================================
+M3-15 — FINAL RESULT
+================================================================================
+STATUS: RUNTIME_CONTRACT_VALIDATED
+
+SAFETY
+- No live WebSocket connection.
+- No REST request.
+- No authentication.
+- No credential loading.
+- No broker subscription.
+- No broker unsubscribe.
+- No order execution.
+- No Layer 9 modification.
+- No Zerodha modification.
+
+VALIDATED
+- WebSocket construction.
+- Connection lifecycle.
+- Subscription contract.
+- Unsubscription contract.
+- Receive contract.
+- Parser contract.
+- Tick callback.
+- Error callback.
+- Broker market-data adapter.
+- Canonical tick boundary.
+- Reconnect lifecycle.
+- Close/disconnect lifecycle.
+- Health contract.
+- Layer-1 isolation.
+- Order/Layer-9 isolation.
+
+NEXT GATE
+M3-16 — controlled live IndStocks price-feed validation.
+
+IMPORTANT
+M3-16 must remain read-only market-data validation.
+Do not enable IndStocks trading.
+Do not test order execution.
+Do not modify Layer 9.

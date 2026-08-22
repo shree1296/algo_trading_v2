@@ -1,0 +1,142 @@
+================================================================================
+M3 PREFLIGHT FORENSIC REPORT
+================================================================================
+UTC: 2026-08-17T07:04:58.394624+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+
+[1] REPOSITORY TARGET FILES
+[FOUND] backend_v2/broker/indstocks/client.py
+[AST PASS] backend_v2/broker/indstocks/client.py
+[FOUND] backend_v2/broker/indstocks/market_data.py
+[AST PASS] backend_v2/broker/indstocks/market_data.py
+[FOUND] backend_v2/broker/indstocks/instruments.py
+[AST PASS] backend_v2/broker/indstocks/instruments.py
+[FOUND] backend_v2/broker/indstocks/auth.py
+[AST PASS] backend_v2/broker/indstocks/auth.py
+[FOUND] backend_v2/broker/indstocks/session_manager.py
+[AST PASS] backend_v2/broker/indstocks/session_manager.py
+[FOUND] backend_v2/broker/indstocks/rate_limiter.py
+[AST PASS] backend_v2/broker/indstocks/rate_limiter.py
+[FOUND] backend_v2/broker/indstocks/retry_policy.py
+[AST PASS] backend_v2/broker/indstocks/retry_policy.py
+[FOUND] backend_v2/broker/indstocks/websocket.py
+[AST PASS] backend_v2/broker/indstocks/websocket.py
+[FOUND] backend_v2/broker/indstocks_adapter.py
+[AST PASS] backend_v2/broker/indstocks_adapter.py
+[FOUND] backend_v2/broker/adapter.py
+[AST PASS] backend_v2/broker/adapter.py
+[FOUND] backend_v2/broker/registry.py
+[AST PASS] backend_v2/broker/registry.py
+
+[2] OFFICIAL INDSTOCKS DOCUMENTATION CRAWL
+
+[DOC] overview: https://api-docs.indstocks.com/api-overview/
+[PASS] overview documentation retrieved (55371 bytes)
+[DOC] conventions: https://api-docs.indstocks.com/conventions/
+[PASS] conventions documentation retrieved (26561 bytes)
+[DOC] instruments: https://api-docs.indstocks.com/instruments/
+[PASS] instruments documentation retrieved (27533 bytes)
+[DOC] market_quotes: https://api-docs.indstocks.com/MarketQuote/
+[PASS] market_quotes documentation retrieved (43884 bytes)
+[DOC] websocket: https://api-docs.indstocks.com/Websockets/
+[PASS] websocket documentation retrieved (32857 bytes)
+[DOC] users: https://api-docs.indstocks.com/Users/
+[PASS] users documentation retrieved (48245 bytes)
+[DOC] faq: https://api-docs.indstocks.com/faq/
+[PASS] faq documentation retrieved (59812 bytes)
+
+[3] DOCUMENTED MARKET-DATA CONTRACT
+[PASS] base_url
+[PASS] instruments_endpoint
+[PASS] equity_source
+[PASS] fno_source
+[PASS] index_source
+[PASS] full_quotes
+[PASS] ltp_quotes
+[PASS] market_depth
+[PASS] scrip_codes
+[PASS] authorization
+[PASS] api_version
+[PASS] price_websocket
+[PASS] segment_token_ws
+
+[4] CURRENT INDSTOCKS IMPLEMENTATION
+[FOUND] market_data_module
+[FOUND] client_module
+[FOUND] websocket_module
+[FOUND] instrument_module
+[FOUND] auth_module
+[FOUND] session_manager
+[FOUND] adapter
+
+[5] REST MARKET-DATA IMPLEMENTATION COMPARISON
+[PASS] instruments
+[PASS] full_quotes
+[PASS] ltp_quotes
+[PASS] market_depth
+[PASS] scrip_codes
+[PENDING] api_version
+[PASS] raw_authorization
+
+[6] SECURITY-ID / SCRIP-CODE INTEGRATION
+[PENDING] NSE_ prefix
+[PENDING] BSE_ prefix
+[PENDING] NFO_ prefix
+[PENDING] BFO_ prefix
+[PENDING] NIDX_ prefix
+[PENDING] BIDX_ prefix
+[PASS] resolver
+
+[7] WEBSOCKET IMPLEMENTATION STATUS
+[PASS] price websocket
+[PENDING] subscribe
+[PENDING] ltp mode
+[PENDING] quote mode
+[PENDING] segment token
+[PENDING] reconnect
+[PENDING] heartbeat
+
+[8] AUTHENTICATION / TOKEN LIFECYCLE
+[PASS] Authorization header
+[PASS] token environment variable
+[PENDING] token expiry handling
+[PENDING] token refresh
+[PENDING] 7 AM lifecycle
+[PENDING] active-token limit
+
+[9] TRADING SAFETY
+[REVIEW] Dangerous/trading symbol present: requests\.post
+[PASS] No implementation match: requests\.put
+[PASS] No implementation match: requests\.patch
+[PASS] No implementation match: requests\.delete
+[REVIEW] Dangerous/trading symbol present: \.post\(
+[PASS] No implementation match: \.put\(
+[PASS] No implementation match: \.patch\(
+[PASS] No implementation match: \.delete\(
+[REVIEW] Dangerous/trading symbol present: place_order
+[REVIEW] Dangerous/trading symbol present: modify_order
+[REVIEW] Dangerous/trading symbol present: cancel_order
+
+[10] OFFICIAL DOCUMENTATION EVIDENCE
+[DOC PASS] instrument endpoint
+[DOC PASS] full quote endpoint
+[DOC PASS] LTP endpoint
+[DOC PASS] market depth endpoint
+[DOC PASS] scrip-codes
+[DOC PASS] price websocket
+[DOC PASS] Authorization
+[DOC PASS] API-Version
+
+[11] M3 PREFLIGHT CONCLUSION
+[PASS] Official REST market-data contract located
+[PASS] Official price WebSocket contract located
+
+IMPORTANT:
+- This script does not authenticate.
+- This script does not call market-data endpoints.
+- This script does not connect to WebSocket.
+- This script does not place or modify orders.
+- This script does not modify repository files.
+- Token lifecycle requirements remain an implementation task.
+- M3 implementation must preserve IndStocks order blocking.
+- Zerodha behavior must remain unchanged.

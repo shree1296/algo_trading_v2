@@ -1,0 +1,40 @@
+{
+    "validator": "INDSTOCKS_PHASE_C",
+    "timestamp": "2026-08-21T13:05:46.400768",
+    "project_root": "C:\\Users\\Romala\\algo_trading_v2",
+    "backend_root": "C:\\Users\\Romala\\algo_trading_v2\\backend_v2",
+    "phase_b_completed": true,
+    "phase_b_success_report": "indstocks_phase_b_final_20260821_121353.json",
+    "authentication_valid": true,
+    "api_target_valid": true,
+    "live_probe_successful": false,
+    "live_probe_status_code": 403,
+    "http_requests": 1,
+    "passes": 48,
+    "warnings": 0,
+    "failures": 1,
+    "status": "INDSTOCKS_PHASE_C_NOT_COMPLETED",
+    "phase_c_completion": "NOT_COMPLETED",
+    "live_probe_response_preview": "{\"message\":\"The provided access_token is either incorrect, expired, or has been revoked. The user needs to re-authenticate.\",\"success\":false}",
+    "http_methods_used": [
+        "GET"
+    ],
+    "pre_validation_snapshot": {
+        "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c26",
+        "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833ae",
+        "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e9",
+        "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b",
+        "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "2d3043dfa5211082",
+        "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "d4856d4c6b91e88b",
+        "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd5"
+    },
+    "post_validation_snapshot": {
+        "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\__init__.py": "16f624489e190c26",
+        "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_feed.py": "f5af0728f59833ae",
+        "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\market_state.py": "49633536a527a6e9",
+        "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer1_market\\tick_normalizer.py": "b746089e549e3f6b",
+        "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\broker\\zerodha": "2d3043dfa5211082",
+        "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\layer9_execution": "d4856d4c6b91e88b",
+        "C:\\Users\\Romala\\algo_trading_v2\\backend_v2\\config.py": "f9afb837d445ddd5"
+    }
+}

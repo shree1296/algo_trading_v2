@@ -1,3 +1,5 @@
+from __future__ import annotations
+from backend_v2.broker.indstocks_resolver import get_indstocks_broker
 import logging
 logger = logging.getLogger(__name__)
 """PortfolioService — authoritative read-model for the Portfolio & Performance page.
@@ -43,7 +45,6 @@ into the exact frontend contract consumed by the Portfolio page. It performs
 NO calculations except simple aggregation/composition of backend-owned values.
 """
 
-from __future__ import annotations
 
 import threading
 import time
@@ -930,4 +931,3 @@ class PortfolioService:
 
 # Global singleton (mirrors opportunities_service / current_decision_service)
 portfolio_service = PortfolioService()
-

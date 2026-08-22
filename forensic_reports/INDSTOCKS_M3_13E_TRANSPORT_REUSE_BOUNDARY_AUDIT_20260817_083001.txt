@@ -1,0 +1,278 @@
+
+================================================================================
+M3-13E — INDSTOCKS WEBSOCKET TRANSPORT REUSE-BOUNDARY AUDIT
+================================================================================
+UTC: 2026-08-17T08:30:01.646310+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+
+================================================================================
+M3-13E — SAFETY
+================================================================================
+[PASS] INDSTOCKS_TRADING_ENABLED is disabled
+[PASS] Current backend root found: C:\Users\Romala\algo_trading_v2\backend_v2
+[PASS] Found current candidate: C:\Users\Romala\algo_trading_v2\backend_v2\layer1_market\market_feed.py
+[PASS] Found IndStocks target: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\websocket.py
+
+================================================================================
+M3-13E — TARGET AST VALIDATION
+================================================================================
+[PASS] market_feed.py AST valid
+[INFO] Layer-1 WebsocketManager SHA256 prefix: 146ddb4e564fe8f6
+[PASS] WebsocketManager class found
+[INFO] Methods: __init__, is_running, connection_state, _set_connection_state, _get_connection_state, health_check, _validate_session, _cleanup_ticker, _create_ticker, _connect_with_timeout, _start_health_monitor, _health_check_internal, _trigger_reconnect, start, startup, stop, disconnect, connect, reconnect, _on_connect, _on_close, _on_error, _on_ticks, subscribe, unsubscribe
+
+================================================================================
+M3-13E — BROKER / TRANSPORT IMPORT OWNERSHIP
+================================================================================
+[FINDING] Zerodha/Kite imports discovered:
+  [ZERODHA] 24: kiteconnect KiteTicker
+[PASS] No direct IndStocks import discovered
+[WARN] No direct low-level transport import discovered in market_feed.py
+[PASS] Event-bus related imports discovered
+  [EVENT] 29: backend_v2.core.event_bus event_bus
+
+================================================================================
+M3-13E — BROKER SYMBOL COUPLING
+================================================================================
+[FINDING] Zerodha/Kite symbols discovered:
+  105: KiteTicker
+  105: ticker
+  198: ticker
+  200: ticker
+  204: ticker
+  211: KiteTicker
+  211: ticker
+  212: KITE_API_KEY
+  217: ticker
+  220: ticker
+  221: ticker
+  222: ticker
+  233: ticker
+  241: ticker
+  274: ticker
+  338: KITE_API_KEY
+  438: ticker
+  584: ticker
+  586: ticker
+  593: ticker
+  631: ticker
+  633: ticker
+[PASS] No explicit IndStocks symbol discovered
+
+================================================================================
+M3-13E — INSTANCE TRANSPORT OWNERSHIP
+================================================================================
+[ATTRIBUTE] line 121: self._state_lock = threading.Lock()
+[ATTRIBUTE] line 122: self._reconnect_lock = threading.Lock()
+[ATTRIBUTE] line 123: self._stop_event = threading.Event()
+[ATTRIBUTE] line 124: self._connected_event = threading.Event()
+[ATTRIBUTE] line 125: self._subscriptions_lock = threading.Lock()
+[ATTRIBUTE] line 237: self._last_connect_attempt = time.time()
+[ATTRIBUTE] line 266: self._health_monitor_thread = threading.Thread(
+            target=health_monitor_loop, daemon=True, name="HealthMonitor"
+        )
+[ATTRIBUTE] line 343: self.running = True
+[ATTRIBUTE] line 381: self.running = False
+[ATTRIBUTE] line 424: self._last_successful_connection = time.time()
+[ATTRIBUTE] line 425: self._retry_count = 0
+[ATTRIBUTE] line 456: self._last_error = f"{code} - {reason}"
+[ATTRIBUTE] line 457: self._last_error_time = time.time()
+[ATTRIBUTE] line 470: self._last_tick_time = now
+[ATTRIBUTE] line 147: self._connection_state = new_state
+[ATTRIBUTE] line 178: self.kite_client = KiteClient()
+[ATTRIBUTE] line 211: self.ticker = KiteTicker(
+                api_key=settings.KITE_API_KEY,
+                access_token=SessionManager.get_access_token(),
+            )
+[ATTRIBUTE] line 329: self._reconnect_worker_thread = threading.Thread(
+                target=reconnect_worker, daemon=True, name="ReconnectWorker"
+            )
+[ATTRIBUTE] line 350: self.running = False
+[ATTRIBUTE] line 356: self.running = False
+[ATTRIBUTE] line 362: self.running = False
+[ATTRIBUTE] line 204: self.ticker = None
+[ATTRIBUTE] line 245: self._last_successful_connection = time.time()
+[ATTRIBUTE] line 246: self._last_error = None
+
+================================================================================
+M3-13E — TRANSPORT METHOD BODY INSPECTION
+================================================================================
+
+[METHOD] _validate_session (line 175)
+[INFO]   calls: KiteClient, SessionManager.get_access_token, logger.error, self._set_connection_state, self.kite_client.get_profile
+[INFO]   attributes: ConnectionState.FAILED, SessionManager.get_access_token, logger.error, self._set_connection_state, self.kite_client, self.kite_client.get_profile
+[INFO]   relevant literals: Validate Kite session and profile before connecting. | ❌ No access token available.
+
+[METHOD] _create_ticker (line 206)
+[INFO]   calls: KiteTicker, SessionManager.get_access_token, log_index, logger.error, self._cleanup_ticker
+[INFO]   attributes: SessionManager.get_access_token, logger.error, self._cleanup_ticker, self._on_close, self._on_connect, self._on_error, self._on_ticks, self.ticker, self.ticker.on_close, self.ticker.on_connect, self.ticker.on_error, self.ticker.on_ticks, settings.KITE_API_KEY
+[INFO]   relevant literals: Create and configure KiteTicker with callbacks as attributes. | Assigned self.ticker.on_ticks callback | ❌ KiteTicker creation failed: 
+
+[METHOD] _connect_with_timeout (line 231)
+[INFO]   calls: logger.error, self._connected_event.clear, self._connected_event.wait, self._set_connection_state, self.ticker.connect, time.time
+[INFO]   attributes: ConnectionState.CONNECTED, ConnectionState.CONNECTING, logger.error, self._connected_event, self._connected_event.clear, self._connected_event.wait, self._last_connect_attempt, self._last_error, self._last_successful_connection, self._set_connection_state, self.ticker, self.ticker.connect, time.time
+[INFO]   relevant literals: Connect to KiteTicker with timeout using event-based synchronization. | ❌ KiteTicker connection timed out after  | ❌ KiteTicker connection failed: 
+
+[METHOD] _trigger_reconnect (line 290)
+[INFO]   calls: logger.info, logger.warning, self._cleanup_ticker, self._connect_with_timeout, self._create_ticker, self._get_connection_state, self._reconnect_worker_thread.is_alive, self._reconnect_worker_thread.start, self._set_connection_state, self._stop_event.wait, threading.Thread
+[INFO]   attributes: ConnectionState.FAILED, ConnectionState.RECONNECTING, logger.info, logger.warning, self._cleanup_ticker, self._connect_with_timeout, self._create_ticker, self._get_connection_state, self._reconnect_count, self._reconnect_lock, self._reconnect_worker_thread, self._reconnect_worker_thread.is_alive, self._reconnect_worker_thread.start, self._retry_count, self._set_connection_state, self._stop_event, self._stop_event.wait, threading.Thread
+[INFO]   relevant literals: ⚠️ Reconnect max retries (%d) exhausted. WebSocket will remain in FAILED state. Manual restart required to re-establish broker connection.
+
+[METHOD] start (line 334)
+[INFO]   calls: log_index, logger.info, logger.warning, print, self._connect_with_timeout, self._create_ticker, self._set_connection_state, self._start_health_monitor, self._stop_event.clear, self._validate_session, threading.current_thread
+[INFO]   attributes: ConnectionState.FAILED, ConnectionState.INITIALIZING, logger.info, logger.warning, name, self._connect_with_timeout, self._create_ticker, self._set_connection_state, self._start_health_monitor, self._stop_event, self._stop_event.clear, self._validate_session, self.running, settings.KITE_API_KEY, threading.current_thread
+[INFO]   relevant literals: Start the WebSocket connection. | WebsocketManager.start() CALLED | WebsocketManager.start() CALLED | ✅ WebSocket Manager started successfully | ⚠️ WebSocket already running | [DIAG:ws.start] _validate_session OK, calling _create_ticker... | [DIAG:ws.start] _create_ticker OK, calling _connect_with_timeout... | [DIAG:ws.start] SUCCESS! Websocket fully connected and subscribed. | [DIAG:ws.start] FAILED at _create_ticker
+
+[METHOD] stop (line 378)
+[INFO]   calls: logger.info, logger.warning, self._cleanup_ticker, self._connected_event.set, self._set_connection_state, self._stop_event.set, thread.is_alive, thread.join, threading.current_thread
+[INFO]   attributes: ConnectionState.DISCONNECTED, logger.info, logger.warning, self._cleanup_ticker, self._connect_thread, self._connected_event, self._connected_event.set, self._health_monitor_thread, self._reconnect_worker_thread, self._set_connection_state, self._stop_event, self._stop_event.set, self.running, thread.is_alive, thread.join, threading.current_thread
+[INFO]   relevant literals: Stop the WebSocket connection and all threads. | Stopping WebSocket Manager... | ✅ WebSocket Manager stopped
+
+[METHOD] disconnect (line 401)
+[INFO]   calls: self.stop
+[INFO]   attributes: self.stop
+
+[METHOD] connect (line 405)
+[INFO]   calls: self.start
+[INFO]   attributes: self.running, self.start
+
+[METHOD] reconnect (line 410)
+[INFO]   calls: logger.info, self.start, self.stop
+[INFO]   attributes: logger.info, self.start, self.stop
+[INFO]   relevant literals: Layer 0 contract: Stop and restart the WebSocket connection. | Reconnecting WebSocket Manager...
+
+[METHOD] _on_connect (line 416)
+[INFO]   calls: getattr, list, log_index, logger.debug, logger.info, self._buffered_subscriptions.clear, self._connected_event.set, self._set_connection_state, self.subscribe, time.time
+[INFO]   attributes: ConnectionState.CONNECTED, logger.debug, logger.info, self._buffered_subscriptions, self._buffered_subscriptions.clear, self._connected_event, self._connected_event.set, self._last_successful_connection, self._retry_count, self._set_connection_state, self.subscribe, self.ticker, time.time
+[INFO]   relevant literals: Callback for successful WebSocket connection. | WebSocket CONNECTED | ✅ WebSocket Connected. Syncing subscriptions... | DIAGNOSTIC[_on_connect] Ticker connected=%s | Subscribed to 
+
+[METHOD] _on_close (line 445)
+[INFO]   calls: logger.warning, self._connected_event.clear, self._set_connection_state, self._trigger_reconnect
+[INFO]   attributes: ConnectionState.DISCONNECTED, logger.warning, self._connected_event, self._connected_event.clear, self._set_connection_state, self._trigger_reconnect, self.running
+[INFO]   relevant literals: Callback for WebSocket close. | ⚠️ WebSocket closed: 
+
+[METHOD] _on_error (line 453)
+[INFO]   calls: logger.error, self._connected_event.clear, self._set_connection_state, self._trigger_reconnect, time.time
+[INFO]   attributes: ConnectionState.DISCONNECTED, logger.error, self._connected_event, self._connected_event.clear, self._last_error, self._last_error_time, self._set_connection_state, self._trigger_reconnect, self.running, time.time
+[INFO]   relevant literals: Callback for WebSocket error. | ❌ WebSocket error: 
+
+[METHOD] _on_ticks (line 463)
+[INFO]   calls: INDEX_TOKENS.get, LIVE_QUOTES.get, SYMBOL_NORMALIZATION.get, TOKEN_SYMBOL_MAP.get, TickNormalizer.normalize, event_bus.publish_threadsafe, int, len, log_index, logger.debug, logger.exception, normalized.get, normalized.setdefault, record_latency, tick_data.get, time.time, update_live_quote
+[INFO]   attributes: INDEX_TOKENS.get, LIVE_QUOTES.get, SYMBOL_NORMALIZATION.get, TOKEN_SYMBOL_MAP.get, TickNormalizer.normalize, event_bus.publish_threadsafe, logger.debug, logger.exception, normalized.get, normalized.setdefault, self._last_tick_time, self._ticks_received, tick_data.get, time.time
+[INFO]   relevant literals: instrument_token | LIVE_QUOTES Cache Size: %d tokens | INDEX_TICK token= |  ltp= | UPDATE_LIVE_QUOTE symbol= |  token= |  ltp= | LIVE_QUOTES_UPDATED symbol= | UNMAPPED token= | ltp | ltp
+
+[METHOD] subscribe (line 568)
+[INFO]   calls: isinstance, len, list, logger.exception, logger.info, logger.warning, self._buffered_subscriptions.update, self._get_connection_state, self.subscriptions.update, self.ticker.set_mode, self.ticker.subscribe, set
+[INFO]   attributes: ConnectionState.CONNECTED, logger.exception, logger.info, logger.warning, self._buffered_subscriptions, self._buffered_subscriptions.update, self._get_connection_state, self._subscriptions_lock, self.subscriptions, self.subscriptions.update, self.ticker, self.ticker.MODE_FULL, self.ticker.set_mode, self.ticker.subscribe
+[INFO]   relevant literals: Subscribe to a list of instrument tokens. | DIAGNOSTIC[subscribe] SUBSCRIBE CALLED count=%d sample=%s | DIAGNOSTIC[subscribe] MODE_FULL applied count=%d | 📡 Subscribed to tokens | Error while subscribing tokens: %s | sample_tokens | subscribed_count | sample_tokens
+
+[METHOD] unsubscribe (line 619)
+[INFO]   calls: logger.exception, logger.info, self._get_connection_state, self.subscriptions.discard, self.ticker.unsubscribe
+[INFO]   attributes: ConnectionState.CONNECTED, logger.exception, logger.info, self._get_connection_state, self._subscriptions_lock, self.subscriptions, self.subscriptions.discard, self.ticker, self.ticker.unsubscribe
+[INFO]   relevant literals: Unsubscribe from a list of instrument tokens. | 🔕 Unsubscribed from tokens | Error while unsubscribing tokens: %s | tokens
+
+================================================================================
+M3-13E — SUBSCRIPTION OWNERSHIP CONTRACT
+================================================================================
+[PASS] subscribe_found: evidence present
+[PASS] unsubscribe_found: evidence present
+[PASS] token_based: evidence present
+[INFO] symbol_based: not proven
+[PASS] mode_based: evidence present
+[PASS] broker_object_based: evidence present
+
+================================================================================
+M3-13E — CALLBACK CONTRACT
+================================================================================
+[PASS] _on_connect() exists
+[PASS] _on_close() exists
+[PASS] _on_error() exists
+[PASS] _on_ticks() exists
+
+================================================================================
+M3-13E — INDSTOCKS INTERFACE
+================================================================================
+[INFO] IndStocks methods: connect_price_feed, parse_price_message
+[PASS] IndStocks connect_price_feed() exists
+[PASS] IndStocks parse_price_message() exists
+[PASS] IndStocks price-feed endpoint present
+[PASS] IndStocks order-update endpoint absent
+
+================================================================================
+M3-13E — TRANSPORT OWNERSHIP SCORING
+================================================================================
+[INFO] transport: 19
+[INFO] zerodha: 21
+[INFO] indstocks: 0
+[INFO] event_bus: 2
+
+================================================================================
+M3-13E — REUSE BOUNDARY DECISION
+================================================================================
+[INFO] Transport score: 19
+[INFO] Zerodha coupling score: 21
+[INFO] IndStocks coupling score: 0
+[INFO] Event-bus score: 2
+[FINDING] Layer-1 WebsocketManager has material Zerodha/Kite coupling.
+[INFO] Generic lifecycle methods alone are not sufficient to classify it as broker-neutral.
+
+================================================================================
+M3-13E — PRODUCTION SOURCE IMMUTABILITY
+================================================================================
+[PASS] Layer-1 market_feed.py unchanged
+[PASS] IndStocks websocket.py unchanged
+
+================================================================================
+M3-13E — SAFETY CONCLUSION
+================================================================================
+[PASS] No WebSocket connection performed
+[PASS] No REST request performed
+[PASS] No authentication performed
+[PASS] No credentials loaded
+[PASS] No subscription sent
+[PASS] No unsubscribe sent
+[PASS] No order execution
+[PASS] No trading activation
+[PASS] No Layer 9 modification
+[PASS] No Zerodha modification
+[PASS] No production source modification
+
+================================================================================
+M3-13E — FINAL REUSE-BOUNDARY SUMMARY
+================================================================================
+CLASSIFICATION: HYBRID_REQUIRES_ADAPTER
+
+OWNERSHIP SCORES
+- transport: 19
+- zerodha: 21
+- indstocks: 0
+- event_bus: 2
+
+SUBSCRIPTION
+- subscribe_found: True
+- unsubscribe_found: True
+- token_based: True
+- symbol_based: False
+- mode_based: True
+- broker_object_based: True
+
+CALLBACK CONTRACT
+- _on_connect: True
+- _on_close: True
+- _on_error: True
+- _on_ticks: True
+
+SAFETY
+- No live WebSocket connection
+- No REST calls
+- No authentication
+- No credentials loaded
+- No subscription sent
+- No unsubscribe sent
+- No production source modification
+- No Layer 9 modification
+- No Zerodha modification
+- No IndStocks trading activation
+
+IMPLEMENTATION GATE
+Do NOT directly reuse Layer-1 transport for IndStocks. A broker adapter boundary must be designed first.

@@ -1,83 +1,53 @@
-"""
-INDstocks market-data adapter.
-
-REST capabilities documented by INDstocks:
-
-    GET /market/quotes/full
-    GET /market/quotes/ltp
-    GET /market/quotes/mkt
-
-No WebSocket is opened by this module.
-"""
-
 from __future__ import annotations
 
-from typing import Any, Iterable
+from typing import Any, Dict, Iterable, List
 
-from .client import INDstocksClient
+from backend_v2.broker.indstocks.client import IndstocksClient
 
 
-class INDstocksMarketData:
+class IndstocksMarketData:
+    """
+    Market-data boundary.
+
+    Phase 1 does not retrieve live market data.
+    """
 
     def __init__(
         self,
-        client: INDstocksClient | None = None,
+        client: IndstocksClient,
     ) -> None:
 
-        self.client = client or INDstocksClient()
+        self._client = client
 
-    @staticmethod
-    def _codes(
-        scrip_codes: str | Iterable[str],
-    ) -> str:
-
-        if isinstance(
-            scrip_codes,
-            str,
-        ):
-
-            return scrip_codes
-
-        return ",".join(
-            str(value)
-            for value in scrip_codes
-        )
-
-    def full_quotes(
+    def get_quote(
         self,
-        scrip_codes: str | Iterable[str],
-    ) -> dict[str, Any]:
+        instrument: Any,
+    ) -> Dict[str, Any]:
 
-        return self.client.get(
-            "/market/quotes/full",
-            params={
-                "scrip-codes":
-                    self._codes(scrip_codes)
-            },
-        )
+        return {
+            "instrument": instrument,
+            "available": False,
+            "reason": (
+                "LIVE_MARKET_DATA_NOT_ENABLED_IN_PHASE_1"
+            ),
+            "network_enabled": False,
+        }
 
-    def ltp(
+    def get_quotes(
         self,
-        scrip_codes: str | Iterable[str],
-    ) -> dict[str, Any]:
+        instruments: Iterable[Any],
+    ) -> List[Dict[str, Any]]:
 
-        return self.client.get(
-            "/market/quotes/ltp",
-            params={
-                "scrip-codes":
-                    self._codes(scrip_codes)
-            },
-        )
+        return [
+            self.get_quote(
+                instrument
+            )
+            for instrument in instruments
+        ]
 
-    def market_depth(
-        self,
-        scrip_codes: str | Iterable[str],
-    ) -> dict[str, Any]:
-
-        return self.client.get(
-            "/market/quotes/mkt",
-            params={
-                "scrip-codes":
-                    self._codes(scrip_codes)
-            },
-        )
+# -------------------------------------------------------------------
+# Backward-compatible import alias
+# The integration layer expects INDstocksMarketData.
+# Preserve the existing implementation class unchanged.
+# -------------------------------------------------------------------
+INDstocksMarketData = IndstocksMarketData

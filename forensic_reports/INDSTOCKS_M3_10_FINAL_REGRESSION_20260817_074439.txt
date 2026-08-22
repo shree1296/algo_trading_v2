@@ -1,0 +1,121 @@
+================================================================================
+INDSTOCKS M3-10 FINAL REGRESSION VALIDATION
+================================================================================
+UTC: 2026-08-17T07:44:39.001749+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+STATUS: PASS
+
+SAFETY
+- No live WebSocket connection
+- No REST calls
+- No authentication
+- No order execution
+- No trading activation
+- No credentials printed
+- No tokens printed
+- No Authorization headers printed
+- No production source modification
+- No Layer 9 modification
+- No Zerodha modification
+
+VALIDATION
+[PASS] INDSTOCKS_TRADING_ENABLED is disabled
+[PASS] Found: backend_v2\broker\indstocks\websocket.py
+[PASS] Found: backend_v2\broker\indstocks\market_data.py
+[PASS] Found: backend_v2\broker\indstocks\client.py
+[PASS] Found: backend_v2\broker\indstocks\instruments.py
+[PASS] Found: backend_v2\broker\indstocks_adapter.py
+[PASS] Found: backend_v2\broker\adapter.py
+[PASS] Found: backend_v2\broker\registry.py
+[PASS] Found: backend_v2\layer9_execution\broker_router.py
+[PASS] Found: backend_v2\layer9_execution\order_router.py
+[PASS] Found: backend_v2\layer9_execution\order_status_poller.py
+[PASS] Found: backend_v2\layer9_execution\order_monitor.py
+[PASS] AST valid: backend_v2\broker\indstocks\websocket.py
+[PASS] AST valid: backend_v2\broker\indstocks\market_data.py
+[PASS] AST valid: backend_v2\broker\indstocks\client.py
+[PASS] AST valid: backend_v2\broker\indstocks\instruments.py
+[PASS] AST valid: backend_v2\broker\indstocks_adapter.py
+[PASS] AST valid: backend_v2\broker\adapter.py
+[PASS] AST valid: backend_v2\broker\registry.py
+[PASS] AST valid: backend_v2\layer9_execution\broker_router.py
+[PASS] AST valid: backend_v2\layer9_execution\order_router.py
+[PASS] AST valid: backend_v2\layer9_execution\order_status_poller.py
+[PASS] AST valid: backend_v2\layer9_execution\order_monitor.py
+[PASS] INDstocksWebSocket class found
+[PASS] connect_price_feed() exists
+[PASS] parse_price_message() exists
+[PASS] connect_order_updates() absent
+[PASS] Order-update WebSocket endpoint remains absent
+[PASS] Price WebSocket endpoint preserved
+[PASS] No HTTP write operations found
+[PASS] No trading methods found
+[PASS] INDstocksWebSocket imported successfully
+[PASS] INDstocksWebSocket constructed without live network activity
+[PASS] parse_price_message() callable
+[PASS] Double-encoded LTP frame parsed
+[PASS] Bytes LTP frame parsed
+[PASS] Single JSON object parsed
+[PASS] Already-decoded dict parsed
+[PASS] Double-encoded quote frame parsed
+[PASS] Malformed frame rejected safely
+[PASS] Scalar frame rejected safely
+[PASS] Heartbeat rejected safely
+[PASS] Missing-data frame rejected safely
+[PASS] LTP endpoint preserved
+[PASS] Full quotes endpoint preserved
+[PASS] Market depth endpoint preserved
+[PASS] API-Version contract present
+[PASS] Authorization contract present
+[PASS] No Bearer token construction detected
+[PASS] full_quotes() exists
+[PASS] ltp() exists
+[PASS] market_depth() exists
+[PASS] Market-data implementation is GET/read scoped
+[PASS] NSE_ contract evidence present
+[PASS] BSE_ contract evidence present
+[PASS] NFO_ contract evidence present
+[PASS] NIDX_ contract evidence present
+[PASS] Registry symbol present: BrokerRegistry
+[PASS] Registry symbol present: get_broker
+[PASS] Registry symbol present: ZerodhaAdapter
+[PASS] Registry symbol present: IndStocksAdapter
+[PASS] UnknownBrokerError present
+[PASS] place_order() presence inspected
+[PASS] modify_order() presence inspected
+[PASS] cancel_order() presence inspected
+[PASS] No direct trading HTTP operation detected
+[PASS] Layer 9 uses get_broker(): backend_v2\layer9_execution\broker_router.py
+[PASS] No direct KiteClient AST dependency: backend_v2\layer9_execution\broker_router.py
+[PASS] Layer 9 uses get_broker(): backend_v2\layer9_execution\order_router.py
+[PASS] No direct KiteClient AST dependency: backend_v2\layer9_execution\order_router.py
+[PASS] Layer 9 uses get_broker(): backend_v2\layer9_execution\order_status_poller.py
+[PASS] No direct KiteClient AST dependency: backend_v2\layer9_execution\order_status_poller.py
+[PASS] Layer 9 uses get_broker(): backend_v2\layer9_execution\order_monitor.py
+[PASS] No direct KiteClient AST dependency: backend_v2\layer9_execution\order_monitor.py
+[PASS] M3 evidence report present: INDSTOCKS_M2_BROKER_RUNTIME_VALIDATION_20260817_070105.txt
+[PASS] M3 evidence report present: INDSTOCKS_M3_06_LIVE_WEBSOCKET_VALIDATION_20260817_072355.txt
+[PASS] M3 evidence report present: INDSTOCKS_M3_06_WEBSOCKET_DOUBLE_DECODE_20260817_072710.txt
+[PASS] M3 evidence report present: INDSTOCKS_M3_06_WEBSOCKET_DOUBLE_DECODE_20260817_072808.txt
+[PASS] M3 evidence report present: INDSTOCKS_M3_08_WEBSOCKET_PARSER_INTEGRATION_20260817_073922.txt
+[PASS] M3 evidence report present: INDSTOCKS_M3_09_WEBSOCKET_LIFECYCLE_VALIDATION_20260817_074237.txt
+[PASS] No live WebSocket connection performed by M3-10
+[PASS] No REST request performed by M3-10
+[PASS] No authentication performed by M3-10
+[PASS] No subscription sent to live service
+[PASS] No order operation performed
+[PASS] No production source modified
+[PASS] No Layer 9 source modified
+[PASS] No Zerodha source modified
+
+FORENSIC FINDINGS / WARNINGS
+[WARN] BFO_ not explicitly present in instruments.py/market_data.py; resolver may own this contract
+[WARN] BIDX_ not explicitly present in instruments.py/market_data.py; resolver may own this contract
+
+LIVE VALIDATION
+NOT PERFORMED.
+
+M3-10 is a final static/mock regression gate.
+No production source was modified.
+
+END OF REPORT

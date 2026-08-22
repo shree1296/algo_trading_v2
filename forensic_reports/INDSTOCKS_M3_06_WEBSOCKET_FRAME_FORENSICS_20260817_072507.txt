@@ -1,0 +1,133 @@
+INDSTOCKS M3-06 WEBSOCKET FRAME FORENSICS
+================================================================================
+UTC: 2026-08-17T07:25:07.395276+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+STATUS: DIAGNOSTIC
+
+SAFETY
+- Price WebSocket only
+- No order-update WebSocket
+- No order execution
+- No trading activation
+- Token value not recorded
+- Raw frame contents not recorded
+- Only frame metadata recorded
+
+ENDPOINT
+- wss://ws-prices.indstocks.com/api/v1/ws/prices
+
+FRAME FORENSICS
+Frame 1:
+  type=str
+  length=99
+  sha256_prefix=f9a680ed1d7ea56d
+  utf8_valid=True
+  json_valid=True
+  json_object=False
+  looks_like_json=False
+  classification=json_non_object
+Frame 2:
+  type=str
+  length=99
+  sha256_prefix=84b1f0705ecac90b
+  utf8_valid=True
+  json_valid=True
+  json_object=False
+  looks_like_json=False
+  classification=json_non_object
+Frame 3:
+  type=str
+  length=99
+  sha256_prefix=b43a25f36421154b
+  utf8_valid=True
+  json_valid=True
+  json_object=False
+  looks_like_json=False
+  classification=json_non_object
+Frame 4:
+  type=str
+  length=99
+  sha256_prefix=5ddac08ef354db7a
+  utf8_valid=True
+  json_valid=True
+  json_object=False
+  looks_like_json=False
+  classification=json_non_object
+Frame 5:
+  type=str
+  length=99
+  sha256_prefix=fb41374b38fe36ed
+  utf8_valid=True
+  json_valid=True
+  json_object=False
+  looks_like_json=False
+  classification=json_non_object
+Frame 6:
+  type=str
+  length=99
+  sha256_prefix=ee6b8dc0bf159e94
+  utf8_valid=True
+  json_valid=True
+  json_object=False
+  looks_like_json=False
+  classification=json_non_object
+Frame 7:
+  type=str
+  length=99
+  sha256_prefix=42fe61e62671633e
+  utf8_valid=True
+  json_valid=True
+  json_object=False
+  looks_like_json=False
+  classification=json_non_object
+Frame 8:
+  type=str
+  length=99
+  sha256_prefix=db548e9469022d56
+  utf8_valid=True
+  json_valid=True
+  json_object=False
+  looks_like_json=False
+  classification=json_non_object
+Frame 9:
+  type=str
+  length=99
+  sha256_prefix=ffbc87cb168acacf
+  utf8_valid=True
+  json_valid=True
+  json_object=False
+  looks_like_json=False
+  classification=json_non_object
+Frame 10:
+  type=str
+  length=99
+  sha256_prefix=91d596d31bbf6647
+  utf8_valid=True
+  json_valid=True
+  json_object=False
+  looks_like_json=False
+  classification=json_non_object
+Frame 11:
+  type=str
+  length=99
+  sha256_prefix=7a15afe04ce35b5d
+  utf8_valid=True
+  json_valid=True
+  json_object=False
+  looks_like_json=False
+  classification=json_non_object
+Frame 12:
+  type=str
+  length=99
+  sha256_prefix=86b9c0737e3f40ee
+  utf8_valid=True
+  json_valid=True
+  json_object=False
+  looks_like_json=False
+  classification=json_non_object
+
+IMPORTANT
+Raw WebSocket payloads were intentionally not written to the report.
+No production source was modified by this script.
+
+END OF REPORT

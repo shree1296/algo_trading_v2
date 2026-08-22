@@ -48,3 +48,12 @@ data/option_chain_snapshot.json
 # Editors
 .vscode/
 .idea/
+
+# INDstocks local daily credentials
+backend_v2/secrets/indstocks_access_token.txt
+backend_v2/secrets/indstocks_token_metadata.json
+.env.indstocks.local
+backend_v2/broker/indstocks/local_settings.py
+backend_v2/broker/indstocks/__pycache__/
+backend_v2/broker/indstocks/.indstocks.local.json
+backend_v2/broker/indstocks/.indstocks.local.*

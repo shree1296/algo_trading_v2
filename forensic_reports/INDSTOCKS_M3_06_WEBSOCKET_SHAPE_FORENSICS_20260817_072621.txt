@@ -1,0 +1,141 @@
+INDSTOCKS M3-06 WEBSOCKET SHAPE FORENSICS
+================================================================================
+UTC: 2026-08-17T07:26:21.605247+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+STATUS: DIAGNOSTIC
+
+SAFETY
+- Price WebSocket only
+- No order-update endpoint
+- No order execution
+- No trading activation
+- Raw frames not written
+- Token not written
+- Only structural metadata recorded
+
+FRAME STRUCTURE
+Frame 1:
+  transport_type=str
+  length=99
+  digest=659caf35e0c0b8c3
+  json=True
+  root_type=str
+  array_length=None
+  first_element_type=
+  object_keys=[]
+  classification=json_scalar
+Frame 2:
+  transport_type=str
+  length=99
+  digest=826ca867cf30148a
+  json=True
+  root_type=str
+  array_length=None
+  first_element_type=
+  object_keys=[]
+  classification=json_scalar
+Frame 3:
+  transport_type=str
+  length=99
+  digest=3faf8e1d67f88656
+  json=True
+  root_type=str
+  array_length=None
+  first_element_type=
+  object_keys=[]
+  classification=json_scalar
+Frame 4:
+  transport_type=str
+  length=99
+  digest=e5cabcccbdae073a
+  json=True
+  root_type=str
+  array_length=None
+  first_element_type=
+  object_keys=[]
+  classification=json_scalar
+Frame 5:
+  transport_type=str
+  length=99
+  digest=8609ba65fa311099
+  json=True
+  root_type=str
+  array_length=None
+  first_element_type=
+  object_keys=[]
+  classification=json_scalar
+Frame 6:
+  transport_type=str
+  length=99
+  digest=5ac0dd07359c7af4
+  json=True
+  root_type=str
+  array_length=None
+  first_element_type=
+  object_keys=[]
+  classification=json_scalar
+Frame 7:
+  transport_type=str
+  length=99
+  digest=eddc882dc9037415
+  json=True
+  root_type=str
+  array_length=None
+  first_element_type=
+  object_keys=[]
+  classification=json_scalar
+Frame 8:
+  transport_type=str
+  length=99
+  digest=0182fdc1be6288c2
+  json=True
+  root_type=str
+  array_length=None
+  first_element_type=
+  object_keys=[]
+  classification=json_scalar
+Frame 9:
+  transport_type=str
+  length=99
+  digest=7136225a03740fb1
+  json=True
+  root_type=str
+  array_length=None
+  first_element_type=
+  object_keys=[]
+  classification=json_scalar
+Frame 10:
+  transport_type=str
+  length=99
+  digest=5cb97ad8c7394774
+  json=True
+  root_type=str
+  array_length=None
+  first_element_type=
+  object_keys=[]
+  classification=json_scalar
+Frame 11:
+  transport_type=str
+  length=99
+  digest=dded42cc10bb8400
+  json=True
+  root_type=str
+  array_length=None
+  first_element_type=
+  object_keys=[]
+  classification=json_scalar
+Frame 12:
+  transport_type=str
+  length=99
+  digest=14dfd1a20e9c3ef1
+  json=True
+  root_type=str
+  array_length=None
+  first_element_type=
+  object_keys=[]
+  classification=json_scalar
+
+RAW PAYLOAD POLICY
+Raw WebSocket frames were intentionally not recorded or displayed.
+
+END OF REPORT

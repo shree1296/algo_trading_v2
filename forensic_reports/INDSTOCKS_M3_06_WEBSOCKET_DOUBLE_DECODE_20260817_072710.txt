@@ -1,0 +1,25 @@
+INDSTOCKS M3-06 WEBSOCKET DOUBLE-DECODE FORENSICS
+================================================================================
+UTC: 2026-08-17T07:27:10.617539+00:00
+ROOT: C:\Users\Romala\algo_trading_v2
+STATUS: FAIL
+
+SAFETY
+- Price WebSocket only
+- One instrument only
+- No order-update endpoint
+- No order execution
+- No trading activation
+- Token not recorded
+- Raw frames not recorded
+- Only structural metadata recorded
+
+FRAME DECODING
+
+ERROR
+TypeError: object supporting the buffer API required
+
+RAW PAYLOAD POLICY
+Raw WebSocket payloads were intentionally not printed or stored.
+
+END OF REPORT

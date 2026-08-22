@@ -1,0 +1,30 @@
+INDSTOCKS M3-01 REST CLIENT CONTRACT REPAIR
+================================================================================
+ROOT: C:\Users\Romala\algo_trading_v2
+TARGET: C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\client.py
+
+SAFETY
+- No live API calls
+- No authentication
+- No WebSocket calls
+- No order execution
+- No POST/PUT/PATCH/DELETE calls
+- No Layer 9 modifications
+
+IMPLEMENTATION
+- Added API-Version: v1 to the existing central headers contract.
+- Authorization handling was preserved.
+- Existing endpoints were not rewritten.
+- Trading methods were not changed.
+
+VALIDATION
+- AST validation PASS
+- API-Version v1 PASS
+- Authorization preservation PASS
+- Endpoint preservation PASS
+- Layer 9 untouched
+
+BACKUP
+C:\Users\Romala\algo_trading_v2\backend_v2\broker\indstocks\client.py.m3_api_version_backup_20260817_123554
+
+STATUS: PASS
